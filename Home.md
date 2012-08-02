@@ -18,11 +18,12 @@ TIBET is organized around four key conceptual and functional elements:
 
 These four elements are leveraged in the execution contexts we support:
 
-- [The CLI](http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Command-Line-\(CLI\).md)
+- [The
+  CLI](http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Command-Line-(CLI\).md)
 - [The Server](http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Server.md)
 - [The Client](http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Client.md)
 - [The IDE](http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Immersive-
-Development-Environment-\(IDE\).md)
+Development-Environment-(IDE\).md)
 
 The boundary of TIBET's functionality extends beyond our work via the TIBET [Tag
 Store&trade;](http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Tag-Store.md) where
@@ -79,7 +80,7 @@ nodes is extremely flexible, fault tolerant, and scalable.
 Writing applications in Javascript without support for keeping your code
 organized leads to apps that are hard to maintain. TIBET's Metaobject-powered
 type system and related [object-oriented (OO)
-foundation](http://github.com/TechnicalPursuit/wiki/TIBET-OO.md) provide a solid
+foundation](http://github.com/TechnicalPursuit/wiki/TIBET-Object-Oriented-(OO\)-Infrastructure.md) provide a solid
 foundation for organizing the code in large web applications -- applications
 often exceeding 50,000 lines of JavaScript -- and keeping that code
 maintainable.
@@ -128,7 +129,7 @@ to restart either one. With TIBET you don't lose your context, data, or flow.
 To make it easy to interact with your application on either side of the wire
 -- without the overhead of reload/restart -- TIBET offers a powerful [Command
 Line Interface (CLI)](http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-
-Command-Line-\(CLI\).md). The
+Command-Line-(CLI\).md). The
 CLI, which runs on both the client and server (with minor UI differences),
 allows you to interface directly with TIBET's command execution engine, the
 [TIBET Shell](http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Shell.md). Via the
@@ -138,7 +139,7 @@ CLI and Shell you can leverage all the power of TIBET interactively.
 
 TIBET also offers a unique [_immersive_ development
 environment](http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Immersive-
-Development-Environment-\(IDE\).md).
+Development-Environment-(IDE\).md).
 
 When you work on TIBET applications you're editing them while they run -- much
 like working with a wiki. Unlike a traditional wiki however, with our IDE you're
