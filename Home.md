@@ -73,13 +73,15 @@ nodes is extremely flexible, fault tolerant, and scalable.
 <a id="maintainability" href="#"></a>
 ### Maintainability
 
-##### Powerful MetaObject OO
+##### Powerful Metaobject OO
 
 Writing applications in Javascript without support for keeping your code
 organized leads to apps that are hard to maintain. TIBET's Metaobject-powered
-type system and related object-oriented (OO) foundation provide a solid
+type system and related [object-oriented (OO)
+foundation](http://github.com/TechnicalPursuit/wiki/OO.md) provide a solid
 foundation for organizing the code in large web applications -- applications
-exceeding 50,000 lines of JavaScript -- and keeping that code maintainable.
+often exceeding 50,000 lines of JavaScript -- and keeping that code
+maintainable.
 
 ##### Reflection, not Routing
 
