@@ -53,13 +53,13 @@ client and server are fully decoupled, allowing you to build using your existing
 server and our client, your existing client and our server, or both the TIBET
 client and server in a unified, full-stack fashion.
 
-##### Layered API kernel
+##### Common API kernel
 
 To support flexible load balancing and a consistent development model, TIBET
 provides a common
 [kernel](http://github.com/TechnicalPursuit/TIBET/wiki/Kernel.md) which runs in
-both the client and server. A layered UI kernel for the client supports
-functionality specific to interacting with client-side devices.
+both the client and server. A common API foundation on both client and server
+means you can relocate functionality with few, if any, code changes.
 
 ##### Unified event grid
 
@@ -85,9 +85,9 @@ exceeding 50,000 lines of JavaScript -- and keeping that code maintainable.
 
 As mentioned under Scalability, TIBET translates external inputs into events,
 but, rather than relying on subscription, TIBET relies on OO-driven reflection
-and Types to find and invoke your event handlers. This convention-driven lookup
-process naturally organizes your code. The result is code that is easier to
-maintain over time and easier for new developers to gain mastery over since
+and Types to find and invoke your event handlers. TIBET's convention-driven
+lookup process naturally organizes your code. The result is code that is easier
+to maintain over time and easier for new developers to gain mastery over since
 there's almost no time lost to software archeology while they try to determine
 where a particular event handler or event subscription might be.
 
@@ -96,11 +96,10 @@ where a particular event handler or event subscription might be.
 In TIBET tags are smart macros rather than dumb markup.
 
 As TIBET loads your page it actually runs it like a script. Each tag is mapped
-to a matching Type, a Type whose type and instance methods define each tag's
-unique behavior during rendering, page insertion/activation, and in response to
-runtime events. Tag methods, like event handlers, follow a strict naming
-convention which ensures your tags stay maintainable and shareable between any
-TIBET application.
+to a matching Type, a Type whose methods define each tag's unique behavior
+during rendering, page insertion/activation, and in response to runtime events.
+Tag methods, like event handlers, follow a strict naming convention which
+ensures your tags stay maintainable and shareable between any TIBET application.
 
 A [tag library](http://github.com/TechnicalPursuit/TIBET/wiki/TagLibrary.md)
 for common UI and "action" elements is provided with TIBET. The TIBET [Tag
@@ -113,9 +112,9 @@ provides access to a clearinghouse of additional tag-based functionality.
 ##### Zero Reload/Restart
 
 As web developers, most of us have hit Reload so many times we don't even stop
-to consider just how much real time is lost waiting, re-entering data, resetting
-context, etc. With TIBET we decided to do something about Reload. We decided to
-eliminate it. 
+to consider just how much valuable time is lost waiting, re-entering data,
+resetting context, etc. With TIBET we decided to do something about Reload. We
+decided to eliminate it. 
 
 We designed both the TIBET client and server to be hot-reload capable, meaning
 at any time you can load new code into the client or server without having
@@ -133,15 +132,17 @@ CLI and Shell you can leverage all the power of TIBET interactively.
 
 ##### Immersive Development Environment
 
-On the client TIBET also offers a unique [_immersive_ development
+TIBET also offers a unique [_immersive_ development
 environment](http://github.com/TechnicalPursuit/TIBET/wiki/IDE.md).
 
 When you work on TIBET applications you're editing them while they run -- much
 like working with a wiki. Unlike a traditional wiki however, with our IDE you're
 developing with the full power of TIBET's Shell, tags, types, and reflection
-capabilities at your disposal. The TIBET IDE isn't a text editor ported to the
-browser and labeled "IDE" -- it's an immersive, interactive, reimagining of a
-Smalltalk-like development workflow for JavaScript and the web.
+capabilities at your disposal.
+
+The TIBET IDE isn't a text editor ported to the browser and labeled "IDE" --
+it's an immersive, interactive, reimagining of a Smalltalk-like development
+workflow for JavaScript and the web.
 
 ### Welcome to TIBET!
 
