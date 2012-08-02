@@ -14,16 +14,14 @@ of TIBET you should visit <http://www.technicalpursuit.com>.
 
 To restate our mission statement for TIBET:
 
-TIBET 5.0 is a markup-centric, zero-reload, full-stack web platform built to
-solve the unspoken problem in building enterprise web applications and scaling
-enterprise web development -- the limited and expensive pool of enterprise-class
-JavaScript developers.
+TIBET 5.0 is a modular, markup-centric, zero-reload web platform built to make
+web development more scalable, more maintainable, and more efficient.
 
 TIBET's mission statement outlines three key goals:
 
+- providing a modular system you can leverage in whole or in part
 - focusing on tags as the key organizing principle for development
 - eventually eliminating costly reload (and server restart) cycles
-- providing a full-stack web solution that's modular and flexible
 
 ## The Elements Of TIBET
 
