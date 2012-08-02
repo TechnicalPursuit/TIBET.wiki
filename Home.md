@@ -3,8 +3,8 @@
 Welcome to the TIBET development wiki!
 
 The pages here are provided primarily for those of you wishing to gain insight
-into the design and development of the TIBET platform. These pages are used by
-the development team to help focus our development process and, as such, form a
+into the design and development of the TIBET platform. This wiki is used by
+the development team to help focus our development process and, as such, forms a
 living document. Drop by often to stay up with the latest changes!
 
 If you're looking for concept or reference documentation for specific versions
@@ -14,8 +14,8 @@ of TIBET you should visit <http://www.technicalpursuit.com>.
 
 For context, let's review our mission statement for TIBET:
 
-TIBET 5.0 is a modular, markup-centric, zero-reload web platform built to make
-web development more scalable, more maintainable, and more efficient.
+    TIBET 5.0 is a modular, markup-centric, zero-reload web platform built to
+    make web development more scalable, more maintainable, and more efficient.
 
 TIBET's mission statement defines three key goals:
 
@@ -47,19 +47,20 @@ event handler nodes is extremely flexible, fault tolerant, and scalable.
 
 Writing applications in Javascript without a consistent way to keep your code
 organized often leads to apps that are hard to maintain. TIBET solves this
-problem via unmatched OO support, a strong convention-over-configuration model,
-and a unique approach to using tags as smart macros rather than dumb markup.
+problem via unmatched Object-Oriented (OO) support, a strong
+convention-over-configuration model, and a unique approach to using tags as
+smart macros rather than dumb markup.
 
 As mentioned under Scalability, TIBET translates external inputs into events,
-but rather than rely on subscription TIBET uses reflection to find and invoke
-event handlers. This convention-driven lookup process naturally organizes your
-code, making it easier to maintain over time.
+but rather than rely on subscription TIBET relies on OO-driven reflection
+and Types to find and invoke your event handlers. This convention-driven lookup
+process naturally organizes your code, making it easier to maintain over time.
 
 A second way TIBET organizes your code is via tags. In TIBET tags are macros. As
 TIBET loads your page it actually runs it like a script. Each tag found causes
 the lookup of a matching Type, a Type whose convention-driven methods define
-each tag's unique behavior during rendering, in response to events, etc. TIBET's
-tag execution engine is the [TIBET
+each tag's unique behavior during rendering, page insertion/activation, and in
+response to runtime events. TIBET's tag execution engine is the [TIBET
  Shell](http://github.com/TechnicalPursuit/TIBET/wiki/Shell.md), which can be
 run in client, in the server, or as an independent command-line tool.
 
@@ -71,17 +72,16 @@ provides access to a clearinghouse of additional tag-based functionality.
 ### Efficiency
 
 As web developers, most of us have hit Reload so many times we don't even stop
-to consider just how much real time is lost waiting, reentering data, resetting
-context. With TIBET we decided to do something about Reload -- we decided to
+to consider just how much real time is lost waiting, re-entering data, resetting
+context, etc. With TIBET we decided to do something about Reload. We decided to
 eliminate it...on both the client and the server (where it's called "restart").
 
 We designed both the TIBET client and server to be hot-reload capable, meaning
 that at any time you can load new code into the client or server without having
-to restart either. And we built our development
- [tools](http://github.com/TechnicalPursuit/TIBET/wiki/Tools.md) to support an
-approach to development whose goal is to keep you from ever having to stop
-working and start waiting on some server or client to rebuild itself from
-scratch.
+to restart either. We built our [development
+ tools](http://github.com/TechnicalPursuit/TIBET/wiki/Tools.md) to support our
+goal, the goal of keeping you from ever having to stop working and start
+waiting.
 
 ## The Elements Of TIBET
 
