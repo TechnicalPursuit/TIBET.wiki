@@ -2,28 +2,27 @@
 
 Welcome to the TIBET development wiki!
 
-The pages here are provided primarily for those of you wishing to gain insight
-into the design and development of the TIBET platform. This wiki is used by
-the development team to help focus our development process and, as such, forms a
-living document. Drop by often to stay up with the latest changes!
+This wiki is used by the development team to help focus our development process
+and, as such, forms a living document. Drop by often to stay up with the latest
+changes!
 
 If you're looking for concept or reference documentation for specific versions
 of TIBET you should visit <http://www.technicalpursuit.com>.
 
 ## Overview
 
-For context, let's review our mission statement for TIBET:
+For context, here's our mission statement for TIBET:
 
     TIBET 5.0 is a modular, markup-centric, zero-reload web platform built to
     make web development more scalable, more maintainable, and more efficient.
 
 TIBET's mission statement defines three key goals:
 
-- scalability
-- maintainability
-- efficiency
+- [scalability](#scalability)
+- [maintainability](#maintainability)
+- [efficiency](#efficiency)
 
-#### Scalability
+#### <a id="scalability" href="">Scalability</a>
 
 For scalability TIBET leverages a modular client and server design which lets
 you organize your architecture to minimize load and maximize throughput. TIBET's
@@ -43,7 +42,7 @@ events can be fired across nodes on the server, or between client and server.
 The resulting [grid](http://github.com/TechnicalPursuit/TIBET/wiki/Grid.md) of
 event handler nodes is extremely flexible, fault tolerant, and scalable.
 
-#### Maintainability
+#### <a id="maintainability" href="">Maintainability</a>
 
 Writing applications in Javascript without a consistent way to keep your code
 organized often leads to apps that are hard to maintain. TIBET solves this
@@ -74,7 +73,7 @@ for common UI and "action" elements is provided with TIBET. The TIBET [Tag
 Store&trade;](http://github.com/TechnicalPursuit/TIBET/wiki/TagStore.md)
 provides access to a clearinghouse of additional tag-based functionality.
 
-#### Efficiency
+#### <a id="efficiency" href="">Efficiency</a>
 
 As web developers, most of us have hit Reload so many times we don't even stop
 to consider just how much real time is lost waiting, re-entering data, resetting
