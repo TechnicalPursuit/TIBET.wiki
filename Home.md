@@ -4,8 +4,8 @@ This wiki is used by the development team to help focus our development process
 and, as such, forms a living document. Drop by often to stay up with the latest
 changes!
 
-If you're looking for concept or reference documentation for specific versions
-of TIBET you should visit <http://www.technicalpursuit.com>.
+If you're looking for documentation for specific versions of TIBET you should
+visit <http://www.technicalpursuit.com>.
 
 # The Elements Of TIBET
 
@@ -16,16 +16,14 @@ TIBET is organized around four key conceptual and functional elements:
 - [The Shell](http://github.com/TechnicalPursuit/TIBET/wiki/Shell.md)
 - [The Tags](http://github.com/TechnicalPursuit/TIBET/wiki/TagLibrary.md)
 
-These four elements are combined and leveraged in various forms in the execution
-contexts we support:
+These four elements are leveraged in the execution contexts we support:
 
 - [The CLI](http://github.com/TechnicalPursuit/TIBET/wiki/CLI.md)
 - [The Server](http://github.com/TechnicalPursuit/TIBET/wiki/Server.md)
 - [The Client](http://github.com/TechnicalPursuit/TIBET/wiki/Client.md)
 - [The IDE](http://github.com/TechnicalPursuit/TIBET/wiki/IDE.md)
 
-Finally, the boundary of TIBET's functionality extends beyond our work and into
-the community through the TIBET [Tag
+The boundary of TIBET's functionality extends beyond our work via the TIBET [Tag
 Store&trade;](http://github.com/TechnicalPursuit/TIBET/wiki/TagLibrary.md) where
 anyone can submit tags for reuse by the entire community.
 
