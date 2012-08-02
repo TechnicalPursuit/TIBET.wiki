@@ -20,9 +20,9 @@ TIBET's mission statement defines three key goals:
 
 - [Scalability](#Scalability)
 - [Maintainability](#Maintainability)
-- [Efficiency][]
+- [Efficiency](#Efficiency)
 
-#### <a id="scalability" href="">Scalability</a>
+#### Scalability<a id="scalability" href="#"></a>
 
 For scalability TIBET leverages a modular client and server design which lets
 you organize your architecture to minimize load and maximize throughput. TIBET's
@@ -42,7 +42,7 @@ events can be fired across nodes on the server, or between client and server.
 The resulting [grid](http://github.com/TechnicalPursuit/TIBET/wiki/Grid.md) of
 event handler nodes is extremely flexible, fault tolerant, and scalable.
 
-#### <a id="maintainability" href="#">Maintainability</a>
+#### Maintainability<a id="maintainability" href="#"></a>
 
 Writing applications in Javascript without a consistent way to keep your code
 organized often leads to apps that are hard to maintain. TIBET solves this
@@ -73,7 +73,7 @@ for common UI and "action" elements is provided with TIBET. The TIBET [Tag
 Store&trade;](http://github.com/TechnicalPursuit/TIBET/wiki/TagStore.md)
 provides access to a clearinghouse of additional tag-based functionality.
 
-#### Efficiency
+#### Efficiency<a id="efficiency" href=""></a>
 
 As web developers, most of us have hit Reload so many times we don't even stop
 to consider just how much real time is lost waiting, re-entering data, resetting
