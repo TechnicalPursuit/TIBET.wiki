@@ -23,7 +23,7 @@ TIBET's mission statement defines three key goals:
 - maintainability
 - efficiency
 
-### Scalability
+#### Scalability
 
 For scalability TIBET leverages a modular client and server design which lets
 you organize your architecture to minimize load and maximize throughput. TIBET's
@@ -43,7 +43,7 @@ events can be fired across nodes on the server, or between client and server.
 The resulting [grid](http://github.com/TechnicalPursuit/TIBET/wiki/Grid.md) of
 event handler nodes is extremely flexible, fault tolerant, and scalable.
 
-### Maintainability
+#### Maintainability
 
 Writing applications in Javascript without a consistent way to keep your code
 organized often leads to apps that are hard to maintain. TIBET solves this
@@ -74,32 +74,31 @@ for common UI and "action" elements is provided with TIBET. The TIBET [Tag
 Store&trade;](http://github.com/TechnicalPursuit/TIBET/wiki/TagStore.md)
 provides access to a clearinghouse of additional tag-based functionality.
 
-### Efficiency
+#### Efficiency
 
 As web developers, most of us have hit Reload so many times we don't even stop
 to consider just how much real time is lost waiting, re-entering data, resetting
 context, etc. With TIBET we decided to do something about Reload. We decided to
-eliminate it...on both the client and the server (where it's called "restart").
+eliminate it on both the client and the server (where it's called "restart").
 
 We designed both the TIBET client and server to be hot-reload capable, meaning
-that at any time you can load new code into the client or server without having
-to restart either. We built our [development
- tools](http://github.com/TechnicalPursuit/TIBET/wiki/Tools.md) to support our
-goal, the goal of keeping you from ever having to stop working and start
-waiting.
+at any time you can load new code into the client or server without having
+to restart either. With TIBET you don't lose your context, data, or flow.
 
-TIBET's tooling for workflow efficiency exists on both sides of the wire.
+On the server TIBET offers a powerful [Command Line Interface
+(CLI)](http://github.com/TechnicalPursuit/TIBET/wiki/CLI.md) which speeds your
+development and allows you to manage your TIBET "grid". The CLI allows you
+to interface directly with the TIBET Shell for quick, interactive access to all
+the power of TIBET.
 
-On the server TIBET offers a powerful Command Line Interface (CLI) which speeds
-your development and allows you to manage your TIBET "grid". The CLI also allows
-you to interface directly with the TIBET Shell for quick, interactive use.
-
-On the client TIBET offers a powerful _immersive_ development environment. When
-you work on TIBET applications you're editing them while they run. More to the
-point, you're developing with the full power of TIBET's Shell, tags, types, and
-reflection capabilities at your disposal. The TIBET IDE isn't a text editor
-ported to the browser and labeled "IDE" -- it's an immersive, interactive,
-reimagining of a Smalltalk-like development workflow for JavaScript and the web.
+On the client TIBET offers a unique [_immersive_ development
+environment](http://github.com/TechnicalPursuit/TIBET/wiki/IDE.md). When you
+work on TIBET applications you're editing them while they run -- much like
+working with a wiki. Unlike a traditional wiki however, with our IDE you're
+developing with the full power of TIBET's Shell, tags, types, and reflection
+capabilities at your disposal. The TIBET IDE isn't a text editor ported to the
+browser and labeled "IDE" -- it's an immersive, interactive, reimagining of a
+Smalltalk-like development workflow for JavaScript and the web.
 
 ## The Elements Of TIBET
 
@@ -110,13 +109,13 @@ TIBET is organized around four key conceptual and functional elements:
 - [The Shell](http://github.com/TechnicalPursuit/TIBET/wiki/Shell.md)
 - [The Tags](http://github.com/TechnicalPursuit/TIBET/wiki/TagLibrary.md)
 
-These four elements are combined in various forms in the various execution
+These four elements are combined and leveraged in various forms in the execution
 environments we support:
 
 - [The CLI](http://github.com/TechnicalPursuit/TIBET/wiki/CLI.md)
 - [The Server](http://github.com/TechnicalPursuit/TIBET/wiki/Server.md)
 - [The Client](http://github.com/TechnicalPursuit/TIBET/wiki/Client.md)
-- [The Tools](http://github.com/TechnicalPursuit/TIBET/wiki/Tools.md)
+- [The IDE](http://github.com/TechnicalPursuit/TIBET/wiki/IDE.md)
 
 Finally, the boundary of TIBET's functionality extends beyond our work and into
 the community through the TIBET [Tag
