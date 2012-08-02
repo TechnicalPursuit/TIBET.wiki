@@ -18,9 +18,9 @@ For context, here's our mission statement for TIBET:
 
 TIBET's mission statement defines three key goals:
 
-- [Scalability](#Scalability)
-- [Maintainability](#Maintainability)
-- [Efficiency](#Efficiency)
+- [Scalability](#scalability)
+- [Maintainability](#maintainability)
+- [Efficiency](#efficiency)
 
 #### Scalability<a id="scalability" href="#"></a>
 
