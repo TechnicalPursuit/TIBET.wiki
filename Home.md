@@ -30,7 +30,7 @@ Store&trade;](http://github.com/TechnicalPursuit/TIBET/wiki/TagLibrary.md) where
 anyone can submit tags for reuse by the entire community.
 
 
-# The Goals Of TIBET
+# The Benefits Of TIBET
 
 For context, here's our mission statement for TIBET:
 
@@ -95,14 +95,14 @@ where a particular event handler or event subscription might be.
 
 ##### Tags <=> Types 
 
-Another way TIBET enhances maintainabilty is via tags. 
+In TIBET tags are smart macros rather than dumb markup.
 
-In TIBET tags are smart macros rather than dumb markup. As TIBET loads your page
-it actually runs it like a script. Each tag is mapped to a matching Type, a Type
-whose type and instance methods define each tag's unique behavior during
-rendering, page insertion/activation, and in response to runtime events. Tag
-methods, like event handlers, follow a strict naming convention which ensures
-your tags stay maintainable and shareable between any TIBET application.
+As TIBET loads your page it actually runs it like a script. Each tag is mapped
+to a matching Type, a Type whose type and instance methods define each tag's
+unique behavior during rendering, page insertion/activation, and in response to
+runtime events. Tag methods, like event handlers, follow a strict naming
+convention which ensures your tags stay maintainable and shareable between any
+TIBET application.
 
 A [tag library](http://github.com/TechnicalPursuit/TIBET/wiki/TagLibrary.md)
 for common UI and "action" elements is provided with TIBET. The TIBET [Tag
@@ -116,9 +116,8 @@ provides access to a clearinghouse of additional tag-based functionality.
 
 As web developers, most of us have hit Reload so many times we don't even stop
 to consider just how much real time is lost waiting, re-entering data, resetting
-context, etc.
-
-With TIBET we decided to do something about Reload. We decided to eliminate it. 
+context, etc. With TIBET we decided to do something about Reload. We decided to
+eliminate it. 
 
 We designed both the TIBET client and server to be hot-reload capable, meaning
 at any time you can load new code into the client or server without having
@@ -127,30 +126,24 @@ to restart either one. With TIBET you don't lose your context, data, or flow.
 ##### CLI / TIBET Shell
 
 To make it easy to interact with your application on either side of the wire
-without the overhead of reload/restart TIBET offers a powerful [Command Line
- Interface (CLI)](http://github.com/TechnicalPursuit/TIBET/wiki/CLI.md). The
+-- without the overhead of reload/restart -- TIBET offers a powerful [Command
+Line Interface (CLI)](http://github.com/TechnicalPursuit/TIBET/wiki/CLI.md). The
 CLI, which runs on both the client and server (with minor UI differences),
 allows you to interface directly with TIBET's command execution engine, the
-[TIBET Shell](http://github.com/TechnicalPursuit/TIBET/wiki/Shell.md). Via
-the CLI and Shell you can leverage all the power of TIBET interactively.
+[TIBET Shell](http://github.com/TechnicalPursuit/TIBET/wiki/Shell.md). Via the
+CLI and Shell you can leverage all the power of TIBET interactively.
 
 ##### Immersive Development Environment
 
 On the client TIBET also offers a unique [_immersive_ development
-environment](http://github.com/TechnicalPursuit/TIBET/wiki/IDE.md). When you
-work on TIBET applications you're editing them while they run -- much like
-working with a wiki. Unlike a traditional wiki however, with our IDE you're
+environment](http://github.com/TechnicalPursuit/TIBET/wiki/IDE.md).
+
+When you work on TIBET applications you're editing them while they run -- much
+like working with a wiki. Unlike a traditional wiki however, with our IDE you're
 developing with the full power of TIBET's Shell, tags, types, and reflection
 capabilities at your disposal. The TIBET IDE isn't a text editor ported to the
 browser and labeled "IDE" -- it's an immersive, interactive, reimagining of a
 Smalltalk-like development workflow for JavaScript and the web.
 
-
-All our work is measured by how it impacts these key goals:
-
-- [Scalability](#scalability)
-- [Maintainability](#maintainability)
-- [Efficiency](#efficiency)
-
-
+### Welcome to TIBET!
 
