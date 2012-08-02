@@ -88,6 +88,19 @@ to restart either. We built our [development
 goal, the goal of keeping you from ever having to stop working and start
 waiting.
 
+TIBET's tooling for workflow efficiency exists on both sides of the wire.
+
+On the server TIBET offers a powerful Command Line Interface (CLI) which speeds
+your development and allows you to manage your TIBET "grid". The CLI also allows
+you to interface directly with the TIBET Shell for quick, interactive use.
+
+On the client TIBET offers a powerful _immersive_ development environment. When
+you work on TIBET applications you're editing them while they run. More to the
+point, you're developing with the full power of TIBET's Shell, tags, types, and
+reflection capabilities at your disposal. The TIBET IDE isn't a text editor
+ported to the browser and labeled "IDE" -- it's an immersive, interactive,
+reimagining of a Smalltalk-like development workflow for JavaScript and the web.
+
 ## The Elements Of TIBET
 
 TIBET is organized around four key conceptual and functional elements:
@@ -109,4 +122,5 @@ Finally, the boundary of TIBET's functionality extends beyond our work and into
 the community through the TIBET [Tag
 Store&trade;](http://github.com/TechnicalPursuit/TIBET/wiki/TagLibrary.md) where
 anyone can submit tags for reuse by the entire community.
+
 
