@@ -52,17 +52,22 @@ convention-over-configuration model, and a unique approach to using tags as
 smart macros rather than dumb markup.
 
 As mentioned under Scalability, TIBET translates external inputs into events,
-but rather than rely on subscription TIBET relies on OO-driven reflection
+but rather than relying on subscription TIBET relies on OO-driven reflection
 and Types to find and invoke your event handlers. This convention-driven lookup
-process naturally organizes your code, making it easier to maintain over time.
+process naturally organizes your code. The result is code that is easier to
+maintain over time and easier for new developers to gain mastery over since
+there's almost no time lost to software archeology while they try to determine
+where you chose to put a particular event handler or event subscription.
 
-A second way TIBET organizes your code is via tags. In TIBET tags are macros. As
-TIBET loads your page it actually runs it like a script. Each tag found causes
-the lookup of a matching Type, a Type whose convention-driven methods define
-each tag's unique behavior during rendering, page insertion/activation, and in
-response to runtime events. TIBET's tag execution engine is the [TIBET
- Shell](http://github.com/TechnicalPursuit/TIBET/wiki/Shell.md), which can be
-run in client, in the server, or as an independent command-line tool.
+A second way TIBET organizes your code is via tags.
+
+In TIBET tags are macros. As TIBET loads your page it actually runs it like a
+script. Each tag found causes the lookup of a matching Type, a Type whose
+convention-driven methods define each tag's unique behavior during rendering,
+page insertion/activation, and in response to runtime events. TIBET's tag
+execution engine is the [TIBET
+Shell](http://github.com/TechnicalPursuit/TIBET/wiki/Shell.md), which can be run
+in client, in the server, or as an independent command-line tool.
 
 A [tag library](http://github.com/TechnicalPursuit/TIBET/wiki/TagLibrary.md)
 for common UI and "action" elements is provided with TIBET. The TIBET [Tag
@@ -85,12 +90,23 @@ waiting.
 
 ## The Elements Of TIBET
 
-TIBET is organized around five key elements:
+TIBET is organized around four key conceptual and functional elements:
 
 - [The Kernel](http://github.com/TechnicalPursuit/TIBET/wiki/Kernel.md)
 - [The Grid](http://github.com/TechnicalPursuit/TIBET/wiki/Grid.md)
-- [The Taglib](http://github.com/TechnicalPursuit/TIBET/wiki/TagLibrary.md)
 - [The Shell](http://github.com/TechnicalPursuit/TIBET/wiki/Shell.md)
+- [The Tags](http://github.com/TechnicalPursuit/TIBET/wiki/TagLibrary.md)
+
+These four elements are combined in various forms in the various execution
+environments we support:
+
+- [The CLI](http://github.com/TechnicalPursuit/TIBET/wiki/CLI.md)
+- [The Server](http://github.com/TechnicalPursuit/TIBET/wiki/Server.md)
+- [The Client](http://github.com/TechnicalPursuit/TIBET/wiki/Client.md)
 - [The Tools](http://github.com/TechnicalPursuit/TIBET/wiki/Tools.md)
 
+Finally, the boundary of TIBET's functionality extends beyond our work and into
+the community through the TIBET [Tag
+Store&trade;](http://github.com/TechnicalPursuit/TIBET/wiki/TagLibrary.md) where
+anyone can submit tags for reuse by the entire community.
 
