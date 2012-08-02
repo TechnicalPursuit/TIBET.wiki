@@ -2,7 +2,7 @@
 
 Welcome to the TIBET development wiki!
 
-The pages here are provided primarily for developers wishing to gain insight
+The pages here are provided primarily for those of you wishing to gain insight
 into the design and development of the TIBET platform. These pages are used by
 the development team to help focus our development process and, as such, form a
 living document. Drop by often to stay up with the latest changes!
@@ -26,12 +26,22 @@ TIBET's mission statement defines three key goals:
 ### Scalability
 
 For scalability TIBET leverages a modular client and server design which lets
-you position functionality where it can minimize load and maximize throughput.
+you organize your architecture to minimize load and maximize throughput. TIBET's
+client and server are fully decoupled, allowing you to build using your existing
+server and our client, your existing client and our server, or both the TIBET
+client and server in a unified, full-stack fashion.
 
-To support flexible load balancing TIBET provides a common
+To support flexible load balancing and a consistent development model, TIBET
+provides a common
 [kernel](http://github.com/TechnicalPursuit/TIBET/wiki/Kernel.md) which runs in
-both the client and server modules. While you're not required to run both client
-and server, when you do, they work as partners in an event-driven [grid](http://github.com/TechnicalPursuit/TIBET/wiki/Grid.md).
+both the client and server. An additional "UI Kernel" for the client supports
+functionality specific to interacting with client-side devices.
+
+One of the key features of TIBET is how it creates and leverages events. On
+the server, rather than routing, TIBET converts all requests into events. These
+events can be fired across nodes on the server, or between client and server.
+The resulting [grid](http://github.com/TechnicalPursuit/TIBET/wiki/Grid.md) of
+event handler nodes is extremely flexible, fault tolerant, and scalable.
 
 ### Maintainability
 
@@ -40,11 +50,18 @@ organized often leads to apps that are hard to maintain. TIBET solves this
 problem via unmatched OO support, a strong convention-over-configuration model,
 and a unique approach to using tags as smart macros rather than dumb markup.
 
-In TIBET tags are macros and the macro execution engine is the [TIBET
-Shell](http://github.com/TechnicalPursuit/TIBET/wiki/Shell.md). As you author
-your pages you're really authoring scripts. The shell interprets these scripts
-by calling upon classes whose methods define how each tag should render, react
-to events, or handle other operations.
+As mentioned under Scalability, TIBET translates external inputs into events,
+but rather than rely on subscription TIBET uses reflection to find and invoke
+event handlers. This convention-driven lookup process naturally organizes your
+code, making it easier to maintain over time.
+
+A second way TIBET organizes your code is via tags. In TIBET tags are macros. As
+TIBET loads your page it actually runs it like a script. Each tag found causes
+the lookup of a matching Type, a Type whose convention-driven methods define
+each tag's unique behavior during rendering, in response to events, etc. TIBET's
+tag execution engine is the [TIBET
+ Shell](http://github.com/TechnicalPursuit/TIBET/wiki/Shell.md), which can be
+run in client, in the server, or as an independent command-line tool.
 
 A [tag library](http://github.com/TechnicalPursuit/TIBET/wiki/TagLibrary.md)
 for common UI and "action" elements is provided with TIBET. The TIBET [Tag
@@ -53,10 +70,18 @@ provides access to a clearinghouse of additional tag-based functionality.
 
 ### Efficiency
 
-Web development has a lot of inefficiency. Most of us have hit Reload so many
-times it's hardwired into our workflow, we don't even stop to consider just how
-much time we lose, how hard it is to flow.
+As web developers, most of us have hit Reload so many times we don't even stop
+to consider just how much real time is lost waiting, reentering data, resetting
+context. With TIBET we decided to do something about Reload -- we decided to
+eliminate it...on both the client and the server (where it's called "restart").
 
+We designed both the TIBET client and server to be hot-reload capable, meaning
+that at any time you can load new code into the client or server without having
+to restart either. And we built our development
+ [tools](http://github.com/TechnicalPursuit/TIBET/wiki/Tools.md) to support an
+approach to development whose goal is to keep you from ever having to stop
+working and start waiting on some server or client to rebuild itself from
+scratch.
 
 ## The Elements Of TIBET
 
