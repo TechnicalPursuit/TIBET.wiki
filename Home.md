@@ -12,23 +12,19 @@ visit <http://www.technicalpursuit.com>.
 TIBET is organized around four key conceptual and functional elements:
 
 - [The Kernel](http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Kernel.md) - A common API foundation across client and server.
-- [The Grid](http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Grid.md) -
-  A common event handling and distribution subsystem.
-- [The Shell](http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Shell.md)
-  - An execution engine for tags as smart macros, not dumb markup.
+- [The Grid](http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Grid.md) - A common event handling and distribution subsystem.
+- [The Shell](http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Shell.md) - A Unix-inspired execution engine for web content.
 - [The Tags](http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Tag-Library.md) - A library of common UI and functional tags/macros.
 
 These four elements are leveraged in the execution contexts we support:
 
-- [The
-  CLI](http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Command-Line-(CLI\).md) - TIBET's universal command line for both client and server.
+- [The CLI](http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Command-Line-(CLI\).md) - TIBET's universal command line for client and server.
 - [The Server](http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Server.md) - A modularized, event-driven data access server.
-- [The Client](http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Client.md) - A zero-server, zero-reload capable client framework.
+- [The Client](http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Client.md) - A zero-server, zero-reload-capable client platform.
 - [The IDE](http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Immersive-Development-Environment-(IDE\).md) - A fully immersive Smalltalk-inspired development environment.
 
-The boundary of TIBET's functionality extends beyond our work via the TIBET [Tag
-Store&trade;](http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Tag-Store.md) where
-anyone can submit tags for reuse by the entire community.
+Community and Technical Pursuit extensions are hosted in the TIBET [Tag
+Store&trade;](http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Tag-Store.md).
 
 
 # The Benefits Of TIBET
