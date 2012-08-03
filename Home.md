@@ -23,8 +23,9 @@ These four elements are leveraged in the execution contexts we support:
 - [The Client](http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Client.md) - A zero-server, zero-reload-capable client platform.
 - [The IDE](http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Immersive-Development-Environment-(IDE\).md) - A fully immersive Smalltalk-inspired development environment.
 
-Community and Technical Pursuit extensions are hosted in the TIBET [Tag
+The TIBET [Tag
 Store&trade;](http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Tag-Store.md).
+hosts community and Technical Pursuit extensions/addons.
 
 
 # The Benefits Of TIBET
