@@ -83,11 +83,9 @@ flexible, fault tolerant, and scalable.
 
 Writing applications in Javascript without support for keeping your code
 organized leads to apps that are hard to maintain. TIBET's Metaobject-powered
-type system and related [object-oriented (OO)
-foundation](wiki/TIBET-Object-Oriented-(OO\)-Infrastructure) provide a solid
-foundation for organizing the code in large web applications -- applications
-often exceeding 50,000 lines of JavaScript -- and keeping that code
-maintainable.
+type system and object-oriented (OO) extensions provide a solid foundation for
+organizing the code in large web applications -- applications often exceeding
+50,000 lines of JavaScript -- and keeping that code maintainable.
 
 ##### Reflection, not Routing
 
