@@ -11,8 +11,8 @@ visit <http://www.technicalpursuit.com>.
 
 TIBET is organized around four key conceptual and functional elements:
 
-- [The Kernel](The-TIBET-Kernel.md) - A common API foundation across client and server.
-- [The Grid](wiki/The-TIBET-Grid.md) - A common event handling and distribution subsystem.
+- [The Kernel](wiki/The-TIBET-Kernel) - A common API foundation across client and server.
+- [The Grid](wiki/The-TIBET-Grid) - A common event handling and distribution subsystem.
 - [The Shell](http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Shell.md) - A Unix-inspired execution engine for web content.
 - [The Tags](http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Tag-Library.md) - A library of common UI and functional tags/macros.
 
