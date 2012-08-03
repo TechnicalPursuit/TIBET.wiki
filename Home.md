@@ -11,21 +11,28 @@ visit <http://www.technicalpursuit.com>.
 
 TIBET is organized around four key conceptual and functional elements:
 
-- [The Kernel](wiki/The-TIBET-Kernel) - A common API foundation across client and server.
-- [The Grid](wiki/The-TIBET-Grid) - A common event handling and distribution subsystem.
-- [The Shell](http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Shell.md) - A Unix-inspired execution engine for web content.
-- [The Tags](http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Tag-Library.md) - A library of common UI and functional tags/macros.
+- [The Kernel](wiki/The-TIBET-Kernel) - A common API foundation across client
+  and server.
+- [The Grid](wiki/The-TIBET-Grid) - A common event handling and distribution
+  subsystem.
+- [The Shell](wiki/The-TIBET-Shell) - A Unix-inspired execution engine for web
+  content.
+- [The Tags](wiki/The-TIBET-Tag-Library) - A library of common UI and functional
+  tags/macros.
 
 These four elements are leveraged in the execution contexts we support:
 
-- [The CLI](http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Command-Line-(CLI\).md) - TIBET's universal command line for client and server.
-- [The Server](http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Server.md) - A modularized, event-driven data access server.
-- [The Client](http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Client.md) - A zero-server, zero-reload-capable client platform.
-- [The IDE](http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Immersive-Development-Environment-(IDE\).md) - A fully immersive Smalltalk-inspired development environment.
+- [The CLI](wiki/The-TIBET-Command-Line-(CLI\)) - TIBET's universal command line
+  for client and server.
+- [The Server](wiki/The-TIBET-Server) - A modularized, event-driven data access
+  server.
+- [The Client](wiki/The-TIBET-Client) - A zero-server, zero-reload-capable
+  client platform.
+- [The IDE](wiki/The-TIBET-Immersive-Development-Environment-(IDE\)) - A fully
+  immersive Smalltalk-inspired development environment.
 
-The TIBET [Tag
-Store&trade;](http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Tag-Store.md)
-hosts community and Technical Pursuit extensions.
+The TIBET [Tag Store&trade;](wiki/The-TIBET-Tag-Store) hosts community and
+Technical Pursuit extensions.
 
 
 # The Benefits Of TIBET
@@ -50,16 +57,15 @@ TIBET's mission statement defines three key goals:
 For scalability TIBET leverages a modular client and server design which lets
 you organize your architecture to minimize load and maximize throughput. TIBET's
 client and server are fully decoupled, allowing you to build using your existing
-server and our client, your client and our server, or both the TIBET
-client and server in a unified, full-stack fashion.
+server and our client, your client and our server, or both the TIBET client and
+server in a unified, full-stack fashion.
 
 ##### Common API kernel
 
 To support flexible load balancing and a consistent development model TIBET
-provides a common
-[kernel](http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Kernel.md)
-which runs in both the client and server. A common API foundation on both client
-and server means you can relocate functionality with few, if any, code changes.
+provides a common [kernel](wiki/The-TIBET-Kernel) which runs in both the client
+and server. A common API foundation on both client and server means you can
+relocate functionality with few, if any, code changes.
 
 ##### Unified event grid
 
@@ -67,9 +73,8 @@ One of the key features of TIBET is how it creates and leverages events. Rather
 than routing requests like most frameworks TIBET converts requests into events.
 Convention-driven event handlers implicitly define your routes, improving
 maintenance. All events can be fired within a single context or across contexts.
-The resulting
-[grid](http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Grid.md) of
-event-aware nodes is extremely flexible, fault tolerant, and scalable.
+The resulting [grid](wiki/The-TIBET-Grid) of event-aware nodes is extremely
+flexible, fault tolerant, and scalable.
 
 <a id="maintainability" href="#"></a>
 ### Maintainability
@@ -79,9 +84,9 @@ event-aware nodes is extremely flexible, fault tolerant, and scalable.
 Writing applications in Javascript without support for keeping your code
 organized leads to apps that are hard to maintain. TIBET's Metaobject-powered
 type system and related [object-oriented (OO)
-foundation](http://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Object-Oriented-(OO\)-Infrastructure.md)
-provide a solid foundation for organizing the code in large web applications --
-applications often exceeding 50,000 lines of JavaScript -- and keeping that code
+foundation](wiki/TIBET-Object-Oriented-(OO\)-Infrastructure) provide a solid
+foundation for organizing the code in large web applications -- applications
+often exceeding 50,000 lines of JavaScript -- and keeping that code
 maintainable.
 
 ##### Reflection, not Routing
@@ -104,9 +109,8 @@ during rendering, page insertion/activation, and in response to runtime events.
 Tag methods, like event handlers, follow a strict naming convention which
 ensures your tags stay maintainable and shareable between any TIBET application.
 
-A [tag library](http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Tag-Library.md)
-for common UI and "action" elements is provided with TIBET. The TIBET [Tag
-Store&trade;](http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Tag-Store.md)
+A [tag library](wiki/The-TIBET-Tag-Library) for common UI and "action" elements
+is provided with TIBET. The TIBET [Tag Store&trade;](wiki/The-TIBET-Tag-Store)
 provides access to a clearinghouse of additional tag-based functionality.
 
 <a id="efficiency" href=""></a>
@@ -125,16 +129,17 @@ to restart either one. With TIBET you don't lose your context, data, or flow.
 
 ##### CLI / TIBET Shell
 
-To make it easy to interact with your application on either side of the wire
--- without the overhead of reload/restart -- TIBET offers a powerful [Command Line Interface (CLI)](http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Command-Line-(CLI\).md). The
-CLI, which runs on both the client and server (with minor UI differences),
-allows you to interface directly with TIBET's command execution engine, the
-[TIBET Shell](http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Shell.md). Via the
-CLI and Shell you can leverage all the power of TIBET interactively.
+To make it easy to interact with your application on either side of the wire --
+without the overhead of reload/restart -- TIBET offers a powerful [Command Line
+Interface (CLI)](wiki/The-TIBET-Command-Line-(CLI\)). The CLI, which runs on
+both the client and server (with minor UI differences), allows you to interface
+directly with TIBET's command execution engine, the [TIBET
+Shell](wiki/The-TIBET-Shell). Via the CLI and Shell you can leverage all the
+power of TIBET interactively.
 
 ##### Immersive Development Environment
 
-TIBET also offers a unique [_immersive_ development environment](http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Immersive-Development-Environment-(IDE\).md). 
+TIBET also offers a unique [_immersive_ development environment](wiki/The-TIBET-Immersive-Development-Environment-(IDE\)). 
 
 When you work on TIBET applications you're editing them while they run -- much
 like working with a wiki. Unlike a traditional wiki however, with our IDE you're
