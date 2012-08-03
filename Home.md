@@ -24,8 +24,8 @@ These four elements are leveraged in the execution contexts we support:
 - [The IDE](http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Immersive-Development-Environment-(IDE\).md) - A fully immersive Smalltalk-inspired development environment.
 
 The TIBET [Tag
-Store&trade;](http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Tag-Store.md).
-hosts community and Technical Pursuit extensions/addons.
+Store&trade;](http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Tag-Store.md)
+hosts community and Technical Pursuit extensions.
 
 
 # The Benefits Of TIBET
@@ -50,16 +50,16 @@ TIBET's mission statement defines three key goals:
 For scalability TIBET leverages a modular client and server design which lets
 you organize your architecture to minimize load and maximize throughput. TIBET's
 client and server are fully decoupled, allowing you to build using your existing
-server and our client, your existing client and our server, or both the TIBET
+server and our client, your client and our server, or both the TIBET
 client and server in a unified, full-stack fashion.
 
 ##### Common API kernel
 
-To support flexible load balancing and a consistent development model, TIBET
+To support flexible load balancing and a consistent development model TIBET
 provides a common
-[kernel](http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Kernel.md) which runs in
-both the client and server. A common API foundation on both client and server
-means you can relocate functionality with few, if any, code changes.
+[kernel](http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Kernel.md)
+which runs in both the client and server. A common API foundation on both client
+and server means you can relocate functionality with few, if any, code changes.
 
 ##### Unified event grid
 
@@ -79,9 +79,8 @@ Writing applications in Javascript without support for keeping your code
 organized leads to apps that are hard to maintain. TIBET's Metaobject-powered
 type system and related [object-oriented (OO)
 foundation](http://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Object-Oriented-(OO\)-Infrastructure.md)
-provide a solid
-foundation for organizing the code in large web applications -- applications
-often exceeding 50,000 lines of JavaScript -- and keeping that code
+provide a solid foundation for organizing the code in large web applications --
+applications often exceeding 50,000 lines of JavaScript -- and keeping that code
 maintainable.
 
 ##### Reflection, not Routing
