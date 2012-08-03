@@ -66,8 +66,8 @@ and server means you can relocate functionality with few, if any, code changes.
 One of the key features of TIBET is how it creates and leverages events. Rather
 than routing requests like most frameworks TIBET converts requests into events.
 Convention-driven event handlers implicitly define your routes, improving
-maintenance. All events can be fired within a single context, across server
-nodes, or between client and server. The resulting
+maintenance. All events can be fired within a single context or across contexts.
+The resulting
 [grid](http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Grid.md) of
 event-aware nodes is extremely flexible, fault tolerant, and scalable.
 
