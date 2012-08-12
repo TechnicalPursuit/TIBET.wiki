@@ -7,6 +7,7 @@ changes!
 If you're looking for documentation for specific versions of TIBET you should
 visit <http://www.technicalpursuit.com>.
 
+
 # The Elements Of TIBET
 
 TIBET is organized around four key conceptual and functional elements:
@@ -69,23 +70,23 @@ relocate functionality with few, if any, code changes.
 
 ##### Unified event grid
 
-One of the key features of TIBET is how it creates and leverages events. Rather
-than routing requests like most frameworks TIBET converts requests into events.
-Convention-driven event handlers implicitly define your routes, improving
-maintenance. All events can be fired within a single context or across contexts.
-The resulting [grid](wiki/The-TIBET-Grid) of event-aware nodes is extremely
-flexible, fault tolerant, and scalable.
+One of the key features of TIBET is how it leverages events. Rather than routing
+requests like most frameworks TIBET converts both client and server requests
+into events. Convention-driven event handlers implicitly define your routes,
+improving maintenance. All events can be fired within a single context or across
+contexts. The resulting [grid](wiki/The-TIBET-Grid) of event-aware nodes is
+extremely flexible, fault tolerant, and scalable.
 
 <a id="maintainability" href="#"></a>
 ### Maintainability
 
 ##### Powerful Metaobject OO
 
-Writing applications in Javascript without support for keeping your code
+Writing large applications in Javascript without support for keeping your code
 organized leads to apps that are hard to maintain. TIBET's Metaobject-powered
 type system and object-oriented (OO) extensions provide a solid foundation for
-organizing the code in large web applications -- applications often exceeding
-50,000 lines of JavaScript -- and keeping that code maintainable.
+organizing the code in large web applications -- applications exceeding 50,000
+lines of JavaScript -- and keeping that code maintainable.
 
 ##### Reflection, not Routing
 
@@ -99,7 +100,7 @@ where a particular event handler or event subscription might be.
 
 ##### Tags <=> Types 
 
-In TIBET tags are smart macros rather than dumb markup.
+In TIBET tags are smart macros, not dumb markup.
 
 As TIBET loads your page it actually runs it like a script. Each tag is mapped
 to a matching Type, a Type whose methods define each tag's unique behavior
@@ -145,8 +146,15 @@ developing with the full power of TIBET's Shell, tags, types, and reflection
 capabilities at your disposal.
 
 The TIBET IDE isn't a text editor ported to the browser and labeled "IDE" --
-it's an immersive, interactive, reimagining of a Smalltalk-like development
-workflow for JavaScript and the web.
+it's an immersive, interactive, reimagining of a Smalltalk-like workflow for
+JavaScript and the web.
+
+# Development Roadmap
+
+The TIBET 5.0 [development roadmap](wiki/The-TIBET-Development-Roadmap)
+outlines our development plan and key platform milestones. 
+
+A separate ["MVP" document](wiki/The-TIBET-Minimum-Viable-Product \(MVP))
+defines the work underway to produce a minimum viable product offering.
 
 ### Welcome to TIBET!
-
