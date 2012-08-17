@@ -10,6 +10,24 @@ Depending on your application requirements you can also include one or more tag
 sets from the TIBET [Tag Library](wiki/The-TIBET-Tag-Library), although tag
 libraries are often loaded dynamically rather than as part of the core Client.
 
+
+    + --------------------------------------- +
+    |             Client Tag Set              |
+    + --------------------------------------- +
+             ||                      ||
+    + --------------- +     + --------------- +
+    |   TIBET Shell   |=====|    UI Kernel    |
+    + --------------- +     + --------------- +
+             ||        \\            ||
+             ||         \\  + --------------- +
+             ||          \==|   C/S Kernel    |
+             ||             + --------------- +
+             ||                      ||
+    + --------------------------------------- +
+    |               MicroKernel               |
+    + --------------------------------------- +
+
+
 The Client's packaging approach is uniquely optimized for large, "transactional"
 applications -- applications a user will typically start early in their day and
 keep running. TIBET's loader, part of the MicroKernel, is also optimized around
