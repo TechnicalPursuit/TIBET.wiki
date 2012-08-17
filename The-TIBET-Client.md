@@ -26,7 +26,10 @@ libraries are often loaded dynamically rather than as part of the core Client.
     + --------------------------------------- +
     |               MicroKernel               |
     + --------------------------------------- +
-
+             ||                      ||
+    + --------------------------------------- +
+    |              Browser "JSVM"             |
+    + --------------------------------------- +
 
 The Client's packaging approach is uniquely optimized for large, "transactional"
 applications -- applications a user will typically start early in their day and

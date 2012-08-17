@@ -31,7 +31,10 @@ the Server with all the core functionality it requires.
     + --------------------------------------- +
     |                 hook.io                 |
     + --------------------------------------- +
-
+                         ||
+    + --------------------------------------- +
+    |                 node.js                 |
+    + --------------------------------------- +
 
 The Server leverages the TEG, which is an integral part of the Client/Server
 Kernel, to manage all event and request processing. As such, a vanilla TIBET

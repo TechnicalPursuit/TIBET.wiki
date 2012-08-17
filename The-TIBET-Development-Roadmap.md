@@ -35,5 +35,5 @@ the requirements of version 5.0.
 
 # Milestones
 
-TBD
-
+See the GitHub issues/milestones list for specific milestones and their related
+tracking issues.
