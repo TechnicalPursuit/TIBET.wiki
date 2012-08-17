@@ -14,7 +14,25 @@ Server. This foundation, which is inherently event-based, is what allows the
 From a component perspective, the TIBET Server loads the TIBET MicroKernel, the
 TIBET Client/Server Kernel, and the TIBET Shell. These three components provide
 the Server with all the core functionality it requires.
- 
+
+
+    + --------------------------------------- +
+    |             Server Tag Set              |
+    + --------------------------------------- +
+             ||                      ||
+    + --------------- +     + --------------- +
+    |   TIBET Shell   |=====|    C/S Kernel   |
+    + --------------- +     + --------------- +
+             ||                      ||
+    + --------------------------------------- +
+    |               MicroKernel               |
+    + --------------------------------------- +
+                         ||
+    + --------------------------------------- +
+    |                 hook.io                 |
+    + --------------------------------------- +
+
+
 The Server leverages the TEG, which is an integral part of the Client/Server
 Kernel, to manage all event and request processing. As such, a vanilla TIBET
 Server is a very simple engine.
