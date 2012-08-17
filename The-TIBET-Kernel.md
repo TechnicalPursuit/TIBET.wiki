@@ -3,7 +3,7 @@
 The components of TIBET all share a common foundation -- the TIBET Kernel.
 
 The kernel provides a comprehensive set of language and library extensions all
-TIBET developers can count on, all done in "100% pure JavaScript".
+TIBET developers can count on, all written in "100% pure JavaScript".
 
 While we often refer to the kernel as if it were a single piece of code the
 reality is that the kernel is composed of multiple layers:
@@ -12,8 +12,8 @@ reality is that the kernel is composed of multiple layers:
   interfaces.
 - [The CS Kernel](#cskernel) - Core "language extension" APIs for client and
   server.
-- [The UI Kernel](uikernel) - Core Types and templates for web-based
-  interface work. 
+- [The UI Kernel](uikernel) - Core user interface primitives, types, templates,
+  and styles.
 
 <a id="microkernel" href="#"></a>
 ### TIBET MicroKernel (TMK)
@@ -24,7 +24,7 @@ access to consistent environment and feature sniffing, option/argument parsing,
 configuration/flag management, low-level logging and error-handling, low-level
 event-handling, high-performance resource loading and other core services.
 
-A layered look at the TMK's key components is provided below:
+A layered look at the TMK's components is provided below:
 
     + --------------- +   - simple console object API normalization. See
     |     Console     |   http://github.com/cowboy/javascript-debug.
@@ -42,11 +42,11 @@ A layered look at the TMK's key components is provided below:
     |    Primitives   |   - Primitives depend on sniffed capabilities.
     + --------------- +   Implemented via TP.addPrimitive() etc.
 
-    + --------------- +   Key API extensions to the "Big 8" JavaScript
+    + --------------- +   API extensions to the "Big 8" JavaScript
     |     CoreAPI     |   types, particularly array, hash, and string.
     + --------------- +   - See backbone.js, underscore.js, et. al.
 
-    + --------------- +   Base IO for reading config based on argv.
+    + --------------- +   Base IO for reading config based on TP.argv.
     |     CoreIO      |   - file, http(s), socket, localdb, cookie are
     + --------------- +   possible sources.
 
@@ -66,6 +66,10 @@ A layered look at the TMK's key components is provided below:
     |     Logger      |   - See Mocha's options for a nice variety.
     + --------------- +   - logging made "sexy", based on config data.
 
+    + --------------- +   Low-level event hooks/signaling and promises.
+    |    CoreEvents   |   Potentially superceded in TCK, try to avoid that.
+    + --------------- +   - see https://github.com/kriszyp/node-promise.git
+
     + --------------- +   IO routines to round out IO isolation layer.
     |     MoreIO      |   - Additional IO primitives for shell.
     + --------------- +   - See ncurses etc. for possible cmdline.
@@ -83,16 +87,16 @@ code, the TMK is always deployed as a single minified, compressed block of code.
 The TIBET CS (Client/Server) Kernel or TCK is a common kernel layer which builds
 upon the TMK's low-level services.
 
-The CS Kernel's primary role is to provide key language extensions, particularly
+The CS Kernel's primary role is to provide language extensions, particularly
 those which support building applications of significant size using JavaScript. 
 
-Our experience tells us JavaScript has key weaknesses with respect to large
-application development, weaknesses which fall into a few key areas: 
+Our experience tells us JavaScript has weaknesses with respect to large
+application development, weaknesses which fall into a few areas: 
 
 - Inadequate support for object-oriented programming paradigms. 
 - Inconsistent support for event-driven programming paradigms.
-- All-or-nothing model for error handling (so most devs choose "nothing").
-- Missing core types for URL and other key web concepts/constructs.
+- All-or-nothing model for error handling (many devs choose "nothing").
+- Missing core types for URL and other web concepts/constructs.
 
 With respect to OO, while it's true that JavaScript's functional programming
 support is extremely powerful, a common failing of many frameworks is they
@@ -118,16 +122,16 @@ TIBET addresses these oversights with layered components within the CS kernel:
     + --------------- +   and exceptional reflection support.
 
     + --------------- +   A unified event-handling framework and a core set
-    | Signaling/Event |   of types related to signaling in all forms.
-    + --------------- +
+    | Signaling/Event |   of types related to signaling in all forms. Should
+    + --------------- +   build constructively on CoreEvent, not replace it.
 
     + --------------- +   Recoverable error/exception handling framework.
     | Exception/Error |   A signal-based exception subsystem which avoids
-    + --------------- +   pure try/catch and unifies with core logging.
+    + --------------- +   pure try/catch and unifies with TMK logging.
 
     + --------------- +   Expanded collection and data structure support
     | Data Structures |   including state-change signaling and more.
-    + --------------- +
+    + --------------- +   
 
     + --------------- +   Unified support for running both synchronous and 
     |   Job Control   |   asynchronous "jobs" which might include using 
@@ -142,8 +146,8 @@ TIBET addresses these oversights with layered components within the CS kernel:
     + --------------- +   with the core objects of the web.
 
     + --------------- +   Service/Request/Response management and core types.
-    | Workflow Types  |   This layer unifies how TIBET manages both sync and
-    + --------------- +   async processing.
+    | Workflow Types  |   This layer unifies how TIBET interacts with external
+    + --------------- +   services regardless of sync/async concerns.
 
     + --------------- +   Localization and internationalization APIs.
     |  Localize/i18n  |   Includes language and device abstractions such
@@ -165,8 +169,8 @@ elements, each of which is focused on unifying how you interact with the user.
     + --------------- +
 
     + --------------- +   Routines and classes for handing CSS files as well
-    |     CSS API     |   as runtime CSS manipulation and reflection.
-    + --------------- +
+    |     CSS API     |   as runtime CSS manipulation and reflection. Note that
+    + --------------- +   templated CSS such as LESS can also be server-based.
 
     + --------------- +   DOM support, specifically UI-hosted DOM operations. 
     |    DHTML API    |   This differs from XML support where the document

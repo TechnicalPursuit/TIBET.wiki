@@ -52,7 +52,7 @@ environment. The TMK helps maximize such platform independence.
 The following example shows running the TSH as a command-line executable,
 providing it with an input file named some\_script\_file.tsh:
  
-$ tsh some\_script\_file.tsh  # === to $ node tsh.js some\_script\_file.tsh
+    $ tsh some\_script\_file.tsh  # === to $ node tsh.js some\_script\_file.tsh
   
 When executing at the command line in this form the TSH can check for a .xml
 file of the same name. If found, that's the "compiled" form, a form with all
@@ -61,8 +61,8 @@ sugaring/expansion already completed, making the operation more efficient.
 When using the TSH from within a TIBET application you create an instance and
 invoke it on raw input or an input source using the following syntax:
 
-var tsh = TP.require('tsh');
-var result = tsh.run(input);
+    var tsh = TP.require('tsh');
+    var result = tsh.run(input);
 
 TSH syntax and operation includes support for Unix-style pipes and redirections
 where the sources and sinks can be URLs or JavaScript objects. The example below
@@ -70,7 +70,7 @@ shows the execution of a TSH pipe on the command line. When run from the command
 line in this fashion the command may need to be quoted and/or escaped to get it
 past your native shell's parsing process:
 
-  $ tsh 'http://www.google.com?q=football | /Raiders/ | ... > file://...'
+    $ tsh 'http://www.google.com?q=football | /Raiders/ | ... > file://...'
 
 By running the TSH on page content each page is transformed from dry markup into
 a living "script file" which can perform operations far more complex that most
@@ -254,16 +254,18 @@ history entries.
 
 Specific pipe syntax processed by this command includes:
 
-a .| b (pipe stdout) a .& b (pipe stderr) a .|& b (pipe stdout and stderr)
+    a .| b (pipe stdout)
+    a .& b (pipe stderr)
+    a .|& b (pipe stdout and stderr)
 
-a .|| b (conditional pipe [if lvalue fails]) a .&& b (conditional pipe [if
-lvalue succeeds])
+    a .|| b (conditional pipe [if lvalue fails])
+    a .&& b (conditional pipe [if lvalue succeeds])
 
 For the non-conditional pipe operators you can add a trailing \* (splat)
 operation to tell the pipe that you want to iterate across a collection rather
 than pass the collection as the input value. An example might be:
 
-a.|\* b (pipe stdout and iterate over it)
+    a.|\* b (pipe stdout and iterate over it)
 
 In addition to the splatting syntax which drives iteration by those
 commands/tags which support it there is a sugar for 'query' which
@@ -272,8 +274,8 @@ extended conditionals. When using this syntax place the ? directly
 after the standard pipe symbol and before any trailing \* (splat)
 operator:
 
-a .|? b (pipe stdout and query it via b) a .|?\* b (pipe stdout and
-query each item via b)
+    a .|? b (pipe stdout and query it via b)
+    a .|?\* b (pipe stdout and query each item via b)
 
 Redirects define values for stdin, stdout, and/or stderr relative to
 a command. As such they define simple pipes where there is an implied
@@ -282,16 +284,18 @@ URI). The object side of the redirect does not have history or alias
 expansion, it is mapped to a parameter which can subsequently undergo
 variable, uri, and substitution processing at runtime.
 
-a .< b (redirect stdin w/getContent) a .&lt;! b (redirect stdin
-w/getContent and refresh true)
+    a .< b (redirect stdin w/getContent)
+    a .&lt;! b (redirect stdin w/getContent and refresh true)
 
-a .&lt;&lt; (here document...read block as input)
+    a .&lt;&lt; (here document...read block as input)
 
-a .> b (redirect stdout w/setContent) a .&> b (redirect stderr
-w/setContent) a .>& b (redirect stdout and stderr w/setContent)
+    a .> b (redirect stdout w/setContent)
+    a .&> b (redirect stderr w/setContent)
+    a .>& b (redirect stdout and stderr w/setContent)
 
-a .>> b (redirect stdout w/addContent) a .&>> b (redirect stderr
-w/addContent) a .>>& b (redirect stdout and stderr w/addContent)
+    a .>> b (redirect stdout w/addContent)
+    a .&>> b (redirect stderr w/addContent)
+    a .>>& b (redirect stdout and stderr w/addContent)
 
 For redirects you can also add a trailing ! (commit) symbol which
 tells TIBET that you want the data to be flushed from the local
@@ -299,28 +303,36 @@ in-browser cache to the file system or remote server. In other cases
 the data simply updates the TP.core.URI content but doesn't send it
 to the server. For example:
 
-a .>! b (redirect stdout and 'commit')
+    a .>! b (redirect stdout and 'commit')
 
 Tag (action) input lines (foo:bar, :bar, etc) are updated to their
 XML equivalents, removing simple sugaring for XML.
 
-:clear <tsh:clear/>
+    :clear <tsh:clear/>
 
 // attribute parameters (named parameters) :source ref=blah
-<tsh:source ref="blah"/>
+    
+    <tsh:source ref="blah"/>
 
-// 'switch' parameters :lint -full <tsh:lint full="true"/>
+// 'switch' parameters :lint -full
 
-// 'identity' parameters html:checkbox --checked <html:checkbox
-checked="checked"/>
+    <tsh:lint full="true"/>
 
-// positional parameters :lint a b c <tsh:lint argv="a b c"/>
+// 'identity' parameters html:checkbox --checked
+
+    <html:checkbox checked="checked"/>
+
+// positional parameters :lint a b c
+
+    <tsh:lint argv="a b c"/>
 
 All other lines (without pipe, redirect, or other split or tag
 sugaring) are wrapped as simple command tags with text contained in
 CDATA blocks.
 
-1+2 (simple command) <tsh:cmd><![CDATA[1+2]]></tsh:cmd>
+    1+2 (simple command)
+
+    <tsh:cmd><![CDATA[1+2]]></tsh:cmd>
 
 Multiple commands and input can be mixed using semicolons as
 statement terminators. Pipe and redirect symbols also act as

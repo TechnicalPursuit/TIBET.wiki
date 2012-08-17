@@ -154,7 +154,7 @@ JavaScript and the web.
 The TIBET 5.0 [development roadmap](wiki/The-TIBET-Development-Roadmap)
 outlines our development plan and key platform milestones. 
 
-A separate ["MVP" document](wiki/The-TIBET-Minimum-Viable-Product \(MVP))
+A separate ["MVP" document](wiki/The-TIBET-Minimum-Viable-Product (MVP\))
 defines the work underway to produce a minimum viable product offering.
 
 ### Welcome to TIBET!

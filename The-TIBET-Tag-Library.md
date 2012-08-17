@@ -23,7 +23,9 @@ type is used as the default controller type for the rendered UI elements.
 
 A simple example of a UI tag would be a hello tag:
 
+<pre>
     <example:hello/>        => <h1>hello world</h1>
+</pre>
 
 To implement this tag fully we'd use the following code:
 
@@ -31,7 +33,7 @@ To implement this tag fully we'd use the following code:
 'example:'.addSubtype('hello');
 
 'example:hello'.addTypeMethod('transform', function(node) {
-    return '<h1 t:tag="example:hello">hello world</h1>';
+    return '\<h1 t:tag="example:hello">hello world</h1>';
 });
 </pre>
 
@@ -96,7 +98,9 @@ often implement a 'run' method which is invoked any time the tag is activated.
 
 A simple example of an action tag might be:
 
-    <example:alert text="Hello!"/>
+<pre>
+<example:alert text="Hello!"/>
+</pre>
 
 To implement this tag fully we'd use the following code:
 
