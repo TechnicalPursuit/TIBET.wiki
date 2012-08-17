@@ -23,19 +23,15 @@ type is used as the default controller type for the rendered UI elements.
 
 A simple example of a UI tag would be a hello tag:
 
-<pre>
     <example:hello/>        => <h1>hello world</h1>
-</pre>
 
 To implement this tag fully we'd use the following code:
 
-<pre>
-'example:'.addSubtype('hello');
+    'example:'.addSubtype('hello');
 
-'example:hello'.addTypeMethod('transform', function(node) {
-    return '\<h1 t:tag="example:hello">hello world</h1>';
-});
-</pre>
+    'example:hello'.addTypeMethod('transform', function(node) {
+        return '\<h1 t:tag="example:hello">hello world</h1>';
+    });
 
 Note that in our code sample we keep the original tag name as an attribute
 (t:tag) which tells us this H1 tag originated as an example:hello tag. This
@@ -44,11 +40,9 @@ Note that in our code sample we keep the original tag name as an attribute
 Let's say we want our hello tag to respond to click events with an alert(). We
 can implement the handler easily by following TIBET's naming convention:
 
-<pre>
-'example:hello'.addTypeMethod('onClick', function(node) {
-    alert('Hello!');
+    'example:hello'.addTypeMethod('onClick', function(node) {
+        alert('Hello!');
 });
-</pre>
 
 Now we have an example:hello tag we can use in any page, in any application. If
 we decide we need to alter the functionality of our tag we change it in one
