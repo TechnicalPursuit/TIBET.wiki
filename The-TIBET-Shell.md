@@ -93,30 +93,38 @@ The following characters are not part of the JS operator set, meaning they are
 never valid in unquoted portions of JS source. That being the case we've used
 them as somewhat primary tokens.
 
-@ &commat; Load/execute TSH script file. This is analoguous to the Oracle
-command line's use of @ as a way of loading a SQL file and running it. In our
-case however the file must be a valid file containing...more TSH :).
+    @ &commat;
 
-\ &bsol; Escape character. Used to escape the first command character
-from shell processing so you can enter lines starting with @ or symbols which
-might otherwise cause command processing to occur. The result is therefore the
-same as sending the command line without the leading backslash directly to the
-current responder. Anywhere else on the command line this symbol is handled by
-the responder itself as an escape of the character which follows.
+Load/execute TSH script file. This is analoguous to the Oracle command line's
+use of @ as a way of loading a SQL file and running it. In our case however the
+file must be a valid file containing...more TSH :).
 
-` &grave; Command substitution. If a command line includes unquoted backticks
-the contents are extracted, processed, and the results are spliced back into the
-original command before execution. This is similar to tcsh but is only performed
-when the input is coming from an interactive user. 
+    \ &bsol;
+
+Escape character. Used to escape the first command character from shell
+processing so you can enter lines starting with @ or symbols which might
+otherwise cause command processing to occur. The result is therefore the same as
+sending the command line without the leading backslash directly to the current
+responder. Anywhere else on the command line this symbol is handled by the
+responder itself as an escape of the character which follows.
+
+    ` &grave;
+
+Command substitution. If a command line includes unquoted backticks the contents
+are extracted, processed, and the results are spliced back into the original
+command before execution. This is similar to tcsh but is only performed when the
+input is coming from an interactive user. 
 
 NOTE: There is discussion of using this character in future versions of the
 JavaScript language so it's use is tentatively deprecated :(. [I really wish
 they'd stick to the promises made in earlier versions of the spec regarding
 keywords, reserved words, and character usage instead of breaking things.]
 
-\# &num; Fragment/barename prefix. We use a leading # in standard URI fragment
-fashion allowing easy reference to elements within the current target document.
-A pipe to one of these operators is very common.
+    \# &num;
+
+Fragment/barename prefix. We use a leading # in standard URI fragment fashion
+allowing easy reference to elements within the current target document. A pipe
+to one of these operators is very common.
 
 ##### Unary Characters
 
@@ -126,18 +134,24 @@ usage. We use them when they fit a pattern that wouldn't be found in valid JS or
 in cases where they might be legal but are used so infrequently that we require
 a leading \ to get the default JS operation.
 
-! &excl; History prefix, 'imperative' suffix. Equivalent to tcsh's normal
-history prefixing, so !23 means event 23. Since ! (not) is legal JS but not
-typical outside of assignment or testing we require an escape to say something
-like \!varname.
+    ! &excl;
 
-~ &tilde; Path prefix. This is TIBET's "virtual URI" prefix by default; an
-escape must be used to have a line start with a one's complement JS operation.
+History prefix, 'imperative' suffix. Equivalent to tcsh's normal history
+prefixing, so !23 means event 23. Since ! (not) is legal JS but not typical
+outside of assignment or testing we require an escape to say something like
+\!varname.
 
-. &period; Path prefix, operator prefix. Used to delimit operators by placing a
-period before the corresponding tcsh construct. For example, .| is a pipe in
-TSH. Also used in path constructs since ../ and ./ aren't valid JS when found
-outside of a quoted string.
+    ~ &tilde;
+
+Path prefix. This is TIBET's "virtual URI" prefix by default; an escape must be
+used to have a line start with a one's complement JS operation.
+
+    . &period;
+
+Path prefix, operator prefix. Used to delimit operators by placing a period
+before the corresponding tcsh construct. For example, .| is a pipe in TSH. Also
+used in path constructs since ../ and ./ aren't valid JS when found outside of a
+quoted string.
 
 ##### Binary/Trinary Characters
 
@@ -145,98 +159,122 @@ The following characters are valid operators, but are binary or trinary in
 nature so they are potentially useful when used as a leading or trailing
 character since that wouldn't be valid JS.
 
-/ &sol; Used in conjunction with ~ and . for paths. Also used as prefix for
-shell flags such as /tsh.log_execute etc.
+    / &sol;
 
-= &equals; Used at the start of a pipe segment as sugar for the tsh:where tag,
-which serves as a filter on content.
+Used in conjunction with ~ and . for paths. Also used as prefix for shell flags
+such as /tsh.log\_execute etc.
 
-& &amp; When prefixed (.&) this operator will pipe stderr rather than stdout.
-Also used in certain combinations to signify that error data is flowing.
-Reserved as a suffix for fork().
+    = &equals;
 
-% &percnt; Job access. When used alone this lists the current TP.core.Job
-instances which are running. By listing them you can then kill off pending/pesky
-ones. When used as a unary prefix to a number that job is listed.
+Used at the start of a pipe segment as sugar for the tsh:where tag, which serves
+as a filter on content.
 
-^ &circ; Used at start of line to perform simple regex replacements on prior
-command line input. Similar to tcsh, but we also process trailing flags so
-^foo^bar^g is a global replace and ^foo^bar^i is case-insensitive.
+    & &amp;
 
-? &quest; Used at the start of a line to ask for help on what follows. so ?alias
-will display help on the alias command. When added to a pipe symbol this
-signifies "filter" rather than "transform" as an operation. 
+When prefixed (.&) this operator will pipe stderr rather than stdout. Also used
+in certain combinations to signify that error data is flowing. Reserved as a
+suffix for fork().
 
-Reserved for URI expansion.
+    % &percnt;
 
-$ $dollar; ${var} is used to specify that var should be looked up in the shell's
-list of variables. Shell variables are set using :set var and can be viewed by
-entering :set with no variable name. :unset removes them.
+Job access. When used alone this lists the current TP.core.Job instances which
+are running. By listing them you can then kill off pending/pesky ones. When used
+as a unary prefix to a number that job is listed.
+
+    ^ &circ;
+
+Used at start of line to perform simple regex replacements on prior command line
+input. Similar to tcsh, but we also process trailing flags so ^foo^bar^g is a
+global replace and ^foo^bar^i is case-insensitive.
+
+    ? &quest;
+
+Used at the start of a line to ask for help on what follows. so ?alias will
+display help on the alias command. When added to a pipe symbol this signifies
+"filter" rather than "transform" as an operation. Reserved for URI expansion in
+all other cases. 
+
+    $ $dollar;
+
+${var} is used to specify that var should be looked up in the shell's list of
+variables. Shell variables are set using :set var and can be viewed by entering
+:set with no variable name. :unset removes them.
 
 Note that unlike standard shells you must use the bracketed notation since $ is
 valid JS as part of an identifier, but it can only be followed by a-z, A-Z, 0-9,
 and underscore in that form.
 
-< or << Input redirection and "here document" input. We modify this with a
+    < or <<
+
+Input redirection and "here document" input. We modify this with a leading '.'
+to keep parsing simpler between TSH and native JS.
+
+    > or >>
+
+Output redirection, with and without append semantics. We modify this > with a
 leading '.' to keep parsing simpler between TSH and native JS.
 
-> or >> Output redirection, with and without append semantics. We modify this
-> with a leading '.' to keep parsing simpler between TSH and native JS.
+    | Standard pipe.
 
-| Standard pipe. Output from command preceding is piped to second command. We
-modify this with a leading '.' to keep parsing simpler between TSH and native
-JS.
+Output from command preceding is piped to second command. We modify this with a
+leading '.' to keep parsing simpler between TSH and native JS.
 
-|| or && Conditional execution combinators. We modify this with a leading '.' to
-keep parsing simpler between TSH and native JS.
+    || or &&
 
-* &ast; Also reserved for URI expansion.
+Conditional execution combinators. We modify this with a leading '.' to keep
+parsing simpler between TSH and native JS.
 
-: &colon; Namespace qualifier. When a command is entered it is always checked
-for a : to determine whether a command is being entered or native JS. If the
-first word in a statement has a colon (:) then that word is taken as the
-tag/command name and that tag is looked up and provided with the attribute
-(parameter) values from the statement. A leading : simply defaults to the
-current namespace which can be set via the TSH's command line. This is typically
-the namespace of the current shell.
+    * &ast;
+
+Reserved for URI expansion.
+
+    : &colon;
+
+Namespace qualifier. When a command is entered it is always checked for a : to
+determine whether a command is being entered or native JS. If the first word in
+a statement has a colon (:) then that word is taken as the tag/command name and
+that tag is looked up and provided with the attribute (parameter) values from
+the statement. A leading : simply defaults to the current namespace which can be
+set via the TSH's command line. This is typically the namespace of the current
+shell.
 
 Word modifier if used in a history or variable substitution as in #3:2 which
 would refer to the third word in event #3.
 
 ### TSH Operators
 
-'.|', '.&', '.|&',          //  pipe w/wo stderr
-'.|*', '.&*', '.|&*',       //  pipe w/wo stderr (iterate/splat)
-'.|?', '.&?', '.|&?',       //  pipe w/wo stderr
-                            //  (filter follows)
-'.|?*', '.&?*', '.|&?*',    //  pipe w/wo stderr
-                            //  (splatted filter)
+    '.|', '.&', '.|&',          //  pipe w/wo stderr
+    '.|*', '.&*', '.|&*',       //  pipe w/wo stderr (iterate/splat)
+    '.|?', '.&?', '.|&?',       //  pipe w/wo stderr
+                                //  (filter follows)
+    '.|?*', '.&?*', '.|&?*',    //  pipe w/wo stderr
+                                //  (splatted filter)
 
-'.||', '.&&',               //  conditional pipes
+    '.||', '.&&',               //  conditional pipes
 
-'.>', '.&>', '.>&',         //  output w/wo stderr
-'.>!', '.&>!', '.>&!',      //  output w/wo stderr (save)
-'.>>', '.&>>', '.>>&',      //  output and append w/wo stderr
-'.>>!', '.&>>!', '.>>&!',   //  output and append w/wo stderr
-                            //  (save)
+    '.>', '.&>', '.>&',         //  output w/wo stderr
+    '.>!', '.&>!', '.>&!',      //  output w/wo stderr (save)
+    '.>>', '.&>>', '.>>&',      //  output and append w/wo stderr
+    '.>>!', '.&>>!', '.>>&!',   //  output and append w/wo stderr
+                                //  (save)
 
-'.<',                       //  input redirection
-'.<!',                      //  input redirection with refresh
-                            //  true
+    '.<',                       //  input redirection
+    '.<!',                      //  input redirection with refresh
+                                //  true
 
-'.<<',                      //  'here document'
+    '.<<',                      //  'here document'
 
-'.;',                       //  pipe segment terminator
+    '.;',                       //  pipe segment terminator
 
-'.((', '.))',               //  nested tsh:script with own
-                            //  request
-'.{{', '.}}',               //  nested tsh:script with shared
-                            //  request
-'.[[', '.]]',               //  CDATA content sugar
+    '.((', '.))',               //  nested tsh:script with own
+                                //  request
+    '.{{', '.}}',               //  nested tsh:script with shared
+                                //  request
+    '.[[', '.]]',               //  CDATA content sugar
 
-'<?', '?>',                 //  XML processing instruction
-'<![', ']]>',               //  XML CDATA open and close
-'</', '/>'                  //  XML tag close operators
+    '<?', '?>',                 //  XML processing instruction
+    '<![', ']]>',               //  XML CDATA open and close
+    '</', '/>'                  //  XML tag close operators
 
 
 ### TSH Sugars
