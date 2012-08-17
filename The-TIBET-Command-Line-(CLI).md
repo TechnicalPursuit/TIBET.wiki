@@ -23,6 +23,18 @@ waits for your input.
 As with all TSH processing, input to the CLI's TSH instance is mapped to tags
 which are then executed. So the tibet script's command set is a tag set. 
 
+    + --------------------------------------- +
+    |             Server Tag Set              |
+    + --------------------------------------- +
+             ||                      ||
+    + --------------- +     + --------------- +
+    |   TIBET Shell   |=====|    C/S Kernel   |
+    + --------------- +     + --------------- +
+             ||                      ||
+    + --------------------------------------- +
+    |               MicroKernel               |
+    + --------------------------------------- +
+
 On the server side the CLI's command set is focused on three activities: 
 
 - application development
@@ -118,6 +130,18 @@ The CLI in the client doesn't operate any differently, it just has a few
 different command options available to it since it's focused on browser
 development. As a result commands for running interactive JavaScript, or
 rendering interactive HTML snippets, are a larger part of the tag set.
+
+    + --------------------------------------- +
+    |             Client Tag Set              |
+    + --------------------------------------- +
+             ||                      ||
+    + --------------- +     + --------------- +
+    |   TIBET Shell   |=====|    C/S Kernel   |
+    + --------------- +     + --------------- +
+             ||                      ||
+    + --------------------------------------- +
+    |               MicroKernel               |
+    + --------------------------------------- +
 
 For a sense of the kinds of tags available to the CLI in both client and server
 take a look at the [TIBET Tag Library](The-TIBET-Tag-Library) wiki page.
