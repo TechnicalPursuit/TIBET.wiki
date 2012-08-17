@@ -120,4 +120,5 @@ development. As a result commands for running interactive JavaScript, or
 rendering interactive HTML snippets, are a larger part of the tag set.
 
 For a sense of the kinds of tags available to the CLI in both client and server
-take a look at the [TIBET Tag Library](wiki/The-TIBET-Tag-Library) wiki page.
+take a look at the [TIBET Tag Library](The-TIBET-Tag-Library) wiki page.
+
