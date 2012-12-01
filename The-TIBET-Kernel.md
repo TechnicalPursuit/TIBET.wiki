@@ -6,7 +6,7 @@ The kernel provides a comprehensive set of language and library extensions all
 TIBET developers can count on, all written in "100% pure JavaScript".
 
 While we often refer to the kernel as if it were a single piece of code the
-reality is that the kernel is composed of multiple layers:
+reality is that the kernel is composed of multiple layers and components:
 
 - [The MicroKernel](#microkernel) - Core "container abstraction" primitives and
   interfaces.
@@ -27,8 +27,8 @@ event-handling, high-performance resource loading and other core services.
 A layered look at the TMK's components is provided below:
 
     + --------------- +   - simple console object API normalization. See
-    |     Console     |   http://github.com/cowboy/javascript-debug.
-    + --------------- +   
+    |     Console     |   http://github.com/cowboy/javascript-debug. This
+    + --------------- +   provides baseline logging output hooks.
 
     + --------------- +   Consistent stacktrace capture logic. See
     |     Stacker     |   - http://github.com/eriwen/javascript-stacktrace
@@ -46,13 +46,13 @@ A layered look at the TMK's components is provided below:
     |     CoreAPI     |   types, particularly array, hash, and string.
     + --------------- +   - See backbone.js, underscore.js, et. al.
 
-    + --------------- +   Base IO for reading config based on TP.argv.
-    |     CoreIO      |   - file, http(s), socket, localdb, cookie are
-    + --------------- +   possible sources.
-
     + --------------- +   The arglist determines content for TP.argv.
     |     Arglist     |   - parses command line args or url text. See
     + --------------- +   http://github.com/substack/node-optimist.
+
+    + --------------- +   Base IO for reading config based on TP.argv.
+    |     CoreIO      |   - file, http(s), socket, localdb, cookie are
+    + --------------- +   possible sources.
 
     + --------------- +   XML capabilities, including SAX parsing.
     |     XML API     |   Foundational for Shell and config options.
@@ -75,11 +75,12 @@ A layered look at the TMK's components is provided below:
     + --------------- +   - See ncurses etc. for possible cmdline.
 
     + --------------- +   Module/bundle import functionality. Must
-    |     Loader      |   use TIBET manifest, but be compatible with
-    + --------------- +   AMD spec, require.js, LabJS, et. al.
+    |     Loader      |   use TIBET manifest, but be close-compatible with
+    + --------------- +   AMD spec, YUI.Loader, require.js, LabJS, et. al.
 
 Note that although these are shown as separate components, like all TIBET Kernel
-code, the TMK is always deployed as a single minified, compressed block of code.
+code, the TMK is always deployed as a single minified, compressed block of code
+which is optimized for the target "locale" as TIBET understands it.
 
 <a id="cskernel" href="#"></a>
 ### The TIBET CS-Kernel (TCK)
@@ -100,16 +101,17 @@ application development, weaknesses which fall into a few areas:
 
 With respect to OO, while it's true that JavaScript's functional programming
 support is extremely powerful, a common failing of many frameworks is they
-encourage programming in a way that can quickly lead to "callback hell".
+encourage programming in a way that can quickly lead to "callback hell". These
+approaches don't scale well in large application contexts.
 
 With respect to event-driven programming, the server-side Node.js container is 
 event-driven, and UI-specific interfaces in the client are event-driven, but the
-two are both incomplete and inconsistent with respect to each other.
+two are, incomplete, inconsistent, and isolated with respect to each other.
 
 With respect to error handling, JavaScript's try/catch support doesn't lend
-itself to consistent use or to recoverable error processing. As a result many
-developers eschew doing any kind of error checking and simply rely on stack
-traces. This approach simply doesn't scale for large application codebases.
+itself to consistent use or to recoverable error processing. The asynchronous
+nature of node.js and related callback-centric frameworks make handling errors
+effectively even more of a challenge so many developers avoid it altogether.
 
 With respect to missing types, where is JavaScript's URL type? Hash type? Or
 types to encapsulate HTTP requests or responses? Without these types it's
@@ -122,8 +124,8 @@ TIBET addresses these oversights with layered components within the CS kernel:
     + --------------- +   and exceptional reflection support.
 
     + --------------- +   A unified event-handling framework and a core set
-    | Signaling/Event |   of types related to signaling in all forms. Should
-    + --------------- +   build constructively on CoreEvent, not replace it.
+    | Signaling/Event |   of types related to signaling in all forms. Builds
+    + --------------- +   constructively on CoreEvent support in the TMK.
 
     + --------------- +   Recoverable error/exception handling framework.
     | Exception/Error |   A signal-based exception subsystem which avoids
@@ -146,12 +148,16 @@ TIBET addresses these oversights with layered components within the CS kernel:
     + --------------- +   with the core objects of the web.
 
     + --------------- +   Service/Request/Response management and core types.
-    | Workflow Types  |   This layer unifies how TIBET interacts with external
-    + --------------- +   services regardless of sync/async concerns.
+    | Workflow Types  |   This layer unifies how TIBET interacts with services
+    + --------------- +   regardless of sync/async concerns.
 
     + --------------- +   Localization and internationalization APIs.
     |  Localize/i18n  |   Includes language and device abstractions such
     + --------------- +   as keyboard maps etc.
+
+    + --------------- +   Simple routines to normalize I/O specific to basic
+    |   Terminal I/O  |   terminal or command line use. This allows all code
+    + --------------- +   to rely on alert, confirm, prompt, etc. 
 
 <a id="uikernel" href="#"></a>
 ### The TIBET UI Kernel (TUK)
@@ -183,6 +189,10 @@ elements, each of which is focused on unifying how you interact with the user.
     + --------------- +   Unified API for processing XML via XSLT. Note that 
     |     XSLT API    |   this is currently in the UI kernel largely due to 
     + --------------- +   lack of support on the server. Could be CS Kernel.
+
+Note that a minimal set of UI-related features which can be normalized between a
+browser and a terminal are supported in the CS Kernel. This allows simple calls
+such as alert, confirm, and prompt to function in all contexts.
 
 # Summary
 

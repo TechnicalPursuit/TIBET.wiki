@@ -1,3 +1,5 @@
+# Overview
+
 Welcome to the TIBET development wiki!
 
 This wiki is used by the development team to help focus our development work
@@ -25,7 +27,7 @@ These four elements are leveraged in the execution contexts we support:
 
 - [The CLI](wiki/The-TIBET-Command-Line-(CLI\)) - TIBET's universal command line
   for client and server.
-- [The Server](wiki/The-TIBET-Server) - A modularized, event-driven data access
+- [The Server](wiki/The-TIBET-Server) - A modularized, event-driven, data access
   server.
 - [The Client](wiki/The-TIBET-Client) - A zero-server, zero-reload-capable
   client platform.
@@ -38,12 +40,12 @@ Technical Pursuit extensions.
 
 # The Benefits Of TIBET
 
-For context, here's our mission statement for TIBET:
+For context, here's our elevator pitch for TIBET:
 
     TIBET 5.0 is a modular, markup-centric, zero-reload web platform built to
     make web development more scalable, more maintainable, and more efficient.
 
-TIBET's mission statement defines three key goals:
+Our pitch defines three key goals/advantages for TIBET:
 
 - [Scalability](#scalability)
 - [Maintainability](#maintainability)
@@ -53,28 +55,30 @@ TIBET's mission statement defines three key goals:
 <a id="scalability" href="#"></a>
 ### Scalability
 
-##### Fully-decoupled modules
+##### Federated modules
 
 For scalability TIBET leverages a modular client and server design which lets
 you organize your architecture to minimize load and maximize throughput. TIBET's
-client and server are fully decoupled, allowing you to build using your existing
-server and our client, your client and our server, or both the TIBET client and
-server in a unified, full-stack fashion.
+server infrastructure is federated so you can create a multi-node backend as
+needed to scale on the server, while TIBET's client-side capabilities allow your
+application logic to be migrated to the client device, leveraging the almost
+infinite scalability of the "client grid".
 
 ##### Common API kernel
 
 To support flexible load balancing and a consistent development model TIBET
-provides a common [kernel](wiki/The-TIBET-Kernel) which runs in both the client
+provides common [kernel](wiki/The-TIBET-Kernel) APIs which run in both client
 and server. A common API foundation on both client and server means you can
-relocate functionality with few, if any, code changes.
+relocate functionality with few, if any, code changes. TIBET's "smart kernel"
+approach also provides significant performance advantages over other models.
 
 ##### Unified event grid
 
 One of the key features of TIBET is how it leverages events. Rather than routing
 requests like most frameworks TIBET converts both client and server requests
 into events. Convention-driven event handlers implicitly define your routes,
-improving maintenance. All events can be fired within a single context or across
-contexts. The resulting [grid](wiki/The-TIBET-Grid) of event-aware nodes is
+improving maintenance. All events can be fired within a single node or across
+nodes. The resulting [grid](wiki/The-TIBET-Grid) of event-aware nodes is
 extremely flexible, fault tolerant, and scalable.
 
 <a id="maintainability" href="#"></a>
@@ -83,10 +87,10 @@ extremely flexible, fault tolerant, and scalable.
 ##### Powerful Metaobject OO
 
 Writing large applications in Javascript without support for keeping your code
-organized leads to apps that are hard to maintain. TIBET's Metaobject-powered
+organized leads to apps that are hard to maintain. TIBET's metaobject-powered
 type system and object-oriented (OO) extensions provide a solid foundation for
-organizing the code in large web applications -- applications exceeding 50,000
-lines of JavaScript -- and keeping that code maintainable.
+organizing the code in large web applications -- applications which can exceed
+50,000 lines of JavaScript.
 
 ##### Reflection, not Routing
 
@@ -94,9 +98,9 @@ As mentioned under Scalability, TIBET translates external inputs into events,
 but, rather than relying on subscription, TIBET relies on OO-driven reflection
 and Types to find and invoke your event handlers. TIBET's convention-driven
 lookup process naturally organizes your code. The result is code that is easier
-to maintain over time and easier for new developers to gain mastery over since
-there's almost no time lost to software archeology while they try to determine
-where a particular event handler or event subscription might be.
+to maintain over time and easier for new developers to gain mastery over. With
+TIBET there's almost no time lost to software archeology while you try to
+determine where a particular event handler or event subscription might be.
 
 ##### Tags <=> Types 
 
@@ -146,8 +150,8 @@ developing with the full power of TIBET's Shell, tags, types, and reflection
 capabilities at your disposal.
 
 The TIBET IDE isn't a text editor ported to the browser and labeled "IDE" --
-it's an immersive, interactive, reimagining of a Smalltalk-like workflow for
-JavaScript and the web.
+it's an immersive, interactive, imaginative reconstruction of a Smalltalk-like
+workflow for JavaScript and the web.
 
 # Development Roadmap
 

@@ -3,10 +3,11 @@
 The TIBET Command Line (CLI) provides a user interface and execution context for
 a [TIBET Shell](wiki/The-TIBET-Shell) instance. As a result, the CLI can run on
 both the client and server, albeit with different user interface specifics and
-different command sets.
+different command sets based on context.
 
-In both environments the CLI's input interface resembles a simple REPL where you
-can enter a command and see the results of its output.
+In both environments the CLI's user interface resembles a simple REPL where you
+can enter a command and see the results of its output. That appearance can be a
+bit deceiving though, particularly in the client where HTML and SVG are used.
 
 On the server the CLI user interface is fairly simplistic, consistent with most
 command line tools, but hopefully a bit more interesting thanks to node.js :).
@@ -16,12 +17,12 @@ produce output which includes anything a web browser is capable of rendering.
 
 # Server-Side CLI
 
-On the server the CLI is invoked through the 'tibet' command. This command is a
+On the server the CLI is invoked through the `tibet` command. This command is a
 simple node.js script which creates a TSH instance and a simple UI and then
 waits for your input.
 
 As with all TSH processing, input to the CLI's TSH instance is mapped to tags
-which are then executed. So the tibet script's command set is a tag set. 
+which are then executed. So the `tibet` script's command set is a tag set. 
 
     + --------------------------------------- +
     |             Server Tag Set              |
@@ -61,7 +62,14 @@ referenced by {template}. You can clone any application (or any template of any
 scale for that matter) using this command.
 
 The template and target specifiers are expected to be URIs, typically file://
-uris or TIBET virtual uris.
+uris or TIBET virtual uris. Bare file path references are also supported.
+
+##### Application Dependencies
+
+	tibet> install {component}
+
+Installs a TIBET component, typically a tag or namespace, in the appropriate
+location(s). Use 'uninstall' to remove the component.
 
 ##### Application Testing
 
@@ -109,6 +117,7 @@ Common commands for TIBET administration include:
 - server restart - restart a running node.
 - server load - load a module into a node.
 - server unload - unload a module from a node.
+- server stats - manage performance statistics
 
 We won't go into detail here as the pattern should be clear by now. Each command
 looks up a tag, in this case, the <tsh:server> tag, and uses the rest of

@@ -64,6 +64,9 @@ such as a mouse, keyboard, trackpad, pen, or any other source of raw events.
 
 The optional hook file logic you load in a TIBET page connects that page's
 low-level events to the appropriate device primitives/types in the UI kernel.
+(Note this connection is subject to reflection data filtering, aka
+'zero-interest' filtering, which ensures no listeners are installed for methods
+with no handlers).
 
 In the DOM certain event types such as _mousemove_ or _resize_ can fire with
 such volume and speed it can easily overwhelm the system if you're not careful.
@@ -85,14 +88,15 @@ Since Node.js has a number of APIs which can generate events, the server event
 TAP is a more "virtual" concept on the server than in the client. Still, the
 ultimate result of the TAP concept on the server is the same -- all low-level
 events which your activity could produce through use of Node.js APIs are
-normalized and queued with the Event Hub.
+normalized and queued with the Event Hub (subject again to reflection filters).
 
 Like the client, the server-side Tap also makes use of Device types and their
-raw event filtering capabilities to avoid floodig the Event Hub input stream.
+raw event filtering capabilities to avoid flooding the Event Hub input stream.
 
 Unlike the client, there's no need for a "hook file" on the server. All event
 capture is managed via APIs you can optionally choose to leverage when you want
-to normalized these events and channel them into TIBET's Event Hub.
+to normalized these events and channel them into TIBET's Event Hub. If you use
+the raw node.js APIs you're on your own :).
 
 # The Event Hub
 
@@ -101,7 +105,7 @@ whose goal is to unify event processing across all nodes in the Grid. By
 unifying how events are managed, and how code is written and organized to
 process them, the Hub is a key player in making TIBET more maintainable and
 flexible. Moving a component from client to server or vice versa is far easier
-it's all just event handling, regardless of where the code might be executing.
+when it's all just event handling, regardless of where code might be executing.
 
 Within each container the Event Hub has several key components:
 
@@ -120,7 +124,7 @@ Within each container the Event Hub has several key components:
 ### Event Stream(s)
 
 In TIBET an event stream is a simple abstraction on an Array containing event
-objects. The primary purpose of this abstraction and the related Type which
+objects. The primary purpose of this abstraction, and the related Type which
 provides it, is to give TIBET a single location for managing event processing.
 
 Note that while there's only one true input stream, which every event passes
@@ -154,9 +158,14 @@ it might as well have never happened :).
 
 If potential handlers are found during the zero-interest filter's search they're
 attached to the signal to avoid repeating the lookup process and the event is
-passed to the Signal Processor. Note that the handler list at this stage
-contains _all_ possible handlers, with no concern for whether they will actually
-be invoked. Also note that the low-level event is still partially normalized".
+passed to the Signal Processor. A performance optimization here may be to
+distribute the interest map to the signal types, allowing each signal type to
+hold on to the list of potential handlers for that signal.
+
+Note that the handler list at this stage contains _all_ possible handlers, with
+no concern for whether they will actually be invoked. Also note that the
+low-level event is still partially normalized and will require additional work
+if it ultimately is matched to a handler for invocation.
 
 ### The Signal Processor
 
@@ -189,15 +198,23 @@ Historically TIBET Signal observation was explicit via observe() and
 ignore(). As of TIBET 5.0 neither of these methods exist.
 
 Observe is now implicit and happens any time you define a method whose name
-begins with 'on' followed by an Uppercase letter.
+begins with 'on' followed by an Uppercase letter. To listen to a Click
+event simply implement an onClick method anywhere in TIBET and let the
+system handle the rest.
 
 Ignore is now implicit and happens any time you remove a method whose name
-begins with 'on' followed by an Uppercase letter.
+begins with 'on' followed by an Uppercase letter OR you set the state flag for
+a handler method to IGNORE.
 
 Metadata about handlers is maintained in an "interest map", the same map used
 by the zero-interest filter to scan for interest related to raw events. The data
 in the interest map is also leveraged by other Hub components during
 event/signal processing.
+
+If an event handler is registered, but cannot be located when a matching event
+is fired, that registration is "auto pruned". In other words, the system will
+automatically remove interests which appear to match but for which no concrete
+object to message can be found. This behavior is configurable.
 
 <a id="policies" href="#"></a>
 ##### Event Policies
@@ -235,12 +252,20 @@ There are a number of common TIBET policies used depending on signal type:
   logic. For example, a FileReadException isa FileIOException isa IOException
   isa Exception...but process should stop as soon as any handler is invoked.
 
+One aspect of the responder chain process that might not be immediately apparent
+is that it happens at runtime. As each handler is found and invoked it is
+queried for the "next responder". This approach means that the chain can be
+modified on the fly by logic in the handlers themselves.
+
+Before and after processing hooks are also possible. These are used to good
+effect in the YUI framework for example.
+
 <a id="states" href="#"></a>
 ##### Event States
 
 As mentioned in [Event Policies](#policies), Signal handler lookup is driven by
 a combination of origin and event type and responder-chain construction is
-driven largely by signaling context and policy. Final ivocation however, is
+driven largely by signaling context and policy. Final invocation however, is
 gated by at least one additional criteria: state.
 
 A common problem in large applications is that certain handlers should only be
@@ -256,6 +281,16 @@ with one or more states and it will only be invoked when the states match.
 By providing a state-driven means of gating handler invocation TIBET keeps you
 from clouding event handler logic with state checking logic, a practice which
 can lead to very difficult-to-maintain code.
+
+While it can lead to some cumbersome method names it's possible to include the
+state for a handler in the method name itself:
+
+    MyType.addInstMethod('whenHelpActiveOnHelpClick', function(signal) {
+        ...
+    });
+
+In the example here the HelpClick handler will only match if the current
+application state is "HelpActive".
 
 ##### Event Router
 
@@ -363,7 +398,10 @@ want is a semantically meaningful event, something like "HelpClick" not Click.
 ### Client-side Semantic Signaling
 
 In the client, TIBET addresses the question of "semantic events", via the "on:"
-namespace. When an on:{event} attribute is used on any of your tags the value of the attribute is used as the event/signal name. For example, on:click="HelpClick" translates a native 'click' to a HelpClick.
+namespace. When an on:{event} attribute is used on any of your tags the value of
+the attribute is used as the event/signal name rather than the low-level name.
+For example, on:click="HelpClick" translates a native 'click' to a HelpClick
+whose payload is the original click event.
 
 For example, the following markup tells TIBET you want to allow click events
 from the Help button to pass through the event filter as HelpClick events.

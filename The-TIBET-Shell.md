@@ -80,8 +80,8 @@ templating engines are capable of. Thanks to the TSH, in TIBET, tags are macros.
 
 We obviously try to sugar things as much as possible so you don't have to deal
 with the verbose syntax of XML very often, in fact most shell input looks like
-normal JavaScript -- but you can always entered it as strict XML. This is
-useful since it means a CDATA block can always be used to escape tricky input.
+normal JavaScript -- but you can always enter it as strict XML. This is useful
+since it means a CDATA block can always be used to escape tricky input.
 
 From a syntax perspective a primary goal is to evaluate native JavaScript.
 As a result we decided to sugar TSH using characters that are either illegal in
@@ -116,9 +116,8 @@ command before execution. This is similar to tcsh but is only performed when the
 input is coming from an interactive user. 
 
 NOTE: There is discussion of using this character in future versions of the
-JavaScript language so it's use is tentatively deprecated :(. [I really wish
-they'd stick to the promises made in earlier versions of the spec regarding
-keywords, reserved words, and character usage instead of breaking things.]
+JavaScript language so its use may require prefixing, escaping, or other
+adjustments once the new usage model has been finalized.
 
     \# &num;
 

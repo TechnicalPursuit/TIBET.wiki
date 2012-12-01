@@ -48,3 +48,11 @@ IDE](wiki/The-TIBET-Immersive-Development-Environment-(IDE\)) there are custom
 handlers for URLs accessed by the IDE which must be loaded into a TIBET Server.
 Those handler modules are described with the IDE documentation. 
 
+## TIBET CouchApps
+
+As a fully-decoupled module, TIBET Client code can run with or without the TIBET
+Server. An interesting alternative is running TIBET Client code as part of a
+CouchDB application or "CouchApp", where the entire framework and application
+are vended directly from the CouchDB database.
+
+
