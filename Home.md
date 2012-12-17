@@ -42,8 +42,8 @@ Technical Pursuit extensions.
 
 For context, here's our elevator pitch for TIBET:
 
-    TIBET 5.0 is a modular, markup-centric, zero-reload web platform built to
-    make web development more scalable, more maintainable, and more efficient.
+    TIBET 5.0 is a markup-centric, server-agnostic, zero-reload web platform
+    that makes web apps more scalable, more maintainable, and more efficient.
 
 Our pitch defines three key goals/advantages for TIBET:
 
@@ -55,14 +55,17 @@ Our pitch defines three key goals/advantages for TIBET:
 <a id="scalability" href="#"></a>
 ### Scalability
 
-##### Federated modules
+##### The Client Grid
 
 For scalability TIBET leverages a modular client and server design which lets
-you organize your architecture to minimize load and maximize throughput. TIBET's
-server infrastructure is federated so you can create a multi-node backend as
-needed to scale on the server, while TIBET's client-side capabilities allow your
-application logic to be migrated to the client device, leveraging the almost
-infinite scalability of the "client grid".
+you organize your architecture to minimize load and maximize throughput.
+
+If you're using the TIBET Server you'll find TIBET's server infrastructure
+is federated, letting you add new nodes to scale as needed.
+
+Regardless of your server platform, TIBET's client-side capabilities allow you
+to migrate functionality to the client, leveraging the almost infinite
+scalability of the "client grid".
 
 ##### Common API kernel
 
@@ -70,7 +73,7 @@ To support flexible load balancing and a consistent development model TIBET
 provides common [kernel](wiki/The-TIBET-Kernel) APIs which run in both client
 and server. A common API foundation on both client and server means you can
 relocate functionality with few, if any, code changes. TIBET's "smart kernel"
-approach also provides significant performance advantages over other models.
+approach also provides significant performance advantages.
 
 ##### Unified event grid
 
