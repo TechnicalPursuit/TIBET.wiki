@@ -75,7 +75,7 @@ A layered look at the TMK's components is provided below:
     + --------------- +   - See ncurses etc. for possible cmdline.
 
     + --------------- +   Module/bundle import functionality. Must
-    |     Loader      |   use TIBET manifest, but be close-compatible with
+    |     Loader      |   use TIBET manifest, but be close/compatible with
     + --------------- +   AMD spec, YUI.Loader, require.js, LabJS, et. al.
 
 Note that although these are shown as separate components, like all TIBET Kernel
@@ -99,23 +99,29 @@ application development, weaknesses which fall into a few areas:
 - All-or-nothing model for error handling (many devs choose "nothing").
 - Missing core types for URL and other web concepts/constructs.
 
-With respect to OO, while it's true that JavaScript's functional programming
-support is extremely powerful, a common failing of many frameworks is they
-encourage programming in a way that can quickly lead to "callback hell". These
-approaches don't scale well in large application contexts.
+RE: OO, while it's true that JavaScript's functional programming support is
+extremely powerful, a common failing of many frameworks is they encourage
+programming in a way that can quickly lead to "callback hell". These approaches
+don't scale well in large application contexts since they dramatically impact
+both maintenance and testability.
 
-With respect to event-driven programming, the server-side Node.js container is 
-event-driven, and UI-specific interfaces in the client are event-driven, but the
-two are, incomplete, inconsistent, and isolated with respect to each other.
+RE: event-driven programming, the server-side Node.js container is event-driven,
+and UI-specific interfaces in the client are event-driven, but the two are
+incomplete, inconsistent, and isolated with respect to each other. TIBET's event
+subsystem unifies event handling as well as exception handling under a single
+API that can function effectively on either side of the wire.
 
-With respect to error handling, JavaScript's try/catch support doesn't lend
-itself to consistent use or to recoverable error processing. The asynchronous
-nature of node.js and related callback-centric frameworks make handling errors
-effectively even more of a challenge so many developers avoid it altogether.
+RE: error handling, JavaScript's try/catch support doesn't lend itself to
+consistent use or to recoverable error processing. The asynchronous nature of
+node.js and related callback-centric frameworks make handling errors effectively
+even more of a challenge so many developers avoid it altogether. Large
+applications can't afford to treat error handling as an afterthought.
 
-With respect to missing types, where is JavaScript's URL type? Hash type? Or
-types to encapsulate HTTP requests or responses? Without these types it's
-easy to work at too low a level for real productivity or maintainability.
+RE: missing types, where is JavaScript's URL type? Hash type? Or types to
+encapsulate HTTP requests or responses? Without these types it's easy to work at
+too low a level for real productivity or maintainability. We consider these
+types critical in keeping the conceptual programming model close to the core
+conceptual model of the web.
 
 TIBET addresses these oversights with layered components within the CS kernel:
 

@@ -14,6 +14,7 @@ command line tools, but hopefully a bit more interesting thanks to node.js :).
 
 In the client the CLI leverages the full power of CSS3, SVG, and HTML5 and can
 produce output which includes anything a web browser is capable of rendering.
+Live controls are not unusual in TIBET CLI output.
 
 # Server-Side CLI
 
@@ -76,8 +77,8 @@ location(s). Use 'uninstall' to remove the component.
     tibet> test {target}
 
 Loads the {target} and invokes its test() method. TIBET's testing model differs
-from most frameworks in that TIBET uses reflection to find tests, not directory
-or file scanning.
+from most frameworks in that TIBET defaults to using reflection to find tests,
+not directory or file scanning.
 
 The {target} is expected to be a URI, typically a file:// uri, TIBET virtual
 uri, or an object identity URN. 
@@ -115,9 +116,9 @@ Common commands for TIBET administration include:
 - server start - start a new server root node.
 - server stop - stop a running server node.
 - server restart - restart a running node.
+- server config - adjust server configuration
 - server load - load a module into a node.
 - server unload - unload a module from a node.
-- server stats - manage performance statistics
 
 We won't go into detail here as the pattern should be clear by now. Each command
 looks up a tag, in this case, the <tsh:server> tag, and uses the rest of
@@ -128,10 +129,10 @@ The specifics of what happens next are up to the tag's implementation of run().
 
 Interactive scripting sounds like a special case, but in reality it's just more
 of the same. The TSH instance driven by the 'tibet' command responds to all
-input in the same fashion, but looking up tags and invoking their methods. To
+input in the same fashion, by looking up tags and invoking their methods. To
 support interactive scripting TIBET comes with standard tags that allow you to
 have loops, if/then/else checks, and other logical constructs within your
-tag-based (but potentially sugared) input.
+tag-based (but heavily-sugared) input.
 
 # Client-Side CLI
 

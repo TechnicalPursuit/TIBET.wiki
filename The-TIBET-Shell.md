@@ -47,7 +47,8 @@ The TSH relies on the TMK for core services but has no other TIBET dependencies.
 This allows the TSH to be used on the command line, within a TIBET server, or
 within a TIBET client without code changes. All that's necessary is that the
 command tags being referenced be loadable and executable in the target
-environment. The TMK helps maximize such platform independence.
+environment. The TMK helps maximize platform independence by providing common
+API calls with implementations appropriate to the current container context.
 
 The following example shows running the TSH as a command-line executable,
 providing it with an input file named some\_script\_file.tsh:
