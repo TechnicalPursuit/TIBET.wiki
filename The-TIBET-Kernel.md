@@ -6,22 +6,22 @@ The kernel provides a comprehensive set of language and library extensions all
 TIBET developers can count on, all written in "100% pure JavaScript".
 
 While we often refer to the kernel as if it were a single piece of code the
-reality is that the kernel is composed of multiple layers and components:
+reality is that the kernel is composed of multiple modules:
 
 - [The MicroKernel](#microkernel) - Core "container abstraction" primitives and
   interfaces.
 - [The CS Kernel](#cskernel) - Core "language extension" APIs for client and
   server.
 - [The UI Kernel](uikernel) - Core user interface primitives, types, templates,
-  and styles.
-
+  and styles. 
+ 
 <a id="microkernel" href="#"></a>
 ### TIBET MicroKernel (TMK)
 
 The TIBET MicroKernel is a container-abstraction layer which hides JavaScript
 container differences from your applications. Via the TMK your applications have
-access to consistent environment and feature sniffing, option/argument parsing,
-configuration/flag management, low-level logging and error-handling, low-level
+access to consistent environment and feature data, option/argument parsing,
+configuration flag management, low-level logging and error-handling, low-level
 event-handling, high-performance resource loading and other core services.
 
 A layered look at the TMK's components is provided below:
@@ -79,8 +79,11 @@ A layered look at the TMK's components is provided below:
     + --------------- +   AMD spec, YUI.Loader, require.js, LabJS, et. al.
 
 Note that although these are shown as separate components, like all TIBET Kernel
-code, the TMK is always deployed as a single minified, compressed block of code
-which is optimized for the target "locale" as TIBET understands it.
+code, the TMK is typically deployed as a single minified, compressed block of 
+codd which is optimized for the target "locale" as TIBET understands it.
+The TIBET locale can include device type, operating system, browser version, 
+user language, and other configuration parameters, allowing the microkernel
+loaded for each combination of parameters to be highly optimized.
 
 <a id="cskernel" href="#"></a>
 ### The TIBET CS-Kernel (TCK)
@@ -91,39 +94,43 @@ upon the TMK's low-level services.
 The CS Kernel's primary role is to provide language extensions, particularly
 those which support building applications of significant size using JavaScript. 
 
-Our experience tells us JavaScript has weaknesses with respect to large
-application development, weaknesses which fall into a few areas: 
+Our experience tells us JavaScript has several key weaknesses with respect to 
+large application development, in particular: 
 
 - Inadequate support for object-oriented programming paradigms. 
 - Inconsistent support for event-driven programming paradigms.
 - All-or-nothing model for error handling (many devs choose "nothing").
 - Missing core types for URL and other web concepts/constructs.
 
-RE: OO, while it's true that JavaScript's functional programming support is
-extremely powerful, a common failing of many frameworks is they encourage
-programming in a way that can quickly lead to "callback hell". These approaches
-don't scale well in large application contexts since they dramatically impact
-both maintenance and testability.
+While it's undeniable that JavaScript's functional programming support
+is extremely powerful, it also tends to encourage programming in a way
+that can quickly lead to "callback hell". Small applications can often
+avoid this problem, but large applications are far more manageable when
+a solid OO paradigm is enforced along with loose coupling via events.
 
-RE: event-driven programming, the server-side Node.js container is event-driven,
-and UI-specific interfaces in the client are event-driven, but the two are
-incomplete, inconsistent, and isolated with respect to each other. TIBET's event
-subsystem unifies event handling as well as exception handling under a single
-API that can function effectively on either side of the wire.
+Everything interesting in JavaScript happens asynchronously. HTTP
+requests and responses, user-initiated events, worker thread access,
+persistent storage calls, etc. Unfortunately, the event models of the 
+client and server are incomplete, inconsistent, and isolated with respect to
+each other. TIBET's event subsystem unifies event handling as well as
+exception handling under a single API that can function effectively on
+either side of the wire.
 
-RE: error handling, JavaScript's try/catch support doesn't lend itself to
-consistent use or to recoverable error processing. The asynchronous nature of
-node.js and related callback-centric frameworks make handling errors effectively
-even more of a challenge so many developers avoid it altogether. Large
-applications can't afford to treat error handling as an afterthought.
+Large applications can't afford to treat error handling as an afterthought.
+Unfortunately JavaScript's try/catch pattern doesn't lend itself to
+either asynchronous use or to recoverable error processing. The asynchronous
+nature of Node.js and common callback-centric frameworks make handling
+errors effectively even more of a challenge so many developers avoid it
+altogether. TIBET unifies error handling with event handling, offering a
+unique way to make error processing more managable and maintainable.
 
-RE: missing types, where is JavaScript's URL type? Hash type? Or types to
-encapsulate HTTP requests or responses? Without these types it's easy to work at
-too low a level for real productivity or maintainability. We consider these
-types critical in keeping the conceptual programming model close to the core
-conceptual model of the web.
+Where is JavaScript's URL type? Hash type? Or types to encapsulate HTTP
+requests or responses? Without these types it's easy to work at too low
+a level for real productivity or maintainability. We consider these
+types critical in keeping the conceptual programming model close to the
+core conceptual model of the web so we built them into TIBET.
 
-TIBET addresses these oversights with layered components within the CS kernel:
+The key components within the CS kernel include:
 
     + --------------- +   TIBET's powerful OO foundation, including a true
     |  MetaObject/OO  |   metaobject layer, true type inheritance, mixins,
@@ -162,8 +169,8 @@ TIBET addresses these oversights with layered components within the CS kernel:
     + --------------- +   as keyboard maps etc.
 
     + --------------- +   Simple routines to normalize I/O specific to basic
-    |   Terminal I/O  |   terminal or command line use. This allows all code
-    + --------------- +   to rely on alert, confirm, prompt, etc. 
+    |   Terminal I/O  |   terminal or command line use. This allows all such
+    + --------------- +   code to rely on alert, confirm, prompt, etc. 
 
 <a id="uikernel" href="#"></a>
 ### The TIBET UI Kernel (TUK)

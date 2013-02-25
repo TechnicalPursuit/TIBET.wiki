@@ -10,11 +10,9 @@ mechanism which all nodes in the Grid share.
 
 ### Grid Nodes
 
-The Grid's "nodes" are any TIBET-enabled containers which are currently visible.
-
-The core of the Grid is found on the server and is provided by hook.io, a highly
-scalable event hub in its own right. Server-side nodes which have active TIBET
-clients make those clients part of the Grid indirectly through their Event Hubs.
+The Grid's "nodes" are any TIBET-enabled containers which are currently
+visible. Server-side nodes which have active TIBET clients make those
+clients part of the Grid indirectly through their Event Hubs.
 
 Within each client or server node in the Grid there are two key elements:
 
@@ -85,10 +83,11 @@ queued with the Event Hub by writing it to the Hub's event input stream.
 ### The Server Tap
 
 Since Node.js has a number of APIs which can generate events, the server event
-TAP is a more "virtual" concept on the server than in the client. Still, the
-ultimate result of the TAP concept on the server is the same -- all low-level
-events which your activity could produce through use of Node.js APIs are
-normalized and queued with the Event Hub (subject again to reflection filters).
+TAP is a more "virtual" concept than in the client. Still, the ultimate
+result of the TAP concept on the server is the same -- all low-level
+events which your activity could produce through use of Node.js APIs for
+which reflection shows there are potential handlers are normalized and queued
+with the Event Hub.
 
 Like the client, the server-side Tap also makes use of Device types and their
 raw event filtering capabilities to avoid flooding the Event Hub input stream.
@@ -96,7 +95,7 @@ raw event filtering capabilities to avoid flooding the Event Hub input stream.
 Unlike the client, there's no need for a "hook file" on the server. All event
 capture is managed via APIs you can optionally choose to leverage when you want
 to normalized these events and channel them into TIBET's Event Hub. If you use
-the raw node.js APIs you're on your own :).
+the raw Node.js APIs you're on your own :).
 
 # The Event Hub
 
@@ -105,7 +104,10 @@ whose goal is to unify event processing across all nodes in the Grid. By
 unifying how events are managed, and how code is written and organized to
 process them, the Hub is a key player in making TIBET more maintainable and
 flexible. Moving a component from client to server or vice versa is far easier
-when it's all just event handling, regardless of where code might be executing.
+when it's all just event handling, regardless of where code might be
+executing. In architectural terms the Event Hub provides a boundary
+layer which isolates the interactors and entities in your application
+from the container in which they are operating.
 
 Within each container the Event Hub has several key components:
 
@@ -257,8 +259,7 @@ is that it happens at runtime. As each handler is found and invoked it is
 queried for the "next responder". This approach means that the chain can be
 modified on the fly by logic in the handlers themselves.
 
-Before and after processing hooks are also possible. These are used to good
-effect in the YUI framework for example.
+Before and after processing hooks are also possible.
 
 <a id="states" href="#"></a>
 ##### Event States
@@ -270,9 +271,9 @@ gated by at least one additional criteria: state.
 
 A common problem in large applications is that certain handlers should only be
 active when the application is in a particular state. For example, when the Help
-panel is open the application may respond diffently to mouse clicks on elements
-of UI since the goal in the "help state" is to provide help on the control, not
-activate the control.
+panel is open the application may respond differently to mouse clicks on
+elements of UI since the goal in the "help state" is to provide help on
+the control, not activate the control.
 
 TIBET provides a common state management subsystem which any object can use to
 help define when certain handlers are active. Each handler can be associated
@@ -292,11 +293,15 @@ state for a handler in the method name itself:
 In the example here the HelpClick handler will only match if the current
 application state is "HelpActive".
 
+Since a common handler might be viable for multiple states you can also
+use methods directly on handler functions to associate them with states
+and state machines as needed.
+
 ##### Event Router
 
 The Event Router leverages the metadata in the event interest map, the current
-application state, and the various event policies to find and invoke the right
-handlers for the current event.
+application state, and the various event policies to find, validate, and invoke
+the right handlers for the current event.
 
 Part of the router's effort involves leveraging strict naming conventions.
 
@@ -378,8 +383,8 @@ semantics to locate a suitable handler.
 As the previous sections point out, there's a common pattern to how TIBET views
 a resource request.
 
-    scheme://host[:port]/{path}[?{params}]                   // Server-side
-    scheme://host[:port]/path[#{fragment_path}[?{params}]]   // Client-side
+    scheme://host[:port]/{path}[?{params}]                            // Server
+    scheme://host[:port]/path[?params][#{fragment_path}[?{params}]]   // Client
 
 On the server the event name is derived from the {path} component.
 On the client the event name is derived from the {fragment\_path} component.
@@ -408,11 +413,11 @@ from the Help button to pass through the event filter as HelpClick events.
 
     <button id="Help" on:click="HelpClick">Help</button>
 
-By implementing an onHelpClick method on any object in the responder chain
-(defined shortly) you can process that event, without registration overhead.
+By implementing an onHelpClick method on any object in the button's responder
+chain you can process that event, without registration overhead.
 
 By translating events into semantic events you optimize not only event dispatch
 but you dramatically improve the readability and maintainability of your code.
 Instead of onClick methods everywhere you have onHelpClick, onAboutClick, etc.
-The result is code that's far more granular and easier to maintain.
+The result is code that's far more granular, literate, and easy to maintain.
 
