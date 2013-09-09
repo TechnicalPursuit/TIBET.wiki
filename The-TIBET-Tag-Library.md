@@ -19,7 +19,7 @@ are UI-centric, but not all tags are focused on display, at least not in TIBET.
 There are three basic classifications of tags in TIBET:
 
 - UI tags - Tags whose primary purpose is to generate and manage UI elements.
-- Action tags - Tags whose primary purpose is to invoke application logic.
+- Action tags - Tags whose primary purpose is to trigger application logic.
 - Info tags - Tags whose primary purpose is to provide metadata.
 
 ### UI Tags
@@ -29,17 +29,18 @@ macro representation into a final rendering format, and as controllers for
 runtime events occuring with respect to that rendered form. The split between
 different states/phases like "compile time" and "runtime" is managed by the tag
 type. Typically, compile time operations are type methods and runtime operations
-are instance methods. 
+are instance methods.
 
 During translation, which occurs before any UI is placed in a window, methods
 on the tag types are invoked to transform the tag into its window-compatible
 representation. These may produce HTML, but they can also produce SVG or other
-visual representations.
+visual representations based on the nature of the target "canvas".
 
 At runtime, unless overridden by an explicit controller specification, the tag
-type is used as the default controller type for the rendered UI elements and the
-operations are processed by an instance of the type. Many types make use of a
-singleton instance and this behavior is easy to leverage in your own tag types.
+type is used as the default controller type for the rendered UI elements
+and any matching event handler invocations are processed by an instance
+of the type. For performance reasons many types make use of a singleton
+instance and this behavior is easy to leverage in your own tag types.
 
 A simple example of a UI tag would be a 'hello world' tag:
 
@@ -55,14 +56,28 @@ such a tag's rendering handler would write out some native HTML of the form:
 <h1>hello world</h1>
 </pre>
 
-To implement this tag in TIBET we'd use the following code:
+To implement this tag in TIBET we might use the following code:
 
 <pre>
-// Create the new tag type.
 'example:'.addSubtype('hello');
+</pre>
 
-// Implement a transform method to convert the tag to XHTML5.
-'example:hello'.addTypeMethod('transform', function(node) {
+To go along with our new tag type we can choose to implement the rendering a
+couple of ways.
+
+First, we can create a file in the tag "bundle" (a directory containing all
+tag-related resources) with the name example_hello.{view_engine} where the
+extension {view_engine} is replaced with whatever templating engine you have
+configured. For example, we might use handlebars with example_hello.hb:
+
+<pre>
+  <h1 t:tag="\{\{this.tagname}}">hello world</h1>
+</pre>
+
+Second, we can implement a 'render' method which does the work:
+
+<pre>
+'example:hello'.addTypeMethod('render', function(node) {
     return '\<h1 t:tag="example:hello">hello world</h1>';
 });
 </pre>
@@ -139,9 +154,10 @@ The TIBET [Tag Store&trade;](wiki/The-TIBET-Tag-Store) allows tags and their
 associated resources to be shared quickly and easily provided they are built
 to function as a proper tag "bundle".
 
-It's critical to point out that a tag bundle is _not_ a directory, it is a
-virtual collection of the resources a tag needs to function properly. The
-collection of dependencies is managed by the tag type via common methods.
+It's critical to point out that a tag bundle is _not_ strictly a directory
+(although it _may_ be). Instead, a tag bundle is a virtual collection of the
+resources a tag needs to function properly. The collection of dependencies is
+managed by the tag type via common methods.
 
 The specific layout of a "tag bundle" can vary, but in all cases a tag bundle
 includes the JavaScript file defining the tag type itself. Additional assets

@@ -11,9 +11,9 @@ visit <http://www.technicalpursuit.com>.
 
 # The Elements Of TIBET
 
-TIBET is organized around four key conceptual and functional elements:
+TIBET is organized around four key functional elements:
 
-- [The Kernel](wiki/The-TIBET-Kernel) - A common API foundation across client
+- [The Kernel](wiki/The-TIBET-Kernel) - A common API foundation for client
   and server.
 - [The Grid](wiki/The-TIBET-Grid) - A common event handling and distribution
   subsystem.
@@ -39,12 +39,12 @@ Technical Pursuit extensions.
 
 # The Benefits Of TIBET
 
-For context, here's our elevator pitch for TIBET:
+Our elevator pitch for TIBET is simple:
 
     TIBET 5.0 is a markup-driven, zero-reload web platform that makes
     web apps more scalable, more maintainable, and more efficient.
 
-Our pitch defines three key goals/advantages for TIBET:
+Our summary defines three key goals/advantages for TIBET:
 
 - [Scalability](#scalability)
 - [Maintainability](#maintainability)
@@ -71,15 +71,14 @@ infinite scalability of the "client grid".
 To support flexible load balancing and a consistent development model TIBET
 provides common [kernel](wiki/The-TIBET-Kernel) APIs which run in both client
 and server. A common API foundation on both client and server means you can
-relocate functionality with few, if any, code changes. TIBET's "smart kernel"
-approach also provides significant performance advantages.
+relocate functionality with few, if any, code changes.
 
 ##### Unified event grid
 
 One of the key features of TIBET is how it leverages events. Rather than routing
 requests like most frameworks TIBET converts both client and server requests
 into events. Convention-driven event handlers implicitly define your routes,
-improving maintenance. All events can be fired within a single node or across
+improving maintenance. Events can be fired within a single node or across
 nodes. The resulting [grid](wiki/The-TIBET-Grid) of event-aware nodes is
 extremely flexible, fault tolerant, and scalable.
 
@@ -100,15 +99,13 @@ As mentioned under Scalability, TIBET translates external inputs into events,
 but, rather than relying on subscription, TIBET relies on OO-driven reflection
 and Types to find and invoke your event handlers. TIBET's convention-driven
 lookup process naturally organizes your code. The result is code that is easier
-to maintain over time and easier for new developers to gain mastery over. With
-TIBET there's almost no time lost to software archeology while you try to
-determine where a particular event handler or event subscription might be.
+to maintain over time and easier for new developers to gain mastery over.
 
 ##### Tags <=> Types 
 
-In TIBET tags are smart macros, not dumb markup.
+TIBET tags are smart macros, not dumb markup.
 
-As TIBET loads your page it actually runs it like a script. Each tag is mapped
+As TIBET loads markup it actually runs it like a script. Each tag is mapped
 to a matching Type, a Type whose methods define each tag's unique behavior
 during rendering, page insertion/activation, and in response to runtime events.
 Tag methods, like event handlers, follow a strict naming convention which
@@ -137,10 +134,9 @@ to restart either one. With TIBET you don't lose your context, data, or flow.
 To make it easy to interact with your application on either side of the wire --
 without the overhead of reload/restart -- TIBET offers a powerful [Command Line
 Interface (CLI)](wiki/The-TIBET-Command-Line-(CLI\)). The CLI, which runs on
-both the client and server (with minor UI differences), allows you to interface
-directly with TIBET's command execution engine, the [TIBET
-Shell](wiki/The-TIBET-Shell). Via the CLI and Shell you can leverage all the
-power of TIBET interactively.
+both the client and server, allows you to interface directly with
+TIBET's command execution engine, the [TIBET Shell](wiki/The-TIBET-Shell).
+Via the CLI and Shell you can leverage all the power of TIBET interactively.
 
 ##### Immersive Development Environment
 

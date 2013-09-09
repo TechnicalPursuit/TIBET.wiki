@@ -12,14 +12,14 @@ scripting. That's today's TSH...UNIX meets sugared XML.
 
 Since many developers, ourselves included, don't like typing XML syntax we use a
 number of sugars, similar to the way HAML, SASS, and CoffeeScript have sugared
-their respective web content formats.
+their respective web content formats. (HAML can be used as shorthand XML).
 
 You can extend the shell by creating custom tag types, unifying how you extend
 the shell with how you extend your TIBET environment in general. The majority of
 XML syntax is hidden from you during interactive use thanks to shell sugars.
 
-Today's TSH is effectively the heart of the TIBET 5.0 system. When you load
-content it is processed by running your page through the shell as a script.
+Today's TSH is at the center of markup processing in TIBET 5.0. When you load
+markup it is processed by running your page through the shell as a script.
 There is literally no difference between a "page" and a "script" in TSH -- tags
 are commands regardless of where they are found. 
 
@@ -34,14 +34,6 @@ Input to the TSH can be provided as a DOM node, a serialized DOM node, a raw
 string, or a "sugared" string. Shell input can be loaded from a URL provided
 that URL's resource/content can be resolved into one of the TSH's valid input
 formats.
-
-Once the TSH recognizes a format (CSS, HTML, XML, etc.) it invokes a handler for
-that content. The most interesting handler is the TSH's default handler, which
-can process either XML or the TSH's own sugared input format.
-
-The TSH leverages XML tag implementations, written in JavaScript, as a command
-set. By using tags as its input format the TSH unifies command processing, page
-processing, and templating in a single, extensible, web macro engine.
 
 The TSH relies on the TMK for core services but has no other TIBET dependencies.
 This allows the TSH to be used on the command line, within a TIBET server, or
@@ -76,6 +68,12 @@ past your native shell's parsing process:
 By running the TSH on page content each page is transformed from dry markup into
 a living "script file" which can perform operations far more complex that most
 templating engines are capable of. Thanks to the TSH, in TIBET, tags are macros.
+
+Most importantly, TIBET tags are _not_ just templating engines, they
+also serve as the controller during runtime event handling and as such
+are a key object in the native element's "Responder Chain" (See [The
+Grid](wiki/The-TIBET-Grid) for more details.) This allows the tag to
+provide both templating and event-handing within a coordinated component.
 
 ### TSH Character Usage
 
