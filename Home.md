@@ -2,9 +2,8 @@
 
 Welcome to the TIBET development wiki!
 
-This wiki is used by the development team to help focus our development work
-and, as such, forms a living document. Drop by often to stay up with the latest
-changes!
+This wiki is used by the development team to help guide our development
+work. You can think of content here as a dynamic blueprint for TIBET.
 
 If you're looking for documentation for specific versions of TIBET you should
 visit <http://www.technicalpursuit.com>.
@@ -23,7 +22,7 @@ TIBET is organized around four key conceptual and functional elements:
 - [The Tags](wiki/The-TIBET-Tag-Library) - A library of common UI and functional
   tags/macros.
 
-These four elements are leveraged in the execution contexts we support:
+These four elements are leveraged in the four execution contexts we support:
 
 - [The CLI](wiki/The-TIBET-Command-Line-(CLI\)) - TIBET's universal command line
   for client and server.
@@ -34,7 +33,7 @@ These four elements are leveraged in the execution contexts we support:
 - [The IDE](wiki/The-TIBET-Immersive-Development-Environment-(IDE\)) - A fully
   immersive Smalltalk-inspired development environment.
 
-The TIBET [Tag Store&trade;](wiki/The-TIBET-Tag-Store) hosts community and
+The TIBET [Tag Store&trade;](wiki/The-TIBET-Tag-Store) hosts both community and
 Technical Pursuit extensions.
 
 
@@ -42,8 +41,8 @@ Technical Pursuit extensions.
 
 For context, here's our elevator pitch for TIBET:
 
-    TIBET 5.0 is a markup-centric, server-agnostic, zero-reload web platform
-    that makes web apps more scalable, more maintainable, and more efficient.
+    TIBET 5.0 is a markup-driven, zero-reload web platform that makes
+    web apps more scalable, more maintainable, and more efficient.
 
 Our pitch defines three key goals/advantages for TIBET:
 
@@ -63,9 +62,9 @@ you organize your architecture to minimize load and maximize throughput.
 If you're using the TIBET Server you'll find TIBET's server infrastructure
 is federated, letting you add new nodes to scale as needed.
 
-Regardless of your server platform, TIBET's client-side capabilities allow you
-to migrate functionality to the client, leveraging the almost infinite
-scalability of the "client grid".
+Regardless of your server, TIBET's client-side capabilities allow you to
+migrate maximum functionality to the client, leveraging the almost
+infinite scalability of the "client grid".
 
 ##### Common API kernel
 
@@ -92,8 +91,8 @@ extremely flexible, fault tolerant, and scalable.
 Writing large applications in Javascript without support for keeping your code
 organized leads to apps that are hard to maintain. TIBET's metaobject-powered
 type system and object-oriented (OO) extensions provide a solid foundation for
-organizing the code in large web applications -- applications which can exceed
-50,000 lines of JavaScript.
+organizing the code in large web applications -- applications which can
+easily exceed 50,000 lines of JavaScript.
 
 ##### Reflection, not Routing
 
