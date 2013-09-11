@@ -125,7 +125,7 @@ TIBET:
 - [The Loader](wiki/The-TIBET-Loader) - A high-performance application
   component loader.
 
-While the loader is in some sense part of the TIBET micro-kernel it's an
+While the loader is essentially part of the TIBET micro-kernel it's an
 important enough component that it deserves separate coverage.
 
 TIBET's functional elements are leveraged in the execution contexts we support:
@@ -139,19 +139,22 @@ TIBET's functional elements are leveraged in the execution contexts we support:
 - [The IDE](wiki/The-TIBET-Immersive-Development-Environment-(IDE\)) - A fully
   immersive Smalltalk-inspired development environment.
 
-As with the functional elements, there's a "Fifth Context" for TIBET as
-well, namely what we call the TIBET Ecosystem, embodied most directly in
-the TIBET [Tag Store&trade;](wiki/The-TIBET-Tag-Store), which hosts
-versions of TIBET as well as versions of the various TIBET tags and
-extensions available from both Team TIBET and members of the community.
+As with the functional elements, there's a "Fifth Context" for TIBET as well:
+
+- the TIBET [Tag Store&trade;](wiki/The-TIBET-Tag-Store)
+
+The Tag Store&trade; hosts versions of TIBET as well as versions of the
+various TIBET tags and extensions available from both Team TIBET and
+members of the community. As such, it forms the hub of the TIBET
+ecosystem.
 
 
 # The Benefits Of TIBET
 
 Our elevator pitch for TIBET is simple:
 
-    TIBET 5.0 is a markup-driven, zero-reload web platform that makes
-    web apps more scalable, more maintainable, and more efficient.
+    TIBET 5.0 is a markup-driven, zero-reload, immersive web platform
+    that makes web development more scalable, maintainable, and efficient.
 
 Our summary defines three key goals/advantages for TIBET:
 
@@ -163,33 +166,56 @@ Our summary defines three key goals/advantages for TIBET:
 <a id="scalability" href="#"></a>
 ### Scalability
 
-##### The Client Grid
+There are two ways to look at the term scalability with respect to web
+development.
 
-For scalability TIBET leverages a modular client and server design which lets
-you organize your architecture to minimize load and maximize throughput.
+The common scalability question is "How many simultaneous users can your
+application support?"
 
-If you're using the TIBET Server you'll find TIBET's server infrastructure
-is federated, letting you add new nodes to scale as needed.
+The less common scalability question is "How many developer-hours did it
+take to build and maintain the application over it's lifespan?"
 
-Regardless of your server, TIBET's client-side capabilities allow you to
-migrate maximum functionality to the client, leveraging the almost
-infinite scalability of the "client grid".
+With TIBET we tried to answer both questions with an emphasis on the
+latter question when it came time to make design trade-offs.
 
-##### Common API kernel
+##### User Scalability
 
-To support flexible load balancing and a consistent development model TIBET
-provides common [kernel](wiki/The-TIBET-Kernel) APIs which run in both client
-and server. A common API foundation on both client and server means you can
-relocate functionality with few, if any, code changes.
+How many simultaneous users can an application that can run offline
+support? In some sense as many as you have.
 
-##### Unified event grid
+What happens when they all come online? A server designed to accept
+incoming requests to sync data can easily batch such requests. After
+all, its waited this long, it can wait a bit longer. So the answer
+effectively remains "as many as you have" if you design properly.
 
-One of the key features of TIBET is how it leverages events. Rather than routing
-requests like most frameworks TIBET converts both client and server requests
-into events. Convention-driven event handlers implicitly define your routes,
-improving maintenance. Events can be fired within a single node or across
-nodes. The resulting [grid](wiki/The-TIBET-Grid) of event-aware nodes is
-extremely flexible, fault tolerant, and scalable.
+By designing TIBET with a primary goal of running offline we've made
+TIBET as powerful as possible with respect to user scalability. With
+TIBET your applications are fully capable of leveraging what we call
+"The Client Grid", the largest, cheapest, most scalable computing grid
+there is. A grid composed of literally millions of free nodes.
+
+##### Developer Scalability
+
+You can't scale developers that don't exist. That being the case with
+TIBET we set about rebalancing the skill requirements for building
+web applications. We went back to the technology that let us create
+an internet full of billions and billions of pages. We went back to
+markup.
+
+Once we settled on markup as the core development "language" we set
+about designing tooling which would leverage that markup in new and
+more powerful ways. The result of that effort was the TIBET Shell,
+effectively a macro-processor for markup. By shifting the primary
+language of application development from JavaScript to markup and macros
+we believe we've enabled a new authoring pyramid, one which supports
+scaling web development without relying on hiring thousands and
+thousands of qualified JavaScript developers which don't exist.
+
+Not that being a skilled JavaScript developer isn't a good thing but,
+instead of needing everyone to be skilled at JavaScript, with TIBET we
+can rely on a small set of JavaScript developers supporting a large
+pyramid of markup-centric developers using markup-aware power-tools.
+
 
 <a id="maintainability" href="#"></a>
 ### Maintainability
@@ -202,13 +228,24 @@ type system and object-oriented (OO) extensions provide a solid foundation for
 organizing the code in large web applications -- applications which can
 easily exceed 50,000 lines of JavaScript.
 
+By taking a page from the Rails success story we've designed TIBET to
+prefer convention over configuration while still supporting extreme
+configuration when needed. As a result, most TIBET development can be
+done using immersive tools which support the conventions by default.
+
 ##### Reflection, not Routing
 
-As mentioned under Scalability, TIBET translates external inputs into events,
-but, rather than relying on subscription, TIBET relies on OO-driven reflection
-and Types to find and invoke your event handlers. TIBET's convention-driven
-lookup process naturally organizes your code. The result is code that is easier
-to maintain over time and easier for new developers to gain mastery over.
+TIBET translates external inputs into events, but, rather than relying
+on subscription, TIBET relies on OO-driven reflection and Types to find
+and invoke your event handlers. TIBET's convention-driven handler lookup 
+naturally organizes your code. The result is code that is easier to
+maintain over time and easier for new developers to gain mastery over.
+
+TIBET uses the same approach with respect to routing. By translating URL
+references into events (specifically Request events), TIBET leverages
+the same convention-based handler lookup process for URL changes that it
+uses for every other event type. The result is code that is consistent
+and easy to learn, even for new team members.
 
 ##### Tags <=> Types 
 
@@ -244,7 +281,7 @@ To make it easy to interact with your application on either side of the wire --
 without the overhead of reload/restart -- TIBET offers a powerful [Command Line
 Interface (CLI)](wiki/The-TIBET-Command-Line-(CLI\)). The CLI, which runs on
 both the client and server, allows you to interface directly with
-TIBET's command execution engine, the [TIBET Shell](wiki/The-TIBET-Shell).
+TIBET's tag execution engine, the [TIBET Shell](wiki/The-TIBET-Shell).
 Via the CLI and Shell you can leverage all the power of TIBET interactively.
 
 ##### Immersive Development Environment
