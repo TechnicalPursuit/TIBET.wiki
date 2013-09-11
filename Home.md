@@ -1,17 +1,19 @@
-# Overview
-
 Welcome to the TIBET development wiki!
 
-This wiki is used by the TIBET development team to help guide our
-efforts. You can think of content here as a forward-looking blueprint
-for TIBET. If you want to understand where TIBET is coming from and
-where it's going you're in the right place.
+If you want to understand where TIBET is coming from and where it's
+going you're in the right place. This wiki is used by the TIBET
+development team to help guide our efforts. You can think of content
+here as a forward-looking blueprint for TIBET. Not everything described
+here runs...yet.
 
-If you're looking for documentation for specific versions of TIBET you should visit
-<http://www.technicalpursuit.com>.
+NOTE: If you're looking for documentation for specific versions of TIBET you
+should visit <http://www.technicalpursuit.com>.
 
-If you're interested in a bit of design background read [The Zen Of
-TIBET](wiki/Zen).
+# The Zen Of TIBET
+
+If you'd like some background on the problems, priorities, and
+principles driving the design of TIBET you should take time to
+read over [The Zen Of TIBET](wiki/Zen).
 
 
 # The Elements Of TIBET
