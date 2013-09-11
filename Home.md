@@ -141,7 +141,7 @@ TIBET's functional elements are leveraged in the execution contexts we support:
 
 As with the functional elements, there's a "Fifth Context" for TIBET as well:
 
-- the TIBET [Tag Store&trade;](wiki/The-TIBET-Tag-Store)
+- [The Tag Store&trade;](wiki/The-TIBET-Tag-Store)
 
 The Tag Store&trade; hosts versions of TIBET as well as versions of the
 various TIBET tags and extensions available from both Team TIBET and
