@@ -119,7 +119,16 @@ In block-diagram terms TIBET is organized around four key functional elements:
 - [The Tags](wiki/The-TIBET-Tag-Library) - A library of common UI and functional
   tags/macros.
 
-These four elements are leveraged in the four execution contexts we support:
+There is a "Fifth Element" as it were, which is key to understanding
+TIBET:
+
+- [The Loader](wiki/The-TIBET-Loader) - A high-performance application
+  component loader.
+
+While the loader is in some sense part of the TIBET micro-kernel it's an
+important enough component that it deserves separate coverage.
+
+TIBET's functional elements are leveraged in the execution contexts we support:
 
 - [The CLI](wiki/The-TIBET-Command-Line-(CLI\)) - TIBET's universal command line
   for client and server.
@@ -130,10 +139,11 @@ These four elements are leveraged in the four execution contexts we support:
 - [The IDE](wiki/The-TIBET-Immersive-Development-Environment-(IDE\)) - A fully
   immersive Smalltalk-inspired development environment.
 
-# The TIBET Ecosystem
-
-The TIBET [Tag Store&trade;](wiki/The-TIBET-Tag-Store) hosts both community and
-Technical Pursuit extensions.
+As with the functional elements, there's a "Fifth Context" for TIBET as
+well, namely what we call the TIBET Ecosystem, embodied most directly in
+the TIBET [Tag Store&trade;](wiki/The-TIBET-Tag-Store), which hosts
+versions of TIBET as well as versions of the various TIBET tags and
+extensions available from both Team TIBET and members of the community.
 
 
 # The Benefits Of TIBET
