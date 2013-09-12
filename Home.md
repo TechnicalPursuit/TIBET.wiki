@@ -11,8 +11,8 @@ should visit <http://www.technicalpursuit.com>.
 
 # The Zen Of TIBET
 
-For background on the problems, principles, and priorities driving the design of
-TIBET you should take time to read over [The Zen Of TIBET](wiki/Zen).
+For a deep dive into the problems, principles, and priorities driving the design
+of TIBET you should take time to read over [The Zen Of TIBET](wiki/Zen).
 
 To sum up...
 
@@ -28,8 +28,6 @@ We focused on key issues we felt weren't fully addressed by other platforms:
 
 ##### Design Principles
 
-The potential solutions we generate follow from our design beliefs:
-
 - Never Send A Server To Do A Client's Job.
 - The Web Is Markup, CSS, & JavaScript. In That Order.
 - Everything Interesting Happens When You Least Expect It.
@@ -37,8 +35,6 @@ The potential solutions we generate follow from our design beliefs:
 - The Magic's In The Meta. Metadata. Metatypes. Metaprogramming.
 
 ##### Coding Principles
-
-The TIBET source code is the natural result of our coding beliefs:
 
 - Self-Documenting Code Is An Oxymoron. Document Your Intent.
 - Humans Make Lousy Compilers And Even Worse Interpreters.
