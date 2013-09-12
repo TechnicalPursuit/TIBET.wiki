@@ -11,14 +11,65 @@ should visit <http://www.technicalpursuit.com>.
 
 # The Zen Of TIBET
 
-If you'd like some background on the problems, priorities, and
-principles driving the design of TIBET you should take time to
-read over [The Zen Of TIBET](wiki/Zen).
+For background on the problems, principles, and priorities driving the design of
+TIBET you should take time to read over [The Zen Of TIBET](wiki/Zen).
+
+To sum up...
+
+### Problems
+
+We focused on key issues we felt weren't fully addressed by other platforms:
+
+- Too Much Server-Dependent Code.
+- Too Few JavaScript Developers.
+- Too Many Reloads / Time Sinks.
+
+### Principles
+
+##### Design Principles
+
+The potential solutions we generate follow from our design beliefs:
+
+- Never Send A Server To Do A Client's Job.
+- The Web Is Markup, CSS, & JavaScript. In That Order.
+- Everything Interesting Happens When You Least Expect It.
+- Messaging, Encapsulation, and Extremely Late Binding Work.
+- The Magic's In The Meta. Metadata. Metatypes. Metaprogramming.
+
+##### Coding Principles
+
+The TIBET source code is the natural result of our coding beliefs:
+
+- Self-Documenting Code Is An Oxymoron. Document Your Intent.
+- Humans Make Lousy Compilers And Even Worse Interpreters.
+- Shipped Code Lives Forever; Get It Right, Right Now.
+- Your Coding Standard Is The One Your Tools Enforce.
+- Craftsmen Code For The Exception Use Cases.
+
+### Priorities
+
+We rank-order our potential solutions via the following priorities:
+
+- Must Run Offline.
+- Should Be Maintainable Year After Year.
+- Should Support Interactive/Immersive Development.
+
+In the end these priorities follow from one simple rule:
+
+- Users Come First. Developers Come Second. Servers Serve Both.
+
+### Process
+
+There are a few aspects to our process that also deserve a mention:
+
+- Suspend Your Disbelief And Set The Design Amp To 11.
+- There's Probably Already A Standard For That.
+- Make It Work. Make It Right. Make It Fast.
 
 
 # The Elements Of TIBET
 
-In block-diagram terms TIBET is organized around four key functional elements:
+TIBET is organized around four key functional elements:
 
 - [The Kernel](wiki/The-TIBET-Kernel) - A common API foundation for client
   and server.
@@ -29,14 +80,14 @@ In block-diagram terms TIBET is organized around four key functional elements:
 - [The Tags](wiki/The-TIBET-Tag-Library) - A library of common UI and functional
   tags/macros.
 
-There is a "Fifth Element" as it were, which is key to understanding
+There is a "Fifth Element" as it were, which is also key to understanding
 TIBET:
 
 - [The Loader](wiki/The-TIBET-Loader) - A high-performance application
   component loader.
 
-While the loader is essentially part of the TIBET micro-kernel it's an
-important enough component that it deserves separate coverage.
+While the loader is technically part of the kernel it's an important
+enough component that it deserves separate coverage.
 
 TIBET's functional elements are leveraged in the execution contexts we support:
 
