@@ -11,22 +11,7 @@ should visit <http://www.technicalpursuit.com>.
 
 # The Zen Of TIBET
 
-The key thing to understand about TIBET is that it wasn't designed to solve a
-technical problem as much as it was designed to solve a resource problem. Or,
-more accurately, a number of resource-related problems.
-
-Another important aspect of understanding TIBET is realizing that our target
-application profile is a bit extreme. We built TIBET to support porting large
-applications with perhaps dozens or hundreds of screens to the web. As a result
-our priorities are a bit different from many other JavaScript platforms.
-
-Finally, our background working in dynamic and immersive environments like
-Smalltalk and Morphic as well as our long history of working to create visual
-tools for command-line environments (both SQL and Unix) means our design
-principles and approach are somewhat unique as well.
-
-For a deep dive into the problems, principles, and priorities driving the design
-of TIBET you should take time to read over [The Zen Of TIBET](http://www.technicalpursuit.com/docs/TheZenOfTIBET.pdf)
+For a deep dive you should take time to read over [The Zen Of TIBET](http://www.technicalpursuit.com/docs/TheZenOfTIBET.pdf)
 
 To sum up...
 
