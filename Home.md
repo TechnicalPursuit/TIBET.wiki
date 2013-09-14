@@ -94,7 +94,7 @@ TIBET's functional elements are leveraged in the execution contexts we support:
 - [The IDE](wiki/The-TIBET-Immersive-Development-Environment-(IDE\)) - A fully
   immersive Smalltalk-inspired development environment.
 
-As with the functional elements, there's a "Fifth Context" for TIBET as well:
+There's a "Fifth Context" for TIBET as well:
 
 - [The Tag Store&trade;](wiki/The-TIBET-Tag-Store)
 
@@ -126,11 +126,11 @@ development.
 The common scalability question is "How many simultaneous users can your
 application support?"
 
-The less common scalability question is "How many developer-hours did it
-take to build and maintain the application over it's lifespan?"
+The less common question is "How many developer-hours did it take to build and
+maintain over its lifespan?"
 
 With TIBET we tried to answer both questions with an emphasis on the
-latter question when it came time to make design trade-offs.
+latter when it came time to make design trade-offs.
 
 ##### User Scalability
 
@@ -150,11 +150,10 @@ there is. A grid composed of literally millions of free nodes.
 
 ##### Developer Scalability
 
-You can't scale developers that don't exist. That being the case with
+You can't scale developers that don't exist. That being the case, with
 TIBET we set about rebalancing the skill requirements for building
 web applications. We went back to the technology that let us create
-an internet full of billions and billions of pages. We went back to
-markup.
+an internet full of billions of pages. We went back to markup.
 
 Once we settled on markup as the core development "language" we set
 about designing tooling which would leverage that markup in new and
@@ -167,8 +166,8 @@ thousands of qualified JavaScript developers which don't exist.
 
 Not that being a skilled JavaScript developer isn't a good thing but,
 instead of needing everyone to be skilled at JavaScript, with TIBET we
-can rely on a small set of JavaScript developers supporting a large
-pyramid of markup-centric developers using markup-aware power-tools.
+can rely on a small set of JavaScript developers supporting a larger
+wedge of developers using markup-driven power-tools.
 
 
 <a id="maintainability" href="#"></a>
