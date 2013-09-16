@@ -65,6 +65,8 @@ Ok. Enough about Zen. On to TIBET....
 
 # The Elements Of TIBET
 
+### Functional Components
+
 TIBET is conceptually organized around four key functional elements:
 
 - [The Kernel](wiki/The-TIBET-Kernel) - A common API foundation for client
@@ -81,6 +83,7 @@ There is a "Fifth Element" as it were, which is also key to using TIBET:
 - [The Loader](wiki/The-TIBET-Loader) - A high-performance application
   component loader.
 
+### Execution Contexts
 
 TIBET's functional elements are leveraged in the execution contexts we support:
 
@@ -93,7 +96,7 @@ TIBET's functional elements are leveraged in the execution contexts we support:
 - [The IDE](wiki/The-TIBET-Immersive-Development-Environment-(IDE\)) - A fully
   immersive Smalltalk-inspired development environment.
 
-# The TIBET Tag Store&trade;
+### The TIBET Tag Store&trade;
 
 TIBET's [Tag Store&trade;](wiki/The-TIBET-Tag-Store) hosts versions of TIBET as
 well as tags and extensions available from both Team TIBET and members of the
