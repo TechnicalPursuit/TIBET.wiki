@@ -28,7 +28,7 @@ We designed TIBET to solve these issues simultaneously.
 
 ### Principles
 
-We operate from a set of strongly opininated beliefs...
+We operate from a set of strongly-opininated beliefs...
 
 ##### Design Principles
 
@@ -212,7 +212,7 @@ both the client and server, allows you to interface directly with
 TIBET's tag execution engine, the [TIBET Shell](wiki/The-TIBET-Shell).
 Via the CLI and Shell you can leverage all the power of TIBET interactively.
 
-##### Immersive Development Environment
+##### IDE++
 
 When you work on TIBET applications you're editing them while they run -- much
 like working with a wiki. Unlike a traditional wiki however, with our
@@ -230,3 +230,6 @@ workflow for JavaScript and the web.
 
 The TIBET 5.0 [development roadmap](wiki/The-TIBET-Development-Roadmap)
 outlines our development plan and key platform milestones. 
+
+
+### Welcome To TIBET!
