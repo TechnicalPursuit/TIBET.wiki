@@ -15,12 +15,14 @@ For a deep dive you should take time to read over [The Zen Of TIBET](http://www.
 
 To sum up...
 
+We see [architecture and authoring model](http://www.technicalpursuit.com/docs/Web5x5.pdf) as the two axes on which everything pivots. TIBET is focused on solving the problems associated with being in the wrong place on the architecture/authoring graph.
+
 ### Problems
 
 We focused on key issues we felt weren't fully addressed by other platforms:
 
-- Too Few JavaScript Developers.
 - Too Small An Application Library.
+- Too Few JavaScript Developers.
 - Too Many Reloads / Time Sinks.
 
 Solve these simultaneously.
@@ -31,21 +33,22 @@ Solve these simultaneously.
 
 - Web Applications Run On The Client, Not The Server.
 - Focus On Using Markup, CSS, & JavaScript. In That Order.
-- Everything Interesting Happens When You Least Expect It.
-- Suspend Disbelief And Set The Design Amp To 11.
 - Agility Requires Strength And Flexibility.
+- Everything Interesting Happens When You Least Expect It.
+- There's Probably Already A Standard For That.
 - Messaging, Encapsulation, and Extremely Late Binding.
 - The Magic's In The Meta. Metadata. Metatypes. Meta*.
-- There's Probably Already A Standard For That.
+- Suspend Disbelief And Set The Amp To 11.
 
 ##### Coding Principles
 
-- Self-Documenting Code Is An Oxymoron. Document Your Intent.
-- Humans Make Lousy Compilers And Even Worse Interpreters.
-- Shipped Code Lives Forever; Get It Right, Right Now.
+- Self-Documenting Code Is An Oxymoron. Document Intent.
+- Never Trust A Browser When Your Project Is On The Line.
 - Make It Work. Make It Right. Make It Fast.
+- Shipped Code Lives Forever; Get It Right, Right Now.
+- Craftsmen Treat Exceptions As First-Class Use Cases.
+- Humans Make Lousy Compilers And Even Worse Interpreters.
 - Your Coding Standard Is The One Your Tools Enforce.
-- Craftsmen Write Code For The Exception Use Cases.
 
 ### Priorities
 
@@ -56,10 +59,6 @@ We rank-order our potential solutions via the following priorities:
 - Should Be Maintainable Year After Year.
 - Should Support Interactive/Immersive Development.
 - May Support Execution Within A Server-Side Container.
-
-In the end these priorities follow from one simple rule:
-
-- Users Come First. Developers Come Second. Servers Serve Both.
 
 
 Ok. Enough about Zen. On to TIBET....
