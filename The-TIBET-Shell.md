@@ -1,5 +1,3 @@
-# Overview
-
 When working in the client we found it invaluable to have an interactive tool we
 could use to support debugging and experimentation. A 'workspace' in Smalltalk
 terms. But simply eval'ing JS was pretty limiting so over time we added little
@@ -7,12 +5,12 @@ features like command history, variables, and substitution.
 
 As our use of the shell grew we found ourselves wanting a modular way to
 extend the command set. We were already processing tags as macros and at some
-point we realized the entire system could be coalesced as higher-level XML
-scripting. That's today's TSH...UNIX meets sugared XML.
+point we realized the entire system could be coalesced as higher-level XML tags.
+That's today's TSH...UNIX meets sugared XML.
 
 Since many developers, ourselves included, don't like typing XML syntax we use a
 number of sugars, similar to the way HAML, SASS, and CoffeeScript have sugared
-their respective web content formats. (HAML can be used as shorthand XML).
+their respective web content formats. (HAML can be used as shorthand XML btw).
 
 You can extend the shell by creating custom tag types, unifying how you extend
 the shell with how you extend your TIBET environment in general. The majority of
@@ -71,20 +69,24 @@ templating engines are capable of. Thanks to the TSH, in TIBET, tags are macros.
 
 Most importantly, TIBET tags are _not_ just templating engines, they
 also serve as the controller during runtime event handling and as such
-are a key object in the native element's "Responder Chain" (See [The
-Grid](wiki/The-TIBET-Grid) for more details.) This allows the tag to
-provide both templating and event-handing within a coordinated component.
+are a key aspect of the native element's "Responder Chain" (See [The
+Grid](wiki/The-TIBET-Grid) for more details.)
+
+TIBET's ability to inherit behavior along both the "type track" and the
+"instance track" allows inheritable type methods to handle templating and
+singleton-specific  behavior while inheritable instance methods can
+take care of cases where unique instances are assigned to elements.
 
 ### TSH Character Usage
+
+From a syntax perspective a primary goal is to evaluate native JavaScript.
+As a result we decided to sugar TSH using characters that are either illegal in
+JS, or in the context within which they appear in a particular TSH command line.
 
 We obviously try to sugar things as much as possible so you don't have to deal
 with the verbose syntax of XML very often, in fact most shell input looks like
 normal JavaScript -- but you can always enter it as strict XML. This is useful
 since it means a CDATA block can always be used to escape tricky input.
-
-From a syntax perspective a primary goal is to evaluate native JavaScript.
-As a result we decided to sugar TSH using characters that are either illegal in
-JS, or in the context within which they appear in a particular TSH command line.
 
 ##### Unallocated Characters
 
@@ -142,7 +144,7 @@ outside of assignment or testing we require an escape to say something like
     ~ &tilde;
 
 Path prefix. This is TIBET's "virtual URI" prefix by default; an escape must be
-used to have a line start with a one's complement JS operation.
+used in TSH to have a line start with a one's complement JS operation.
 
     . &period;
 
@@ -234,45 +236,46 @@ a statement has a colon (:) then that word is taken as the tag/command name and
 that tag is looked up and provided with the attribute (parameter) values from
 the statement. A leading : simply defaults to the current namespace which can be
 set via the TSH's command line. This is typically the namespace of the current
-shell.
+shell. The default shell namespace is tsh so :clear is really tsh:clear.
 
 Word modifier if used in a history or variable substitution as in #3:2 which
 would refer to the third word in event #3.
 
 ### TSH Operators
 
-    '.|', '.&', '.|&',          //  pipe w/wo stderr
-    '.|*', '.&*', '.|&*',       //  pipe w/wo stderr (iterate/splat)
-    '.|?', '.&?', '.|&?',       //  pipe w/wo stderr
-                                //  (filter follows)
-    '.|?*', '.&?*', '.|&?*',    //  pipe w/wo stderr
-                                //  (splatted filter)
+To simplify our tokenizer/parser operation we chose to prefix typical
+UNIX shell symbols which are valid JS operators with a '.' period. As a
+result UNIX's vertical bar pipe symbol of | becomes .| in TSH.
 
-    '.||', '.&&',               //  conditional pipes
+The following are TSH operators:
 
-    '.>', '.&>', '.>&',         //  output w/wo stderr
-    '.>!', '.&>!', '.>&!',      //  output w/wo stderr (save)
-    '.>>', '.&>>', '.>>&',      //  output and append w/wo stderr
-    '.>>!', '.&>>!', '.>>&!',   //  output and append w/wo stderr
-                                //  (save)
+    .|  .&  .|&           //  pipe w/wo stderr
+    .|*  .&*  .|&*        //  pipe w/wo stderr (splat means iterate)
+    .|?  .&?  .|&?        //  pipe w/wo stderr (? means filter follows)
 
-    '.<',                       //  input redirection
-    '.<!',                      //  input redirection with refresh
-                                //  true
+    .|?*  .&?*  .|&?*     //  pipe w/wo stderr (iterate and filter)
 
-    '.<<',                      //  'here document'
+    .||  .&&              //  conditional pipes
 
-    '.;',                       //  pipe segment terminator
+    .>  .&>  .>&          //  output w/wo stderr
+    .>!  .&>!  .>&!       //  output w/wo stderr (! means save/force)
+    .>>  .&>>  .>>&       //  output and append w/wo stderr
+    .>>!  .&>>!  .>>&!    //  output and append w/wo stderr (save/force)
 
-    '.((', '.))',               //  nested tsh:script with own
-                                //  request
-    '.{{', '.}}',               //  nested tsh:script with shared
-                                //  request
-    '.[[', '.]]',               //  CDATA content sugar
+    .<                    //  input redirection
+    .<!                   //  input redirection with force refresh true
 
-    '<?', '?>',                 //  XML processing instruction
-    '<![', ']]>',               //  XML CDATA open and close
-    '</', '/>'                  //  XML tag close operators
+    .<< XYZ               //  'here document'
+
+    .;                    //  pipe segment terminator (start new command)
+
+    .((  .))              //  nested tsh:script with new request
+    .{{  .}}              //  nested tsh:script with shared request
+    .[[  .]]              //  CDATA content sugar
+
+    <?  ?>                //  XML processing instruction
+    <![  ]]>              //  XML CDATA open and close
+    </  />                //  XML tag close operators
 
 
 ### TSH Sugars
@@ -288,7 +291,7 @@ command execution when history/alias expansion is being performed each expanded
 command is repartitioned as needed, but those partitions don't create individual
 history entries.
 
-Specific pipe syntax processed by this command includes:
+Specific pipe syntax examples include:
 
     a .| b (pipe stdout)
     a .& b (pipe stderr)
@@ -303,7 +306,10 @@ than pass the collection as the input value. An example might be:
 
     a.|\* b (pipe stdout and iterate over it)
 
-In addition to the splatting syntax which drives iteration by those
+In this example, assuming 'a' was an array 'b' will be invoked on the content
+of the array item-by-item, not on the array itself.
+
+In addition to the splatting syntax which drives iteration for those
 commands/tags which support it there is a sugar for 'query' which
 allows strings/selectors to be placed inline in the pipe for use as
 extended conditionals. When using this syntax place the ? directly
@@ -312,6 +318,9 @@ operator:
 
     a .|? b (pipe stdout and query it via b)
     a .|?\* b (pipe stdout and query each item via b)
+
+In this example 'b' can be a regular expression or any other object
+which implements the shells filtering hook methods.
 
 Redirects define values for stdin, stdout, and/or stderr relative to
 a command. As such they define simple pipes where there is an implied
@@ -369,6 +378,11 @@ CDATA blocks.
     1+2 (simple command)
 
     <tsh:cmd><![CDATA[1+2]]></tsh:cmd>
+
+NOTE that commands of this form will only execute when run via the
+interactive tools. You cannot use commands of this form in pages or
+other input content outside of the interactive command line for
+security reasons (eval only works for the CLI).
 
 Multiple commands and input can be mixed using semicolons as
 statement terminators. Pipe and redirect symbols also act as

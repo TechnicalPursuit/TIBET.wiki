@@ -1,5 +1,3 @@
-# Overview
-
 The TIBET Command Line (CLI) provides a user interface and execution context for
 a [TIBET Shell](wiki/The-TIBET-Shell) instance. As a result, the CLI can run on
 both the client and server, albeit with slightly different UI specifics and
@@ -10,7 +8,8 @@ can enter a command and see the results of its output. The simplicity of this
 interface can be a bit deceiving though, particularly in the client where HTML
 and SVG are used for rendering. In the client environment in particular the
 output can include links or other interactive elements up to the point of
-rendering "mini-applications" as the result of your command input.
+rendering "applications" as the result of your command input.
+
 
 # Server-Side CLI
 
@@ -41,6 +40,7 @@ On the server side the CLI's command set is focused on three activities:
 - runtime administration
 - interactive scripting
 
+
 # Application Development
 
 Application development refers to the various "development lifecycle" events all
@@ -51,6 +51,7 @@ applications require. This includes:
 - application testing
 - application packaging
 - application deployment
+
 
 # Application Creation/Extension
 
@@ -65,28 +66,23 @@ Builds a new application or component named {target} by cloning a template
 referenced by {template} and putting the newly cloned application in the
 location specified by {target}.
 
-You can clone any existing application (or any template of any scale for that matter) using this command. 
+You can clone any existing application (or any template of any scale for that
+matter) using this command. 
 
 The template and target specifiers are expected to be URIs, typically file://
 uris or TIBET virtual uris. Absolute and relative path references also work.
 
-Templates are stored
-in the TIBET platform's 'dna' directory.
+Templates are stored in the TIBET platform's 'dna' directory.
 
 
 Currently supported templates include:
 
-* tibet - Uses the TIBET server.
-* nodejs - Uses Node.js + 'connect'.
+* tibet - Uses the optional TIBET server.
+* connect - Uses Node.js + 'connect'.
 * rails3 - Uses a Rails 3.x server. (Requires Ruby/Rails to be installed.)
 * couch - Uses CouchDB as the server. (Requires CouchDB to be installed.)
+* zero - Uses a "Zero Server" configuration.
 
-### Existing Server
-
-
-### No Server
-
-* noserver - Uses a "Zero Server" configuration.
 
 # Application Dependencies
 
@@ -94,6 +90,7 @@ Currently supported templates include:
 
 Installs a TIBET component, typically a tag or namespace, in the appropriate
 location(s). Use 'uninstall' to remove the component.
+
 
 # Application Testing
 
@@ -105,6 +102,21 @@ not directory or file scanning.
 
 The {target} is expected to be a URI, typically a file:// uri, TIBET virtual
 uri, or an object identity URN. 
+
+
+# Freezing a TIBET version
+
+All TIBET's clone operations create a link from the globally-installed
+TIBET platform into your application directory. This is a good option
+during development, but for production deployment, or to use a different
+version of TIBET with different applications, you may want to 'freeze' a
+version of TIBET in your application's directory.
+
+    tibet> freeze [@version]
+
+By default the freeze command will install the currently referenced
+version of TIBET in the current application's directory structure.
+
 
 # Application Packaging
 
@@ -121,6 +133,7 @@ During minification/compilation assets can be inlined, concatenated, etc. to
 to optimize performance. TIBET's manifest structure provides metadata sufficient
 to do a properly optimized build.
 
+
 # Application Deployment
 
     tibet> deploy {source} {target} 
@@ -131,6 +144,7 @@ command expects the {source} and {target} to be URIs of one form or another.
 In this case the target is resolved first, and then asked to process a deploy()
 operation with the source as input. So a target which resolves to Heroku
 might do a Heroku-specific deployment.
+
 
 # Runtime Administration
 
@@ -148,6 +162,7 @@ looks up a tag, in this case, the <tsh:server> tag, and uses the rest of
 the command line to provide that tag with attribute/child content as parameters.
 The specifics of what happens next are up to the tag's implementation of run().
 
+
 # Interactive Scripting
 
 Interactive scripting sounds like a special case, but in reality it's just more
@@ -156,6 +171,7 @@ input in the same fashion, by looking up tags and invoking their methods. To
 support interactive scripting TIBET comes with standard tags that allow you to
 have loops, if/then/else checks, and other logical constructs within your
 tag-based (but heavily-sugared) input.
+
 
 # Client-Side CLI
 

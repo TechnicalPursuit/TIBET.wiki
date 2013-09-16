@@ -1,7 +1,6 @@
-# Overview
-
 The TIBET Tag Library or "taglib" is a set of common tags provided with TIBET,
 a "stdlib" for the TIBET Shell to process, if you will.
+
 
 # What Is A Tag?
 
@@ -13,6 +12,7 @@ The two most common interactions are requests to 'render' and 'awaken', which
 correspond to requests to produce HTML for display and to do any post-rendering
 work once the HTML is in a window. Those events are appropriate for tags which
 are UI-centric, but not all tags are focused on display, at least not in TIBET.
+
 
 # Tag Classifications
 
@@ -27,20 +27,22 @@ There are three basic classifications of tags in TIBET:
 UI tag types serve a dual purpose in TIBET, serving as translators of their 
 macro representation into a final rendering format, and as controllers for
 runtime events occuring with respect to that rendered form. The split between
-different states/phases like "compile time" and "runtime" is managed by the tag
-type. Typically, compile time operations are type methods and runtime operations
-are instance methods.
+different states/phases such as "compile time" and "runtime" is managed by the
+tag type. Typically, compile time operations are type methods and runtime
+operations are instance methods. This split is made possible in part by
+TIBET's enhanced OO infrastructure which allows types to inherit
+properties and behavior, not just their instances.
 
 During translation, which occurs before any UI is placed in a window, methods
 on the tag types are invoked to transform the tag into its window-compatible
 representation. These may produce HTML, but they can also produce SVG or other
 visual representations based on the nature of the target "canvas".
 
-At runtime, unless overridden by an explicit controller specification, the tag
-type is used as the default controller type for the rendered UI elements
-and any matching event handler invocations are processed by an instance
-of the type. For performance reasons many types make use of a singleton
-instance and this behavior is easy to leverage in your own tag types.
+At runtime, unless overridden by an explicit controller specification,
+the tag type is used as the default controller type for the rendered UI
+elements. Any matching event handler invocations are processed by the 
+type, which can determine when and if to create a new instance to manage
+the processing. Many types handle things themselves as "singletons".
 
 A simple example of a UI tag would be a 'hello world' tag:
 
@@ -104,8 +106,8 @@ place, the type definition, and our entire application updates automatically.
 
 Action tags have a singular purpose: to provide a markup-based "hook" to program
 functionality. Action tags are not required to transform their representation so
-they rarely implement a 'transform' method as most UI tags do. Instead, they
-often implement an 'execute' method which is invoked any time the tag is run.
+they rarely implement a 'render' method as most UI tags do. Instead, they
+typically implement 'execute', which is invoked any time the tag is run.
 
 A simple example of an action tag might be:
 
@@ -148,6 +150,7 @@ Info tags of this type are used in TIBET for a variety of specific purposes but
 the general purpose is to place common information on a single element to avoid
 having to place repetitive data across elements, reducing overhead.
 
+
 # Tag "Bundles"
 
 The TIBET [Tag Store&trade;](wiki/The-TIBET-Tag-Store) allows tags and their
@@ -157,7 +160,7 @@ to function as a proper tag "bundle".
 It's critical to point out that a tag bundle is _not_ strictly a directory
 (although it _may_ be). Instead, a tag bundle is a virtual collection of the
 resources a tag needs to function properly. The collection of dependencies is
-managed by the tag type via common methods.
+managed by the tag type via common methods. 
 
 The specific layout of a "tag bundle" can vary, but in all cases a tag bundle
 includes the JavaScript file defining the tag type itself. Additional assets
@@ -195,6 +198,7 @@ tag is ever used without consulting the type. This means that in TIBET the only
 file that has to be findable by the framework is the type file. Logic in that
 file is then invoked to access all assets related to that type.
 
+
 # The Tag Type
 
 The JavaScript file for a tag must, at a minimum, include a line of the form:
@@ -228,31 +232,34 @@ data allows tags to rely on their load path to find related assets.
 For example, if our example:hello tag had CSS it could assume the CSS file would
 be found in its load path, and could load it via:
    
-    // By default load a CSS file from ~this/{prefix}_{localname}.css. 
     var css = this.loadCSS();
+
+By default TIBET would load the CSS file from ~this/{prefix}\_{localname}.css
+where ~this resolves to "the home/load path of the current type".
 
 The resulting asset, a CSS style sheet in this case, can then be added to the
 current page or otherwise used as needed. 
 
 ### Tag Templates
 
-In our example:hello tag demonstration earlier we implemented the transform
+In our example:hello tag demonstration earlier we implemented the render
 method by returning hard-coded HTML. That's OK, but it's far more maintainable
 in many cases to use an external template file. As with CSS files, the tag's
 loader reflection data can again help:
 
-    // By default load a template from ~this/{prefix}_{localname}.{engine}
+    // Load a template from ~this/{prefix}_{localname}.{engine}
     var template = this.loadTemplate();
 
 In the previous code the default templating engine extension is used to help
 build the file name to load. If Handlebars was set as the engine then we could
 assume we'd try to load ~this/example\_hello.hb as our template file.
 
+
 # Common Tags
 
 ### Common UI Tags
 
-A core part of the taglib, but one we don't define explicitly tag by tag, is the
+A core part of the taglib, but one we don't define explicitly tag by tag, is 
 built-in support for all HTML and SVG tags. These tags all have types in TIBET.
 We focus here on the tags which aren't found in HTML5, but which are consistent
 representations of widgets most applications require.
@@ -337,5 +344,6 @@ in the TSH are also part of the basic taglib. Some examples include:
 - tsh:uri
 
 The tag library is expected to grow extensively over time. The primary
-clearinghouse for new tags and tag sets is the TIBET [Tag Store&trade;](wiki/The-TIBET-Tag-Store).
+clearinghouse for new tags and tag sets is the TIBET [Tag
+Store&trade;](wiki/The-TIBET-Tag-Store).
 
