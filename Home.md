@@ -3,19 +3,18 @@ Welcome to the TIBET development wiki!
 If you want to understand where TIBET is coming from and where it's
 going you're in the right place. This wiki is used by the TIBET
 development team to help guide our efforts. You can think of content
-here as a forward-looking blueprint for TIBET. Not everything described
-here runs...yet.
+here as a forward-looking blueprint for TIBET.
 
 NOTE: If you're looking for documentation for specific versions of TIBET you
 should visit <http://www.technicalpursuit.com>.
 
 # The Zen Of TIBET
 
+We see [architecture and authoring model](http://www.technicalpursuit.com/docs/Web5x5.pdf) as the two axes on which everything pivots. TIBET is focused on solving the problems we feel will enabling us all to move "up and to the right" along those axes.
+
 For a deep dive you should take time to read over [The Zen Of TIBET](http://www.technicalpursuit.com/docs/TheZenOfTIBET.pdf)
 
 To sum up...
-
-We see [architecture and authoring model](http://www.technicalpursuit.com/docs/Web5x5.pdf) as the two axes on which everything pivots. TIBET is focused on solving the problems associated with being in the wrong place on the architecture/authoring graph.
 
 ### Problems
 
@@ -121,21 +120,18 @@ Our summary defines three key goals/advantages for TIBET:
 ### Scalability
 
 There are two ways to look at the term scalability with respect to web
-development.
+development:
 
-The common scalability question is "How many simultaneous users can your
-application support?"
+- How many simultaneous users can your application support?
+- How many developer-hours did it take to build and maintain?
 
-The less common question is "How many developer-hours did it take to build and
-maintain over its lifespan?"
-
-With TIBET we tried to answer both questions with an emphasis on the
-latter when it came time to make design trade-offs.
+With TIBET we tried to answer both of these questions.
 
 ##### User Scalability
 
-How many simultaneous users can an application that can run offline
-support? In some sense as many as you have.
+Q: How many simultaneous users can an offline-capable application support?
+
+A: In some sense as many as you have.
 
 What happens when they all come online? A server designed to accept
 incoming requests to sync data can easily batch such requests. After
@@ -150,24 +146,21 @@ there is. A grid composed of literally millions of free nodes.
 
 ##### Developer Scalability
 
-You can't scale developers that don't exist. That being the case, with
-TIBET we set about rebalancing the skill requirements for building
-web applications. We went back to the technology that let us create
-an internet full of billions of pages. We went back to markup.
+You can't scale up with developers that don't exist.
+
+With TIBET we set about rebalancing the skill requirements for building web
+applications. We went back to the technology that let us create an internet full
+of billions of pages. We went back to markup.
 
 Once we settled on markup as the core development "language" we set
 about designing tooling which would leverage that markup in new and
 more powerful ways. The result of that effort was the TIBET Shell,
-effectively a macro-processor for markup. By shifting the primary
-language of application development from JavaScript to markup and macros
-we believe we've enabled a new authoring pyramid, one which supports
-scaling web development without relying on hiring thousands and
-thousands of qualified JavaScript developers which don't exist.
+effectively a macro-processor for markup.
 
-Not that being a skilled JavaScript developer isn't a good thing but,
-instead of needing everyone to be skilled at JavaScript, with TIBET we
-can rely on a small set of JavaScript developers supporting a larger
-wedge of developers using markup-driven power-tools.
+By shifting the primary language of application development from JavaScript to
+markup and macros we believe we've enabled a new authoring pyramid, one which
+allows a small group of skilled JavaScript developers to support a much larger
+set of developers who leverage interactive tooling to author with markup.
 
 
 <a id="maintainability" href="#"></a>
@@ -176,27 +169,26 @@ wedge of developers using markup-driven power-tools.
 ##### Powerful Metaobject OO
 
 Writing large applications in Javascript without support for keeping your code
-organized leads to apps that are hard to maintain. TIBET's metaobject-powered
+organized leads to apps that are hard to maintain. TIBET's metaobject-driven
 type system and object-oriented (OO) extensions provide a solid foundation for
-organizing the code in large web applications -- applications which can
-easily exceed 50,000 lines of JavaScript.
+organizing the code in large web applications.
 
-By taking a page from the Rails success story we've designed TIBET to
-prefer convention over configuration while still supporting extreme
-configuration when needed. As a result, most TIBET development can be
-done using immersive tools which support the conventions by default.
+Taking a page from the Rails success story, we've also designed TIBET to prefer
+convention over configuration while still supporting extreme configuration when
+needed. As a result, most TIBET development can be done using immersive tools
+which support the conventions by default.
 
 ##### Reflection, not Routing
 
-TIBET translates external inputs into events, but, rather than relying
-on subscription, TIBET relies on OO-driven reflection and Types to find
-and invoke your event handlers. TIBET's convention-driven handler lookup 
-naturally organizes your code. The result is code that is easier to
-maintain over time and easier for new developers to gain mastery over.
+TIBET translates external requests into events, but, rather than relying on
+subscription, TIBET relies on metadata and reflection to find and invoke your
+event handlers. TIBET's convention-driven handler lookup naturally organizes
+your code. The result is code that is easier to maintain over time and easier
+for new developers to gain mastery over.
 
 TIBET uses the same approach with respect to routing. By translating URL
-references into events (specifically Request events), TIBET leverages
-the same convention-based handler lookup process for URL changes that it
+requests into events (specifically Request events), TIBET leverages
+the same convention-based lookup process for URL changes that it
 uses for every other event type. The result is code that is consistent
 and easy to learn, even for new team members.
 
