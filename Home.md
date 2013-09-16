@@ -25,7 +25,7 @@ We focused on key issues we felt weren't fully addressed by other platforms:
 - Too Few JavaScript Developers.
 - Too Many Reloads / Time Sinks.
 
-Solve these simultaneously.
+We designed TIBET to solve these issues simultaneously.
 
 ### Principles
 
@@ -93,12 +93,10 @@ TIBET's functional elements are leveraged in the execution contexts we support:
 - [The IDE](wiki/The-TIBET-Immersive-Development-Environment-(IDE\)) - A fully
   immersive Smalltalk-inspired development environment.
 
-There's a "Fifth Context" for TIBET as well:
+# The TIBET Tag Store&trade;
 
-- [The Tag Store&trade;](wiki/The-TIBET-Tag-Store)
-
-The Tag Store&trade; hosts versions of TIBET as well as versions of the various
-TIBET tags and extensions available from both Team TIBET and members of the
+TIBET's [Tag Store&trade;](wiki/The-TIBET-Tag-Store) hosts versions of TIBET as
+well as tags and extensions available from both Team TIBET and members of the
 community. As such, it forms the hub of the TIBET ecosystem.
 
 
