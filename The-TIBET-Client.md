@@ -28,7 +28,7 @@ libraries are often loaded dynamically rather than as part of the core Client.
     + --------------------------------------- +
              ||                      ||
     + --------------------------------------- +
-    |              Browser "JSVM"             |
+    |                Browser X                |
     + --------------------------------------- +
 
 The Client's packaging approach is uniquely optimized for large, "transactional"
