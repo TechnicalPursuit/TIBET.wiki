@@ -5,16 +5,23 @@ going you're in the right place. This wiki is used by the TIBET
 development team to help guide our efforts. You can think of content
 here as a forward-looking blueprint for TIBET.
 
-NOTE: If you're looking for documentation for specific versions of TIBET you
+We've been building enterprise-class web applications and frameworks
+since 1997. We documented some of what we learned in [our journey with
+TIBET.](http://www.technicalpursuit.com/docs/TIBETPlatformVision.pdf)
+
+We see architecture and authoring model as the [two axes on which
+progress pivots] (http://www.technicalpursuit.com/docs/Web5x5.pdf).
+TIBET is focused on helping us all to move "up and to the right" along
+those axes. 
+
+If you're looking for documentation for specific versions of TIBET you
 should visit <http://www.technicalpursuit.com>.
 
 # The Zen Of TIBET
 
-We see [architecture and authoring model](http://www.technicalpursuit.com/docs/Web5x5.pdf) as the two axes on which everything pivots. TIBET is focused on solving the problems we feel will enable us all to move "up and to the right" along those axes.
+For a deep look read [The Zen Of TIBET.](http://www.technicalpursuit.com/docs/TheZenOfTIBET.pdf)
 
-For a deep dive you should take time to read over [The Zen Of TIBET.](http://www.technicalpursuit.com/docs/TheZenOfTIBET.pdf)
-
-To sum up...
+For context...
 
 ### Problems
 
@@ -38,7 +45,7 @@ We operate from a set of strongly-opininated beliefs...
 - Everything Interesting Happens When You Least Expect It.
 - There's Probably Already A Standard For That.
 - Messaging, Encapsulation, and Extremely Late Binding.
-- The Magic's In The Meta. Metadata. Metatypes. Meta*.
+- The Magic's In The Meta. Metadata. Metatypes. Meta\*.
 - Suspend Disbelief And Set The Amp To 11.
 
 ##### Coding Principles
@@ -100,130 +107,6 @@ TIBET's functional elements are leveraged in four execution contexts:
 TIBET's [Tag Store&trade;](wiki/The-TIBET-Tag-Store) hosts versions of TIBET as
 well as tags and extensions available from both "Team TIBET" and members of the
 TIBET community. As such, it forms the hub of the TIBET ecosystem.
-
-
-# The Benefits Of TIBET
-
-Our summary of TIBET is simple:
-
-    TIBET 5.0 is a markup-driven, zero-reload, immersive web platform
-    that makes web development more scalable, maintainable, and efficient.
-
-That summary defines three key benefits:
-
-- [Scalability](#scalability)
-- [Maintainability](#maintainability)
-- [Efficiency](#efficiency)
-
-
-<a id="scalability" href="#"></a>
-### Scalability
-
-There are two ways to look at the term scalability with respect to web
-development:
-
-- How many simultaneous users can your application support?
-- How many developer-hours did it take to build and maintain?
-
-With TIBET we tried to answer both of these questions.
-
-##### User Scalability
-
-Q: How many simultaneous users can an offline-capable application support?<br/>
-A: In some sense as many as you have.
-
-By designing TIBET with a primary goal of running offline we've made
-TIBET as powerful as possible with respect to user scalability. With
-TIBET your applications are fully capable of leveraging what we call
-"The Client Grid", the largest, cheapest, most scalable computing grid
-there is. A grid composed of literally millions of free nodes.
-
-##### Developer Scalability
-
-You can't scale up development with developers that don't exist.
-
-With TIBET we set about rebalancing the skill requirements to emphasize markup
-over JavaScript. By shifting the primary language of application development
-from JavaScript to markup and macros we've enabled a viable "authoring pyramid"
-which allows a small group of skilled JavaScript developers to support a much
-larger set of developers who author with markup customized to your requirements.
-
-
-<a id="maintainability" href="#"></a>
-### Maintainability
-
-##### Powerful Metadata-enhanced OO
-
-Writing large applications in Javascript without support for keeping your code
-organized leads to apps that are hard to maintain. TIBET's advanced type system
-and object-oriented extensions provide a solid foundation for organizing the
-code in large web applications.
-
-Taking a page from the Rails success story, we've also designed TIBET to prefer
-convention over configuration. As a result, most TIBET development can be done
-using immersive tools which support the conventions by default, yet allow
-configuration when your application demands require it.
-
-##### Reflection, not Routing
-
-Rather than relying on manual subscription TIBET relies on metadata and
-reflection to find and invoke event handlers. TIBET's convention-driven
-handler lookup naturally organizes your code. The result is code that's easier
-to maintain over time and easier for new developers to gain mastery over.
-
-TIBET uses the same approach with respect to routing. TIBET leverages
-the same convention-based lookup process for URL requests that it uses for every
-other event type. The result is code that is consistent and easy to maintain.
-
-##### Tags Are Types 
-
-TIBET tags are smart macros, not dumb text.
-
-Each tag you use is mapped to a TIBET Type, a Type whose methods define each
-tag's unique behavior during rendering, page insertion/activation, and in
-response to runtime events. Tag methods, like event handlers, follow a strict
-naming convention which ensures your tags stay maintainable and shareable
-between any TIBET application.
-
-A [tag library](wiki/The-TIBET-Tag-Library) for common UI and "action" elements
-is provided with TIBET. The TIBET [Tag Store&trade;](wiki/The-TIBET-Tag-Store)
-provides access to a clearinghouse of additional tag-based functionality.
-
-<a id="efficiency" href=""></a>
-### Efficiency
-
-##### Zero Reload/Restart
-
-As web developers most of us have hit Reload so many times we don't even stop
-to consider just how much valuable time is lost waiting, re-entering data,
-resetting context, etc. With TIBET we decided to do something about Reload. We
-decided to eliminate it. 
-
-We designed both the TIBET client and server to be hot-reload capable, meaning
-at any time you can load new code into the client or server without having
-to restart either one. With TIBET you don't lose your context, data, or flow.
-
-##### CLI / TIBET Shell
-
-To make it easy to interact with your application on either side of the wire --
-without the overhead of reload/restart -- TIBET offers a powerful [Command Line
-Interface (CLI)](wiki/The-TIBET-Command-Line-(CLI\)). The CLI, which runs on
-both the client and server, allows you to interface directly with
-TIBET's tag execution engine, the [TIBET Shell](wiki/The-TIBET-Shell).
-Via the CLI and Shell you can leverage all the power of TIBET interactively.
-
-##### IDE++
-
-When you work on TIBET applications you're editing them while they run -- much
-like working with a wiki. Unlike a traditional wiki however, with our
-[immersive development
-environment](wiki/The-TIBET-Immersive-Development-Environment-(IDE\)) you're
-developing with the full power of TIBET's Shell, tags, types, and reflection
-capabilities at your disposal.
-
-The TIBET IDE isn't a text editor ported to the browser and labeled "IDE" --
-it's an immersive, interactive, imaginative reconstruction of a Smalltalk-like
-workflow for JavaScript and the web.
 
 
 # Development Roadmap
