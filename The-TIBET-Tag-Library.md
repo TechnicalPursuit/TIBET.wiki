@@ -46,17 +46,13 @@ the processing. Many types handle things themselves as "singletons".
 
 A simple example of a UI tag would be a 'hello world' tag:
 
-<pre>
-<example:hello/>
-</pre>
+    <example:hello/>
 
 While we've left out the namespace declaration here our tag uses an 'example'
 prefix and has a local name of 'hello'. Presumbly the simplest implementation of
 such a tag's rendering handler would write out some native HTML of the form:
 
-<pre>
-<h1>hello world</h1>
-</pre>
+    <h1>hello world</h1>
 
 To implement this tag in TIBET we might use the following code:
 
