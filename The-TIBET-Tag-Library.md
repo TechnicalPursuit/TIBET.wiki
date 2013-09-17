@@ -54,31 +54,25 @@ such a tag's rendering handler would write out some native HTML of the form:
 
     <h1>hello world</h1>
 
-To implement this tag in TIBET we might use the following code:
+To create this tag in TIBET we might use the following code:
 
-<pre>
-'example:'.addSubtype('hello');
-</pre>
+    'example:'.addSubtype('hello');
 
-To go along with our new tag type we can choose to implement the rendering a
-couple of ways.
+To go along with our new tag type we can implement the 'render' method
+which will ultimately convert our tag in a couple of ways.
 
 First, we can create a file in the tag "bundle" (a directory containing all
 tag-related resources) with the name example_hello.{view_engine} where the
 extension {view_engine} is replaced with whatever templating engine you have
 configured. For example, we might use handlebars with example_hello.hb:
 
-<pre>
-  <h1 t:tag="\{\{this.tagname}}">hello world</h1>
-</pre>
+    <h1 t:tag="\{\{this.tagname}}">hello world</h1>
 
 Second, we can implement a 'render' method which does the work:
 
-<pre>
-'example:hello'.addTypeMethod('render', function(node) {
-    return '\<h1 t:tag="example:hello">hello world</h1>';
-});
-</pre>
+    'example:hello'.addTypeMethod('render', function(node) {
+        return '\<h1 t:tag="example:hello">hello world</h1>';
+    });
 
 Note that in our earlier code sample we keep the original tag name as an
 attribute (t:tag) which tells us the H1 tag originated as an example:hello tag.
@@ -88,11 +82,9 @@ and it helps the system connect the example:hello type for event processing.
 Let's say we want our hello tag to respond to click events with an alert(). We
 can implement the handler easily by following TIBET's naming convention:
 
-<pre>
-'example:hello'.addTypeMethod('onClick', function(node) {
-    alert('Hello!');
-});
-</pre>
+    'example:hello'.addTypeMethod('onClick', function(node) {
+        alert('Hello!');
+    });
 
 Now we have an example:hello tag we can use in any page, in any application. If
 we decide we need to alter the functionality of our tag we change it in one
@@ -107,19 +99,15 @@ typically implement 'execute', which is invoked any time the tag is run.
 
 A simple example of an action tag might be:
 
-<pre>
-<example:alert text="Hello!"/>
-</pre>
+    <example:alert text="Hello!"/>
 
 To implement this tag fully we'd use the following code:
 
-<pre>
-'example:'.addSubtype('alert');
+    'example:'.addSubtype('alert');
 
-'example:alert'.addTypeMethod('execute', function(node) {
-    alert(node.getAttribute('text'));
-});
-</pre>
+    'example:alert'.addTypeMethod('execute', function(node) {
+        alert(node.getAttribute('text'));
+    });
 
 Note that we can use the specific tag's DOM node, provided as a parameter, to
 get access to the tag's attribute data, child content, etc.
@@ -132,11 +120,9 @@ TIBET itself.
 
 An example might be:
 
-<pre>
-<drag:info id="foo_info" srctype="Foo" lock="horizontal"/>
+    <drag:info id="foo_info" srctype="Foo" lock="horizontal"/>
 
-<div drag:info="foo_info">I only move vertically!</div>
-</pre>
+    <div drag:info="foo_info">I only move vertically!</div>
 
 In the previous example our div references drag:info which tells it that it's of
 the source type "Foo" (useful for matching suitable drop targets) and that it's
@@ -199,7 +185,7 @@ file is then invoked to access all assets related to that type.
 
 The JavaScript file for a tag must, at a minimum, include a line of the form:
 
-{supertype}.addSubtype('{prefix}:{localname}');
+    {supertype}.addSubtype('{prefix}:{localname}');
 
 This line declares the new tag type as being a subtype of 'supertype' so TIBET
 knows how to construct the new type and what functionality it will inherit.
@@ -243,7 +229,6 @@ method by returning hard-coded HTML. That's OK, but it's far more maintainable
 in many cases to use an external template file. As with CSS files, the tag's
 loader reflection data can again help:
 
-    // Load a template from ~this/{prefix}_{localname}.{engine}
     var template = this.loadTemplate();
 
 In the previous code the default templating engine extension is used to help
