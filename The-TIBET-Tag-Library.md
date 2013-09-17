@@ -54,30 +54,40 @@ such a tag's rendering handler would write out some native HTML of the form:
 
     <h1>hello world</h1>
 
+##### Tag Creation
+
 To create this tag in TIBET we might use the following code:
 
     'example:'.addSubtype('hello');
 
-To go along with our new tag type we can implement the 'render' method
+To go along with our new tag type we can leverage the 'render' method
 which will ultimately convert our tag in a couple of ways.
 
-First, we can create a file in the tag "bundle" (a directory containing all
-tag-related resources) with the name example_hello.{view_engine} where the
-extension {view_engine} is replaced with whatever templating engine you have
-configured. For example, we might use handlebars with example_hello.hb:
+##### Tag Rendering
 
-    <h1 t:tag="\{\{this.tagname}}">hello world</h1>
+We could create a file in the tag "bundle" (a default directory containing 
+tag-related resources) with the name example\_hello.{view\_engine} where the
+extension {view\_engine} is replaced with whatever templating engine you have
+configured. For example, we might use handlebars with example\_hello.hb:
 
-Second, we can implement a 'render' method which does the work:
+    <h1 t:tag="{{this.tagname}}">hello world</h1>
+
+The default render() method looks for a template file in the tag's
+bundle since this encourages better reuse and maintainability.
+
+You can also override the 'render' method directly and return the result:
 
     'example:hello'.addTypeMethod('render', function(node) {
-        return '\<h1 t:tag="example:hello">hello world</h1>';
+        return '<h1 t:tag="example:hello">hello world</h1>';
     });
 
-Note that in our earlier code sample we keep the original tag name as an
-attribute (t:tag) which tells us the H1 tag originated as an example:hello tag.
-This backreference is useful when you have runtime logic you want to associate
-and it helps the system connect the example:hello type for event processing.
+Note that in our code sample we keep the original tag name as an
+attribute (t:tag) which tells us the H1 tag originated as an
+example:hello tag. This backreference is useful when you have runtime
+logic you want to associate and it helps the system connect the
+example:hello type for event processing.
+
+##### Tag Event Handling
 
 Let's say we want our hello tag to respond to click events with an alert(). We
 can implement the handler easily by following TIBET's naming convention:
@@ -114,9 +124,9 @@ get access to the tag's attribute data, child content, etc.
 
 ### Info tags
 
-Similar to the <meta> tags of HTML, a TIBET <info> tag is used to provide
+Similar to the \<meta\> tags of HTML, a TIBET \<info\> tag is used to provide
 information which can be leveraged by other tags, or by the tag engine and
-TIBET itself.
+TIBET itself. Info tags don't render visibly by default, they provide metadata.
 
 An example might be:
 
@@ -132,23 +142,26 @@ Info tags of this type are used in TIBET for a variety of specific purposes but
 the general purpose is to place common information on a single element to avoid
 having to place repetitive data across elements, reducing overhead.
 
-
 # Tag "Bundles"
 
 The TIBET [Tag Store&trade;](wiki/The-TIBET-Tag-Store) allows tags and their
 associated resources to be shared quickly and easily provided they are built
 to function as a proper tag "bundle".
 
-It's critical to point out that a tag bundle is _not_ strictly a directory
-(although it _may_ be). Instead, a tag bundle is a virtual collection of the
-resources a tag needs to function properly. The collection of dependencies is
-managed by the tag type via common methods. 
-
 The specific layout of a "tag bundle" can vary, but in all cases a tag bundle
 includes the JavaScript file defining the tag type itself. Additional assets
 such as related CSS, templating files, and other assets such as images can also
-be a part of the bundle. The location of these resources is up to the tag type
-but in most cases should follow a set of common naming conventions.
+be a part of the bundle. The location of these resources is up to the tag type.
+
+It's critical to reinforce that a tag bundle is _not_ a directory, it's
+essentially a manifest that can be either virtual or explicitly defined.
+
+Methods on tag types are used to provide information on the resources
+the tag needs to function properly. By default these methods will look
+for a manifest file in the load directory of the tag, but you can
+override a tag's bundle methods to provide logic of any complexity to
+control what resources, including what tag manifest, the tag will use.
+
 
 ### Tag File/Directory Naming Conventions
 
