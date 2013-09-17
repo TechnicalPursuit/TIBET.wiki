@@ -1,17 +1,17 @@
 Welcome to the TIBET development wiki!
 
+You can think of content here as a *forward-looking blueprint* for TIBET.
 If you want to understand where TIBET is coming from and where it's
 going you're in the right place. This wiki is used by the TIBET
-development team to help guide our efforts. You can think of content
-here as a forward-looking blueprint for TIBET.
+development team to help guide our efforts.
 
 We've been building enterprise-class web applications and frameworks
-since 1997. We documented some of what we learned in [our journey with
+since 1997. We documented some of what we've learned in [our journey with
 TIBET.](http://www.technicalpursuit.com/docs/TIBETPlatformVision.pdf)
 
-We see architecture and authoring model as the [two axes on which
+We see architecture and authoring model as [the two axes on which
 progress pivots] (http://www.technicalpursuit.com/docs/Web5x5.pdf).
-TIBET is focused on helping us all to move "up and to the right" along
+TIBET is focused on helping us all to move "up and to the right" on
 those axes. 
 
 If you're looking for documentation for specific versions of TIBET you
@@ -25,13 +25,13 @@ For context...
 
 ### Problems
 
-We focused on key issues we felt weren't fully addressed by other platforms:
+We focus on issues we feel aren't fully addressed by other platforms:
 
 - Too Small An Application Library.
 - Too Few JavaScript Developers.
 - Too Many Reloads / Time Sinks.
 
-We designed TIBET to solve these issues simultaneously.
+We intend TIBET to solve these issues simultaneously.
 
 ### Principles
 
@@ -95,10 +95,10 @@ TIBET's functional elements are leveraged in four execution contexts:
 
 - [The CLI](wiki/The-TIBET-Command-Line-(CLI\)) - TIBET's universal command line
   for client and server.
-- [The Server](wiki/The-TIBET-Server) - A modularized, event-driven, data access
-  server.
 - [The Client](wiki/The-TIBET-Client) - A zero-server, zero-reload-capable
   client platform.
+- [The Server](wiki/The-TIBET-Server) - A modularized, event-driven, data access
+  server.
 - [The IDE](wiki/The-TIBET-Immersive-Development-Environment-(IDE\)) - A fully
   immersive Smalltalk-inspired development environment.
 
@@ -112,7 +112,4 @@ TIBET community. As such, it forms the hub of the TIBET ecosystem.
 # Development Roadmap
 
 The TIBET 5.0 [development roadmap](wiki/The-TIBET-Development-Roadmap)
-outlines our development plan and key platform milestones. 
-
-
-### Welcome To TIBET!
+outlines key platform milestones. 
