@@ -1,67 +1,26 @@
-When working in the client we found it invaluable to have an interactive tool we
-could use to support debugging and experimentation. A 'workspace' in Smalltalk
-terms. But simply eval'ing JS was pretty limiting so over time we added little
-features like command history, variables, and substitution.
+Since our earliest work with JavaScript back in 1997 we've found it
+invaluable to have an interactive tool we could use to support debugging
+and experimentation, a 'workspace' in Smalltalk terms. But simply
+eval'ing JS was pretty limiting so over time we added little features
+like command history, variables, and substitution.
 
-As our use of the shell grew we found ourselves wanting a modular way to
-extend the command set. We were already processing tags as macros and at some
-point we realized the entire system could be coalesced as higher-level XML tags.
+As our use of our "shell" grew we found ourselves wanting a modular way to
+extend the command set. By that point we were already processing tags as macros 
+we suddenly realized the entire system could be coalesced as smart XML tags.
 That's today's TSH...UNIX meets sugared XML.
 
-Since many developers, ourselves included, don't like typing XML syntax we use a
+Since many developers, ourselves included, don't like typing in XML we use a
 number of sugars, similar to the way HAML, SASS, and CoffeeScript have sugared
-their respective web content formats. (HAML can be used as shorthand XML btw).
+their respective web content formats. (HAML is a good XML shorthand btw).
 
-You can extend the shell by creating custom tag types, unifying how you extend
-the shell with how you extend your TIBET environment in general. The majority of
-XML syntax is hidden from you during interactive use thanks to shell sugars.
+While you can extend the shell by creating custom tag types, unifying how you
+extend the shell with how you extend your TIBET environment in general, the
+majority of XML syntax is hidden during interactive use thanks to shell sugars.
 
-Today's TSH is at the center of markup processing in TIBET 5.0. When you load
+Today's TSH is at the center of markup processing in TIBET. When you load
 markup it is processed by running your page through the shell as a script.
 There is literally no difference between a "page" and a "script" in TSH -- tags
 are commands regardless of where they are found. 
-
-### The TSH
- 
-The TIBET Shell (TSH) is a lightweight web-content interpreter. The TSH is also
-an "object shell" in the sense that all content in the shell is manipulated in
-object form, not string form. Methods on the objects being manipulated help
-define the nature of the processing and the ultimate output of a command.
-
-Input to the TSH can be provided as a DOM node, a serialized DOM node, a raw
-string, or a "sugared" string. Shell input can be loaded from a URL provided
-that URL's resource/content can be resolved into one of the TSH's valid input
-formats.
-
-The TSH relies on the TMK for core services but has no other TIBET dependencies.
-This allows the TSH to be used on the command line, within a TIBET server, or
-within a TIBET client without code changes. All that's necessary is that the
-command tags being referenced be loadable and executable in the target
-environment. The TMK helps maximize platform independence by providing common
-API calls with implementations appropriate to the current container context.
-
-The following example shows running the TSH as a command-line executable,
-providing it with an input file named some\_script\_file.tsh:
- 
-    $ tsh some\_script\_file.tsh  # === to $ node tsh.js some\_script\_file.tsh
-  
-When executing at the command line in this form the TSH can check for a .xml
-file of the same name. If found, that's the "compiled" form, a form with all
-sugaring/expansion already completed, making the operation more efficient.
-
-When using the TSH from within a TIBET application you create an instance and
-invoke it on raw input or an input source using the following syntax:
-
-    var tsh = TP.require('tsh');
-    var result = tsh.run(input);
-
-TSH syntax and operation includes support for Unix-style pipes and redirections
-where the sources and sinks can be URLs or JavaScript objects. The example below
-shows the execution of a TSH pipe on the command line. When run from the command
-line in this fashion the command may need to be quoted and/or escaped to get it
-past your native shell's parsing process:
-
-    $ tsh 'http://www.google.com?q=football | /Raiders/ | ... > file://...'
 
 By running the TSH on page content each page is transformed from dry markup into
 a living "script file" which can perform operations far more complex that most
@@ -69,13 +28,48 @@ templating engines are capable of. Thanks to the TSH, in TIBET, tags are macros.
 
 Most importantly, TIBET tags are _not_ just templating engines, they
 also serve as the controller during runtime event handling and as such
-are a key aspect of the native element's "Responder Chain" (See [The
+are a key aspect of the native element's "responder chain" (See [The
 Grid](wiki/The-TIBET-Grid) for more details.)
 
-TIBET's ability to inherit behavior along both the "type track" and the
-"instance track" allows inheritable type methods to handle templating and
-singleton-specific  behavior while inheritable instance methods can
-take care of cases where unique instances are assigned to elements.
+
+### The TSH
+ 
+The TIBET Shell (TSH) is a lightweight web-content interpreter. The TSH is also
+an "object shell" in the sense that all content in the shell is manipulated in
+object form, not string form. Methods on the objects being manipulated help
+define the nature of the processing and the ultimate output of each command.
+
+Input to the TSH can be provided in any form that ultimately leads to either XML
+or sugared XML: a DOM node, a serialized DOM node, an XML string, or a "sugared"
+string. The shell's input can also be loaded from a URL provided that URL's
+resource/content can be resolved into one of the TSH's valid input formats.
+
+The TSH relies on the TMK for core services but has no other TIBET dependencies.
+This allows the TSH to be used on the command line, within a TIBET server, or
+within a TIBET client without code changes.
+
+##### Command Line Use
+
+The following example shows running the TSH as a command-line executable,
+providing it with an input file named some\_script\_file.tsh:
+ 
+    $ tsh some_script_file.tsh  
+
+When executing at the command line in this form the TSH can check for a .xml
+file of the same name. If found, that's the "compiled" form, a form with all
+sugaring/expansion already completed, making the operation more efficient.
+
+##### Instance-Based Use
+
+When using the TSH from within a TIBET application you create an instance and
+invoke it on raw input or an input source using the following syntax:
+
+    var TSH = TP.require('tsh');
+    var tsh = TSH.construct();
+    var result = tsh.run(input);
+
+You can provide environment/configuration settings to construct() to configure
+your specific shell instance's operating parameters.
 
 ### TSH Character Usage
 
@@ -120,7 +114,7 @@ NOTE: There is discussion of using this character in future versions of the
 JavaScript language so its use may require prefixing, escaping, or other
 adjustments once the new usage model has been finalized.
 
-    \# &num;
+    # &num;
 
 Fragment/barename prefix. We use a leading # in standard URI fragment fashion
 allowing easy reference to elements within the current target document. A pipe
