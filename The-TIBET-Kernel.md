@@ -13,7 +13,7 @@ in reality the kernel is composed of three layered modules:
   primitives and interfaces.
 - [The CS Kernel](#cskernel) - Core "language extension" APIs for client
   and server.
-- [The UI Kernel](uikernel) - Core user interface primitives, types,
+- [The UI Kernel](#uikernel) - Core user interface primitives, types,
   templates, and styles. 
 
 On the server "the kernel" typically refers to just the first two
