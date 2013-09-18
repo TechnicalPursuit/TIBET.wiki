@@ -40,7 +40,7 @@ piece of code that absolutely every other TIBET module requires.
 
 ### TMK Components
 
-Here's bottom-up look at the TMK's sub-components:
+Bottom-up, the TMK's sub-component layers include:
 
     + --------------- +   Simple console object API normalization. See
     |     Console     |   http://github.com/cowboy/javascript-debug. This
@@ -99,7 +99,7 @@ code, the TMK is deployed as a minified block of code optimized for
 loading and parsing in all supported environments.
 
 <a id="cskernel" href="#"></a>
-# The TIBET CS-Kernel (TCK)
+# The TIBET CS Kernel (TCK)
 
 The TIBET Client/Server (CS) Kernel provides language extensions to both
 client and server-side JavaScript containers. The focus of these language
@@ -179,10 +179,7 @@ technologies which are not useful or appropriate in a server context.
 
 ### TUK Components
 
-The UI Kernel is composed of several individual components, each of
-which is focused on unifying how you interact with the user.
-
-With no particular layering, the sub-components of the UI kernel include:
+With no particular layering, the sub-components of the TUK include:
 
     + --------------- +   Common mouse, touchpad, and other UI device 
     |    Device API   |   event interfaces. Objects for Mouse, etc.
