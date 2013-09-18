@@ -13,8 +13,10 @@ progress.](http://www.technicalpursuit.com/docs/Web5x5.pdf).
 Everything we do tries to stay true to [The Zen Of
 TIBET.](http://www.technicalpursuit.com/docs/TheZenOfTIBET.pdf) 
 
-If you're looking for version-specific documentation visit
-<http://www.technicalpursuit.com>.
+Key milestones are in the [development
+roadmap.](wiki/The-TIBET-Development-Roadmap)
+
+For more visit <http://www.technicalpursuit.com>.
 
 # The Elements Of TIBET
 
@@ -49,13 +51,8 @@ TIBET's functional elements are leveraged in four execution contexts:
 - [The IDE](wiki/The-TIBET-Immersive-Development-Environment-(IDE\)) - A fully
   immersive Smalltalk-inspired development environment.
 
-### The TIBET Tag Store&trade;
+### The Tag Store&trade;
 
 TIBET's [Tag Store&trade;](wiki/The-TIBET-Tag-Store) hosts versions of TIBET as
 well as tags and extensions available from both "Team TIBET" and members of the
 TIBET community. As such, it forms the hub of the TIBET ecosystem.
-
-# Development Roadmap
-
-The TIBET 5.0 [development roadmap](wiki/The-TIBET-Development-Roadmap)
-outlines key platform milestones. 
