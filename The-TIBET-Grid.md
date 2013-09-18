@@ -22,12 +22,12 @@ Each TIBET client or server in the Grid has two key components:
 # The Event Tap
 
 The Event Tap is a container-specific layer of logic designed to hook TIBET
-into each container's unique event ecosystem. The goal of the Tap is to ensure
-that any operation which triggers events of interest transmits those events to
+into each container's event ecosystem. The goal of the Tap is to ensure
+any operation which triggers events of interest transmits those events to
 the container's Event Hub.
 
-Since TIBET can potentially run on both client and server containers there are
-two unique versions of the Tap, a Client Tap and a Server Tap.
+Since TIBET can potentially run on both client and server there are
+two versions of the Tap, a Client Tap and a Server Tap. 
 
 ### The Client Tap
 
@@ -56,7 +56,7 @@ the current page to the long-lived JavaScript context of the code-frame.
 The hook file logic you load in a TIBET page also connects that page's
 low-level events to the appropriate device primitives/types in the kernel.
 
-Note that by making the hook file optional TIBET lets you integrate your
+Note that, by making the hook file optional, TIBET lets you integrate your
 application with TIBET on a per-page basis. This means you can TIBET-enable
 subsets of your applications. If you have pre-existing applications you can
 transition them to TIBET one page at a time.
@@ -159,9 +159,9 @@ cached with the signal (and potentially the signal's Type) to minimize future
 filtering overhead and the event is passed to the Signal Processor. 
 
 Note that the handler list at this stage contains all possible handlers with
-no concern for whether they will actually be invoked. Also note the low-level
-event is only partially-normalized and still requires conversion to a Signal
-if it is ultimately matched to a handler for invocation.
+no concern for whether would be invoked. Also note the low-level event is only
+partially-normalized and still requires conversion to a Signal if it is
+ultimately matched to a handler for invocation.
 
 ### The Signal Processor
 
@@ -196,8 +196,8 @@ ignore() methods. As of TIBET 5.0 explicit observation is unneccesary.
 
 Observe is now implicit and happens any time you define a method whose name
 begins with 'on' followed by an Uppercase letter. To respond to a Click event
-you simply implement an onClick method in the target's responder chain (more on
-this shortly). TIBET will handle the rest.
+you simply implement an onClick method in the target's "responder chain" (more
+on this shortly). TIBET will handle the rest.
 
 Ignore is now implicit and happens any time you remove a method whose name
 begins with 'on' followed by an Uppercase letter OR the handler function's
@@ -224,7 +224,7 @@ As mentioned in [Event Interests](#interests), creation of an 'onMyCoolSignal'
 method implicitly observes that signal and the event will find its way
 to the Event Router. The question is, which handlers should be invoked
 for a specific fire() call? The answer lies in how the particular signal's
-"responder chain" is computed.
+responder chain is computed.
 
 A responder chain is a list of objects which are "appropriate" observers for a
 particular signal. To use an example from the DOM, the responder chain for a
@@ -237,43 +237,38 @@ concrete term for Strategy pattern use. Policies are applied by looking at the
 signal type, signal origin (target or srcElement from the DOM world), and
 signaling context to determine which computation function(s) to utilize.
 
-There are a number of common TIBET policies used depending on signal type:
+There are a number of common TIBET policies used:
 
-- DOM Firing - Use DOM Level 2 semantics (DOM containment) to define the
-  responder chain. The origin is the target/srcElement. Typical for low-level
-  UI events but often superceded by "Controller" firing.
-- Controller - A "controller-centric" form of containment-driven responder
-  lookup. The responder chain is built of controllers, not DOM elements. This
-  chain includes widget, page (aka url), and application controller instances.
+- DOM - Uses DOM Level 2 semantics (DOM containment) to define the responder
+  chain. The origin is the target/srcElement. Typical for low-level UI events.
+  Unifies inconsistent capture and bubble semantics across all browsers.
+- Controller - A "controller-centric" form of UI containment responder lookup.
+  The responder chain is built of controllers, not DOM elements. This includes
+  widget, page (aka url), and application controller instances.
 - Inheritance - Uses the inheritance chain, not containment chain for response.
   Often used when signaling outside of the DOM. For example, a "LastNameChange"
   event would typically use inheritance firing so that, if no handlers are
-  found, the chain would continue through "StateChange" handlers and so on.
+  found, lookup would continue through "StateChange" handlers and so on.
 - Exception - Use inheritance, but with error-handling-specific stop propagation
   logic. For example, a FileReadException isa FileIOException isa IOException
   isa Exception...but lookup should stop as soon as any handler is invoked.
-  The most-specialized subtype handler wins, just as in Java, Ruby, et. al.
-
-One final aspect of the responder chain process that might not be apparent
-is that it leverages late-binding. As each handler is found and invoked it is
-queried for the "next responder". This approach means that the chain can be
-modified on the fly by logic in the handlers themselves.
+  The most-specialized subtype handler is invoked to handle exceptions, just as
+  in Java, Ruby, et. al. 
 
 <a id="states" href="#"></a>
 ##### Event States
 
-As mentioned in [Event Policies](#policies), Signal handler lookup is driven by
-a combination of origin and event type. Event responder-chain construction is
-driven largely by signaling context and policy. Final invocation however, is
-gated by an additional criteria: application state.
+As mentioned in [Event Policies](#policies), handler lookup is driven by a
+combination of origin, event type, and policy. Final invocation however, is
+gated by additional criteria: application and handler state.
 
 A common problem in large applications is that certain handlers should only be
 active when the application is in a particular state. For example, when the Help
-panel is open the application may respond differently to mouse clicks on
-elements of UI since the goal in the "help state" is to provide help on
-the control, not activate the control.
+panel is open the application may respond differently to mouse clicks on UI
+elements since the goal in the "help state" is to provide help on the control,
+not activate the control.
 
-TIBET provides a common state management subsystem which any object can use to
+TIBET provides a shared state management subsystem which any object can use to
 help define when certain handlers are active. Each handler can be associated
 with one or more states and it will only be invoked when the states match.
 
@@ -281,7 +276,7 @@ By providing a state-driven means of gating handler invocation TIBET keeps you
 from clouding event handler logic with state checking logic, a practice which
 can lead to very difficult-to-maintain code.
 
-While it can lead to cumbersome method names it's possible to include the
+While it can lead to cumbersome method names, one approach is to include the
 state for a single-state handler in the method name itself:
 
     MyType.addInstMethod('whenHelpActiveOnHelpClick', function(signal) {
@@ -296,7 +291,7 @@ methods directly on handler functions to associate them with states and state
 machines as needed, or associate them with "negative states" when most states
 would be valid for the handler but one or two exceptions exist.
 
-In addition to application-level states there are simple states you can set for
+In addition to application-level states there are simple flags you can set for
 a handler using common API calls. For example, you can suspend a handler, tell
 it to resume invocations, tell it to fire only once and then suspend, etc. You
 can also assign before and after hooks to an individual handler if desired.
@@ -318,17 +313,30 @@ In TIBET the combination of signal origin, signal type, and state combine to
 give the router keys into the interest map. Matching handlers are invoked while
 adhering to the lookup and dispatch policies currently in effect.
 
-Policies take two forms with respect to signaling: lookup and dispatch.
+Lookup Policies
 
 A lookup policy determines which handlers will match a particular event.
 Examples here include those policies which define different responder chains.
 Only handlers owned by objects in the responder chain are valid for matching.
+
+One aspect of the responder chain process that might not be apparent is
+that it leverages a high-level form of late-binding. As each handler is found it
+is queried for the "next responder". This approach means the responder chain can
+be modified on the fly by logic in the responders themselves.
+
+In essense a lookup policy really only determines how to find the "first
+responder" in the chain. This responder is then typically queried to acquire
+remaining responders (the lookup policy defines which method to invoke).
+
+Dispatch Policies
 
 A dispatch policy determines how the actual firing process for a signal will
 occur. Examples of dispatch policies are the Exception firing policy, which will
 stop traversing the potential responder chain as soon as any handler is invoked.
 This is in contrast to a DOM firing policy which traverses until the signal
 instance's stopPropogation method is invoked.
+
+Signal Instances
 
 By default the components of the Signal Processor, including the Event Router,
 work with low-level Event objects until the first matching handler is going to
@@ -338,7 +346,7 @@ handler. This lazy approach minimizes signal-related object creation overhead.
 
 Once a signal instance has been created the firing process leverages methods on
 that instance. As a result a lot of type-specific customization is possible,
-including being able to define before and after firing hooks for specific types.
+including being able to define before and after hooks for specific types.
 
 
 # Resource Requests
@@ -421,9 +429,24 @@ Unfortunately, a "one event fits all" approach for clicks, or mousemove events,
 or key presses, rarely scales well to widgets and applications. What you often
 want is a semantically meaningful event, something like "HelpClick" not Click.
 
-### Client-side Semantic Signaling
+### Default Signal Mapping
 
-In the client, TIBET addresses the question of "semantic events", via the "on:"
+As mentioned in earlier sections TIBET makes heavy use of types to specialize
+how various subsystems operate. Another area where this capability is leveraged
+is in signal name mapping.
+
+When an event is triggered from an element both the element and the event type
+are queried to determine how things should proceed. One of these queries is
+"What signal name should be used?". For example, many TIBET UI elements convert
+low-level focus events into TIBET UIFocus signals. These translations are
+provided by methods whose default behavior is to look in a map of event names to
+signal names. Of course, since they are methods each element is free to override
+the default mapping and provide alternative signal names specific to that
+element or tag.
+
+### Markup Signal Mapping
+
+Within markup TIBET addresses the question of semantic events, via the "on:"
 namespace. When an on:{event} attribute is used on any of your tags the value of
 the attribute is used as the event/signal name rather than the low-level name.
 For example, on:click="HelpClick" translates a native 'click' to a HelpClick
