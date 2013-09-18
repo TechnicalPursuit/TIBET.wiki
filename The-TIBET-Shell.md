@@ -13,10 +13,6 @@ Since many developers, ourselves included, don't like typing in XML we use a
 number of sugars, similar to the way HAML, SASS, and CoffeeScript have sugared
 their respective web content formats. (HAML is a good XML shorthand btw).
 
-While you can extend the shell by creating custom tag types, unifying how you
-extend the shell with how you extend your TIBET environment in general, the
-majority of XML syntax is hidden during interactive use thanks to shell sugars.
-
 Today's TSH is at the center of markup processing in TIBET. When you load
 markup it is processed by running your page through the shell as a script.
 There is literally no difference between a "page" and a "script" in TSH -- tags
@@ -90,25 +86,24 @@ them as somewhat primary tokens.
 
     @ &commat;
 
-Load/execute TSH script file. This is analoguous to the Oracle command line's
+Load/execute TSH script URL. This is analoguous to the Oracle command line's
 use of @ as a way of loading a SQL file and running it. In our case however the
-file must be a valid file containing...more TSH :).
+URL must reference a valid resource containing TSH input.
 
     \ &bsol;
 
 Escape character. Used to escape the first command character from shell
-processing so you can enter lines starting with @ or symbols which might
-otherwise cause command processing to occur. The result is therefore the same as
-sending the command line without the leading backslash directly to the current
-responder. Anywhere else on the command line this symbol is handled by the
-responder itself as an escape of the character which follows.
+processing so you can enter lines starting with @ or other symbols which might
+otherwise cause special processing to occur. Anywhere else on the command line
+this symbol is handled by the responder itself as an escape of the character
+which follows, just as in standard JavaScript.
 
     ` &grave;
 
 Command substitution. If a command line includes unquoted backticks the contents
 are extracted, processed, and the results are spliced back into the original
 command before execution. This is similar to tcsh but is only performed when the
-input is coming from an interactive user. 
+input is coming from an interactive user for security reasons.
 
 NOTE: There is discussion of using this character in future versions of the
 JavaScript language so its use may require prefixing, escaping, or other
@@ -117,7 +112,7 @@ adjustments once the new usage model has been finalized.
     # &num;
 
 Fragment/barename prefix. We use a leading # in standard URI fragment fashion
-allowing easy reference to elements within the current target document. A pipe
+to allow easy references to elements within the current target document. A pipe
 to one of these operators is very common.
 
 ##### Unary Characters
@@ -125,20 +120,22 @@ to one of these operators is very common.
 The following characters are unary operators (or valid as a leading character
 like '.'), but with rules that provided some opportunities for specific pattern
 usage. We use them when they fit a pattern that wouldn't be found in valid JS or
-in cases where they might be legal but are used so infrequently that we require
-a leading \ to get the default JS operation.
+in cases where they might be legal but are used so infrequently in interactive
+operation that we require a leading \ to get the default JS operation.
 
     ! &excl;
 
 History prefix, 'imperative' suffix. Equivalent to tcsh's normal history
 prefixing, so !23 means event 23. Since ! (not) is legal JS but not typical
-outside of assignment or testing we require an escape to say something like
-\!varname.
+outside of an assignment or test we require an escape to say something like
+`\!varname` as in `\\!varname`.
 
     ~ &tilde;
 
 Path prefix. This is TIBET's "virtual URI" prefix by default; an escape must be
-used in TSH to have a line start with a one's complement JS operation.
+used in TSH to have a line start with a one's complement JS operation since
+standalone one's complement operations are extremely rare in interactive
+sessions.
 
     . &period;
 
