@@ -1,44 +1,38 @@
-The TIBET Event Grid (TEG) is a powerful event-centric layer of functionality
+The TIBET Event Grid (Grid) is a powerful event-centric layer of functionality
 woven into the TMK & TCK. The goals of the Grid are to focus development around
 event handling and to put convention ahead of configuration in event processing.
 
-The Grid simplifies development in part by replacing the traditional concept
-of routing with a unified handler lookup/dispatch mechanism. In the same
-fashion, you rarely need to manually subscribe to an event of interest. Simply
-implementing a handler with the proper naming convention conveys your intent.
+The Grid streamlines development in part by replacing the concept of routing
+with a unified event handler lookup/dispatch mechanism. Thanks to the Grid
+you rarely need to define a route or subscribe to an event of interest; add
+an event handler conforming to the naming convention and TIBET will call it.
 
-### Grid Nodes
+### Grid Components
 
-The Grid's "nodes" are any TIBET-enabled containers which are currently
-visible to each other, directly or indirectly. For example, server-side
-containers with active TIBET clients may make those clients part of the Grid
-indirectly through their Event Hubs.
+Each TIBET client or server in the Grid has two key components:
 
-Within each client or server node in the Grid there are two key elements:
-
-    + --------------- +   The EventTap hooks native events and handles them.
-    |    Event Tap    |   Tap handlers simply forward to the Hub so all
-    + --------------- +   event handling is unified via TIBET components.
+    + --------------- +   The Event Tap hooks native events and forwards them
+    |    Event Tap    |   to the Event Hub. The Tap may perform pre-filtering
+    + --------------- +   of unwanted events to avoid flooding the Event Hub.
 
     + --------------- +   The EventHub is the router for all TIBET signals.
-    |    Event Hub    |   Handler matching is convention/reflection driven to
-    + --------------- +   limit explicit subscription overhead.
-
+    |    Event Hub    |   Handler matching is primarily convention/reflection
+    + --------------- +   driven to avoid explicit subscription overhead.
 
 # The Event Tap
 
 The Event Tap is a container-specific layer of logic designed to hook TIBET
-into each container's event ecosystem.
+into each container's unique event ecosystem.
 
-The goal of the Tap is to ensure that any operation you perform which involves
-events of interest transmits those events to the container's Event Hub.
+The goal of the Tap is to ensure that any operation which triggers events
+of interest transmits those events to the container's Event Hub.
 
 ### The Client Tap
 
 The client-side Tap is split between a "hook file" and device types in the UI
 kernel.
 
-    + --------------- +   Optional script file loaded in TIBET-enabled pages.
+    + --------------- +   An optional script loaded in TIBET-enabled pages.
     |    Hook File    |   Hooks all events at the document level and forwards
     + --------------- +   them to the appropriate portions of the UI Kernel.
 
@@ -49,20 +43,19 @@ kernel.
 ##### The Hook File
 
 TIBET's architecture leverages a multi-iframe design in which all UI pages
-render independently from a single shared "code frame". Pages you want to
-TIBET-enable must include an optional "hook file", a tiny JavaScript file whose
-purpose is to connect the potentially short-lived JavaScript context of the
-current page to the long-lived JavaScript context of the code-frame.
+render in a "UI canvas", an iframe which is independent of the TIBET "code
+frame". Pages you want to TIBET-enable must include an optional "hook file", a
+tiny file whose purpose is to connect the potentially short-lived JavaScript
+context of the current page to the long-lived JavaScript context of the
+code-frame.
 
-The optional hook file logic you load in a TIBET page connects that page's
+The hook file logic you load in a TIBET page also connects that page's
 low-level events to the appropriate device primitives/types in the UI kernel.
-Event observation relies on reflection, aka 'zero-interest' filtering, which
-ensures no listeners are installed for events with no handlers.
 
 Note that by making the hook file optional TIBET lets you integrate your
 application with TIBET on a per-page basis. This means you can TIBET-enable
 subsets of your applications. If you have pre-existing applications you can
-transition them to TIBET literally one page at a time.
+transition them to TIBET one page at a time.
 
 ##### UI Device Primitives/Types
 
@@ -77,45 +70,40 @@ question. For example, resize events, whose firing varies by container, have
 configurable throttle and debounce settings, as do mousemove, and others.
 
 If an event makes it past the raw event throttle and debounce filter the event
-origin and name/type are normalized and the partially-normalized event is 
-queued with the Event Hub by writing it to the Hub's event input stream.
+origin, name, and type are normalized and the event is queued with the Event Hub
+by writing it to the Hub's event input stream.
 
 ### The Server Tap
 
-Since Node.js has a number of APIs which can generate events the server-side
-Event Tap is a more "virtual" concept than in the client. Still, the ultimate
-result of the Tap concept on the server is the same -- all events which your
-activity could trigger are potentially observed. If reflection shows there are
-handlers the observed events are normalized and queued with the Event Hub.
+Although the low-level approach differs, the purpose of the server-side Tap is
+identical to that of the client Tap, namely to ensure than any activity which
+triggers an event of interest results in that event finding its way to the Hub.
 
-Like the client, the server-side Tap also makes use of special types and their
-raw event filtering capabilities to avoid flooding the Event Hub input stream.
-
-Unlike the client, there's no need for a "hook file" on the server. All event
-capture is managed via APIs you can optionally choose to leverage when you want
-to normalized these events and channel them into TIBET's Event Hub. If you use
-the raw Node.js APIs TIBET doesn't get in your way, but it also won't help you
-if the number of anonymous handlers you use starts to grow unwieldy.
+Unlike the client, there's no need for a "hook file" on the server. Instead,
+all event capture is managed via APIs you can choose to leverage when you want
+to normalized these events and channel them into TIBET's Event Hub.
 
 
 # The Event Hub
 
-Partially-normalized events are managed by the Event Hub, a TIBET component
-whose goal is to unify event processing across all nodes in the Grid.
-
-By unifying how events are managed and how code is written and organized to
-process them the Hub is a key player in making TIBET more maintainable and
-flexible. Moving a component from client to server or vice versa is far easier
-when it's all just event handling, regardless of where code might be executing.
+Events hooked by the Event Tap are ultimately queued with the Event Hub, a
+component whose goal is to unify event processing across all nodes in the Grid.
 
 In architectural terms the Event Hub provides a boundary layer which isolates
 the interactors and entities in your application from the container in which
 they are operating.
 
+By unifying how events are managed and how code is written and organized to
+process them, the Hub is a key player in making TIBET more maintainable and
+flexible. Moving a component from client to server or vice versa is far easier
+when it's all just event handling, regardless of where code might be executing.
+
+### Hub Components
+
 Within each container the Event Hub has several key components:
 
     + --------------- +   Input "queue" for events coming from the Tap. Each
-    | Event Stream(s) |   hub has one input stream but can expose multiple
+    | Event Stream(s) |   Hub has one input stream but can expose multiple
     + --------------- +   virtual event streams to its internal components.
 
     + --------------- +   Optional filtering functions on the event stream(s).
@@ -132,12 +120,11 @@ In TIBET an event stream is a simple abstraction on an Array containing event
 objects. The primary purpose of this abstraction, and the related Type which
 provides it, is to give TIBET a single location for managing event processing.
 
-Note that while there's only one true input stream, which every event passes
-through at some point, there are a conceptually unlimited number of virtual
-event streams emerging from the Event Filter subsystem. For example, you can
-think of all mouse events as forming an input stream for the MouseEvent type, 
-or all keyboard events as forming an input stream for the KeyboardEvent type.
-These event streams are considered virtual but you can query to acquire them.
+While there's only one true input stream per Hub there are a conceptually
+unlimited number of virtual event streams emerging from the Event Filter
+subsystem. For example, you can think of all mouse events as forming a
+MouseEvent input stream, or all keyboard events as forming a KeyboardEvent input
+stream. Handles to virtual streams can be acquired via query.
 
 ### Event Filter(s)
 
@@ -153,43 +140,39 @@ Streams are core TIBET data types, as are StreamFilters).
 ##### Zero-interest Filtering
 
 A key "pre-filter" which is hardcoded into the filter pipeline is the "zero-
-interest filter" whose primary purpose is to optimize signaling performance by
-eliminating unnecessary processing of raw events with no downstream handlers.
+interest filter" whose purpose is to boost performance by skipping events
+for which no handler registrations exist. If a mouse clicks in the browser but
+nobody's listening, well, it might as well have never happened :).
 
 The two pieces of information needed by this filter are event target and event
-name. This data is normalized by the Event Tap before the event is queued. Using
-the data in the "interests" dictionary the zero-interest filter can skip events
-with no handlers. If a mouse clicks in the browser but nobody's listening, well,
-it might as well have never happened :).
+name. This data is normalized by the Event Tap before the event is queued.
 
 If potential handlers are found during the zero-interest filter's search they're
-attached to the signal to avoid repeating the filtering process and the event is
-passed to the Signal Processor. (NOTE: A performance optimization here may be to
-distribute the interest map to the signal types, allowing each signal type to
-hold on to the list of potential handlers for that signal.)
+attached to the signal (and potentially the signal's Type) to avoid repeating
+the filtering process and the event is passed to the Signal Processor. 
 
-Note that the handler list at this stage contains _all_ possible handlers, with
-no concern for whether they will actually be invoked. Also note that the
-low-level event is only partially-normalized and will require additional work
-if it ultimately is matched to a handler for invocation.
+Note that the handler list at this stage contains _all_ possible handlers with
+no concern for whether they will actually be invoked. Also note the low-level
+event is only partially-normalized and will require conversion to a Signal if
+it is ultimately matched to a handler for invocation.
 
 ### The Signal Processor
 
-The final component of each Event Hub is the Signal Processor. This component
-makes use of a number of sub-components and helpers within TIBET to make signal
-handling more efficient and maintainable.
+The final component of each Event Hub is the Signal Processor (SP). The SP
+is responsible for matching events with handlers and invoking any matched
+handlers that are found.
 
-Key components of the Signal Processor include:
+Events are matched with handlers by leveraging several components:
 
     + --------------- +   Metadata about available handlers in the system.
-    | Event Interests |   Unlike other systems, TIBET interests are managed
-    + --------------- +   through TIBET's method definition/destruction APIs.
+    | Event Interests |   Unlike other systems TIBET interests are managed
+    + --------------- +   through reflection rather than direct subscription. 
 
     + --------------- +   "Strategy" pattern functionality which lets different
-    |  Event Policies |   events leverage different lookup and dispatch models:
-    + --------------- +   "Controller", "DOM", "Inheritance", "Exception", etc.
+    |  Event Policies |   events use different lookup and dispatch models like:
+    + --------------- +   "Controller", "DOM", "Inheritance", & "Exception".
 
-    + --------------- +   State-machine driven handler activation. Handlers
+    + --------------- +   State-machine-aware handler activation. Handlers
     |   Event States  |   are active (hence invocable) only when they match
     + --------------- +   the current application state or are "stateless".
 
@@ -204,30 +187,25 @@ Historically TIBET Signal observation was explicit via observe() and
 ignore(). As of TIBET 5.0 neither of these methods exist in the public API.
 
 Observe is now implicit and happens any time you define a method whose name
-begins with 'on' followed by an Uppercase letter. To listen to a Click
-event simply implement an onClick method anywhere in TIBET and let the
-system handle the rest.
+begins with 'on' followed by an Uppercase letter. To respond to a Click event
+implement an onClick method in the target's responder chain (more on this
+shortly) and TIBET will handle the rest.
 
 Ignore is now implicit and happens any time you remove a method whose name
-begins with 'on' followed by an Uppercase letter OR state flags indicate the
-method should not be invoked for the current application state.
+begins with 'on' followed by an Uppercase letter OR turn if off via flags OR 
+the current application state indicates the handler should not be invoked.
 
-Metadata about handlers is maintained in an "interest map", the same map used
+Metadata for handlers is maintained in an "interest map", the same map used
 by the zero-interest filter to scan for interests related to raw events. The
 data in the interest map is also leveraged by other Hub components during
-event/signal processing.
-
-If an event handler is registered, but cannot be located when a matching event
-is fired, that registration is "auto-pruned". In other words, the system will
-automatically remove interests which appear to match but for which no concrete
-object to message can be found. This behavior is configurable.
+event/signal processing and can be viewed for debugging your event handlers.
 
 <a id="policies" href="#"></a>
 ##### Event Policies
 
 TIBET signaling isn't specific to UI events, and hence, isn't compatible with
-purely DOM-centric thinking. You can signal in TIBET using nothing but a string
--- no DOM element, "emitter", or "event" supertype is ever necessary:
+purely DOM-centric thinking. You can signal in TIBET using nothing but a string;
+no DOM element, "emitter", or "event" supertype is ever necessary:
 
     "MyCoolSignal".fire();
 
@@ -425,4 +403,15 @@ By translating events into semantic events you optimize not only event dispatch
 but you dramatically improve the readability and maintainability of your code.
 Instead of onClick methods everywhere you have onHelpClick, onAboutClick, etc.
 The result is code that's far more granular, literate, and easy to maintain.
+
+# Grid Nodes
+
+The Grid's "nodes" are TIBET-enabled containers which are currently visible to
+each other or to a common server. Visibility in Grid terms means that the nodes
+have unique JabberId (JID) values an XMPP server such as ejabberd could use to
+route a signal packet. The TIBET Server is also capable of routing event packets
+to a JID although it is not a fully-functional XMPP server.
+
+
+
 
