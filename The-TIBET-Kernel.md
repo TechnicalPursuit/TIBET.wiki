@@ -1,8 +1,7 @@
-The components of TIBET all share a common foundation -- the TIBET Kernel.
+The components of TIBET all share a standard foundation -- the TIBET Kernel.
 
-The kernel provides a comprehensive set of language and library features
+The kernel provides a comprehensive set of language and library APIs
 all TIBET developers can count on, all written in 100% pure JavaScript.
-
 
 # Kernel Layers
 
@@ -32,7 +31,7 @@ normalizing client and server-based JavaScript container functionality.
 
 Via the TMK your applications have access to consistent environment and
 feature data, option/argument parsing, configuration flag management,
-logging and error-handling, low-level event-handling, common I/O, and
+logging and error-handling, low-level event-handling, standard I/O, and
 other core services using APIs that are consistent for all containers.
 
 The TMK is loaded for _every_ execution context in TIBET. It's the only
@@ -54,9 +53,9 @@ Bottom-up, the TMK's sub-component layers include:
     |     Sniffer     |   such as js engine, device, OS, etc. This is
     + --------------- +   implemented as TP.sys.hasFeature and friends.
 
-    + --------------- +   Common device/env capabilities/primitives.
-    |    Primitives   |   The base virtual machine layer of
-    + --------------- +   TIBET, offering common API across containers.
+    + --------------- +   Standard device/env capabilities/primitives.
+    |    Primitives   |   The lowest "virtual machine layer" of
+    + --------------- +   TIBET, providing consistent APIs.
 
     + --------------- +   API extensions to the "Big 8" JavaScript
     |     CoreAPI     |   types, particularly array, hash, and string.
@@ -181,7 +180,7 @@ technologies which are not useful or appropriate in a server context.
 
 With no particular layering, the sub-components of the TUK include:
 
-    + --------------- +   Common mouse, touchpad, and other UI device 
+    + --------------- +   Standard mouse, touchpad, and other UI device 
     |    Device API   |   event interfaces. Objects for Mouse, etc.
     + --------------- +   are included here. Yes, you can observe(Mouse);
 
