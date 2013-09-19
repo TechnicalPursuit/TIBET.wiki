@@ -1,6 +1,6 @@
 Since our earliest work with JavaScript back in 1997 we've found it
 invaluable to have an interactive tool we could use to support debugging
-and experimentation, a 'workspace' in Smalltalk terms. But simply
+and experimentation, a "workspace" in Smalltalk terms. But simply
 eval'ing JS was pretty limiting so over time we added little features
 like command history, variables, and substitution.
 
@@ -118,24 +118,23 @@ to one of these operators is very common.
 ##### Unary Characters
 
 The following characters are unary operators (or valid as a leading character
-like '.'), but with rules that provided some opportunities for specific pattern
+like "."), but with rules that provided some opportunities for specific pattern
 usage. We use them when they fit a pattern that wouldn't be found in valid JS or
 in cases where they might be legal but are used so infrequently in interactive
 operation that we require a leading \ to get the default JS operation.
 
     ! &excl;
 
-History prefix, 'imperative' suffix. Equivalent to tcsh's normal history
+History prefix, "imperative" suffix. Equivalent to tcsh's normal history
 prefixing, so !23 means event 23. Since ! (not) is legal JS but not typical
 outside of an assignment or test we require an escape to say something like
-`\!varname` as in `\\!varname`.
+`!varname` as in `\!varname`.
 
     ~ &tilde;
 
 Path prefix. This is TIBET's "virtual URI" prefix by default; an escape must be
 used in TSH to have a line start with a one's complement JS operation since
-standalone one's complement operations are extremely rare in interactive
-sessions.
+leading one's complement operations are extremely rare in interactive sessions.
 
     . &period;
 
@@ -146,14 +145,14 @@ quoted string.
 
 ##### Binary/Trinary Characters
 
-The following characters are valid operators, but are binary or trinary in
+The following characters are valid operators but are binary or trinary in
 nature so they are potentially useful when used as a leading or trailing
 character since that wouldn't be valid JS.
 
     / &sol;
 
-Used in conjunction with ~ and . for paths. Also used as prefix for shell flags
-such as /tsh.log\_execute etc.
+Used in conjunction with ~ and . for paths as in ~/foo, ./, or ../. In most
+other cases presumed to be the intro to an inline RegExp instance.
 
     = &equals;
 
@@ -168,15 +167,15 @@ suffix for fork().
 
     % &percnt;
 
-Job access. When used alone this lists the current TP.core.Job instances which
-are running. By listing them you can then kill off pending/pesky ones. When used
-as a unary prefix to a number that job is listed.
+Job access. When used alone this lists the current Job instances which are
+running. By listing them you can then kill off pending/pesky ones. When used as
+a unary prefix to a number that job is listed.
 
     ^ &circ;
 
-Used at start of line to perform simple regex replacements on prior command line
-input. Similar to tcsh, but we also process trailing flags so ^foo^bar^g is a
-global replace and ^foo^bar^i is case-insensitive.
+Used at start of line to perform simple RegExp replacements on prior command
+line input. Similar to tcsh, but we also process trailing flags so ^foo^bar^g is
+a global replace and ^foo^bar^i is case-insensitive.
 
     ? &quest;
 
@@ -195,24 +194,24 @@ Note that unlike standard shells you must use the bracketed notation since $ is
 valid JS as part of an identifier, but it can only be followed by a-z, A-Z, 0-9,
 and underscore in that form.
 
-    < or <<
+    .< or .<<
 
-Input redirection and "here document" input. We modify this with a leading '.'
+Input redirection and "here document" input. We modify these with a leading "."
 to keep parsing simpler between TSH and native JS.
 
-    > or >>
+    .> or .>>
 
-Output redirection, with and without append semantics. We modify this > with a
-leading '.' to keep parsing simpler between TSH and native JS.
+Output redirection, with and without append semantics. We modify these with a
+leading "." to keep parsing simpler between TSH and native JS.
 
-    | Standard pipe.
+    .| Standard pipe.
 
-Output from command preceding is piped to second command. We modify this with a
-leading '.' to keep parsing simpler between TSH and native JS.
+Output from command preceding is piped to second command. We modify these with a
+leading "." to keep parsing simpler between TSH and native JS.
 
-    || or &&
+    .|| or .&&
 
-Conditional execution combinators. We modify this with a leading '.' to keep
+Conditional execution combinators. We modify these with a leading "." to keep
 parsing simpler between TSH and native JS.
 
     * &ast;
@@ -222,20 +221,21 @@ Reserved for URI expansion.
     : &colon;
 
 Namespace qualifier. When a command is entered it is always checked for a : to
-determine whether a command is being entered or native JS. If the first word in
-a statement has a colon (:) then that word is taken as the tag/command name and
-that tag is looked up and provided with the attribute (parameter) values from
-the statement. A leading : simply defaults to the current namespace which can be
-set via the TSH's command line. This is typically the namespace of the current
-shell. The default shell namespace is tsh so :clear is really tsh:clear.
+determine whether a command is being entered or native JS.
 
 Word modifier if used in a history or variable substitution as in #3:2 which
 would refer to the third word in event #3.
 
+If the first word in a statement has a colon (:) then that word is taken as the
+tag/command name. The named tag is looked up and provided with the attribute
+values from the statement. A leading : simply defaults the local tag name to be
+in the current namespace (set via the TSH command line). The default shell
+namespace is tsh so :clear is actually shorthand for tsh:clear.
+
 ### TSH Operators
 
 To simplify our tokenizer/parser operation we chose to prefix typical
-UNIX shell symbols which are valid JS operators with a '.' period. As a
+UNIX shell symbols which are valid JS operators with a "." period. As a
 result UNIX's vertical bar pipe symbol of | becomes .| in TSH.
 
 The following are TSH operators:
@@ -256,7 +256,7 @@ The following are TSH operators:
     .<                    //  input redirection
     .<!                   //  input redirection with force refresh true
 
-    .<< XYZ               //  'here document'
+    .<< XYZ               //  "here document"
 
     .;                    //  pipe segment terminator (start new command)
 
@@ -271,16 +271,15 @@ The following are TSH operators:
 
 ### TSH Sugars
 
-TSH sugaring is intended to eliminate the need for entering brackets or
-extraneous information to identify tag attribute values. That means things like
-:clear ultimately become <tsh:clear/>, while input such as :source url=~code.js
-become <tsh:source url="~code.js"/>.
+TSH sugaring is intended to eliminate the need for entering brackets, quotes, or
+other syntax to identify tags and attribute values. That means things like
+:clear ultimately become <tsh:clear/>, input such as :source url=~code.js
+becomes <tsh:source url="~code.js"/>, etc. 
 
-Pipes define command line partitions which are relevant for history and aliasing
-since those can focus on start-of-command in their processing. NOTE that during
-command execution when history/alias expansion is being performed each expanded
-command is repartitioned as needed, but those partitions don't create individual
-history entries.
+Standard command-line flag syntax using either a single or double dash also
+sugar into attribute forms. Using -xyz becomes xyz="true" while --xyz becomes
+xyz="xyz", making it easy to add attributes to tags quickly. (Note that we do
+not support attributes without values per the XML standard.)
 
 Specific pipe syntax examples include:
 
@@ -295,23 +294,22 @@ For the non-conditional pipe operators you can add a trailing \* (splat)
 operation to tell the pipe that you want to iterate across a collection rather
 than pass the collection as the input value. An example might be:
 
-    a.|\* b (pipe stdout and iterate over it)
+    a.|* b (pipe stdout and iterate over it)
 
-In this example, assuming 'a' was an array 'b' will be invoked on the content
-of the array item-by-item, not on the array itself.
+In this example, assuming "a" was an array "b" will be invoked on the content
+of the array item-by-item, not on the array itself. In that sense "*" is a form
+of shorthand for "map".
 
-In addition to the splatting syntax which drives iteration for those
-commands/tags which support it there is a sugar for 'query' which
-allows strings/selectors to be placed inline in the pipe for use as
-extended conditionals. When using this syntax place the ? directly
-after the standard pipe symbol and before any trailing \* (splat)
-operator:
+In addition to the splatting syntax which drives iteration there is a sugar for
+"filter" which allows strings/selectors to be placed inline in the pipe for use
+as extended conditionals. When using this syntax place the ? directly after the
+standard pipe symbol and before any trailing \* (splat) operator:
 
     a .|? b (pipe stdout and query it via b)
-    a .|?\* b (pipe stdout and query each item via b)
+    a .|?* b (pipe stdout and query each item via b)
 
-In this example 'b' can be a regular expression or any other object
-which implements the shells filtering hook methods.
+In this example "b" can be a regular expression or any other object
+which implements the shell's filtering hook methods.
 
 Redirects define values for stdin, stdout, and/or stderr relative to
 a command. As such they define simple pipes where there is an implied
@@ -321,9 +319,9 @@ expansion, it is mapped to a parameter which can subsequently undergo
 variable, uri, and substitution processing at runtime.
 
     a .< b (redirect stdin w/getContent)
-    a .&lt;! b (redirect stdin w/getContent and refresh true)
+    a .<! b (redirect stdin w/getContent and force refresh)
 
-    a .&lt;&lt; (here document...read block as input)
+    a .<< (here document...read block as input)
 
     a .> b (redirect stdout w/setContent)
     a .&> b (redirect stderr w/setContent)
@@ -336,10 +334,10 @@ variable, uri, and substitution processing at runtime.
 For redirects you can also add a trailing ! (commit) symbol which
 tells TIBET that you want the data to be flushed from the local
 in-browser cache to the file system or remote server. In other cases
-the data simply updates the TP.core.URI content but doesn't send it
-to the server. For example:
+the data simply updates the local URI cache content but doesn't send 
+it to the server. For example:
 
-    a .>! b (redirect stdout and 'commit')
+    a .>! b (redirect stdout and commit)
 
 Tag (action) input lines (foo:bar, :bar, etc) are updated to their
 XML equivalents, removing simple sugaring for XML.
@@ -350,11 +348,11 @@ XML equivalents, removing simple sugaring for XML.
     
     <tsh:source ref="blah"/>
 
-// 'switch' parameters :lint -full
+// "switch" parameters :lint -full
 
     <tsh:lint full="true"/>
 
-// 'identity' parameters html:checkbox --checked
+// "identity" parameters html:checkbox --checked
 
     <html:checkbox checked="checked"/>
 
@@ -386,3 +384,72 @@ NOTE that these transforms are all compile time conversions. See
 the TP.tsh.cmd type for processing specific to runtime processing
 of shell input.
 
+# Snippet Examples
+
+Access a URL:
+
+    http://www.google.com
+    http://localhost:8080/TIBET-INF/bin/test/zips.txt
+
+Access a URL - redirect output to a variable:
+
+    http://www.google.com .> goodata
+
+Access a URL - pipe to Regex to filter:
+
+    http://localhost:8080/TIBET-INF/bin/test/zips.txt .| /WASHINGTON/g
+    http://www.google.com .| /<a (.*?)>(.*?)<\/a>/g
+
+Access a URL - pipe to Regex to filter - redirect output to a variable:
+
+    http://localhost:8080/TIBET-INF/bin/test/zips.txt .| /WASHINGTON/g .> washcodes
+    http://localhost:8080/TIBET-INF/bin/test/zips.txt .| /"(\d+)","DC","WASHINGTON",([^,]+),([^,]+)/g .> washlatlon
+
+Access a URL - pipe to Regex to filter - splat pipe (auto-iterate over Array) to format string for output
+
+    http://www.google.com .| /<a (.*?)>(.*?)<\/a>/g .|* 'link text ${2}'
+    http://localhost:8080/TIBET-INF/bin/test/zips.txt .| /"(\d+)","(\d+)","DC","WASHINGTON",([^,]+),([^,]+)/g .|* 'Zip: ${2} Lat: ${3}, Long: ${4}'
+
+Access a URL - pipe to Regex to filter - splat pipe (auto-iterate over Array) to format string for output - write to a file in the 'TIBET-INF/tmp' directory (in the TAP):
+
+    http://www.google.com .| /<a (.*?)>(.*?)<\/a>/g .|* 'link text ${2}' .>! http://localhost:8080/TIBET-INF/tmp/goolinks.txt
+    http://localhost:8080/TIBET-INF/bin/test/zips.txt .| /"(\d+)","(\d+)","DC","WASHINGTON",([^,]+),([^,]+)/g .|* 'Zip: ${2} Lat: ${3}, Long: ${4}' .>! http://localhost:8080/TIBET-INF/tmp/washziplatlon.txt
+
+    myzips .| /"(\d+)","(\d+)","DC","WASHINGTON",([^,]+),([^,]+)/g .|* 'Zip: ${2} Lat: ${3}, Long: ${4}' .>! file:///Users/bedney/dev/tibet/trunk/app/tap/demo/demozips.txt
+
+Get the names of all methods on the Array 'instance prototype' (i.e. all Array instance methods)
+
+    Array.getInstPrototype().getMethods() .|* 'name'
+
+Get the names of all methods on 'TP', splat pipe (auto-iterate over Array) to ask each for their method 'name' and then splat-query-pipe that to filter for names that contain 'Content'
+
+    TP.getMethods() .|* 'name' .|?* 'Content'
+
+Invoke a custom tag:
+
+    'Hi there' .| <demo:sayhello/>
+
+Retrieve data from Google via JSON and put it into a variable
+
+    jsonp://ajax.googleapis.com/ajax/services/search/web q=football v=1.0 .> gooData
+
+
+Store the data variable value to a text file:
+
+    gooData .>! ~/demo/testdata.txt
+
+Draw a red circle:
+
+    <svglite:svg width="100" height="100"><svglite:circle cx="50" cy="50" r="25" fill="red"/></svglite:svg>
+
+Draw a blue rect:
+
+    <svglite:svg width="100" height="100"><svglite:rect x="25" y="25" width="50" height="50" fill="blue"/></svglite:svg>
+
+Invoke a rich text editor:
+
+    <xctrls:richtext/>
+
+Invoke a Google Map:
+
+    <xctrls:map type="google"/>
