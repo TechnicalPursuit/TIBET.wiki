@@ -4,11 +4,10 @@ Content here is a _forward-looking blueprint_ for TIBET.
 
 # Background
 
-We've been building enterprise-class web applications and frameworks
-[since 1997.](http://www.technicalpursuit.com/docs/TIBETPlatformVision.pdf)
+We've been building [enterprise-class web applications and frameworks](http://www.technicalpursuit.com/docs/TIBETPlatformVision.pdf) since 1997.
 
-We view architecture and authoring model as [the axes defining
-progress.](http://www.technicalpursuit.com/docs/Web5x5.pdf).
+We view [architecture and authoring model](http://www.technicalpursuit.com/docs/Web5x5.pdf)
+as the axes defining progress.
 
 Everything we do tries to stay true to [The Zen Of
 TIBET.](http://www.technicalpursuit.com/docs/TheZenOfTIBET.pdf) 
