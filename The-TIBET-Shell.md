@@ -339,34 +339,30 @@ it to the server. For example:
 
     a .>! b (redirect stdout and commit)
 
-Tag (action) input lines (foo:bar, :bar, etc) are updated to their
-XML equivalents, removing simple sugaring for XML.
+Tag input lines (foo:bar, :bar, etc) are seen as their XML equivalent:
 
-    :clear <tsh:clear/>
+    :clear  =>  <tsh:clear/>
 
-// attribute parameters (named parameters) :source ref=blah
-    
-    <tsh:source ref="blah"/>
+Attribute parameters (named parameters) are quoted:
 
-// "switch" parameters :lint -full
+    :source ref=blah  =>  <tsh:source ref="blah"/>
 
-    <tsh:lint full="true"/>
+"Switch" parameters are expanded/quoted:
 
-// "identity" parameters html:checkbox --checked
+    :lint -full  =>  <tsh:lint full="true"/>
 
-    <html:checkbox checked="checked"/>
+"Identity" parameters are expanded/quoted:
 
-// positional parameters :lint a b c
+    html:checkbox --checked  =>  <html:checkbox checked="checked"/>
 
-    <tsh:lint argv="a b c"/>
+Positional parameters are placed in an argv attribute:
+ 
+    :lint a b c  =>  <tsh:lint argv="a b c"/>
 
-All other lines (without pipe, redirect, or other split or tag
-sugaring) are wrapped as simple command tags with text contained in
+All other lines are wrapped as simple command tags with text contained in
 CDATA blocks.
 
-    1+2 (simple command)
-
-    <tsh:cmd><![CDATA[1+2]]></tsh:cmd>
+    1+2  =>  <tsh:cmd><![CDATA[1+2]]></tsh:cmd>
 
 NOTE that commands of this form will only execute when run via the
 interactive tools. You cannot use commands of this form in pages or
