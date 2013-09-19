@@ -1,22 +1,22 @@
 The components of TIBET all share a common foundation -- the TIBET Kernel.
 
 The kernel provides a comprehensive set of language and library features
-all TIBET developers can count on, all written in "100% pure JavaScript".
+all TIBET developers can count on, all written in 100% pure JavaScript.
 
 
 # Kernel Layers
 
-While we often refer to "the kernel" as if it were a single piece of code 
+While we often refer to the kernel as if it were a single piece of code 
 in reality the kernel is composed of three layered modules:
 
-- [The MicroKernel](#microkernel) - Core "container abstraction"
+- [The MicroKernel](#microkernel) - Core container abstraction
   primitives and interfaces.
-- [The CS Kernel](#cskernel) - Core "language extension" APIs for client
+- [The CS Kernel](#cskernel) - Core language extension APIs for client
   and server.
 - [The UI Kernel](#uikernel) - Core user interface primitives, types,
   templates, and styles. 
 
-On the server "the kernel" typically refers to just the first two
+On the server the kernel typically refers to just the first two
 layers. On the client it would refer to all three layers. In both
 cases the kernel is typically delivered as a single minified and
 optimized package of code that is loaded and parsed once on startup.
@@ -55,7 +55,7 @@ Bottom-up, the TMK's sub-component layers include:
     + --------------- +   implemented as TP.sys.hasFeature and friends.
 
     + --------------- +   Common device/env capabilities/primitives.
-    |    Primitives   |   The base "virtual machine" layer of
+    |    Primitives   |   The base virtual machine layer of
     + --------------- +   TIBET, offering common API across containers.
 
     + --------------- +   API extensions to the "Big 8" JavaScript
@@ -79,7 +79,7 @@ Bottom-up, the TMK's sub-component layers include:
     + --------------- +   and env settings (dev, test, prod, etc).
 
     + --------------- +   Colorized, customizable log infrastructure.
-    |     Logger      |   Logging made "sexy" based on config data.
+    |     Logger      |   Logging made sexy based on config data.
     + --------------- +   See Mocha's options for examples.
 
     + --------------- +   Low-level event hooks/signaling and promises.
@@ -110,7 +110,7 @@ to large application development, in particular:
 
 - Inadequate support for object-oriented programming paradigms. 
 - Inconsistent support for event-driven programming paradigms.
-- All-or-nothing model for error handling (many devs choose "nothing").
+- All-or-nothing model for error handling (many devs choose nothing).
 - Missing types for URL and other core web concepts/constructs.
 - Missing support for higher-level abstractions and augmentation.
 
@@ -144,7 +144,7 @@ Bottom-up, the sub-component layers of the TCK include:
     + --------------- +   transition events as part of its operation.
 
     + --------------- +   Unified support for running both synchronous and 
-    |   Job Control   |   asynchronous "jobs" which might include using 
+    |   Job Control   |   asynchronous jobs which might include using 
     + --------------- +   worker threads, timeouts, intervals, etc.
 
     + --------------- +   Service/Request/Response management and core types.
@@ -160,7 +160,7 @@ Bottom-up, the sub-component layers of the TCK include:
     + --------------- +   are suitable on both client and server.
 
     + --------------- +   Simple routines to normalize I/O specific to
-    |   Terminal I/O  |   terminal or command line use. Provides a "UI"
+    |   Terminal I/O  |   terminal or command line use. Provides a UI
     + --------------- +   via alert, confirm, prompt, etc. for the CLI.
 
 Note that a small set of UI-related features which can be normalized
