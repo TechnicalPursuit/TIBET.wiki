@@ -4,16 +4,14 @@ Content here is a _forward-looking blueprint_ for TIBET.
 
 # Background
 
-We've been building [enterprise-class web applications and frameworks](http://www.technicalpursuit.com/docs/TIBETPlatformVision.pdf) since 1997.
+We've been [making web users and developers more efficient](http://www.technicalpursuit.com/docs/TIBETPlatformVision.pdf) since 1997.
 
-We view [architecture and authoring model](http://www.technicalpursuit.com/docs/Web5x5.pdf)
-as the axes defining progress.
+Architecture and authoring model are [the real keys to efficiency.](http://www.technicalpursuit.com/docs/Web5x5.pdf)
 
 Everything we do tries to stay true to [The Zen Of
 TIBET.](http://www.technicalpursuit.com/docs/TheZenOfTIBET.pdf) 
 
-Key milestones are in the [development
-roadmap.](wiki/The-TIBET-Development-Roadmap)
+Upcoming TIBET milestones are found in our [roadmap.](wiki/The-TIBET-Development-Roadmap)
 
 For more visit <http://www.technicalpursuit.com>.
 
@@ -23,13 +21,13 @@ For more visit <http://www.technicalpursuit.com>.
 
 TIBET is organized around four key functional elements:
 
-- [The Kernel](wiki/The-TIBET-Kernel) - A common API foundation for client
+- [The Kernel](wiki/The-TIBET-Kernel) - A standard API foundation for client
   and server.
-- [The Grid](wiki/The-TIBET-Grid) - A common event handling and distribution
+- [The Grid](wiki/The-TIBET-Grid) - A unique event handling and distribution
   subsystem.
 - [The Shell](wiki/The-TIBET-Shell) - A Unix-inspired execution engine for web
   content.
-- [The Tags](wiki/The-TIBET-Tag-Library) - A library of common UI and functional
+- [The Tags](wiki/The-TIBET-Tag-Library) - A library of useful UI and functional
   tags/macros.
 
 There is a "Fifth Element" as it were, which is also key to using TIBET:
