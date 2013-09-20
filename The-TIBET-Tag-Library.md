@@ -1,25 +1,22 @@
 The TIBET Tag Library (taglib) is a set of common tags provided with TIBET, a
-stdlib for your applications to leverage.
+stdlib of markup-driven functionality for your applications to leverage.
 
-The primary clearinghouse for new tags and tag sets is the TIBET [Tag
+The primary clearinghouse for tags and tag sets is the TIBET [Tag
 Store&trade;](The-TIBET-Tag-Store).
 
 ### What Exactly Is A Tag?
 
-A "tag" in TIBET is a Type associated with markup. The association
-itself is handled by a strict naming convention used to locate tag
-types.
+A tag in TIBET is a Type associated with markup. This association
+is handled by a strict naming convention used to locate tag types.
 
-The naming convention is relatively straightforward. A tag's Type must
-be named using the tag's canonical XMLNS prefix and local name. As an
-example, the canonical prefix for HTML is 'html' and the local name for
-a \<div\> is 'div'. TIBET therefore uses the 'html:div' Type to manage
-\<div\> tags. Your custom tags must follow this convention as well.
+Tag naming conventions are straightforward. A tag's Type must be named
+using the tag's canonical prefix and local name. As an example, the
+canonical prefix for HTML is 'html' and the local name for a \<div\> is
+'div'. TIBET therefore uses the 'html:div' Type to manage \<div\> tags.
 
 Virtually everything for a tag is associated through the use of methods
 on the tag types themselves. This allows each tag type to have complete
-control over what, if any, resources it uses, how it responds to being
-rendered or to events, etc.
+control over the tag during all phases and aspects of its use.
 
 # Tag Classifications
 
@@ -32,25 +29,25 @@ which implicitly renders in the UI:
 
 ### UI Tags
 
-UI tag types serve a dual purpose in TIBET, serving as translators of their 
+UI tag types serve a dual purpose in TIBET, serving as translators of their
 macro representation into a final rendering format and as controllers for
-runtime events occuring with respect to that rendered form.
+any runtime events occuring with respect to that rendered form.
 
-The split between different states/phases such as "compile time" and
-"runtime" is managed by the tag type. Typically, compile time operations
+The split between different states/phases such as compile time and
+runtime is managed by the tag type. Typically, compile time operations
 are type methods and runtime operations are instance methods. This split
 is made possible in part by TIBET's enhanced OO type infrastructure.
 
 During translation, which occurs before any UI is placed in a window, methods
 on the tag types are invoked to transform the tag into its window-compatible
 representation. These may produce HTML, but they can also produce SVG or other
-visual representations based on the nature of the target "canvas".
+visual representations based on the nature of the target canvas.
 
 At runtime, unless overridden by an explicit controller specification,
 the tag type is used as the default controller type for the rendered UI
 elements. Any matching event handler invocations are processed by the 
 type, which can determine when and if to create a new instance to manage
-the processing. Many types handle things themselves as "singletons".
+the processing. Many types handle things themselves as singletons.
 
 ##### Hello World
 
@@ -81,7 +78,7 @@ to produce an H1 element with Hello World! as its content. To teach it
 that we need to give it a concrete rendering transform.
 
 The default UIElement render() method looks for a template file in the
-tag's "bundle" since this encourages better reuse and maintainability.
+tag's bundle since this encourages better reuse and maintainability.
 As a result, we could create a file in the same directory as the tag
 type with the name example\_hello.{view\_engine} where {view\_engine} is
 replaced with whatever templating engine we have configured. For
@@ -132,11 +129,11 @@ the click handler for example:hello tags. It can only be in one place.
 
 ### Action Tags
 
-Action tags have a singular purpose: to provide a markup-based "hook" to program
+Action tags have a singular purpose: to provide a markup-based hook to program
 functionality. Action tags are not required to transform their representation so
 they rarely implement rendering (the default render implementation sets
 them to 'display: none'). Instead, they typically implement an execute
-method which is invoked any time the tag is "activated".
+method which is invoked any time the tag is activated.
 
 A simple example of an action tag might be:
 
@@ -162,7 +159,7 @@ fairly complex applications by simply combining the right markup.
 Similar to the \<meta\> tags of HTML, a TIBET \<info\> tag is used to provide
 information which can be leveraged by other tags, or by the tag engine and
 TIBET itself. Like action tags, info tags don't render visibly by
-default. Unlike action tags, info tags rarely "activate". Instead,
+default. Unlike action tags, info tags rarely activate. Instead,
 they're referenced by other tags for their data.
 
 An example might be a "drag:info" tag containing drag-and-drop metadata:
@@ -170,7 +167,7 @@ An example might be a "drag:info" tag containing drag-and-drop metadata:
     <drag:info id="dnd_info" srctype="Foo" lock="horizontal"/>
 
 This tag, whose id is dnd\_info, can be referenced by any element
-wishing to be "drag-enabled". The following div is an example:
+wishing to be drag-enabled. The following div is an example:
 
     <div drag:info="dnd_info">I only drag vertically!</div>
 
@@ -185,9 +182,9 @@ reducing overhead. If we had a dozen items with identical drag
 requirements we can use a single drag:info tag to collect the duplicate
 attributes, reducing overhead and improving maintainability.
 
-# Tag "Bundles"
+# Tag Bundles
 
-The specific layout of a "tag bundle" can vary, but in all cases a tag bundle
+The specific layout of a tag bundle can vary, but in all cases a tag bundle
 includes the JavaScript file defining the tag type itself. Additional assets
 such as related CSS, templating files, and other assets such as images can also
 be a part of the bundle. The location of these resources is up to the tag type.
@@ -252,7 +249,7 @@ From a bundle perspective the fact that tags mix in logic from their prefix
 makes it easy for the prefix to provide default lookup logic for things like
 shared CSS and image resources.
 
-### Tag "Home" (~this)
+### Tag Home (~this)
 
 The TIBET Loader ensures that every TIBET type is aware of the path it loaded
 from, regardless of where it might have been located. This loader reflection
@@ -282,7 +279,7 @@ representations of widgets most applications require.
 
 ### UI Chrome Tags
 
-The "chrome tags" are core tags for "desktop" application framing. The key tags
+The chrome tags are core tags for desktop application framing. The key tags
 in this set include:
 
 - menubar - display for multiple, potentially hierarchical, menu items.
@@ -326,7 +323,7 @@ tags which control when they are processed/active. Key tags in this set include:
 
 ### Data Structure Tags
 
-The "data structure tags" are core tags for displaying common data structures
+The data structure tags are core tags for displaying common data structures
 including lists, tables, and key/value pairs of various forms. The key tags in
 this set include:
 
@@ -334,7 +331,7 @@ this set include:
 - dict - Hash: typically single key/value pair depth.
 - tree - Hash of Hashes: nested key/value pairs.
 - grid - Array of Arrays: nested row/column data.
-- treegrid - Hash of Array of Array: "grouped" grid data.
+- treegrid - Hash of Array of Array: grouped grid data.
 
 ### Logic Tags
 

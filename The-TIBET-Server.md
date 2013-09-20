@@ -30,10 +30,9 @@ server are also loaded.
     |                 Node.js                 |
     + --------------------------------------- +
 
-The Server leverages the [TIBET Event Grid](The-TIBET-Grid)
-(TEG), which is an integral part of the Client/Server Kernel, to manage
-all event and request processing. As such, a vanilla TIBET Server is a
-very simple engine.
+The Server leverages [The Grid](The-TIBET-Grid), which is an integral
+part of the Client/Server Kernel, to manage all event and request
+processing. As such, a vanilla TIBET Server is a very simple engine.
 
 To get real work done, you load one or more event handlers into the Server,
 otherwise it will quietly run but won't actually process requests.

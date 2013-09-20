@@ -8,6 +8,8 @@ As our use of TIBET's "shell" grew we found ourselves wanting a modular way to
 extend the command set. By that point we were already processing tags as macros 
 and we realized the entire system could be unified using smart tags.
 
+### Sugared XML Meets UNIX 
+
 Since many developers, ourselves included, don't like typing in XML we use a
 number of sugars, similar to the way HAML, SASS, and CoffeeScript have sugared
 their respective web content formats. (HAML is a good XML shorthand btw).
@@ -17,9 +19,9 @@ markup it is processed by running your page through the shell as a script.
 There is no difference between a "page" and a "script" in TSH -- tags
 are commands regardless of where they are found. 
 
-By running the TSH on page content each page is transformed from dry markup into
-a living "script file" which can perform operations far more complex than most
-templating engines are capable of.
+By running the TSH on page content each page is transformed from dry
+markup into a living "script file" which can perform operations far more
+complex than most templating engines are capable of.
 
 Most importantly, TIBET tags are not just templating engines, they
 also serve as the controller during runtime event handling. As such,
@@ -27,12 +29,14 @@ tag types are a key aspect of an element's "responder chain" (See [The
 Grid](The-TIBET-Grid) for more details.)
 
 
-# The TSH
+# TSH (TIBET Shell)
  
-The TIBET Shell (TSH) is a lightweight web-content interpreter. The TSH is also
-an "object shell" in the sense that all content in the shell is manipulated in
-object form, not string form. Methods on the objects being manipulated help
-define the nature of the processing and the ultimate output of each command.
+The TIBET Shell (TSH) is a lightweight web-content interpreter.
+
+The TSH is an "object shell" in the sense that all content in the shell
+is manipulated in object form, not string form. Methods on the objects
+being manipulated help define the nature of the processing and the
+ultimate output of each command.
 
 Input to the TSH can be provided in any form that ultimately leads to
 either XML or sugared XML: a DOM node, an XML string, or a "sugared"
@@ -50,8 +54,8 @@ with TIBET.
 
 The trickiest part of command-line TSH is escaping the content you want to
 run so native Unix or Windows command line processing doesn't interfere.
-As a result the easiest way to run anything complicated is to put the
-TIBET shell commands into a file and run that.
+As a result the easiest way to run most TSH from the command line is to
+put the TIBET shell commands into a file and run that.
 
 The following example shows running the TSH as a command-line executable,
 providing it with an input file named some\_script\_file.tsh:
@@ -74,9 +78,12 @@ invoke it on raw input or an input source using the following approach:
 You can provide environment/configuration settings to construct() to configure
 your specific shell instance's operating parameters.
 
-# TSH Character Usage
+As mentioned earlier, `input` in the previous example can be anything
+the shell can resolve into either plain or sugared XML form.
 
-From a syntax perspective a primary goal is to support native JavaScript.
+# TSH Syntax
+
+From a syntax perspective a primary goal of TSH is to support native JavaScript.
 As a result we decided to sugar TSH using characters that are either illegal in
 JS or illegal in the context within which they appear in a TSH command line.
 
@@ -244,6 +251,10 @@ namespace is tsh so :clear is actually shorthand for tsh:clear.
 
 ### TSH Operators
 
+With the previous set of characters at our disposal we then looked to
+how we might leverage those characters to create more powerful
+operators for the shell to leverage.
+
 To simplify our tokenizer/parser operation we chose to prefix typical
 UNIX shell symbols which are valid JS operators with a "." period. As a
 result UNIX's vertical bar pipe symbol of | becomes .| in TSH.
@@ -285,10 +296,10 @@ in the sections which follow.
 
 ### TSH Sugars
 
-TSH sugaring is intended to eliminate the need for entering brackets, quotes, or
-other syntax to identify tags and attribute values. That means things like
-:clear ultimately become <tsh:clear/>, input such as :source url=~code.js
-becomes <tsh:source url="~code.js"/>, etc. 
+TSH sugaring is intended to eliminate the need for entering brackets,
+quotes, or other syntax to identify tags and attribute values. That
+means things like :clear ultimately become <tsh:clear/>, input such as
+:source url=~code.js becomes <tsh:source url="~code.js"/>, etc. 
 
 Typical command-line flag syntax using either a single or double dash
 prefix also sugar into attribute forms. Using -xyz becomes xyz="true"
@@ -316,7 +327,34 @@ Positional parameters are placed in an argv attribute:
  
     :lint a b c  =>  <tsh:lint argv="a b c"/>
 
-##### Basic Pipe Operation
+
+### TSH Recognizers
+
+One of the things which makes TSH powerful is the focus on objects and
+types rather than strings. A perfect example of this is how the TSH
+handles URLs.
+
+Imagine typing the following into a typical JavaScript console:
+
+    http://www.google.com 
+
+It's not a string since there are no quotes and it's clearly not valid,
+executable, JavaScript. The typical JavaScript console will throw an
+exception.
+
+To the TSH however, that is a URL clear and simple, and the result of
+typing that into a TSH command line is that the content of that URL is
+accessed and displayed using the shell's default formatter.
+
+The TSH performs conversions such as these using what you might call
+"recognizers", methods on String any other types intended to help the
+TSH find the "best type" to leverage when processing a command.
+
+The TSH also recognizes CSS, HTML, XML and a number of other "content
+types" which help it to "do what you intend" without forcing too much
+syntax on you.
+
+# Basic Pipe Operation
 
 Specific pipe syntax examples include:
 
@@ -344,7 +382,7 @@ NOTE that for a number of reasons commands are NOT actually transformed
 into such simplified method call forms, but it is a useful way of
 working through what the shell is conceptually doing with your input.
 
-##### Splatted (\*) Pipes
+### Splatted (\*) Pipes
 
 For non-conditional pipe operators you can add a trailing \* (splat)
 operation to tell the pipe that you want to iterate across a collection
@@ -361,7 +399,7 @@ rewrite for a splatted pipe would conceptually resemble:
 Again, this specific translation is NOT how the shell actually works,
 but it is useful in explaining how different pipe operators function.
 
-##### Query (?) Pipes 
+### Query (?) Pipes 
 
 In addition to the splatting syntax which drives iteration there is a sugar for
 filtering which allows strings/selectors to be placed inline in the
@@ -385,7 +423,7 @@ Results in:
 As you can imagine, filtering is a lot more interesting when combined
 with splatting since it's a powerful way to work on a collection.
 
-##### Redirections
+### Redirections
 
 Redirects define values for stdin, stdout, and/or stderr relative to
 a segment. As such they define simple pipes where there is an implied
@@ -425,20 +463,26 @@ The conceptual conversion here is clearly viable:
 
     $baz.setContent($foo.setContent($bar));
 
-Input redirections are processed first, followed by output redirections.
+Input redirections are processed first, followed by output redirections,
+which allows the TSH to support more complex pipe constructions in a
+consistent fashion.
 
-##### Multiple Commands (Statement Terminators)
+### Multiple Commands (Statement Terminators)
 
-Multiple commands and input can be mixed using semicolons as statement
-terminators. Pipe and redirect symbols also act as statement
-terminators. 
+Multiple commands and input can be mixed using "." + semicolon as
+command terminator:
+
+    a .| b .> $x .; $x .|?* /foo/ .> $y
+
+In this sequence the shell will process the first 3-part script as an
+independent command for purposes of history etc. The second segment
+which filters $x into $y will run after the first command completes.
 
 When processing content in this fashion block constructs in JavaScript
 are treated as a single command tag to avoid potential syntax errors
 from splitting a block-level construct such as a function.
 
-
-##### Raw JavaScript
+### Raw JavaScript
 
 Raw JavaScript is wrapped as simple command tags with text contained in
 CDATA blocks.
@@ -450,7 +494,17 @@ interactive tools. You cannot use commands of this form in pages or
 other input content outside of the interactive command line for
 security reasons (eval only works for the CLI).
 
-# Snippet Examples
+# Asynchronous Pipes
+
+Having a separate top-level header might imply that there's something
+special and complicated about how you handle asynchronous code in TSH.
+
+Psych!
+
+Async "just works" in TSH. No callback functions, no signal observation,
+nada. Type in what you need and the TSH does the rest, async or not.
+
+# Usage Examples
 
 Access a URL:
 
