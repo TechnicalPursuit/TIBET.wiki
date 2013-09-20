@@ -1,6 +1,9 @@
 The TIBET Tag Library (taglib) is a set of common tags provided with TIBET, a
 stdlib for your applications to leverage.
 
+The primary clearinghouse for new tags and tag sets is the TIBET [Tag
+Store&trade;](wiki/The-TIBET-Tag-Store).
+
 ### What Exactly Is A Tag?
 
 A "tag" in TIBET is a Type associated with markup. The association
@@ -356,5 +359,3 @@ in the TSH are also part of the basic taglib. Some examples include:
 - tsh:script
 - tsh:uri
 
-The primary clearinghouse for new tags and tag sets is the TIBET [Tag
-Store&trade;](wiki/The-TIBET-Tag-Store).
