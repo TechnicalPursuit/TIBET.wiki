@@ -2,7 +2,7 @@ The TIBET Tag Library (taglib) is a set of common tags provided with TIBET, a
 stdlib for your applications to leverage.
 
 The primary clearinghouse for new tags and tag sets is the TIBET [Tag
-Store&trade;](wiki/The-TIBET-Tag-Store).
+Store&trade;](The-TIBET-Tag-Store).
 
 ### What Exactly Is A Tag?
 
@@ -113,7 +113,7 @@ even when the type name you want wouldn't be legal normally.
 
 Let's say we want our hello tag to respond to click events with an alert(). We
 can implement the handler easily by following TIBET's naming convention
-for event handlers as outlined in [The Event Grid](wiki/The-TIBET-Grid):
+for event handlers as outlined in [The Grid](The-TIBET-Grid):
 
     'example:hello'.addTypeMethod('onClick', function(node) {
         alert('Hello World!');

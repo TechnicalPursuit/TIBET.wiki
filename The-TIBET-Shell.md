@@ -24,7 +24,7 @@ templating engines are capable of.
 Most importantly, TIBET tags are not just templating engines, they
 also serve as the controller during runtime event handling. As such,
 tag types are a key aspect of an element's "responder chain" (See [The
-Grid](wiki/The-TIBET-Grid) for more details.)
+Grid](The-TIBET-Grid) for more details.)
 
 
 # The TSH
