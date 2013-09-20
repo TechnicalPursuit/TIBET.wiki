@@ -11,7 +11,7 @@ Architecture and authoring model are [the real keys to efficiency.](http://www.t
 Everything we do tries to stay true to [The Zen Of
 TIBET.](http://www.technicalpursuit.com/docs/TheZenOfTIBET.pdf) 
 
-Upcoming TIBET milestones are found in our [roadmap.](wiki/The-TIBET-Development-Roadmap)
+Upcoming TIBET milestones are found in [our roadmap.](wiki/The-TIBET-Development-Roadmap)
 
 For more visit <http://www.technicalpursuit.com>.
 

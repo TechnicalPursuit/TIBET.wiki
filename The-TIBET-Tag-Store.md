@@ -1,5 +1,3 @@
-# The TIBET Tag Store
-
 The TIBET Tag Store&trade; is a hosted clearinghouse for tags built both by
 "Team TIBET" and by the TIBET community at large.
 

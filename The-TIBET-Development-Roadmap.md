@@ -1,19 +1,14 @@
-# Overview
+TIBET 5.0 is designed to take full advantage of two relatively recent
+but significant advances in web application development: Node.js and HTML5.
 
-To accomplish our goals for TIBET 5.0 we decided to treat the previous TIBET
-codebase, encompassing over 300,000 lines of time-tested code, as a "parts bin"
-rather than as a "foundation". The difference may sound subtle but it's not. 
+To accomplish our goals for 5.0 we decided to start from a clean slate
+and pull in time-tested parts from prior versions of TIBET.
 
-TIBET 5.0 is being built on a clean foundation which pulls in time-tested parts
-from the parts bin comprised of prior versions of TIBET. As each 5.0 module is
-built, any code from the parts bin that can provide value is "ported" to meet
-the requirements of version 5.0.
+
+
+
 
 # Key Technologies
-
-TIBET 5.0 is fundamentally a reorganization and refinement of the current TIBET
-framework which is designed to take full advantage of two key, but relatively
-recent, advances in web application development: Node.js and HTML5. 
 
 ### Node.js
 

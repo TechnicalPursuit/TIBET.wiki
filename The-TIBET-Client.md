@@ -1,5 +1,3 @@
-# Overview
-
 The TIBET Client is a package of components specific to client-side devices.
 
 The Client packages the TIBET MicroKernel, the Client/Server Kernel, and the UI

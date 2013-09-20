@@ -144,7 +144,7 @@ objects in the stream it isn't interested in. Reading from the iterator makes it
 appear that there are multiple streams, but there's no underlying overhead used
 creating, copying, or moving objects between arrays. There's only one array.
 
-##### Zero-interest Filtering
+Zero-interest Filtering
 
 A key "pre-filter" in the filter pipeline is the "zero- interest filter" whose
 purpose is to boost performance by skipping events for which no event handler

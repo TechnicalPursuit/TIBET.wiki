@@ -1,37 +1,42 @@
-The TIBET Tag Library or "taglib" is a set of common tags provided with TIBET,
-a "stdlib" for the TIBET Shell to process, if you will.
+The TIBET Tag Library (taglib) is a set of common tags provided with TIBET, a
+stdlib for your applications to leverage.
 
+### What Exactly Is A Tag?
 
-# What Is A Tag?
+A "tag" in TIBET is a Type associated with markup. The association
+itself is handled by a strict naming convention used to locate tag
+types.
 
-A tag in TIBET is a collection of logic specific to particular markup. When your
-application loads a page TIBET reads your markup and looks for matching types to
-handle interactions with that markup.
+The naming convention is relatively straightforward. A tag's Type must
+be named using the tag's canonical XMLNS prefix and local name. As an
+example, the canonical prefix for HTML is 'html' and the local name for
+a \<div\> is 'div'. TIBET therefore uses the 'html:div' Type to manage
+\<div\> tags. Your custom tags must follow this convention as well.
 
-The two most common interactions are requests to 'render' and 'awaken', which
-correspond to requests to produce HTML for display and to do any post-rendering
-work once the HTML is in a window. Those events are appropriate for tags which
-are UI-centric, but not all tags are focused on display, at least not in TIBET.
-
+Virtually everything for a tag is associated through the use of methods
+on the tag types themselves. This allows each tag type to have complete
+control over what, if any, resources it uses, how it responds to being
+rendered or to events, etc.
 
 # Tag Classifications
 
-There are three basic classifications of tags in TIBET:
+There are three basic classifications of tags in TIBET, only one of
+which implicitly renders in the UI:
 
-- UI tags - Tags whose primary purpose is to generate and manage UI elements.
-- Action tags - Tags whose primary purpose is to trigger application logic.
-- Info tags - Tags whose primary purpose is to provide metadata.
+- UI tags - Tags whose purpose is to generate and manage UI elements.
+- Action tags - Tags whose purpose is to trigger application logic.
+- Info tags - Tags whose purpose is to provide metadata.
 
 ### UI Tags
 
 UI tag types serve a dual purpose in TIBET, serving as translators of their 
-macro representation into a final rendering format, and as controllers for
-runtime events occuring with respect to that rendered form. The split between
-different states/phases such as "compile time" and "runtime" is managed by the
-tag type. Typically, compile time operations are type methods and runtime
-operations are instance methods. This split is made possible in part by
-TIBET's enhanced OO infrastructure which allows types to inherit
-properties and behavior, not just their instances.
+macro representation into a final rendering format and as controllers for
+runtime events occuring with respect to that rendered form.
+
+The split between different states/phases such as "compile time" and
+"runtime" is managed by the tag type. Typically, compile time operations
+are type methods and runtime operations are instance methods. This split
+is made possible in part by TIBET's enhanced OO type infrastructure.
 
 During translation, which occurs before any UI is placed in a window, methods
 on the tag types are invoked to transform the tag into its window-compatible
@@ -44,76 +49,99 @@ elements. Any matching event handler invocations are processed by the
 type, which can determine when and if to create a new instance to manage
 the processing. Many types handle things themselves as "singletons".
 
-A simple example of a UI tag would be a 'hello world' tag:
+##### Hello World
+
+A simple example of a UI tag would be a 'Hello World!' tag:
 
     <example:hello/>
 
-While we've left out the namespace declaration here our tag uses an 'example'
+While we've left out a namespace declaration here, our tag uses an 'example'
 prefix and has a local name of 'hello'. Presumbly the simplest implementation of
 such a tag's rendering handler would write out some native HTML of the form:
 
-    <h1>hello world</h1>
+    <h1>Hello world!</h1>
 
 ##### Tag Creation
 
-To create this tag in TIBET we might use the following code:
+To create this tag in TIBET we'd use the following code:
 
-    'example:'.addSubtype('hello');
+    UIElement.addSubtype('example:hello');
 
-To go along with our new tag type we can leverage the 'render' method
-which will ultimately convert our tag in a couple of ways.
+You might notice that our new Type has a name that isn't a legal
+JavaScript name. That's fine, TIBET let's you work with that as you'll
+see in just a moment.
 
-##### Tag Rendering
+##### UI Tag Rendering
 
-We could create a file in the tag "bundle" (a default directory containing 
-tag-related resources) with the name example\_hello.{view\_engine} where the
-extension {view\_engine} is replaced with whatever templating engine you have
-configured. For example, we might use handlebars with example\_hello.hb:
+Our newly created example:hello tag, by default, can't know that we want
+to produce an H1 element with Hello World! as its content. To teach it
+that we need to give it a concrete rendering transform.
 
-    <h1 t:tag="{{this.tagname}}">hello world</h1>
+The default UIElement render() method looks for a template file in the
+tag's "bundle" since this encourages better reuse and maintainability.
+As a result, we could create a file in the same directory as the tag
+type with the name example\_hello.{view\_engine} where {view\_engine} is
+replaced with whatever templating engine we have configured. For
+example, we might use handlebars by creating example\_hello.hb with the
+following content:
 
-The default render() method looks for a template file in the tag's
-bundle since this encourages better reuse and maintainability.
+    <h1 t:tag="example:hello">Hello World!</h1>
 
-You can also override the 'render' method directly and return the result:
-
-    'example:hello'.addTypeMethod('render', function(node) {
-        return '<h1 t:tag="example:hello">hello world</h1>';
-    });
-
-Note that in our code sample we keep the original tag name as an
-attribute (t:tag) which tells us the H1 tag originated as an
-example:hello tag. This backreference is useful when you have runtime
-logic you want to associate and it helps the system connect the
+Note that in our code sample we keep the original tag name example:hello
+as an attribute (t:tag). This backreference is useful when you have
+runtime logic you want to associate and it helps the system connect the
 example:hello type for event processing.
 
-##### Tag Event Handling
+If we had more complex rendering logic than we'd typically rely on a
+template for we can override the 'render' method directly and return
+the result:
+
+    'example:hello'.addTypeMethod('render', function(node) {
+        return '<h1 t:tag="example:hello">Hello World!</h1>';
+    });
+
+Notice here how we simply quote the type name turning it into a String
+before we send it the addTypeMethod message. In TIBET String instances
+have been enhanced to think of themselves as type names for a number of
+methods. The result is that you can keep code readable and maintainable
+even when the type name you want wouldn't be legal normally.
+
+##### UI Event Handling
 
 Let's say we want our hello tag to respond to click events with an alert(). We
-can implement the handler easily by following TIBET's naming convention:
+can implement the handler easily by following TIBET's naming convention
+for event handlers as outlined in [The Event Grid](wiki/The-TIBET-Grid):
 
     'example:hello'.addTypeMethod('onClick', function(node) {
-        alert('Hello!');
+        alert('Hello World!');
     });
+
+Adding a method named 'on' + 'Click' tells TIBET we want to respond to
+Click events by invoking this method. Any click on an example:hello tag
+will now display 'Hello World!' in an alert.
 
 Now we have an example:hello tag we can use in any page, in any application. If
 we decide we need to alter the functionality of our tag we change it in one
 place, the type definition, and our entire application updates automatically.
 
+More importantly, any TIBET developer knows _exactly_ where to look for
+the click handler for example:hello tags. It can only be in one place.
+
 ### Action Tags
 
 Action tags have a singular purpose: to provide a markup-based "hook" to program
 functionality. Action tags are not required to transform their representation so
-they rarely implement a 'render' method as most UI tags do. Instead, they
-typically implement 'execute', which is invoked any time the tag is run.
+they rarely implement rendering (the default render implementation sets
+them to 'display: none'). Instead, they typically implement an execute
+method which is invoked any time the tag is "activated".
 
 A simple example of an action tag might be:
 
-    <example:alert text="Hello!"/>
+    <example:alert text="Hello World!"/>
 
 To implement this tag fully we'd use the following code:
 
-    'example:'.addSubtype('alert');
+    ActionElement.addSubtype('example:alert');
 
     'example:alert'.addTypeMethod('execute', function(node) {
         alert(node.getAttribute('text'));
@@ -122,31 +150,39 @@ To implement this tag fully we'd use the following code:
 Note that we can use the specific tag's DOM node, provided as a parameter, to
 get access to the tag's attribute data, child content, etc.
 
+By combining action tags of this form with tags that perform conditional
+logic or which leverage event or data bindings it's possible to create
+fairly complex applications by simply combining the right markup.
+
 ### Info tags
 
 Similar to the \<meta\> tags of HTML, a TIBET \<info\> tag is used to provide
 information which can be leveraged by other tags, or by the tag engine and
-TIBET itself. Info tags don't render visibly by default, they provide metadata.
+TIBET itself. Like action tags, info tags don't render visibly by
+default. Unlike action tags, info tags rarely "activate". Instead,
+they're referenced by other tags for their data.
 
-An example might be:
+An example might be a "drag:info" tag containing drag-and-drop metadata:
 
-    <drag:info id="foo_info" srctype="Foo" lock="horizontal"/>
+    <drag:info id="dnd_info" srctype="Foo" lock="horizontal"/>
 
-    <div drag:info="foo_info">I only move vertically!</div>
+This tag, whose id is dnd\_info, can be referenced by any element
+wishing to be "drag-enabled". The following div is an example:
+
+    <div drag:info="dnd_info">I only drag vertically!</div>
 
 In the previous example our div references drag:info which tells it that it's of
 the source type "Foo" (useful for matching suitable drop targets) and that it's
 locked in the horizontal dimension so it can only be dragged vertically.
 
-Info tags of this type are used in TIBET for a variety of specific purposes but
-the general purpose is to place common information on a single element to avoid
-having to place repetitive data across elements, reducing overhead.
+Info tags of this type are used in TIBET for a variety of specific
+purposes but the general purpose is to place common information on a
+single element to avoid having to place repetitive data across elements,
+reducing overhead. If we had a dozen items with identical drag
+requirements we can use a single drag:info tag to collect the duplicate
+attributes, reducing overhead and improving maintainability.
 
 # Tag "Bundles"
-
-The TIBET [Tag Store&trade;](wiki/The-TIBET-Tag-Store) allows tags and their
-associated resources to be shared quickly and easily provided they are built
-to function as a proper tag "bundle".
 
 The specific layout of a "tag bundle" can vary, but in all cases a tag bundle
 includes the JavaScript file defining the tag type itself. Additional assets
@@ -154,7 +190,7 @@ such as related CSS, templating files, and other assets such as images can also
 be a part of the bundle. The location of these resources is up to the tag type.
 
 It's critical to reinforce that a tag bundle is _not_ a directory, it's
-essentially a manifest that can be either virtual or explicitly defined.
+a resource manifest that can be either virtual or explicitly defined.
 
 Methods on tag types are used to provide information on the resources
 the tag needs to function properly. By default these methods will look
@@ -162,8 +198,12 @@ for a manifest file in the load directory of the tag, but you can
 override a tag's bundle methods to provide logic of any complexity to
 control what resources, including what tag manifest, the tag will use.
 
+When you publish a tag to the Tag Store methods are used to query the
+type for the list of resources that make up the manifest and the
+resulting data is used to generate a physical manifest consumers can
+view when evaluating the tag and its implications/features.
 
-### Tag File/Directory Naming Conventions
+### Tag Type Files
 
 Tag type files are named using a convention of {prefix}\_{localname}.js where
 prefix is the canonical prefix for the tag's true namespace. For example, tags
@@ -185,16 +225,7 @@ directory as in:
 These conventions allow TIBET to operate without specific loader metadata during
 active development. Tags can be found by convention rather than configuration.
 
-### Tag Resources
-
-UI tags are commonly implemented as a JavaScript file, an optional CSS file,
-and an optional template file. The important thing to note however, is that no
-tag is ever used without consulting the type. This means that in TIBET the only
-file that has to be findable by the framework is the type file. Logic in that
-file is then invoked to access all assets related to that type.
-
-
-# The Tag Type
+### The Tag Type
 
 The JavaScript file for a tag must, at a minimum, include a line of the form:
 
@@ -218,7 +249,7 @@ From a bundle perspective the fact that tags mix in logic from their prefix
 makes it easy for the prefix to provide default lookup logic for things like
 shared CSS and image resources.
 
-### Tag CSS Styles
+### Tag "Home" (~this)
 
 The TIBET Loader ensures that every TIBET type is aware of the path it loaded
 from, regardless of where it might have been located. This loader reflection
@@ -230,35 +261,23 @@ be found in its load path, and could load it via:
     var css = this.loadCSS();
 
 By default TIBET would load the CSS file from ~this/{prefix}\_{localname}.css
-where ~this resolves to "the home/load path of the current type".
+where ~this resolves to "the home/load path of the current type" and the
+prefix and localname are pulled from the type as well.
 
 The resulting asset, a CSS style sheet in this case, can then be added to the
-current page or otherwise used as needed. 
+current page or otherwise used as needed. This approach works for
+resources of any type.
 
-### Tag Templates
+# Common UI Tags
 
-In our example:hello tag demonstration earlier we implemented the render
-method by returning hard-coded HTML. That's OK, but it's far more maintainable
-in many cases to use an external template file. As with CSS files, the tag's
-loader reflection data can again help:
-
-    var template = this.loadTemplate();
-
-In the previous code the default templating engine extension is used to help
-build the file name to load. If Handlebars was set as the engine then we could
-assume we'd try to load ~this/example\_hello.hb as our template file.
-
-
-# Common Tags
-
-### Common UI Tags
+### HTML and SVG Tags
 
 A core part of the taglib, but one we don't define explicitly tag by tag, is 
 built-in support for all HTML and SVG tags. These tags all have types in TIBET.
 We focus here on the tags which aren't found in HTML5, but which are consistent
 representations of widgets most applications require.
 
-##### UI Chrome Tags
+### UI Chrome Tags
 
 The "chrome tags" are core tags for "desktop" application framing. The key tags
 in this set include:
@@ -267,42 +286,27 @@ in this set include:
 - toolbar - display of tools, buttons tied to action tags typically.
 - statusbar - display of application state, flags, etc.
 
-##### UI Widget Tags
+### UI Widget Tags
 
 - tabset - display one panel from a set of panels.
 - dialog - common alert, confirm, prompt framing.
 - drawer - sliding panel widget, common in TIBET UI :)
 - progress - busy, percent-complete, etc.
 
-##### Data Structure Tags
+# Common Action Tags
 
-The "data structure tags" are core tags for displaying common data structures
-including lists, tables, and key/value pairs of various forms. The key tags in
-this set include:
+### Config tags
 
-- list - Array: typically flat arrays.
-- dict - Hash: typically single key/value pair depth.
-- tree - Hash of Hashes: nested key/value pairs.
-- grid - Array of Arrays: nested row/column data.
-- treegrid - Hash of Array of Array: "grouped" grid data.
+Config tags are tags related to current application state and/or configuration.
+Key tags in this set include:
 
-### Common Action Tags
+- cfg:get - Get the value of a configuration flag.
+- cfg:set - Set a configuration flag.
+- env:get - Get the value of an environment flag (set via sniffer).
+- state:set - Set the current state within a state machine context.
+- state:get - Get the current state within a state machine context.
 
-##### Logic Tags
-
-Logic tags are tags whose processing simulates that of standard program logic,
-usually in support of templating-like functionality. Key tags in this set
-include:
-
-- tsh:if - Process child content if a test passes. Works with else/elseif tags.
-- tsh:unless - Process child content if a test fails.
-- tsh:while - Process child content while a test passes.
-- tsh:for - Process child content a specified number of times.
-- tsh:each - Process child content once for each item of a collection.
-
-Note that the logic tags are part of the TSH command set.
-
-##### Debug tags
+### Debug tags
 
 Debug tags are tags which are useful for injecting debugging, logging, or
 tracing activity into a page. These tags are often found nested within logic
@@ -317,18 +321,33 @@ tags which control when they are processed/active. Key tags in this set include:
 - log:system
 - debug:break
 
-##### State tags
+### Data Structure Tags
 
-State tags are tags related to current application state and/or configuration.
-Key tags in this set include:
+The "data structure tags" are core tags for displaying common data structures
+including lists, tables, and key/value pairs of various forms. The key tags in
+this set include:
 
-- cfg:get - Get the value of a configuration flag.
-- cfg:set - Set a configuration flag.
-- env:get - Get the value of an environment flag (set via sniffer).
-- state:set - Set the current state within a state machine context.
-- state:get - Get the current state within a state machine context.
+- list - Array: typically flat arrays.
+- dict - Hash: typically single key/value pair depth.
+- tree - Hash of Hashes: nested key/value pairs.
+- grid - Array of Arrays: nested row/column data.
+- treegrid - Hash of Array of Array: "grouped" grid data.
 
-##### TSH Tags
+### Logic Tags
+
+Logic tags are tags whose processing simulates that of standard program logic,
+usually in support of templating-like functionality. Key tags in this set
+include:
+
+- tsh:if - Process child content if a test passes. Works with else/elseif tags.
+- tsh:unless - Process child content if a test fails.
+- tsh:while - Process child content while a test passes.
+- tsh:for - Process child content a specified number of times.
+- tsh:each - Process child content once for each item of a collection.
+
+Note that the logic tags are part of the TSH command set.
+
+# TSH Tags
 
 We won't list them all here, but all tags built specifically to support commands
 in the TSH are also part of the basic taglib. Some examples include:
@@ -337,7 +356,5 @@ in the TSH are also part of the basic taglib. Some examples include:
 - tsh:script
 - tsh:uri
 
-The tag library is expected to grow extensively over time. The primary
-clearinghouse for new tags and tag sets is the TIBET [Tag
+The primary clearinghouse for new tags and tag sets is the TIBET [Tag
 Store&trade;](wiki/The-TIBET-Tag-Store).
-

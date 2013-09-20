@@ -1,4 +1,3 @@
-# Overview
+The TIBET Immersive Development Environment is....
 
-See the ["MVP" document](The-TIBET-Minimum-Viable-Product (MVP\)) for an
-initial overview of the current IDE plan.
+

@@ -3,7 +3,7 @@ The components of TIBET all share a standard foundation -- the TIBET Kernel.
 The kernel provides a comprehensive set of language and library APIs
 all TIBET developers can count on, all written in 100% pure JavaScript.
 
-# Kernel Layers
+### Kernel Layers
 
 While we often refer to the kernel as if it were a single piece of code 
 in reality the kernel is composed of three layered modules:

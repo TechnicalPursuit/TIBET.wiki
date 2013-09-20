@@ -1,5 +1,3 @@
-# Overview
-
 The concept of a "minimum viable product" is key to our strategy for TIBET 5.0. 
 
 Historically TIBET was developed with a long development cycle typical of
