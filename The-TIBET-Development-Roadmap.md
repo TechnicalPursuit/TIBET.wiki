@@ -19,7 +19,7 @@ that client-side code could save edits to the server on behalf of the IDE.
 
 With TIBET 5.0 our development server is being rebuilt in JavaScript and
 expanded to provide full-stack functionality capable of supporting entire
-applications. See [The TIBET Server](wiki/The-TIBET-Server) for more info.
+applications. See [The TIBET Server](The-TIBET-Server) for more info.
 
 With TIBET 5.0 you get all the power of TIBET, on both sides of the wire.
 
@@ -67,7 +67,7 @@ information from that list with a lean project management approach which
 effectively boils down to "take the next thing on the top of the stack, work it,
 test it, ship it."
 
-That said, we hope to ship our initial [Minimum Viable Product](wiki/The-TIBET-Minimum-Viable-Product (MVP\)) of TIBET 5.0 no later than Feb 1, 2013.
+That said, we hope to ship our initial [Minimum Viable Product](The-TIBET-Minimum-Viable-Product (MVP\)) of TIBET 5.0 no later than Feb 1, 2013.
 
 Once we ship our MVP release all milestones and scheduling will be managed
 through GitHub issues. If you're reading this and its a) after Feb 1, 2013, and

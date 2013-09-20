@@ -1,11 +1,11 @@
 The TIBET Client is a package of components specific to client-side devices.
 
 The Client packages the TIBET MicroKernel, the Client/Server Kernel, and the UI
-Kernel (all three layers of the [TIBET Kernel](wiki/The-TIBET-Kernel)). The
-[TIBET Shell](wiki/The-TIBET-Shell) is also part of the core Client package.
+Kernel (all three layers of the [TIBET Kernel](The-TIBET-Kernel)). The
+[TIBET Shell](The-TIBET-Shell) is also part of the core Client package.
 
 Depending on your application requirements you can also include one or more tag
-sets from the TIBET [Tag Library](wiki/The-TIBET-Tag-Library), although tag
+sets from the TIBET [Tag Library](The-TIBET-Tag-Library), although tag
 libraries are often loaded dynamically rather than as part of the core Client.
 
 

@@ -1,5 +1,5 @@
 The TIBET Command Line (CLI) provides a user interface and execution context for
-a [TIBET Shell](wiki/The-TIBET-Shell) instance. As a result, the CLI can run on
+a [TIBET Shell](The-TIBET-Shell) instance. As a result, the CLI can run on
 both the client and server, albeit with slightly different UI specifics and
 command sets.
 
@@ -193,5 +193,5 @@ rendering interactive HTML snippets, are a larger part of the tag set.
     + --------------------------------------- +
 
 For a sense of the kinds of tags available to the CLI in both client and server
-take a look at the [TIBET Tag Library](The-TIBET-Tag-Library) wiki page.
+take a look at the [TIBET Tag Library](The-TIBET-Tag-Library).
 
