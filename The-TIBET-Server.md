@@ -1,17 +1,16 @@
 The TIBET Server is a Node.js-based server whose goal is to provide full-stack
 capability to TIBET developers.
 
-While it's not required that you run a TIBET Server with your
-applications it does offer some nice benefits. Programming with TIBET
-on both sides of the wire can be very productive.
+It's not required that you run a TIBET Server with your applications but
+it does offer some nice benefits. Programming with TIBET on both sides
+of the wire can be very productive.
 
-# Server Components
+### Server Components
 
-From a component perspective, the TIBET Server loads the TIBET
-MicroKernel, the TIBET Client/Server Kernel, and the TIBET Shell. These
-three components provide the Server with all the core functionality it
-requires. A set of baseline command tags suitable for execution on the
-server are also loaded.
+The TIBET Server loads the TIBET MicroKernel, the TIBET Client/Server
+Kernel, and the TIBET Shell. These three components provide the Server
+with all the core functionality it requires. A set of baseline command
+tags suitable for execution on the server are also loaded.
 
 
     + --------------------------------------- +
@@ -30,31 +29,27 @@ server are also loaded.
     |                 Node.js                 |
     + --------------------------------------- +
 
+# Server Operation
+
 The Server leverages [The Grid](The-TIBET-Grid), which is an integral
 part of the Client/Server Kernel, to manage all event and request
 processing. As such, a vanilla TIBET Server is a very simple engine.
 
-To get real work done, you load one or more event handlers into the Server,
-otherwise it will quietly run but won't actually process requests.
+As described in The Grid document, inbound requests to the server are
+converted into resource requests. The specific event names for the
+requests are derived via convention by parsing the URI. Once an event
+name has been determined the system uses standard event-handler lookup
+logic to locate the handler or handlers for the request.
 
-As an example, to support the [TIBET
-IDE](The-TIBET-Immersive-Development-Environment-(IDE\)) there are custom
-handlers for URLs accessed by the IDE which must be loaded into a TIBET Server.
-Those handler modules are described in the IDE documentation. 
+To get real work done, you load one or more types containing event
+handlers into the Server, otherwise it will quietly run but won't
+actually produce output since no handlers will be found for your inbound
+resource requests.
 
-# Additional Features
-
-Additional documentation for the TIBET Server is currently under
-development.
-
-
-
-
-# Server Options
+# Alternative Servers
 
 With TIBET you can use any REST-capable server you desire -- or no
 server. TIBET is entirely server-agnostic.
-
 
 ### TIBET 
 
@@ -176,5 +171,4 @@ and from that point on you can run your application as if you're
 offline.
 TIBET is fully capable of running without communicating with a server to
 launch.
-
 
