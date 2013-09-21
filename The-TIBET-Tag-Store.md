@@ -1,8 +1,8 @@
 The TIBET Tag Store&trade; is a hosted clearinghouse for tags built both by
-"Team TIBET" and by the TIBET community at large.
+Team TIBET and by the TIBET community at large.
 
-The tag store is fully integrated with both the TIBET IDE and TIBET's module
-loading system such that tags can be quickly searched and loaded into a running
+The tag store is fully integrated with both the TIBET IDE and TIBET
+Loader such that tags can be quickly searched and loaded into a running
 TIBET application.
 
 As a developer you interact with the Tag Store either via the Tag Store's web
@@ -10,11 +10,11 @@ interface, via the TIBET IDE, or more commonly via the `tibet` command line.
 Each of these tools offers a way to search for tags and to add, remove, update,
 or otherwise manage tags within your application(s).
 
-# Tag "Bundles"
+# Tag Bundles
 
 As mentioned in [The Tags](The-TIBET-Tag-Library) a tag bundle consists of
 a JavaScript file for the tag type and zero or more additional asset files. This
-collection of files makes up a tag "bundle", a virtual collection of tag assets.
+collection of files makes up a tag bundle, a virtual collection of tag assets.
 
 You may recall from other discussions that tags in TIBET are never used without
 consulting the type itself. This rule applies not only to application use, but
@@ -22,7 +22,7 @@ to use of the tag with respect to installation, packaging, and the Tag Store.
 
 When TIBET wants to do anything with a tag, from any tool, it first loads the
 tag's type. Methods on the type are then invoked to perform the desired
-operation. This approach allows each tag to "control its destiny" as it were,
+operation. This approach allows each tag to control its destiny as it were,
 such that it can organize its resources to match its specific requirements. 
 
 # Publishing a Tag
@@ -43,41 +43,41 @@ files to be packed such that they will be properly zipped into the package.
 
 For the most part TIBET will work with default package.json content but it does
 rely on the convention that the target tag _must_ be found in the package's
-"main" js file -- the file referenced under "main" or in a top-level file
+main js file -- the file referenced under main or in a top-level file
 following the TIBET tag naming convention.
 
-For example, for a foo:bar tag the package.json must include a "main" reference
+For example, for a foo:bar tag the package.json must include a main reference
 pointing to the file containing the foo:bar type definition, or that file must
 be named foo\_bar.js and exist at the top level of the package.
 
-### Using `tibet tag pack`
+### Using `tibet pack tag`
 
-For many common cases it's easier to use the `tibet` command to manage the
-creating of an npm package.
+For common cases it's easier to use the `tibet` command to manage the
+creation of an npm tag package.
 
 Given that action tags, info tags, and numerous UI tags may not have other
 assets it's overkill to require a separate directory structure per tag. TIBET's
-"virtual bundle" approach lets tag files reside next to each other inside the
+virtual bundle approach lets tag files reside next to each other inside the
 application's tags directory, or in prefix-specific subdirectories. Publishing
 from these locations is simple with TIBET's commands, but cumbersome with npm
 since you have to create a directory, copy files, manage a package.json file,
-etc. The `tibet tag pack` command handles all this for you.
+etc. The `tibet pack tag` command handles all this for you.
 
-    tibet tag pack 'foo:bar'
+    tibet pack tag 'foo:bar'
 
 The previous command will locate the foo:bar type and ask it for information on
 the associated assets it relies on at runtime. This is often an empty list, but
 it can be anything the tag requires. The resulting manifest is then used to
-construct a "bundle directory" and associated package.json file which describes
+construct a bundle directory and associated package.json file which describes
 the tag. An npm pack command is run on the resulting directory and the directory
 is removed, leaving only the newly created package file.
 
-### Using `tibet tag publish`
+### Using `tibet publish tag`
 
-Use the `tibet tag publish` command to publish a previously created package file
+Use the `tibet publish tag` command to publish a previously created package file
 to the Tag Store.
 
-    tibet tag publish 'foo:bar'
+    tibet publish tag 'foo:bar'
 
 # Publishing a Tag Set
 
@@ -106,8 +106,8 @@ process. First the tag type must be found and validated, then the type's
 'installTag' method is invoked with data specific to the target location.
 
     Note that the tag type must be trusted since it will be loaded and invoked.
-    That's true for npm packages and any other JavaScript you might download
-    and ultimately include in your applications however.
+    That's true for any npm package or other JavaScript you might download
+    and ultimately include in your applications, not just TIBET tags.
 
 ## From the Tag Store
 
@@ -116,7 +116,7 @@ tag package. The Tag Store provides a REST API for accessing the store's feature
 set. This API is leveraged by any tools which need to access the Tag Store.
 
 If the desired tag is found in the Store it is installed locally via npm (tags
-are published to the store as NPM packages) and then "post processed" by TIBET
+are published to the store as NPM packages) and then post processed by TIBET
 to properly install the tag in your application. Once the newly located tag has
 been processed the local node\_modules copy is removed.
 
@@ -133,27 +133,27 @@ to use that registry when installing. The --npm flag tells TIBET you want to use
 an NPM registry url, which will default to the main NPM registry url. If you
 used a private registry just add the registry url after the --npm flag.
 
-    tibet tag install foo:bar --npm [registry]
+    tibet install tag foo:bar --npm [registry]
 
 If you published to the Tag Store registry URL you can leave off the --npm
 qualifier and simply use:
 
-    tibet tag install 'foo:bar'
+    tibet install tag 'foo:bar'
 
 This command is equivalent to:
 
-    tibet tag install 'foo:bar' --npm ~tagstore/registry
+    tibet install tag 'foo:bar' --npm ~tagstore/registry
 
 Finally, if you have the npm package in a tgz or in a local node\_modules
 directory you can specify them just as you would on the npm command line:
 
-    tibet tag install 'foo:bar' --npm ./foo_bar.tgz
+    tibet install tag 'foo:bar' --npm ./foo_bar.tgz
 
 OR 
 
-    tibet tag install 'foo:bar' --npm ./node_modules/foo_bar/
+    tibet install tag 'foo:bar' --npm ./node_modules/foo_bar/
 
-Internally all `tibet tag install` command variations ultimately invoke the
+Internally all `tibet install tag` command variations ultimately invoke the
 npm command line to download the package and then invoke the same logic that
 would be used if you pointed them at a locally unwound package directory.
 
