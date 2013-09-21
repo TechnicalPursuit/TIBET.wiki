@@ -1,24 +1,23 @@
 The TIBET Command Line (CLI) provides a user interface and execution context for
-a [TIBET Shell](The-TIBET-Shell) instance. As a result, the CLI can run on
-both the client and server, albeit with slightly different UI specifics and
-command sets.
+a [TIBET Shell](The-TIBET-Shell) instance. The CLI runs on both the client and
+server, albeit with slightly different UI and command specifics.
 
-In both environments the CLI's user interface centers on a prompt where you
-can enter a command and see the results of its output. The simplicity of this 
-interface can be a bit deceiving though, particularly in the client where HTML
-and SVG are used for rendering. In the client environment in particular the
-output can include links or other interactive elements up to the point of
-rendering "applications" as the result of your command input.
-
+In both environments the CLI's user interface consists primarily of a prompt
+where you can enter a command and see the results of its output. The simplicity
+of this interface can be a bit deceiving though, particularly in the client
+where HTML and SVG are used for rendering. 
 
 # Server-Side CLI
 
-On the server the CLI is invoked through the `tibet` command. This command is a
-simple Node.js script which creates a TSH instance and a simple UI and then
-waits for your input.
+The server-side CLI is a Node.js script which creates a TSH instance and simple
+UI and then waits for your input. In this regard the TSH is TIBET's REPL. On the
+server the CLI is invoked through the `tsh` or `tibet` commands. The `tsh`
+command is a pure TSH CLI while the `tibet` command restricts TSH input to a
+specific subset of commands.
 
 As with all TSH processing, input to the CLI's TSH instance is mapped to tags
-which are then executed. So the `tibet` script's command set is a tag set. 
+which are then executed. The tag set loaded on the server differs from that of
+the client in that it has commands which are appropriate for the server only.
 
 <pre>
     + --------------------------------------- +
@@ -43,8 +42,8 @@ On the server side the CLI's command set is focused on three activities:
 
 # Application Development
 
-Application development refers to the various "development lifecycle" events all
-applications require. This includes:
+In the context of the CLI, "application development" refers to the various
+development lifecycle events all applications require. This includes:
 
 - application creation
 - application extension
@@ -52,18 +51,15 @@ applications require. This includes:
 - application packaging
 - application deployment
 
-
-# Application Creation/Extension
-
-### New Server
+### Application Creation
 
 If you want to create a new application which will use a new set of server-side
 components you use the `tibet clone` command:
 
     tibet> clone {template} {target} {options}
 
-Builds a new application or component named {target} by cloning a template
-referenced by {template} and putting the newly cloned application in the
+The clone command builds a new application named {target} by cloning a template
+referenced by {template} and putting the newly cloned application code in the 
 location specified by {target}.
 
 You can clone any existing application (or any template of any scale for that
@@ -72,8 +68,7 @@ matter) using this command.
 The template and target specifiers are expected to be URIs, typically file://
 uris or TIBET virtual uris. Absolute and relative path references also work.
 
-Templates are stored in the TIBET platform's 'dna' directory.
-
+Templates are stored in the TIBET platform's `dna` directory.
 
 Currently supported templates include:
 
@@ -84,15 +79,22 @@ Currently supported templates include:
 * zero - Uses a "Zero Server" configuration.
 
 
-# Application Dependencies
+### Application Extension
 
-	tibet> install {component}
+Throughout the design process you may find you want to install additional
+components in an already-existing application. You can do this with npm when the
+dependencies are appropriately managed in that fashion. You can alternatively
+use the `install` command to ensure TIBET is aware of the new component(s). 
+
+    tibet> install {component}
 
 Installs a TIBET component, typically a tag or namespace, in the appropriate
-location(s). Use 'uninstall' to remove the component.
+location(s). Use `uninstall` to remove the component.
 
+### Application Testing
 
-# Application Testing
+TIBET includes a test harness which allows you to build and run tests of any
+scale. To invoke the test machinery use the `test` command.
 
     tibet> test {target}
 
@@ -103,8 +105,7 @@ not directory or file scanning.
 The {target} is expected to be a URI, typically a file:// uri, TIBET virtual
 uri, or an object identity URN. 
 
-
-# Freezing a TIBET version
+### Freezing a TIBET version
 
 All TIBET's clone operations create a link from the globally-installed
 TIBET platform into your application directory. This is a good option
@@ -117,8 +118,12 @@ version of TIBET in your application's directory.
 By default the freeze command will install the currently referenced
 version of TIBET in the current application's directory structure.
 
+### Application Packaging
 
-# Application Packaging
+During minification/compilation assets can be inlined, concatenated, etc. to
+to optimize performance. TIBET's manifest structure provides metadata sufficient
+to do a properly optimized build. Use the `pack` command to produce an optimized
+deployment package.
 
     tibet> pack {target}
 
@@ -129,12 +134,11 @@ Type to invoke methods specifically optimized for that target's assets.
 Assets in this context usually means CSS, images, JS files etc. and this can
 be at the scope of a tag, a namespace (tag set), or an application.
 
-During minification/compilation assets can be inlined, concatenated, etc. to
-to optimize performance. TIBET's manifest structure provides metadata sufficient
-to do a properly optimized build.
+### Application Deployment
 
-
-# Application Deployment
+Once you have an application ready to deploy you can use the `deploy` command
+along with source and target specifiers to send your application package to the
+desired deployment destination.
 
     tibet> deploy {source} {target} 
 
@@ -143,8 +147,7 @@ command expects the {source} and {target} to be URIs of one form or another.
 
 In this case the target is resolved first, and then asked to process a deploy()
 operation with the source as input. So a target which resolves to Heroku
-might do a Heroku-specific deployment.
-
+might do a Heroku-specific deployment sequence.
 
 # Runtime Administration
 
@@ -160,8 +163,7 @@ Common commands for TIBET administration include:
 We won't go into detail here as the pattern should be clear by now. Each command
 looks up a tag, in this case, the <tsh:server> tag, and uses the rest of
 the command line to provide that tag with attribute/child content as parameters.
-The specifics of what happens next are up to the tag's implementation of run().
-
+The specifics of what happens next are up to the tag type.
 
 # Interactive Scripting
 
@@ -170,8 +172,8 @@ of the same. The TSH instance driven by the 'tibet' command responds to all
 input in the same fashion, by looking up tags and invoking their methods. To
 support interactive scripting TIBET comes with standard tags that allow you to
 have loops, if/then/else checks, and other logical constructs within your
-tag-based (but heavily-sugared) input.
-
+tag-based (but heavily-sugared) input. See [The Tags](The-TIBET-Tag-Library) for
+more detail and a partial list of common tags.
 
 # Client-Side CLI
 
