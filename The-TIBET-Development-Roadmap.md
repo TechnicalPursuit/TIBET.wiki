@@ -4,10 +4,6 @@ but significant advances in web application development: Node.js and HTML5.
 To accomplish our goals for 5.0 we decided to start from a clean slate
 and pull in time-tested parts from prior versions of TIBET.
 
-
-
-
-
 # Key Technologies
 
 ### Node.js
@@ -25,7 +21,8 @@ With TIBET 5.0 you get all the power of TIBET, on both sides of the wire.
 
 ### HTML5
 
-HTML5 is typically used as an umbrella term encompassing both HTML5 and CSS3.
+HTML5 is typically used as an umbrella term encompassing HTML5, CSS3,
+and a plethora of JavaScript APIs in various states of finalization.
 
 The markup portions of HTML5 are quite frankly not that compelling since
 they effectively codify things most good web developers already do via id,
@@ -35,24 +32,25 @@ The JavaScript and implicit CSS3 portions of HTML5 are a different story.
 
 New JavaScript APIs for application caching, 2D graphics, local storage,
 sockets, threads, and geolocation offer a significant amount of power.
-
-TIBET 5.0 lets you maximize your leverage of each of these technologies.
+As with prior JavaScript APIs the latest versions of TIBET will provide
+access to these features through normalized API from the TIBET kernel.
 
 # Supported Platforms
 
-TIBET 5.0 is designed from the ground up for today's rapidly evolving web, a web
-that extends from your desktop to your phone and from your tablet to your TV. As
-a result only browsers with native support for CSS3 and HTML5 are supported.
+TIBET 5.0 is designed from the ground up for today's rapidly evolving
+web, a web that extends from your desktop to your phone and from your
+tablet to your TV. As a result only browsers with native support for
+CSS3 and HTML5 are supported.
 
-In addition to focusing exclusively on HTML5-capable platforms, we focus on
-supporting those browsers which have market share figures large enough to
-justify the engineering effort necessary to truly support the platform...and by
-support we mean offering [commercial support contracts](http://www.technicalpursuit.com/support/index.html) with QOS guarantees.
+In addition to focusing exclusively on HTML5-capable platforms, we focus
+on supporting those browsers which have market share figures large
+enough to justify the engineering effort necessary to truly support the
+platform and by support we mean offering commercial support contracts.
 
 Current supported platforms include:
 
 Chrome 1.0+
-Firefox 15.0+
+Firefox 20.0+
 IE 10+
 Safari 5.0+
 
@@ -67,9 +65,7 @@ information from that list with a lean project management approach which
 effectively boils down to "take the next thing on the top of the stack, work it,
 test it, ship it."
 
-That said, we hope to ship our initial [Minimum Viable Product](The-TIBET-Minimum-Viable-Product (MVP\)) of TIBET 5.0 no later than Feb 1, 2013.
-
-Once we ship our MVP release all milestones and scheduling will be managed
-through GitHub issues. If you're reading this and its a) after Feb 1, 2013, and
-b) we haven't shipped the MVP, feel free to ping us for an updated schedule.
+That said, we hope to ship our initial [Minimum Viable
+Product](The-TIBET-Minimum-Viable-Product (MVP\)) of TIBET 5.0 no later
+than Jan 1, 2014.
 
