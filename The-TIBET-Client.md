@@ -29,6 +29,7 @@ libraries are often loaded dynamically rather than as part of the core Client.
     |                Browser X                |
     + --------------------------------------- +
 
+
 The Client's packaging approach is uniquely optimized for large, "transactional"
 applications -- applications a user will typically start early in their day and
 keep running. TIBET's loader, part of the MicroKernel, is also optimized around
@@ -41,7 +42,7 @@ can leverage application caches, local storage, and other optimizations) and no
 subsequent processing or parsing of the core Client package.
 
 The TIBET Client is fully capable of running entirely offline -- in fact, TIBET
-was developed _entirely offline_ with no server whatsoever. The introduction of
+was developed entirely offline with no server whatsoever. The introduction of
 the TIBET Server is a recent event and one which we've worked to ensure didn't
 introduce any unwanted dependency on having a network connection available.
 
