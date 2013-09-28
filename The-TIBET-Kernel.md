@@ -1,23 +1,21 @@
 The components of TIBET all share a standard foundation -- the TIBET Kernel.
 
-The kernel provides a comprehensive set of language and library APIs
-all TIBET developers can count on, all written in 100% pure JavaScript.
+The kernel provides a comprehensive set of APIs all TIBET developers can
+count on.
 
 ### Kernel Layers
 
-While we often refer to the kernel as if it were a single piece of code 
-in reality the kernel is composed of three layered modules:
+While we often refer to the kernel as if it were a single piece of code,
+the kernel is composed of three layered modules:
 
-- [The MicroKernel](#microkernel) - Core container abstraction
-  primitives and interfaces.
-- [The CS Kernel](#cskernel) - Core language extension APIs for client
-  and server.
-- [The UI Kernel](#uikernel) - Core user interface primitives, types,
-  templates, and styles. 
+- [The MicroKernel](#microkernel) - Container abstraction primitives and
+  interfaces.
+- [The CS Kernel](#cskernel) - Language extension APIs for client and server.
+- [The UI Kernel](#uikernel) - UI primitives, types, templates, and styles. 
 
-On the server the kernel typically refers to just the first two
-layers. On the client it would refer to all three layers. In both
-cases the kernel is typically delivered as a single minified and
+On the server "the kernel" typically refers to just the first two
+layers. On the client it encompasses all three layers. In both
+cases the kernel is typically deployed as a single minified and
 optimized package of code that is loaded and parsed once on startup.
 
 
@@ -26,16 +24,25 @@ optimized package of code that is loaded and parsed once on startup.
 
 The TIBET MicroKernel or TMK is a container-abstraction layer which
 hides JavaScript container differences from your applications. You can
-think of the TMK as TIBET's "virtual machine layer", encapsulating and
-normalizing client and server-based JavaScript container functionality.
+think of the TMK as TIBET's virtual machine layer, encapsulating and
+normalizing client and server-based JavaScript container functionality
+across all JavaScript environments TIBET supports.
 
-Via the TMK your applications have access to consistent environment and
-feature data, option/argument parsing, configuration flag management,
-logging and error-handling, low-level event-handling, standard I/O, and
-other core services using APIs that are consistent for all containers.
+Via the TMK your applications have access to:
 
-The TMK is loaded for _every_ execution context in TIBET. It's the only
-piece of code that absolutely every other TIBET module requires.
+- logging + stack traces,
+- standardized I/O apis,
+- runtime environment data,
+- runtime configuration flags,
+- argument/url parsing,
+- JSON & XML primitives,
+- error handling,
+- event handling,
+- common loader APIs,
+- other core services.
+
+The TMK is loaded for every execution context in TIBET. It's the only
+piece of code absolutely every TIBET module requires.
 
 ### TMK Components
 
@@ -54,22 +61,22 @@ Bottom-up, the TMK's sub-component layers include:
     + --------------- +   implemented as TP.sys.hasFeature and friends.
 
     + --------------- +   Standard device/env capabilities/primitives.
-    |    Primitives   |   The lowest "virtual machine layer" of
+    |    Primitives   |   The lowest virtual machine layer of
     + --------------- +   TIBET, providing consistent APIs.
 
     + --------------- +   API extensions to the "Big 8" JavaScript
-    |     CoreAPI     |   types, particularly array, hash, and string.
-    + --------------- +   See underscore.js, et. al.
+    |     CoreAPI     |   types, particularly Array, Number, and String.
+    + --------------- +   See underscore.js, prototype.js, et. al.
 
     + --------------- +   The arglist determines content for TP.argv.
-    |     Arglist     |   Parses command line args or url text. See
+    |     Arglist     |   Parses command line args or url bar text. See
     + --------------- +   http://github.com/substack/node-optimist.
 
     + --------------- +   Base IO for reading config based on TP.argv.
     |     CoreIO      |   File, http(s), socket, localdb, and cookie
     + --------------- +   data are all possible configuration sources.
 
-    + --------------- +   XML capabilities including SAX parsing.
+    + --------------- +   XML capabilities, particularly SAX parsing.
     |     XML API     |   Foundational for Shell and config options.
     + --------------- +   See jsdom, jssax, etc for components.
 
@@ -172,9 +179,10 @@ all contexts although the specifics of the UI may vary.
 # The TIBET UI Kernel (TUK)
 
 The TIBET UI Kernel (TUK) contains code which is only appropriate for
-delivery to devices with a standard web user interface layer. As such,
-the UI kernel adds support for working with CSS, UI events, and other
-technologies which are not useful or appropriate in a server context.
+delivery to devices with a standard web UI layer (aka a native Window
+object). As such, the UI kernel adds support for working with CSS, UI
+events, and other technologies which are not useful or appropriate in a
+server context.
 
 ### TUK Components
 
