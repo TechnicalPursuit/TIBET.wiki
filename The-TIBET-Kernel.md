@@ -171,9 +171,9 @@ Bottom-up, the sub-component layers of the TCK include:
     |  MetaObject/OO  |   metaobject layer, full inheritance for types
     + --------------- +   and instances, and extended reflection support.
 
-    + --------------- +   A unified event-handling framework aka [The Grid](The-TIBET-Grid).
-    | Signaling/Event |   Builds on CoreEvent support in the TMK. 
-    + --------------- + 
+    + --------------- +   A unified event-handling framework aka the Grid.
+    | Signaling/Event |   Builds on CoreEvent support in the TMK. See 
+    + --------------- +   documentation on The Grid for more information.
 
     + --------------- +   Recoverable error/exception handling framework.
     | Exception/Error |   A signal-based exception subsystem which avoids
