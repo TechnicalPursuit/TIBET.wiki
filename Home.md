@@ -4,9 +4,9 @@ Content here is a _forward-looking blueprint_ for TIBET.
 
 # Background
 
-We've been [making web users and developers more efficient](http://www.technicalpursuit.com/docs/TIBETPlatformVision.pdf) since 1997.
+We've been [making web users and developers more efficient](http://www.technicalpursuit.com/docs/WebUserAndDeveloperEfficiencyWithTIBET.pdf) since 1997.
 
-Architecture and authoring model are [the real keys to efficiency.](http://www.technicalpursuit.com/docs/Web5x5.pdf)
+Architecture and authoring model are [the real keys to efficiency.](http://www.technicalpursuit.com/docs/WebArchitectureAndAuthoringModels.pdf)
 
 Everything we do tries to stay true to [The Zen Of
 TIBET.](http://www.technicalpursuit.com/docs/TheZenOfTIBET.pdf) 
