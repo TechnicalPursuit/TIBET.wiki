@@ -1,35 +1,30 @@
 The components of TIBET all share a standard foundation -- the TIBET Kernel.
 
-The kernel provides a set of APIs TIBET developers can count on across
-all supported environments. The TIBET kernel, in conjunction with
-TIBET's unique application framing, provides the foundation for all
-your other development work.
+The kernel provides a set of APIs you can count on across all supported
+environments. The TIBET kernel, in conjunction with TIBET's unique
+application framing, provides the foundation for all your other
+development work.
 
 ### Kernel "Framing"
 
 For performance reasons TIBET leverages a unique multi-iframe design.
 
-At window.top or 'top' in browser parlance, is the TIBET "code frame"
-where the TIBET kernel and your application code reside. Within the top
-frame TIBET creates multiple iframes, one of which completely covers
-the window surface. This "ui frame" is where your application renders
-all of its individual screens.
+At window.top is the TIBET "code frame" where the TIBET kernel and your
+application code reside. Within the top window TIBET creates one or more
+iframes, one of which completely covers the window surface. This "ui
+frame" is where your application renders all of its individual screens.
 
-By separating the code, ui, and data frames, TIBET allows you to
-completely flush the UI without loss of shared page data and without the
-overhead of additional cache checks or parsing of code. You can clear a
-UI or data frame at any time, flushing the iframe's memory and starting
-fresh. You can also force a full reload of the code frame if necessary.
+By separating the code from the ui frame TIBET allows you to completely
+flush the UI without loss of shared page data and without the overhead
+of additional cache checks or parsing of code. You can clear a UI or
+optional data frame at any time, flushing memory and starting fresh.
+You can also force a full reload of the code frame if necessary.
 
 The configuration of the root iframes is done by template files in the
 TIBET `dna` directory which are cloned by your individual applications.
 You never have to manually worry about their configuration yourself.
 
-By using the `tibet` command to create your application along with a
-supported template from the `dna` directory all you have to do is load
-the index.html file in a supported browser and the kernel will load.
-
-### Kernel Layers
+# Kernel Layers
 
 While we often refer to the kernel as if it were a single component
 it's actually composed of three layered modules:
@@ -42,11 +37,11 @@ it's actually composed of three layered modules:
 On the server "the kernel" typically refers to just the first two
 layers. On the client it encompasses all three layers. In both
 cases the kernel is typically deployed as a single minified and
-optimized package of code that is loaded and parsed once on startup.
+optimized package of code that is loaded and parsed once.
 
 
 <a id="microkernel" href="#"></a>
-# TIBET MicroKernel (TMK)
+### TIBET MicroKernel (TMK)
 
 The TIBET MicroKernel or TMK is a container-abstraction layer which
 hides JavaScript differences from your applications. You can think of
@@ -56,9 +51,9 @@ environments TIBET supports.
 
 Via the TMK your applications have access to:
 
-- logging w/stack traces,
+- standard logging APIs,
 - common error handling,
-- standardized I/O apis,
+- unified I/O apis,
 - runtime environment data,
 - configuration management,
 - argument/url parsing,
@@ -73,7 +68,7 @@ The first thing every TIBET application must load, regardless of
 environment, is the TMK. The TMK is typically packaged as `tibet.js` and
 is referenced in the index.html file for your application template.
  
-### TMK Components
+##### TMK Components
 
 Bottom-up, the TMK's individual sub-component layers include:
 
@@ -143,7 +138,7 @@ and loads any unloaded kernel layers, application modules, or tag sets
 designated for initial loading.
 
 <a id="cskernel" href="#"></a>
-# The TIBET CS Kernel (TCK)
+### The TIBET CS Kernel (TCK)
 
 The TIBET Client/Server (CS) Kernel provides language extensions to both
 client and server-side JavaScript containers. The focus of these language
@@ -163,7 +158,7 @@ Of TIBET](http://www.technicalpursuit.com/docs/TheZenOfTIBET.pdf) which
 provides a good overview of our design goals, beliefs, and priorities.
 
 
-### TCK Components
+##### TCK Components
 
 Bottom-up, the sub-component layers of the TCK include:
 
@@ -214,7 +209,7 @@ all contexts although the specifics of the UI may vary.
 
 
 <a id="uikernel" href="#"></a>
-# The TIBET UI Kernel (TUK)
+### The TIBET UI Kernel (TUK)
 
 The TIBET UI Kernel (TUK) contains code which is only appropriate for
 delivery to devices with a standard web UI layer (aka a native Window
@@ -222,7 +217,7 @@ object). As such, the UI kernel adds support for working with CSS, UI
 events, and other technologies which are not useful or appropriate in a
 server context.
 
-### TUK Components
+##### TUK Components
 
 With no particular layering, the sub-components of the TUK include:
 
