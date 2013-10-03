@@ -1,9 +1,5 @@
 Welcome to the TIBET development wiki!
 
-Content here is a _forward-looking blueprint_ for TIBET.
-
-# Background
-
 We've been [making web users and developers more efficient](http://www.technicalpursuit.com/docs/WebUserAndDeveloperEfficiencyWithTIBET.pdf) since 1997.
 
 We see architecture and authoring model as [the real keys to efficiency.](http://www.technicalpursuit.com/docs/WebArchitectureAndAuthoringModels.pdf)
