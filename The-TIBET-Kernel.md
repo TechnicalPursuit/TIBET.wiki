@@ -1,10 +1,12 @@
 TIBET applications all share a standard foundation -- the TIBET Kernel.
 
 The kernel provides a set of APIs you can count on across all supported
-environments. The full scope of the functionality in the kernel is far
-to broad to document here. Instead we focus here on describing the basic
-structure and component layers of the kernel. For details on the APIs
-themselves see the runtime documentation provided by the [TIBET
+environments.
+
+The full scope of the functionality in the kernel is far too broad to
+document here. Instead we focus here on describing the basic structure
+and component layers of the kernel. For details on the APIs themselves
+see the runtime documentation provided by the [TIBET
 IDE](The-TIBET-Immersive-Development-Environment-\(IDE\)) and the
 version-specific documentation at <http://www.technicalpursuit.com>.
 
