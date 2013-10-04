@@ -46,3 +46,36 @@ was developed entirely offline with no server whatsoever. The introduction of
 the TIBET Server is a recent event and one which we've worked to ensure didn't
 introduce any unwanted dependency on having a network connection available.
 
+
+
+
+### Kernel Framing
+
+For performance reasons TIBET leverages a unique multi-iframe design.
+
+The browser's `top` window is used as a "code frame" where TIBET's
+kernel and your application code reside. A separate "UI frame"
+completely covers the visible surface of the window. This UI frame is
+where your application renders all of its individual screens.
+
+   +-----------------------------+
+    \                             \
+     \                             \
+   +--\                             \
+    \  \                             \
+     \  \                             \
+      \  \                             \
+       \  \                             \
+        \  \   ui frame (100% x 100%)    \
+         \  +-----------------------------+
+          \                             \ 
+           \  window.top (kernel + app)  \
+            +-----------------------------+
+
+By separating the code from the UI frame TIBET allows you to completely
+flush the UI without loss of shared page data and without the overhead
+of additional cache checks or parsing of code. 
+
+The [TIBET Loader](The-TIBET-Loader) handles all framing and source
+code loading for you, you never have to configure any of this yourself.
+

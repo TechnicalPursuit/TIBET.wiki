@@ -19,7 +19,7 @@ TIBET is organized around four key functional elements:
 
 - [The Kernel](wiki/The-TIBET-Kernel) - A standard API foundation for client
   and server.
-- [The Grid](wiki/The-TIBET-Grid) - A unique event handling and distribution
+- [The Grid](wiki/The-TIBET-Grid) - A unique signal handling and distribution
   subsystem.
 - [The Shell](wiki/The-TIBET-Shell) - A Unix-inspired execution engine for web
   content.
@@ -39,8 +39,8 @@ TIBET's functional elements are leveraged in four execution contexts:
   for client and server.
 - [The Client](wiki/The-TIBET-Client) - A zero-server, zero-reload-capable
   client platform.
-- [The Server](wiki/The-TIBET-Server) - A modularized, event-driven, data access
-  server.
+- [The Server](wiki/The-TIBET-Server) - A modularized, signal-driven, data
+  access server.
 - [The IDE](wiki/The-TIBET-Immersive-Development-Environment-(IDE\)) - A fully
   immersive Smalltalk-inspired development environment.
 
@@ -50,3 +50,4 @@ TIBET's [Tag Store&trade;](wiki/The-TIBET-Tag-Store) hosts versions of TIBET as
 well as tags and extensions available from both Team TIBET&trade; and
 members of the TIBET community. As such, it forms the hub of the TIBET
 ecosystem.
+

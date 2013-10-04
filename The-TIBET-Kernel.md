@@ -284,11 +284,3 @@ in learning more about widgets and tag functionality review the tag
 library documentation and the discussion of the [Tag
 Store&trade;](The-TIBET-Tag-Store).
 
-
-
-
-
-
-
-
-
