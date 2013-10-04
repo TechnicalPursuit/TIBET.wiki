@@ -7,7 +7,7 @@ The full scope of the functionality in the kernel is far too broad to
 document here. Instead we focus here on describing the basic structure
 and component layers of the kernel. For details on the APIs themselves
 see the runtime documentation provided by the [TIBET
-IDE](The-TIBET-Immersive-Development-Environment-\(IDE\)) and the
+IDE](The-TIBET-Immersive-Development-Environment-(IDE\)) and the
 version-specific documentation at <http://www.technicalpursuit.com>.
 
 ### Kernel Modules
@@ -25,7 +25,7 @@ all execution contexts and configurations.
 
 ### Kernel Configurations
 
-The [TIBET CLI](The-TIBET-Command-Line-\(CLI\))  uses only the MicroKernel.
+The [TIBET CLI](The-TIBET-Command-Line-(CLI\))  uses only the MicroKernel.
 The [TIBET Server](The-TIBET-Server) kernel leverages the MicroKernel and CS 
 Kernel modules. The [TIBET Client](The-TIBET-Client) encompasses all three.
 
@@ -74,7 +74,7 @@ Via the TMK your applications have access to low-level APIs for:
 One of the forcing functions for whether functionality is included in
 the TMK is whether it is required to support the [TIBET
 Loader](The-TIBET-Loader). The other forcing function tool is the [TIBET
-CLI](The-TIBET-Command-Line-\(CLI\)) (and by implication the [TIBET
+CLI](The-TIBET-Command-Line-(CLI\)) (and by implication the [TIBET
 Shell](The-TIBET-Shell)).
 
 Functionality which isn't necessary for the Loader or CLI is typically
