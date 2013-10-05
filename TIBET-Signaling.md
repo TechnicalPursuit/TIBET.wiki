@@ -119,7 +119,7 @@ haven't changed the markup at all_. We can move code around in ways that make
 the most sense for how we want to reuse and maintain it. That's the power of
 TIBET's approach in a nutshell.
 
-# Custom Tags Are Responders
+# Custom Tags are Responders
 
 Let's say our simple html:button isn't good enough. We want special CSS styling,
 localized content for the 'Help' text, custom event handling, etc. And we want
@@ -164,16 +164,16 @@ with others via the [TIBET Tag Store&trade;](The-TIBET-Tag-Store).
 
 ### Explicit Responders
 
-What if we want to reuse controller logic but don't want to create a custom
-tag? Or we want to use the controller logic across tags? 
+What if we want to reuse responder logic but don't want to create a custom
+tag? Or we want to use the responder logic across tags? 
 
 Easy enough:
 
-    <button t:ctrl="HelpController"/>
+    <button t:respond="HelpController"/>
 
-In the example above we use the t:ctrl attribute (t is the prefix for the TIBET
-namespace) to define a controller type of HelpController. If you don't want to
-use XML namespaces you can use t-ctrl instead (but you still must use XHTML).
+In the example above we use the t:respond attribute (t is the prefix for the
+TIBET namespace) to define a responder type of HelpController. If you don't want
+to use XML namespaces you can use t-ctrl instead (but you still must use XHTML).
 
 By giving the button an attribute we can tell TIBET's responder computation
 logic to take a different direction and route to the HelpController type when it
@@ -371,23 +371,25 @@ want is a semantically meaningful event, something like HelpClick not Click.
 
 ### Default Signal Mapping
 
-As mentioned in earlier sections TIBET makes heavy use of types to specialize
+As mentioned in other contexts, TIBET makes heavy use of types to specialize
 how various subsystems operate. Another area where this capability is leveraged
 is in signal name mapping.
 
-When an event is triggered from an element both the element and the event type
-are queried to determine how things should proceed. One of these queries is:
-What signal name should be used?. For example, many TIBET UI elements convert
-low-level focus events into TIBET UIFocus signals. These translations are
-provided by methods whose default behavior is to look in a map of event names to
-signal names. Of course, since they are methods each element is free to override
-the default mapping and provide alternative signal names specific to that
-element or tag.
+When an event is triggered from an element both the element's tag type and the
+event type are queried to determine how things should proceed. One of these
+queries is: What signal name should be used? For example, many TIBET UI
+elements convert low-level focus events into TIBET UIFocus signals.
 
-A specific example of where this kind of mapping is extremely valuable is in
-dealing with accessibility. TIBET's "Activate" signal is a translation of any
-event which can cause a control to activate (in particular click, or one or more
-particular keyboard events).
+Signal name translations are provided by methods whose default behavior is to
+look in a map of event names to signal names. Of course, since they are methods
+each element is free to override the default mapping and provide alternative
+signal names specific to that element or tag.
+
+An example of where this kind of mapping is extremely valuable is in dealing
+with accessibility. TIBET's "Activate" signal is a translation of any event
+which can cause a control to activate (in particular click, or one or more
+particular keyboard events). Mapping to more semantic events provides a lot of
+power for very little effort.
 
 ### Markup Signal Mapping
 
@@ -425,4 +427,178 @@ By mapping native events over to semantic events within the markup we keep
 things reusable without adding actual logic to the markup (which would clearly
 violate the separation of concerns we've all worked so hard to recover over the
 past few years via MVC).
+
+# Change Notification
+
+So far the majority of our discussion has focused on what we might call "top
+down events", i.e. events which are coming from the UI downward through the
+application layers toward a responder. As important as these events are,
+they're only one half of the equation.
+
+Some of the most interesting events are those which work their way "bottom up"
+from a socket, server push, worker thread, or other source that causes a one or
+more objects to undergo some form of state change.
+
+Change events are woven into the fabric of TIBET at a very low level. Every
+object, including native Array and Object instances, triggers Change events in
+TIBET when any of TIBET's mutation APIs are used.
+
+The classic name for such objects would be "models" but we don't normally bother
+with that term in TIBET since every object is capable of signaling Change. As
+with other aspects of TIBET's signaling infrastructure it's not necessary for an
+object to inherit from a particular type to serve as a "model". As a result we
+normally refer simply to an event or signal's "origin".
+
+### AspectChange
+
+When an object's set() method is invoked TIBET performs simple checks to see if
+the inbound value matches the existing value. If so the operation is ignored. If
+the value is going to change however, TIBET will capture the old value, the new
+value, and the 'aspect' which is changing and construct an AspectChange signal. 
+
+AspectChange signals are fired using TIBET's standard Event Hub processing.
+
+The implication of the previous statement is that there is a responder chain
+computation performed for every origin, including origins serving as "models".
+
+As with the UI discussion, the Application and URI types are _always_ a part of
+the responder chain computation. This means that regardless of whether an object
+is part of the UI of a page or not its Change events can be managed by the
+current application controller or the current page/screen controller.
+
+All of the "rules" regarding signaling still stand. Each Change signal has a
+signal name (built from the aspect of the object which is changing), an origin
+identifier (built from the object's unique URN identifier), and the ability to
+be filtered by state.
+
+As a result you might handle changes to JSON data via:
+
+    Application.addHandler('onJSONContentChange', function(s) {
+        var data = s.getPayload();
+        // Do something with the data....
+    });
+
+The previous handler isn't particularly fine-grained. In effect any JSON change
+notification will trigger it. If we want to refine that handler so it only
+handles changes from a particular origin we need to use a specific origin.
+
+### URNs as Signal Origins
+
+While there's no way to directly observe specific objects you _can_ observe 
+them indirectly by using URIs and simple string IDs. It's simple, and it keeps
+things nicely decoupled so you continue to maximize reuse.
+
+Let's say we want to build a simple master/detail screen that lets us view
+details on employee records. The master portion of the screen is a simple table
+of employee rows. When the user selects one of the rows we want to update the
+details to reflect data from the currently selected employee record.
+
+We can accomplish this using a URN to mirror the common Smalltalk idiom of a
+ValueHolder, an object whose value changes over time which triggers a Change
+event when it does.
+
+We start by registering a simple URN to serve as our ValueHolder via:
+
+    var ce = URN.construct('CurrentEmployee');
+
+Now any time we want to set the current employee to a different instance
+(presumably in the master table's onClick handler) we use:
+
+    ce.setContent(emp);   // point our URN at whatever's in emp
+
+URI's setContent method works just like set(), and signals ContentChange. The
+result is that any handler in the responder chain that is watching for
+ContentChange with 'CurrentEmployee' as an origin will be invoked:
+
+    Application.addHandler('onContentChangeOfCurrentEmployee', function(s) {
+      // Update the detail form...
+    });
+
+You can easily connect your UI controllers to their underlying data sources
+using URI instances to maintain a level of indirection and isolation since no
+direct object references ever exist between components.
+
+### UI Data Binding
+
+Changes to the UI are automatically conveyed "downward" to responder chain
+objects (tags, controllers, application) allowing a "model" to be updated in
+response to user events provided you handle those events in your controller.
+
+Likewise, changes in "model" objects always utilize the current Application
+and URI responder chain computation. As a result you can always put Change
+handler logic on any of the controllers which are in force for the current
+application and screen.
+
+Given the automatic use of the application and screen controller chains for
+events in both directions you could argue data binding isn't necessary.
+
+But it is more efficient and maintainable.
+
+A large percentage of state change handlers end up as repetitive boilerplate
+methods which simply set/get values between your model and UI elements. Getting
+rid of the overhead of writing dozens of boilerplate methods is the goal of UI
+data binding.
+
+##### UI Binding Syntax
+
+UI Binding in TIBET is a simple sugar for pushing one or more objects into the
+standard responder chain computed for non-UI signal origins.
+
+The essence of UI data binding in TIBET is to reference a view's data source
+via URI. If the data at the end of that URI changes the view will update. If the
+user changes the UI value the data at the end of that URI is updated to match.
+
+Here's a simple bi-directional binding from a text field to the lastname slot of
+the urn:CurrentEmployee object from our earlier example:
+
+    <input type="text" t:io="urn:CurrentEmployee#lastname"/>
+
+This is all that's necessary to bind this text field to the URN containing the
+current employee's lastname. 
+
+There are variations for "inbound" (t:in), "outbound" (t:out), and two-way
+(t:io) bindings. This allows you to have read-only, write-only, and
+read-write binds.
+
+Note that while it's tempting to add additional processing, data filtering, or
+other sugars to the binding syntax it leads to mixing model and view logic.
+As a result TIBET only allows URI syntax, not expression syntax, in binds. If
+you need special processing the proper approach is to factor that into either
+the "model" or into an appropriate controller.
+
+The previous admonition does not affect input or output formatting. TIBET treats
+both input and output formatters for UI controls independently of binds. Binds
+only affect the source data, not its format for individual controls. 
+
+# Formatters
+
+It's a common requirement for UI elements to display data in a user-friendly
+form which differs from the data validation requirements of their data source.
+
+An example might be a currency value where the display includes a currency
+symbol, thousands separator, and 2 digits of decimal precision while the
+underlying data source simply holds a Number.
+
+### Output Formatters
+
+An output formatter is technically a chain of one or more types whose goal is to
+transform an input value into a display value. In conjunction with data binding
+which defines a UI elements data source an output formatter definition allows
+you to refine how the source data is displayed.
+
+    <input type="text" t:in="urn:CurrentEmployee#salary" t:fmt="Salary"/>
+
+### Input Formatters
+
+An input formatter is technically a chain of one or more types whose goal is to
+transform a user's input value into something a model object can accept. An
+example might be a phone number formatter which accepts parentheses, dashes,
+dots, and other common syntactic sugars for phone numbers but strips them before
+passing the data to the endpoint of a bind.
+    
+    <input type="text" t:in="urn:CurrentEmployee#mobile" t:fmt="Phone"/>
+
+Combining formatters with binding keeps logic properly factored and avoids the
+need for a majority of the expression syntax typically found in binds.
+
 
