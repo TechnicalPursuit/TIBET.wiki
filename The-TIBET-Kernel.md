@@ -3,17 +3,20 @@ TIBET applications all share a standard foundation -- the TIBET Kernel.
 The kernel provides a set of APIs you can count on across all supported
 environments.
 
-The full scope of the functionality in the kernel is far too broad to
-document here. Instead we focus here on describing the basic structure
-and component layers of the kernel. For details on the APIs themselves
-see the runtime documentation provided by the [TIBET
-IDE](The-TIBET-Immersive-Development-Environment-(IDE\)) and the
-version-specific documentation at <http://www.technicalpursuit.com>.
+The full scope of functionality in the kernel is far too broad to
+document here. Instead we focus on describing the basic structure
+and component layers of the kernel and on a few key code patterns.
+
+For details on the full kernel API see the runtime documentation
+provided by the [TIBET
+IDE](The-TIBET-Immersive-Development-Environment-(IDE\)) and
+version-specific release documentation at
+<http://www.technicalpursuit.com>.
 
 ### Kernel Modules
 
-While we often refer to the kernel as if it were a single component
-it's actually composed of three layered modules:
+While we often refer to the kernel as if it were a single component it's
+actually composed of three layered modules:
 
 - [The MicroKernel](#microkernel) - Container-abstraction primitives and
   interfaces.
@@ -75,16 +78,22 @@ Via the TMK your applications have access to low-level APIs for:
 - dynamic code loading,
 - other core services.
 
-One of the forcing functions for whether functionality is included in
-the TMK is whether it is required to support the [TIBET
-Loader](The-TIBET-Loader). The other forcing function tool is the [TIBET
-CLI](The-TIBET-Command-Line-(CLI\)) (and by implication the [TIBET
-Shell](The-TIBET-Shell)).
+One of the forcing functions for whether functionality is included in the TMK is
+whether it is required to support the [TIBET Loader](The-TIBET-Loader). The
+other driver of TMK functionality is the [TIBET
+CLI](The-TIBET-Command-Line-(CLI\).
 
 Functionality which isn't necessary for the Loader or CLI is typically
-moved into the CS Kernel rather than the MicroKernel. 
+found in the CS Kernel rather than the MicroKernel. That said, the TMK is a
+non-trivial piece of code that provides a powerful foundation for your
+applications.
 
 ### TMK Components
+
+In the component descriptions below where a reference to an existing project is
+provided you can think of that project as inspiring the TMK version. A reference
+here does not imply the TMK specifically embeds that module although that does
+occasionally occur when the module is fully-compatible with TIBET.
 
 Bottom-up, the TMK's individual sub-component layers include:
 
@@ -140,11 +149,6 @@ Bottom-up, the TMK's individual sub-component layers include:
     |     Loader      |   manifest format, but should be compatible with
     + --------------- +   AMD spec. See YUI.Loader, require.js, LabJS, etc.
 
-As mentioned earlier, where a reference to an existing project is
-provided you can think of that project as inspiring the TMK version. A
-reference here does not specifically imply the TMK embeds that module
-although that does occur when the module goals are compatible.
-
 One thing to be aware of, particularly with respect to the TMK, is that
 functionality in the TMK can be overwritten by subsequent layers of the
 kernel. This is normal when a truly primitive function can be replaced
@@ -172,10 +176,11 @@ provides a good overview of our design goals, beliefs, and priorities.
 
 Where the majority of functionality in the TMK is function-centric the
 majority of the functionality in the TCK is object-centric. These are
-largely organizational distinctions. The TMK's feature set is found in
+largely organizational distinctions given that sooner or later it's all
+just functions doing the work. Still, the TMK's feature set is found in
 dozens of functions across a small set of namespace objects while the
 TCK's feature set is found on dozens of object Types which create a
-foundation for programming via types and instances.
+foundation for programming via more semantic types and instances.
 
 ### TCK Components
 
@@ -221,9 +226,14 @@ Bottom-up, the sub-component layers of the TCK include:
     |   Terminal I/O  |   terminal or command line use. Provides a UI
     + --------------- +   via alert, confirm, prompt, etc. for the CLI.
 
-With respect to I/O and user interface features a small set of
-UI-related features which can be normalized between a browser and a
-terminal are supported in the CS Kernel.
+Both the [TIBET Client](The-TIBET-Client) and [TIBET Server](The-TIBET-Server)
+rely on the foundation provided by the TCK.
+
+### TCK User I/O
+
+With respect to I/O and user interface features a small set of UI-related
+features which can be normalized between a browser and a terminal are supported
+in the CS Kernel.
 
 Allowing simple calls such as alert, confirm, and prompt to function in
 all contexts makes it easier to interact with users regardless of
@@ -238,7 +248,7 @@ The TIBET UI Kernel (TUK) contains code which is only appropriate for
 delivery to devices with a standard web UI layer (aka containers which 
 include a native Window object). As such, the UI kernel adds support for
 working with CSS, UI events, and other technologies which are not useful
-or appropriate in a server context.
+or appropriate in a typical server context.
 
 Note that there's a distinction here that's important. TIBET does NOT
 use the UI kernel even in cases where a Window object has been stubbed
@@ -274,7 +284,7 @@ Note that XSLT support is potentially a CS Kernel component and it will
 likely migrate to the CS Kernel once a stable XSLT module is available
 for Node.js. In the interim it resides in the UI kernel.
 
-### TUK Non-Goals
+### Where Are The Widgets?
 
 It's important to point out that the UI Kernel does NOT include widgets.
 
@@ -283,4 +293,5 @@ in the [TIBET Tag Library](The-TIBET-Tag-Library). If you're interested
 in learning more about widgets and tag functionality review the tag
 library documentation and the discussion of the [Tag
 Store&trade;](The-TIBET-Tag-Store).
+
 
