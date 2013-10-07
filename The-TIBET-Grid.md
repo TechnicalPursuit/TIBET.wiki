@@ -7,10 +7,10 @@ A key difference between TIBET and other frameworks is that in TIBET the API
 for adding event handlers is an API for adding methods. Controller types and
 their methods are the central focus for handler execution. By enforcing this
 approach TIBET ensures your code remains organized to maximize the separation 
-of concerns between MVC layers and minimize limits on reuse and callback hell.
+of concerns for MVC layers and minimize limits on reuse.
 
-The Grid streamlines development in part by replacing the concept of routing
-with a unified event handler lookup/dispatch mechanism. Thanks to the Grid
+The Grid streamlines development in part by unifying the concept of routing
+with a standard event handler lookup/dispatch mechanism. Thanks to the Grid
 you rarely need to define a route or subscribe to an event of interest; add
 an event handler conforming to the naming convention and TIBET will call it.
 
@@ -327,8 +327,8 @@ can lead to very difficult-to-maintain code.
 The component making use of the interests, policies, and states to actually
 process events is the The Event Router. It's the real "signal processor".
 
-Handler naming conventions play a particularly key role in this process since 
-they determine the content of the interest map.
+Handler naming conventions play a central role in this process since they
+determine the content of the interest map.
 
 Event handlers you can register from anywhere do, in fact, get registered from
 anywhere. In a large application you eventually end up with handlers everywhere
@@ -389,9 +389,217 @@ including being able to define before and after hooks for specific types.
 <a id="resourcerequests" href="#"></a>
 # Resource Requests
 
-Resource requests are a specific example of how TIBET uses signal handling to
-unify seemingly different processes and to normalize logic across the wire so
-that code is more transportable and maintainable.
+Resource requests are essentially URL requests. The common term for matching an
+inbound URL request to a handler in other frameworks is "routing".
+
+Routing References
+..................
+
+The Rails documentation on routing covers the scope of issues found in
+mapping URLs to controllers and actions (or in our case responders and
+handlers). See <http://guides.rubyonrails.org/routing.html>.
+
+The Express JavaScript framework largely uses routing detailed at
+<http://expressjs.com/api.html#app.routes>.
+
+Express routes are effectively regular expressions whose captured value
+portions are mapped into named parameters passed to the route's callback.
+
+Routing In TIBET
+................
+
+TIBET's goal for routing is to create a signal and responder chain, not
+to find an individual function to invoke. The difference may seem subtle
+but leveraging a responder _chain_ rather than trying to identify _the_
+handler gives you a lot of flexibility around how you organize handlers.
+
+A secondary goal for TIBET routing is that it feel consistent across both client
+and server. When a client-side application changes the fragment portion of the
+current URL TIBET sees that 'hashchange' event as a new URL request and performs
+routing on the resulting URL in a fashion similar to server-side routing.
+
+### Server-side Resource Requests (TIBET Server ONLY!)
+
+For reference, a server-side URL has the following basic structure:
+
+    scheme://host[:port][/path[?params]]
+
+Using the host, path, and params in combination with the reuest verb TIBET
+builds a signal name and responder chain for each inbound request.
+
+We'll save the path component for last, since it's the most complex.
+Let's take a look at the others: host, parameters, and verb.
+
+##### The host
+
+The host portion of the URL provides information for computation of a responder
+chain. The primary reason for this is that it allows domains and subdomains to
+have controllers unique to their specific requirements.
+
+A host-only URL of:
+
+     http://foo.xyzcorp.com
+
+Creates a responder chain of:
+
+    FooXyzcorpCom -> XyzcorpCom -> Application
+
+Port information is currently ignored but in combination with the scheme might
+be used to drive slightly different signal names (for HTTPS requests etc).
+
+##### The parameters
+
+Explicit parameters for a request are provided by adding ? and the desired
+key/value pairs to the URL in normal fashion.
+
+    http://foo.corp.com/help?t=foo       => Help params: {t: 'foo'}
+
+There may also be "implicit parameters" which are given in the path
+portion of the URL. We'll discuss those shortly.
+
+##### The verb
+
+TIBET uses the verb as part of the signal name (and as an implicit
+parameter in the request). For readability reasons TIBET provides a set
+of common mappings between HTTP verbs and CRUD-oriented terms:
+
+    POST        => Create
+    GET         => Retrieve
+    PATCH/PUT   => Update
+    DELETE      => Delete
+
+As you may know, Rails has 4 mappings for GET based on additional criteria:
+
+    GET wo/id   => List
+    GET w/id    => Show
+    GET w/new   => New
+    GET w/edit  => Edit
+
+We'll see how TIBET handles these variations when we look at how the
+path figures into our routing computations.
+
+##### The path
+
+The 'path' portion of a URL is the portion from the '/' immediately following
+the host[:port] segment up through any optional '?' signifying parameter data.
+
+Processing the path is the most challenging part of routing since the path
+can mix controller, action, and parameter data in one component.
+
+Let's look at some example URIs in typical Rails form for context:
+
+    http://xyzcorp.com
+    http://foo.xyzcorp.com
+
+    http://foo.xyzcorp.com/books
+    http://foo.xyzcorp.com/books/new
+
+    http://foo.xyzcorp.com/books/17
+    http://foo.xyzcorp.com/books/17/edit
+
+    http://foo.xyzcorp.com/books/17/authors
+    http://foo.xyzcorp.com/books/17/authors/11
+    http://foo.xyzcorp.com/books/17/authors/11/lname
+
+The top two URLs are "domain only" urls. TIBET addresses these by using the host
+portion of the URL to help in responder-chain computation. A GET request to one
+of these URIs would result in a signal name of "Retrieve" which is run through
+the responder chain consisting of:
+
+    FooXyzcorpCom -> XyzcorpCom -> Application
+
+We'll ignore these components in the discussion which follows for clarity, just
+remember they're always part of the responder chain for a resource request.
+
+Segment Routing
+...............
+
+When there's at least one segment in the path TIBET simply splits the path into
+segments and attempts to treat each segment as a potential responder. Using the
+last of our example URLs above that results in a responder chain of: 
+
+    Books -> 17 -> Authors -> 11 -> Lname
+
+Obviously some of these potential responders aren't viable, particularly those
+which would fail the "valid JavaScript name" test. TIBET really doesn't care
+because a) we're not trying to find _the_ answer just a set of possible answers
+and b) _reflection tells us which ones are real_.
+
+For our example let's assume you only have a Books controller. All other
+segments of the path are collected as argv, an implicit parameter which
+accompanies the request. For this case we'd have an argv equivalent to:
+
+    var argv = [ 17, 'authors', 11, 'lname' ];
+
+The Books controller would be checked for a 'onRetrieve' handler and that
+handler would be invoked with a Retrieve signal whose payload included argv.
+
+Specializing
+............
+
+Our Books controller probably isn't the best place to implement this handler
+since we can probably be a lot more efficient by querying directly from the
+Author id. We can make that happen simply by implementing onRetrieve in an
+Authors controller. In that case argv reduces to:
+
+    var argv = [ 11, 'lname' ];
+
+Note that we don't have to alter a routing table, we just implement the right
+method in the right place and TIBET automatically routes it for us even though
+_the URL didn't change_.
+
+Named Parameters
+................
+
+Using argv[0], argv[1], etc. instead of nice semantic names isn't particularly
+friendly. TIBET's answer to this is to let the controller tell us what it wants
+the mappings to be. Assume we've implemented:
+
+    Authors.setArgvNames([ 'id', 'slot' ]);
+
+In this case when TIBET invokes a handler on the Author controller the request
+will include both argv (which is always present) as well as named slots for 'id'
+and 'slot' containing the values from argv[0] and argv[1] respectively.
+
+If you might be invoked with different numbers of parameters you can change the
+mappings simply by providing different arrays for each unique argv length.
+
+Named parameters are useful for another aspect of the dispatching process. When
+you provide names for argv TIBET alters the signal name dynamically and attempts
+to find the "best method" using those names.
+
+To continue with our example, we have an Authors controller which maps argv[0]
+to 'id' and argv[1] to 'slot'. Using the number of parameters as a guide TIBET
+will optionally try to find handlers named:
+
+    onRetrieveIdSlot -> onRetrieveId -> onRetrieve
+
+This behavior provides us insight into how TIBET manages the different
+variations which might be viable for GET:
+
+    GET http://foo.xyzcorp.com/books/17/authors           -> onRetrieve
+    GET http://foo.xyzcorp.com/books/17/authors/11        -> onRetrieveId
+    GET http://foo.xyzcorp.com/books/17/authors/11/lname  -> onRetrieveIdSlot
+
+Note however that this behavior isn't limited to the GET verb. You can similarly
+specialize for any verb/arglist combination.
+
+Fallback Routing
+................
+
+What happens if none of what's been discussed handles the request? In that case
+you have a few options. 
+
+Recall that the Application and domain controllers are always a part of every
+resource request. As you might imagine, the URI type is also a part of every
+responder chain.
+
+You can map "routes" at the URI type itself if you insist. When using this
+approach you provide regular expressions in an order-dependent list much like
+when using Express. The only difference is that you don't provide a callback,
+you provide one or more type names which make up the dynamic portion of the
+responder chain and the signal name to be used. The construction of argv is
+still done and the responder types still define how to map slots to names.
 
 ### Client-side Resource Requests
 
@@ -401,103 +609,26 @@ function, installed on link elements during tag processing as in:
 
     <a href="TP.go2({original-href})"></a>
 
-Rather than looking in a routing table TIBET translates the information in the
-URL into an event. Built-in translation patterns use non-alpha characters as
-separators to split the URL and hash, and then camelCase the resulting parts to
-construct a signal name.
+For consistency reasons TIBET attempts to mirror the approach taken on the
+server. The primary difference is that the client-side logic focuses on the
+fragment portion of the url rather than the path portion. Processing of the
+scheme, host, and port remain the same. The client simply assumes that any
+path?parameter portion are relevant only for the server, not the client.
 
-    http://foo.corp.com/index.html#help             => Help
-    http://foo.corp.com/index.html#admin.refund     => AdminRefund
-    http://foo.corp.com/index.html#admin:refund     => AdminRefund
-    http://foo.corp.com/index.html#admin-refund     => AdminRefund
-    http://foo.corp.com/index.html#admin[refund]    => AdminRefund
+If effect the client processes a url of the form:
 
-Signal parameters (aka payload data) are provided by adding ? behind the
+    scheme://host[:port]/path[?params][#fragment_path[?params]]
+
+As if it were:
+
+    scheme://host[:port]/#fragment_path[?params]
+
+Explicit parameters (aka payload data) are provided by adding ? behind the
 fragment specifier as if you were building a set of server-side parameters.
 
-    http://foo.corp.com/index.html#help?t=foo       => Help params: {t: 'foo'}
+    http://foo.xyzcorp.com/books/help?t=foo       => Help params: {t: 'foo'}
 
-Once a signal has been constructed the system then performs normal Event Hub
-processing to locate and invoke matching handlers.
-
-The URI-related responder chain for the event is computed from the path up
-to the fragment. In our example we'd have a capture/bubble responder chain of:
-
-    FooCorpCom -> CorpCom -> IndexController
-    IndexController -> CorpCom -> FooCorpCom
-
-Note that the portions of the domain are used to create a controller chain that
-allows controller logic to be shared across subdomains as needed. If you want to
-reuse features across all of corp.com you'd put them in the CorpCom controller.
-If you have features specific to the 'foo' sub-domain those would be found in
-the FooCorpCom controller.
-
-### Server-side Resource Requests
-
-NOTE: THIS SECTION ONLY APPLIES TO THE TIBET SERVER.
-
-On the server every incoming HTTP request is a resource request. By asking for a
-URL the client is asking for a resource, that's the definition of URL after all.
-
-This is an example of the server-side Event Tap performing automated processing
-on events which aren't triggered by invocation of an API from your application
-code. Built-in handlers for HTTP and other inbound requests perform this
-processing as part of the standard Tap logic.
-
-When a URL arrives at the server TIBET parses the URL using the same logic it
-uses in the client, albeit without the need to split off the fragment (since
-fragment content is never passed to a server). In the server-side case TIBET
-uses the elements of the path component of the URL to define a signal name.
-
-    http://foo.corp.com/help             => Help
-    http://foo.corp.com/admin/refund     => Refund
-    http://foo.corp.com/admin[refund]    => Refund
-
-Parameters (aka payload data) are provided by adding ? and the desired key/value
-pairs to the URL in normal fashion.
-
-    http://foo.corp.com/help?t=foo       => Help params: {t: 'foo'}
-
-As with the client URL conversion the path portion is also used to construct a
-responder chain. The responder chain match uses every portion of the path but
-the last portion so our chain for the first URL above would be:
-
-    FooCorpCom -> CorpCom -> HelpController
-    HelpController -> CorpCom -> FooCorpCom
-
-Note that the event name is still 'Help', not 'Index'. This is due to the fact
-that we want to be able to implement CorpCom.onHelp as a catch method
-without worrying about whether that's inconsistent with HelpController.onIndex.
-
-One final consideration on the server side is that we have to consider the verb
-being used. TIBET is both HTTP and WebDAV-aware, so any verb that is a viable
-one for those protocols is acceptable. The verb, when used, is always the last
-part of the event name:
-
-    onHelpGET, onHelpPUT, onHelpPOST, etc.
-
-By ordering the verb last we keep methods related to the same event name grouped
-more effectively when sorted by TIBET's development tools.
-
-### Common Request Patterns
-
-As the previous sections point out, there's a common pattern to how TIBET views
-a resource request URL.
-
-    scheme://host[:port]/{path}[?{params}]                            // Server
-    scheme://host[:port]/path[?params][#{fragment_path}[?{params}]]   // Client
-
-On the server the responder chain and signal name are derived from the {path}
-component with the final portion of the path being the signal name by default.
-When there's only one element to the path the controller and signal name are set
-to the same value (as in our previous example re: 'Help').
-
-On the client the signal name is derived from the {fragment\_path} component. In
-the client the true "path" portion ahead of the fragment contributes to the
-computation of the responder chain but isn't used for signal name creation.
-
-In both cases the parameters follow any optional '?' symbol behind the path (or
-fragment\_path in the case of the client).
+Everything else about routing we've discussed is retained for the client-side.
 
 # More...
 
