@@ -26,9 +26,9 @@ all execution contexts and configurations.
 
 ### Kernel Configurations
 
-The [TIBET CLI](The-TIBET-Command-Line-(CLI\)) uses only the MicroKernel.
+The [TIBET CLI](The-TIBET-Command-Line-(CLI\)) uses only the MicroKernel.<br/>
 The [TIBET Server](The-TIBET-Server) kernel leverages the MicroKernel
-and CS Kernel modules.
+and CS Kernel modules.<br/>
 The [TIBET Client](The-TIBET-Client) encompasses all three kernel
 modules.
 
