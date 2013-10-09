@@ -3,15 +3,13 @@ TIBET applications all share a standard foundation -- the TIBET Kernel.
 The kernel provides a set of APIs you can count on across all supported
 environments.
 
-The full scope of functionality in the kernel is far too broad to
-document here. Instead we focus on describing the basic structure
-and component layers of the kernel and on a few key code patterns.
+The full scope of functionality in the kernel is far too broad to document here.
+Instead we focus on describing the basic structure and component layers of the
+kernel and on a few key code patterns.
 
-For details on the full kernel API see the runtime documentation
-provided by the [TIBET
-IDE](The-TIBET-Immersive-Development-Environment-(IDE\)) and
-version-specific release documentation at
-<http://www.technicalpursuit.com>.
+For details on the full kernel API you can view runtime documentation in the
+[TIBET IDE](The-TIBET-Immersive-Development-Environment-(IDE\)). Static
+version-specific documentation is hosted at <http://www.technicalpursuit.com>.
 
 ### Kernel Modules
 
@@ -29,10 +27,8 @@ all execution contexts and configurations.
 ### Kernel Configurations
 
 The [TIBET CLI](The-TIBET-Command-Line-(CLI\)) uses only the MicroKernel.
-
 The [TIBET Server](The-TIBET-Server) kernel leverages the MicroKernel
 and CS Kernel modules.
-
 The [TIBET Client](The-TIBET-Client) encompasses all three kernel
 modules.
 
