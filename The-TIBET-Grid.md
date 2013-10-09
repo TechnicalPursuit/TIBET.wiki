@@ -14,15 +14,47 @@ with a standard event handler lookup/dispatch mechanism. Thanks to the Grid
 you rarely need to define a route or subscribe to an event of interest; add
 an event handler conforming to the naming convention and TIBET will call it.
 
+Event handlers you can register from anywhere do, in fact, get registered from
+anywhere. In a large application you eventually end up with handlers everywhere
+and no clear sense of how the system works or where key handlers might reside.
+
+By making explicit observation impossible TIBET forces you to organize and name
+your handler code so your applications are maintainable regardless of scale.
+
+### Grid Nodes
+
+We call it "the Grid" but a grid of what? What are the individual nodes
+and how do we distinguish one from the other? The answer lies in XMPP, the
+technology behind Google Hangouts, HipChat, and a number of other tools.
+
+Every object in a TIBET context has a unique ID which can be expressed via URL.
+These TIBET URLs optionally include a JabberID (JID), an XMPP identifier which
+uniquely represents that endpoint to an XMPP server. Why XMPP? Because it's an
+open, scalable, markup-driven, event bus. That makes XMPP a perfect transport
+protocol to use for signal distribution in an XML-friendly framework like TIBET.
+
+If you're running a server other than the TIBET server you can leverage a
+separate XMPP server such as ejabberd to provide your XMPP services. If you're
+using a TIBET server and simply want to route signals between clients you can
+avoid running a separate XMPP server. The TIBET server is _not_ a full XMPP
+server but it is smart enough to route events between JID-identified clients.
+
+Of course, you don't need to use JIDs or XMPP if your application has no need to
+route events across client boundaries. Your TIBET clients will work just fine.
+But if you want to enable workflow between end users, say an employee and a
+manager, or an employee and an HR rep, interal travel agent, or other party, you
+can use TIBET's Grid to trigger those workflows across one or more client
+devices without plugins of any kind using a single, consistent event API.
+
 ### Grid Components
 
-Each TIBET Client or TIBET Server in the Grid has two key components:
+Each TIBET Client or TIBET Server endpoint in the Grid has two key components:
 
     + --------------- +   The Event Tap hooks native events and forwards them
     |    Event Tap    |   to the Event Hub. The Tap performs pre-filtering
     + --------------- +   of unwanted events to avoid flooding the Event Hub.
 
-    + --------------- +   The Event Hub is the router for all TIBET signals.
+    + --------------- +   The Event Hub is the nexus for all TIBET signals.
     |    Event Hub    |   Handler matching is primarily convention/reflection
     + --------------- +   driven to avoid explicit subscription overhead.
 
@@ -31,7 +63,7 @@ Each TIBET Client or TIBET Server in the Grid has two key components:
 The Event Tap is a container-specific layer of logic designed to hook TIBET
 into each container's event ecosystem. The goal of the Tap is to ensure
 any native container operation which triggers events of interest transmits those
-events to the container's Event Hub.
+events to the container's Event Hub _without requiring explicit registration_.
 
 Since TIBET can run on both client and server there are two versions of the Tap,
 a Client Tap and a Server Tap. 
@@ -39,8 +71,13 @@ a Client Tap and a Server Tap.
 ### The Client Tap
 
 The Client Tap is specific to web browsers. Events of interest in a client
-context relate primarily to the UI DOM, but may include server push events, web
-worker notifications, and any other notification.
+context relate primarily to the UI DOM, but may also include server push events,
+hash change events, web worker notifications, and other event notifications.
+
+The goal of the client-side Tap is to avoid cluttering pages or script files
+with random event registration boilerplate. To accomplish this the Tap hooks
+into the event chain for each Window object in your application, at least, those
+you signify should be part of your event grid.
 
 The client-side Tap is split between a hook file and device-specific types.
 
@@ -74,8 +111,10 @@ the current page to the long-lived JavaScript context of the code-frame.
             \  code frame (kernel + app)  \ < - - - - - - - +
              +-----------------------------+
  
-The hook file logic you load in a TIBET page also connects that page's
-low-level events to the appropriate device primitives/types in the kernel.
+The hook file logic you load in a TIBET page connects that page's low-level
+events to the appropriate device primitives/types in the kernel. Every event for
+which an interest has been expressed is automatically tracked by the Tap and
+processed. No explicit registration of low-level handlers is necessary.
 
 Note that, by making the hook file optional, TIBET lets you integrate your
 application with TIBET on a per-page basis. This means you can TIBET-enable
@@ -88,22 +127,20 @@ The TIBET UI kernel or TUK includes a set of primitives and types specific to
 client-side user interface devices. In TIBET a UI device is an EventSource
 such as a mouse, keyboard, trackpad, pen, or any other source of raw UI events.
 
-Once a device type is notified of a specific low-level event it runs built-in
-throttle/debounce logic for the event type. This logic isn't intended to be
-application level, rather it's specific to the event type and container in
-question. For example, resize events, whose firing varies by container, have
-configurable throttle and debounce settings to avoid container-specific
-variation in how these events are ultimately reported to the Hub.
+When an event of interest is intercepted by the Tap preliminary filtering is
+done to see if the event should be passed to the kernel's device logic or
+discarded. This prefiltering is based primarily on the event type and container.
+For example, resize events, whose firing varies by container, have configurable
+throttle and debounce settings to normalize for container-specific variations.
 
-If an event makes it past the raw event throttle and debounce filter the event
-origin, name, and type are normalized and the event is queued with the Event Hub
-by writing it to the Hub's input Event Stream.
+If an event makes it past the raw throttle and debounce filter the event origin,
+name, and type are normalized and the event is queued with the Event Hub.
 
 ### The Server Tap
 
-Although the low-level approach differs, the purpose of the server-side Tap is
-identical to that of the client Tap, namely to ensure than any activity which
-triggers an event of interest results in that event finding its way to the Hub.
+Like the client-side Tap, the purpose of the server-side Tap is to ensure than
+any activity which triggers an event of interest results in that event finding
+its way to the Hub.
 
 On the server, where events are often triggered upon completion of an
 asynchronous API call, TIBET provides encapsulating APIs which ensure those
@@ -113,9 +150,6 @@ invocation of an API are hooked in a manner similar to that used in the client.
 The best example of the Server Tap in action is the handling of inbound HTTP
 calls as described in [TIBET Routing](TIBET-Routing).
 
-NOTE that the Server Tap is currently only supported in the
-[TIBET Server](The-TIBET-Server).
-
 # The Event Hub
 
 Events hooked by a client or server-side Event Tap are ultimately queued with
@@ -123,10 +157,10 @@ the Event Hub. In architectural terms the Event Hub provides a boundary layer
 which isolates the interactors and entities in your application from the
 container in which they are operating.
 
-By unifying how events are managed and how code is written and organized to
-process them the Hub is a key player in making TIBET more maintainable and
-flexible. Moving a component from client to server or vice versa is far easier
-when it's all just event handling, regardless of where code might be executing.
+By unifying how events are managed the Hub is a key player in making TIBET more
+maintainable and flexible. Moving a component from client to server or vice
+versa is far easier when it's all just event handling, regardless of where code
+might be executing.
 
 ### Hub Components
 
@@ -162,10 +196,6 @@ you applied an EventFilter to the input stream that filtered by type.
 Hub event filters serve a key purpose in TIBET, namely that of determining
 which events make it out of the Event Stream and into the Signal Processor (SP).
 
-You can associate one or more event filters with the Hub, allowing you to apply
-application-level logic to the event filtering process. Filters can be chained
-to create complex filtering logic, or used individually.
-
 An EventFilter is, in essence, just a smart iterator, one that knows how to skip
 objects in the stream it isn't interested in. Reading from the iterator makes it
 appear that there are multiple streams, but there's no underlying overhead used
@@ -173,13 +203,10 @@ creating, copying, or moving objects between arrays. There's only one array.
 
 ##### Zero-interest Filtering
 
-A key pre-filter in the filter pipeline is the zero-interest filter whose
+A key pre-filter in the event pipeline is the zero-interest filter whose
 purpose is to boost performance by skipping events for which no event handler
 registrations exist. If a mouse clicks in the browser but nobody's listening,
 well, it might as well have never happened :).
-
-Key pieces of data needed by this filter are event target and event name.
-This data is normalized by the Event Tap before the event is queued. 
 
 The matching logic used by the zero-interest filter is based purely on signal
 name, origin, and state which are sufficient to filter handlers by name. Where
@@ -199,11 +226,9 @@ a function of the Signal Processor.
 The final component in each Event Hub is the Signal Processor (SP). The SP
 is responsible for matching events with handlers and invoking any matched
 handlers that are appropriate. It performs this task any time it is notified
-that events have been queued with the Event Hub which make it past the event
-filters. This notification happens via the queuing process itself.
+that events have been queued with the Event Hub.
 
-Events are matched with handlers by leveraging several data sources and
-components:
+Events are matched with handlers by leveraging several data components:
 
     + --------------- +   Metadata about available handlers in the system.
     | Event Interests |   Unlike other frameworks, TIBET interests are managed
@@ -218,7 +243,7 @@ components:
     + --------------- +   the current application state or are stateless.
 
     + --------------- +   Performs handler lookup and dispatch using methods
-    |  Event Router   |   on the specific event/Signal type and its related
+    |   Dispatcher    |   on the specific event/Signal type and its related
     + --------------- +   policy object(s).
 
 <a id="interests" href="#"></a>
@@ -238,11 +263,9 @@ Ignore is implicit and happens any time you remove a method whose name
 matches TIBET's handler naming convention OR the application or handler's
 state indicates it should be ignored for this invocation cycle.
 
-Metadata for handlers is maintained in an interest map, the same map used
-by the zero-interest filter to scan for interests related to raw events. This
-map can be viewed and manipulated to assist in development and debugging. In
-TIBET you can quickly see all handlers for a specific origin or signal type
-provided you didn't register them without using TIBET's API.
+Reflection provides the means to view either the entire set of interests or any
+subset of interests which might be relevant. The resulting "interest map"
+may be cached for performance in either centralized or distributed form.
 
 <a id="policies" href="#"></a>
 ##### Event Policies
@@ -258,7 +281,7 @@ or event supertype is ever necessary:
 
 As mentioned in [Event Interests](#interests), creation of an 'onMyCoolSignal'
 method implicitly observes MyCoolSignal events. Those events will find their
-way to the Event Router. The question is, which handlers should be invoked
+way to the Event Dispatcher. The question is, which handlers should be invoked
 for a specific fire() call? The answer lies in how the particular signal's
 responder chain is computed.
 
@@ -321,24 +344,17 @@ By providing a state-driven means of gating handler invocation TIBET keeps you
 from clouding event handler logic with state checking logic, a practice which
 can lead to very difficult-to-maintain code.
 
-##### Event Router
+##### Event Dispatcher
 
 The component making use of the interests, policies, and states to actually
-process events is the The Event Router. It's the real "signal processor".
+process events is the The Event Dispatcher. It's the real "signal processor".
 
 Handler naming conventions play a central role in this process since they
 determine the content of the interest map.
 
-Event handlers you can register from anywhere do, in fact, get registered from
-anywhere. In a large application you eventually end up with handlers everywhere
-and no clear sense of how the system works or where key handlers might reside.
-
-By making explicit observation impossible TIBET forces you to organize and name
-your handler code so your applications are maintainable regardless of scale.
-
 In TIBET the combination of signal origin, signal type, and state combine to
-give the router keys into the interest map. Matching handlers are invoked while
-adhering to the lookup and dispatch policies currently in effect.
+give the dispatcher keys into the interest map. Matching handlers are invoked
+while adhering to the lookup and dispatch policies currently in effect.
 
 Lookup Policies
 ...............
@@ -348,7 +364,10 @@ responder chain for a particular event.
 
 The two most common lookup policies for UI events are DOM and Controller. These
 use DOM containment and "controller hierarchy" respectively to determine the set
-of objects whose handlers can potentially be invoked for an event.
+of objects whose handlers can potentially be invoked for an event. When you use
+widgets as opposed to raw markup the widget controller hierarchy is a much more
+relevant and efficient responder chain than the raw DOM chain. As a result the
+default lookup policy for UI events in TIBET is Controller, not DOM.
 
 One aspect of the responder chain process that might not be apparent is that 
 in many cases it leverages a high-level form of late-binding. Depending on the
@@ -376,10 +395,11 @@ Signal Instances
 ................
 
 For most native events the components of the Signal Processor, including the
-Event Router, work with low-level Event objects until the first matching handler
-is going to be invoked. At that moment the low-level Event object is wrapped in
-a Signal instance of the appropriate type and the Signal instance is passed to
-the handler. This lazy approach minimizes signal-related object creation.
+Event Dispatcher, work with low-level Event objects until the first matching
+handler is going to be invoked. At that moment the low-level Event object is
+wrapped in a Signal instance of the appropriate type and the Signal instance is
+passed to the handler. This lazy approach minimizes signal-related object
+creation. Signal types further optimize by often using singleton instances.
 
 Once a Signal instance has been created the firing process leverages methods on
 that instance. As a result a lot of type-specific customization is possible,
@@ -395,27 +415,4 @@ signaling-related topics check out [TIBET Signaling](TIBET-Signaling).
 
 To learn about TIBET's handling of URL requests and how it leverages the Grid
 and signaling infrastructure see [TIBET Routing](TIBET-Routing).
-
-# Grid Nodes
-
-We call it "the Grid" but a grid of what? Where are the individual nodes
-and how do we distinguish one from the other? The answer lies in XMPP.
-
-Every object in a TIBET context has a unique ID, a URN, which can optionally
-include a JID (JabberID) which identifies that endpoint to an XMPP server. Why
-XMPP? Because it's an open, scalable, markup-driven, event bus. That
-makes XMPP a perfect transport protocol to use for signal distribution.
-
-If you're running a server other than the TIBET server you can leverage a
-separate XMPP server such as ejabberd to provide your XMPP services. If you're
-using a TIBET server and simply want to route signals between clients you can
-avoid running a separate XMPP server. The TIBET server is _not_ a full XMPP
-server but it is smart enough to route events between JID-identified clients.
-
-Of course, you don't need to use JIDs or XMPP if your application has no need to
-route events across client boundaries. Your TIBET clients will work just fine.
-But if you want to enable workflow between end users, say an employee and a
-manager, or an employee and an HR rep, interal travel agent, or other party, 
-you can use TIBET's Grid to trigger those workflows across one or more client
-devices without plugins of any kind.
 
