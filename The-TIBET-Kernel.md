@@ -1,13 +1,15 @@
 TIBET applications all share a standard foundation -- the TIBET Kernel.
 
 The kernel provides a set of APIs you can count on across all supported
-environments.
+environments; APIs focused on two primary goals: normalization of different
+JavaScript container feature sets, and support for building applications which
+can fully replace their traditional desktop counterparts.
 
-The full scope of functionality in the kernel is far too broad to document here.
+The full scope of functionality in the kernel is too broad to document here.
 Instead we focus on describing the basic structure and component layers of the
-kernel and on a few key code patterns.
+kernel and on a few key design/coding patterns.
 
-For details on the full kernel API you can view runtime documentation in the
+For details on the full kernel APIs you can view runtime documentation in the
 [TIBET IDE](The-TIBET-Immersive-Development-Environment-(IDE\)). Static
 version-specific documentation is hosted at <http://www.technicalpursuit.com>.
 
@@ -24,6 +26,7 @@ actually composed of three layered modules:
 The MicroKernel is the only layer of the kernel which must be loaded for
 all execution contexts and configurations.
 
+<a id="configurations" href="#"></a>
 ### Kernel Configurations
 
 The [TIBET CLI](The-TIBET-Command-Line-(CLI\)) uses only the MicroKernel.<br/>
@@ -48,7 +51,7 @@ modules.
 
 The [TIBET Loader](The-TIBET-Loader), a key component of the
 MicroKernel, is responsible for loading your application's specific
-modules based on data you provide in your application manifest.
+modules based on data you provide in your TIBET application manifest.
 
 <a id="microkernel" href="#"></a>
 # TIBET MicroKernel (TMK)
@@ -74,24 +77,32 @@ Via the TMK your applications have access to low-level APIs for:
 - dynamic code loading,
 - other core services.
 
-One of the forcing functions for whether functionality is included in the TMK is
-whether it is required to support the [TIBET Loader](The-TIBET-Loader). The
-other driver of TMK functionality is the [TIBET
-CLI](The-TIBET-Command-Line-(CLI\).
+At the TMK level these APIs are primarily in the form of "primitives", a set of
+functions which are collectively found on the `TP` namespace object. These
+primitives follow a strict naming convention such that all primitives for
+working on a document will be of the form TP.document*, all primitives for
+working with an element are of the form TP.element*, and so on.
 
-Functionality which isn't necessary for the Loader or CLI is typically
-found in the CS Kernel rather than the MicroKernel. That said, the TMK is a
-non-trivial piece of code that provides a powerful foundation for your
-applications.
+TIBET relies extensively on the primitives of the TMK, calling them rather than
+their native counterparts. This layered approach means that by porting the
+primitives we effectively port TIBET. This has allowed us to keep TIBET running
+over a ten-plus year timespan across dozens of different browser environments
+largely by porting nothing but the primitives from container to container.
+
+### TMK Overlays
+
+One thing to be aware of, particularly with respect to the TMK, is that
+functionality in the TMK can be overwritten by subsequent layers of the
+kernel. This is useful when a bootstrap-level function can be replaced
+by a more powerful one as more kernel functionality becomes available.
+
+Our desire to support overlays has some implications for how we structure
+our code files. You can read more about that in the documentation on the [TIBET
+Loader](The-TIBET-Loader).
 
 ### TMK Components
 
-In the component descriptions below where a reference to an existing project is
-provided you can think of that project as inspiring the TMK version. A reference
-here does not imply the TMK specifically embeds that module although that does
-occasionally occur when the module is fully-compatible with TIBET.
-
-Bottom-up, the TMK's individual sub-component layers include:
+Bottom-up, the TMK's individual sub-components include:
 
     + --------------- +   Simple console object API normalization. See
     |     Console     |   http://github.com/cowboy/javascript-debug. This
@@ -145,10 +156,26 @@ Bottom-up, the TMK's individual sub-component layers include:
     |     Loader      |   manifest format, but should be compatible with
     + --------------- +   AMD spec. See YUI.Loader, require.js, LabJS, etc.
 
-One thing to be aware of, particularly with respect to the TMK, is that
-functionality in the TMK can be overwritten by subsequent layers of the
-kernel. This is normal when a truly primitive function can be replaced
-by a more powerful one as more kernel functionality becomes available.
+In the component descriptions above where a reference to an existing project is
+provided you can think of that project as inspiring the TMK version. A reference
+here does not imply the TMK specifically embeds that module although that does
+occasionally occur when the module is fully-compatible with TIBET.
+
+### TMK Feature Cutoff
+
+The "line in the sand" for whether a feature is part of the TMK or not is based
+entirely on whether that feature is necessary for proper operation of the [TIBET
+CLI](The-TIBET-Command-Line-(CLI\)).
+
+From the previous discussion of [kernel configurations](#configurations) the TMK
+is the only kernel layer used by the CLI.
+
+That might make it sound like there's no a lot to the TMK, however since the CLI
+makes use of both the [TIBET Loader](The-TIBET-Loader) and the [TIBET
+Shell](The-TIBET-Shell) there's a lot of core functionality in the TMK layer.
+
+Functionality which isn't necessary for the CLI (and by inclusion the Loader or
+Shell) is found in the CS Kernel rather than the MicroKernel.
 
 <a id="cskernel" href="#"></a>
 # The TIBET CS Kernel (TCK)
@@ -174,9 +201,8 @@ Where the majority of functionality in the TMK is function-centric the
 majority of the functionality in the TCK is object-centric. These are
 largely organizational distinctions given that sooner or later it's all
 just functions doing the work. Still, the TMK's feature set is found in
-dozens of functions across a small set of namespace objects while the
-TCK's feature set is found on dozens of object Types which create a
-foundation for programming via more semantic types and instances.
+dozens of primitives across a narrow set of namespace objects while the
+TCK's feature set is found on dozens of highly factored Types.
 
 ### TCK Components
 
@@ -235,7 +261,7 @@ Allowing simple calls such as alert, confirm, and prompt to function in
 all contexts makes it easier to interact with users regardless of
 whether they're on the server or in the client. Just note that the UI
 will vary by context. There's no dialog panel in the server UI, simply a
-command-line prompt, but the user can still provide useful data input.
+command-line prompt, but the user can still provide input.
 
 <a id="uikernel" href="#"></a>
 # The TIBET UI Kernel (TUK)
@@ -247,7 +273,7 @@ working with CSS, UI events, and other technologies which are not useful
 or appropriate in a typical server context.
 
 Note that there's a distinction here that's important. TIBET does NOT
-use the UI kernel even in cases where a Window object has been stubbed
+use the UI kernel in cases where a Window object has been stubbed
 into place (via shims etc. in a Node.js container for example). There
 must be a visual representation of a Window for TIBET to load the UI
 kernel successfully.
@@ -290,4 +316,21 @@ in learning more about widgets and tag functionality review the tag
 library documentation and the discussion of the [Tag
 Store&trade;](The-TIBET-Tag-Store).
 
+# What's Left?
+
+It might seem at this point that there could hardly be anything else you'd ever
+need to load but the kernel represents only about half of the TIBET codebase. 
+
+What's in the other half? Namespaces of tags and helpers. TIBET's [Tag Library](The-TIBET-Tag-Library).
+
+For example, TIBET includes a tag set and supporting types for processing
+XMLSchema. There are tags and types for all of XMPP. Additional tags and types
+exist for XML Events and a few other XML-related feature sets.
+
+All of TIBET's tools are built using TIBET and make up another portion of the
+total codebase. Most come in the form of tags and their helper types.
+
+This "kernel + tags" arrangement is at the heart of how TIBET is structured.
+Everybody loads the kernel, then loads whatever unique subset of tags and
+types is appropriate to their application requirements.
 
