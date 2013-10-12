@@ -1,17 +1,15 @@
 TIBET applications all share a standard foundation -- the TIBET Kernel.
 
 The kernel provides a set of APIs you can count on across all supported
-environments; APIs focused on two primary goals: normalization of different
-JavaScript container feature sets, and support for building applications which
-can fully replace their traditional desktop counterparts.
+environments; APIs focused on two primary goals: 
 
-The full scope of functionality in the kernel is too broad to document here.
-Instead we focus on describing the basic structure and component layers of the
-kernel and on a few key design/coding patterns.
+- Normalization of different JavaScript engine/environment feature sets, and
+- Building applications which fully replace their desktop counterparts.
 
-For details on the full kernel APIs you can view runtime documentation in the
-[TIBET IDE](The-TIBET-Immersive-Development-Environment-(IDE\)). Static
-version-specific documentation is hosted at <http://www.technicalpursuit.com>.
+One additional goal of the kernel is to eventually support both client and
+server-side TIBET usage. Prior to the upcoming 5.0 release TIBET has been
+a client-side technology. TIBET 5.0 introduces some reorganization to the
+kernel module to support using a TIBET kernel both in the client and server.
 
 ### Kernel Modules
 
@@ -29,10 +27,10 @@ all execution contexts and configurations.
 <a id="configurations" href="#"></a>
 ### Kernel Configurations
 
-The [TIBET CLI](The-TIBET-Command-Line-(CLI\)) uses only the MicroKernel.<br/>
+The [TIBET CLI](The-TIBET-Command-Line-(CLI\)) uses just the MicroKernel.<br/>
 The [TIBET Server](The-TIBET-Server) kernel leverages the MicroKernel
 and CS Kernel modules.<br/>
-The [TIBET Client](The-TIBET-Client) encompasses all three kernel
+The [TIBET Client](The-TIBET-Client) relies on all three kernel
 modules.
 
         TIBET CLI               TIBET Server              TIBET Client
@@ -53,8 +51,51 @@ The [TIBET Loader](The-TIBET-Loader), a key component of the
 MicroKernel, is responsible for loading your application's specific
 modules based on data you provide in your TIBET application manifest.
 
+### Kernel Framing
+
+One of the differences between TIBET and many other JavaScript frameworks is
+that TIBET is designed to "load and stay resident", loading your application
+logic once per application activation, not repeatedly with every page. 
+
+On the server the load-once strategy doesn't require anything special. In fact,
+it's assumed that server-side frameworks only load your application code once.
+
+In the client a load-once strategy is far less common. Instead each page will
+typically include references to one or more JavaScript files which have to be
+loaded and parsed with each page transition. In frameworks which support a
+"single page" application model code can be loaded once but it is often mixed
+into the same frame with the UI making it hard to manage the data (model), UI
+(view), and code (controller) resources of your application independently.
+
+For optimal performance TIBET leverages a unique multi-iframe design.
+
+The browser's `top` window is used as a "code frame" where TIBET's kernel and
+your application code reside. A separate "UI frame" completely covers the
+visible surface of the window. This UI frame is where your application renders
+all of its individual screens. Optional 'data frames' can also be used.
+
+   +-----------------------------+
+    \                             \
+     \                             \
+   +--\                             \
+    \  \                             \
+     \  \                             \
+      \  \                             \
+       \  \                             \
+        \  \   ui frame (100% x 100%)    \
+         \  +-----------------------------+
+          \                             \ 
+           \  window.top (kernel + app)  \
+            +-----------------------------+
+
+By separating your code and data from the UI frame TIBET allows you to flush the
+UI (i.e. the 'views') without loss of model data or related controller logic.
+This approach makes writing larger-scale "single page applications" much more
+manageable. You can rebuild the entire UI, or refresh model data, or reload code
+but you retain complete control over every aspect of managing each resource.
+
 <a id="microkernel" href="#"></a>
-# TIBET MicroKernel (TMK)
+# The MicroKernel (TMK)
 
 The TIBET MicroKernel or TMK is a container-abstraction layer, a virtual
 machine of sorts, which hides JavaScript differences across client-side
@@ -66,39 +107,28 @@ true standard exists, can be accessed using a consistent set of APIs.
 
 Via the TMK your applications have access to low-level APIs for:
 
-- application logging,
-- error handling,
+- logging/stack traces,
+- raw error handling,
 - I/O and data storage,
 - runtime environment data,
 - configuration management,
 - argument/url parsing,
 - JSON & XML parsing,
 - unified event handling,
-- dynamic code loading,
-- other core services.
+- dynamic code loading.
 
-At the TMK level these APIs are primarily in the form of "primitives", a set of
+At the TMK level these APIs come in the form of "primitives", a set of
 functions which are collectively found on the `TP` namespace object. These
 primitives follow a strict naming convention such that all primitives for
 working on a document will be of the form TP.document*, all primitives for
-working with an element are of the form TP.element*, and so on.
+working with an element are of the form TP.element*, and so on. At the present
+time there are several hundred primitives in the TMK layer of the kernel.
 
 TIBET relies extensively on the primitives of the TMK, calling them rather than
 their native counterparts. This layered approach means that by porting the
 primitives we effectively port TIBET. This has allowed us to keep TIBET running
 over a ten-plus year timespan across dozens of different browser environments
 largely by porting nothing but the primitives from container to container.
-
-### TMK Overlays
-
-One thing to be aware of, particularly with respect to the TMK, is that
-functionality in the TMK can be overwritten by subsequent layers of the
-kernel. This is useful when a bootstrap-level function can be replaced
-by a more powerful one as more kernel functionality becomes available.
-
-Our desire to support overlays has some implications for how we structure
-our code files. You can read more about that in the documentation on the [TIBET
-Loader](The-TIBET-Loader).
 
 ### TMK Components
 
@@ -152,6 +182,10 @@ Bottom-up, the TMK's individual sub-components include:
     |     MoreIO      |   Additional IO primitives for shell support.
     + --------------- +   See ncurses etc. for potential for cmdline.
 
+    + --------------- +   Simple routines to normalize I/O specific to
+    |   Terminal I/O  |   terminal or command line use. Provides a UI
+    + --------------- +   via alert, confirm, prompt, etc. for the CLI.
+
     + --------------- +   Module/bundle import functionality. Uses TIBET
     |     Loader      |   manifest format, but should be compatible with
     + --------------- +   AMD spec. See YUI.Loader, require.js, LabJS, etc.
@@ -160,6 +194,18 @@ In the component descriptions above where a reference to an existing project is
 provided you can think of that project as inspiring the TMK version. A reference
 here does not imply the TMK specifically embeds that module although that does
 occasionally occur when the module is fully-compatible with TIBET.
+
+### Overlays And Patches
+
+One thing to be aware of, particularly with respect to the TMK, is that
+functionality in the TMK can be overwritten by subsequent layers of the kernel.
+This is useful when a bootstrap-level function can be replaced by a more
+powerful one as more kernel functionality becomes available. 
+
+Our desire to support overlays, both within the kernel and as a means by which
+you can "patch" both TIBET and your applications, has implications for how we
+structure our code files. You can read more about that in the documentation on
+the [TIBET Loader](The-TIBET-Loader).
 
 ### TMK Feature Cutoff
 
@@ -170,15 +216,16 @@ CLI](The-TIBET-Command-Line-(CLI\)).
 From the previous discussion of [kernel configurations](#configurations) the TMK
 is the only kernel layer used by the CLI.
 
-That might make it sound like there's no a lot to the TMK, however since the CLI
+That might make it sound like there's not much to the TMK, however since the CLI
 makes use of both the [TIBET Loader](The-TIBET-Loader) and the [TIBET
 Shell](The-TIBET-Shell) there's a lot of core functionality in the TMK layer.
 
 Functionality which isn't necessary for the CLI (and by inclusion the Loader or
 Shell) is found in the CS Kernel rather than the MicroKernel.
 
+
 <a id="cskernel" href="#"></a>
-# The TIBET CS Kernel (TCK)
+# The Client/Server Kernel (TCK)
 
 The TIBET Client/Server (CS) Kernel provides language extensions to both
 client and server-side JavaScript containers. The primary focus of these 
@@ -244,27 +291,12 @@ Bottom-up, the sub-component layers of the TCK include:
     |  Localize/i18n  |   Includes language and device abstractions that
     + --------------- +   are suitable on both client and server.
 
-    + --------------- +   Simple routines to normalize I/O specific to
-    |   Terminal I/O  |   terminal or command line use. Provides a UI
-    + --------------- +   via alert, confirm, prompt, etc. for the CLI.
-
 Both the [TIBET Client](The-TIBET-Client) and [TIBET Server](The-TIBET-Server)
 rely on the foundation provided by the TCK.
 
-### TCK User I/O
-
-With respect to I/O and user interface features a small set of UI-related
-features which can be normalized between a browser and a terminal are supported
-in the CS Kernel.
-
-Allowing simple calls such as alert, confirm, and prompt to function in
-all contexts makes it easier to interact with users regardless of
-whether they're on the server or in the client. Just note that the UI
-will vary by context. There's no dialog panel in the server UI, simply a
-command-line prompt, but the user can still provide input.
 
 <a id="uikernel" href="#"></a>
-# The TIBET UI Kernel (TUK)
+# The UI Kernel (TUK)
 
 The TIBET UI Kernel (TUK) contains code which is only appropriate for
 delivery to devices with a standard web UI layer (aka containers which 
@@ -316,21 +348,23 @@ in learning more about widgets and tag functionality review the tag
 library documentation and the discussion of the [Tag
 Store&trade;](The-TIBET-Tag-Store).
 
-# What's Left?
+
+# But Wait...There's More!!!
 
 It might seem at this point that there could hardly be anything else you'd ever
-need to load but the kernel represents only about half of the TIBET codebase. 
+need to load -- but the kernel represents only about half of the TIBET codebase.
 
 What's in the other half? Namespaces of tags and helpers. TIBET's [Tag Library](The-TIBET-Tag-Library).
 
 For example, TIBET includes a tag set and supporting types for processing
 XMLSchema. There are tags and types for all of XMPP. Additional tags and types
-exist for XML Events and a few other XML-related feature sets.
+exist for XML Events and a few other XML-related feature sets. There are also
+add-on types which we feel are useful but not part of TIBET's "stdlib".
 
 All of TIBET's tools are built using TIBET and make up another portion of the
 total codebase. Most come in the form of tags and their helper types.
 
 This "kernel + tags" arrangement is at the heart of how TIBET is structured.
-Everybody loads the kernel, then loads whatever unique subset of tags and
-types is appropriate to their application requirements.
+Every application loads the kernel, then loads whatever unique subset of tags 
+and types is appropriate to the specific needs of that application.
 

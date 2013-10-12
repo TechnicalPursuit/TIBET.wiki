@@ -1,36 +1,39 @@
 Routing is the term used to define the process by which an incoming URL
-request is matched to an appropriate handler.
+request is matched to an appropriate handler. While this process has
+existed for server-side processes for years it's relatively new to the
+client-side of the web.
 
-Before we describe how routing works in TIBET it's useful to review some of the
-existing approaches to routing. Rails and Express provide a good sampling of
-different approaches which have met with success in the developer community.
+Before we describe how routing works in TIBET it's useful to review some
+of the existing approaches to routing. Rails and Express provide a good
+sampling of different approaches which have met with success in the
+developer community on both sides of the wire.
 
 ### Routing References
 
 The basic goals of every routing solution are simple:
 
-- Find a handler to dispatch the request to, 
-- Map dynamic portions of URLs to parameters.
+- Find a handler (function or method) to dispatch the request to, 
+- Map dynamic portions of URLs to parameters passed to the handler.
 
 In Rails, where modern-day routing effectively originated, routes are
 patterns you place in a single file, routes.rb, used by the entire
 application. As each URL is requested an order-dependent search for a
-matching entry is done. The first matching entry "wins" and the URL and
+matching entry is done. The first matching entry wins and the URL and
 parameter data are passed to the controller#action pair for the route.
 
 The Rails documentation on [routing](http://guides.rubyonrails.org/routing.html)
 covers the majority of URL routing use cases. This is a great document
 to absorb to get a sense of the full set of requirements for URL routing.
 
-In most JavaScript frameworks there's typically a routing API which
-allows routes to be specified from code. Most frameworks ultimately
-capture the routes in a single location for processing but there's no
-restriction on where the routing is configured.
-
 The Node.js-based Express framework approach is outlined at
 <http://expressjs.com/api.html#app.routes>. The client-side Backbone.js
 framework uses a variation on the Express approach. Other options such
 as Path.js also exist and almost universally use an API-driven approach.
+
+In essence the typical JavaScript framework approach to routing is to
+respond to changes to the URL fragment (via onhashchange etc.) by
+finding and triggering a handler function. These handler functions are
+typically anonymous functions mapped via regular expression patterns.
 
 ### Routing In TIBET
 
@@ -46,28 +49,25 @@ where naming conventions are enforced by the framework itself.
 One final consideration for TIBET routing is that we wanted a solution
 that would work with a reasonable level of consistency on both sides of
 the wire. The result of this third goal is that TIBET relies on a URL
-format on the client that mirrors server-side URLs to a large degree.
+formats in the client that mirror server-side URLs to a large degree.
 
 Since client-side routing is designed to mirror how routing on a server
 works let's start with an exploration of server-side routing in TIBET.
 
-# Server-side Resource Requests (TIBET Server ONLY!)
+# Server-side Resource Requests (TIBET Server)
 
 A standard server-side URL has the following basic structure:
 
     scheme://host[:port][/path[?params]]
 
-In addition to the URL the server also has access to other pieces
-of information about the request:
+In addition to the URL the server also has access to several other
+pieces of information about the request:
 
 - the verb (GET, POST, PUT, DELETE, PATCH, OPTIONS, HEAD, TRACE)
 - request headers, in particular "Accept" and "Accept-Language".
 
 We consider the URL first because that's the only one of the request
 components which is end-user controllable.
-
-Of the various components of the URL all but the path are relatively
-straightforward to process. We'll start with those.
 
 ### The scheme
 
@@ -76,8 +76,8 @@ https. A wide variety of other schemes exist and they should be
 supportable but clearly the emphasis should be on http and https.
 
 Given that the difference between http and https revolves around
-security it seems clear that the scheme should be used to support both a
-unique responder chain and a clearly delineated signal.
+security it's important that the scheme should be capable of supporting
+both a unique responder chain and a clearly delineated signal.
 
 We never want TIBET to route a secure request to a non-secure handler.
 
@@ -85,7 +85,7 @@ We never want TIBET to route a secure request to a non-secure handler.
 
 The host portion of a url provides us with an opportunity to help
 developers organize functionality around domains and subdomains. By
-using the host to create a responder chain we achieve this goal. 
+using the host to inform a responder chain we achieve this goal. 
 
 If we look at a domain of 'foo.xyzcorp.com' we can imagine that
 the subdomain is a bit more specialized but that there may well be
@@ -94,14 +94,13 @@ This realization means a URL of:
 
      http://foo.xyzcorp.com
 
-Creates a responder chain of:
+Creates a partial responder chain (from most-specific to least-specific) of:
 
-    FooXyzcorpCom -> XyzcorpCom -> Application
+    FooXyzcorpCom -> XyzcorpCom
 
 If the application changes URLs that's a reasonable thing to support
 without requiring you to rename your controllers. One solution to this
-problem is controller delegation, a second is type aliasing. Both are
-supportable in TIBET.
+problem is controller delegation, a second is type aliasing. 
 
 ### The port
 
@@ -135,7 +134,7 @@ hundreds, literally hundreds, of routing entries. That's a maintenance
 headache no matter how you slice it and it tends to undo much of the
 value of convention over configuration. Likewise, Express and other
 regex-driven routers work great in small applications, but they don't
-scale as well to applications with hundreds and hundreds of screens.
+scale as well to applications with hundreds of screens and actions.
 
 TIBET approaches the problem in a slightly different fashion. Rather
 than trying to create unique route patterns and order them to get the
@@ -144,7 +143,7 @@ components of the URL and segments in the path to define precedence.
 
 In TIBET every inbound URL's path is split into segments and these
 segments feed directly into the overall routing algorithm. There's no
-"pattern matching" process involved during path parsing other than the
+pattern matching process involved during path parsing other than the
 one which splits the path into segments based on standard URL syntax. As
 you'll see shortly, there's also no pattern-matching in the routing
 algorithm itself. We think it's better that way.
@@ -156,7 +155,7 @@ key/value pairs to the URL in normal fashion.
 
     http://foo.corp.com/help?t=foo       => Help params: {t: 'foo'}
 
-There may also be "implicit parameters" which are given in the path
+There may also be implicit parameters which are part of the path
 portion of the URL. We'll discuss those shortly.
 
 ### The verb
@@ -165,7 +164,7 @@ TIBET uses the verb to construct a signal name. For readability reasons TIBET
 provides a set of common mappings between HTTP verbs and CRUD-oriented terms:
 
     POST        => Create
-    GET         => Retrieve
+    GET         => Retrieve (aka Read)
     PATCH/PUT   => Update
     DELETE      => Delete
 
@@ -190,7 +189,48 @@ TIBET tries to make use of header information as part of the signal name
 to help ensure that if a request needs a specific data format the
 processing of that format can be moved into a unique handler method.
 
+# Client-side Resource Requests
+
+In the client routing activity is triggered via notifications that
+the browser URL has changed in some fashion. The common cases for this
+are either an onhashchange handler firing or a handler for HTML5
+popstate events. (See History.js for a raft of issues etc. etc.).
+
+A URL change notification is also fired from TIBET's go2() function,
+installed on link elements during tag processing as in:
+
+    <a href="TP.go2({original-href})"></a>
+
+For consistency reasons TIBET attempts to mirror the approach taken on the
+server. The primary difference is that the client-side logic focuses on the
+fragment portion of the url rather than the path portion. Processing of the
+scheme, host, and port remain the same. The client simply assumes that any
+path?parameter portion are relevant only for the server, not the client.
+
+If effect the client processes a url of the form:
+
+    scheme://host[:port]/path[?params][#fragment_path[?params]]
+
+As if it were:
+
+    scheme://host[:port]/#fragment_path[?params]
+
+Explicit parameters (aka payload data) are provided by adding ? behind the
+fragment specifier as if you were building a set of server-side parameters.
+
+    http://foo.xyzcorp.com/books/help?t=foo       => Help params: {t: 'foo'}
+
+Everything else about routing we've discussed is retained for the client-side.
+
+
+
+
 # Routing Algorithm
+
+
+
+
+
 
 
 
@@ -209,7 +249,7 @@ Let's look at some example URLs in typical Rails form for context:
     http://foo.xyzcorp.com/books/17/authors/11
     http://foo.xyzcorp.com/books/17/authors/11/lname
 
-The top two URLs are "domain only" urls. TIBET addresses these by using the host
+The top two URLs are domain-only urls. TIBET addresses these by using the host
 portion of the URL to help in responder-chain computation. A GET request to one
 of these URLs would result in a signal name of "Retrieve" which is run through
 the responder chain consisting of:
@@ -229,7 +269,7 @@ used in an order-dependent search to find the first match to the URL's path.
 In large applications it's not unusual to have hundreds or even thousands of
 such routes in the application's route table.
 
-With TIBET we wanted to eliminate the "routing table" idea since it inevitably
+With TIBET we wanted to eliminate the routing table idea since it inevitably
 becomes a source of maintenance issues. Coupling that goal with our desire to
 drive the framework via naming convention, reflection, and type-specialization
 led us to leveraging a common path transformation, signals, and type methods.
@@ -248,7 +288,7 @@ Notice that the list is inverted from the original URL order. This is the result
 of TIBET's assumption that the further down the path you go the more specialized
 you get. In other words, assuming it exists, the Lname controller would be the
 best choice, followed by the Authors controller, followed by the Books
-controller. The first one that exists and handles the related request "wins".
+controller. The first one that exists and handles the related request wins.
 
 For our example let's assume you only have a Books controller. All other
 segments of the path are collected as argv, an implicit parameter which
@@ -291,7 +331,7 @@ mappings simply by providing different arrays for each unique argv length.
 
 Named parameters are useful for another aspect of the dispatching process. When
 you provide names for argv TIBET alters the signal name dynamically and attempts
-to find the "best method" using those names.
+to find the best method using those names.
 
 To continue with our example, we have an Authors controller which maps argv[0]
 to 'id' and argv[1] to 'slot'. Using the number of parameters as a guide TIBET
@@ -320,39 +360,10 @@ Recall that the Application and domain controllers are always a part of every
 resource request. As you might imagine, the URI type is also a part of every
 responder chain.
 
-You can map "routes" at the URI type itself if you insist. When using this
+You can map routes at the URI type itself if you insist. When using this
 approach you provide regular expressions in an order-dependent list much like
 when using Express. The only difference is that you don't provide a callback,
 you provide one or more type names which make up the dynamic portion of the
 responder chain and the signal name to be used. The construction of argv is
 still done and the responder types still define how to map slots to names.
-
-# Client-side Resource Requests
-
-In the client ResourceRequest signals are triggered via an onhashchange hook
-installed by the Event Tap. A ResourceRequest is also fired from TIBET's go2()
-function, installed on link elements during tag processing as in:
-
-    <a href="TP.go2({original-href})"></a>
-
-For consistency reasons TIBET attempts to mirror the approach taken on the
-server. The primary difference is that the client-side logic focuses on the
-fragment portion of the url rather than the path portion. Processing of the
-scheme, host, and port remain the same. The client simply assumes that any
-path?parameter portion are relevant only for the server, not the client.
-
-If effect the client processes a url of the form:
-
-    scheme://host[:port]/path[?params][#fragment_path[?params]]
-
-As if it were:
-
-    scheme://host[:port]/#fragment_path[?params]
-
-Explicit parameters (aka payload data) are provided by adding ? behind the
-fragment specifier as if you were building a set of server-side parameters.
-
-    http://foo.xyzcorp.com/books/help?t=foo       => Help params: {t: 'foo'}
-
-Everything else about routing we've discussed is retained for the client-side.
 

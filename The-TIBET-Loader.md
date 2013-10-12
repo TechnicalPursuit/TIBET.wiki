@@ -10,3 +10,20 @@ variety of formats, the two most common being the CommonJS and AMD formats.
 
 CommonJS modules rely on two primary 
 
+
+
+
+
+
+
+
+
+
+### Patch Sets
+
+JavaScript is a dynamic language, one that doesn't require you to recompile to
+potentially offer a "patch" to an existing set of functionality. Providing a new
+implementation of a buggy function is all that's needed, not a full rebuild and
+redeploy of an entire codebase. We feel this "ship a patch" mechanism should be
+supportable 
+
