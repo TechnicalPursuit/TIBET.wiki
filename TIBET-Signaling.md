@@ -1,17 +1,14 @@
-Signaling in TIBET is central to how everything works. The infrastructure to
-make signaling efficient is provided by [The Grid](The-TIBET-Grid), a subset of
-signal-related functionality woven into the various layers of the TIBET kernel.
+Signaling is central to how everything works in TIBET. 
 
-Everything presented in this document assumes you're familiar with the basic
-components of the Grid and how they work to provide a solid foundation for
-signal-based application development. If you're not familiar with the Grid you
-should take a few minutes to read over that documentation before continuing.
-
-In this document we focus on higher-level aspects of signaling, specifically
-those which relate to how you write code to leverage the Grid and its features.
+The infrastructure to make signaling efficient is provided by [The
+Grid](The-TIBET-Grid), a subset of signal-related functionality woven
+into the various layers of the TIBET kernel. If you're not familiar with
+the Grid take a few minutes to read that documentation before
+continuing.
 
 Two things are central to understanding TIBET's signal-based development model:
-[responders](#responders) and [handlers](#handlers).
+- [responders](#responders) and
+- [handlers](#handlers).
 
 
 <a id="responders" href="#"></a>
