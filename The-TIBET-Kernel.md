@@ -1,15 +1,14 @@
 TIBET applications all share a standard foundation -- the TIBET Kernel.
 
-The kernel provides a set of APIs you can count on across all supported
-environments, APIs focused on two primary goals: 
+The kernel provides common APIs whose primary goals are to support:
 
 - normalization of different JavaScript engine/environment feature sets, and
 - building applications which fully replace their desktop counterparts.
 
-An additional goal of the kernel is to support both client and server-side TIBET
-use. Prior to the 5.0 release TIBET was a client-side-only technology. The 5.0
-release reorganizes the kernel module to support using a common TIBET kernel
-subset in both the client and server.
+An additional goal of the kernel is to support client and server-side
+TIBET use. Prior to 5.0 TIBET was a client-side-only technology. The 5.0
+release reorganizes the kernel to provide a common TIBET subset in both
+the client and server.
 
 ### Kernel Modules
 
@@ -26,6 +25,10 @@ all execution contexts and configurations.
 
 <a id="configurations" href="#"></a>
 ### Kernel Configurations
+
+The layering of the kernel is focused on supporting the specific needs
+of the different execution contexts we support: the command line (CLI),
+the server, and the client (both framework and IDE).
 
 The [TIBET CLI](The-TIBET-Command-Line-(CLI\)) uses just the MicroKernel.<br/>
 The [TIBET Server](The-TIBET-Server) kernel leverages the MicroKernel
@@ -91,10 +94,11 @@ more control over how you manage client-side data.
              +-----------------------------+
 
 By separating your code and data from the UI frame TIBET allows you to flush the
-UI (i.e. the 'views') without loss of model data or related controller logic.
-This approach makes writing larger-scale desktop-level applications much more
-manageable. You can rebuild the entire UI, refresh your model data, or reload 
-code. You retain complete control over every aspect of managing each resource.
+UI (the view) without loss of model data or related controller logic.
+This approach makes writing larger-scale desktop-level applications much
+more manageable. You can rebuild the entire UI, refresh your model data,
+or reload code. You retain complete control over every aspect of
+managing each resource.
 
 <a id="microkernel" href="#"></a>
 # The MicroKernel (TMK)
@@ -111,8 +115,8 @@ At the TMK level these APIs come in the form of "primitives", a set of
 functions which are collectively found on the `TP` namespace object. These
 primitives follow a strict naming convention such that all primitives for
 working on a document will be of the form TP.document*, all primitives for
-working with an element are of the form TP.element*, and so on. At the present
-time there are several hundred primitives in the TMK layer of the kernel.
+working with an element are of the form TP.element*, and so on. There
+are several hundred primitives in the TMK.
 
 TIBET relies extensively on the primitives of the TMK, calling them rather than
 their native counterparts. This layered approach means that by porting the
@@ -211,7 +215,7 @@ the [TIBET Loader](The-TIBET-Loader).
 
 ### TMK Feature Cutoff
 
-The "line in the sand" for whether a feature is part of the TMK or not is based
+The determination of whether a feature is part of the TMK or not is based
 entirely on whether that feature is necessary for proper operation of the [TIBET
 CLI](The-TIBET-Command-Line-(CLI\)).
 
