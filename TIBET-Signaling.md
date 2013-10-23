@@ -23,7 +23,7 @@ large-scale applications and ease-of-reuse across multiple applications.
 
 A key aspect of TIBET's approach is computation of an event's responder chain.
 
-Assume the following HTML. Further assume the user clicks the button via mouse:
+Assume the following HTML:
 
     <html>
     <head>
@@ -39,6 +39,8 @@ Assume the following HTML. Further assume the user clicks the button via mouse:
       <footer>...</footer>
     </body>
     </html>
+
+Imagine a user clicks the button using the mouse.
 
 With the typical DOM approach (which follows the containment hierarchy) objects
 which can potentially respond to that event are:
@@ -57,14 +59,14 @@ issues.
 The first problem with typical event handling is that handlers must be
 registered directly on the DOM elements in question. That means the handlers
 can't be installed until the element(s) exist. In addition, it means handlers
-should be dismantled and reinstalled any time a portion of the DOM is rebuilt.
+should be dismantled and reinstalled if the DOM is being rebuilt dynamically.
+
+In addition, there's no standard convention or required pattern to either
+handler naming or the location of handler registration which would help ensure
+that all handlers for a particular element are managed consistently.
 
 Maintaining event handlers in a complex page suddenly becomes a source of effort
 that frankly distracts from doing the real work the application requires.
-
-In addition, there's no convention or pattern to either handler naming or the
-location of handler registration which would help ensure that all handlers for a
-particular element are managed consistently. Callback-hell is only a step away.
 
 TIBET fixes these problems and many more by changing the entire approach.
 
@@ -74,7 +76,7 @@ computed to how dispatching to the objects in the chain is performed.
 ### Hijacking The Responder Chain
 
 In the client The Event Tap, which manages all low-level event forwarding, is
-installed once, at the document, eliminating the need to ever install or
+installed once, on the document, eliminating the need to ever install or
 uninstall handlers as portions of the page (or the entire page) are rebuilt. 
 
 As [The Grid](The-TIBET-Grid) documentation discusses, the Event Tap essentially
@@ -84,25 +86,22 @@ the event including its origin and type to determine a lookup policy which
 computes the responder chain.
 
 For standard HTML elements the lookup policy defaults to DOM so the behavior is
-consistent with how native signaling work. Still, by taking over the process of
-DOM computation and dispatch TIBET is able to simulate perfect capture/bubble
+consistent with how native signaling works. Still, by taking over the process of
+DOM computation and dispatch TIBET is able to simulate precise capture/bubble
 semantics in browsers that don't support it natively.
 
 There are other, more efficient, lookup policies used when custom tags are
-involved since custom tags often want portions of their child content to appear
+involved. Custom tags often want portions of their child content to appear
 opaque (this is sometimes referred to as the shadow DOM in other contexts). In
 these cases TIBET defaults to a policy we call Controller, which relies not on
 DOM containment but on Controller-level containment. A custom widget holding
-a custom child widget would simply have two controllers in the responder chain
+a custom child widget would have two controllers in the responder chain
 regardless of how many interveneing HTML elements might be present.
-
-Regardless of the policy in question, when there's a UI event involved TIBET
-will always be making use of tag type methods as handlers, not random functions.
 
 ### Tags are Responders
 
-TIBET's first change to responder chain handling (other than hijacking it in the
-first place) is that handlers dispatch to tags, not to native elements. More
+TIBET's primary change to responder chain handling (other than hijacking it in
+the first place) is that handlers dispatch to tags, not to native elements. More
 accurately, handlers are specifically tag methods, not anonymous functions.
 
 In TIBET every tag, including the built-in HTML tags, has a matching type. As a
@@ -115,17 +114,17 @@ are 5 obvious places you might find a handler for our previous button click:
     html:form
     html:button
 
-These types are built in to TIBET and they provide consistent logic and API for
-interacting with the underlying native elements they wrap. One feature of these
-tag types is that they have consistent API for managing events.
+These native tag types are built in to TIBET and they provide consistent API for
+interacting with the underlying native elements they wrap. One particular aspect
+of these tag types is that they provide default event handling logic.
 
-There's also a sixth, less obvious place, to find a click handler in TIBET:
+It turns out there's a sixth, less obvious place, to find our click handler:
 
     TP.Mouse
 
 This latter type is checked due to the event type rather than the event origin.
 Since it's a mouse-initiated click event the Mouse object in TIBET is another
-potential handler for the event. Putting handlers on the Mouse gives you one
+potential handler for the event. Putting handlers on a Mouse type gives you one
 more way to avoid excessive handler registration for use cases which might
 require you to track the mouse across several elements.
 
@@ -177,10 +176,10 @@ With TIBET the default DOM capture/bubble chain is actually:
 The specific ways in which a URI is mapped to a potential responder chain is
 described in [TIBET Routing](TIBET-Routing). The essense of that discussion
 shows that a URI will typically contribute an action controller as well as a
-subdomain controller and a domain controller to the responder chain. This
+optional subdomain and domain controllers to the responder chain. This
 updated chain allows events to be managed by a common controller for the
 specific action, for the specific subdomain, or for the specific domain. The
-result is that, while the specific controller names will differ, your responder
+result is that, while specific controller names will differ, your responder
 chain typically has the following four objects added to it:
 
     ActionController -> Application -> SubdomainController -> DomainController
@@ -206,15 +205,15 @@ responder delegate.
 
 ##### Markup-Driven Responders
 
-If we just want to use the controller with respect to a small subset of markup
-we can just say so on the elements in question. In the example below the button
-will delegate responder operations to a 'HelpController' rather than to the 
-default html:button tag type:
+If we want to use a controller with respect to a small subset of markup we can
+just say so on the elements in question. In the example below the button will
+redirect responder operations to a 'HelpController' rather than to the default
+html:button tag type:
 
     <button t:respond="HelpController"/>
 
 Using the t:respond attribute we can tell TIBET's responder computation logic to
-take a different direction and route to the HelpController type when it sees
+compute a different responder and route to the HelpController type when it sees
 events arrive at, or originate with, this element.
 
 ##### Responder Delegates
@@ -244,8 +243,9 @@ Create a custom tag.
 Let's say our simple html:button isn't good enough. We want special CSS styling,
 localized content for the 'Help' text, custom event handling, etc. And we want
 to be able to reuse that functionality across multiple screens and applications.
+We want a button, but a special one.
 
-Essentially we want a button, but a special one. So we subclass html:button via:
+We can subclass html:button via:
 
     'html:button'.addSubtype('help:button');
 
@@ -262,7 +262,7 @@ class because all custom tags are easily addressable in CSS via element rules:
       background-color: orange;
     }
 
-You can create a simple onClick handler for the help:button tag using:
+You can create a reusable click handler for the help:button tag using:
 
     'help:button'.addHandler('onClick', function(signal) {
       signal.stopPropagation();
@@ -301,18 +301,16 @@ unmaintainable code...and all applications become large eventually.
 
 Handler names serve multiple purposes:
 
-- Make the code more self-documenting than a bucket of anonymous functions,
-- Provide filtering metadata such as which states the handler supports,
-- Support automated tooling both for searching and generating handlers.
+- make the code more self-documenting than a bucket of anonymous functions,
+- provide filtering metadata such as which states the handler supports,
+- support automated tooling both for searching and generating handlers.
 
 With these goals in mind the obvious question is "What is the convention?"
 
 ### Handler Naming
 
-There are essentially three keys for a signal handler name: signal name, signal
-origin, and state. These three define the axes along which handler lookup is
-done, with signal origin typically being the most specific, signal name being
-next, and finally application state being the least-specific of the filters.
+There are three keys for a signal handler name: signal name, signal origin, and
+state. These three define the axes along which handler lookup/filtering is done.
 
 Each of the filtering keys is assigned a prefix (on, Of, and In respectively) so
 the verbose form of every handler method name is:
@@ -328,23 +326,23 @@ That might be a bit hard to take in all at once so let's look at a few examples:
 
 The 'on' prefix is required for all handlers. Both the origin and state portions
 are optional but they should follow the order given when they are both present
-(Of before In).
+(Of before In). The keys themselves are always title-cased as needed.
 
 As you might imagine, depending on your signal names, origin names, and state
-names this can lead to some potentially cumbersome method names. 
+names TIBET's naming convention can lead to some long handler names. 
 
-Our flip answer is "So? Verbose, but explicit, method names aren't a bad thing
-in our mind." The longer answer is keep reading, we'll cover that shortly.
+Our flip answer is "So? Verbose, but explicit, method names are actually the 
+point in our mind." The longer answer is keep reading, they can be shorter.
 
 There's another obvious concern though. The naming convention as discussed so
 far works fine for single events, single origins, and single states, but what if
-you want to observe every event from a particular origin? Or every Click
-regardless of origin? Or Click events for multiple states?
+you want to observe every event from a particular origin? Or every click
+regardless of origin? Or click events for multiple states?
 
 ### Synthetic Handler Names
 
-Before we look at specific examples of how to deal with more advanced cases
-let's take a moment to discuss how TIBET treats an incoming signal.
+Before we look at specific examples of how to deal with more advanced handler
+mappings let's take a moment to discuss how TIBET treats an incoming signal.
 
 As we've mentioned earlier each signal has a type and an origin. In addition,
 the application has a current state. The result is that for every inbound signal
@@ -360,8 +358,7 @@ This handler name represents the most specific name possible for a handler
 suited to process our HelpButton Click event.
 
 Keeping this synthetic handler name in mind, let's look at how TIBET manages
-advanced handler naming and matching. The spoiler alert is by allowing regular
-expressions in handler names.
+advanced handler naming and matching.
 
 ### Handling Multiple Events
 
@@ -379,7 +376,7 @@ signal names for every event which has help:button as a responder.
 
 You can also filter by more restrictive names such as:
 
-    // Observe all key events, keyup, keydown, keypress.
+    // Observe all key events: keyup, keydown, keypress.
     'help:button'.addHandler('onKey*', function(s) {
         console.log('Got a key event!');
     });
@@ -427,9 +424,8 @@ filtering is always active_ you can't observe clicks from every object in the
 DOM from an object _in_ the DOM itself (other than the document object).
  
 Second, we provide true as a final parameter value to define this as a
-capturing handler. The capture flag is required in certain cases because, as
-mentioned earlier, _responder chain filtering is always active_. If the
-individual controls choose to stop propagation of their click events our
+capturing handler. The capture flag is required in these cases because
+if individual controls choose to stop propagation of their click events our
 Application-level handler would never see them if it relied on bubbling.
 
 As with signal name, you can filter using more descriptive regular expressions:
@@ -438,7 +434,7 @@ As with signal name, you can filter using more descriptive regular expressions:
         console.log('Got a click on a help-related control!');
     }, true);
 
-The key to all handler matching is to remember that a) _responder chain
+The key to handler naming/matching is to remember that a) _responder chain
 filtering is always active_ and b) on, Of, and In are special and your handler
 names must escape as needed to ensure they are parsed as you intend.
 
@@ -460,8 +456,10 @@ the 'Of', and 'In' prefixes used by TIBET.
 ### Reusing Handlers
 
 If you find that the regular expression approach isn't adequate for your needs
-you always have one other option. Just reuse the handler by assigning it
-to more than one name. Here we assign the same handler to Help and Blame states:
+you have one other option: reuse the handler by assigning it to more than one
+name.
+
+Here we assign the same handler function to clicks in the Help and Blame states:
 
     var handler = function(s) {...};
     MyApplication.addHandler('onClickInHelp', handler);
@@ -479,7 +477,7 @@ registering it under both names.
 
 As you can see, names are very important to TIBET. How things are named can
 dramatically affect whether your application works as you expect. Event names in
-particular can make a big difference on both functionality and maintainability.
+particular have a big impact on both functionality and maintainability.
 
 The Event objects created by the native environments of both client and server
 are powerful, but they lack any kind of semantic meaning with respect to
@@ -497,7 +495,7 @@ heavily is in signal name mapping.
 
 When an event is triggered from an element both the element's tag type and the
 event's signal type are queried to determine how things should proceed. One of
-these queries is: What signal name should be used?
+these queries is "What signal name should be used?"
 
 Signal name translations are provided by methods whose default behavior is to
 look in a map of event names to signal names. For each tag/signal pair it's
@@ -508,7 +506,7 @@ An example of where this kind of mapping is extremely valuable is in dealing
 with accessibility.
 
 TIBET's Activate signal is a translation of any event which can cause a control
-to activate (in particular, click and certain keyboard events). Mapping to more
+to activate (typically click and certain keyboard events). Mapping to more
 semantic events provides a lot of power for very little effort by making things
 more accessible and maintainable.
 
@@ -520,7 +518,7 @@ This is a far more accessible handler since it's not tied to how the control
 activated, just the fact that it was activated in some fashion. 
 
 Some transformations from low-level event names to higher-level semantic names
-is built-in. Activate is an example. But what about more application-level
+are built-in. Activate is an example. But what about more application-level
 events? How do we get our various controls to signal what we want semantically
 rather than Click, or MouseMove, etc?
 
@@ -554,8 +552,8 @@ through the application layers toward a responder. As important as these events
 are however, they're only one half of the equation.
 
 Some of the most interesting events are those which work their way bottom up
-from a socket, worker thread, or other source that causes one or more objects to
-undergo some form of state change that needs to be reflected elsewhere.
+from a socket, worker thread, or other source; events that cause one or more
+objects to undergo a state change that needs to be reflected elsewhere.
 
 The classic name for such objects would be models. 
 
@@ -583,14 +581,14 @@ the current application controller or the current page/screen controller (as
 well as any responder delegates they may have configured).
 
 In a simple application TIBET's automatic use of the responder chain coupled
-with automatic handler registration implies you may be able to handle all 
-meaningful change notifications directly in your controllers.
+with automatic handler registration implies you are able to handle all change
+notifications directly in your controllers if you wish.
 
 ##### Inheritance-Based Dispatch
 
-Handlers for Change events are typically dispatched using an Inheritance policy.
-This means that the inheritance hierarchy of the signal is used to compute a
-signal name that actually changes as the dispatch process unfolds.
+Change events are typically dispatched using an Inheritance policy. This means
+that the inheritance hierarchy of the signal is used to compute a signal name
+that changes as the dispatch process unfolds. An example helps to illustrate.
 
 Let's assume we update the phone number of an employee instance. The result of
 that change is an AspectChange signal specific to the 'phoneNumber' aspect. From
@@ -618,44 +616,7 @@ details on employee records. The master portion of the screen is a simple table
 of employee rows. When the user selects one of the rows we want to update the
 details to reflect data from the currently selected employee record.
 
-We can accomplish this using a TIBET URN (Uniform Resource Name)
-
-URN instances provide an easy way to mirror the common Smalltalk idiom of a
-ValueHolder, an object whose value changes over time which triggers a Change
-event when it does. This is a common pattern for master-detail and other related
-situations where the focal point for updates needs to change dynamically.
-
-We start by registering a simple URN to serve as our ValueHolder via:
-
-    var ce = URN.construct('currentEmployee');
-
-A URN's name and ID are synonymous which makes them particularly well-suited to
-serving as references to local JavaScript objects. If the URN provided already
-exists the construct() call will return the existing instance. This latter
-feature means that if you know the public name by which things are registered
-you can access them from anywhere via the URN construct() call.
-
-Any time we want to set the current employee to a different object (such as
-in out master table's onClick handler) we get a handle to that URN and use:
-
-    // Shorthand version of URI.construct() to acquire our URN.
-    var ce = TP.uc('currentEmployee');
-
-    // Update content to be the latest emp record from the master table.
-    ce.setContent(emp);
-
-URI's setContent method works just like set(), and signals ContentChange (since
-the aspect being changed is the 'content'). The result is that any handler in
-the responder chain that is watching for ContentChange with 'currentEmployee' as
-an origin will be invoked:
-
-    Application.addHandler('onContentChangeOfCurrentEmployee', function(s) {
-      // Update the detail form with data from s.getPayload().
-    });
-
-Using URN instances with well-known names you can easily connect observers
-to their data sources. This approach maintains a key level of indirection
-and isolation since no direct object references ever exist between components.
+We can accomplish this using a TIBET URN (Uniform Resource Name).
 
 ##### URN Syntax Refresher
 
@@ -674,10 +635,51 @@ In many places within TIBET we sugar this (which is a bit of a violation of the
 standard) so that using urn::currentEmployee will effectively default the NID to
 'tibet'. You'll see us use urn::\* in most documentation and source code.
 
-# More...
+### URNs as ValueHolders
 
-There's one aspect of signaling, in particular Change notification, which we
-haven't covered in this document, namely [data binding](TIBET-Data-Binding). We
-cover that in a separate document since it's a fairly complex discussion in
-itself and one that deserves individual attention.
+URN instances provide an easy way to mirror the common Smalltalk idiom of a
+ValueHolder, an object whose value changes over time which triggers a Change
+event when it does. This is a common pattern for master-detail and other related
+situations where the focal point for updates needs to change dynamically.
+
+We start by registering a simple URN to serve as our ValueHolder via:
+
+    var ce = URN.construct('currentEmployee');
+
+A URN's name and ID are synonymous which makes them particularly well-suited to
+serving as references to local JavaScript objects. If the URN provided already
+exists the construct() call will return the existing instance. This latter
+feature means that if you know the public name by which things are registered
+you can access them from anywhere via the URN construct() call.
+
+Any time we want to set the current employee to a different object (such as
+in our master table's onClick handler) we get a handle to that URN and use:
+
+    // Shorthand version of TP.URI.construct() to acquire our URN.
+    var ce = TP.uc('currentEmployee');
+
+    // Update content to be the latest emp record from the master table.
+    ce.setContent(emp);
+
+URI's setContent method works just like set(), and signals ContentChange (since
+the aspect being changed is the 'content'). The result is that any handler in
+the responder chain that is watching for ContentChange with 'currentEmployee' as
+an origin will be invoked:
+
+    Application.addHandler('onContentChangeOfCurrentEmployee', function(s) {
+      // Update the detail form with data from s.getPayload().
+    });
+
+Using URN instances with well-known names you can easily connect observers
+to their data sources. This approach maintains a key level of indirection
+and isolation since no direct object references ever exist between components.
+
+### Data Binding
+
+There's one particularly interesting aspect of Change notification which we
+haven't covered in this document, namely [Data Binding](TIBET-Data-Binding).
+
+TIBET's view of data binding is that it's sugar for change notification. If you
+want to get the most out of TIBET's binding syntax be sure you're comfortable
+with the discussion of change notification and signaling in this document.
 

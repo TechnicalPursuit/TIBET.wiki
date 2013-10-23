@@ -1,15 +1,15 @@
 TIBET applications all share a standard foundation -- the TIBET Kernel.
 
 The kernel provides a set of APIs you can count on across all supported
-environments; APIs focused on two primary goals: 
+environments, APIs focused on two primary goals: 
 
-- Normalization of different JavaScript engine/environment feature sets, and
-- Building applications which fully replace their desktop counterparts.
+- normalization of different JavaScript engine/environment feature sets, and
+- building applications which fully replace their desktop counterparts.
 
-One additional goal of the kernel is to eventually support both client and
-server-side TIBET usage. Prior to the upcoming 5.0 release TIBET has been
-a client-side technology. TIBET 5.0 introduces some reorganization to the
-kernel module to support using a TIBET kernel both in the client and server.
+An additional goal of the kernel is to support both client and server-side TIBET
+use. Prior to the 5.0 release TIBET was a client-side-only technology. The 5.0
+release reorganizes the kernel module to support using a common TIBET kernel
+subset in both the client and server.
 
 ### Kernel Modules
 
@@ -49,7 +49,8 @@ modules.
 
 The [TIBET Loader](The-TIBET-Loader), a key component of the
 MicroKernel, is responsible for loading your application's specific
-modules based on data you provide in your TIBET application manifest.
+modules based on data you provide in your TIBET application manifest and the
+current deployment packaging you've chosen.
 
 ### Kernel Framing
 
@@ -60,39 +61,40 @@ logic once per application activation, not repeatedly with every page.
 On the server the load-once strategy doesn't require anything special. In fact,
 it's assumed that server-side frameworks only load your application code once.
 
-In the client a load-once strategy is far less common. Instead each page will
-typically include references to one or more JavaScript files which have to be
-loaded and parsed with each page transition. In frameworks which support a
-"single page" application model code can be loaded once but it is often mixed
-into the same frame with the UI making it hard to manage the data (model), UI
-(view), and code (controller) resources of your application independently.
+In the client a load-once strategy is far less common. Normally each page will
+include references to one or more JavaScript files which have to be loaded and
+parsed with each page transition. In frameworks which support a "single page"
+application model code can be loaded once but it is often mixed into the same
+frame with the UI making it hard to manage the data (model), UI (view), and code
+(controller) resources of your application independently.
 
 For optimal performance TIBET leverages a unique multi-iframe design.
 
 The browser's `top` window is used as a "code frame" where TIBET's kernel and
 your application code reside. A separate "UI frame" completely covers the
 visible surface of the window. This UI frame is where your application renders
-all of its individual screens. Optional 'data frames' can also be used.
+all of its individual screens. Optional 'data frames' can be used to provide
+more control over how you manage client-side data.
 
-   +-----------------------------+
-    \                             \
+    +-----------------------------+
      \                             \
-   +--\                             \
-    \  \                             \
+      \                             \
+    +--\                             \
      \  \                             \
       \  \                             \
        \  \                             \
-        \  \   ui frame (100% x 100%)    \
-         \  +-----------------------------+
-          \                             \ 
-           \  window.top (kernel + app)  \
-            +-----------------------------+
+        \  \                             \
+         \  \   ui frame (100% x 100%)    \
+          \  +-----------------------------+
+           \                             \ 
+            \  window.top (kernel + app)  \
+             +-----------------------------+
 
 By separating your code and data from the UI frame TIBET allows you to flush the
 UI (i.e. the 'views') without loss of model data or related controller logic.
-This approach makes writing larger-scale "single page applications" much more
-manageable. You can rebuild the entire UI, or refresh model data, or reload code
-but you retain complete control over every aspect of managing each resource.
+This approach makes writing larger-scale desktop-level applications much more
+manageable. You can rebuild the entire UI, refresh your model data, or reload 
+code. You retain complete control over every aspect of managing each resource.
 
 <a id="microkernel" href="#"></a>
 # The MicroKernel (TMK)
@@ -104,18 +106,6 @@ and server-side JavaScript engines.
 In addition to smoothing out the rough edges of various JavaScript
 implementations the TMK also ensures that things like I/O, for which no
 true standard exists, can be accessed using a consistent set of APIs.
-
-Via the TMK your applications have access to low-level APIs for:
-
-- logging/stack traces,
-- raw error handling,
-- I/O and data storage,
-- runtime environment data,
-- configuration management,
-- argument/url parsing,
-- JSON & XML parsing,
-- unified event handling,
-- dynamic code loading.
 
 At the TMK level these APIs come in the form of "primitives", a set of
 functions which are collectively found on the `TP` namespace object. These
@@ -129,6 +119,18 @@ their native counterparts. This layered approach means that by porting the
 primitives we effectively port TIBET. This has allowed us to keep TIBET running
 over a ten-plus year timespan across dozens of different browser environments
 largely by porting nothing but the primitives from container to container.
+
+Via the TMK your applications have access to low-level APIs for:
+
+- logging/stack traces,
+- raw error handling,
+- I/O and data storage,
+- runtime environment data,
+- configuration management,
+- argument/url parsing,
+- JSON & XML parsing,
+- unified event handling,
+- dynamic code loading.
 
 ### TMK Components
 
@@ -304,12 +306,6 @@ include a native Window object). As such, the UI kernel adds support for
 working with CSS, UI events, and other technologies which are not useful
 or appropriate in a typical server context.
 
-Note that there's a distinction here that's important. TIBET does NOT
-use the UI kernel in cases where a Window object has been stubbed
-into place (via shims etc. in a Node.js container for example). There
-must be a visual representation of a Window for TIBET to load the UI
-kernel successfully.
-
 ### TUK Components
 
 With no particular layering, the sub-components of the TUK include:
@@ -351,10 +347,9 @@ Store&trade;](The-TIBET-Tag-Store).
 
 # But Wait...There's More!!!
 
-It might seem at this point that there could hardly be anything else you'd ever
-need to load -- but the kernel represents only about half of the TIBET codebase.
-
-What's in the other half? Namespaces of tags and helpers. TIBET's [Tag Library](The-TIBET-Tag-Library).
+We've outlined a significant base layer of functionality but the kernel
+represents only about half of the TIBET codebase. What's in the other half?
+Namespaces of tags and helpers. TIBET's [Tag Library](The-TIBET-Tag-Library).
 
 For example, TIBET includes a tag set and supporting types for processing
 XMLSchema. There are tags and types for all of XMPP. Additional tags and types
@@ -366,5 +361,5 @@ total codebase. Most come in the form of tags and their helper types.
 
 This "kernel + tags" arrangement is at the heart of how TIBET is structured.
 Every application loads the kernel, then loads whatever unique subset of tags 
-and types is appropriate to the specific needs of that application.
+and helper types is appropriate to the specific needs of that application.
 

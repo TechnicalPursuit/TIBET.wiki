@@ -1,19 +1,7 @@
 Welcome to the TIBET development wiki!
 
-We've been [making web users and developers more
-efficient](http://www.technicalpursuit.com/docs/WebUserAndDeveloperEfficiencyWithTIBET.pdf)
-since 1997. 
-
-We see architecture and authoring model as [the real keys to
-efficiency.](http://www.technicalpursuit.com/docs/WebArchitectureAndAuthoringModels.pdf)
-
-Everything we do is driven by our belief in [The Zen Of
-TIBET.](http://www.technicalpursuit.com/docs/TheZenOfTIBET.pdf) 
-
-Upcoming TIBET milestones are found in [our
-roadmap.](wiki/The-TIBET-Development-Roadmap) 
-
-For more visit <http://www.technicalpursuit.com>.
+The content of this wiki represents a forward-looking blueprint of the TIBET
+product line from the core platform to the IDE and command line tools.
 
 # The Elements Of TIBET
 
@@ -53,4 +41,21 @@ TIBET's functional elements are leveraged in four execution contexts:
 TIBET's [Tag Store&trade;](wiki/The-TIBET-Tag-Store) hosts versions of TIBET as
 well as tags and extensions available from both Team TIBET&trade; and members of
 the TIBET community. As such, it forms the hub of the TIBET ecosystem.
+
+# Additional Reading 
+
+We've been [making web users and developers more
+efficient](http://www.technicalpursuit.com/docs/WebUserAndDeveloperEfficiencyWithTIBET.pdf)
+since 1997. 
+
+We see architecture and authoring model as [the real keys to
+efficiency.](http://www.technicalpursuit.com/docs/WebArchitectureAndAuthoringModels.pdf)
+
+Everything we do is driven by our belief in [The Zen Of
+TIBET.](http://www.technicalpursuit.com/docs/TheZenOfTIBET.pdf) 
+
+Upcoming TIBET milestones are found in [our
+roadmap.](wiki/The-TIBET-Development-Roadmap) 
+
+For more visit <http://www.technicalpursuit.com>.
 

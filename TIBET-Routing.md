@@ -1,247 +1,274 @@
-Routing is the term used to define the process by which an incoming URL
-request is matched to an appropriate handler. While this process has
-existed for server-side processes for years it's relatively new to the
-client-side of the web.
-
-Before we describe how routing works in TIBET it's useful to review some
-of the existing approaches to routing. Rails and Express provide a good
-sampling of different approaches which have met with success in the
-developer community on both sides of the wire.
-
-### Routing References
+Routing maps an incoming URL request to an appropriate handler. While this
+process has existed on the server-side for years it's relatively new to the
+client-side, due largely to recent HTML5 History API adoption by browsers.
 
 The basic goals of every routing solution are simple:
 
-- Find a handler (function or method) to dispatch the request to, 
-- Map dynamic portions of URLs to parameters passed to the handler.
+- find a handler (function or method) to dispatch the request to, and
+- map dynamic portions of URLs to parameters passed to the handler.
 
-In Rails, where modern-day routing effectively originated, routes are
-patterns you place in a single file, routes.rb, used by the entire
-application. As each URL is requested an order-dependent search for a
-matching entry is done. The first matching entry wins and the URL and
-parameter data are passed to the controller#action pair for the route.
+Before we describe routing in TIBET it's useful to review some of the existing
+approaches. Rails, Backbone.js, and Express/Path.js provide examples of routing
+which have found success in the developer community on both sides of the wire.
 
-The Rails documentation on [routing](http://guides.rubyonrails.org/routing.html)
-covers the majority of URL routing use cases. This is a great document
-to absorb to get a sense of the full set of requirements for URL routing.
+### Routing References
 
-The Node.js-based Express framework approach is outlined at
-<http://expressjs.com/api.html#app.routes>. The client-side Backbone.js
-framework uses a variation on the Express approach. Other options such
-as Path.js also exist and almost universally use an API-driven approach.
+In Rails routes are URL pattern mappings you place in a single file, routes.rb,
+used by the entire application. As each URL is requested an order-dependent
+search for a matching entry is done. The first match wins and the URL and any
+dynamic parameter data are passed to the controller/action mapped to the route.
 
-In essence the typical JavaScript framework approach to routing is to
-respond to changes to the URL fragment (via onhashchange etc.) by
-finding and triggering a handler function. These handler functions are
-typically anonymous functions mapped via regular expression patterns.
+Rails routing patterns use a colon (:) prefix for dynamic portions of the URL.
+These portions are treated as existence patterns, effectively `(.+)` patterns.
+If the URL matches the pattern then the value for each colon-prefixed segment
+matched is provided as a named parameter to the action being invoked. Optional
+parameters are wrapped in parentheses and the values of each parameter can be
+further constrained via regular expression as needed.
+
+The documentation on [Rails Routing](http://guides.rubyonrails.org/routing.html)
+covers the majority of URL routing use cases. This is a great document to absorb
+to get a sense of the full set of requirements for URL routing.
+
+The client-side Backbone.js routing approach is a subset of Rails routing with a
+few minor variations. As with Rails, Backbone.js patterns use a colon prefix for
+dynamic portions of the URL. If you want to match more than one path segment you
+can use '\*' as the prefix. Optional parameters use parentheses as in Rails.
+Unlike Rails however, the routes themselves are defined in a subtype of
+Backbone.Router you create and load with your application code. Also, Backbone's
+approach doesn't currently support ordering of route patterns.
+
+Another popular JavaScript approach is the one embodied by Express (and Path.js
+on the client-side). In that approach a form of "routing API" exists where you
+register a route via function call. In Express the function call takes a RegExp
+and a callback such that URLs which match the RegExp route to the callback.
+This is a good lightweight approach but it has several maintanance issues for
+larger-scale applications.
 
 ### Routing In TIBET
 
-In TIBET we wanted to avoid the maintenance problems associated with a
-single large routing configuration file. At the same time we wanted to
-avoid explicit API calls which could be scattered throughout the code
-and which wouldn't drive any kind of naming consistency for handlers.
+In TIBET we wanted to avoid the maintenance problems associated with a single
+large routing configuration file or object. We also wanted to avoid explicit API
+calls which could be scattered throughout the code and which can add to issues
+of determinism for routes as well as handler reuse. One final consideration for
+TIBET routing is that we wanted a solution that would work on client and server.
 
-Our solution is to rely on the same patterns we've found effective for
-signal processing, namely a responder chain and a Signal with a payload
-where naming conventions are enforced by the framework itself.
+This latter requirement, working consistently on server and client, means TIBET
+tries to normalize the differences between how a URL is processed between the
+client and server while maintaining verb and header context on the client.
 
-One final consideration for TIBET routing is that we wanted a solution
-that would work with a reasonable level of consistency on both sides of
-the wire. The result of this third goal is that TIBET relies on a URL
-formats in the client that mirror server-side URLs to a large degree.
+# URL Components
 
-Since client-side routing is designed to mirror how routing on a server
-works let's start with an exploration of server-side routing in TIBET.
+A standard URL has the following basic structure:
 
-# Server-side Resource Requests (TIBET Server)
+    scheme://host[:port]/path[?params][#fragment]
 
-A standard server-side URL has the following basic structure:
+Browsers never send the fragment portion to the server, it's specifically for
+the client. As a result the URL fragment has traditionally been used to drive
+client-side functionality via onhashchange notifications etc.
 
-    scheme://host[:port][/path[?params]]
+A typical client-side TIBET url format would be:
 
-In addition to the URL the server also has access to several other
-pieces of information about the request:
+    scheme://host[:port]/path[?params][#fragment_path[?params]]
 
-- the verb (GET, POST, PUT, DELETE, PATCH, OPTIONS, HEAD, TRACE)
-- request headers, in particular "Accept" and "Accept-Language".
+Since the server portion would normally not be interesting to the client (and
+vice versa) TIBET defaults to essentially ignoring the path[?params] portion and
+focuses on the #fragment\_path[?params]] portion of the URL in the client.
 
-We consider the URL first because that's the only one of the request
-components which is end-user controllable.
+A simple transformation in which the path?params portion is replaced by 
+the #fragment\_path?parameters portion results in a consistent URL format whose
+only identifying characteristic is the leading '#' on the client-side.
+
+    scheme://host[:port]/#fragment_path[?params]
+
+Regardless of whether you're using fragment-based client URLs or the more
+recent HTML5 History-based URL approach TIBET looks at the URL components in a
+consistent fashion, using each component as described below.
 
 ### The scheme
 
-For our purposes there are two schemes of primary interest: http and
-https. A wide variety of other schemes exist and they should be
-supportable but clearly the emphasis should be on http and https.
+For our purposes there are two schemes of primary interest: http and https. A
+wide variety of other schemes exist and they are all supportable but clearly
+the emphasis is on http and https.
 
-Given that the difference between http and https revolves around
-security it's important that the scheme should be capable of supporting
-both a unique responder chain and a clearly delineated signal.
+Given that the difference between http and https revolves around security it's
+important that the scheme be considered when computing both a responder chain
+and a signal type, particularly on the server. 
 
 We never want TIBET to route a secure request to a non-secure handler.
 
 ### The host
 
-The host portion of a url provides us with an opportunity to help
-developers organize functionality around domains and subdomains. By
-using the host to inform a responder chain we achieve this goal. 
+The host portion of a url provides us with an opportunity to help developers
+organize functionality around domains and subdomains. By using the host to
+inform a responder chain we achieve this goal. 
 
-If we look at a domain of 'foo.xyzcorp.com' we can imagine that
-the subdomain is a bit more specialized but that there may well be
-common functionality which could be shared for all xyzcorp.com sites.
-This realization means a URL of:
+If we look at a domain of 'foo.xyzcorp.com' we can imagine that the subdomain
+is a bit more specialized but there may well be common functionality which
+could be shared for all xyzcorp.com sites. This realization means a URL of:
 
-     http://foo.xyzcorp.com
+    http://foo.xyzcorp.com
 
 Creates a partial responder chain (from most-specific to least-specific) of:
 
     FooXyzcorpCom -> XyzcorpCom
 
-If the application changes URLs that's a reasonable thing to support
-without requiring you to rename your controllers. One solution to this
-problem is controller delegation, a second is type aliasing. 
+It's possible that a URL might change and hence the controller name would
+need to be altered. This is simple to do in TIBET either by factoring your code
+into reusable controller delegates which are assigned to multiple domain types
+or by aliasing your type to more than one name.
 
 ### The port
 
-At present we have no plans to include port values as part of the
-routing process.
+On the surface the port isn't particularly interesting but it can provide us
+insight into whether a particular application is running in production, test, or
+development mode if there's a mapping between port number and the related mode.
+
+For example, we might assume port 80 is production (in the absence of other
+configuration settings), port 8080 is perhaps test/staging, and ports 3000
+and 5000 are development mode ports. These assumptions can easily be either
+turned off, remapped, or overridden via explicit TIBET configuration flags.
 
 ### The path
 
 The 'path' portion of a URL is the portion from the '/' immediately following
 the host[:port] segment up through any optional '?' signifying parameter data.
 
-Processing the path is the most challenging part of routing since the path
-can provide a random mix of controller, action, and implicit parameter data.
+Processing the path is the most challenging part of routing since the path can
+provide a random mix of controller, action, and implicit parameter data. The
+added complexity here for TIBET is that we want to try to normalize the URL
+based on any optional fragment portion which may be present.
 
-Most frameworks rely on pattern-based parsing/matching against the URL
-to transform the URL into meaningful chunks.
+The typical approach to path processing is to create patterns which effectively
+pull apart the URL and try to map portions of it to named parameters. The route
+pattern also provides the necessary controller/action or callback reference.
 
-Rails uses a colon-prefixed syntax to point to dynamic portions of a URL:
+Pattern-based approaches to routing have been very successful.
 
-    get :controller(/:action(/:id))
+At the same time, we've worked with Rails applications that had hundreds and
+hundreds of routing entries. That's a maintenance headache no matter how you
+slice it and it dilutes much of the value of convention over configuration.
 
-Provided this was the first/only route any url with one, two, or three
-segments would be mapped into controller, action, and id respectively.
-
-Express and most JavaScript frameworks rely on regular expressions where
-the dynamic portions are handled by syntax used to capture values from
-the match.
-
-These approaches work. But we've worked with Rails applications that had
-hundreds, literally hundreds, of routing entries. That's a maintenance
-headache no matter how you slice it and it tends to undo much of the
-value of convention over configuration. Likewise, Express and other
-regex-driven routers work great in small applications, but they don't
+Likewise, regex-driven routers work great in small applications, but they don't
 scale as well to applications with hundreds of screens and actions.
 
-TIBET approaches the problem in a slightly different fashion. Rather
-than trying to create unique route patterns and order them to get the
-desired matching behavior TIBET relies on the natural ordering of the
-components of the URL and segments in the path to define precedence.
+TIBET approaches the problem in a slightly different fashion.
 
-In TIBET every inbound URL's path is split into segments and these
-segments feed directly into the overall routing algorithm. There's no
-pattern matching process involved during path parsing other than the
-one which splits the path into segments based on standard URL syntax. As
-you'll see shortly, there's also no pattern-matching in the routing
-algorithm itself. We think it's better that way.
+In TIBET every inbound URL's path is split into segments and these segments feed
+directly into a routing process whose goal is to transform the URL request into
+an event and responder chain. There's no pattern matching process involved
+during path parsing other than the one which splits the path into segments based
+on standard URL syntax.
 
 ### The parameters
 
 Explicit parameters for a request are provided by adding ? and the desired
 key/value pairs to the URL in normal fashion.
 
-    http://foo.corp.com/help?t=foo       => Help params: {t: 'foo'}
+  http://foo.corp.com/help?t=foo       => Help params: {t: 'foo'}
 
-There may also be implicit parameters which are part of the path
-portion of the URL. We'll discuss those shortly.
+There may also be implicit parameters which are part of the path portion of the
+URL. We'll discuss how those are determined in a few moments.
 
 ### The verb
 
-TIBET uses the verb to construct a signal name. For readability reasons TIBET
-provides a set of common mappings between HTTP verbs and CRUD-oriented terms:
+TIBET uses the verb to refine the Request name. For readability reasons TIBET
+provides a set of common mappings between HTTP verbs and CRUD-oriented terms
+(based on the original QUEL language verbs):
 
-    POST        => Create
-    GET         => Retrieve (aka Read)
-    PATCH/PUT   => Update
-    DELETE      => Delete
+    POST          => Create
+    GET           => Retrieve
+    PATCH/PUT     => Update
+    DELETE        => Delete
 
 As you may know, Rails has 4 mappings for GET based on additional criteria:
 
-    GET wo/id   => List
-    GET w/id    => Show
-    GET w/new   => New
-    GET w/edit  => Edit
+    GET wo id     => List
+    GET w/ id     => Show
+    GET w /new    => New
+    GET w /edit   => Edit
 
-We'll see how TIBET handles these variations (and others) as we look at
-how the various pieces of data are used in the routing algorithm.
+In the client you might argue there's no request verb but that ignores the fact
+that the client is the request origin for all server calls. The client clearly
+must know what verb it would use for a request. We call this the "verb context".
+TIBET uses the current verb context to provide it with a verb, even for
+client-side URL changes.
 
 ### The headers
 
-Headers such as Accept and Accept-Language can provide useful data for
-the client. In particular, many REST designs rely on the Accept header
-to provide the desired mime type for the results. Common options for
-application/xml and application/json are found in Rails for example.
+Headers such as Accept and Accept-Language can provide useful data for the
+client. In particular, many REST designs rely on the Accept header to provide
+the desired mime type for the results. Common options for application/xml and
+application/json are found in Rails for example.
 
-TIBET tries to make use of header information as part of the signal name
-to help ensure that if a request needs a specific data format the
-processing of that format can be moved into a unique handler method.
+TIBET uses header information as part of the signal name to help ensure that
+if a request needs a specific data format the processing of that format can be
+moved into a unique handler method.
 
-# Client-side Resource Requests
+As with client-side "verb context" there's a "header context", the current list
+of headers which would be appropriate if the server were doing all the work.
+Using the current header context TIBET can appropriate refine the signal name.
 
-In the client routing activity is triggered via notifications that
-the browser URL has changed in some fashion. The common cases for this
-are either an onhashchange handler firing or a handler for HTML5
-popstate events. (See History.js for a raft of issues etc. etc.).
+# URL Event Taps
 
-A URL change notification is also fired from TIBET's go2() function,
-installed on link elements during tag processing as in:
+Regardless of which side of the wire you're on TIBET includes logic whose goal
+is to ensure any URL requests (aka URL changes) are captured, processed, and
+queued with the appropriate Event Hub.
+
+### Server URL Tap
+
+Server-side URL trapping is relatively simple. In the [TIBET
+Server](The-TIBET-Server) all inbound HTTP or HTTPS requests are routed through
+a single hook which represents the server-side URL Event Tap. The server-side
+Tap logic takes the inbound URL, verb, headers, etc. and creates the proper
+signal name and payload. The newly formed signal is then queued with the Hub.
+
+The specifics of how the different URL components are leveraged to arrive at a
+signal name and payload represent what we call the "routing algorithm", which
+we'll discuss shortly.
+
+### Client URL Tap
+
+Client-side routing activity is triggered by notifications that the browser URL
+has changed in some fashion. With the advent of HTML5 History the means by which
+these events are triggered can vary but TIBET's approach remains consistent.
+
+TIBET's low-level hook file process sets up observations for the various
+low-level events such as onhashchange which can potentially cause the current
+URL to be changed. Events like onbeforeunload are also part of this process
+since they represent a form of URLWillChange event we want to be aware of.
+
+A URL change notification is also fired from TIBET's go2() function which is
+often installed on elements during tag processing:
 
     <a href="TP.go2({original-href})"></a>
 
-For consistency reasons TIBET attempts to mirror the approach taken on the
-server. The primary difference is that the client-side logic focuses on the
-fragment portion of the url rather than the path portion. Processing of the
-scheme, host, and port remain the same. The client simply assumes that any
-path?parameter portion are relevant only for the server, not the client.
+The client-side URL Event Tap includes a set of APIs which provide it with the
+proper event notifications related to HTML5 History changes. These are based on
+the foundation provided by History.js. See that GitHub project for more info.
 
-If effect the client processes a url of the form:
-
-    scheme://host[:port]/path[?params][#fragment_path[?params]]
-
-As if it were:
-
-    scheme://host[:port]/#fragment_path[?params]
-
-Explicit parameters (aka payload data) are provided by adding ? behind the
-fragment specifier as if you were building a set of server-side parameters.
-
-    http://foo.xyzcorp.com/books/help?t=foo       => Help params: {t: 'foo'}
-
-Everything else about routing we've discussed is retained for the client-side.
-
-
-
+TIBET always retains its memory about which URLs were used to load your
+application's kernel and source code so TIBET is also always in a position to
+recognize when you've altered the original server path component of the URL.
 
 # Routing Algorithm
 
+The "routing algorithm", as we call it, is a simple set of rules for how we
+process the URL components, verb context, and header context, to arrive at a
+consistent signal name and signal payload. The rest of TIBET URL routing is
+handled by the Event Hub and the various policies and types which it uses.
 
+The implication here is that the routing algoritm is actually embodied in the
+URL Event Tap, not the Event Hub, and not some disconnected "router" object.
 
+### Sample URLs
 
-
-
-
-
-Let's look at some example URLs in typical Rails form for context:
+Let's look at some example URLs in typical Rails format for context:
 
     http://xyzcorp.com
     http://foo.xyzcorp.com
 
     http://foo.xyzcorp.com/books
     http://foo.xyzcorp.com/books/new
-
     http://foo.xyzcorp.com/books/17
     http://foo.xyzcorp.com/books/17/edit
 
@@ -249,25 +276,71 @@ Let's look at some example URLs in typical Rails form for context:
     http://foo.xyzcorp.com/books/17/authors/11
     http://foo.xyzcorp.com/books/17/authors/11/lname
 
-The top two URLs are domain-only urls. TIBET addresses these by using the host
-portion of the URL to help in responder-chain computation. A GET request to one
-of these URLs would result in a signal name of "Retrieve" which is run through
-the responder chain consisting of:
+The top two URLs are domain-only urls. These are known as 'root' requests in
+Rails and they normally route to a default which returns the home page.
 
-    FooXyzcorpCom -> XyzcorpCom -> Application
+The second set of four URLs represent the four variations of a GET verb which
+Rails will route by default (List, New, Show, and Edit respectively).
 
-While we'll ignore these responders in the discussion which follows for clarity,
-remember they're always part of the responder chain for a resource request.
+The last three URLs refer to a nested `authors` resource below the `books`
+resource. These URLs typically require a routing entry to process correctly.
 
-Let's take a look at the rest of the URLs, the URLs with a path component.
+##### Best Practices For Nesting
 
-Segment Routing
-...............
+Experience in the Rails community has shown that nesting resources any deeper
+than a single level as shown here is not best-practice. Rather than nesting
+deeper the preferred pattern is to move the nested resource up to the root of
+the path so you can directly access that resource from the top level controller.
+The final URL which references the lname property of author/11 would, in
+best-practice form, be: 
+
+    http://foo.xyzcorp.com/authors/11/lname
+
+So our examples here define what could be considered the minimal list of
+best-practice URLs a REST-oriented process would need to route effectively.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+In addition to the URL the server also has access to several other pieces of
+information relative to a request. In particular:
+
+- request verb (GET, POST, PUT, DELETE, PATCH, OPTIONS, HEAD, TRACE)
+- request headers (Accept, Accept-Language, etc.)
+
+
+
+
+### URL Component Naming
+
+
+Segment Routing ...............
 
 Traditional routing approaches use routing tables containing patterns which are
-used in an order-dependent search to find the first match to the URL's path.
-In large applications it's not unusual to have hundreds or even thousands of
-such routes in the application's route table.
+used in an order-dependent search to find the first match to the URL's path. In
+large applications it's not unusual to have hundreds or even thousands of such
+routes in the application's route table.
 
 With TIBET we wanted to eliminate the routing table idea since it inevitably
 becomes a source of maintenance issues. Coupling that goal with our desire to
@@ -299,8 +372,7 @@ accompanies the request. For this case we'd have an argv equivalent to:
 The Books controller would be checked for a 'onRetrieve' handler and that
 handler would be invoked with a Retrieve signal whose payload included argv.
 
-Specializing
-............
+Specializing ............
 
 Our Books controller probably isn't the best place to implement this handler
 since we can probably be a lot more efficient by querying directly from the
@@ -313,8 +385,7 @@ Note that we don't have to alter a routing table, we just implement the right
 method in the right place and TIBET automatically routes it for us even though
 _the URL didn't change_.
 
-Named Parameters
-................
+Named Parameters ................
 
 Using argv[0], argv[1], etc. instead of nice semantic names isn't particularly
 friendly. TIBET's answer to this is to let the controller tell us what it wants

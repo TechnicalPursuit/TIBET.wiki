@@ -375,7 +375,7 @@ In TIBET the combination of signal origin, signal type, and state combine to
 give the dispatcher keys into the interest map. Matching handlers are invoked
 while adhering to the lookup and dispatch policies currently in effect.
 
-Lookup Policies
+Lookup Policies<br/>
 ...............
 
 As mentioned earlier, a lookup policy determines which objects make up the
@@ -397,7 +397,7 @@ Using a dynamic "query as we go" approach means the responder chain can be
 modified on the fly by logic in the responders themselves. The Controller 
 policy leveraged by most custom tag types uses this approach.
 
-Dispatch Policies
+Dispatch Policies<br/>
 .................
 
 A dispatch policy determines how the actual firing process for a signal will
@@ -413,7 +413,7 @@ final step in the Exception policy is to throw a native JavaScript exception. Up
 until that point the error can be handled and execution could potentially
 continue. Only when an error has no viable handlers does TIBET trigger `throw`.
 
-Signal Instances
+Signal Instances<br/>
 ................
 
 For most native events the components of the Signal Processor, including the
