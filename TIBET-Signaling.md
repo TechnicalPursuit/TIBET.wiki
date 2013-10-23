@@ -7,8 +7,8 @@ the Grid take a few minutes to read that documentation before
 continuing.
 
 Two things are central to understanding TIBET's signal-based development model:
-- [responders](#responders) and
-- [handlers](#handlers).
+- [responders](#responders) (objects which own one or more handlers), and
+- [handlers](#handlers) (methods on responders which handle events).
 
 
 <a id="responders" href="#"></a>
