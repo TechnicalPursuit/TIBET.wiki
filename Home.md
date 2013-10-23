@@ -4,7 +4,8 @@ The content of this wiki represents a forward-looking blueprint of the TIBET
 product line.
 
 If you're not familiar with TIBET we recommend you read [The Zen Of
-TIBET.](http://www.technicalpursuit.com/docs/TheZenOfTIBET.pdf) 
+TIBET](http://www.technicalpursuit.com/docs/TheZenOfTIBET.pdf) for
+context.
 
 
 # The Elements Of TIBET
