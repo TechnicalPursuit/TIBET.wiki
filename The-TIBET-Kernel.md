@@ -115,14 +115,13 @@ At the TMK level these APIs come in the form of "primitives", a set of
 functions which are collectively found on the `TP` namespace object. These
 primitives follow a strict naming convention such that all primitives for
 working on a document will be of the form TP.document*, all primitives for
-working with an element are of the form TP.element*, and so on. There
-are several hundred primitives in the TMK.
+working with an element are of the form TP.element*, and so on.
 
 TIBET relies extensively on the primitives of the TMK, calling them rather than
 their native counterparts. This layered approach means that by porting the
 primitives we effectively port TIBET. This has allowed us to keep TIBET running
-over a ten-plus year timespan across dozens of different browser environments
-largely by porting nothing but the primitives from container to container.
+over a ten-plus year timespan across dozens of browser environments
+largely by porting nothing but the primitives.
 
 Via the TMK your applications have access to low-level APIs for:
 
@@ -218,9 +217,6 @@ the [TIBET Loader](The-TIBET-Loader).
 The determination of whether a feature is part of the TMK or not is based
 entirely on whether that feature is necessary for proper operation of the [TIBET
 CLI](The-TIBET-Command-Line-(CLI\)).
-
-From the previous discussion of [kernel configurations](#configurations) the TMK
-is the only kernel layer used by the CLI.
 
 That might make it sound like there's not much to the TMK, however since the CLI
 makes use of both the [TIBET Loader](The-TIBET-Loader) and the [TIBET
@@ -353,12 +349,13 @@ Store&trade;](The-TIBET-Tag-Store).
 
 We've outlined a significant base layer of functionality but the kernel
 represents only about half of the TIBET codebase. What's in the other half?
-Namespaces of tags and helpers. TIBET's [Tag Library](The-TIBET-Tag-Library).
+Namespaces of tags and helpers, aka the [Tag Library](The-TIBET-Tag-Library).
 
-For example, TIBET includes a tag set and supporting types for processing
-XMLSchema. There are tags and types for all of XMPP. Additional tags and types
-exist for XML Events and a few other XML-related feature sets. There are also
-add-on types which we feel are useful but not part of TIBET's "stdlib".
+TIBET includes a tag set and types for processing XMLSchema in the
+client. There are tags and types supporting all of XMPP client-side as
+well. Tags and types exist for XML Events and a few other XForms-related
+feature sets. Additional tags for what we refer to as XControls, TIBET's
+markup-driven widget specification, are also included.
 
 All of TIBET's tools are built using TIBET and make up another portion of the
 total codebase. Most come in the form of tags and their helper types.
