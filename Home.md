@@ -1,7 +1,7 @@
 Welcome to the TIBET development wiki!
 
 The content of this wiki represents a forward-looking blueprint of the TIBET
-product line from the core platform to the IDE and command line tools.
+product line.
 
 # The Elements Of TIBET
 
