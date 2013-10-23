@@ -7,23 +7,20 @@ The goals of the Grid are:
 - To put convention before configuration in organizing handler logic, and
 - Support workflow-driven application models through event distribution.
 
+Event handlers you can register from anywhere do, in fact, get registered from
+anywhere. In a large application you eventually end up with handlers everywhere
+and no clear sense of how the system works or where key handlers might reside.
+
 The Grid streamlines development in part by unifying the concept of routing
 with a standard event handler lookup/dispatch mechanism. Thanks to the Grid
 you rarely need to define a route or subscribe to an event of interest; add
 an event handler conforming to the naming convention and TIBET will call it.
-
-Event handlers you can register from anywhere do, in fact, get registered from
-anywhere. In a large application you eventually end up with handlers everywhere
-and no clear sense of how the system works or where key handlers might reside.
 
 A key difference between TIBET and other frameworks is that in TIBET the API
 for adding event handlers is an API for adding methods. Controller types and
 their methods are the central focus for handler execution. By enforcing this
 approach TIBET ensures your code remains organized to maximize the separation 
 of concerns for MVC layers and minimize limits on reuse.
-
-By making explicit observation impossible TIBET forces you to organize and name
-your handler code so your applications are maintainable regardless of scale.
 
 ### Grid Nodes
 
@@ -32,7 +29,7 @@ and how do we distinguish one from the other? The answer lies in XMPP, the
 technology behind Google Hangouts, HipChat, and a number of other tools.
 
 Every object in a TIBET context has a unique ID which can be expressed via URL.
-These TIBET URLs optionally include a JabberID (JID), an XMPP identifier which
+These TIBET URLs include an optional Jabber ID (JID), an XMPP identifier which
 uniquely represents that endpoint to an XMPP server. Why XMPP? Because it's an
 open, scalable, markup-driven, event bus. That makes XMPP a perfect transport
 protocol to use for signal distribution in an XML-friendly framework like TIBET.
@@ -376,7 +373,7 @@ give the dispatcher keys into the interest map. Matching handlers are invoked
 while adhering to the lookup and dispatch policies currently in effect.
 
 Lookup Policies<br/>
-...............
+.........................
 
 As mentioned earlier, a lookup policy determines which objects make up the
 responder chain for a particular event.
@@ -398,7 +395,7 @@ modified on the fly by logic in the responders themselves. The Controller
 policy leveraged by most custom tag types uses this approach.
 
 Dispatch Policies<br/>
-.................
+.........................
 
 A dispatch policy determines how the actual firing process for a signal will
 occur. Specific concerns here focus largely on signal propagation and default
@@ -414,7 +411,7 @@ until that point the error can be handled and execution could potentially
 continue. Only when an error has no viable handlers does TIBET trigger `throw`.
 
 Signal Instances<br/>
-................
+.........................
 
 For most native events the components of the Signal Processor, including the
 Dispatcher, work with low-level Event objects until the first matching
