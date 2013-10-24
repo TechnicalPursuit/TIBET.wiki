@@ -33,7 +33,7 @@ The [TIBET Client](The-TIBET-Client) relies on all three kernel
 modules.
 <br/>
 
-    TIBET CLI               TIBET Server              TIBET Client
+        TIBET CLI               TIBET Server              TIBET Client
 
                                                         + ------------- +
                                                         |   UI Kernel   |
