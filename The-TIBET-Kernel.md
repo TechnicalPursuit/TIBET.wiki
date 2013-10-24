@@ -208,8 +208,8 @@ That might make it sound like there's not much to the TMK, however since the CLI
 makes use of both the [TIBET Loader](The-TIBET-Loader) and the [TIBET
 Shell](The-TIBET-Shell) there's a lot of core functionality in the TMK layer.
 
-Functionality which isn't necessary for the CLI (and by inclusion the Loader or
-Shell) is found in the CS Kernel rather than the MicroKernel.
+Functionality which isn't necessary for the CLI is found in the CS
+Kernel rather than the MicroKernel.
 
 
 <a id="cskernel" href="#"></a>
