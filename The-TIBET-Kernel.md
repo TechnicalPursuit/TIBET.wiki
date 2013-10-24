@@ -1,14 +1,10 @@
 TIBET applications all share a standard foundation -- the TIBET Kernel.
 
-The kernel provides common APIs whose primary goals are to support:
+The kernel provides layered APIs whose primary goals are to support:
 
-- normalization of different JavaScript engine/environment feature sets, and
+- normalization of different JavaScript engine/environment feature sets,
+- a unified development model for both client and server components, and
 - building applications which fully replace their desktop counterparts.
-
-An additional goal of the kernel is to support client and server-side
-TIBET use. Prior to 5.0 TIBET was a client-side-only technology. The 5.0
-release reorganizes the kernel to provide a common TIBET subset in both
-the client and server.
 
 ### Kernel Modules
 
