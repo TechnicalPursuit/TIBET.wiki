@@ -97,18 +97,6 @@ In addition to smoothing out the rough edges of various JavaScript
 implementations the TMK also ensures that things like I/O, for which no
 true standard exists, can be accessed using a consistent set of APIs.
 
-At the TMK level these APIs come in the form of primitives, a set of
-functions which are collectively found on the `TP` namespace object. These
-primitives follow a strict naming convention such that all primitives for
-working on a document will be of the form TP.document*, all primitives for
-working with an element are of the form TP.element*, and so on.
-
-TIBET relies extensively on the primitives of the TMK, calling them rather than
-their native counterparts. This layered approach means that by porting the
-primitives we effectively port TIBET. This has allowed us to keep TIBET running
-over a ten-plus year timespan across dozens of browser environments
-largely by porting nothing but the primitives.
-
 Via the TMK your applications have access to low-level APIs for:
 
 - logging/stack traces,
@@ -120,6 +108,18 @@ Via the TMK your applications have access to low-level APIs for:
 - JSON & XML parsing,
 - unified event handling,
 - dynamic code loading.
+
+At the TMK level these APIs come in the form of primitives, a set of
+functions which are collectively found on the `TP` namespace object. These
+primitives follow a strict naming convention such that all primitives for
+working on a document will be of the form TP.document*, all primitives for
+working with an element are of the form TP.element*, and so on.
+
+TIBET relies extensively on the primitives of the TMK, calling them rather than
+their native counterparts. This layered approach means that by porting the
+primitives we effectively port TIBET. This has allowed us to keep TIBET running
+over a ten-plus year timespan across dozens of browser environments
+largely by porting nothing but the primitives.
 
 ### TMK Components
 
@@ -181,10 +181,10 @@ Bottom-up, the TMK's individual sub-components include:
     |     Loader      |   manifest format, but should be compatible with
     + --------------- +   AMD spec. See YUI.Loader, require.js, LabJS, etc.
 
-In the component descriptions above where a reference to an existing project is
-provided you can think of that project as inspiring the TMK version. A reference
-here does not imply the TMK specifically embeds that module although that does
-occasionally occur when the module is fully-compatible with TIBET.
+Where a reference to an existing project is provided you can assume
+that project inspired the TMK version. A reference here does not
+imply the TMK specifically embeds that module although that does
+occasionally occur.
 
 ### Overlays And Patches
 
