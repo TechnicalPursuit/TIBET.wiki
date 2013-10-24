@@ -118,8 +118,7 @@ working with an element are of the form TP.element*, and so on.
 TIBET relies extensively on the primitives of the TMK, calling them rather than
 their native counterparts. This layered approach means that by porting the
 primitives we effectively port TIBET. This has allowed us to keep TIBET running
-over a ten-plus year timespan across dozens of browser environments
-largely by porting nothing but the primitives.
+over a ten-plus year timespan across dozens of browser environments.
 
 ### TMK Components
 
@@ -202,11 +201,10 @@ the [TIBET Loader](The-TIBET-Loader).
 
 The determination of whether a feature is part of the TMK or not is based
 entirely on whether that feature is necessary for proper operation of the [TIBET
-CLI](The-TIBET-Command-Line-(CLI\)).
-
-That might make it sound like there's not much to the TMK, however since the CLI
-makes use of both the [TIBET Loader](The-TIBET-Loader) and the [TIBET
-Shell](The-TIBET-Shell) there's a lot of core functionality in the TMK layer.
+CLI](The-TIBET-Command-Line-(CLI\)). That might make it sound like
+there's not much to the TMK, however since the CLI makes use of both the
+[TIBET Loader](The-TIBET-Loader) and the [TIBET Shell](The-TIBET-Shell)
+there's a lot of core functionality in the TMK layer.
 
 Functionality which isn't necessary for the CLI is found in the CS
 Kernel rather than the MicroKernel.
@@ -220,24 +218,17 @@ client and server-side JavaScript containers. The primary focus of these
 extensions is the construction of large-scale applications in JavaScript.
 
 Our experience tells us JavaScript has several weaknesses with respect
-to large application development, in particular: 
+to large application development including:
 
-- Inadequate support for object-oriented programming paradigms. 
-- Inconsistent support for event-driven programming paradigms.
-- All-or-nothing model for error handling with little async support.
-- Missing types for URL and other core web concepts/constructs.
-- Missing support for higher-level abstractions and augmentation.
+- inadequate support for object-oriented programming paradigms,
+- inconsistent support for event-driven programming paradigms,
+- all-or-nothing model for error handling with little async support,
+- missing types for URL and other core web concepts/constructs,
+- missing support for higher-level abstractions and augmentation.
 
 If you'd like understand why we feel these are limitations read [The Zen
 Of TIBET](http://www.technicalpursuit.com/docs/TheZenOfTIBET.pdf) which
 provides a good overview of our design goals, beliefs, and priorities.
-
-Where the majority of functionality in the TMK is function-centric the
-majority of the functionality in the TCK is object-centric. These are
-largely organizational distinctions given that sooner or later it's all
-just functions doing the work. Still, the TMK's feature set is found in
-dozens of primitives across a narrow set of namespace objects while the
-TCK's feature set is found on dozens of highly factored Types.
 
 ### TCK Components
 
@@ -292,6 +283,14 @@ include a native Window object). As such, the UI kernel adds support for
 working with CSS, UI events, and other technologies which are not useful
 or appropriate in a typical server context.
 
+It's important to point out that the UI Kernel does NOT include widgets.
+
+In TIBET all widgets are tags. As a result, widgets in TIBET are found
+in the [TIBET Tag Library](The-TIBET-Tag-Library). If you're interested
+in learning more about widget and tag functionality in TIBET review the
+tag library documentation and the discussion of the [Tag
+Store&trade;](The-TIBET-Tag-Store).
+
 ### TUK Components
 
 With no particular layering, the sub-components of the TUK include:
@@ -318,35 +317,15 @@ With no particular layering, the sub-components of the TUK include:
 
 Note that XSLT support is potentially a CS Kernel component and it will
 likely migrate to the CS Kernel once a stable XSLT module is available
-for Node.js. In the interim it resides in the UI kernel.
-
-### Where Are The Widgets?
-
-It's important to point out that the UI Kernel does NOT include widgets.
-
-In TIBET all widgets are tags. As a result, widgets in TIBET are found
-in the [TIBET Tag Library](The-TIBET-Tag-Library). If you're interested
-in learning more about widgets and tag functionality review the tag
-library documentation and the discussion of the [Tag
-Store&trade;](The-TIBET-Tag-Store).
+for Node.js. In the interim XSLT support resides in the UI kernel.
 
 
 # But Wait...There's More!!!
 
-We've outlined a significant base layer of functionality but the kernel
-represents only about half of the TIBET codebase. What's in the other half?
+The kernel represents half of the TIBET codebase. What's in the other half?
 Namespaces of tags and helpers, aka the [Tag Library](The-TIBET-Tag-Library).
 
-TIBET includes a tag set and types for processing XMLSchema in the
-client. There are tags and types supporting all of XMPP client-side as
-well. Tags and types exist for XML Events and a few other XForms-related
-feature sets. Additional tags for what we refer to as XControls, TIBET's
-markup-driven widget specification, are also included.
-
-All of TIBET's tools are built using TIBET and make up another portion of the
-total codebase. Most come in the form of tags and their helper types.
-
-This kernel+tags arrangement is at the heart of how TIBET is structured.
+This kernel+tags approach is at the heart of how TIBET is structured.
 Every application loads the kernel, then loads whatever unique subset of tags 
 and helper types is appropriate to the specific needs of that application.
 
