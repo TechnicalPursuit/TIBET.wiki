@@ -31,7 +31,8 @@ The [TIBET Server](The-TIBET-Server) kernel leverages the MicroKernel
 and CS Kernel modules.<br/>
 The [TIBET Client](The-TIBET-Client) relies on all three kernel
 modules.
-
+<br/>
+<br/>
         TIBET CLI               TIBET Server              TIBET Client
 
                                                         + ------------- +
@@ -47,9 +48,9 @@ modules.
     + ------------- +         + ------------- +         + ------------- +
 
 The [TIBET Loader](The-TIBET-Loader), a key component of the
-MicroKernel, is responsible for loading your application's specific
-modules based on data you provide in your TIBET application manifest and the
-current deployment packaging you've chosen.
+MicroKernel, is responsible for loading the right kernel modules as well
+as your application extensions based on data in your TIBET manifest
+file.
 
 ### Kernel Framing
 
