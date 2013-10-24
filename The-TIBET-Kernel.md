@@ -58,23 +58,13 @@ One of the differences between TIBET and many other JavaScript frameworks is
 that TIBET is designed to load and stay resident, loading your application
 logic once per application activation, not repeatedly with every page. 
 
-On the server the load-once strategy doesn't require anything special. In fact,
-it's assumed that server-side frameworks only load your application code once.
-
-In the client a load-once strategy is far less common. Normally each page will
-include references to one or more JavaScript files which have to be loaded and
-parsed with each page transition. In frameworks which support a single page
-application model code can be loaded once but it is often mixed into the same
-frame with the UI making it hard to manage the data (model), UI (view), and code
-(controller) resources of your application independently.
-
-For optimal performance TIBET leverages a unique multi-iframe design.
+For optimal single-page performance TIBET employes a unique multi-iframe design.
 
 The browser's `top` window is used as a code frame where TIBET's kernel and
 your application code reside. A separate UI frame completely covers the
 visible surface of the window. This UI frame is where your application renders
-all of its individual screens. Optional 'data frames' can be used to provide
-more control over how you manage client-side data.
+all of its individual screens. Optional data frames can be used to provide
+control over client-side data management.
 
     +-----------------------------+
      \                             \
@@ -90,12 +80,11 @@ more control over how you manage client-side data.
             \  window.top (kernel + app)  \
              +-----------------------------+
 
-By separating your code and data from the UI frame TIBET allows you to flush the
-UI (the view) without loss of model data or related controller logic.
-This approach makes writing larger-scale desktop-level applications much
-more manageable. You can rebuild the entire UI, refresh your model data,
-or reload code. You retain complete control over every aspect of
-managing each resource.
+By using separate iframes for code, data, and UI TIBET's design mirrors
+the separation of concerns found in MVC (Model-View-Controller) designs.
+This approach allows you to flush the UI (the view) without loss of
+model data or related controller logic. It also makes writing
+larger-scale desktop-level applications much more manageable.
 
 <a id="microkernel" href="#"></a>
 # The MicroKernel (TMK)
