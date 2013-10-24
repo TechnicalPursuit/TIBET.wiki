@@ -213,7 +213,7 @@ The matching logic used by the zero-interest filter is based purely on signal
 name, origin, and state which are sufficient to filter handlers by name.
 See [TIBET Signaling](TIBET-Signaling) for more on handler naming/matching.
 
-### The Signal Processor (SP)
+# The Signal Processor (SP)
 
 The final component in each Event Hub is the Signal Processor (SP). The
 SP is responsible for matching events with handlers and invoking any
@@ -249,7 +249,7 @@ event interests, policies, and states are resources which the Dispatcher
 relies upon to help it do intelligent matching and handler invocation.
 
 <a id="interests" href="#"></a>
-##### Event Interests
+### Event Interests
 
 Historically TIBET Signal observation was explicit via observe() and ignore()
 methods available on every object. As of TIBET 5.0 explicit observation is
@@ -258,22 +258,19 @@ observation patterns have proven to inevitably become hard to maintain.
 
 Observe is implicit and happens any time you define a method whose name
 matches TIBET's handler convention. For example, to respond to a Click event
-simply implement an onClick method in the target's responder chain (more on
-this shortly). TIBET will handle the rest.
+you simply implement an onClick method in the target's responder chain (more on
+this shortly).
 
 Ignore is implicit and happens any time you remove a method whose name
 matches TIBET's handler naming convention OR the combination of application and
 handler state indicates it should be ignored for this invocation cycle.
 
-Reflection provides the means to view either the entire set of interests or any
-subset of interests which might be relevant. The resulting "interest map"
-may be cached for performance in either centralized or distributed form.
-Different components such as the Tap and Dispatcher may cache different slices
-of the interest map to optimize their performance. These caches are cleared any
-time `addHandler` or `removeHandler` are invoked.
+Reflection provides the means to view either the entire set of interests
+or any subset of interests which might be relevant. The `addHandler` and
+`removeHandler` methods effectively maintain TIBET's event interest map.
 
 <a id="policies" href="#"></a>
-##### Event Policies
+### Event Policies
 
 TIBET signaling isn't specific to UI events, and hence, isn't limited to a 
 DOM-centric approach. TIBET signaling also doesn't require inheritance from a
@@ -292,11 +289,13 @@ our MyCoolSignal will find its way to the Event Dispatcher.
 The question is, which handlers should be invoked for a specific fire() call?
 The answer lies in how the particular signal's responder chain is computed.
 
+##### Responder Chains
+
 A responder chain is a list of objects which are appropriate observers for a
-particular signal. To use a familiar example from the DOM, the responder chain
-for a mouse click is effectively the containment hierarchy for the target
-element. So a button contained in a form, contained in a div, contained in the
-body would have a responder chain of button -> form -> div -> body -> document.
+signal. To use a familiar example from the DOM, the responder chain for
+a mouse click is the containment hierarchy for the target element. So a
+button contained in a form, contained in a div, contained in the body
+would have a responder chain of button -> form -> div -> body -> document.
 
 Responder-chain construction in TIBET is policy-driven, where policy is our
 concrete term for Strategy pattern use. Policies are applied by looking at the
@@ -313,7 +312,7 @@ There are a number of common policies in TIBET signaling:
   widget, page (aka url), and application controller instances.
 - Inheritance - Uses the inheritance chain, not containment chain for response.
   Often used when signaling outside of the DOM. For example, a LastNameChange
-  event would typically use inheritance firing so that, if no handlers are
+  event would typically use inheritance dispatch so that, if no handlers are
   found, lookup would continue through ValueChange, StateChange and so on.
 - Exception - Use inheritance, but with error-handling-specific propagation
   logic. For example, a FileReadException isa FileIOException isa IOException
@@ -321,19 +320,21 @@ There are a number of common policies in TIBET signaling:
   Just as in Java, Ruby, et. al. the most-specialized subtype handler is invoked
   to handle exceptions.
 
-The Exception example above blurs a distinction that's important to be aware of.
+##### Responder vs. Dispatch Policies
 
-In TIBET there are really two distinct types of event policies: lookup policies
-and firing policies. Lookup policies are concerned with responder-chain
-computation. Firing policies are concerned with propagation and default
-processing once a responder has been found. More on that in just a moment.
+The Exception policy above blurs a distinction that's important to be aware of.
+
+In TIBET there are two distinct types of event policies: responder and dispatch.
+Responder policies are concerned with responder-chain computation.
+Dispatch policies are concerned with propagation and default processing
+once a responder has been found. More on that in just a moment.
 
 <a id="states" href="#"></a>
-##### Event States
+### Event States
 
-As mentioned in [Event Policies](#policies), handler lookup is driven by a
-combination of origin, event type, and lookup policy. Final invocation however,
-is gated by firing policies as well as application and handler state.
+As mentioned in [Event Policies](#policies), handler lookup is driven by
+origin, event type, and responder policy. Final invocation however, is
+gated by dispatch policies as well as application state.
 
 A common problem in large applications is that certain handlers should only be
 active when the application is in a particular state. For example, when the Help
@@ -343,56 +344,55 @@ not activate the control.
 
 TIBET provides a shared state management subsystem which any object can use to
 help define what the current application or component state is. This state
-information can also be used to define when certain handlers are active. Each
-handler can be associated with one or more states and it will only be invoked
-when the states match.
+information is used to filter handlers by state. Each handler can be
+associated with one or more states and will only be invoked when the
+states match.
 
 By providing a state-driven means of gating handler invocation TIBET keeps you
 from clouding event handler logic with state-checking logic, a practice which
 can lead to very difficult-to-maintain code.
 
-##### Event Dispatcher
+### Event Dispatcher
 
-The component making use of the interests, policies, and states to actually
-process events is the The Event Dispatcher. It's the real "signal processor".
+The component making use of interests, policies, and states to actually
+process events is the Event Dispatcher. It's the true signal processor.
 
-Handler naming conventions play a central role in this process since they
-determine the content of the interest map.
+Handler naming conventions play a central role in the Dispatcher's
+process since they determine the content of the interest map, the hash
+of handlers which are available along with useful handler metadata.
 
 In TIBET the combination of signal origin, signal type, and state combine to
 give the dispatcher keys into the interest map. Matching handlers are invoked
-while adhering to the lookup and dispatch policies currently in effect.
+while adhering to the responder and dispatch policies currently in effect.
 
-Lookup Policies<br/>
-.........................
+##### Responder Policies
 
-As mentioned earlier, a lookup policy determines which objects make up the
+As mentioned earlier, a responder policy computes which objects make up the
 responder chain for a particular event.
 
-The two most common lookup policies for UI events are DOM and Controller. These
-use DOM containment and "controller hierarchy" respectively to determine the set
-of objects whose handlers can potentially be invoked for an event. When you use
-widgets as opposed to raw markup the widget controller hierarchy is a much more
-relevant and efficient responder chain than the raw DOM chain. As a result the
-default lookup policy for UI events for custom tags is Controller, not DOM.
+The two most common responder policies for UI events are DOM and
+Controller. These use DOM containment and "controller hierarchy"
+respectively to determine the set of objects whose handlers can
+potentially be invoked for an event.
 
-One aspect of the responder chain process that might not be apparent is that 
-in many cases it leverages a high-level form of late-binding. Depending on the
-lookup policy as each responder is found and activated it may be queried for the
-"next responder". In effect, the policy only locates the "first responder".
+When you use widgets as opposed to raw markup the controller hierarchy
+is a more relevant and efficient responder chain than the DOM chain. As
+a result the default responder policy for UI events for widgets is
+Controller, not DOM.
 
-Using a dynamic "query as we go" approach means the responder chain can be
-modified on the fly by logic in the responders themselves. The Controller 
-policy leveraged by most custom tag types uses this approach.
+In many cases responder policies leverage a high-level form of
+late-binding. Depending on the responder policy as each responder is
+found and activated it may be queried for the "next responder". In
+effect, the policy only locates the "first responder". From that point
+forward the responders are part of the process themselves.
 
-Dispatch Policies<br/>
-.........................
+##### Dispatch Policies
 
-A dispatch policy determines how the actual firing process for a signal will
+A dispatch policy determines how the actual dispatch process for a signal will
 occur. Specific concerns here focus largely on signal propagation and default
 processing. The dispatch policy can also impact pre and post-processing hooks.
 
-An example of a unique dispatch policy is TIBET's Exception firing policy.
+An example of a unique dispatch policy is TIBET's Exception dispatch policy.
 
 The Exception dispatch policy will stop traversing the potential responder chain
 as soon as any handler is invoked i.e as soon as the signal/exception is
@@ -401,8 +401,7 @@ final step in the Exception policy is to throw a native JavaScript exception. Up
 until that point the error can be handled and execution could potentially
 continue. Only when an error has no viable handlers does TIBET trigger `throw`.
 
-Signal Instances<br/>
-.........................
+##### Signal Instances
 
 For most native events the components of the Signal Processor, including the
 Dispatcher, work with low-level Event objects until the first matching
@@ -411,9 +410,10 @@ wrapped in a Signal instance of the appropriate type and the Signal instance is
 passed to the handler. This lazy approach minimizes signal-related object
 creation. Signal types further optimize by often using singleton instances.
 
-Once a Signal instance has been created the firing process leverages methods on
-that instance. As a result a lot of type-specific customization is possible,
-including being able to define before and after hooks for specific types.
+Once a Signal instance has been created the dispatch process leverages
+methods on that instance. As a result a lot of type-specific
+customization is possible, including being able to define before and
+after hooks for specific types.
 
 # More...
 
