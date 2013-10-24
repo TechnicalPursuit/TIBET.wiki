@@ -26,7 +26,7 @@ separation of concerns for MVC layers and minimize limits on reuse.
 
 ### Event Distribution
 
-We call it "the Grid" but a grid of what? What are the individual nodes
+We call it The Grid but a grid of what? What are the individual nodes
 and how do we distinguish one from the other? The answer lies in XMPP, the
 technology behind Google Hangouts, HipChat, and a number of other tools.
 
@@ -371,7 +371,7 @@ As mentioned earlier, a responder policy computes which objects make up the
 responder chain for a particular event.
 
 The two most common responder policies for UI events are DOM and
-Controller. These use DOM containment and "controller hierarchy"
+Controller. These use DOM containment and controller hierarchy
 respectively to determine the set of objects whose handlers can
 potentially be invoked for an event.
 
@@ -382,8 +382,8 @@ Controller, not DOM.
 
 In many cases responder policies leverage a high-level form of
 late-binding. Depending on the responder policy as each responder is
-found and activated it may be queried for the "next responder". In
-effect, the policy only locates the "first responder". From that point
+found and activated it may be queried for the next responder. In
+effect, the policy only locates the first responder. From that point
 forward the responders are part of the process themselves.
 
 ##### Dispatch Policies
@@ -396,7 +396,7 @@ An example of a unique dispatch policy is TIBET's Exception dispatch policy.
 
 The Exception dispatch policy will stop traversing the potential responder chain
 as soon as any handler is invoked i.e as soon as the signal/exception is
-"handled". If no handler is found which fully handles the exception then the
+handled. If no handler is found which fully handles the exception then the
 final step in the Exception policy is to throw a native JavaScript exception. Up
 until that point the error can be handled and execution could potentially
 continue. Only when an error has no viable handlers does TIBET trigger `throw`.
@@ -418,7 +418,7 @@ after hooks for specific types.
 # More...
 
 There's a lot more to signaling in TIBET but at this point we've covered the key
-components and design of the Grid itself. Each "node" in the Grid is a
+components and design of the Grid itself. Each node in the Grid is a
 potentially unique XMPP endpoint containing an Event Tap and an Event Hub. Those
 two components provide the infrastructure necessary to meet the primary goals of
 the Grid.
