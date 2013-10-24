@@ -55,7 +55,7 @@ file.
 ### Kernel Framing
 
 One of the differences between TIBET and many other JavaScript frameworks is
-that TIBET is designed to "load and stay resident", loading your application
+that TIBET is designed to load and stay resident, loading your application
 logic once per application activation, not repeatedly with every page. 
 
 On the server the load-once strategy doesn't require anything special. In fact,
@@ -63,15 +63,15 @@ it's assumed that server-side frameworks only load your application code once.
 
 In the client a load-once strategy is far less common. Normally each page will
 include references to one or more JavaScript files which have to be loaded and
-parsed with each page transition. In frameworks which support a "single page"
+parsed with each page transition. In frameworks which support a single page
 application model code can be loaded once but it is often mixed into the same
 frame with the UI making it hard to manage the data (model), UI (view), and code
 (controller) resources of your application independently.
 
 For optimal performance TIBET leverages a unique multi-iframe design.
 
-The browser's `top` window is used as a "code frame" where TIBET's kernel and
-your application code reside. A separate "UI frame" completely covers the
+The browser's `top` window is used as a code frame where TIBET's kernel and
+your application code reside. A separate UI frame completely covers the
 visible surface of the window. This UI frame is where your application renders
 all of its individual screens. Optional 'data frames' can be used to provide
 more control over how you manage client-side data.
@@ -108,7 +108,7 @@ In addition to smoothing out the rough edges of various JavaScript
 implementations the TMK also ensures that things like I/O, for which no
 true standard exists, can be accessed using a consistent set of APIs.
 
-At the TMK level these APIs come in the form of "primitives", a set of
+At the TMK level these APIs come in the form of primitives, a set of
 functions which are collectively found on the `TP` namespace object. These
 primitives follow a strict naming convention such that all primitives for
 working on a document will be of the form TP.document*, all primitives for
@@ -152,7 +152,7 @@ Bottom-up, the TMK's individual sub-components include:
     |    Primitives   |   machine layer of TIBET. See modernizr et. al.
     + --------------- +   specifically with respect to non-UI patches.
 
-    + --------------- +   API extensions to the "Big 8" JavaScript
+    + --------------- +   API extensions to the Big 8 JavaScript
     |     CoreAPI     |   types, particularly Array, Number, and String.
     + --------------- +   See underscore.js, prototype.js, et. al.
 
@@ -205,7 +205,7 @@ This is useful when a bootstrap-level function can be replaced by a more
 powerful one as more kernel functionality becomes available. 
 
 Our desire to support overlays, both within the kernel and as a means by which
-you can "patch" both TIBET and your applications, has implications for how we
+you can patch both TIBET and your applications, has implications for how we
 structure our code files. You can read more about that in the documentation on
 the [TIBET Loader](The-TIBET-Loader).
 
@@ -357,7 +357,7 @@ markup-driven widget specification, are also included.
 All of TIBET's tools are built using TIBET and make up another portion of the
 total codebase. Most come in the form of tags and their helper types.
 
-This "kernel + tags" arrangement is at the heart of how TIBET is structured.
+This kernel+tags arrangement is at the heart of how TIBET is structured.
 Every application loads the kernel, then loads whatever unique subset of tags 
 and helper types is appropriate to the specific needs of that application.
 
