@@ -118,10 +118,7 @@ which an interest has been expressed is automatically tracked by the Tap and
 processed. No explicit registration of low-level handlers is necessary.
 
 Note that, by making the hook file optional, TIBET lets you integrate your
-application with TIBET on a per-page basis. This means you can TIBET-enable
-subsets of your applications. If you have pre-existing applications you can
-transition them to TIBET one page at a time provided you update your index.html
-to load the initial TIBET framing and kernel components.
+application with TIBET on a per-page basis.
 
 ##### UI Device Primitives/Types
 
@@ -162,14 +159,9 @@ In architectural terms the Event Hub provides a boundary layer which isolates
 the interactors and entities in your application from the container in which
 they are operating.
 
-By unifying how events are managed the Hub is a key player in making TIBET more
-maintainable and flexible. Moving a component from client to server or vice
-versa is far easier when it's all just event handling, regardless of where code
-might be executing.
-
 ### Hub Components
 
-Each Event Hub is composed of a kind of "pipeline" of components:
+Each Event Hub is composed of a simple pipeline of components:
 
     + --------------- +   Input queue for events coming from the Tap. Each
     |  Event Streams  |   Hub has one input stream but can expose multiple
@@ -184,7 +176,7 @@ Each Event Hub is composed of a kind of "pipeline" of components:
     + --------------- +   number of cooperating elements throughout TIBET.
 
 Events flow into the Event Streams, are filtered, and ultimately read by the
-SignalProcessor which handles matching and dispatching to apprpriate handlers.
+SignalProcessor which handles matching and dispatching to appropriate handlers.
 
 ### Event Streams
 
@@ -196,46 +188,42 @@ While there's only one true input stream per Hub there are a conceptually
 unlimited number of virtual event streams emerging from the Event Filter
 subsystem. For example, you can think of all mouse events as forming a
 MouseEvent input stream, or all keyboard events as forming a KeyboardEvent input
-stream. These virtual event streams are really just the result set you'd see if
-you applied an EventFilter to the input stream that filtered by type.
+stream. These virtual event streams are the output of event filters.
 
 ### Event Filters
 
 Hub event filters serve a key purpose in TIBET, namely that of determining
 which events make it out of the Event Stream and into the Signal Processor (SP).
 
-An EventFilter is, in essence, just a smart iterator, one that knows how to skip
-objects in the stream it isn't interested in. Reading from the iterator makes it
-appear that there are multiple streams, but there's no underlying overhead used
-creating, copying, or moving objects between arrays. There's only one array.
+An EventFilter is a smart iterator, one that knows how to skip objects
+in the stream it isn't interested in. While there's only one primary
+filter you can apply multiple filters to the input stream. When working
+with multiple filters it may appear that there are multiple streams, but
+there's no underlying overhead used creating, copying, or moving objects
+between arrays. There's only one array, the initial event queue.
 
 ##### Zero-interest Filtering
 
-A key pre-filter in the filtering pipeline is the zero-interest filter whose
-purpose is to boost performance by skipping events for which no event handler
-registrations exist. If a mouse clicks in the browser but nobody's listening,
-well, it might as well have never happened :).
+A key pre-filter in the filtering pipeline is the zero-interest filter. This
+filter boosts performance by skipping events for which no handler
+registrations exist. If a mouse clicks in the browser but nobody's
+listening it never happened :).
 
 The matching logic used by the zero-interest filter is based purely on signal
-name, origin, and state which are sufficient to filter handlers by name. 
-
-If potential handlers are found during the zero-interest filter's search they're
-cached to minimize redundant filtering overhead and the event is passed to the
-Signal Processor. 
-
-Note that passing an event to the Signal Processor still does not guarantee that
-it will become a Signal instance which will fire. Making that determination is
-a function of the Signal Processor itself.
+name, origin, and state which are sufficient to filter handlers by name.
+See [TIBET Signaling](TIBET-Signaling) for more on handler naming/matching.
 
 ### The Signal Processor (SP)
 
-The final component in each Event Hub is the Signal Processor (SP). The SP
-is responsible for matching events with handlers and invoking any matched
-handlers that are appropriate. It performs this task any time it is notified
-that events have been queued with the Event Hub.
+The final component in each Event Hub is the Signal Processor (SP). The
+SP is responsible for matching events with handlers and invoking any
+handlers that are appropriate. It performs this task any time it is
+notified events have been queued. 
 
 Events are matched with handlers using a combination of data sources and
 components: 
+
+    Data Sources:
 
     + --------------- +   Metadata about available handlers in the system.
     | Event Interests |   Unlike other frameworks, TIBET interests are managed
@@ -249,13 +237,16 @@ components:
     |   Event States  |   are active (hence invocable) only when they match
     + --------------- +   the current application state or are stateless.
 
+
+    Components:
+
     + --------------- +   Performs handler lookup and dispatch using methods
     |   Dispatcher    |   on the specific event/Signal type and its related
     + --------------- +   policy object(s).
 
-In some ways only the Dispatcher is an active player in the SignalProcessor. The
-interests, policies, and states are resources which the Dispatcher relies upon
-to help it do intelligent matching and invocation of signal handlers.
+In some sense the Dispatcher is the only active component in the SP. The
+event interests, policies, and states are resources which the Dispatcher
+relies upon to help it do intelligent matching and handler invocation.
 
 <a id="interests" href="#"></a>
 ##### Event Interests
