@@ -1,11 +1,13 @@
 The TIBET Grid (Grid) is a powerful event-centric layer of functionality
 woven into every layer of the [TIBET Kernel](The-TIBET-Kernel).
 
-The goals of the Grid are:
+The goals of the Grid are to:
 
-- To focus your application development around event handling, 
-- To put convention before configuration in organizing handler logic, and
-- Support workflow-driven application models through event distribution.
+- focus your application development around event handling, 
+- put convention before configuration in organizing handler logic, and
+- support workflow-driven applications by leveraging distributed events.
+
+### Convention-Driven Event Handling
 
 Event handlers you can register from anywhere do, in fact, get registered from
 anywhere. In a large application you eventually end up with handlers everywhere
@@ -17,35 +19,31 @@ you rarely need to define a route or subscribe to an event of interest; add
 an event handler conforming to the naming convention and TIBET will call it.
 
 A key difference between TIBET and other frameworks is that in TIBET the API
-for adding event handlers is an API for adding methods. Controller types and
-their methods are the central focus for handler execution. By enforcing this
-approach TIBET ensures your code remains organized to maximize the separation 
-of concerns for MVC layers and minimize limits on reuse.
+for adding event handlers adds methods. Controller types and their
+methods are the central focus for handler execution. By enforcing this
+approach TIBET ensures your code remains organized to maximize the
+separation of concerns for MVC layers and minimize limits on reuse.
 
-### Grid Nodes
+### Event Distribution
 
 We call it "the Grid" but a grid of what? What are the individual nodes
 and how do we distinguish one from the other? The answer lies in XMPP, the
 technology behind Google Hangouts, HipChat, and a number of other tools.
 
-Every object in a TIBET context has a unique ID which can be expressed via URL.
-These TIBET URLs include an optional Jabber ID (JID), an XMPP identifier which
-uniquely represents that endpoint to an XMPP server. Why XMPP? Because it's an
-open, scalable, markup-driven, event bus. That makes XMPP a perfect transport
-protocol to use for signal distribution in an XML-friendly framework like TIBET.
+Every object in a TIBET context has a unique ID expressed via URL. These
+TIBET URLs include an optional Jabber ID (JID), an XMPP identifier which
+uniquely represents that endpoint. Why XMPP? Because it's an open,
+scalable, markup-driven, event bus. That makes XMPP a perfect transport
+protocol to use for signal distribution in an XML-friendly framework
+like TIBET.
 
 If you're running a server other than the TIBET server you can leverage a
-separate XMPP server such as ejabberd to provide your XMPP services. If you're
-using a TIBET server and simply want to route signals between clients you can
-avoid running a separate XMPP server. The TIBET server is not a full XMPP
+separate XMPP server such as ejabberd. The TIBET server is not a full XMPP
 server but it is smart enough to route events between JID-identified clients.
 
-You don't need to consider JIDs or XMPP if your application has no need to
-route events across node boundaries. Your TIBET clients will work just fine.
-But if you want to enable workflow between end users, say an employee and a
-manager, or an employee and an HR rep, interal travel agent, or other party,
-you can use TIBET's Grid to trigger those workflows across one or more client
-devices without plugins of any kind using a single, consistent event API.
+All this distributed event support is optional. You don't need use it
+unless you specifically want to support cross-client workflows. Still,
+when you're ready to add workflow TIBET is ready to support you.
 
 ### Grid Components
 
@@ -62,9 +60,10 @@ Each TIBET Client or TIBET Server endpoint in the Grid has two key components:
 # The Event Tap
 
 The Event Tap is a container-specific layer of logic designed to hook TIBET
-into each container's event ecosystem. The goal of the Tap is to ensure
-any native container operation which triggers events of interest transmits those
-events to the container's Event Hub _without requiring explicit registration_.
+into each container's event ecosystem. The Tap ensures any native
+container operation which triggers events of interest transmits those
+events to the container's Event Hub _without requiring explicit
+registration_.
 
 Since TIBET can run on both client and server there are two versions of the Tap,
 a Client Tap and a Server Tap. 
@@ -75,12 +74,13 @@ The Client Tap is specific to web browsers. Events of interest in a client
 context relate primarily to the UI DOM, but may also include server push events,
 hash change events, web worker notifications, and other event notifications.
 
-The goal of the client-side Tap is to avoid cluttering pages or script files
-with random event registration boilerplate. To accomplish this the Tap hooks
-into the event chain for each Window object in your application, at least, those
-you signify should be part of your event grid.
+The goal of the client-side Tap is to avoid cluttering pages or scripts
+with event registration boilerplate. To accomplish this the Tap hooks
+into the event chain for each Window object you choose to integrate.
 
-The client-side Tap is split between a hook file and device-specific types.
+To support TIBET's multi-iframe architecture, the client-side Tap is
+split between a hook file you include in your UI frame content and
+device-specific types which are loaded in the code frame.
 
     + --------------- +   An optional script loaded in TIBET-enabled pages.
     |    Hook File    |   Hooks all events at the document level and forwards
