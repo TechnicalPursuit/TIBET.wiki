@@ -229,7 +229,7 @@ Any object which implements the ResponderAPI (addResponder, removeResponder) can
 have one or more delegates which give it additional functionality without
 impacting direct inheritance.
 
-##### State-specific Responders
+### State-specific Responders
 
 The responder delegate approach can be used to support state-specific
 responders.
@@ -284,8 +284,7 @@ We can create a reusable click handler for our help:button tag using:
 
 Thanks to responder-chain filtering TIBET will never trigger our handler for
 clicks on other elements. More to the point, TIBET doesn't need us to register
-our handler. It'll be found automatically since any events on our element are
-automatically routed to the tag type.
+our handler. Any events on our element are automatically routed to the tag type.
 
 If you put a dozen help:button tags in your page none of them need individual
 IDs and yet every one of them will trigger the proper handler. TIBET
@@ -297,7 +296,7 @@ This process of creating a new tag subtype can be done to any level or degree.
 Create a subtype of help:button with unique style or content and the inherited
 handler will still be invoked just as you'd imagine. Override it and you'll see
 the variation specific to your subtype execute. It 'just works' thanks to
-TIBET's full-featured OO layer. 
+TIBET's OO layer. 
 
 Best of all you now have a modular package you can share across applications or
 with others via the [TIBET Tag Store&trade;](The-TIBET-Tag-Store). If you bundle
@@ -319,10 +318,12 @@ Here are the key points to keep in mind relative to responders:
 <a id="handlers" href="#"></a>
 # Handlers
 
+Handlers are functions which respond to events in the form of a Signal instance.
+ 
 As we've been showing, TIBET 5.0 uses naming conventions rather than explicit
 observe and ignore methods. This change has been adopted because experience
 shows that for large applications ad-hoc registration ultimately leads to
-unmaintainable code...and all applications become large eventually.
+unmaintainable code...and all interesting applications become large eventually.
 
 Handler names serve multiple purposes:
 
@@ -330,19 +331,24 @@ Handler names serve multiple purposes:
 - provide filtering metadata such as which states the handler supports,
 - support automated tooling both for searching and generating handlers.
 
-With these goals in mind the obvious question is "What is the convention?"
+With these goals in mind the obvious question is "What is the naming
+convention?"
 
 ### Handler Naming
 
-There are three keys for a signal handler name: signal name, signal origin, and
-state. These three define the axes along which handler lookup/filtering is done.
+There are three keys for any signal handler name:
+- signal name,
+- signal origin, and
+- application state.
 
-Each of the filtering keys is assigned a prefix (on, Of, and In respectively) so
+These three keys define the axes along which handler lookup/filtering is done.
+
+Each of our keys is assigned a prefix (on, Of, and In respectively) so
 the verbose form of every handler method name is:
 
     on{signal}[Of{origin}][In{state}]
 
-That might be a bit hard to take in all at once so let's look at a few examples:
+That might be a bit hard to process so let's look at a few concrete examples:
 
     onClick                     => Any click which finds this responder.
     onClickOfHelpButton         => Any click of id HelpButton for responder.
@@ -354,15 +360,17 @@ are optional but they should follow the order given when they are both present
 (Of before In). The keys themselves are always title-cased as needed.
 
 As you might imagine, depending on your signal names, origin names, and state
-names TIBET's naming convention can lead to some long handler names. 
+names TIBET's naming convention can lead to some long handler names. Our flip
+answer is "So? Verbose, but explicit, method names are actually the point in our
+mind." The longer answer is keep reading, they can be shorter, particularly when
+you're leveraging the responder chain properly.
 
-Our flip answer is "So? Verbose, but explicit, method names are actually the 
-point in our mind." The longer answer is keep reading, they can be shorter.
+There's another obvious concern though.
 
-There's another obvious concern though. The naming convention as discussed so
-far works fine for single events, single origins, and single states, but what if
-you want to observe every event from a particular origin? Or every click
-regardless of origin? Or click events for multiple states?
+The naming convention as discussed so far works fine for single events, single
+origins, and single states, but what if you want to observe every event from a
+particular origin? Or every click regardless of origin? Or click events for
+multiple states?
 
 ### Synthetic Handler Names
 
@@ -413,22 +421,28 @@ or perhaps simple alternatives for the signal via:
         console.log('Got a hover or focus event!');
     });
 
-The only caveat to this approach is that you should use a name that is a valid
-regex for matching the synthetic handler name built for the event. 
+The only caveat is you should use a valid regex for matching the synthetic
+handler name built for the event. 
 
 What does that mean exactly?
 
 ##### Handler Name Expansion
 
-In short, TIBET takes your handler name and fully expands it. In other words,
-TIBET breaks it apart by filter prefix, and fills in wildcards for any missing
-pieces. So an 'onClick' handler really becomes 'onClickOf*In*'.
+During registration TIBET takes each handler name and fully expands it. In other
+words, TIBET breaks it apart by filter prefix, and fills in wildcards for any
+missing pieces. So an 'onClick' handler really becomes 'onClickOf*In*'.
 
 TIBET uses the fully-expanded handler names (which are regular expressions) and
 runs them against the synthetic handler name (onClickOfHelpButtonInHelp). If the
 handler name regex matches then the handler is potentially valid for the event.
 
-The obvious issue is that if any of your signal names, origins, or states use
+The fact that TIBET handler names are ultimately regular expressions means that
+TIBET has a list of all potential handler names which it can run against the
+current event's synthetic handler name. If that search returns no matches the
+event has no handlers. This check is essentially what the zero-interest
+pre-filter portion of the Event Tap does prior to queuing events with the Hub.
+
+The only issue is that if any of your signal names, origins, or states use
 'Of' or 'In' you may have to escape them to ensure proper matching occurs.
 
 ### Handling Multiple Origins
@@ -444,14 +458,14 @@ a couple minor changes to our earlier example:
     }, true);
 
 First, notice that we assign the handler to an object which is in the overall
-responder chain but outside of the DOM hierarchy. Since _responder chain
-filtering is always active_ you can't observe clicks from every object in the
-DOM from an object _in_ the DOM itself (other than the document object).
+responder chain but outside of the DOM hierarchy. Since responder chain
+filtering is always active you can't observe clicks from every object in the
+DOM from an object in the DOM itself.
  
-Second, we provide true as a final parameter value to define this as a
-capturing handler. The capture flag is required in these cases because
-if individual controls choose to stop propagation of their click events our
-Application-level handler would never see them if it relied on bubbling.
+Second, we provide true as a final parameter to define this as a capturing
+handler. The capture flag is required in these cases. If controls choose to stop
+propagation of their click events our Application-level handler might never see
+them otherwise.
 
 As with signal name, you can filter using more descriptive regular expressions:
 
@@ -459,9 +473,10 @@ As with signal name, you can filter using more descriptive regular expressions:
         console.log('Got a click on a help-related control!');
     }, true);
 
-The key to handler naming/matching is to remember that a) _responder chain
-filtering is always active_ and b) on, Of, and In are special and your handler
-names must escape as needed to ensure they are parsed as you intend.
+The key to handler naming/matching is to remember:
+- responder chain filtering is always active,
+- on is a required prefix in all cases, and
+- Of and In are special and may require escaping.
 
 ### Handling Multiple States
 
@@ -476,7 +491,7 @@ a hypothetical Help or Blame state with:
 
 As with all handler matching just be aware of the necessity to create a valid
 regular expression as the overall handler name, one which can properly escape
-the 'Of', and 'In' prefixes used by TIBET.
+any overlap with the 'Of', and 'In' prefixes used by TIBET.
 
 ### Reusing Handlers
 
@@ -502,15 +517,14 @@ registering it under both names.
 
 Here are the key points to keep in mind relative to handlers:
 
-1. Handler names matter. A lot.
-2. Handlers are always invoked with a Signal instance.
-3. Handlers must reside on a responder or delegate in the responder chain.
+1. Handlers are functions which respond to events in the form of Signal
+   instances.
+2. Handler names matter. A lot. 
+3. 'on' is required. Of and In are special, but optional.
+4. Handlers are always invoked with the triggering Signal instance.
+5. Handlers must reside on a responder or delegate in the responder chain.
 
 # Semantic Signaling
-
-As you can see, names are very important to TIBET. How things are named can
-dramatically affect whether your application works as you expect. Event names in
-particular have a big impact on both functionality and maintainability.
 
 The Event objects created by the native environments of both client and server
 are powerful, but they lack any kind of semantic meaning with respect to
@@ -522,10 +536,6 @@ want is a semantically meaningful event, something like HelpRequest not Click.
 
 ### Default Signal Mapping
 
-As mentioned in other contexts, TIBET makes heavy use of types to specialize
-how various subsystems operate. Another area where this capability is leveraged
-heavily is in signal name mapping.
-
 When an event is triggered from an element both the element's tag type and the
 event's signal type are queried to determine how things should proceed. One of
 these queries is "What signal name should be used?"
@@ -533,15 +543,13 @@ these queries is "What signal name should be used?"
 Signal name translations are provided by methods whose default behavior is to
 look in a map of event names to signal names. For each tag/signal pair it's
 possible to either update the map or to simply override the query method to
-provide the information that's correct for your circumstances.
-
-An example of where this kind of mapping is extremely valuable is in dealing
-with accessibility.
+provide the information that's correct for your circumstances. An example of
+where this kind of mapping is extremely valuable is accessibility.
 
 TIBET's Activate signal is a translation of any event which can cause a control
-to activate (typically click and certain keyboard events). Mapping to more
-semantic events provides a lot of power for very little effort by making things
-more accessible and maintainable.
+to activate (click and certain keyboard events). Mapping to semantic events
+provides a lot of power for very little effort by making things more accessible
+and maintainable.
 
 Going back to our previous example of a click on a Help button we could use:
 
