@@ -22,9 +22,9 @@ on Change events.
 
 As TIBET's signaling discussion outlines, changes to the UI are automatically
 conveyed to responder chain objects including tags, URI controllers, and
-application controllers. This process inherently allows a model's data to be
+Application controllers. This process inherently allows a model's data to be
 updated in response to user events provided you handle those events in either
-your tags, URI controllers, or application controller.
+your tags, URI controllers, or Application controller.
 
 Likewise, changes in model objects always utilize the current Application and
 URI controllers in the responder chain. As a result you can always put Change
@@ -43,7 +43,7 @@ changes:
 
     <input type="text" id="lname" on:change="LnameChange"/>
 
-We implement onLnameChange in our application controller to handle the events:
+We implement onLnameChange in our Application controller to handle the events:
 
     Application.addHandler('onLnameChange', function(s) {
       var value = s.getNewValue();
@@ -194,9 +194,9 @@ can then be accessed via get() to acquire individual field data.
 
 ### Automatic Scopes
 
-In addition to their role in event responder chains your application and URI
+In addition to their role in event responder chains your Application and URI
 controllers also serve as implicit binding scopes. In other words binds can
-automatically rely on controllers to provide their data.
+automatically rely on these controllers to provide their data.
 
 We could have implemented our previous page without an EmployeeController:
 
@@ -231,23 +231,21 @@ As long as we implement the following code our binds work as expected:
 
 Why does this work? Because Application and URI are part of every binding scope,
 just as they are part of every event responder chain. TIBET will automatically
-check both Application and the controllers provided by URL routing to resolve
-binding expressions.
+check Application and URI routed controllers to resolve binding expressions.
 
 It's key to note that TIBET _does not_ check for properties, only matching get\*
-methods. This ensures that you provide bound data through encapsulated API calls
-rather than through direct property access.
+methods. This ensures you provide bound data through encapsulated API rather
+than through direct property access.
 
 Keep in mind that automatic scopes are only leveraged when the binding
 expression is a relative expression. When the binding expression refers to an
-absolute object (such as a URN) the scope is implicit in the absolute path.
+absolute object (such as a URN) the top-level scope is implicit in the path.
 
 # Repeating Binds
 
-Our discussion so far shows how we'd handle detail fields in a master/detail
-scenario. What about the master portion? How do we go about generating a
-set of repeating elements from a data model? The answer is you make use of the
-bind:repeat attribute.
+Our discussion so far has focused on detail fields in a master/detail scenario.
+What about the master portion? How do we go about generating a set of repeating
+elements from a data model? The answer is you use the bind:repeat attribute.
 
 Below we've got a simple table with default header values and a single \<tr\>
 which contains a set of \<td\> elements, one per column. The row element also
@@ -273,22 +271,20 @@ includes a bind:repeat attribute referencing 'employees' as a model object.
 
     </table>
 
-In this example TIBET will locate the employee model and then iterate across it.
+In this example TIBET will locate the employees object and iterate across it.
 For each iteration the entire row and its descendent elements will be cloned to
 produce a new row for each item in the employee collection.
 
 As TIBET iterates in response to the bind:repeat attribute value it places the
-current item from the model into the TIBET shell variable $\_. We can reference
+current item from the model into the TIBET shell variable $\_. We reference
 this variable to access the individual slots we need for each \<td\> element.
 
 ### Binding Variables
 
-We mentioned that the current item from a repeating model iteration is placed in
-a variable named $\_. This is a TIBET Shell variable which is always set to the
-current input data. Any time the shell is iterating the current item can be
-found in $\_.
+The $\_ variable is a TIBET Shell variable which is always set to the current
+input data. Any time the shell is iterating the current item can be found in
+$\_. An alias for $\_ is $ITEM if you prefer to use more readable names.
 
-The $\_ name is an alias for $ITEM if you prefer to use more readable names.
 TIBET also maintains variables for $INDEX ($#), $FOCUS ($@), and $SELECTION
 ($\*) which allow you to access the current iteration index, the currently
 focused item(s), and the currently selected item(s) respectively.
