@@ -325,6 +325,15 @@ To ensure our CreateItem event targets the right model we name the model in
 a bind:scope attribute. This step is critical to ensure our CreateItem event
 reaches its intended target. We'll discuss model targeting in depth a bit later.
 
+### Clone (Create From Existing)
+
+A common operation in many tabular data sets is the creation of a new item using
+an existing item as a template. TIBET supports this through a slightly different
+signal, CloneItem, which takes an existing record/item identifier.
+
+As with other CRUD method signals, you simply need to trigger the signal with
+the proper payload and ensure that it targets the desired model object.
+
 ### Retrieve (aka Read)
 
 Retrieve operations are what most binds do by default. In our examples thus far
@@ -388,7 +397,7 @@ This example shows a Delete button which will remove the current $SELECTION (a
 list of one or more selected $ITEM(s)) from our model. Note that the $SELECTION
 variable reference is implicit. When a DeleteItem event is triggered the record
 specifier defaults to $SELECTION. You can target individual items using $ITEM or
-any other value which specifies the target records to delete from the model.
+any other value which specifies the records to delete.
 
 ### Model Targeting
 
