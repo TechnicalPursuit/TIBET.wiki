@@ -319,17 +319,16 @@ are so many alternatives for the UI control which might trigger it.
 Whether it's an input field triggering Create on change, an empty table row that
 triggers Create on entry, or an Add button which triggers Create on Activate,
 our task is the same: bind activation of the control to the CreateItem operation
-of an underlying model.
+of a model.
 
-    <input type="text" on:change="CreateItem" ev:observer="employees"/>
+    <input type="text" on:change="CreateItem" bind:scope="employees"/>
 
 In the example shown above we configure the input field such that any time its
 value changes it triggers a CreateItem signal containing an optional payload
 with data to initialize a new employee record.
 
 To ensure our CreateItem event targets the right model we name the model in
-an ev:observer attribute. The ev:observer attribute is an XMLEvents attribute
-TIBET supports as one way to modify the responder chain. More on that in a bit.
+a bind:scope attribute. We'll discuss model targeting in depth a bit further on.
 
 ### Retrieve (aka Read)
 
@@ -353,6 +352,10 @@ Finally, you can access the current item's salary using:
 
     `$ITEM.salary`
 
+or
+
+    `$_.salary`
+
 Regardless of the specific variant you choose, all binds are processed by TIBET
 as access paths, paths which ultimately define a sequence of get calls. Our
 examples here are equivalent to:
@@ -362,6 +365,8 @@ examples here are equivalent to:
     $SCOPE.get('2').get('salary');
 
     $SCOPE.get('$ITEM').get('salary')
+
+    $SCOPE.get('$_').get('salary')
 
 As shown here, the current binding scope root object is represented by
 the variable $SCOPE. This variable is maintained by TIBET and adjusted to point
@@ -383,11 +388,28 @@ As with the other CRUD operations there's an UpdateItem signal which can be
 targeted at the model to trigger the actual update. The UpdateItem signal
 requires a record identifier and a payload containing the new item data.
 
+    <form bind:scope="currentEmployee">
+      <input type="text" on:change="UpdateItem" value="`fname`" />
+      <input type="text" on:change="UpdateItem" value="`lname`" />
+      <input type="text" on:change="UpdateItem" value="`phone`" />
+      <input type="text" on:change="UpdateItem" value="`dob`" />
+      <input type="text" on:change="UpdateItem" value="`salary`" />
+    </form>
+
+In the example above we've used a bind:scope on the form to create a responder
+reference the various UpdateItem signals from the fields can target.
+
 ### Delete
 
 Delete is similar to update in that an existing record identifier is required,
 however no payload is necessary since no data is being altered. A DeleteItem
 signal containing the record identifier or access path is all that's needed.
+
+    <button on:activate="DeleteItem" bind:scope="employees">Delete Item</button>
+
+This example shows a Delete button which will remove the current $ITEM from our
+model. Note that the $ITEM variable reference is implicit. When a DeleteItem
+event is sent the record specifier defaults to $ITEM.
 
 ### Model Targeting
 
@@ -401,13 +423,20 @@ attribute to the element in question:
 
     <input type="text" on:change="CreateItem" bind:scope="employees"/>
 
-Here we've added the bind:scope attribute to our previous input field. Now when
+Here we've added the bind:scope attribute to our new item input field. Now when
 the CreateItem signal is fired TIBET will include whatever object is returned by
 $SCOPE.get('employees') on the front of the responder chain.
 
-Assuming $SCOPE.get('employees') returns an object implementing the CRUD method
-handlers is the second half of the equation. In particular, your model objects
-should implement one or more of the following handler methods:
+Why does bind:scope affect your responder chain? In this case the answer is
+"Because we're talking about *Item signals". Recall that TIBET uses both the
+event origin and event type to determine responder and dispatch policies. The
+CRUD signals point to a responder policy which relies on binding scopes rather
+than other objects to define its responder chain.
+
+### CRUD Handlers
+
+To support CRUD event processing it's important that your model objects
+implement one or more of:
 
     onCreateItem
     onRetrieveItem
@@ -418,10 +447,16 @@ TIBET includes a number of pre-built types which can wrap JSON and/or XML data
 to provide support for the various \*Item signals used for CRUD operations. This
 allows you to quickly wrap raw JSON or XML and use it to drive your UI.
 
+    var employees = JSONContent.construct(employeeJson);
+
+Here we create an employees object of type JSONContent which is initialized with
+what is presumably raw JSON in employeeJson. The JSONContent wrapper returned
+has default implementations for CRUD methods as well as other useful model
+operations.
 
 # Binds Are Responder Chain Updates
 
-As implied by the previous discussion of the bind:scope attribute's effect on
+As implied by our discussion of the bind:scope attribute's effect on
 the responder chain, binding attributes effectively alter the responder chain.
 
 In the absence of binding attributes only your Application and URI controller
