@@ -355,16 +355,13 @@ can lead to very difficult-to-maintain code.
 
 ### Event Dispatcher
 
-The component making use of interests, policies, and states to actually
-process events is the Event Dispatcher. It's the true signal processor.
+The Event Dispatcher is the true signal processor, taking in events and
+using their origin, type, state, and other contextual data to compute
+responder chains and match the event with appropriate handlers.
 
-Handler naming conventions play a central role in the Dispatcher's
-process since they determine the content of the interest map, the hash
-of handlers which are available along with useful handler metadata.
-
-In TIBET the combination of signal origin, signal type, and state combine to
-give the dispatcher keys into the interest map. Matching handlers are invoked
-while adhering to the responder and dispatch policies currently in effect.
+The computation of responder chains and the matching and invocation of
+handlers are driven by a combination of responder and dispatch policies,
+functions whose role is to support configurable signal processing.
 
 ##### Responder Policies
 
