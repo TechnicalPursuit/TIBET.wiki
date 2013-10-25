@@ -148,7 +148,7 @@ property names rather than the full URN:
 
 You can nest scopes to any degree, the only caveat is that each relative path
 segment must make sense as input to a series of get() calls. In the previous
-example the 'fname' bind, when fully-expanded, is equivalent to
+example the 'fname' bind, when expanded, is equivalent to
 urn::currentEmployee.get('fname'). 
 
 Let's look at a more complex example involving nested scopes:
@@ -173,28 +173,25 @@ Let's look at a more complex example involving nested scopes:
 
     </body>
 
-Here we've replaced our URN containing the currentEmployee with a reference to
-an EmployeeController object on the body and a currentEmployee aspect on a
-bind:scope element. Using this approach assumes we have implemented the
-following application code:
+Here we've replaced our absolute URN with a reference to an EmployeeController
+type (on the body) and a currentEmployee aspect (on a bind:scope element) to
+create a nested bind structure. (The bind:scope element is a benign grouping
+element for scoping.)
 
-    // Create a custom controller for employee management.
+The following code implements what's needed to support the markup:
+
     Controller.addSubtype('EmployeeController');
 
-    // Define a type attribute pointing at a URN used as a value holder.
     EmployeeController.addTypeAttribute('currentEmployee', 
       TP.uc('urn::currentEmployee'));
 
-    // Implement the getter the binding system will be looking for.
     EmployeeController.addTypeMethod('getCurrentEmployee', function() {
       return this.$get('currentEmployee');
     });
 
-By implementing a 'getCurrentEmployee' method we enable the binding expression
-described as EmployeeController.get('currentEmployee') to be successful. The
+Implementing a 'getCurrentEmployee' method allows our binding expression,
+expanded as EmployeeController.get('currentEmployee') to be successful. The
 object returned can then be accessed via get() to acquire individual field data.
-A fully-expanded firstname field reference translates to
-EmployeeController.get('currentEmployee').get('fname').
 
 ### Automatic Scopes
 
