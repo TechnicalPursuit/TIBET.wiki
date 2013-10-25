@@ -327,10 +327,9 @@ In the example shown above we configure the input field such that any time its
 value changes it triggers a CreateItem signal containing an optional payload
 with data to initialize a new employee record.
 
-To ensure our CreateItem event targets the right model we reference the model in
-an ev:observer attribute. This attribute is a standard XMLEvents attribute which
-TIBET supports as one way to modify the responder chain for an event. More on
-that a bit later.
+To ensure our CreateItem event targets the right model we name the model in
+an ev:observer attribute. The ev:observer attribute is an XMLEvents attribute
+TIBET supports as one way to modify the responder chain. More on that in a bit.
 
 ### Retrieve (aka Read)
 

@@ -205,11 +205,11 @@ just say so on the elements in question. In the example below the button will
 redirect responder operations to a 'HelpController' rather than to the default
 html:button tag type:
 
-    <button t:respond="HelpController"/>
+    <button ev:observer="HelpController"/>
 
-Using the t:respond attribute we can tell TIBET's responder computation logic to
-compute a different responder when it sees events arrive at, or originate with,
-this element.
+Using the standard XMLEvents ev:observer attribute we can tell TIBET's responder
+computation logic to compute a different responder when it sees events arrive
+at, or originate with, this element. 
 
 ##### Responder Delegates
 
