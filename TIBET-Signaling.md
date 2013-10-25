@@ -556,12 +556,11 @@ Going back to our previous example of a click on a Help button we could use:
     Application.addHandler('onActivateOfHelpButton', function(s) {...});
 
 This is a far more accessible handler since it's not tied to how the control
-activated, just the fact that it was activated in some fashion. 
+activated, just the fact that it was activated. 
 
 Some transformations from low-level event names to higher-level semantic names
 are built-in. Activate is an example. But what about more application-level
-events? How do we get our various controls to signal what we want semantically
-rather than Click, or MouseMove, etc?
+events? How do we get our various controls to signal what we want semantically?
 
 ### Markup-Based Signal Mapping
 
@@ -589,8 +588,7 @@ is code that's far more granular, literate, and easy to maintain.
 
 So far the majority of our discussion has focused on what we might call top-down
 events, i.e. events which originate in the UI layer and are sent downward
-through the application layers toward a responder. As important as these events
-are however, they're only one half of the equation.
+through the application layers toward a responder.
 
 Some of the most interesting events are those which work their way bottom up
 from a socket, worker thread, or other source; events that cause one or more
@@ -598,10 +596,10 @@ objects to undergo a state change that needs to be reflected elsewhere.
 
 The classic name for such objects would be models. 
 
-We don't normally refer to models in TIBET since every object is capable of
-signaling Change. As with other aspects of TIBET's signaling infrastructure it's
-not necessary for an object to inherit from a particular type to serve as a
-data source. Also, we don't restrict observance of state change to the UI.
+In TIBET since every object is capable of signaling Change. As with other
+aspects of TIBET's signaling infrastructure it's not necessary to inherit from a
+particular type to serve as a data source. Also, we don't restrict observance of
+state changes to the UI.
 
 We'll use the term model in the discussion which follows primarily because it's
 a familiar term for most developers. Just keep in mind there's nothing special
@@ -702,10 +700,10 @@ in our master table's onClick handler) we get a handle to that URN and use:
     // Update content to be the latest emp record from the master table.
     ce.setContent(emp);
 
-URI's setContent method works just like set(), and signals ContentChange (since
-the aspect being changed is the 'content'). The result is that any handler in
-the responder chain that is watching for ContentChange with 'currentEmployee' as
-an origin will be invoked:
+URI's setContent method works just like set(), and signals ContentChange (the 
+aspect changing is the 'content'). The result is that any handler in the
+responder chain that is watching for ContentChange with 'currentEmployee' as an
+origin will be invoked:
 
     Application.addHandler('onContentChangeOfCurrentEmployee', function(s) {
       // Update the detail form with data from s.getPayload().
@@ -718,7 +716,7 @@ and isolation since no direct object references ever exist between components.
 ### Data Binding
 
 There's one particularly interesting aspect of Change notification which we
-haven't covered in this document, namely [Data Binding](TIBET-Data-Binding).
+haven't covered, namely [Data Binding](TIBET-Data-Binding).
 
 TIBET's view of data binding is that it's sugar for change notification. If you
 want to get the most out of TIBET's binding syntax be sure you're comfortable
