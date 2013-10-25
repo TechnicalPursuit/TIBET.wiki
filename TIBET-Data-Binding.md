@@ -1,14 +1,15 @@
 Data binding is the common term used to describe mapping fields in a model to
-fields in a user interface. In TIBET this functionality builds heavily on Change
-notification as described in [TIBET Signaling](TIBET-Signaling). You should be
-familiar with that subsystem to get the most out of the discussion that follows.
+fields in a user interface.
 
 In TIBET data binding is syntactic sugar for a common set of Change notification
 events, specifically Change notifications between a controller and a view or a
-model. Everything you can do via TIBET's binding syntax can be done using
-standard signaling.
+model. If you're not familiar with Change notification as described in [TIBET
+Signaling](TIBET-Signaling) you should take a few minutes to read over that
+document.
 
-TIBET's data binding sugars aim to:
+Everything you can do via binding syntax can be done using standard signaling.
+TIBET's data binding sugars:
+
 - eliminate boilerplate Change nofification handlers,
 - support one-way and two-way observation and update, and
 - integrate with TIBET Shell for piping and formatting. 
