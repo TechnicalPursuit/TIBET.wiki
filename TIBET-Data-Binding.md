@@ -175,8 +175,7 @@ Let's look at a more complex example involving nested scopes:
 
 Here we've replaced our absolute URN with a reference to an EmployeeController
 type (on the body) and a currentEmployee aspect (on a bind:scope element) to
-create a nested bind structure. (The bind:scope element is a benign grouping
-element for scoping.)
+create a nested bind structure.
 
 The following code implements what's needed to support the markup:
 
@@ -189,9 +188,9 @@ The following code implements what's needed to support the markup:
       return this.$get('currentEmployee');
     });
 
-Implementing a 'getCurrentEmployee' method allows our binding expression,
-expanded as EmployeeController.get('currentEmployee') to be successful. The
-object returned can then be accessed via get() to acquire individual field data.
+Implementing 'getCurrentEmployee' allows our binding expression,
+EmployeeController.get('currentEmployee'), to be successful. The object returned
+can then be accessed via get() to acquire individual field data.
 
 ### Automatic Scopes
 
