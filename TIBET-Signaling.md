@@ -19,9 +19,10 @@ To develop effectively in TIBET you need to fully understand two things:
 
 One of the primary goals of TIBET's approach to web development is to force a
 convention-over-configuration model which keeps your code organized. The result
-is more maintainable applications which also maximize reusability.
+is more maintainable code which also maximizes reusability.
 
-A key aspect of TIBET's approach is computation of an event's responder chain.
+A key aspect of TIBET's approach is computation of what we call the responder
+chain.
 
 Assume the following HTML:
 
@@ -40,14 +41,14 @@ Assume the following HTML:
     </body>
     </html>
 
-Imagine a user clicks the button using the mouse.
+Now imagine a user clicks the button using the mouse.
 
-With the typical DOM approach (which follows the containment hierarchy) objects
-which can potentially respond to that event are:
+With normal event handling the objects which can respond to that click are:
 
     button -> form -> div.content -> body -> html (aka document)
 
-In particular, with capture/at-target/bubble your responder chain would be:
+In particular, given capture/at-target/bubble behavior your fully-specified
+responder chain would be: 
 
     document -> body -> div.content -> form     (the capture phase)
     button                                      (the 'at target' phase)
@@ -61,42 +62,42 @@ registered directly on the DOM elements in question. That means the handlers
 can't be installed until the element(s) exist. In addition, it means handlers
 should be dismantled and reinstalled if the DOM is being rebuilt dynamically.
 
-In addition, there's no standard convention or required pattern to either
-handler naming or the location of handler registration which would help ensure
-that all handlers for a particular element are managed consistently.
+You can work around explicit registration problems using event futures but that
+approach can create its own issues. With futures you have to manage IDs and
+ensure that the futures are appropriate to the current DOM content.
 
-Maintaining event handlers in a complex page suddenly becomes a source of effort
-that frankly distracts from doing the real work the application requires.
+Whether you use futures or explicit registrations there's no standard or pattern
+to either handler naming or the location of handler registration which would
+help ensure that all handlers for a particular element are managed consistently.
 
-TIBET fixes these problems and many more by changing the entire approach.
+In short, maintaining event handlers in a complex page effectively becomes a
+burdensome yet largely boilerplate task that distracts from doing the real work
+the application requires.
 
-TIBET takes control of every aspect of the responder chain, from how it's
-computed to how dispatching to the objects in the chain is performed.
+TIBET takes a different approach.
 
 ### Hijacking The Responder Chain
 
-In the client The Event Tap, which manages all low-level event forwarding, is
+In the client TIBET's Event Tap, which manages all low-level event capture, is
 installed once, on the document, eliminating the need to ever install or
 uninstall handlers as portions of the page (or the entire page) are rebuilt. 
 
-As [The Grid](The-TIBET-Grid) documentation discusses, the Event Tap essentially
-captures all events of interest and, with a little pre-filtering along the way,
-feeds them into the Event Hub. The Hub's components then use information from
-the event including its origin and type to determine a lookup policy which
-computes the responder chain.
+As The Grid documentation discusses, the Event Tap essentially captures all
+events of interest and, with a little pre-filtering along the way, feeds them
+into the Event Hub. The Hub's components then use information from the event
+including its origin and type to determine a responder policy which computes the
+responder chain.
 
-For standard HTML elements the lookup policy defaults to DOM so the behavior is
-consistent with how native signaling works. Still, by taking over the process of
-DOM computation and dispatch TIBET is able to simulate precise capture/bubble
-semantics in browsers that don't support it natively.
+For standard HTML elements the responder policy defaults to DOM so the behavior
+is consistent with how native signaling works. Still, by taking over the process
+of DOM computation and dispatch TIBET is able to simulate precise capture/bubble
+semantics even in browsers that don't support it natively.
 
-There are other, more efficient, lookup policies used when custom tags are
+There are other, more efficient, responder policies used when custom tags are
 involved. Custom tags often want portions of their child content to appear
 opaque (this is sometimes referred to as the shadow DOM in other contexts). In
 these cases TIBET defaults to a policy we call Controller, which relies not on
-DOM containment but on Controller-level containment. A custom widget holding
-a custom child widget would have two controllers in the responder chain
-regardless of how many interveneing HTML elements might be present.
+DOM containment but on Controller-level containment.
 
 ### Tags are Responders
 
