@@ -18,9 +18,9 @@ Before we dive into data binding proper, let's review how you can use TIBET's
 signaling infrastructure to effectively leverage "auto-binding" of objects based
 on Change events.
 
-# Auto-binding via Responders
+# Auto-binding
 
-As the signaling discussion outlined, changes to the UI are automatically
+As TIBET's signaling discussion outlines, changes to the UI are automatically
 conveyed to responder chain objects including tags, URI controllers, and
 application controllers. This process inherently allows a model's data to be
 updated in response to user events provided you handle those events in either
@@ -104,7 +104,8 @@ with change notification.
 If you look at the code in the previous examples you start to see a common
 pattern of getting a value, getting an object, and setting one of the object's
 properties to that value. This pattern is so common that it's more maintainable
-in many cases to use data binding syntax as sugar for all that boilerplate code.
+in many cases to use data binding syntax as sugar to replace all that
+boilerplate code.
 
 In TIBET the character used to signal an expression to be processed is the
 &grave; symbol (\`). This symbol represents inline command expansion in the
@@ -116,9 +117,7 @@ That's by design so you can mix both templating and binding in your page.
 
 Expressions processed by the binding subsystem are simplified TIBET Shell
 expressions, which means you have a fair amount of flexibility in specifying
-your data sources. One common approach is to refer to a URN holding the data.
-
-Using a URN, a simple bind of the current employee's last name might be:
+your data sources. One common approach is to refer to a URN holding the data:
 
     <input type="text" value="`urn::currentEmployee#lname`"/>
 
@@ -130,16 +129,14 @@ In this latter case we've effectively created a read-only bind since there's no
 means by which the user can edit the span's content. Nevertheless, if the value
 of urn::currentEmployee#name were to change the span content would be updated. 
 
-The examples we've used so far effectively bind to an absolute path since our
-URN contains everything we need to know to find the data. We can also bind to
-a relative path using binding scopes.
-
 # Binding Scopes
 
 A binding scope establishes a root object for any relative binding expressions
-which are found on descendent elements. For example, if we place a URN pointing
-to our currentEmployee record on a form element we can then use just the
-relative property names on individual fields in that form:
+found on descendent elements.
+
+In the form below we use TIBET's bind:scope attribute to reference our
+currentEmployee value holder. Within the form we can then use just the simple
+property names rather than the full URN:
 
     <form bind:scope="urn::currentEmployee">
       <input type="text" value="`fname`"/>
@@ -149,13 +146,10 @@ relative property names on individual fields in that form:
       <input type="text" value="`salary`"/>
     </form>
 
-In this case TIBET will evaluate each binding expression against the object
-referenced as the bind:scope for the enclosing form. You can nest scopes to any
-degree necessary, the only caveat is that each partial (aka relative) path
-segment must make sense if you were to build them up as a series of get() calls.
-
-For our example we're effectively combining urn::currentEmployee and 'fname' to
-arrive at a fully-expanded form of urn::currentEmployee.get('fname'). 
+You can nest scopes to any degree, the only caveat is that each relative path
+segment must make sense as input to a series of get() calls. In the previous
+example the 'fname' bind, when fully-expanded, is equivalent to
+urn::currentEmployee.get('fname'). 
 
 Let's look at a more complex example involving nested scopes:
 
@@ -181,7 +175,8 @@ Let's look at a more complex example involving nested scopes:
 
 Here we've replaced our URN containing the currentEmployee with a reference to
 an EmployeeController object on the body and a currentEmployee aspect on a
-bind:scope element. Using this approach assumes we have the folllowing code:
+bind:scope element. Using this approach assumes we have implemented the
+following application code:
 
     // Create a custom controller for employee management.
     Controller.addSubtype('EmployeeController');
@@ -196,8 +191,10 @@ bind:scope element. Using this approach assumes we have the folllowing code:
     });
 
 By implementing a 'getCurrentEmployee' method we enable the binding expression
-created from EmployeeController.get('currentEmployee') to be successful. The
+described as EmployeeController.get('currentEmployee') to be successful. The
 object returned can then be accessed via get() to acquire individual field data.
+A fully-expanded firstname field reference translates to
+EmployeeController.get('currentEmployee').get('fname').
 
 ### Automatic Scopes
 
