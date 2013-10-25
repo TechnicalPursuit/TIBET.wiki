@@ -3,6 +3,16 @@ fields in a user interface. In TIBET this functionality builds heavily on Change
 notification as described in [TIBET Signaling](TIBET-Signaling). You should be
 familiar with that subsystem to get the most out of the discussion that follows.
 
+In TIBET data binding is syntactic sugar for a common set of Change notification
+events, specifically Change notifications between a controller and either a view
+or a model. Everything you accomplish via TIBET's binding syntax can be done
+using standard signaling.
+
+TIBET's data binding sugars aim to:
+- eliminate boilerplate Change nofification handlers,
+- support one-way and two-way observation and update, and
+- integrate with TIBET Shell for piping and formatting. 
+
 # Auto-binding via Responders
 
 As the signaling discussion outlined, changes to the UI are automatically
@@ -22,7 +32,7 @@ should help to make this a little clearer.
 ### Auto-Binding (UI to Controller)
 
 Here's a simple example of observing a change notification from an input field
-and updating our currentEmployee model with the new value from the field.
+and updating a currentEmployee model object with the new value from the field.
 
 In the markup we use the on:change attribute to trigger LnameChange when the
 field value changes:
