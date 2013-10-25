@@ -157,8 +157,8 @@ the Grid's [Routing](TIBET-Routing) process to help.
 
 ### URI is a Responder
 
-TIBET's final change to responder processing is the unification of URL routing
-with event handling.
+TIBET's final change to responder processing is the unification of [URL
+routing](TIBET-Routing) with event handling.
 
 We already mentioned that TIBET ensures your application controller is at the
 end of any capture or bubble phases of event dispatch. There's a second object
