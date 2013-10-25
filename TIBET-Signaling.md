@@ -1,17 +1,17 @@
 Signaling is central to how everything works in TIBET. 
 
-This document drills deeper into the signaling foundation provided by
+This document drills deeper into the signaling functionality provided by
 [The Grid](The-TIBET-Grid), TIBET's core signaling subsystem. If you're not
 familar with The Grid take a few minutes to read that documentation now.
 
-TIBET uses a convention-over-configuration approach to event handling rather
-than explicit registration. Events are trapped by an Event Tap, forwarded to an
-Event Hub, and dispatched by the Signal Processor to one or more handlers on one
-or more responders.
+TIBET uses a strict convention-over-configuration approach to event handling
+rather than explicit registration. In TIBET, raw events are trapped by an Event
+Tap, forwarded to an Event Hub, and ultimately dispatched by the Signal
+Processor to one or more handlers on one or more responders.
 
-Understanding how [responders](#responders) are computed and how
-[handlers](#handlers) are invoked is central to understanding how to develop
-TIBET applications.
+To develop effectively in TIBET you need to fully understand two things:
+- how [responders](#responders) and responder chains are computed, and
+- how [handlers](#handlers) are named, matched, and invoked.
 
 
 <a id="responders" href="#"></a>
