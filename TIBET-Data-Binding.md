@@ -5,11 +5,11 @@ familiar with that subsystem to get the most out of the discussion that follows.
 
 # Auto-binding via Responders
 
-As the signaling discussion of responder-chain processing outlined, changes to
-the UI are automatically conveyed to responder chain objects including tags,
-URI controllers, and application controllers. This process inherently allows
-a model's data to be updated in response to user events provided you handle
-those events in either your tags, URI controllers, or application controller.
+As the signaling discussion outlined, changes to the UI are automatically
+conveyed to responder chain objects including tags, URI controllers, and
+application controllers. This process inherently allows a model's data to be
+updated in response to user events provided you handle those events in either
+your tags, URI controllers, or application controller.
 
 Likewise, changes in model objects always utilize the current Application and
 URI controllers in the responder chain. As a result you can always put Change
@@ -24,14 +24,14 @@ should help to make this a little clearer.
 Here's a simple example of observing a change notification from an input field
 and updating our currentEmployee model with the new value from the field.
 
-In the markup we use the on:change attribute to trigger LNameChange when the
+In the markup we use the on:change attribute to trigger LnameChange when the
 field value changes:
 
-    <input type="text" id="lname" on:change="LNameChange"/>
+    <input type="text" id="lname" on:change="LnameChange"/>
 
-In the code we implement onLNameChange in a controller on the responder chain:
+In the code we implement onLnameChange in a controller on the responder chain:
 
-    Application.addHandler('onLNameChange', function(s) {
+    Application.addHandler('onLnameChange', function(s) {
       var value = s.getNewValue();
       var model = TP.uc('currentEmployee');
       model.set('lname', value);
@@ -51,7 +51,7 @@ signal will be triggered. Since the Application and URI controllers are in every
 Change signal responder chain we can implement a handler to reflect these
 changes to the UI:
 
-    Application.addHandler('onLNameChangeOfCurrentEmployee', function(s) {
+    Application.addHandler('onLnameChangeOfCurrentEmployee', function(s) {
         var value = s.getNewValue();
         var field = TP.documentGetElementById(TP.UICANVAS, 'lname');
         field.setValue(value); 
@@ -66,13 +66,13 @@ sure we're handling events originating in the model rather than the UI field.
 
 ### Auto-binding (Bi-Directional)
 
-In our previous example we used a handler of onLNameChangeOfCurrentEmployee.
+In our previous example we used a handler of onLnameChangeOfCurrentEmployee.
 That handler defines both the event and origin of interest. What happens if we
 didn't have the origin? In that case the handler could be called from either the
-model or the UI (given our previous mapping of on:change="LNameChange"). When
+model or the UI (given our previous mapping of on:change="LnameChange"). When
 that's the case we have a handler which effectively can do both jobs at once:
 
-    Application.addHandler('onLNameChange', function(s) {
+    Application.addHandler('onLnameChange', function(s) {
         var value = s.getNewValue();
         var field = TP.documentGetElementById(TP.UICANVAS, 'lname');
         var model = TP.uc('currentEmployee');
@@ -83,7 +83,7 @@ that's the case we have a handler which effectively can do both jobs at once:
     });
 
 In this case we've implemented a handler which automatically updates both the
-model and the UI any time a change to LName occurs, regardless of its source.
+model and the UI any time a change to lname occurs, regardless of its source.
 
 Change notifications won't recurse since TIBET's change notification machinery
 won't actually signal unless a true change takes place. Even so, we can keep
@@ -224,6 +224,9 @@ Application TIBET would resolve our bind automatically without us having to
 create a separate controller. We could alternatively make our EmployeeController
 one of Application's responder delegates.
 
+    Application.addHandler('getCurrentEmployee', function(s) {
+    });
+
 It's key to note that TIBET _does not_ check for properties, only matching
 getters. This ensures that you provide bound data through encapsulated
 API rather than through direct property access.
@@ -279,8 +282,8 @@ Shell variable which is always set to the current input data. Any time the shell
 is iterating the current item can be found in $\_.
 
 The $\_ name is an alias for $ITEM if you prefer to use more readable names.
-TIBET also maintains variables for $INDEX ($# in a binding context), $FOCUS, and
-$SELECTION which allow you to access the current iteration index, the currently
+TIBET also maintains variables for $INDEX ($#), $FOCUS ($@), and $SELECTION
+($\*) which allow you to access the current iteration index, the currently
 focused item(s), and the currently selected item(s) respectively.
 
 For other variables and how they can be leveraged see [The TIBET
@@ -314,6 +317,12 @@ the control in question to the CreateItem operation of the underlying model.
 In the example shown above we configure the input field such that any time its
 value changes it triggers a CreateItem signal containing an optional payload
 with data to initialize the new record. 
+
+
+!!!!!!!
+    <show how the model in scope is targeted>
+!!!!!!!
+
 
 ### Retrieve (aka Read)
 
@@ -748,5 +757,5 @@ minimum of time, effort, and maintenance overhead.
 
 To help demonstrate how you might leverage TIBET in your development we've
 documented [TIBET TodoMVC](TIBET-TodoMVC) in the form of a concrete design
-blueprint for how you would implement the TodoMVC sample application with TIBET.
+blueprint describing how you can implement the TodoMVC application with TIBET.
 
