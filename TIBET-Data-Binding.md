@@ -440,8 +440,7 @@ Why does bind:scope affect your responder chain? In this case the answer is
 "Because we're talking about \*Item signals". Recall that TIBET uses both the
 event origin and event type to determine responder and dispatch policies. The
 CRUD signals point to a responder policy which relies on binding scopes rather
-than other objects to define its responder chain. This makes sense for those
-signal types since only a viable model object should be targeted.
+than other objects to define its responder chain.
 
 
 # Binds Impact The Responder Chain
@@ -504,8 +503,8 @@ primary goal is to manipulate their value or content in and out of the model.
 
 ##### Read-Only Binds
 
-A read-only bind, i.e. a bind which reads from the model but does not update the
-model, can be accomplished using the bind:in attribute:
+A read-only bind, i.e. a bind which reads but does not update the model, can be
+accomplished using the bind:in attribute:
 
     <span bind:in="urn::currentEmployee#lname"/>
 
@@ -517,8 +516,8 @@ the bind:io attribute since only one set of observations/handlers is configured.
 
 You might wonder what a write-only bind would be good for. It turns out
 they're useful for controls which need to trigger activity on the model without
-actually setting a value. Examples include add or delete buttons which affect
-individual records in a set of master records:
+setting a value. Examples include add or delete buttons related to CRUD
+operations:
 
     <button id="add-item" bind:out="urn::employees">Add Item</button>
 
@@ -574,19 +573,16 @@ logic in your UI since it becomes a slippery slope. You start with a tweak here,
 a tweak there, and pretty soon you're writing JavaScript into your page (or some
 watered down variant which amounts to the same thing).
 
-All that said, there are times when being limited to just defining an object
-reference or URN as a data source isn't sufficient or appropriate.
+That said, there are times when being limited to just defining an object
+reference or URN as a data source isn't sufficient.
 
-When nothing else will suffice you can use TIBET's full binding syntax.
-
-### Binding Expressions are TSH Expressions
+### Binding Expressions Revisited
 
 Binding expressions are actually TIBET Shell expressions. When you specify
 urn::currentEmployee#lname that expression is evaluated by the shell and the
-result is returned to the invoking function. That means you can expand the
-complexity of your binding expressions to include pipes as well as much 
-of the TSH. The one exception is that raw JavaScript sub-expressions are not
-allowed for security reasons. (See the TSH discussion re: the \<tsh:cmd\> tag.)
+result is returned. That means you can expand your binding expressions to
+include pipes and other TSH-isms. The one exception is raw JavaScript is
+not allowed for security reasons. (You can't use the \<tsh:cmd\> tag.)
 
 When using more complex TSH syntax in your binding expressions you typically
 have to specify separate expressions for the bind:in and bind:out aspects. A
