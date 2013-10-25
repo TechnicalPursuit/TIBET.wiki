@@ -1,4 +1,4 @@
-The TIBET Grid (Grid) is a powerful event-centric layer of functionality
+The TIBET Grid is a powerful event-centric layer of functionality
 woven into every layer of the [TIBET Kernel](The-TIBET-Kernel).
 
 The goals of the Grid are to:
@@ -13,16 +13,17 @@ Event handlers you can register from anywhere do, in fact, get registered from
 anywhere. In a large application you eventually end up with handlers everywhere
 and no clear sense of how the system works or where key handlers might reside.
 
-The Grid streamlines development in part by unifying the concept of routing
-with a standard event handler lookup/dispatch mechanism. Thanks to the Grid
-you rarely need to define a route or subscribe to an event of interest; add
-an event handler conforming to the naming convention and TIBET will call it.
+The Grid streamlines development by converting URL requests into events
+and handling every event via a strict convention-driven lookup/dispatch
+mechanism. Thanks to the Grid you rarely need to define a route or
+subscribe to an event of interest; add an event handler conforming to
+TIBET's naming convention and it will automatically be invoked.
 
-A key difference between TIBET and other frameworks is that in TIBET the API
-for adding event handlers adds methods. Controller types and their
+A key difference between TIBET and other frameworks is that in TIBET the
+API for adding event handlers adds methods. Controller types and their
 methods are the central focus for handler execution. By enforcing this
-approach TIBET ensures your code remains organized to maximize the
-separation of concerns for MVC layers and minimize limits on reuse.
+approach TIBET ensures your code remains organized, maximizes the
+separation of concerns for MVC layers, and minimizes limits on reuse.
 
 ### Event Distribution
 
@@ -32,7 +33,7 @@ technology behind Google Hangouts, HipChat, and a number of other tools.
 
 Every object in a TIBET context has a unique ID expressed via URL. These
 TIBET URLs include an optional Jabber ID (JID), an XMPP identifier which
-uniquely represents that endpoint. Why XMPP? Because it's an open,
+uniquely represents each endpoint. Why XMPP? Because it's an open,
 scalable, markup-driven, event bus. That makes XMPP a perfect transport
 protocol to use for signal distribution in an XML-friendly framework
 like TIBET.
@@ -59,11 +60,10 @@ Each TIBET Client or TIBET Server endpoint in the Grid has two key components:
 
 # The Event Tap
 
-The Event Tap is a container-specific layer of logic designed to hook TIBET
-into each container's event ecosystem. The Tap ensures any native
-container operation which triggers events of interest transmits those
-events to the container's Event Hub _without requiring explicit
-registration_.
+The Event Tap is a layer of logic designed to hook TIBET into each
+container's event ecosystem. The Tap ensures any native operation which
+triggers events transmits those events to the container's Event Hub
+_without requiring explicit registration_.
 
 Since TIBET can run on both client and server there are two versions of the Tap,
 a Client Tap and a Server Tap. 
@@ -195,12 +195,12 @@ stream. These virtual event streams are the output of event filters.
 Hub event filters serve a key purpose in TIBET, namely that of determining
 which events make it out of the Event Stream and into the Signal Processor (SP).
 
-An EventFilter is a smart iterator, one that knows how to skip objects
-in the stream it isn't interested in. While there's only one primary
-filter you can apply multiple filters to the input stream. When working
-with multiple filters it may appear that there are multiple streams, but
-there's no underlying overhead used creating, copying, or moving objects
-between arrays. There's only one array, the initial event queue.
+An EventFilter is a smart iterator, one that skips objects it isn't
+interested in. While there's only one primary filter you can apply
+multiple filters to the input stream. Using multiple filters may make it
+appear there are multiple streams but there's no underlying overhead
+creating, copying, or moving objects between arrays. There's only one
+array, the primary event queue.
 
 ##### Zero-interest Filtering
 
@@ -298,27 +298,25 @@ button contained in a form, contained in a div, contained in the body
 would have a responder chain of button -> form -> div -> body -> document.
 
 Responder-chain construction in TIBET is policy-driven, where policy is our
-concrete term for Strategy pattern use. Policies are applied by looking at the
-signal type, signal origin (target or srcElement from the DOM world), and
-signaling context to determine which computation function(s) to utilize.
+concrete term for Strategy pattern use. Policies are chosen by looking at the
+signal type, signal origin (target or srcElement in the DOM world), and
+signaling context.
 
 There are a number of common policies in TIBET signaling:
 
-- DOM - Uses DOM Level 2 semantics (DOM containment) to define the responder
+- *DOM* - Uses DOM Level 2 semantics (DOM containment) to define the responder
   chain. The origin is the target/srcElement. Typical for low-level UI events.
-  Unifies inconsistent capture and bubble semantics across all browsers.
-- Controller - A controller-centric form of UI containment responder lookup.
+  Unifies inconsistent capture and bubble semantics across all browsers.<br/>
+- *Controller* - A controller-centric form of UI containment responder lookup.
   The responder chain is built of controllers, not DOM elements. This includes
-  widget, page (aka url), and application controller instances.
-- Inheritance - Uses the inheritance chain, not containment chain for response.
-  Often used when signaling outside of the DOM. For example, a LastNameChange
+  widget, page (aka url), and application controller instances.<br/>
+- *Inheritance* - Uses the inheritance chain, not containment chain for response.
+  Often used when signaling outside of the DOM. For example, an LnameChange
   event would typically use inheritance dispatch so that, if no handlers are
-  found, lookup would continue through ValueChange, StateChange and so on.
-- Exception - Use inheritance, but with error-handling-specific propagation
+  found, lookup would continue through AspectChange, Change and so on.<br/>
+- *Exception* - Use inheritance, but with error-handling-specific propagation
   logic. For example, a FileReadException isa FileIOException isa IOException
-  isa Exception...but lookup should stop as soon as any handler is invoked.
-  Just as in Java, Ruby, et. al. the most-specialized subtype handler is invoked
-  to handle exceptions.
+  isa Exception but lookup stops as soon as the exception is handled.<br/>
 
 ##### Responder vs. Dispatch Policies
 
