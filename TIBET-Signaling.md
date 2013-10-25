@@ -473,11 +473,6 @@ As with signal name, you can filter using more descriptive regular expressions:
         console.log('Got a click on a help-related control!');
     }, true);
 
-The key to handler naming/matching is to remember:
-- responder chain filtering is always active,
-- on is a required prefix in all cases, and
-- Of and In are special and may require escaping.
-
 ### Handling Multiple States
 
 State-specific filtering follows the patterns outlined for signal name and
