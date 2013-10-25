@@ -349,11 +349,11 @@ Update operations require an existing record identifier and a new set of
 values. In most cases these values are implied directly from the binding
 context and no additional effort is required on your part.
 
-In a repeating context TIBET will automatically compute the $INDEX and $ITEM
-values needed to ensure the proper item in the underlying model is updated if
-the user changes the value of a control. Since the underlying model is changing
-and the various elements may be reordered these computations are typically done
-on the fly in response to Change notifications from the repeat context.
+In a repeating context TIBET will compute the $INDEX and $ITEM values needed to
+ensure the proper item in the model is updated if the user changes the value of
+a control. Since the underlying model is dynamic and the various elements may be
+reordered these computations are typically done on the fly in response to Change
+notifications from the repeat context.
 
       <tr bind:repeat="employees">
         <td><input type="text" value="`$_.fname`"/></td>
@@ -374,20 +374,21 @@ For updates to leaf values the $ITEM is implied by the leaf's target as well:
     </form>
 
 As with Retrieve, you can directly trigger an item update on a model using an
-UpdateItem signal. UpdateItem signals require both a record or item identifier
-and a payload containing the new data for the item.
+UpdateItem signal.
 
 ### Delete
 
 Delete is similar to update in that an existing record identifier is required,
 however no payload is necessary since no data is being altered. A DeleteItem
-signal containing the record identifier or access path is all that's needed.
+signal is all that's needed.
 
     <button on:activate="DeleteItem" bind:scope="employees">Delete Item</button>
 
-This example shows a Delete button which will remove the current $ITEM from our
-model. Note that the $ITEM variable reference is implicit. When a DeleteItem
-event is sent the record specifier defaults to $ITEM.
+This example shows a Delete button which will remove the current $SELECTION (a
+list of one or more selected $ITEM(s)) from our model. Note that the $SELECTION
+variable reference is implicit. When a DeleteItem event is triggered the record
+specifier defaults to $SELECTION. You can target individual items using $ITEM or
+any other value which specifies the target records to delete from the model.
 
 ### Model Targeting
 
