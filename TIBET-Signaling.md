@@ -4,10 +4,10 @@ This document drills deeper into the signaling functionality provided by
 [The Grid](The-TIBET-Grid), TIBET's core signaling subsystem. If you're not
 familar with The Grid take a few minutes to read that documentation now.
 
-TIBET uses a strict convention-over-configuration approach to event handling
-rather than explicit registration. In TIBET, raw events are trapped by an Event
-Tap, forwarded to an Event Hub, and ultimately dispatched by the Signal
-Processor to one or more handlers on one or more responders.
+TIBET uses a strict convention-over-configuration approach to event handling. In
+TIBET, raw events are trapped by an Event Tap, forwarded to an Event Hub, and
+ultimately dispatched by the Signal Processor to one or more handlers on one or
+more responders.
 
 To develop effectively in TIBET you need to fully understand two things:
 - how [responders](#responders) and responder chains are computed, and
@@ -77,15 +77,11 @@ TIBET takes a different approach.
 
 ### Hijacking The Responder Chain
 
-In the client TIBET's Event Tap, which manages all low-level event capture, is
-installed once, on the document, eliminating the need to ever install or
-uninstall handlers as portions of the page (or the entire page) are rebuilt. 
-
-As The Grid documentation discusses, the Event Tap essentially captures all
+As The Grid documentation discusses, TIBET's Event Tap essentially captures all
 events of interest and, with a little pre-filtering along the way, feeds them
 into the Event Hub. The Hub's components then use information from the event
 including its origin and type to determine a responder policy which computes the
-responder chain.
+appropriate responder chain.
 
 For standard HTML elements the responder policy defaults to DOM so the behavior
 is consistent with how native signaling works. Still, by taking over the process
@@ -97,6 +93,9 @@ involved. Custom tags often want portions of their child content to appear
 opaque (this is sometimes referred to as the shadow DOM in other contexts). In
 these cases TIBET defaults to a policy we call Controller, which relies not on
 DOM containment but on Controller-level containment.
+
+By computing its own responder chain TIBET opens the door to a much more
+powerful set of responders.
 
 ### Tags are Responders
 
@@ -114,8 +113,8 @@ previous example's button click:
     html:button
 
 These native tag types are built in to TIBET and they provide consistent API for
-interacting with the underlying native elements they wrap. One useful aspect of
-these tag types is that they provide default event handling logic.
+interacting with the underlying native elements they wrap. One portion of that
+API supplies default event handling logic.
 
 It turns out there's a sixth, less obvious place, to find our click handler:
 
@@ -156,8 +155,8 @@ the Grid's [Routing](TIBET-Routing) process to help.
 
 ### URI is a Responder
 
-TIBET's final change to responder processing is the unification of [URL
-routing](TIBET-Routing) with event handling.
+TIBET's final fundamental change to responder processing is the unification of
+[URL routing](TIBET-Routing) with event handling.
 
 We already mentioned that TIBET ensures your application controller is at the
 end of any capture or bubble phases of event dispatch. There's a second object
@@ -175,7 +174,7 @@ contribute an action controller as well as optional subdomain and domain
 controllers to the responder chain.
 
 From most-specific to least-specific, Application and URI end up contributing
-the following responders:
+the following responder sequence:
 
     ActionController -> Application -> SubdomainController -> DomainController
 
@@ -207,27 +206,30 @@ html:button tag type:
 
     <button ev:observer="HelpController"/>
 
-Using the standard XMLEvents ev:observer attribute we can tell TIBET's responder
-computation logic to compute a different responder when it sees events arrive
-at, or originate with, this element. 
+Using the standardized XMLEvents ev:observer attribute we can tell TIBET's
+responder computation logic to compute a different responder (aka observer) when
+it sees events arrive at, or originate with, this element. 
 
 ##### Responder Delegates
 
 What if we have a reusable controller we want to use as a backstop for all kinds
-of events? In that case the solution is to make the controller a responder
-delegate. In other words, tell any responder on the normal chain to check
-with our controller before assuming it can't handle a particular event:
+of events? Or we don't have access to the right markup location to add our
+ev:observer attribute because it's buried in a third-party widget template?
+
+The solution is to make our reusable controller a responder delegate. In other
+words, we tell a responder on the normally computed chain to check in with our
+controller before assuming it can't handle a particular event:
 
     // Define the controller subtype for Help and a signal handler.
-    Controller.addSubtype('HelpAppController');
-    HelpAppController.addHandler('onClickOfHelpButton', function(s) {...});
+    Controller.addSubtype('HelpDelegate');
+    HelpDelegate.addHandler('onClickOfHelpButton', function(s) {...});
 
     // Make the controller a responder delegate for the application.
-    Application.addResponder(HelpAppController);
+    Application.addResponder(HelpDelegate);
 
 Any object which implements the ResponderAPI (addResponder, removeResponder) can
 have one or more delegates which give it additional functionality without
-impacting direct inheritance.
+impacting inheritance.
 
 ### State-specific Responders
 
