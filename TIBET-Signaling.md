@@ -101,13 +101,12 @@ DOM containment but on Controller-level containment.
 
 ### Tags are Responders
 
-TIBET's primary change to responder chain handling (other than hijacking it in
-the first place) is that handlers dispatch to tags, not to native elements. More
-accurately, handlers are specifically tag methods, not anonymous functions.
+In TIBET every element, including the native HTML elements, has a matching type.
+Knowing that each native element maps to a type allows TIBET to dispatch events
+to tag types, not native elements. Handler functions are often tag type methods.
 
-In TIBET every tag, including the built-in HTML tags, has a matching type. As a
-result of TIBET's responder-chain lookup model and tags-are-types concept there
-are 5 obvious places you might find a handler for our previous button click:
+For example, there are 5 obvious types where you might find a handler for our
+previous example's button click: 
 
     html:document
     html:body
@@ -116,18 +115,18 @@ are 5 obvious places you might find a handler for our previous button click:
     html:button
 
 These native tag types are built in to TIBET and they provide consistent API for
-interacting with the underlying native elements they wrap. One particular aspect
-of these tag types is that they provide default event handling logic.
+interacting with the underlying native elements they wrap. One useful aspect of
+these tag types is that they provide default event handling logic.
 
 It turns out there's a sixth, less obvious place, to find our click handler:
 
     TP.Mouse
 
 This latter type is checked due to the event type rather than the event origin.
-Since it's a mouse-initiated click event the Mouse object in TIBET is another
-potential handler for the event. Putting handlers on a Mouse type gives you one
-more way to avoid excessive handler registration for use cases which might
-require you to track the mouse across several elements.
+
+When TIBET computes responders it considers not only the origin (in this case
+our button element) but the event type (in this case a mouse click). For mouse
+events TIBET has a special type, TP.Mouse, which can house common handlers.
 
 For our simple button click we don't really want to add a handler method to the
 default elements we've listed here. Doing so wouldn't reflect good factoring. We
@@ -137,7 +136,7 @@ still reusable.
 
 ### Application is a Responder
 
-TIBET's second change to typical responder chain handling is the addition of an
+TIBET's next change to typical responder chain handling is the addition of an
 ever-present Application type. This type is always given an opportunity to 
 handle any signals for your application, regardless of their source or type.
 
@@ -146,13 +145,11 @@ for our Help button click registered via:
 
     Application.addHandler('onClickOfHelpButton', function(s) {...});
 
-This is all that's needed to provide a handler for our help button.
-
 If we want to reuse that handler all we need to do is reuse our Application
 extension. We don't have to rely on the HelpButton object existing, nor do we
 care if it ceases to exist. Likewise we don't have code mixed into the UI or
-placed randomly and without a name into some page-specific file. Any application
-with a 'HelpButton' origin can reuse this handler.
+placed, unnamed, into some random source file. Any application with a
+'HelpButton' origin can reuse this handler.
 
 What if our Application isn't quite so simple and we need to organize our logic
 by screen (or more accurately by URL)? In that case, we can use our knowledge of
@@ -160,28 +157,27 @@ the Grid's [Routing](TIBET-Routing) process to help.
 
 ### URI is a Responder
 
-TIBET's third change to responder processing is the unification of routing with
-event handling.
+TIBET's final change to responder processing is the unification of URL routing
+with event handling.
 
-We already saw how TIBET makes sure that your application controller is at the
-end of any capture or bubble phases of dispatch for events. There's a second
-object in TIBET which is also effectively hard-coded into the responder chain
+We already mentioned that TIBET ensures your application controller is at the
+end of any capture or bubble phases of event dispatch. There's a second object
+in TIBET which is also effectively hard-coded into the responder chain
 computation: TIBET's URI type.
 
-With TIBET the default DOM capture/bubble chain is actually:
+With TIBET the DOM-related capture/bubble chain for our example is actually:
 
     Application -> URI -> document -> body -> div.content -> form
     button
     form -> div.content -> body -> document -> URI -> Application 
 
-The specific ways in which a URI is mapped to a potential responder chain is
+The specific ways in which a URI is mapped to a responder (aka routed) is
 described in [TIBET Routing](TIBET-Routing). The essense of that discussion
 shows that a URI will typically contribute an action controller as well as a
-optional subdomain and domain controllers to the responder chain. This
-updated chain allows events to be managed by a common controller for the
-specific action, for the specific subdomain, or for the specific domain. The
-result is that, while specific controller names will differ, your responder
-chain typically has the following four objects added to it:
+optional subdomain and domain controllers to the responder chain.
+
+From most-specific to least-specific, Application and URI end up contributing
+the following responders:
 
     ActionController -> Application -> SubdomainController -> DomainController
 
