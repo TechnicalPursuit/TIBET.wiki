@@ -661,18 +661,17 @@ that it can be applied to the model in the correct format.
 
 The approach we'd normally suggest for these cases is to combine custom tags
 which can perform precise data adaptation and formatting operations with the
-right view model objects. This approach results in the creation of logic
-that's reusable across multiple applications.
+right view model objects. The result is increased reusability.
 
-If you require something more lightweight you can specify formatters and
-validators in your input and output bindings or via additional attributes.
+If you require something lightweight you can specify formatters and validators
+in your input and output bindings.
 
 ### Inbound Formatters
 
-Inbound formatters are technically a chain of one or more types whose goal is to
-transform data flowing from the model to the control into a display value. In
-conjunction with source data binding, an inbound formatter definition allows you
-to adapt your model data to the specific needs of a control object.
+Inbound formatters are a chain of one or more types which transform data flowing
+from the model to the control into a display value. In conjunction with source
+data binding, an inbound formatter chain allows you to adapt your model data to
+the needs of a UI control.
 
 If you were to visualize the data flow in UNIX pipe form you'd have:
 
@@ -686,11 +685,11 @@ In concrete terms this translates into:
 
     <input type="text" id="salary-field" value="`#salary | SalaryDisplay`"/>
 
-After our discussion of the full binding syntax you may have noticed this
-example doesn't use value="`bind:in=#salary | SalaryDisplay`". It turns out 
-inbound formatters are the most common variant so TIBET assumes bind:in when a
-pipe is detected in the binding expression and no prefix is provided. When no
-prefix and no pipe symbol are detected bind:io is the default prefix.
+You may have noticed this example doesn't use value="`bind:in=#salary |
+SalaryDisplay`". It turns out inbound formatters are the most common variant so
+TIBET assumes bind:in when a pipe is detected in the binding expression and no
+prefix is provided. When no prefix and no pipe symbol are detected bind:io is
+the default prefix.
 
 ### Outbound Formatters
 
@@ -705,8 +704,8 @@ Since the control is implied by the bound attribute's element we simplify to:
 
     $_ | Formatter > Model.data
 
-TIBET optimizes and sugars for the inbound formatter case but as soon as we need
-an outbound formatter we have to use the full binding syntax:
+TIBET sugars the inbound formatter case but if we need an outbound formatter we
+have to use the full binding syntax:
 
     <input type="text" id="salary-field"
       value='`{
@@ -715,11 +714,11 @@ an outbound formatter we have to use the full binding syntax:
       }`'
     />
 
-The emphasis on inbound formatters rather than outbound formatters in terms of
-syntactic sugar is driven in part by our feeling that an outbound formatter
-is easy to abuse as a form of model data validation. The better way to handle
-such validation is to place the actual logic in the model itself, or perhaps in
-a custom tag built specifically to process data for a particular type of model.
+The emphasis on inbound formatters rather than outbound formatters is driven in
+part by our feeling that an outbound formatter is easy to abuse as a form of
+model data validation. The better way to handle such validation is to place the
+logic in the model itself, or perhaps in a custom tag built specifically to
+process data for a particular type of model.
 
 ### Validators
 
@@ -735,11 +734,11 @@ In the example above we've added type-checking to a phone number field. The
 type="phone" attribute ensures we get a phone-number input control, but we use
 xsi:type to ensure if the user types in a value we explicitly type-check it.
 
-Type checks driven by xsi:type attributes affect the user input _before_ any
-other binding logic is applied. In a sense xsi:type implies a binding expression
+Type checks driven by xsi:type attributes affect the user input before any
+binding logic is applied. In a sense xsi:type implies a binding expression
 similar in effect to:
 
-    Validator | $_
+    xsi:type | $_
 
 The user's input is run through the type check and if it fails the user's input
 is invalid. TIBET signals that fact so your controls can take the appropriate
@@ -755,8 +754,8 @@ of the type in question.
 
 In this case TIBET automatically invokes the Salary type in a generated set of
 in: and out: pipes such that the formatInboundValue and formatOutboundValue
-methods of the Salary type are invoked. This means you can quickly create smart
-fields by creating smart formatter/validator objects you attach via xsi:type.
+methods of the Salary type are invoked. This means you can create custom smart
+fields by creating formatter/validator objects you attach via xsi:type.
 
 ### Directional Validators
 
@@ -775,7 +774,7 @@ For example:
 
 The 'type' attribute in our embedded JSON is effectively a bind:type attribute.
 This attribute impacts both in: and out: pipelines. You can alternatively use
-io\_type, in\_type, and out\_type as needed to specify a validator to use.
+in\_type, and out\_type as needed to specify a validator to use per direction.
 
 # Model Item Properties
 
