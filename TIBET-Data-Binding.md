@@ -33,13 +33,12 @@ should help to make this a little clearer.
 
 Here's a simple example of observing a change notification from an input field
 and updating a currentEmployee model object with the new value from the field.
-
-In the markup we use the on:change attribute to trigger LnameChange when the
-field value changes:
+We use the on:change attribute to trigger LnameChange when the field value
+changes:
 
     <input type="text" id="lname" on:change="LnameChange"/>
 
-In the code we implement onLnameChange in a controller on the responder chain:
+We implement onLnameChange in our application controller to handle the events:
 
     Application.addHandler('onLnameChange', function(s) {
       var value = s.getNewValue();
@@ -53,13 +52,11 @@ handler for, but that's all. The connection itself is completely automatic.
 
 ### Auto-Binding (Model to Controller)
 
-Handling change notifications coming from a model is just as easy.
-
 Assuming our Employee instance is tucked away in urn::currentEmployee, if we
-change our model using any mutator such as set(), setSalary(), etc. a Change
+change the model using any mutator such as set(), setSalary(), etc. a Change
 signal will be triggered. Since the Application and URI controllers are in every
 Change signal responder chain we can implement a handler to reflect these
-changes to the UI:
+changes in the UI:
 
     Application.addHandler('onLnameChangeOfCurrentEmployee', function(s) {
         var value = s.getNewValue();
@@ -67,20 +64,17 @@ changes to the UI:
         field.setValue(value); 
     });
 
-As with our previous example, we didn't need to edit the UI or do anything
-special to the model object. We just implement the proper handler and the
-connection is made automatically by the signaling infrastructure.
-
-The only adjustment we made is that we added an origin to our handler name to be
-sure we're handling events originating in the model rather than the UI field.
+For this example we didn't need to edit the UI or do anything special to the
+model object. We just implement the proper handler and the connection is made
+automatically by the signaling infrastructure when the model signals Change.
 
 ### Auto-binding (Bi-Directional)
 
 In our previous example we used a handler of onLnameChangeOfCurrentEmployee.
-That handler defines both the event and origin of interest. What happens if we
-didn't have the origin? In that case the handler could be called from either the
-model or the UI (given our previous mapping of on:change="LnameChange"). When
-that's the case we have a handler which effectively can do both jobs at once:
+That handler defines both the event and origin of interest. What if we didn't
+have the origin? In that case the handler could be called from either the model
+or the UI (given our previous mapping of on:change="LnameChange"). When that's
+the case we have a handler which can do both jobs at once:
 
     Application.addHandler('onLnameChange', function(s) {
         var value = s.getNewValue();
@@ -92,13 +86,13 @@ that's the case we have a handler which effectively can do both jobs at once:
         field.setValue(value, false); 
     });
 
-In this case we've implemented a handler which automatically updates both the
-model and the UI any time a change to lname occurs, regardless of its source.
+Here we've implemented a handler which automatically updates both the model and
+the UI any time a change to lname occurs, regardless of its source.
 
-Change notifications won't recurse since TIBET's change notification machinery
-won't actually signal unless a true change takes place. Even so, we can keep
-things a little more efficient by passing false to the set() calls to tell them
-not to bother with change notification.
+Change notifications don't recurse. TIBET's change notification machinery won't
+signal unless a true change takes place. Even so, we can keep things a little
+more efficient by passing false to the set() calls to tell them not to bother
+with change notification.
 
 # Explicit Binding 
 
@@ -106,11 +100,6 @@ If you look at the code in the previous examples you start to see a common
 pattern of getting a value, getting an object, and setting one of the object's
 properties to that value. This pattern is so common that it's more maintainable
 in many cases to use data binding syntax as sugar for all that boilerplate code.
-
-TIBET's binding syntax resembles templating syntax in that you are identifying
-the locations on the page which will receive dynamic data. The difference is
-that binding syntax sets up an ongoing observation of the data source while
-templating performs a one-time splicing operation.
 
 In TIBET the character used to signal an expression to be processed is the
 &grave; symbol (\`). This symbol represents inline command expansion in the
@@ -122,7 +111,7 @@ That's by design so you can mix both templating and binding in your page.
 
 Expressions processed by the binding subsystem are simplified TIBET Shell
 expressions, which means you have a fair amount of flexibility in specifying
-your data sources. One common approach is to refer to a URN containing data.
+your data sources. One common approach is to refer to a URN holding the data.
 
 Using a URN, a simple bind of the current employee's last name might be:
 
@@ -163,7 +152,7 @@ segment must make sense if you were to build them up as a series of get() calls.
 For our example we're effectively combining urn::currentEmployee and 'fname' to
 arrive at a fully-expanded form of urn::currentEmployee.get('fname'). 
 
-Let's look at a more complex example involving nesting.
+Let's look at a more complex example involving nested scopes:
 
     <body bind:scope="EmployeeController">
 
@@ -185,26 +174,35 @@ Let's look at a more complex example involving nesting.
 
     </body>
 
-In this example we've replaced our use of a URN containing the currentEmployee
-with a reference to the EmployeeController object. Within that scope (defined on
-the body) we have a nested scope defined by a custom bind:scope element. That
-nested scope applies to the header and form elements it contains (as well as all
-their descendents).
+Here we've replaced our URN containing the currentEmployee with a reference to
+an EmployeeController object on the body and a currentEmployee aspect on a
+standalone bind:scope element. Using this approach assumes that we have the
+folllowing code in our app:
 
-As a result of our changes we can refer to fname, lname, and other employee
-fields without repeating the EmployeeController and currentEmployee references.
-Ultimately we've produced a page where the salary field's value is acquired via
-EmployeeController.get('currentEmployee').get('salary') but that long statement
-is generated by TIBET from a series of simple binding scope definitions.
+    // Create a custom controller for employee management.
+    Controller.addSubtype('EmployeeController');
+
+    // Define a type attribute pointing at a URN used as a value holder.
+    EmployeeController.addTypeAttribute('currentEmployee', 
+      TP.uc('urn::currentEmployee'));
+
+    // Implement the getter the binding system will be looking for.
+    EmployeeController.addTypeMethod('getCurrentEmployee', function() {
+      return this.$get('currentEmployee');
+    });
+
+By implementing a 'getCurrentEmployee' method on our controller we enable the
+binding expression created from EmployeeController.get('currentEmployee') to be
+successful. The object returned from this expression can then be accessed via
+get() for each field.
 
 ### Automatic Scopes
 
-In addition to their role in event responder chains, TIBET also leverages the
-current URI controllers and the Application controller as binding scopes. In
-other words binds can automatically rely on controllers to provide their data.
+In addition to their role in event responder chains your application and URI
+controllers also serve as implicit binding scopes. In other words binds can
+automatically rely on controllers to provide their data.
 
-If we look at our previous example we could have implemented the same page
-using:
+We could have implemented our previous page without an EmployeeController:
 
     <body>
 
@@ -226,16 +224,17 @@ using:
 
     </body>
 
-Here we've simply left out the EmployeeController scope on the body element. In
-this case when TIBET sees currentEmployee it can't resolve it directly. The
-result is a search up the responder chain through the URI and Application
-controllers and their delegates. If we were to implement getCurrentEmployee on
-Application TIBET would resolve our bind automatically without us having to
-create a separate controller. We could alternatively make our EmployeeController
-one of Application's responder delegates.
+As long as we implement the following code our binds work as expected:
+
+    Application.addTypeAttribute('currentEmployee', 
+        TP.uc('urn::currentEmployee'));
 
     Application.addHandler('getCurrentEmployee', function(s) {
+        return this.$get('currentEmployee');
     });
+
+Why does this work? Because Application and URI are always part of every binding
+scope, just as they are always part of every event responder chain.
 
 It's key to note that TIBET _does not_ check for properties, only matching
 getters. This ensures that you provide bound data through encapsulated
@@ -247,7 +246,7 @@ absolute object (such as a URN) the $SCOPE is implicit in the absolute path.
 
 # Repeating Binds
 
-Our scoping discussion shows how we'd handle detail fields in a master/detail
+Our discussion so far shows how we'd handle detail fields in a master/detail
 scenario. What about the master portion? How do we go about generating a
 set of repeating elements from a data model? The answer is you make use of the
 bind:repeat attribute.
