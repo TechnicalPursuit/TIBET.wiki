@@ -451,7 +451,7 @@ Observing events from any origin is equally easy as long as you keep the
 responder chain implications in mind.
 
 Here we're observing Click events from any origin in the DOM but we have to make
-a couple minor changes to our earlier example:
+a couple minor changes:
 
     Application.addHandler('onClickOf*', function(s) {
         console.log('click event at: s.getOrigin());
