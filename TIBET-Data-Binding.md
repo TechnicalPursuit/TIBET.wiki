@@ -176,8 +176,7 @@ Let's look at a more complex example involving nested scopes:
 
 Here we've replaced our URN containing the currentEmployee with a reference to
 an EmployeeController object on the body and a currentEmployee aspect on a
-standalone bind:scope element. Using this approach assumes that we have the
-folllowing code in our app:
+bind:scope element. Using this approach assumes we have the folllowing code:
 
     // Create a custom controller for employee management.
     Controller.addSubtype('EmployeeController');
@@ -191,10 +190,9 @@ folllowing code in our app:
       return this.$get('currentEmployee');
     });
 
-By implementing a 'getCurrentEmployee' method on our controller we enable the
-binding expression created from EmployeeController.get('currentEmployee') to be
-successful. The object returned from this expression can then be accessed via
-get() for each field.
+By implementing a 'getCurrentEmployee' method we enable the binding expression
+created from EmployeeController.get('currentEmployee') to be successful. The
+object returned can then be accessed via get() to acquire individual field data.
 
 ### Automatic Scopes
 
@@ -233,16 +231,18 @@ As long as we implement the following code our binds work as expected:
         return this.$get('currentEmployee');
     });
 
-Why does this work? Because Application and URI are always part of every binding
-scope, just as they are always part of every event responder chain.
+Why does this work? Because Application and URI are part of every binding scope,
+just as they are part of every event responder chain. TIBET will automatically
+check both Application and the controllers provided by URL routing to resolve
+binding expressions.
 
-It's key to note that TIBET _does not_ check for properties, only matching
-getters. This ensures that you provide bound data through encapsulated
-API rather than through direct property access.
+It's key to note that TIBET _does not_ check for properties, only matching get*
+methods. This ensures that you provide bound data through encapsulated API calls
+rather than through direct property access.
 
 Keep in mind that automatic scopes are only leveraged when the binding
 expression is a relative expression. When the binding expression refers to an
-absolute object (such as a URN) the $SCOPE is implicit in the absolute path.
+absolute object (such as a URN) the scope is implicit in the absolute path.
 
 # Repeating Binds
 
@@ -285,53 +285,52 @@ this variable to access the individual slots we need for each \<td\> element.
 
 ### Binding Variables
 
-In the previous example we mentioned that the current item from a repeating
-model iteration is placed in a variable named $\_. This is a standard TIBET
-Shell variable which is always set to the current input data. Any time the shell
-is iterating the current item can be found in $\_.
+We mentioned that the current item from a repeating model iteration is placed in
+a variable named $\_. This is a TIBET Shell variable which is always set to the
+current input data. Any time the shell is iterating the current item can be
+found in $\_.
 
 The $\_ name is an alias for $ITEM if you prefer to use more readable names.
 TIBET also maintains variables for $INDEX ($#), $FOCUS ($@), and $SELECTION
 ($\*) which allow you to access the current iteration index, the currently
 focused item(s), and the currently selected item(s) respectively.
 
-For other variables and how they can be leveraged see [The TIBET
-Shell](The-TIBET-Shell).
 
 # CRUD Support
 
 When dealing with the master portion of a master/detail application one
-of the central questions is how to manage the various CRUD methods
-(Create, Retrieve, Update, Delete) which support modifying the collection?
+of the central questions is how to support the various CRUD methods
+(Create, Retrieve, Update, Delete) which allow modifying the collection?
 
 The short answer is through a combination of signaling and binding syntax. The
 slightly longer answer is that TIBET expects a certain set of signals which are
 specific to item manipulation within a collection. By ensuring that you trigger
-these signals and target them at the proper model containers you can leverage
-TIBET's default event handling approach to manage your model collection data.
+these signals and target them at the proper model containers you can easily
+process CRUD updates to your model objects.
 
-Let's take a look at each of the four operations and how we define them.
+Let's take a look at each of the four operations, starting with Create.
 
 ### Create
 
 Creating a new record and ensuring it is properly added to the model is
-the first requirement for CRUD support.
+the first requirement for CRUD support. The tricky part of Create is that there
+are so many alternatives for the UI control which might trigger it.
 
-Whether it's an empty input field, an empty row in a table, an Add
-button, or some other UI the task is the same: bind change or activation of
-the control in question to the CreateItem operation of the underlying model.
+Whether it's an input field triggering Create on change, an empty table row that
+triggers Create on entry, or an Add button which triggers Create on Activate,
+our task is the same: bind activation of the control to the CreateItem operation
+of an underlying model.
 
-    <input type="text" on:change="CreateItem"/>
+    <input type="text" on:change="CreateItem" ev:observer="employees"/>
 
 In the example shown above we configure the input field such that any time its
 value changes it triggers a CreateItem signal containing an optional payload
-with data to initialize the new record. 
+with data to initialize a new employee record.
 
-
-!!!!!!!
-    <show how the model in scope is targeted>
-!!!!!!!
-
+To ensure our CreateItem event targets the right model we reference the model in
+an ev:observer attribute. This attribute is a standard XMLEvents attribute which
+TIBET supports as one way to modify the responder chain for an event. More on
+that a bit later.
 
 ### Retrieve (aka Read)
 
@@ -357,7 +356,7 @@ Finally, you can access the current item's salary using:
 
 Regardless of the specific variant you choose, all binds are processed by TIBET
 as access paths, paths which ultimately define a sequence of get calls. Our
-examples here are effectively:
+examples here are equivalent to:
 
     $SCOPE.get('$INDEX').get('salary')
 
@@ -365,7 +364,7 @@ examples here are effectively:
 
     $SCOPE.get('$ITEM').get('salary')
 
-As you may note here, the current binding scope root object is represented by
+As shown here, the current binding scope root object is represented by
 the variable $SCOPE. This variable is maintained by TIBET and adjusted to point
 to the current object being used to resolve scoped variable references.
 
