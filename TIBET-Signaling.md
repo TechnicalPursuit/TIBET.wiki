@@ -6,10 +6,11 @@ familar with The Grid take a few minutes to read that documentation now.
 
 TIBET uses a strict convention-over-configuration approach to event handling. In
 TIBET, raw events are trapped by an Event Tap, forwarded to an Event Hub, and
-ultimately dispatched by the Signal Processor to one or more handlers on one or
-more responders.
+dispatched by the Signal Processor to one or more handlers on one or more
+responders.
 
-To develop effectively in TIBET you need to fully understand two things:
+To develop effectively with TIBET signaling you need to fully understand two
+things:
 - how [responders](#responders) and responder chains are computed, and
 - how [handlers](#handlers) are named, matched, and invoked.
 
@@ -233,17 +234,16 @@ impacting inheritance.
 
 ### State-specific Responders
 
-The responder delegate approach can be used to support state-specific
-responders.
+The responder delegate approach can be used very effectively to support
+state-specific responders. 
 
 TIBET includes a general purpose signal-driven state machine subsystem. Using
 this system your application components can signal state changes which are
 picked up by the system and forwarded to the current responder chain.
 
-When your application controller sees a StateChange event one option is to
-respond by swapping its current delegate set for one specific to the new
-state. This approach allows you to maintain separate controller objects for
-different states.
+When your application controller sees a StateChange event it can respond by
+swapping its current delegate set for one specific to the new state. This
+approach allows you to maintain separate controllers for different states.
 
 ### Custom Tags as Responders
 
@@ -367,7 +367,7 @@ answer is "So? Verbose, but explicit, method names are actually the point in our
 mind." The longer answer is keep reading, they can be shorter, particularly when
 you're leveraging the responder chain properly.
 
-There's another obvious concern though.
+There's another more pressing concern though.
 
 The naming convention as discussed so far works fine for single events, single
 origins, and single states, but what if you want to observe every event from a
@@ -377,7 +377,7 @@ multiple states?
 ### Synthetic Handler Names
 
 Before we look at specific examples of how to deal with more advanced handler
-mappings let's take a moment to discuss how TIBET treats an incoming signal.
+mappings let's take a moment to discuss how TIBET processes an incoming event.
 
 As we've mentioned earlier each signal has a type and an origin. In addition,
 the application has a current state. The result is that for every inbound signal
@@ -439,13 +439,10 @@ runs them against the synthetic handler name (onClickOfHelpButtonInHelp). If the
 handler name regex matches then the handler is potentially valid for the event.
 
 The fact that TIBET handler names are ultimately regular expressions means that
-TIBET has a list of all potential handler names which it can run against the
-current event's synthetic handler name. If that search returns no matches the
-event has no handlers. This check is essentially what the zero-interest
-pre-filter portion of the Event Tap does prior to queuing events with the Hub.
-
-The only issue is that if any of your signal names, origins, or states use
-'Of' or 'In' you may have to escape them to ensure proper matching occurs.
+TIBET has a list of all patterns which it can run against the current event's
+synthetic handler name. If that search returns no matches the event has no
+handlers. This check is essentially what the zero-interest pre-filter portion of
+the Event Tap does prior to queuing events with the Hub.
 
 ### Handling Multiple Origins
 
@@ -459,15 +456,13 @@ a couple minor changes:
         console.log('click event at: s.getOrigin());
     }, true);
 
-First, notice that we assign the handler to an object which is in the overall
-responder chain but outside of the DOM hierarchy. Since responder chain
-filtering is always active you can't observe clicks from every object in the
-DOM from an object in the DOM itself.
+First, notice that we assign the handler to an object which is in the 
+responder chain. Since responder chain filtering is always active only #document
+or one of our Application or URI controllers will suffice.
  
 Second, we provide true as a final parameter to define this as a capturing
-handler. The capture flag is required in these cases. If controls choose to stop
-propagation of their click events our Application-level handler might never see
-them otherwise.
+handler. The capture flag is required in this case. If elements chose to stop
+propagation of their click events our high-level handler might never see them.
 
 As with signal name, you can filter using more descriptive regular expressions:
 
@@ -492,9 +487,9 @@ any overlap with the 'Of', and 'In' prefixes used by TIBET.
 
 ### Reusing Handlers
 
-If you find that the regular expression approach isn't adequate for your needs
-you have one other option: reuse the handler by assigning it to more than one
-name.
+If you find that the regular expression approach isn't adequate for your needs,
+or the regular expressions are becoming too unweildy or unmaintainable, you have
+one other option: reuse the handler by assigning it to more than one name.
 
 Here we assign the same handler function to clicks in the Help and Blame states:
 
@@ -508,7 +503,8 @@ If you don't have access to the initial function handle you can look it up:
     MyApplication.addHandler('onClickInBlame', handler);
 
 In this latter case we add the handler returned via getHandler, effectively
-registering it under both names.
+registering it under both names even though we may have had no hand in it's
+initial definition.
 
 # Handler Recap
 
@@ -516,9 +512,9 @@ Here are the key points to keep in mind relative to handlers:
 
 1. Handlers are functions which respond to events in the form of Signal
    instances.
-2. Handler names matter. A lot. 
-3. 'on' is required. Of and In are special, but optional.
-4. Handlers are always invoked with the triggering Signal instance.
+2. Handler names use 'on', 'Of', and 'In' for type, origin, and state.
+3. Handler names are regular expressions used to match the current event.
+4. Handlers can be mapped to one or more unique names for reusability.
 5. Handlers must reside on a responder or delegate in the responder chain.
 
 # Semantic Signaling
@@ -593,10 +589,10 @@ objects to undergo a state change that needs to be reflected elsewhere.
 
 The classic name for such objects would be models. 
 
-In TIBET since every object is capable of signaling Change. As with other
-aspects of TIBET's signaling infrastructure it's not necessary to inherit from a
-particular type to serve as a data source. Also, we don't restrict observance of
-state changes to the UI.
+In TIBET every object is capable of signaling Change. It's not necessary to
+inherit from a particular type to serve as a data source, nor are change
+notifications restricted to the UI. Any object can observe any other object for
+Change.
 
 We'll use the term model in the discussion which follows primarily because it's
 a familiar term for most developers. Just keep in mind there's nothing special
@@ -610,15 +606,10 @@ the inbound value matches the existing value. If so the operation is ignored. If
 the value is going to change however, TIBET will capture the old value, the new
 value, and the 'aspect' which is changing and trigger an AspectChange signal. 
 
-As with UI signals, TIBET's Application and URI types are _always_ a part of
-the responder chain for Change signals. This means that regardless of the nature
-of the object undergoing a state change its Change events can be managed by
-the current application controller or the current page/screen controller (as
-well as any responder delegates they may have configured).
-
-In a simple application TIBET's automatic use of the responder chain coupled
-with automatic handler registration implies you are able to handle all change
-notifications directly in your controllers if you wish.
+As with UI signals, Application and URI are a part of the responder chain for
+Change signals. This means, regardless of the nature of the object undergoing a
+state change, the object's Change events can be managed by the current
+application or URI controller.
 
 ##### Inheritance-Based Dispatch
 
@@ -639,13 +630,14 @@ This approach allows you to manage change at whatever granularity makes sense.
 
 ### URNs as Origins
 
-Without an explicit way to register a handler there's effectively no way to
-create an observation which relies on a direct object reference. This is by
-design since such references are a source of memory leaks and overhead.
+There's no way to create an observation which relies on a direct object
+reference in TIBET. This is by design since such references are a source of
+memory leaks and maintenance overhead.
 
-While there's no way to observe direct object references you _can_ observe
-specific objects indirectly using URIs and TIBET object IDs. This ID-driven
-approach is simple, scalable, and keeps things decoupled to maximize reuse.
+While there's no way to observe direct object references you can observe
+specific objects by using TIBET URNs. Every object in TIBET has a unique ID
+expressed as a URN. Alternately, you can register an object under a public name
+using a URN.
 
 Let's say we want to build a simple master/detail screen that lets us view
 details on employee records. The master portion of the screen is a simple table
@@ -656,27 +648,27 @@ We can accomplish this using a TIBET URN (Uniform Resource Name).
 
 ##### URN Syntax Refresher
 
-If you're not familiar with URN syntax is the standard form is:
+If you're not familiar with URN syntax the standard form is:
 
     urn:<NID>:<NSS>
 
 In the specification the NID is the "namespace identifier" and the NSS is the
 "namespace-specific string". When we create a URN in TIBET the default NID is
-'tibet' and the NSS is set to whatever ID you provide. The result is that our
-earlier constructions create a URN whose full value is:
+'tibet' and the NSS is set to whatever string you provide. The result is that we
+can create a URN such as:
 
     urn:tibet:currentEmployee
 
 In many places within TIBET we sugar this (which is a bit of a violation of the
 standard) so that using urn::currentEmployee will effectively default the NID to
-'tibet'. You'll see us use urn::\* in most documentation and source code.
+'tibet'. You'll see us use urn::\* in most of our documentation.
 
 ### URNs as ValueHolders
 
 URN instances provide an easy way to mirror the common Smalltalk idiom of a
 ValueHolder, an object whose value changes over time which triggers a Change
-event when it does. This is a common pattern for master-detail and other related
-situations where the focal point for updates needs to change dynamically.
+event when it does. This is a common pattern for master/detail and other related
+situations where the focal point for observation would normally change.
 
 We start by registering a simple URN to serve as our ValueHolder via:
 
@@ -688,8 +680,9 @@ exists the construct() call will return the existing instance. This latter
 feature means that if you know the public name by which things are registered
 you can access them from anywhere via the URN construct() call.
 
-Any time we want to set the current employee to a different object (such as
-in our master table's onClick handler) we get a handle to that URN and use:
+With our value holder URN in place, any time we want to set the current employee
+to a different object (such as in our master table's onClick handler) we get a
+handle to that URN and set its content:
 
     // Shorthand version of TP.URI.construct() to acquire our URN.
     var ce = TP.uc('currentEmployee');
@@ -699,14 +692,15 @@ in our master table's onClick handler) we get a handle to that URN and use:
 
 URI's setContent method works just like set(), and signals ContentChange (the 
 aspect changing is the 'content'). The result is that any handler in the
-responder chain that is watching for ContentChange with 'currentEmployee' as an
-origin will be invoked:
+responder chain watching for ContentChange from 'currentEmployee' will be
+invoked. If we've implemented the following handler we'll be notified every time
+the user clicks a new row and we can update our detail references accordingly:
 
     Application.addHandler('onContentChangeOfCurrentEmployee', function(s) {
       // Update the detail form with data from s.getPayload().
     });
 
-Using URN instances with well-known names you can easily connect observers
+By using URN instances with well-known names you can easily connect observers
 to their data sources. This approach maintains a key level of indirection
 and isolation since no direct object references ever exist between components.
 
