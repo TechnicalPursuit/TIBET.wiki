@@ -399,6 +399,27 @@ variable reference is implicit. When a DeleteItem event is triggered the record
 specifier defaults to $SELECTION. You can target individual items using $ITEM or
 any other value which specifies the records to delete.
 
+### CRUD Handlers
+
+To support CRUD event processing it's important that your model objects
+implement one or more of:
+
+    onCreateItem
+    onCloneItem
+    onRetrieveItem
+    onUpdateItem
+    onDeleteItem
+
+TIBET includes a number of pre-built types which can wrap JSON and/or XML data
+to provide support for the various \*Item signals used for CRUD operations. This
+allows you to quickly wrap raw JSON or XML and use it to drive your UI.
+
+    var employees = JSONContent.construct(employeeJson);
+
+Here we create an employees object of type JSONContent which is initialized with
+what is presumably raw JSON. The JSONContent wrapper returned has default
+implementations for CRUD methods as well as other useful model operations.
+
 ### Model Targeting
 
 The CRUD signals we've just discussed have to target a model to be effective. In
@@ -422,26 +443,6 @@ CRUD signals point to a responder policy which relies on binding scopes rather
 than other objects to define its responder chain. This makes sense for those
 signal types since only a viable model object should be targeted.
 
-### CRUD Handlers
-
-To support CRUD event processing it's important that your model objects
-implement one or more of:
-
-    onCreateItem
-    onRetrieveItem
-    onUpdateItem
-    onDeleteItem
-
-TIBET includes a number of pre-built types which can wrap JSON and/or XML data
-to provide support for the various \*Item signals used for CRUD operations. This
-allows you to quickly wrap raw JSON or XML and use it to drive your UI.
-
-    var employees = JSONContent.construct(employeeJson);
-
-Here we create an employees object of type JSONContent which is initialized with
-what is presumably raw JSON in employeeJson. The JSONContent wrapper returned
-has default implementations for CRUD methods as well as other useful model
-operations.
 
 # Binds Impact The Responder Chain
 
@@ -651,6 +652,7 @@ Note that to avoid problems with embedded double-quotes required by JSON when
 you use the full binding syntax you typically use single-quoted attributes.
 
 
+<a id="formattersandvalidators" href="#"></a>
 # Formatters and Validators
 
 As some of our examples demonstrate, it's a common requirement for UI elements
@@ -778,6 +780,72 @@ For example:
 The 'type' attribute in our embedded JSON is effectively a bind:type attribute.
 This attribute impacts both in: and out: pipelines. You can alternatively use
 io\_type, in\_type, and out\_type as needed to specify a validator to use.
+
+# Model Item Properties
+
+The XForms specification has generally fallen out of favor but it does
+provide some valuable use cases to consider when dealing with data binding,
+models, and submission of model data to a server or other persistent store.
+
+One area of interest is what XForms refers to as Model Item Properties or MIPS,
+essentially metadata for individual fields within the model. In XForms this
+model item metadata includes the following properties:
+
+- type
+- constraint
+- p3ptype
+- calculate
+- readonly
+- required
+- relevant
+
+XForms relied entirely on XML for model data making some of these MIPs seem 
+unnecessary in a JavaScript context. However, the underlying use cases remain
+valid regarding how model data should interact with your display and submission
+processes.
+
+### Type & Constraint
+
+The type and constraint MIPs relate to data validation at the model. In a
+JavaScript environment we consider these to be the purview of your model's
+setter(s). That's the essence of encapsulation. Don't let your model accept
+bad data.
+
+You can use TIBET's [formatters and validators](#formattersandvalidators)
+support within binding expressions to provide simplified data validation
+however this is not a substitute for ensuring your model does its own checks.
+
+### Calculate
+
+The calculate MIP provided XForms with a means by which properties could have
+computed values. As with type and constraint, in JavaScript computed properties
+are easy to support through the use of well-designed setters and/or getters.
+
+As with type and constraint you can leverage TIBET's binding expressions,
+which are essentially TSH expressions, to perform limited computation. A more
+maintainable design should rely on a properly encapsulated model type however.
+
+### P3PType
+
+The P3P (Platform for Privacy Preferences Project) type MIP was intended as a
+means for protecting user data which might be of a private nature. We don't
+support this property in TIBET since it has effectively been ignored outside of
+Internet Explorer.
+
+### Readonly, Required, Relevant
+
+The remaining three MIPS, readonly, required, and relevant, are used extensively
+to drive UI in modern web applications.
+
+##### Readonly
+
+
+##### Required
+
+
+##### Relevant
+
+
 
 
 # TIBET TodoMVC
