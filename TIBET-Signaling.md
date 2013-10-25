@@ -54,7 +54,7 @@ Given capture/at-target/bubble behavior the full responder chain would be:
 This is the mechanism we're all most familiar with, but it has a number of
 issues.
 
-### Responder Issues
+### Registration Issues
 
 The first problem with typical event handling is that handlers must be
 registered directly on the DOM elements in question. That means the handlers
@@ -238,10 +238,10 @@ TIBET includes a general purpose signal-driven state machine subsystem. Using
 this system your application components can signal state changes which are
 picked up by the system and forwarded to the current responder chain.
 
-When your application controller sees a StateChange event one option is for it
-to respond by swapping out its current delegate set for one specific to the new
-state. This approach would allow you to maintain separate controller objects for
-different application states.
+When your application controller sees a StateChange event one option is to
+respond by swapping its current delegate set for one specific to the new
+state. This approach allows you to maintain separate controller objects for
+different states.
 
 ### Custom Tags as Responders
 
