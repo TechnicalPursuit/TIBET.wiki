@@ -322,76 +322,60 @@ value changes it triggers a CreateItem signal containing an optional payload
 with data to initialize a new employee record.
 
 To ensure our CreateItem event targets the right model we name the model in
-a bind:scope attribute. We'll discuss model targeting in depth a bit further on.
+a bind:scope attribute. This step is critical to ensure our CreateItem event
+reaches its intended target. We'll discuss model targeting in depth a bit later.
 
 ### Retrieve (aka Read)
 
-Retrieve operations are what most binds do by default. In our bind examples 
-we've simply identified a model and the resulting records are read and processed
+Retrieve operations are what most binds do by default. In our examples thus far
+we've identified a model and the resulting record(s) are read and processed
 by whatever logic our tags and attributes imply. If the bound data source is a
 scalar value its value is used directly. If it's a collection then it is treated
-as a potential source for repeating content (based on attribute settings).
+as a potential source for repeating content.
 
-If you need to read an individual record from a set you can use either a binding
-variable such as $ITEM or a numeric reference such as $INDEX. For example, you
-can read the salary field from the currently indexed record via:
-
-    `$INDEX.salary`
-
-Likewise, you could read the third record using:
-
-    `2.salary`
-
-Finally, you can access the current item's salary using:
-
-    `$ITEM.salary`
-
-or
-
-    `$_.salary`
-
-Regardless of the specific variant you choose, all binds are processed by TIBET
-as access paths, paths which ultimately define a sequence of get calls. Our
-examples here are equivalent to:
-
-    $SCOPE.get('$INDEX').get('salary')
-
-    $SCOPE.get('2').get('salary');
-
-    $SCOPE.get('$ITEM').get('salary')
-
-    $SCOPE.get('$_').get('salary')
-
-As shown here, the current binding scope root object is represented by
-the variable $SCOPE. This variable is maintained by TIBET and adjusted to point
-to the current object being used to resolve scoped variable references.
+Retrieve expressions are processed by TIBET as access paths, paths which
+essentially define a sequence of get() calls. The get() calls are rooted at
+$SCOPE, a variable maintained by TIBET and adjusted to reference the current
+binding scope.
 
 While they're usually triggered implicitly, retrieve operations can also be
 triggered using a RetrieveItem signal containing the record identifier being
-requested (or the access path). If you're accessing a collection and you want
-the entire collection you can use a RetrieveItem signal without a record ID.
+requested (or the access path). If you want an entire collection you can use a
+RetrieveItems signal.
 
 ### Update
 
 Update operations require an existing record identifier and a new set of
-values. The record identifier can be acquired via either $ITEM or $INDEX which
-TIBET maintains automatically. You can also use your UI containment hierarchy if
-you know the triggering element will be contained inside the item element.
+values. In most cases these values are implied directly from the binding
+context and no additional effort is required on your part.
 
-As with the other CRUD operations there's an UpdateItem signal which can be
-targeted at the model to trigger the actual update. The UpdateItem signal
-requires a record identifier and a payload containing the new item data.
+In a repeating context TIBET will automatically compute the $INDEX and $ITEM
+values needed to ensure the proper item in the underlying model is updated if
+the user changes the value of a control. Since the underlying model is changing
+and the various elements may be reordered these computations are typically done
+on the fly in response to Change notifications from the repeat context.
+
+      <tr bind:repeat="employees">
+        <td><input type="text" value="`$_.fname`"/></td>
+        <td><input type="text" value="`$_.lname`"/></td>
+        <td><input type="text" value="`$_.phone`"/></td>
+        <td><input type="text" value="`$_.dob`"/></td>
+        <td><input type="text" value="`$_.salary`"/></td>
+      </tr>
+
+For updates to leaf values the $ITEM is implied by the leaf's target as well:
 
     <form bind:scope="currentEmployee">
-      <input type="text" on:change="UpdateItem" value="`fname`" />
-      <input type="text" on:change="UpdateItem" value="`lname`" />
-      <input type="text" on:change="UpdateItem" value="`phone`" />
-      <input type="text" on:change="UpdateItem" value="`dob`" />
-      <input type="text" on:change="UpdateItem" value="`salary`" />
+      <input type="text" value="`fname`" />
+      <input type="text" value="`lname`" />
+      <input type="text" value="`phone`" />
+      <input type="text" value="`dob`" />
+      <input type="text" value="`salary`" />
     </form>
 
-In the example above we've used a bind:scope on the form to create a responder
-reference the various UpdateItem signals from the fields can target.
+As with Retrieve, you can directly trigger an item update on a model using an
+UpdateItem signal. UpdateItem signals require both a record or item identifier
+and a payload containing the new data for the item.
 
 ### Delete
 
