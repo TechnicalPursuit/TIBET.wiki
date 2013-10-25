@@ -17,12 +17,8 @@ To develop effectively in TIBET you need to fully understand two things:
 <a id="responders" href="#"></a>
 # Responders
 
-One of the primary goals of TIBET's approach to web development is to force a
-convention-over-configuration model which keeps your code organized. The result
-is more maintainable code which also maximizes reusability.
-
-A key aspect of TIBET's approach is computation of what we call the responder
-chain.
+Responders are the objects whose methods make up the set of potential handlers
+for an event.
 
 Assume the following HTML:
 
@@ -47,8 +43,9 @@ With normal event handling the objects which can respond to that click are:
 
     button -> form -> div.content -> body -> html (aka document)
 
-In particular, given capture/at-target/bubble behavior your fully-specified
-responder chain would be: 
+We call the objects in this chain responders.
+
+Given capture/at-target/bubble behavior the full responder chain would be: 
 
     document -> body -> div.content -> form     (the capture phase)
     button                                      (the 'at target' phase)
@@ -56,6 +53,8 @@ responder chain would be:
 
 This is the mechanism we're all most familiar with, but it has a number of
 issues.
+
+### Responder Issues
 
 The first problem with typical event handling is that handlers must be
 registered directly on the DOM elements in question. That means the handlers
@@ -209,14 +208,14 @@ html:button tag type:
     <button t:respond="HelpController"/>
 
 Using the t:respond attribute we can tell TIBET's responder computation logic to
-compute a different responder and route to the HelpController type when it sees
-events arrive at, or originate with, this element.
+compute a different responder when it sees events arrive at, or originate with,
+this element.
 
 ##### Responder Delegates
 
 What if we have a reusable controller we want to use as a backstop for all kinds
 of events? In that case the solution is to make the controller a responder
-delegate. In other words, tell the Application (or another responder) to check
+delegate. In other words, tell any responder on the normal chain to check
 with our controller before assuming it can't handle a particular event:
 
     // Define the controller subtype for Help and a signal handler.
@@ -226,65 +225,95 @@ with our controller before assuming it can't handle a particular event:
     // Make the controller a responder delegate for the application.
     Application.addResponder(HelpAppController);
 
-Any object which implements the ResponderAPI can have one or more delegates
-which give it additional functionality without impacting direct inheritance.
+Any object which implements the ResponderAPI (addResponder, removeResponder) can
+have one or more delegates which give it additional functionality without
+impacting direct inheritance.
+
+##### State-specific Responders
+
+The responder delegate approach can be used to support state-specific
+responders.
+
+TIBET includes a general purpose signal-driven state machine subsystem. Using
+this system your application components can signal state changes which are
+picked up by the system and forwarded to the current responder chain.
+
+When your application controller sees a StateChange event one option is for it
+to respond by swapping out its current delegate set for one specific to the new
+state. This approach would allow you to maintain separate controller objects for
+different application states.
 
 ### Custom Tags as Responders
 
-We still have one other way to get handler reuse that we haven't discussed.
-And it's actually the approach you should typically consider first since it has
-the most impact on long-term reuse, ease-of-development, and maintainance:
-Create a custom tag.
+There's another way to get handler reuse that we haven't discussed, and it's
+actually the approach you should typically consider first since it has the most
+impact on long-term reuse, ease-of-development, and maintainance: Create a
+custom tag.
 
 Let's say our simple html:button isn't good enough. We want special CSS styling,
 localized content for the 'Help' text, custom event handling, etc. And we want
 to be able to reuse that functionality across multiple screens and applications.
+
 We want a button, but a special one.
 
-We can subclass html:button via:
+In TIBET you can subclass html:button using the addSubtype call: 
 
     'html:button'.addSubtype('help:button');
 
-That one line means we can now replace standard button elements with help:button
-elements. Without additional work they'll behave _identically_ to html:button:
+That one line means you can now replace html:button elements with help:button
+elements. Without additional work they'll behave identically to html:button. Our
+help:button _isa_ html:button:
 
     <help:button>Help</help:button>
 
-You don't need to define an ID since you don't need to directly access this
-button by ID to register event handlers. Likewise you don't need to specify a
-class because all custom tags are easily addressable in CSS via element rules:
+We don't need to define an ID since we don't need to directly access this
+button by ID to register event handlers. Likewise we don't need to specify a
+class because all custom tags are easily addressable in CSS via namespaced
+element rules: 
 
     help|button {
       background-color: orange;
     }
 
-You can create a reusable click handler for the help:button tag using:
+We can create a reusable click handler for our help:button tag using:
 
     'help:button'.addHandler('onClick', function(signal) {
       signal.stopPropagation();
       console.log('Help button clicked!');
     });
 
-Thanks to responder-chain filtering TIBET will never trigger that handler for
-clicks on other elements in the DOM. Likewise, it won't trigger other onClick
-handlers for the button's event since the handler ensures the signal will not
-propagate up the responder chain.
+Thanks to responder-chain filtering TIBET will never trigger our handler for
+clicks on other elements. More to the point, TIBET doesn't need us to register
+our handler. It'll be found automatically since any events on our element are
+automatically routed to the tag type.
 
-Also note that TIBET doesn't need you to register that function as a handler for
-the button. If you put a dozen help:button tags in your page none of them need
-you to do anything else, and yet every one of them will trigger the proper
-handler. TIBET automatically matches tags to their types for events of any type.
+If you put a dozen help:button tags in your page none of them need individual
+IDs and yet every one of them will trigger the proper handler. TIBET
+automatically matches elements to their tag types regardless of the specific
+event in question.
 
 This process of creating a new tag subtype can be done to any level or degree.
+
 Create a subtype of help:button with unique style or content and the inherited
 handler will still be invoked just as you'd imagine. Override it and you'll see
-the variation specific to your subtype execute instead. It all just works
-thanks to TIBET's extensive support for full-featured class-based OO.
+the variation specific to your subtype execute. It 'just works' thanks to
+TIBET's full-featured OO layer. 
 
 Best of all you now have a modular package you can share across applications or
 with others via the [TIBET Tag Store&trade;](The-TIBET-Tag-Store). If you bundle
 up your tag's JavaScript, template (not used in this example), and CSS you can
 publish your extension so anyone can leverage your tag in their applications.
+
+# Responder Recap
+
+Here are the key points to keep in mind relative to responders:
+
+1. Responders are the objects whose methods make up the set of potential
+   handlers for an event.
+2. Responder chains are ordered sequences of responders.
+3. Responder policies, Strategy-pattern functions, compute the chains.
+3. Responder policies are selected based on both signal origin and signal type.
+5. Application and URI are in _every_ responder chain result set.
 
 
 <a id="handlers" href="#"></a>
@@ -468,6 +497,14 @@ If you don't have access to the initial function handle you can look it up:
 
 In this latter case we add the handler returned via getHandler, effectively
 registering it under both names.
+
+# Handler Recap
+
+Here are the key points to keep in mind relative to handlers:
+
+1. Handler names matter. A lot.
+2. Handlers are always invoked with a Signal instance.
+3. Handlers must reside on a responder or delegate in the responder chain.
 
 # Semantic Signaling
 
