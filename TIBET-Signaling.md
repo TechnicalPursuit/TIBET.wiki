@@ -1,22 +1,25 @@
 Signaling is central to how everything works in TIBET. 
 
-The infrastructure to make signaling efficient is provided by [The
-Grid](The-TIBET-Grid), a subset of signal-related functionality woven
-into the various layers of the TIBET kernel. If you're not familiar with
-the Grid take a few minutes to read that documentation before
-continuing.
+This document drills deeper into the signaling foundation provided by
+[The Grid](The-TIBET-Grid), TIBET's core signaling subsystem. If you're not
+familar with The Grid take a few minutes to read that documentation now.
 
-Two things are central to understanding TIBET's signal-based development model:
-- [responders](#responders) (objects which own one or more handlers), and
-- [handlers](#handlers) (methods on responders which handle events).
+TIBET uses a convention-over-configuration approach to event handling rather
+than explicit registration. Events are trapped by an Event Tap, forwarded to an
+Event Hub, and dispatched by the Signal Processor to one or more handlers on one
+or more responders.
+
+Understanding how [responders](#responders) are computed and how
+[handlers](#handlers) are invoked is central to understanding how to develop
+TIBET applications.
 
 
 <a id="responders" href="#"></a>
 # Responders
 
 One of the primary goals of TIBET's approach to web development is to force a
-convention-over-configuration model which keeps your code organized for both
-large-scale applications and ease-of-reuse across multiple applications.
+convention-over-configuration model which keeps your code organized. The result
+is more maintainable applications which also maximize reusability.
 
 A key aspect of TIBET's approach is computation of an event's responder chain.
 
