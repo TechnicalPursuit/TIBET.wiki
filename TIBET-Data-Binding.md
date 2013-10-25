@@ -4,9 +4,9 @@ notification as described in [TIBET Signaling](TIBET-Signaling). You should be
 familiar with that subsystem to get the most out of the discussion that follows.
 
 In TIBET data binding is syntactic sugar for a common set of Change notification
-events, specifically Change notifications between a controller and either a view
-or a model. Everything you accomplish via TIBET's binding syntax can be done
-using standard signaling.
+events, specifically Change notifications between a controller and a view or a
+model. Everything you can do via TIBET's binding syntax can be done using
+standard signaling.
 
 TIBET's data binding sugars aim to:
 - eliminate boilerplate Change nofification handlers,
