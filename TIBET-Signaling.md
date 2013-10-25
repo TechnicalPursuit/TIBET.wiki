@@ -138,7 +138,7 @@ still reusable.
 
 TIBET's next change to typical responder chain handling is the addition of an
 ever-present Application type. This type is always given an opportunity to 
-handle any signals for your application, regardless of their source or type.
+handle any signals for your application, regardless of their source or type. 
 
 A simple application with very little complexity could have an signal handler
 for our Help button click registered via:
@@ -162,8 +162,7 @@ with event handling.
 
 We already mentioned that TIBET ensures your application controller is at the
 end of any capture or bubble phases of event dispatch. There's a second object
-in TIBET which is also effectively hard-coded into the responder chain
-computation: TIBET's URI type.
+in TIBET which is also a part of responder chain computation: TIBET's URI type.
 
 With TIBET the DOM-related capture/bubble chain for our example is actually:
 
@@ -172,9 +171,9 @@ With TIBET the DOM-related capture/bubble chain for our example is actually:
     form -> div.content -> body -> document -> URI -> Application 
 
 The specific ways in which a URI is mapped to a responder (aka routed) is
-described in [TIBET Routing](TIBET-Routing). The essense of that discussion
-shows that a URI will typically contribute an action controller as well as a
-optional subdomain and domain controllers to the responder chain.
+described in [TIBET Routing](TIBET-Routing). In essense a URI will typically
+contribute an action controller as well as optional subdomain and domain
+controllers to the responder chain.
 
 From most-specific to least-specific, Application and URI end up contributing
 the following responders:
