@@ -307,20 +307,19 @@ There are a number of common policies in TIBET signaling:
 - *DOM* - Uses DOM Level 2 semantics (DOM containment) to define the responder
   chain. The origin is the target/srcElement. Typical for low-level UI events.
   Unifies inconsistent capture and bubble semantics across all browsers.
-<br/>
+<br/><br/>
 - *Controller* - A controller-centric form of UI containment responder lookup.
   The responder chain is built of controllers, not DOM elements. This includes
   widget, page (aka url), and application controller instances.
-<br/>
+<br/><br/>
 - *Inheritance* - Uses the inheritance chain, not containment chain for response.
   Often used when signaling outside of the DOM. For example, an LnameChange
   event would typically use inheritance dispatch so that, if no handlers are
   found, lookup would continue through AspectChange, Change and so on.
-<br/>
+<br/><br/>
 - *Exception* - Use inheritance, but with error-handling-specific propagation
   logic. For example, a FileReadException isa FileIOException isa IOException
   isa Exception but lookup stops as soon as the exception is handled.
-<br/>
 
 ##### Responder vs. Dispatch Policies
 
