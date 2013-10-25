@@ -5,14 +5,18 @@ In TIBET data binding is syntactic sugar for a common set of Change notification
 events, specifically Change notifications between a controller and a view or a
 model. If you're not familiar with Change notification as described in [TIBET
 Signaling](TIBET-Signaling) you should take a few minutes to read over that
-document.
+document before proceeding.
 
 Everything you can do via binding syntax can be done using standard signaling.
 TIBET's data binding sugars:
 
 - eliminate boilerplate Change nofification handlers,
 - support one-way and two-way observation and update, and
-- integrate with TIBET Shell for piping and formatting. 
+- integrate with TIBET Shell for formatting and validation.
+
+Before we dive into data binding proper, let's review how you can use TIBET's
+signaling infrastructure to effectively leverage "auto-binding" of objects based
+on Change events.
 
 # Auto-binding via Responders
 
