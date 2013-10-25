@@ -236,7 +236,7 @@ just as they are part of every event responder chain. TIBET will automatically
 check both Application and the controllers provided by URL routing to resolve
 binding expressions.
 
-It's key to note that TIBET _does not_ check for properties, only matching get*
+It's key to note that TIBET _does not_ check for properties, only matching get\*
 methods. This ensures that you provide bound data through encapsulated API calls
 rather than through direct property access.
 
@@ -428,10 +428,11 @@ the CreateItem signal is fired TIBET will include whatever object is returned by
 $SCOPE.get('employees') on the front of the responder chain.
 
 Why does bind:scope affect your responder chain? In this case the answer is
-"Because we're talking about *Item signals". Recall that TIBET uses both the
+"Because we're talking about \*Item signals". Recall that TIBET uses both the
 event origin and event type to determine responder and dispatch policies. The
 CRUD signals point to a responder policy which relies on binding scopes rather
-than other objects to define its responder chain.
+than other objects to define its responder chain. This makes sense for those
+signal types since only a viable model object should be targeted.
 
 ### CRUD Handlers
 
@@ -454,19 +455,19 @@ what is presumably raw JSON in employeeJson. The JSONContent wrapper returned
 has default implementations for CRUD methods as well as other useful model
 operations.
 
-# Binds Are Responder Chain Updates
+# Binds Impact The Responder Chain
 
-As implied by our discussion of the bind:scope attribute's effect on
-the responder chain, binding attributes effectively alter the responder chain.
+As implied by our discussion of the bind:scope attribute, binding attributes
+can alter the responder chain. 
 
 In the absence of binding attributes only your Application and URI controller
 objects are in the responder chain for Change events. If you think about it that
-makes some sense given that a Change event from a random object outside the DOM
-can't easily be mapped to any particular UI control. As a result TIBET simply
-defaults the responder chain to the objects it's sure of, Application and URI.
+makes sense since a Change event from an object outside the DOM can't easily be
+mapped to any particular UI control. As a result TIBET defaults the responder
+chain to the objects it's sure of, Application and URI.
 
-By adding binding attributes you're telling TIBET that there are specific parts
-of the UI which need to be part of the responder chain for Change events.
+By adding binding attributes you're telling TIBET which parts of the UI need to
+be in the responder chain for Change events.
 
 When a Change event happens any elements with binding references which are
 currently visible will be pushed into the responder chain. As a result the
