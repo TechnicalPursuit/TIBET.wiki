@@ -275,7 +275,7 @@ each iteration context.
 
 The $\_ variable is an alias for $INPUT, a TIBET Shell variable which is always
 set to the current input data. Any time the shell is iterating $\_ redirects to
-$ITEM, the current value of $INPUT\[$INDEX\]. In these cases $INPUT refers to
+$ITEM, the current value of $INPUT[$INDEX]. In these cases $INPUT refers to
 the overall collection.
 
 TIBET also maintains variables for $INDEX ($#), $FOCUS ($@), and $SELECTION

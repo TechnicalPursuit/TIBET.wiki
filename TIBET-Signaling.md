@@ -642,7 +642,7 @@ Here are the key points to keep in mind relative to handlers:
 4. Handlers can be mapped to one or more unique names for reusability.
 5. Handlers must reside on a responder or delegate in the responder chain.
 
-# Semantic Signaling
+# Semantic Events
 
 The Event objects created by the native environments of both client and server
 are powerful, but they lack any kind of semantic meaning with respect to
