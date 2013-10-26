@@ -7,15 +7,15 @@ a view or a model. If you're not familiar with Change notification as described
 in [TIBET Signaling](TIBET-Signaling) you should take a few minutes to read over
 that document before proceeding.
 
-While it's true everything you can do via binding syntax can be done using
-signaling, binding sugars:
+Everything you can do via binding syntax can be done using signaling however,
+TIBET's binding sugars:
 
 - eliminate boilerplate Change nofification handlers,
 - support one-way and two-way observation and update, and
 - integrate with TIBET Shell for formatting and validation.
 
 Before we dive into data binding proper, let's quickly review how you can use
-TIBET's signaling infrastructure to "auto-bind" objects based on Change events.
+TIBET's signaling infrastructure to provide MVC behavior via automatic binding.
 
 # Auto-binding
 
@@ -29,7 +29,7 @@ Likewise, changes in model objects always utilize the current Application and
 URI controllers in the responder chain. As a result you can always put Change
 handler logic on any of the controllers which are in force to update your views.
 
-### Auto-Binding (UI to Controller)
+### Auto-Binding (View to Controller)
 
 Here's a simple example of observing a change notification from an input field
 and updating a currentEmployee model object with the new value from the field.
@@ -124,12 +124,12 @@ of urn::currentEmployee#name were to change the span content would be updated.
 
 # Binding Scopes
 
-A binding scope establishes a root object for any relative binding expressions
-found on descendent elements.
+A binding scope is a resolution context for relative binding expressions on an
+element or its descendants.
 
-In the form below we use TIBET's bind:scope attribute to reference our
-currentEmployee value holder. Within the form we can then use just the simple
-property names rather than the full URN:
+In the form below we use TIBET's bind:scope attribute to reference our previous
+currentEmployee URN. Within the form we can then use simple property names to
+access individual fields:
 
     <form bind:scope="urn::currentEmployee">
       <input type="text" value="`fname`"/>
@@ -141,8 +141,7 @@ property names rather than the full URN:
 
 You can nest scopes to any degree, the only caveat is that each relative path
 segment must make sense as input to a series of get() calls. In the previous
-example the 'fname' bind, when expanded, is equivalent to
-urn::currentEmployee.get('fname'). 
+example the 'fname' bind is equivalent to urn::currentEmployee.get('fname'). 
 
 Let's look at a more complex example involving nested scopes:
 
@@ -224,11 +223,7 @@ As long as we implement the following code our binds work as expected:
 
 Why does this work? Because Application and URI are part of every binding scope,
 just as they are part of every event responder chain. TIBET will automatically
-check Application and URI routed controllers to resolve binding expressions.
-
-It's key to note that TIBET _does not_ check for properties, only matching get\*
-methods. This ensures you provide bound data through encapsulated API rather
-than through direct property access.
+check Application and URI-routed controllers to resolve binding expressions.
 
 Keep in mind that automatic scopes are only leveraged when the binding
 expression is a relative expression. When the binding expression refers to an
@@ -272,15 +267,16 @@ As TIBET iterates in response to the bind:repeat attribute value it places the
 current item from the model into the TIBET shell variable $\_. We reference
 this variable to access the individual slots we need for each \<td\> element.
 
-Repeats can be nested. TIBET will updates the $\_ variable within each nested
-scope to ensure that the appropriate variable resolution occurs for each
-iteration context.
+Repeats can be nested. TIBET will update $\_ and other binding variables within
+each nested scope to ensure that the appropriate variable resolution occurs for
+each iteration context.
 
 ### Binding Variables
 
-The $\_ variable is a TIBET Shell variable which is always set to the current
-input data. Any time the shell is iterating the current item can be found in
-$\_. An alias for $\_ is $ITEM if you prefer to use more readable names.
+The $\_ variable is an alias for $INPUT, a TIBET Shell variable which is always
+set to the current input data. Any time the shell is iterating $\_ redirects to
+$ITEM, the current value of $INPUT\[$INDEX\]. In these cases $INPUT refers to
+the overall collection.
 
 TIBET also maintains variables for $INDEX ($#), $FOCUS ($@), and $SELECTION
 ($\*) which allow you to access the current iteration index, the currently
@@ -369,7 +365,7 @@ notifications from the repeat context.
         <td><input type="text" value="`$_.salary`"/></td>
       </tr>
 
-For updates to leaf values the $ITEM is implied by the leaf's target as well:
+For updates to leaf values $ITEM is implied by the leaf's target as well:
 
     <form bind:scope="currentEmployee">
       <input type="text" value="`fname`" />
