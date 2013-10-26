@@ -684,8 +684,7 @@ provided both an inbound and outbound format expression for the salary field.
 
 Formatters allow you to transform data from one type to another, potentially
 adjusting the representation along the way. To the extent that they should fail
-if given bad data they can also double as lightweight type checkers. When you
-need more use a validator.
+if given bad data they can also double as lightweight type checkers. 
 
 ### Validators
 
