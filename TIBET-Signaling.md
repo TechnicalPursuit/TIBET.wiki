@@ -19,14 +19,14 @@ To develop effectively with TIBET signaling you need to know:
 # Signals
 
 Signals are TIBET's answer to Events in the native JavaScript environment. In
-TIBET when you want to notify potential observers that something has happened
-you trigger a signal. When a native event has occurred TIBET automatically wraps
-it in a Signal.
+TIBET when you want to notify observers that something has happened you trigger
+a signal. When a native event has occurred TIBET automatically wraps it in a
+Signal.
 
 All event-handling in TIBET (other than the event-handling done by the Event Tap
-portion of the Grid) is actually Signal-handling. All handlers invoked by TIBET
-take a Signal as their first parameter, even handlers whose ultimate goal is to
-process a native event.
+) is actually Signal-handling. All handlers invoked by TIBET take a Signal as
+their first parameter, even handlers whose ultimate goal is to process a native
+event.
 
 ### Signal Types
 
@@ -68,34 +68,30 @@ least-specific order.
 
 ##### Event Signals
 
-Event signals are the subset of Signal types which wrap native Event objects.
-There's an Event signal subtype for each native event type and the methods on
-these types help ensure that any cross-container Event differences are handled
-properly.
+Event signals are the subset of Signal types which wrap native Events. There's
+an EventSignal subtype for each Event type and the methods on these signal types
+ensure cross-container Event differences are handled properly.
 
 You don't normally create and fire an Event signal yourself, they're created by
 the signaling system after the low-level Event is captured by the Event Tap.
-Before a handler is invoked any low-level Event instance is wrapped in the
-proper signal type.
+Before a handler is invoked each Event instance is wrapped in a Signal.
 
-When creating unit tests, functional tests, or automation scripts however you
-can create and fire EventSignal subtype instances. Doing so will cause a
-synthetic event to be constructed and wrapped. Any handlers you've created will
-be unaware of the difference.
+You can create and fire EventSignals for unit tests, functional tests, or
+automation scripts. Doing so will cause a synthetic event to be constructed and
+wrapped. Any handlers you've created will be unaware of the difference.
 
     ClickEvent.fire({x: 123, y:456});    
 
 In the example above we've triggered a ClickEvent (TIBET's wrapper for a native
-Click) providing a payload containing x and y data for the click.
+Click) providing x and y data for the click.
 
 Event signals use DOM-related responder and dispatch policies by default.
 
 ##### Exception Signals
 
-Standard JavaScript includes a try/catch mechanism triggered by the throw()
-call. This low-level error-handling mechanism is extremely useful but it is
-limited in that you can't recover and continue from a throw call. In TIBET we
-use Exceptions instead.
+JavaScript includes a try/catch mechanism triggered by the throw() call. This
+low-level error-handling mechanism is extremely useful but it is limited in that
+you can't recover and continue from a throw call. In TIBET we use Exceptions.
 
 TIBET includes a signal-based Exception subsystem that relies on a hierarchy of
 Signal subtypes rooted at Exception. When you encounter a problem in your TIBET
@@ -104,14 +100,13 @@ code you should raise() an Exception instead of throw()ing an Error:
     this.raise('FileAccessException', {...});
 
 The raise() call is a wrapper which fire()'s exception signals. Handlers in your
-code are then asked to handle the Exception just as with any other Signal type.
-If any handler invokes preventDefault the exception is considered handled,
-otherwise throw() is called.
+code are invoked to handle the Exception as with any Signal type. If any handler
+invokes preventDefault() the exception is considered handled, otherwise throw()
+is called.
 
 By using signaling to support exception handling TIBET gives you a way to
-perform much more comprehensive error handing. Exceptions don't immediately
-imply the call stack will be terminated. Recoverable error-handling is easy in
-TIBET via Exceptions.
+perform comprehensive and recoverable error handing. Exceptions don't
+immediately imply the call stack will be terminated as with try/catch.
 
 ### Signal Data
 
@@ -131,9 +126,8 @@ to a particular signal instance:
 - How:   Responder/Dispatch policy specification. Literally how to process.
 
 Generic signals are typically a combination of origin and signal type, although
-even origin is optional in some sense. If the signal needs to communicate other
-data that can be passed to the fire() call, whose parameters define the signal
-payload.
+origin is optional. If the signal needs to communicate other data that can be
+passed to the fire() call, whose parameters define the signal payload.
 
 Event signals contain the original Event object as their payload. The origin is
 set by the target or srcElement if there is one. Otherwise any information from
@@ -143,8 +137,8 @@ Exceptions raise()d outside of a try/catch typically contain a payload with an
 error message and contextual data on the error. Exceptions raised within a
 try/catch typically contain the Error instance as their payload.
 
-Regardless of the specifics, once a signal has been triggered the signaling
-system takes over to find appropriate responders and handlers.
+Once a signal has been triggered the signaling system takes over to find
+appropriate responders and handlers.
 
 
 <a id="responders" href="#"></a>
