@@ -1,22 +1,21 @@
 Data binding is the common term used to describe mapping fields in a model to
-fields in a user interface.
+various aspects of a user interface.
 
-In TIBET data binding is syntactic sugar for a common set of Change notification
-events, specifically Change notifications between a controller and a view or a
-model. If you're not familiar with Change notification as described in [TIBET
-Signaling](TIBET-Signaling) you should take a few minutes to read over that
-document before proceeding.
+In TIBET data binding is primarily syntactic sugar for a common set of Change
+notification events, specifically Change notifications between a controller and
+a view or a model. If you're not familiar with Change notification as described
+in [TIBET Signaling](TIBET-Signaling) you should take a few minutes to read over
+that document before proceeding.
 
-Everything you can do via binding syntax can be done using standard signaling.
-TIBET's data binding sugars:
+While it's true everything you can do via binding syntax can be done using
+signaling, binding sugars:
 
 - eliminate boilerplate Change nofification handlers,
 - support one-way and two-way observation and update, and
 - integrate with TIBET Shell for formatting and validation.
 
-Before we dive into data binding proper, let's review how you can use TIBET's
-signaling infrastructure to effectively leverage "auto-binding" of objects based
-on Change events.
+Before we dive into data binding proper, let's quickly review how you can use
+TIBET's signaling infrastructure to "auto-bind" objects based on Change events.
 
 # Auto-binding
 
@@ -29,10 +28,6 @@ your tags, URI controllers, or Application controller.
 Likewise, changes in model objects always utilize the current Application and
 URI controllers in the responder chain. As a result you can always put Change
 handler logic on any of the controllers which are in force to update your views.
-
-For simple applications manual data binding is unnecessary, it's automatic if
-you follow TIBET conventions for Change handler definition. A few examples
-should help to make this a little clearer.
 
 ### Auto-Binding (UI to Controller)
 
@@ -57,11 +52,10 @@ handler for, but that's all. The connection itself is completely automatic.
 
 ### Auto-Binding (Model to Controller)
 
-Assuming our Employee instance is tucked away in urn::currentEmployee, if we
-change the model using any mutator such as set(), setSalary(), etc. a Change
-signal will be triggered. Since the Application and URI controllers are in every
-Change signal responder chain we can implement a handler to reflect these
-changes in the UI:
+Assuming we have a model with an ID of CurrentEmployee, if we change the model
+using any mutator such as set(), setSalary(), etc. a Change signal will be
+triggered. Since the Application and URI controllers are in every signal
+responder chain we can implement a handler to reflect these changes in the UI:
 
     Application.addHandler('onLnameChangeOfCurrentEmployee', function(s) {
         var value = s.getNewValue();
@@ -75,11 +69,10 @@ automatically by the signaling infrastructure when the model signals Change.
 
 ### Auto-binding (Bi-Directional)
 
-In our previous example we used a handler of onLnameChangeOfCurrentEmployee.
-That handler defines both the event and origin of interest. What if we didn't
-have the origin? In that case the handler could be called from either the model
-or the UI (given our previous mapping of on:change="LnameChange"). When that's
-the case we have a handler which can do both jobs at once:
+Our first example used a handler name of 'onLnameChange'. It turns out that
+depending on configuration that handler could be called from both the UI and the
+model. Both signal LnameChange. So our first handler could be expanded to be
+bi-directional:
 
     Application.addHandler('onLnameChange', function(s) {
         var value = s.getNewValue();
@@ -94,10 +87,10 @@ the case we have a handler which can do both jobs at once:
 Here we've implemented a handler which automatically updates both the model and
 the UI any time a change to lname occurs, regardless of its source.
 
-Change notifications don't recurse. TIBET's change notification machinery won't
-signal unless a true change takes place. Even so, we can keep things a little
-more efficient by passing false to the set() calls to tell them not to bother
-with change notification.
+TIBET's change notification machinery won't signal unless a true change takes
+place so we don't have to worry about recursive notifications here. Even so, we
+can keep things a little more efficient by passing false to the set() calls to
+skip change notification.
 
 # Explicit Binding 
 
@@ -177,7 +170,7 @@ Here we've replaced our absolute URN with a reference to an EmployeeController
 type (on the body) and a currentEmployee aspect (on a bind:scope element) to
 create a nested bind structure.
 
-The following code implements what's needed to support the markup:
+The following code implements what's needed to support the updated markup:
 
     Controller.addSubtype('EmployeeController');
 
@@ -271,13 +264,17 @@ includes a bind:repeat attribute referencing 'employees' as a model object.
 
     </table>
 
-In this example TIBET will locate the employees object and iterate across it.
+In this example TIBET will locate the 'employees' object and iterate across it.
 For each iteration the entire row and its descendent elements will be cloned to
 produce a new row for each item in the employee collection.
 
 As TIBET iterates in response to the bind:repeat attribute value it places the
 current item from the model into the TIBET shell variable $\_. We reference
 this variable to access the individual slots we need for each \<td\> element.
+
+Repeats can be nested. TIBET will updates the $\_ variable within each nested
+scope to ensure that the appropriate variable resolution occurs for each
+iteration context.
 
 ### Binding Variables
 
@@ -289,6 +286,8 @@ TIBET also maintains variables for $INDEX ($#), $FOCUS ($@), and $SELECTION
 ($\*) which allow you to access the current iteration index, the currently
 focused item(s), and the currently selected item(s) respectively.
 
+A special variable, $SCOPE, is maintained for all shell expressions which 
+contains the current binding scope for variable resolution.
 
 # CRUD Support
 
@@ -301,8 +300,6 @@ slightly longer answer is that TIBET expects a certain set of signals which are
 specific to item manipulation within a collection. By ensuring that you trigger
 these signals and target them at the proper model containers you can easily
 process CRUD updates to your model objects.
-
-Let's take a look at each of the four operations, starting with Create.
 
 ### Create
 
@@ -414,12 +411,6 @@ TIBET includes a number of pre-built types which can wrap JSON and/or XML data
 to provide support for the various \*Item signals used for CRUD operations. This
 allows you to quickly wrap raw JSON or XML and use it to drive your UI.
 
-    var employees = JSONContent.construct(employeeJson);
-
-Here we create an employees object of type JSONContent which is initialized with
-what is presumably raw JSON. The JSONContent wrapper returned has default
-implementations for CRUD methods as well as other useful model operations.
-
 ### Model Targeting
 
 The CRUD signals we've just discussed have to target a model to be effective. In
@@ -529,40 +520,63 @@ responder chain for the events triggered by this button.
 
 ### Embedded Binds
 
-As we just mentioned, the default attribute impacted by bind:\* attributes is
-the 'value' aspect of the element. Binds can also target other attributes of the
-element but to do so you have to embed the binding syntax within the target
-attribute in question.
+As we just mentioned, the attribute impacted by bind:\* attributes is the
+value attribute of the element. Binds can target other attributes but to do so
+you have to embed the binding syntax within the target attribute in question.
 
-For example, if we want to impact the class attribute of an element using a
+For example, if we want to update the class attribute of an element using a
 bind we'd need to use something like this:
 
     <span class="`bind:in=messageClass`">`message`</span>
 
-In the example above assume our span is holding some form of message. It might
-be a warning, or an error, or a simple status message. The content of the
-message is driven by a bind against the 'message' aspect of $SCOPE but the class
-attribute value is driven by a one-way bind against the 'messageClass' aspect.
+In the example above our span is holding some form of message. It might be a
+warning, an error, or a status message. The content of the message is bound to
+the 'message' aspect of $SCOPE but the class attribute is bound to the
+'messageClass' aspect.
 
-You can embed any bind:\* prefix content using this approach.
+You can embed any bind:\* prefix content using this approach and use it on any
+attribute whose value you want to affect.
+
+### Existence Binds
+
+There's one special case that can't easily be handled using the syntax we've
+shown so far.
+
+HTML and HTML5 include some attributes whose mere existence affects your UI.
+Examples are 'checked', 'disabled', 'readonly', and 'required'. For these
+attributes existence alone causes them to have a value of "true" regardless of
+their actual content. Setting disabled="false" still results in the browser
+treating disabled as true.
+
+There are a couple of ways of dealing with these attributes, all of which
+require that you "externalize" the binding specification since you can't use the
+attribute itself. Which leads us to our next topic.
 
 ### Binding Elements
 
 A third way to specify a bind is to use a separate bind element linked to the
 target element through a bind:id attribute:
 
-    <bind:info id="message-bind" target="@class" in="messageClass"/>
+    <bind:info id="ssn-bind" exist="@required" in="ssnRequired"/>
 
-    <span bind:id="message-bind">`message`</span>
+    <input type="text" name="ssn" id="ssn-field" bind:id="ssn-bind"/>
 
-In this case we've externalized the binding information so we could potentially
-drive multiple elements on the page from a single binding location. For example,
-we might update both the span and a related button to acknowledge the message so
-their both use the value of 'messageClass' as their class attribute.
+In this case we've externalized the binding information for an existence
+attribute (required) which we want to manage based on the value of the binding
+expression ssnRequired.
 
-The bind:info element's attributes include in:, out:, io:, type:, and variations
-on type specific to in/out direction (in\_type:, out\_type:, io\_type). The same
-attributes can be used on any element provided they use the bind: prefix.
+Binding elements have a number of attributes which can be used to describe
+different types of binds. We've already seen some of these in use as standalone
+attributes such as bind:in, bind:out, bind:io, bind:type, etc. Here's the full
+list:
+
+- bind:io     - Bi-directional binding expression.
+- bind:in     - Inbound binding expression.
+- bind:out    - Outbound binding expression.
+- bind:err    - Error binding expression. (Formats TIBET stderr).
+- bind:scope  - Binding scope expression.
+- bind:exist  - Existence attribute binding. (bind:info element only).
+- bind:type   - Value type specifier. (bind:info element only).
 
 # Full Binding Syntax
 
@@ -607,8 +621,8 @@ through a SalaryModel type. In this case we can assume the SalaryModel type
 removes any currency symbols, thousands separators, etc. and checks whether
 the remaining input is a valid value for a salary (non-negative Number etc).
 
-As you can see, replacing the element-based bind: attributes with an external
-bind:info element containing those attributes is just as straightforward:
+Replacing the element-based bind: attributes with an external bind:info element
+is straightforward:
 
     <input type="text" bind:id="salary-bind"/>
 
@@ -616,23 +630,25 @@ bind:info element containing those attributes is just as straightforward:
         in="#salary | SalaryDisplay" 
         out="$_ | SalaryModel" />
 
-In this example we've simply leveraged a bind:info element to externalize the
-binding metadata. We then reference that potentially shared binding data from
-our input field via the bind:id attribute.
+In this example we've leveraged a bind:info element to externalize the binding
+metadata. We then reference that binding specification from our input field via
+the bind:id attribute. This approach lets you share common binding data across
+fields.
 
 ### Embedded JSON Syntax
 
 When you're dealing with an embedded bind in an attribute you have to use a
 slightly different syntax, effectively embedded JSON, to contain the various
-attributes and their values.
+binding attributes and their values.
 
-The specific JSON used resembles:
+The specific JSON used can include any of the following:
 
     {
-      "in": "TIBET Shell expression for the bind:in attribute",
-      "out": "TIBET Shell expression for the bind:out attribute",
+      "io": "bi-directional binding expression",
+      "in": "inbound binding expression (model => control)",
+      "out": "outbound binding expression (control => model)",
       "scope": "data source name, URL, or other scope specifier",
-      "type": "optional validator for inbound pipeline (in:)"
+      "type": "bi-directional type validator"
     }
 
 For example:
@@ -773,18 +789,18 @@ For example:
     />
 
 The 'type' attribute in our embedded JSON is effectively a bind:type attribute.
-This attribute impacts both in: and out: pipelines. You can alternatively use
-in\_type, and out\_type as needed to specify a validator to use per direction.
+The bind:type attribute is analogous to xsi:type but where xsi:type is used to
+validate the value property bind:type is used to validate $SCOPE.
 
 # Model Item Properties
 
-The XForms specification has generally fallen out of favor but it does
-provide some valuable use cases to consider when dealing with data binding,
-models, and submission of model data to a server or other persistent store.
+The XForms specification has generally fallen out of favor but it provides some
+valuable use cases to consider when dealing with data binding, models, and
+submission of model data to a server or other persistent store.
 
-One area of interest is what XForms refers to as Model Item Properties or MIPS,
-essentially metadata for individual fields within the model. In XForms this
-model item metadata includes the following properties:
+One area of interest is what XForms refers to as Model Item Properties or MIPs,
+external metadata for individual fields within the model. In XForms 1.0 this
+model property metadata includes the following aspects:
 
 - type
 - constraint
@@ -794,51 +810,56 @@ model item metadata includes the following properties:
 - required
 - relevant
 
-XForms relied entirely on XML for model data making some of these MIPs seem 
-unnecessary in a JavaScript context. However, the underlying use cases remain
-valid regarding how model data should interact with your display and submission
-processes.
+XForms 1.0 relies entirely on XML for model data making some of these MIPs seem 
+kludgey. However, the core use cases remain valid with respect to how model data
+should interact with your display and submission processes.
 
 ### Type & Constraint
 
-The type and constraint MIPs relate to data validation at the model. In a
-JavaScript environment we consider these to be the purview of your model's
-setter(s). That's the essence of encapsulation. Don't let your model accept
-bad data.
+The type and constraint MIPs relate to data validation at the model. Via type
+and constraint you are able to specify either an XMLSchema type or a constraint
+function to be used to validate model data. Validation can be immediate or prior
+to submission.
 
-You can use TIBET's [formatters and validators](#formattersandvalidators)
-support within binding expressions to provide simplified data validation
-however this is not a substitute for ensuring your model does its own checks.
+You can use TIBET's [formatters and validators](#formattersandvalidators) within
+binding expressions to provide simple data conversion and validation. For more
+advanced operations, or to truly ensure data integrity, you should leverage an
+encapsulating type.
 
 ### Calculate
 
-The calculate MIP provided XForms with a means by which properties could have
-computed values. As with type and constraint, in JavaScript computed properties
-are easy to support through the use of well-designed setters and/or getters.
+The calculate MIP provided XForms with a means by which model values could be
+computed. This was challenging in XML but is trivial in JavaScript. As a
+result you can usually rely on simple setter/getter logic to compute values.
 
 As with type and constraint you can leverage TIBET's binding expressions,
-which are essentially TSH expressions, to perform limited computation. A more
-maintainable design should rely on a properly encapsulated model type however.
+which are essentially TSH expressions, to perform limited computation. If your
+models have complex data dependencies or computations an encapsulating type is a
+better option.
 
 ### P3PType
 
 The P3P (Platform for Privacy Preferences Project) type MIP was intended as a
-means for protecting user data which might be of a private nature. We don't
-support this property in TIBET since it has effectively been ignored outside of
-Internet Explorer.
+means for protecting user data which might be of a private nature. Since P3P has
+been largely ignored (only IE support it) we don't support this MIP in TIBET.
 
-### Readonly, Required, Relevant
+### Readonly
 
-The remaining three MIPS, readonly, required, and relevant, are used extensively
-to drive UI in modern web applications.
+In XForms you can mark an entire model, or any portion of a model, as readonly.
+When this constraint is in force it's presumed that any control which is bound
+to the readonly data would render to reflect that its value cannot be changed.
 
-##### Readonly
+HTML5 supports a readonly attribute which affects control editing and display.
+Unfortunately, there's no cross-browser standard for how readonly controls
+render, nor is the attribute related in any way to the state of the underlying
+model.
 
 
-##### Required
+
+### Required
 
 
-##### Relevant
+### Relevant
 
 
 

@@ -247,10 +247,9 @@ approach allows you to maintain separate controllers for different states.
 
 ### Custom Tags as Responders
 
-There's another way to get handler reuse that we haven't discussed, and it's
-actually the approach you should typically consider first since it has the most
-impact on long-term reuse, ease-of-development, and maintainance: Create a
-custom tag.
+We touched briefly on the idea of tag types as event responders. We believe
+that's the approach you should typically consider first since it has the most
+impact on long-term reuse, ease-of-development, and maintainance.
 
 Let's say our simple html:button isn't good enough. We want special CSS styling,
 localized content for the 'Help' text, custom event handling, etc. And we want
