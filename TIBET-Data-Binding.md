@@ -2,10 +2,10 @@ Data binding is the common term used to describe mapping fields in a model to
 various aspects of a user interface.
 
 In TIBET data binding is primarily syntactic sugar for a common set of Change
-notification events, specifically Change notifications between a controller and
-a view or a model. If you're not familiar with Change notification as described
-in [TIBET Signaling](TIBET-Signaling) you should take a few minutes to read over
-that document before proceeding.
+notifications, specifically notifications between a controller and a view or a
+model. If you're not familiar with Change notification as described in [TIBET
+Signaling](TIBET-Signaling) you should take a few minutes to read over that
+document before proceeding.
 
 Everything you can do via binding syntax can be done using signaling however,
 TIBET's binding sugars:
@@ -22,7 +22,7 @@ TIBET's signaling infrastructure to provide MVC behavior via automatic binding.
 As TIBET's signaling discussion outlines, changes to the UI are automatically
 conveyed to responder chain objects including tags, URI controllers, and
 Application controllers. This process inherently allows a model's data to be
-updated in response to user events provided you handle those events in either
+updated in response to user actions provided you handle those actions in either
 your tags, URI controllers, or Application controller.
 
 Likewise, changes in model objects always utilize the current Application and
@@ -38,7 +38,7 @@ changes:
 
     <input type="text" id="lname" on:change="LnameChange"/>
 
-We implement onLnameChange in our Application controller to handle the events:
+We implement onLnameChange in our Application controller to handle the signal:
 
     Application.addHandler('onLnameChange', function(s) {
       var value = s.getNewValue();
@@ -92,7 +92,7 @@ place so we don't have to worry about recursive notifications here. Even so, we
 can keep things a little more efficient by passing false to the set() calls to
 skip change notification.
 
-# Explicit Binding 
+# Simple Binding 
 
 If you look at the code in the previous examples you start to see a common
 pattern of getting a value, getting an object, and setting one of the object's
@@ -128,7 +128,8 @@ be to a scalar while the typical bind for a select control's option set should
 be to a collection.
 
 TIBET's tag type wrappers will automatically process their data sources in the
-appropriate fashion without the need for special repeat syntax.
+appropriate fashion without the need for special repeat syntax provided you bind
+them to the right source data.
 
 # Binding Scopes
 
@@ -194,7 +195,7 @@ can then be accessed via get() to acquire individual field data.
 
 ### Automatic Scopes
 
-In addition to their role in event responder chains your Application and URI
+In addition to their role in signal responder chains your Application and URI
 controllers also serve as implicit binding scopes. In other words binds can
 automatically rely on these controllers to provide their data.
 
@@ -230,7 +231,7 @@ As long as we implement the following code our binds work as expected:
     });
 
 Why does this work? Because Application and URI are part of every binding scope,
-just as they are part of every event responder chain. TIBET will automatically
+just as they are part of every signal responder chain. TIBET will automatically
 check Application and URI-routed controllers to resolve binding expressions.
 
 Keep in mind that automatic scopes are only leveraged when the binding
@@ -318,8 +319,8 @@ In the example shown above we configure the input field such that any time its
 value changes it triggers a CreateItem signal containing an optional payload
 with data to initialize a new employee record.
 
-To ensure our CreateItem event targets the right model we name the model in
-a bind:scope attribute. This step is critical to ensure our CreateItem event
+To ensure our CreateItem signal targets the right model we name the model in
+a bind:scope attribute. This step is critical to ensure our CreateItem signal
 reaches its intended target. We'll discuss model targeting in depth a bit later.
 
 CreateItem signals can include payload data describing the position for the new
@@ -351,19 +352,18 @@ binding scope.
 While they're usually triggered implicitly, retrieve operations can also be
 triggered using a RetrieveItem signal containing the record identifier being
 requested (or the access path). If you want an entire collection you can use a
-RetrieveItems signal.
+record identifier of '*'.
 
 ### Update
 
-Update operations require an existing record identifier and a new set of
+Update operations require existing record identifier(s) and a new set of
 values. In most cases these values are implied directly from the binding
 context and no additional effort is required on your part.
 
-In a repeating context TIBET will compute the $INDEX and $ITEM values needed to
-ensure the proper item in the model is updated if the user changes the value of
-a control. Since the underlying model is dynamic and the various elements may be
-reordered these computations are typically done on the fly in response to Change
-notifications from the repeat context.
+In a repeating context TIBET uses $SELECTION to determine the values needed to
+ensure the proper items in the model are updated. Since model data is dynamic
+and the various elements may be reordered these computations are typically done
+on the fly.
 
       <tr bind:repeat="employees">
         <td><input type="text" value="`$_.fname`"/></td>
@@ -373,7 +373,8 @@ notifications from the repeat context.
         <td><input type="text" value="`$_.salary`"/></td>
       </tr>
 
-For updates to leaf values $ITEM is implied by the leaf's target as well:
+In a non-repeating context the current item's bind implicitly defines the
+target:
 
     <form bind:scope="currentEmployee">
       <input type="text" value="`fname`" />
@@ -384,7 +385,8 @@ For updates to leaf values $ITEM is implied by the leaf's target as well:
     </form>
 
 As with Retrieve, you can directly trigger an item update on a model using an
-UpdateItem signal.
+UpdateItem signal. If you provide a set of record IDs then the update values are
+applied to all the records identified. Use '*' to update all records.
 
 ### Delete
 
@@ -395,25 +397,29 @@ signal is all that's needed.
     <button on:activate="DeleteItem" bind:scope="employees">Delete Item</button>
 
 This example shows a Delete button which will remove the current $SELECTION (a
-list of one or more selected $ITEM(s)) from our model. Note that the $SELECTION
-variable reference is implicit. When a DeleteItem event is triggered the record
-specifier defaults to $SELECTION. You can target individual items using $ITEM or
-any other value which specifies the records to delete.
+list of one or more selected items from our model. Note that the $SELECTION
+variable reference is implicit. When a DeleteItem signal is triggered the record
+specifier defaults to $SELECTION. You can target individual items using any
+value which specifies the records to delete. Use '*' to delete all records.
 
 ### CRUD Handlers
 
-To support CRUD event processing it's important that your model objects
+To support CRUD signal processing it's important that your model objects
 implement one or more of:
 
     onCreateItem
-    onCloneItem
     onRetrieveItem
     onUpdateItem
     onDeleteItem
 
-TIBET includes a number of pre-built types which can wrap JSON and/or XML data
-to provide support for the various \*Item signals used for CRUD operations. This
-allows you to quickly wrap raw JSON or XML and use it to drive your UI.
+TIBET includes Content types which can wrap JSON and/or XML data to provide
+support for the various \*Item signals used for CRUD operations. This allows you
+to quickly wrap raw JSON or XML and use it to drive your UI.
+
+The Content hierarchy not only includes support for CRUD methods but also
+includes the ability to define a schema (either XMLSchema or JSONSchema) for the
+content being managed. This allows you to create "smart data" with a minimum of
+code.
 
 ### Model Targeting
 
@@ -433,7 +439,7 @@ $SCOPE.get('employees') on the front of the responder chain.
 
 Why does bind:scope affect your responder chain? In this case the answer is
 "Because we're talking about \*Item signals". Recall that TIBET uses both the
-event origin and event type to determine responder and dispatch policies. The
+signal origin and signal type to determine responder and dispatch policies. The
 CRUD signals point to a responder policy which relies on binding scopes rather
 than other objects to define its responder chain.
 
@@ -441,7 +447,7 @@ than other objects to define its responder chain.
 
 The $\_ variable is an alias for $INPUT, a TIBET Shell variable which is always
 set to the current input data. Any time the shell is iterating $\_ redirects to
-$ITEM, the current value of $INPUT[$INDEX]. In these cases $INPUT refers to
+$ITEM, the current value of $INPUT[$INDEX]. For iteration data $INPUT refers to
 the overall collection.
 
 TIBET also maintains variables for $INDEX ($#), $FOCUS ($@), and $SELECTION
@@ -451,6 +457,9 @@ focused item(s), and the currently selected item(s) respectively.
 A special variable, $SCOPE, is maintained for all shell expressions which 
 contains the current binding scope for variable resolution.
 
+The [TIBET Shell](The-TIBET-Shell) documentation contains more information on
+shell variables and syntax.
+
 
 # Binds Impact The Responder Chain
 
@@ -458,21 +467,21 @@ As implied by our discussion of the bind:scope attribute, binding attributes
 can alter the responder chain. 
 
 In the absence of binding attributes only your Application and URI controller
-objects are in the responder chain for Change events. If you think about it that
-makes sense since a Change event from an object outside the DOM can't easily be
-mapped to any particular UI control. As a result TIBET defaults the responder
-chain to the objects it's sure of, Application and URI.
+objects are in the responder chain for Change or \*Item signals. If you think
+about it that makes sense since a Change signal from an object outside the DOM
+can't easily be mapped to any particular UI control. As a result TIBET defaults
+the responder chain to the objects it's sure of, Application and URI.
 
 By adding binding attributes you're telling TIBET which parts of the UI need to
-be in the responder chain for Change events.
+be in the responder chain for Change signals.
 
-When a Change event happens any elements with binding references which are
+When a Change signal happens any elements with binding references which are
 currently visible will be pushed into the responder chain. As a result the
-Change event is ultimately delivered to the types in question for handling. The
+Change signal is ultimately delivered to the types in question for handling. The
 mix of types includes each tag type for any elements in the chain as well as any
 controller types which may be referenced in bind:scope declarations.
 
-The nice thing about dispatching the Change event to the various tag types is
+The nice thing about dispatching the Change signal to the various tag types is
 that, regardless of how complex a particular widget might be, the tag type is
 always the smartest component regarding the proper response to state changes.
 
@@ -534,7 +543,7 @@ The bind:out attribute defines a target for the bind but doesn't set up any
 observations since the control itself isn't actually reflecting any data from
 the model (i.e. there's no implied RetrieveItem signal here). The binding
 attribute is being used in this case purely to ensure that our model is on the
-responder chain for the events triggered by this button.
+responder chain for the signals triggered by this button.
 
 ### Embedded Binds
 
