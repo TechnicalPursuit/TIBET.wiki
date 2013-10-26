@@ -122,6 +122,14 @@ In this latter case we've effectively created a read-only bind since there's no
 means by which the user can edit the span's content. Nevertheless, if the value
 of urn::currentEmployee#name were to change the span content would be updated. 
 
+You should bind scalar controls to scalar data sources and "collection-oriented"
+controls to collections. For example, the typical bind for an input field should
+be to a scalar while the typical bind for a select control's option set should
+be to a collection.
+
+TIBET's tag type wrappers will automatically process their data sources in the
+appropriate fashion without the need for special repeat syntax.
+
 # Binding Scopes
 
 A binding scope is a resolution context for relative binding expressions on an
@@ -314,22 +322,26 @@ To ensure our CreateItem event targets the right model we name the model in
 a bind:scope attribute. This step is critical to ensure our CreateItem event
 reaches its intended target. We'll discuss model targeting in depth a bit later.
 
-### Clone (Create From Existing)
+CreateItem signals can include payload data describing the position for the new
+item and whether it should be placed before or after that insertion point in
+addition to field data for the new record.
+
+##### Clone (Create from Existing)
 
 A common operation in many tabular data sets is the creation of a new item using
-an existing item as a template. TIBET supports this through a slightly different
-signal, CloneItem, which takes an existing record/item identifier.
+an existing item as a template. TIBET supports this through special payload
+parameters on the CreateItem signal.
 
-As with other CRUD method signals, you simply need to trigger the signal with
-the proper payload and ensure that it targets the desired model object.
+If you provide a reference to an existing item as the "template" property of
+your CreateItem signal TIBET will clone that item to create the new item. If
+your signal also includes field data that field data will overlay the template
+values.
 
 ### Retrieve (aka Read)
 
 Retrieve operations are what most binds do by default. In our examples thus far
 we've identified a model and the resulting record(s) are read and processed
-by whatever logic our tags and attributes imply. If the bound data source is a
-scalar value its value is used directly. If it's a collection then it is treated
-as a potential source for repeating content.
+by whatever logic our tags and attributes imply. 
 
 Retrieve expressions are processed by TIBET as access paths, paths which
 essentially define a sequence of get() calls. The get() calls are rooted at
