@@ -267,23 +267,19 @@ As TIBET iterates in response to the bind:repeat attribute value it places the
 current item from the model into the TIBET shell variable $\_. We reference
 this variable to access the individual slots we need for each \<td\> element.
 
+A variation on repeat is simplified range iteration:
+
+    <tr bind:repeat="1 to 10">
+      ...
+    </tr>
+
+When you have a fixed range for your iteration you can use this N-to-M syntax to
+avoid an extra bind. In this case the $SCOPE for templated content will be taken
+from any bind:scope in context.
+
 Repeats can be nested. TIBET will update $\_ and other binding variables within
 each nested scope to ensure that the appropriate variable resolution occurs for
 each iteration context.
-
-### Binding Variables
-
-The $\_ variable is an alias for $INPUT, a TIBET Shell variable which is always
-set to the current input data. Any time the shell is iterating $\_ redirects to
-$ITEM, the current value of $INPUT[$INDEX]. In these cases $INPUT refers to
-the overall collection.
-
-TIBET also maintains variables for $INDEX ($#), $FOCUS ($@), and $SELECTION
-($\*) which allow you to access the current iteration index, the currently
-focused item(s), and the currently selected item(s) respectively.
-
-A special variable, $SCOPE, is maintained for all shell expressions which 
-contains the current binding scope for variable resolution.
 
 # CRUD Support
 
@@ -428,6 +424,20 @@ Why does bind:scope affect your responder chain? In this case the answer is
 event origin and event type to determine responder and dispatch policies. The
 CRUD signals point to a responder policy which relies on binding scopes rather
 than other objects to define its responder chain.
+
+### Scoped Variables
+
+The $\_ variable is an alias for $INPUT, a TIBET Shell variable which is always
+set to the current input data. Any time the shell is iterating $\_ redirects to
+$ITEM, the current value of $INPUT[$INDEX]. In these cases $INPUT refers to
+the overall collection.
+
+TIBET also maintains variables for $INDEX ($#), $FOCUS ($@), and $SELECTION
+($\*) which allow you to access the current iteration index, the currently
+focused item(s), and the currently selected item(s) respectively.
+
+A special variable, $SCOPE, is maintained for all shell expressions which 
+contains the current binding scope for variable resolution.
 
 
 # Binds Impact The Responder Chain
