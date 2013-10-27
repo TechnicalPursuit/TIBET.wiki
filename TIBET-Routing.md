@@ -1,6 +1,4 @@
-Routing maps an incoming URL request to an appropriate handler. While this
-process has existed on the server-side for years it's relatively new to the
-client-side, due largely to recent HTML5 History API adoption by browsers.
+Routing maps an incoming URL request to an appropriate handler. 
 
 The basic goals of every routing solution are simple:
 
@@ -13,6 +11,10 @@ which have found success in the developer community on both sides of the wire.
 
 ### Routing References
 
+The documentation on [Rails Routing](http://guides.rubyonrails.org/routing.html)
+covers the majority of URL routing use cases. This is a great document to absorb
+to get a sense of the full set of requirements for URL routing.
+
 In Rails routes are URL pattern mappings you place in a single file, routes.rb,
 used by the entire application. As each URL is requested an order-dependent
 search for a matching entry is done. The first match wins and the URL and any
@@ -21,28 +23,21 @@ dynamic parameter data are passed to the controller/action mapped to the route.
 Rails routing patterns use a colon (:) prefix for dynamic portions of the URL.
 These portions are treated as existence patterns, effectively `(.+)` patterns.
 If the URL matches the pattern then the value for each colon-prefixed segment
-matched is provided as a named parameter to the action being invoked. Optional
-parameters are wrapped in parentheses and the values of each parameter can be
-further constrained via regular expression as needed.
+is provided as a named parameter. Optional parameters are wrapped in
+parentheses. Parameter values can be constrained via regular expression.
 
-The documentation on [Rails Routing](http://guides.rubyonrails.org/routing.html)
-covers the majority of URL routing use cases. This is a great document to absorb
-to get a sense of the full set of requirements for URL routing.
+The client-side Backbone.js routing approach is a subset of Rails
+routing with a few minor variations. If you want to match more than one
+path segment you can use '\*' as the prefix in Backbone. The routes
+themselves are defined in a subtype of Backbone.Router you create and
+load with your application code. Also, Backbone doesn't currently
+support ordering routes.
 
-The client-side Backbone.js routing approach is a subset of Rails routing with a
-few minor variations. As with Rails, Backbone.js patterns use a colon prefix for
-dynamic portions of the URL. If you want to match more than one path segment you
-can use '\*' as the prefix. Optional parameters use parentheses as in Rails.
-Unlike Rails however, the routes themselves are defined in a subtype of
-Backbone.Router you create and load with your application code. Also, Backbone's
-approach doesn't currently support ordering of route patterns.
-
-Another popular JavaScript approach is the one embodied by Express (and Path.js
-on the client-side). In that approach a form of "routing API" exists where you
-register a route via function call. In Express the function call takes a RegExp
-and a callback such that URLs which match the RegExp route to the callback.
-This is a good lightweight approach but it has several maintanance issues for
-larger-scale applications.
+Another popular JavaScript approach is embodied by Express (and Path.js
+on the client-side). A routing API lets you register a route. In Express
+the API takes a RegExp and a callback such that URLs which match the
+RegExp route to the callback. This is a good lightweight approach but it
+has several maintanance issues for larger-scale applications.
 
 ### Routing In TIBET
 

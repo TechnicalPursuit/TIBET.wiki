@@ -829,7 +829,7 @@ By using URN instances with well-known names you can easily connect observers
 to their data sources. This approach maintains a key level of indirection
 and isolation since no direct object references ever exist between components.
 
-### Data Binding
+# Data Binding
 
 There's one particularly interesting aspect of Change notification which we
 haven't covered, namely [Data Binding](TIBET-Data-Binding).
