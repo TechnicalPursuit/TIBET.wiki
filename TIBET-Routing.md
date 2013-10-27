@@ -38,7 +38,7 @@ the API takes a RegExp and a callback such that URLs which match the
 RegExp route to the callback. This is a good lightweight approach but it
 has several maintanance issues for larger-scale applications.
 
-### Routing In TIBET
+# Routing In TIBET
 
 In TIBET we wanted to avoid the maintenance problems associated with a single
 routing file or object. We also wanted to avoid API calls which could be
@@ -46,7 +46,7 @@ scattered throughout the code or which add to issues regarding determinism for
 routes. One final consideration for TIBET routing is that we wanted a
 solution that would work on both the client and server.
 
-# URL Components
+### URL Components
 
 A standard URL has the following basic structure:
 
@@ -74,7 +74,7 @@ Regardless of whether you're using fragment-based client URLs or the more
 recent HTML5 History-based URL approach TIBET looks at the URL components in a
 consistent fashion, using each component as described below.
 
-### The scheme
+##### The scheme
 
 For our purposes there are two schemes of primary interest: http and https. A
 wide variety of other schemes exist and they are all supportable but clearly
@@ -86,7 +86,7 @@ and a signal type, particularly on the server.
 
 We never want TIBET to route a secure request to a non-secure handler.
 
-### The host
+##### The host
 
 The host portion of a url provides us with an opportunity to help developers
 organize functionality around domains and subdomains. By using the host to
@@ -107,7 +107,7 @@ need to be altered. This is simple to do in TIBET either by factoring your code
 into reusable controller delegates which are assigned to multiple domain types
 or by aliasing your type to more than one name.
 
-### The port
+##### The port
 
 On the surface the port isn't particularly interesting but it can provide us
 insight into whether a particular application is running in production, test, or
@@ -118,7 +118,7 @@ configuration settings), port 8080 is perhaps test/staging, and ports 3000
 and 5000 are development mode ports. These assumptions can easily be either
 turned off, remapped, or overridden via explicit TIBET configuration flags.
 
-### The path
+##### The path
 
 The 'path' portion of a URL is the portion from the '/' immediately following
 the host[:port] segment up through any optional '?' signifying parameter data.
@@ -149,7 +149,7 @@ an event and responder chain. There's no pattern matching process involved
 during path parsing other than the one which splits the path into segments based
 on standard URL syntax.
 
-### The parameters
+##### The parameters
 
 Explicit parameters for a request are provided by adding ? and the desired
 key/value pairs to the URL in normal fashion.
@@ -159,7 +159,7 @@ key/value pairs to the URL in normal fashion.
 There may also be implicit parameters which are part of the path portion of the
 URL. We'll discuss how those are determined in a few moments.
 
-### The verb
+##### The verb
 
 TIBET uses the verb to refine the Request name. For readability reasons TIBET
 provides a set of common mappings between HTTP verbs and CRUD-oriented terms
@@ -183,7 +183,7 @@ must know what verb it would use for a request. We call this the "verb context".
 TIBET uses the current verb context to provide it with a verb, even for
 client-side URL changes.
 
-### The headers
+##### The headers
 
 Headers such as Accept and Accept-Language can provide useful data for the
 client. In particular, many REST designs rely on the Accept header to provide
@@ -198,13 +198,13 @@ As with client-side "verb context" there's a "header context", the current list
 of headers which would be appropriate if the server were doing all the work.
 Using the current header context TIBET can appropriate refine the signal name.
 
-# URL Event Taps
+### URL Event Taps
 
 Regardless of which side of the wire you're on TIBET includes logic whose goal
 is to ensure any URL requests (aka URL changes) are captured, processed, and
 queued with the appropriate Event Hub.
 
-### Server URL Tap
+##### Server URL Tap
 
 Server-side URL trapping is relatively simple. In the [TIBET
 Server](The-TIBET-Server) all inbound HTTP or HTTPS requests are routed through
@@ -216,7 +216,7 @@ The specifics of how the different URL components are leveraged to arrive at a
 signal name and payload represent what we call the "routing algorithm", which
 we'll discuss shortly.
 
-### Client URL Tap
+##### Client URL Tap
 
 Client-side routing activity is triggered by notifications that the browser URL
 has changed in some fashion. With the advent of HTML5 History the means by which
@@ -250,7 +250,7 @@ handled by the Event Hub and the various policies and types which it uses.
 The implication here is that the routing algoritm is actually embodied in the
 URL Event Tap, not the Event Hub, and not some disconnected "router" object.
 
-### Sample URLs
+##### Sample URLs
 
 Let's look at some example URLs in typical Rails format for context:
 
