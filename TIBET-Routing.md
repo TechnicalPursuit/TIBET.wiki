@@ -20,18 +20,17 @@ used by the entire application. As each URL is requested an order-dependent
 search for a matching entry is done. The first match wins and the URL and any
 dynamic parameter data are passed to the controller/action mapped to the route.
 
-Rails routing patterns use a colon (:) prefix for dynamic portions of the URL.
-These portions are treated as existence patterns, effectively `(.+)` patterns.
-If the URL matches the pattern then the value for each colon-prefixed segment
+Rails route patterns use a colon (:) prefix for dynamic portions of the URL.
+These values are treated as existence patterns, effectively `(.+)` patterns.
+If the URL matches a pattern then the value for each colon-prefixed segment
 is provided as a named parameter. Optional parameters are wrapped in
 parentheses. Parameter values can be constrained via regular expression.
 
 The client-side Backbone.js routing approach is a subset of Rails
-routing with a few minor variations. If you want to match more than one
-path segment you can use '\*' as the prefix in Backbone. The routes
-themselves are defined in a subtype of Backbone.Router you create and
-load with your application code. Also, Backbone doesn't currently
-support ordering routes.
+routing with a few variations. If you want to match more than one
+path segment you can use '\*' as the prefix. The routes themselves are
+defined in a subtype of Backbone.Router you create and load with your
+application code. Backbone doesn't currently support ordering routes.
 
 Another popular JavaScript approach is embodied by Express (and Path.js
 on the client-side). A routing API lets you register a route. In Express
@@ -42,14 +41,10 @@ has several maintanance issues for larger-scale applications.
 ### Routing In TIBET
 
 In TIBET we wanted to avoid the maintenance problems associated with a single
-large routing configuration file or object. We also wanted to avoid explicit API
-calls which could be scattered throughout the code and which can add to issues
-of determinism for routes as well as handler reuse. One final consideration for
-TIBET routing is that we wanted a solution that would work on client and server.
-
-This latter requirement, working consistently on server and client, means TIBET
-tries to normalize the differences between how a URL is processed between the
-client and server while maintaining verb and header context on the client.
+routing file or object. We also wanted to avoid API calls which could be
+scattered throughout the code or which add to issues regarding determinism for
+routes. One final consideration for TIBET routing is that we wanted a
+solution that would work on both the client and server.
 
 # URL Components
 
