@@ -1,14 +1,17 @@
-Signaling is central to how everything works in TIBET. 
+Signaling is central to how everything in TIBET operates, from event handling to
+routing to data binding to Exception handling. Fully embracing signaling is key
+to mastering TIBET development.
 
 This document drills deeper into the signaling functionality provided by
 [The Grid](The-TIBET-Grid), TIBET's core signaling subsystem. If you're not
 familar with The Grid take a few minutes to read that documentation now.
 
-TIBET uses a strict convention-over-configuration approach to event handling. In
-TIBET, raw events are trapped by an Event Tap, forwarded to an Event Hub, and
-dispatched by the Signal Processor to one or more handlers on one or more
-responders. You can also create your own signals and fire() them directly from
-anywhere within your application.
+As the Grid discussion outlines, in TIBET raw events are trapped by an Event
+Tap, forwarded to an Event Hub, and dispatched by the Signal Processor to one or
+more handlers on one or more responders. You can also create your own signals
+and fire() them directly from anywhere within your application.
+
+TIBET uses a strict convention-over-configuration approach to signal handling.
 
 To develop effectively with TIBET signaling you need to know:
 - how [signals](#signals) and events are related and triggered,
@@ -16,16 +19,15 @@ To develop effectively with TIBET signaling you need to know:
 - how [handlers](#handlers) are named, matched, and invoked.
 
 
-<a id="signals" href="#"></a>
-# Signals
+<a id="signals" href="#"></a> # Signals
 
 Signals are TIBET's answer to Events in the native JavaScript environment. In
 TIBET when you want to notify observers that something has happened you trigger
 a signal. When a native event has occurred TIBET automatically wraps it in a
 Signal.
 
-All event-handling in TIBET (other than the event-handling done by the Event Tap
-) is actually Signal-handling. All handlers invoked by TIBET take a Signal as
+All event-handling in TIBET (other than low-level handling done by an Event
+Tap) is actually Signal-handling. All handlers invoked by TIBET take a Signal as
 their first parameter, even handlers whose ultimate goal is to process a native
 event.
 
@@ -44,9 +46,9 @@ In TIBET you can create a lightweight signal from nothing but a string:
 
     "Foo".fire();
 
-That's it. Using the fire() method on a string converts that string into a
-Signal instance with a signalName of "Foo" and queues it with the signaling
-system. Any onFoo handlers in the responder chain will be invoked as a result.
+Using the fire() method on a string converts that string into a Signal instance
+with a signalName of "Foo" and queues it with the signaling system. Any onFoo
+handlers in the responder chain will be invoked as a result.
 
 Signals created from strings for which no previous Signal type exists are
 flyweight signals which leverage the generic Signal type's signalName property
@@ -56,8 +58,7 @@ extremely useful.
 If your signal will have custom behavior, or needs to inherit from a specific
 Signal supertype, you can use addSubtype:
 
-    HelpSignal.addSubtype('HintRequest');
-    HintRequest.fire();
+    HelpSignal.addSubtype('HintRequest'); HintRequest.fire();
 
 Here we've created a subtype of HelpSignal named HintRequest. Using the fire()
 method on the type to triggers firing of an instance of that signal type.
@@ -73,13 +74,14 @@ Event signals are the subset of Signal types which wrap native Events. There's
 an EventSignal subtype for each Event type and the methods on these signal types
 ensure cross-container Event differences are handled properly.
 
-You don't normally create and fire an Event signal yourself, they're created by
+You don't need to create and fire most EventSignals yourself, they're created by
 the signaling system after the low-level Event is captured by the Event Tap.
 Before a handler is invoked each Event instance is wrapped in a Signal.
 
-You can create and fire EventSignals for unit tests, functional tests, or
-automation scripts. Doing so will cause a synthetic event to be constructed and
-wrapped. Any handlers you've created will be unaware of the difference.
+That said, you can create and fire EventSignals for unit tests, functional
+tests, or automation scripts. Doing so will cause a synthetic event to be
+constructed and wrapped. Any handlers you've created will be unaware of the
+difference.
 
     ClickEvent.fire({x: 123, y:456});    
 
@@ -92,7 +94,8 @@ Event signals use DOM-related responder and dispatch policies by default.
 
 JavaScript includes a try/catch mechanism triggered by the throw() call. This
 low-level error-handling mechanism is extremely useful but it is limited in that
-you can't recover and continue from a throw call. In TIBET we use Exceptions.
+you can't recover and continue from a throw call. TIBET Exceptions are
+different.
 
 TIBET includes a signal-based Exception subsystem that relies on a hierarchy of
 Signal subtypes rooted at Exception. When you encounter a problem in your TIBET
@@ -119,12 +122,14 @@ In all three cases TIBET uses a variation on the old "Who, What, Where, When,
 Why, How?" model with respect to the information it likes to have with respect
 to a particular signal instance:
 
-- Who:   The "origin" of the signal in TIBET terms. DOM target/srcElement.
-- What:  The signal name/type (and potentially an underlying Event or Error).
-- Where: Optional grid endpoint identifier (JID) for distributed signaling.
-- When:  Timestamp for the signal. Created automatically.
-- Why:   Payload information. Metaphor collapse imminent ;).
-- How:   Responder/Dispatch policy specification. Literally how to process.
+<pre>
+Who:   The "origin" of the signal in TIBET terms. DOM target/srcElement.
+What:  The signal name/type (and potentially an underlying Event or Error).
+Where: Optional grid endpoint identifier (JID) for distributed signaling.
+When:  Timestamp for the signal. Created automatically.
+Why:   Payload information. Metaphor collapse imminent ;).
+How:   Responder/Dispatch policy specification. Literally how to process.
+</pre>
 
 Generic signals are typically a combination of origin and signal type, although
 origin is optional. If the signal needs to communicate other data that can be
@@ -142,28 +147,16 @@ Once a signal has been triggered the signaling system takes over to find
 appropriate responders and handlers.
 
 
-<a id="responders" href="#"></a>
-# Responders
+<a id="responders" href="#"></a> # Responders
 
 Responders are the objects whose methods make up the set of potential handlers
-for an event.
+for a signal.
 
 Assume the following HTML:
 
-    <html>
-    <head>
-      ...
-    </head>
-    <body>
-      <header>...</header>
-      <div class="content">
-        <form>
-          <button class="help" id="help-button">Help</button>
-        </form>  
-      <div>
-      <footer>...</footer>
-    </body>
-    </html>
+    <html> <head> ... </head> <body> <header>...</header> <div class="content">
+<form> <button class="help" id="help-button">Help</button> </form>  <div>
+<footer>...</footer> </body> </html>
 
 Now imagine a user clicks the button using the mouse.
 
@@ -176,8 +169,8 @@ We call the objects in this chain responders.
 Given capture/at-target/bubble behavior the full responder chain would be: 
 
     document -> body -> div.content -> form     (the capture phase)
-    button                                      (the 'at target' phase)
-    form -> div.content -> body -> document     (the bubble phase)
+button                                      (the 'at target' phase) form ->
+div.content -> body -> document     (the bubble phase)
 
 This is the mechanism we're all most familiar with, but it has a number of
 issues.
@@ -234,11 +227,7 @@ to tag types, not native elements. Handler functions are often tag type methods.
 For example, there are 5 obvious types where you might find a handler for our
 previous example's button click: 
 
-    html:document
-    html:body
-    html:div
-    html:form
-    html:button
+    html:document html:body html:div html:form html:button
 
 These native tag types are built in to TIBET and they provide consistent API for
 interacting with the underlying native elements they wrap. One portion of that
@@ -263,7 +252,7 @@ still reusable.
 ### Application is a Responder
 
 TIBET's next change to typical responder chain handling is the addition of an
-ever-present Application type. This type is always given an opportunity to 
+ever-present Application type. This type is always given an opportunity to
 handle any signals for your application, regardless of their source or type. 
 
 A simple application with very little complexity could have an signal handler
@@ -292,9 +281,8 @@ in TIBET which is also a part of responder chain computation: TIBET's URI type.
 
 With TIBET the DOM-related capture/bubble chain for our example is actually:
 
-    Application -> URI -> document -> body -> div.content -> form
-    button
-    form -> div.content -> body -> document -> URI -> Application 
+    Application -> URI -> document -> body -> div.content -> form button form ->
+div.content -> body -> document -> URI -> Application 
 
 The specific ways in which a URI is mapped to a responder (aka routed) is
 described in [TIBET Routing](TIBET-Routing). In essense a URI will typically
@@ -313,8 +301,8 @@ HelpController, we can put our help button handler where it probably belongs:
 
 Note that while we've refined the organization and reusability of our code we
 haven't changed the markup, a routing table, or any other code. We can move our
-handlers between responders and their delegates in ways that make the most
-sense for reuse with a minimum of maintenance overhead.
+handlers between responders and their delegates in ways that make the most sense
+for reuse with a minimum of maintenance overhead.
 
 ### Explicit Responders
 
@@ -349,11 +337,11 @@ words, we tell a responder on the normally computed chain to check in with our
 controller before assuming it can't handle a particular event:
 
     // Define the controller subtype for Help and a signal handler.
-    Controller.addSubtype('HelpDelegate');
-    HelpDelegate.addHandler('onClickOfHelpButton', function(s) {...});
+Controller.addSubtype('HelpDelegate');
+HelpDelegate.addHandler('onClickOfHelpButton', function(s) {...});
 
     // Make the controller a responder delegate for the application.
-    Application.addResponder(HelpDelegate);
+Application.addResponder(HelpDelegate);
 
 Any object which implements the ResponderAPI (addResponder, removeResponder) can
 have one or more delegates which give it additional functionality without
@@ -394,21 +382,17 @@ help:button _isa_ html:button:
 
     <help:button>Help</help:button>
 
-We don't need to define an ID since we don't need to directly access this
-button by ID to register event handlers. Likewise we don't need to specify a
-class because all custom tags are easily addressable in CSS via namespaced
-element rules: 
+We don't need to define an ID since we don't need to directly access this button
+by ID to register event handlers. Likewise we don't need to specify a class
+because all custom tags are easily addressable in CSS via namespaced element
+rules: 
 
-    help|button {
-      background-color: orange;
-    }
+    help|button { background-color: orange; }
 
 We can create a reusable click handler for our help:button tag using:
 
     'help:button'.addHandler('onClick', function(signal) {
-      signal.stopPropagation();
-      console.log('Help button clicked!');
-    });
+signal.stopPropagation(); console.log('Help button clicked!'); });
 
 Thanks to responder-chain filtering TIBET will never trigger our handler for
 clicks on other elements. More to the point, TIBET doesn't need us to register
@@ -436,15 +420,14 @@ publish your extension so anyone can leverage your tag in their applications.
 Here are the key points to keep in mind relative to responders:
 
 1. Responders are the objects whose methods make up the set of potential
-   handlers for an event.
+handlers for an event.
 2. Responder chains are ordered sequences of responders.
 3. Responder policies, Strategy-pattern functions, compute the chains.
 3. Responder policies are selected based on both signal origin and signal type.
 5. Application and URI are in _every_ responder chain result set.
 
 
-<a id="handlers" href="#"></a>
-# Handlers
+<a id="handlers" href="#"></a> # Handlers
 
 Handlers are functions which respond to events in the form of a Signal instance.
  
@@ -471,17 +454,17 @@ There are three keys for any signal handler name:
 
 These three keys define the axes along which handler lookup/filtering is done.
 
-Each of our keys is assigned a prefix (on, Of, and In respectively) so
-the verbose form of every handler method name is:
+Each of our keys is assigned a prefix (on, Of, and In respectively) so the
+verbose form of every handler method name is:
 
     on{signal}[Of{origin}][In{state}]
 
 That might be a bit hard to process so let's look at a few concrete examples:
 
     onClick                     => Any click which finds this responder.
-    onClickOfHelpButton         => Any click of id HelpButton for responder.
-    onClickInHelp               => Any click in Help state for responder.
-    onClickOfHelpButtonInHelp   => Clicks in Help state of HelpButton....
+onClickOfHelpButton         => Any click of id HelpButton for responder.
+onClickInHelp               => Any click in Help state for responder.
+onClickOfHelpButtonInHelp   => Clicks in Help state of HelpButton....
 
 The 'on' prefix is required for all handlers. Both the origin and state portions
 are optional but they should follow the order given when they are both present
@@ -527,9 +510,8 @@ Handler names require use of the filter prefixes (on, Of, In) but the individual
 values can be regular expressions. For example you can observe all events which
 reach a help:button responder by using:
 
-    'help:button'.addHandler('on*', function(s) {
-        console.log('help:button event: s.getName());
-    });
+    'help:button'.addHandler('on*', function(s) { console.log('help:button
+event: s.getName()); });
 
 In this case the handler will explicitly match any signal name (and implicitly
 match all origins and states). As a result the console will log the specific
@@ -538,16 +520,14 @@ signal names for every event which has help:button as a responder.
 You can also filter by more restrictive names such as:
 
     // Observe all key events: keyup, keydown, keypress.
-    'help:button'.addHandler('onKey*', function(s) {
-        console.log('Got a key event!');
-    });
+'help:button'.addHandler('onKey*', function(s) { console.log('Got a key
+event!'); });
 
 or perhaps simple alternatives for the signal via:
 
     // If the user Hovers or Focuses run this handler.
-    'help:button'.addHandler('on(Hover|Focus)', function(s) {
-        console.log('Got a hover or focus event!');
-    });
+'help:button'.addHandler('on(Hover|Focus)', function(s) { console.log('Got a
+hover or focus event!'); });
 
 The only caveat is you should use a valid regex for matching the synthetic
 handler name built for the event. 
@@ -578,13 +558,12 @@ responder chain implications in mind.
 Here we're observing Click events from any origin in the DOM but we have to make
 a couple minor changes:
 
-    Application.addHandler('onClickOf*', function(s) {
-        console.log('click event at: s.getOrigin());
-    }, true);
+    Application.addHandler('onClickOf*', function(s) { console.log('click event
+at: s.getOrigin()); }, true);
 
-First, notice that we assign the handler to an object which is in the 
-responder chain. Since responder chain filtering is always active only #document
-or one of our Application or URI controllers will suffice.
+First, notice that we assign the handler to an object which is in the responder
+chain. Since responder chain filtering is always active only #document or one of
+our Application or URI controllers will suffice.
  
 Second, we provide true as a final parameter to define this as a capturing
 handler. The capture flag is required in this case. If elements chose to stop
@@ -592,9 +571,8 @@ propagation of their click events our high-level handler might never see them.
 
 As with signal name, you can filter using more descriptive regular expressions:
 
-    Application.addHandler('onClickOfHelp*', function(s) {
-        console.log('Got a click on a help-related control!');
-    }, true);
+    Application.addHandler('onClickOfHelp*', function(s) { console.log('Got a
+click on a help-related control!'); }, true);
 
 ### Handling Multiple States
 
@@ -602,10 +580,8 @@ State-specific filtering follows the patterns outlined for signal name and
 origin. For example we can implement application-wide click processing while in
 a hypothetical Help or Blame state with:
 
-    Application.addHandler('onClickIn(Help|Blame)', function(s) {
-      todo('Show help/blame for the control as s.getOrigin()');
-      return;
-    }, true);
+    Application.addHandler('onClickIn(Help|Blame)', function(s) { todo('Show
+help/blame for the control as s.getOrigin()'); return; }, true);
 
 As with all handler matching just be aware of the necessity to create a valid
 regular expression as the overall handler name, one which can properly escape
@@ -619,14 +595,13 @@ one other option: reuse the handler by assigning it to more than one name.
 
 Here we assign the same handler function to clicks in the Help and Blame states:
 
-    var handler = function(s) {...};
-    MyApplication.addHandler('onClickInHelp', handler);
-    MyApplication.addHandler('onClickInBlame', handler);
+    var handler = function(s) {...}; MyApplication.addHandler('onClickInHelp',
+handler); MyApplication.addHandler('onClickInBlame', handler);
 
 If you don't have access to the initial function handle you can look it up:
 
     var handler = MyApplication.getHandler('onClickInHelp');
-    MyApplication.addHandler('onClickInBlame', handler);
+MyApplication.addHandler('onClickInBlame', handler);
 
 In this latter case we add the handler returned via getHandler, effectively
 registering it under both names even though we may have had no hand in it's
@@ -637,7 +612,7 @@ initial definition.
 Here are the key points to keep in mind relative to handlers:
 
 1. Handlers are functions which respond to events in the form of Signal
-   instances.
+instances.
 2. Handler names use 'on', 'Of', and 'In' for type, origin, and state.
 3. Handler names are regular expressions used to match the current event.
 4. Handlers can be mapped to one or more unique names for reusability.
@@ -649,9 +624,9 @@ The Event objects created by the native environments of both client and server
 are powerful, but they lack any kind of semantic meaning with respect to
 applications. A 'click' is a 'click' is a 'click'. A key-up is a key-up. Etc.
 
-Unfortunately, a one-event-fits-all approach for clicks, or mousemove events,
-or key presses, rarely scales well to widgets and applications. What you often
-want is a semantically meaningful event, something like HelpRequest not Click.
+Unfortunately, a one-event-fits-all approach for clicks, or mousemove events, or
+key presses, rarely scales well to widgets and applications. What you often want
+is a semantically meaningful event, something like HelpRequest not Click.
 
 ### Default Signal Mapping
 
@@ -687,7 +662,7 @@ Since semantic events are just as important to maintainability in our mind as
 semantic markup we wanted to be able to quickly and easily map native events to
 more semantic names directly from within markup.
 
-We accomplish this using a custom 'on:' namespace. When an on:{event} attribute 
+We accomplish this using a custom 'on:' namespace. When an on:{event} attribute
 is used, events with the attribute name are remapped to the attribute value.
 
 The following markup tells TIBET you want to allow click events from the Help
@@ -810,25 +785,24 @@ With our value holder URN in place, any time we want to set the current employee
 to a different object (such as in our master table's onClick handler) we get a
 handle to that URN and set its content:
 
-    // Shorthand version of TP.URI.construct() to acquire our URN.
-    var ce = TP.uc('currentEmployee');
+    // Shorthand version of TP.URI.construct() to acquire our URN. var ce =
+TP.uc('currentEmployee');
 
     // Update content to be the latest emp record from the master table.
-    ce.setContent(emp);
+ce.setContent(emp);
 
-URI's setContent method works just like set(), and signals ContentChange (the 
+URI's setContent method works just like set(), and signals ContentChange (the
 aspect changing is the 'content'). The result is that any handler in the
 responder chain watching for ContentChange from 'currentEmployee' will be
 invoked. If we've implemented the following handler we'll be notified every time
 the user clicks a new row and we can update our detail references accordingly:
 
-    Application.addHandler('onContentChangeOfCurrentEmployee', function(s) {
-      // Update the detail form with data from s.getPayload().
-    });
+    Application.addHandler('onContentChangeOfCurrentEmployee', function(s) { //
+Update the detail form with data from s.getPayload(). });
 
-By using URN instances with well-known names you can easily connect observers
-to their data sources. This approach maintains a key level of indirection
-and isolation since no direct object references ever exist between components.
+By using URN instances with well-known names you can easily connect observers to
+their data sources. This approach maintains a key level of indirection and
+isolation since no direct object references ever exist between components.
 
 # Data Binding
 

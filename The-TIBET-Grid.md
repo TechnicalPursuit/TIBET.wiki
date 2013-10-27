@@ -353,7 +353,7 @@ By providing a state-driven means of gating handler invocation TIBET keeps you
 from clouding event handler logic with state-checking logic, a practice which
 can lead to very difficult-to-maintain code.
 
-### Event Dispatcher
+# The Dispatcher
 
 The Event Dispatcher is the true signal processor, taking in events and
 using their origin, type, state, and other contextual data to compute
@@ -363,7 +363,7 @@ The computation of responder chains and the matching and invocation of
 handlers are driven by a combination of responder and dispatch policies,
 functions whose role is to support configurable signal processing.
 
-##### Responder Policies
+### Responder Policies
 
 As mentioned earlier, a responder policy computes which objects make up the
 responder chain for a particular event.
@@ -384,7 +384,7 @@ found and activated it may be queried for the next responder. In
 effect, the policy only locates the first responder. From that point
 forward the responders are part of the process themselves.
 
-##### Dispatch Policies
+### Dispatch Policies
 
 A dispatch policy determines how the actual dispatch process for a signal will
 occur. Specific concerns here focus largely on signal propagation and default
@@ -399,7 +399,7 @@ final step in the Exception policy is to throw a native JavaScript exception. Up
 until that point the error can be handled and execution could potentially
 continue. Only when an error has no viable handlers does TIBET trigger `throw`.
 
-##### Signal Instances
+### Signal Instances
 
 For most native events the components of the Signal Processor, including the
 Dispatcher, work with low-level Event objects until the first matching
@@ -413,7 +413,7 @@ methods on that instance. As a result a lot of type-specific
 customization is possible, including being able to define before and
 after hooks for specific types.
 
-# More...
+# Additional Reading...
 
 There's a lot more to signaling in TIBET but at this point we've covered the key
 components and design of the Grid itself. Each node in the Grid is a
