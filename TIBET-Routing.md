@@ -38,7 +38,7 @@ the API takes a RegExp and a callback such that URLs which match the
 RegExp route to the callback. This is a good lightweight approach but it
 has several maintanance issues for larger-scale applications.
 
-# Routing In TIBET
+### Routing Reimagined
 
 In TIBET we wanted to avoid the maintenance problems associated with a single
 routing file or object. We also wanted to avoid API calls which could be
@@ -46,7 +46,9 @@ scattered throughout the code or which add to issues regarding determinism for
 routes. One final consideration for TIBET routing is that we wanted a
 solution that would work on both the client and server.
 
-### URL Components
+What we ultimately arrived at was a strategy which 
+
+# URL Components
 
 A standard URL has the following basic structure:
 
@@ -198,13 +200,13 @@ As with client-side "verb context" there's a "header context", the current list
 of headers which would be appropriate if the server were doing all the work.
 Using the current header context TIBET can appropriate refine the signal name.
 
-### URL Event Taps
+# URL Event Taps
 
 Regardless of which side of the wire you're on TIBET includes logic whose goal
 is to ensure any URL requests (aka URL changes) are captured, processed, and
 queued with the appropriate Event Hub.
 
-##### Server URL Tap
+### Server URL Tap
 
 Server-side URL trapping is relatively simple. In the [TIBET
 Server](The-TIBET-Server) all inbound HTTP or HTTPS requests are routed through
@@ -216,7 +218,7 @@ The specifics of how the different URL components are leveraged to arrive at a
 signal name and payload represent what we call the "routing algorithm", which
 we'll discuss shortly.
 
-##### Client URL Tap
+### Client URL Tap
 
 Client-side routing activity is triggered by notifications that the browser URL
 has changed in some fashion. With the advent of HTML5 History the means by which
@@ -240,7 +242,7 @@ TIBET always retains its memory about which URLs were used to load your
 application's kernel and source code so TIBET is also always in a position to
 recognize when you've altered the original server path component of the URL.
 
-# Routing Algorithm
+# The Routing Algorithm
 
 The "routing algorithm", as we call it, is a simple set of rules for how we
 process the URL components, verb context, and header context, to arrive at a

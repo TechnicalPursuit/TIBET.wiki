@@ -7,7 +7,8 @@ familar with The Grid take a few minutes to read that documentation now.
 TIBET uses a strict convention-over-configuration approach to event handling. In
 TIBET, raw events are trapped by an Event Tap, forwarded to an Event Hub, and
 dispatched by the Signal Processor to one or more handlers on one or more
-responders.
+responders. You can also create your own signals and fire() them directly from
+anywhere within your application.
 
 To develop effectively with TIBET signaling you need to know:
 - how [signals](#signals) and events are related and triggered,

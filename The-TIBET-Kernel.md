@@ -188,14 +188,14 @@ occasionally occur.
 ### Overlays And Patches
 
 One thing to be aware of, particularly with respect to the TMK, is that
-functionality in the TMK can be overwritten by subsequent layers of the kernel.
-This is useful when a bootstrap-level function can be replaced by a more
-powerful one as more kernel functionality becomes available. 
+functionality in the TMK can be overwritten by subsequent layers of the
+kernel. Bootstrap-level functions can be replaced by more powerful ones
+as the kernel loads. 
 
-Our desire to support overlays, both within the kernel and as a means by which
-you can patch both TIBET and your applications, has implications for how we
-structure our code files. You can read more about that in the documentation on
-the [TIBET Loader](The-TIBET-Loader).
+Our desire to support overlays within the kernel and as a means by which
+you can patch your applications has implications for how we structure
+our code. You can read more about that in the documentation on the
+[TIBET Loader](The-TIBET-Loader).
 
 ### TMK Feature Cutoff
 
