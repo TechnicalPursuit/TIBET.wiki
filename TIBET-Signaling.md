@@ -199,11 +199,11 @@ You can work around explicit registration problems using event futures but that
 approach can create its own issues. With futures you have to manage IDs and
 ensure that the futures are appropriate to the current DOM content.
 
-Whether you use futures or explicit registrations there' no pattern to either
-handler naming or the location of handler registration which would help ensure
-that all handlers for a particular element are managed consistently. You're also
-tied to dispatch patterns dominated by how the DOM is organized, which don't
-match the patterns which optimize how your application should be organized.
+Whether you use futures or explicit registrations there's no standard for
+handler naming or the location of handler registration which would ensure
+all handlers for a particular element are managed consistently. You're also
+tied to dispatch patterns dominated by how the DOM is organized, patterns which
+don't optimize how your application should be organized.
 
 In short, maintaining event handlers in a complex page effectively becomes a
 burdensome yet largely boilerplate task that distracts from doing the real work
@@ -237,7 +237,7 @@ powerful set of responders.
 
 In TIBET every element, including the native HTML elements, has a matching type.
 Knowing that each native element maps to a type allows TIBET to dispatch events
-to tag types, not native elements. Handler functions are often tag type methods.
+to tag types, not native elements.
 
 For example, there are 5 obvious types where you might find a handler for our
 previous example's button click: 
@@ -260,7 +260,7 @@ This latter type is checked due to the event type rather than the event origin.
 
 When TIBET computes responders it considers not only the origin (in this case
 our button element) but the event type (in this case a mouse click). For mouse
-events TIBET has a special type, TP.Mouse, which can house common handlers.
+events TIBET has a special type, TP.Mouse, which can manage common handlers.
 
 For our simple button click we don't really want to add a handler method to the
 default elements we've listed here. Doing so wouldn't reflect good factoring. We

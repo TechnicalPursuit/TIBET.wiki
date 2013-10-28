@@ -1,6 +1,6 @@
 Routing maps an incoming URL request to an appropriate handler. This
-functionality is a central feature of how web servers function but
-routing remains relatively new on the client side.
+functionality is a central feature of how web servers function and its a
+powerful way to help manage your client-side logic as well.
 
 Client or server, the basic goals of every routing solution are simple:
 
@@ -23,9 +23,9 @@ search for a matching entry is done. The first match wins and the URL
 and any dynamic parameter data are passed to the controller/action
 mapped to the route.
 
-Rails route patterns use a colon (:) prefix for dynamic portions of the URL.
+Rails routes use a colon (:) prefix for dynamic portions of the URL.
 These values are treated as existence patterns, effectively `(.+)` regexes.
-If the URL matches a pattern then the value for each colon-prefixed segment
+If the URL matches then the value for each colon-prefixed segment
 is provided as a named parameter. Optional parameters are wrapped in
 parentheses. Parameter values can be constrained via regular expression.
 
@@ -47,16 +47,16 @@ Our experience with other routing models led us to the conclusion that
 they inevitably become a maintenance issue.
 
 If you can imagine an application with over 500 distinct screens and
-thousands of actions (yes, we've built them) then you can imagine how
-quickly current approaches might become unweildy at the very least.
+thousands of actions (yes, we've built them) you can imagine how
+quickly current approaches can become unweildy.
 
-What we wanted for TIBET was something that would keep code organized
-and easy to maintain regardless of the number of screens or actions.
+What we wanted for TIBET was something that would scale well regardless
+of the number of screens or actions.
 
 With TIBET we decided to eliminate the need to ever define a mapping
 between a URL and a handler in the same way we eliminated the need to
-explicitly observe events. A URL request is an event after all. So we
-treat it as one.
+explicitly observe events. A URL request is an event after all. TIBET
+treats it as one.
 
 
 # URL Event Taps
@@ -68,13 +68,13 @@ processed, and queued with the appropriate Event Hub.
 ### Server URL Tap
 
 In the [TIBET Server](The-TIBET-Server) all inbound requests are routed
-through a single URL Tap function. The server-side Tap logic takes the
+through a single URL Tap function. TIBET's server-side Tap logic takes the
 inbound URL, verb, headers, etc. and creates the proper signal name and
-payload. The newly formed signal is then queued with the Hub.
+payload.
 
-The specifics of how the different URL components are leveraged to
-arrive at a signal name and payload represent what we call the "routing
-algorithm", which we'll discuss shortly.
+The specifics of how each URL component, verb, and header value contribute
+to the signal name and payload are covered in our discussion of what we
+call the Routing Algorithm.
 
 ### Client URL Tap
 
@@ -88,17 +88,15 @@ onhashchange which can cause the current URL to change. Events like
 onbeforeunload are also tracked since they represent a URLWillChange
 to be aware of.
 
-URL change notifications are also fired from TIBET's go2() function
-which is often installed on elements during tag processing:
+The client URL Tap includes APIs which provide it with notifications of
+HTML5 History changes based on the foundation provided by History.js.
+Notifications are also fired from TIBET's go2() function which wraps
+tag-level requests:
 
     <a href="TP.go2({original-href})"></a>
 
-The client URL Event Tap includes APIs which provide it with notifications
-related to HTML5 History changes. These are based on the foundation
-provided by History.js. See that GitHub project for more info.
-
 Coupled with event awareness is TIBET's tracking of URLs which loaded your
-application's kernel and source code. This metadata about the URLs which
+application's various components. This metadata about the URLs which
 make up the components of your application is managed by the TIBET
 Loader.
 
@@ -122,8 +120,8 @@ vice versa) TIBET defaults to essentially ignoring the path[?params]
 portion and expects a client-specific path[?params] format for the fragment.
 
 A simple transformation in which the path?params portion is replaced by 
-the #fragment\_path?parameters portion results in a consistent URL format whose
-only identifying characteristic is the leading '#' on the client-side.
+the #fragment\_path?parameters portion results in a client-side URL format whose
+only identifying difference is the leading '#' on the 'path'.
 
     scheme://host[:port]/#fragment_path[?params]
 
@@ -191,10 +189,10 @@ separator characters.
 Explicit parameters for a request are provided by adding ? and the desired
 key/value pairs to the URL in normal fashion.
 
-  http://foo.corp.com/help?t=foo       => Help params: {t: 'foo'}
+    http://foo.corp.com/help?t=foo       => Help params: {t: 'foo'}
 
-Parameters can help determine the signal/handler in TIBET, particularly
-when dealing with legacy URLs which don't follow a clean REST format.
+When integrating with non-REST url formats parameter data can be
+leveraged in routing.
 
 
 # Request Verbs
@@ -220,11 +218,11 @@ actions. We're not going to be pendantic either way. TIBET uses every
 part of a request in a consistent manner, REST or not.
 
 In the client you might argue there's no request verb. You're right of
-course, But the client is the request origin for all server calls. The
-client clearly must know what verb it would use for a request. We call
-this the verb context.
+course. Still, the client is the origin for all server calls. The client
+clearly must know what verb it would use for a request. We call this the
+verb context.
 
-The verb context is the verb which would be used if the current
+The verb context contains the verb which would be used if the current
 client-side operation were to move to the server. That data is used by
 TIBET to assist in routing.
 
@@ -250,6 +248,20 @@ TIBET's routing algorithm is a simple set of rules for combining URL
 components, verb context, and header context, to arrive at a predictable
 and reasonable signal name and payload. From that point on routing
 becomes [Signaling](TIBET-Signaling).
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
