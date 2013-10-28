@@ -41,22 +41,95 @@ The API takes a RegExp and a callback such that URLs which match the
 RegExp invoke the callback. This is a good lightweight approach but it
 has several maintanance issues for larger-scale applications.
 
+### Semantic URLs
+
+In general RESTful web services tend to use so-called [Clean
+URLs](http://en.wikipedia.org/wiki/Clean_URL) or [Semantic
+URLs](http://en.wikipedia.org/wiki/Semantic_URL) which rely entirely on
+the path component to identify domain resources.
+
+Most modern routing solutions reflect a strong bias toward these types
+of URLs in that their matching process focuses (sometimes exclusively)
+on the path component of a URL.
+
+Let's look at some example URLs in typical Rails format for context:
+
+    http://example.com
+    http://foo.example.com
+
+    http://foo.example.com/books
+    http://foo.example.com/books/new
+    http://foo.example.com/books/17
+    http://foo.example.com/books/17/edit
+
+    http://foo.example.com/books/17/authors
+    http://foo.example.com/books/17/authors/11
+    http://foo.example.com/books/17/authors/11/lname
+
+The top two URLs are domain-only urls. These are known as 'root' requests in
+Rails and they normally route to a default which returns the home page.
+
+The second set of four URLs represent the four variations of a GET verb which
+Rails will route by default (List, New, Show, and Edit respectively).
+
+The last three URLs refer to a nested `authors` resource below the `books`
+resource. These represent a form of nested resource reference.
+
+##### Resource Nesting
+
+Experience in the Rails community has shown that nesting resources any deeper
+than a single level as shown here is not best-practice. Rather than nesting
+deeper the preferred pattern is to move the nested resource up to the root of
+the path so you can directly access that resource from the top level controller.
+The final URL which references the lname property of author/11 would, in
+best-practice form, be: 
+
+    http://foo.example.com/authors/11/lname
+
+So our examples here define what could be considered the minimal list of
+best-practice URLs a REST-oriented process would need to route effectively.
+
+### Legacy URLs
+
+In contrast to Semantic URLs, what we call 'legacy' URLs often rely on 
+both path and parameter components to target a resource. For example,
+many legacy URLs use a variation on `?id="x"` rather than embedding IDs
+in the URL.
+
+To integrate effectively with legacy systems or external systems which
+are not using Semantic URL formats it's important that you be able to
+leverage parameter names as part of your routing.
+
+Here are a few examples of legacy URLs which should route properly:
+
+    http://example.com/index.php?page=foo
+    http://example.com/index.php?page=consulting/marketing
+    http://example.com/products?category=2&pid=25
+    http://example.com/cgi-bin/feed.cgi?feed=news&frm=rss
+    http://example.com/services/index.jsp?category=legal&id=patents
+    http://example.com/kb/index.php?cat=8&id=41
+    http://example.com/index.php?mod=profiles&id=193
+
+Ensuring TIBET can manage these URLs as well as semantic URLs is a
+high-priority goal.
+
 ### Routing Reimagined
 
 Our experience with other routing models led us to the conclusion that
 they inevitably become a maintenance issue.
 
-If you can imagine an application with over 500 distinct screens and
-thousands of actions (yes, we've built them) you can imagine how
-quickly current approaches can become unweildy.
+If you can imagine a web application with over 500 distinct screens and
+thousands of actions (yes, we've built them) you can imagine how quickly
+current approaches can become unweildy.
 
-What we wanted for TIBET was something that would scale well regardless
-of the number of screens or actions.
+What we wanted for TIBET was something that would scale well regardless 
+of the number of screens or actions. Something that kept your code
+organized and reusable even in the face of extremely large URL sets.
 
-With TIBET we decided to eliminate the need to ever define a mapping
-between a URL and a handler in the same way we eliminated the need to
-explicitly observe events. A URL request is an event after all. TIBET
-treats it as one.
+In the end we decided to eliminate the need to define mappings between
+URLs and handlers in the same way we eliminated the need to explicitly
+observe events. A URL request is an event after all. TIBET treats it as
+one.
 
 
 # URL Event Taps
@@ -73,8 +146,8 @@ inbound URL, verb, headers, etc. and creates the proper signal name and
 payload.
 
 The specifics of how each URL component, verb, and header value contribute
-to the signal name and payload are covered in our discussion of what we
-call the Routing Algorithm.
+to the responder, signal, and payload are covered in our discussion of
+what we call the Routing Algorithm.
 
 ### Client URL Tap
 
@@ -129,7 +202,7 @@ Regardless of whether you're using fragment-based client URLs or the more
 recent HTML5 History-based URL approach TIBET looks at the URL components in a
 consistent fashion, using each component as described below.
 
-### The scheme
+### Scheme
 
 For our purposes there are two schemes of primary interest: http and https. A
 wide variety of other schemes exist and they are all supportable but clearly
@@ -141,27 +214,27 @@ and a signal type, particularly on the server.
 
 We never want TIBET to route a secure request to a non-secure handler.
 
-### The host
+### Host
 
 The host portion of a url provides us with an opportunity to help developers
 organize functionality around domains and subdomains. By using the host to
 inform a responder chain we achieve this goal. 
 
-If we look at a domain of 'foo.xyzcorp.com' we can imagine that the subdomain
+If we look at a domain of 'foo.example.com' we can imagine that the subdomain
 is a bit more specialized but there may well be common functionality which
-could be shared for all xyzcorp.com sites. This realization means a URL of:
+could be shared for all example.com sites. This realization means a URL of:
 
-    http://foo.xyzcorp.com
+    http://foo.example.com
 
 Creates a partial responder chain (from most-specific to least-specific) of:
 
-    FooXyzcorpCom -> XyzcorpCom
+    FooExampleCom -> ExampleCom
 
 It's possible a domain might change and hence the controller would need
 to be renamed. You can avoid this by factoring into controller delegates
 or by using type aliasing to give types multiple names.
 
-### The port
+### Port
 
 On the surface the port isn't particularly interesting but it can provide us
 insight into whether a particular application is running in production, test, or
@@ -172,7 +245,7 @@ configuration settings), port 8080 is perhaps test/staging, and ports 3000
 and 5000 are development mode ports. These assumptions can easily be either
 turned off, remapped, or overridden via explicit TIBET configuration flags.
 
-### The path
+### Path
 
 Processing the path is the most challenging part of routing since the
 path can provide a mix of controller, action, and implicit parameter
@@ -184,15 +257,14 @@ pattern for all URL processing. We simply pull the URL apart into its
 components and pull the path apart into segments based on standard
 separator characters.
 
-### The parameters
+### Parameters
 
 Explicit parameters for a request are provided by adding ? and the desired
 key/value pairs to the URL in normal fashion.
 
-    http://foo.corp.com/help?t=foo       => Help params: {t: 'foo'}
+    http://example.com/help?t=foo       => Help params: {t: 'foo'}
 
-When integrating with non-REST url formats parameter data can be
-leveraged in routing.
+Note that parameter names are leveraged by the routing algorithm.
 
 
 # Request Verbs
@@ -244,197 +316,248 @@ the work. TIBET relies on this header context to assist with routing.
 
 # The Routing Algorithm
 
-TIBET's routing algorithm is a simple set of rules for combining URL
-components, verb context, and header context, to arrive at a predictable
-and reasonable signal name and payload. From that point on routing
-becomes [Signaling](TIBET-Signaling).
+TIBET's routing algorithm is actually implemented by leveraging TIBET's
+[Signaling](TIBET-Signaling) subsytem.
 
+As the Signaling discussion points out, there are two dimensions to
+every signaling match: responders and handlers. The specific responder
+and handler computation is managed by policies determined by the signal
+origin and type.
 
+URL change notifications in TIBET create URLRequest signals. These
+signals make use of specific responder and handler policies which
+effectively result in the request being routed to the best responder and
+handler possible.
 
+### Responder Computation
 
+The responder aspect of routing is driven by the clean portion of the
+URL, the portion without any parameter data. This includes the scheme,
+host, port, and path components.
 
+##### Scheme
 
+For HTTP requests the scheme is ignored and host:port/path are used to
+determine responder(s).
 
+TIBET considers the HTTPS scheme to be special. For HTTPS requests TIBET
+requires a prefix of 'Secure' for all responder names. You cannot
+respond to an HTTPS request using a controller which does not start with
+'Secure'.
 
+##### Host
 
+As mentioned earlier, the host component is used to generate what we
+call domain controller names. For example, a host of foo.example.com
+will result in the computation of a responder chain which includes:
 
+    FooExampleCom -> ExampleCom
 
+For HTTPS requests this would be:
 
+    SecureFooExampleCom -> SecureExampleCom
 
+##### Port
 
+Port numbers are normally ignored, unless you've enabled TIBET's
+port-to-environment mapping. In that case certain default ports are
+considered special:
 
+<pre>
+    80    =>    Production (Prod)
+    8080  =>    Staging (Staging)
+    \*    =>    Development (Devl)
+</pre>
 
+Production is the presumed default so no special naming is used when
+routing in production environments. Staging and development will often
+provide stub functionality which implies subtypes specific to those
+environments.
 
+Use of any port other than 80 or 8080 would yield:
 
+    FooExampleComDevl -> ExampleComDevl
 
+Use of port 8080 would result in:
 
+    FooExampleComStaging -> ExampleComStaging
 
+By default TIBET does _not_ use port number. You must enable port
+mapping in your TIBET configuration.
 
+##### Path
 
+When there's a path TIBET splits it and treats each segment value as a
+potential responder.
 
-
-##### Sample URLs
-
-Let's look at some example URLs in typical Rails format for context:
-
-    http://xyzcorp.com
-    http://foo.xyzcorp.com
-
-    http://foo.xyzcorp.com/books
-    http://foo.xyzcorp.com/books/new
-    http://foo.xyzcorp.com/books/17
-    http://foo.xyzcorp.com/books/17/edit
-
-    http://foo.xyzcorp.com/books/17/authors
-    http://foo.xyzcorp.com/books/17/authors/11
-    http://foo.xyzcorp.com/books/17/authors/11/lname
-
-The top two URLs are domain-only urls. These are known as 'root' requests in
-Rails and they normally route to a default which returns the home page.
-
-The second set of four URLs represent the four variations of a GET verb which
-Rails will route by default (List, New, Show, and Edit respectively).
-
-The last three URLs refer to a nested `authors` resource below the `books`
-resource. These URLs typically require a routing entry to process correctly.
-
-##### Best Practices For Nesting
-
-Experience in the Rails community has shown that nesting resources any deeper
-than a single level as shown here is not best-practice. Rather than nesting
-deeper the preferred pattern is to move the nested resource up to the root of
-the path so you can directly access that resource from the top level controller.
-The final URL which references the lname property of author/11 would, in
-best-practice form, be: 
-
-    http://foo.xyzcorp.com/authors/11/lname
-
-So our examples here define what could be considered the minimal list of
-best-practice URLs a REST-oriented process would need to route effectively.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-### URL Component Naming
-
-##### Segment Routing
-
-When there's at least one segment in the path TIBET splits the path and treats
-each segment value as a potential responder. Using the last of our example URLs
-above that results in the equivalent of:
+For http://example.com/books/17/authors/11/lname TIBET would produce:
 
     var segments = [ 'books', 17, 'authors', 11, 'lname' ]
 
-With some simple text processing and name checks we can turn that into:
+With some simple text processing we can turn that into:
 
     var responders = [ 'Lname', 'Authors', 'Books' ];
 
-Notice that the list is inverted from the original URL order. This is the result
-of TIBET's assumption that the further down the path you go the more specialized
-you get. In other words, assuming it exists, the Lname controller would be the
-best choice, followed by the Authors controller, followed by the Books
-controller. The first one that exists and handles the related request wins.
+Notice that the list is inverted from the original URL order. This is
+the result of assuming the further down the path you go the more
+specialized you get. Entries which aren't valid Javascript names are
+removed.
 
-For our example let's assume you only have a Books controller. All other
-segments of the path are collected as argv, an implicit parameter which
-accompanies the request. For this case we'd have an argv equivalent to:
+When combined with scheme, host, and port we end up with a responder
+chain of:
 
-    var argv = [ 17, 'authors', 11, 'lname' ];
+    Lname[Controller] ->
+    Authors[Controller] ->
+    Books[Controller] ->
+    FooExampleCom ->
+    ExampleCom
 
-The Books controller would be checked for a 'onRetrieve' handler and that
-handler would be invoked with a Retrieve signal whose payload included argv.
+Note the Controller suffix is optional. TIBET will check for both
+variants at each step.
 
-##### Specializing
+A variation based on https://example.com:8080/books/17/authors/11/lname
+would be:
 
-Our Books controller probably isn't the best place to implement this handler
-since we can probably be a lot more efficient by querying directly from the
-Author id. We can make that happen simply by implementing onRetrieve in an
-Authors controller. In that case argv reduces to:
+    SecureLname[Staging|Controller] ->
+    SecureAuthors[Staging|Controller] ->
+    SecureBooks[Staging|Controller] ->
+    SecureFooExampleCom[Staging|Controller] ->
+    SecureExampleCom[Staging|Controller] 
 
-    var argv = [ 11, 'lname' ];
+Again, note the Secure prefix is _required_ for any https URL.
 
-Note that we don't have to alter a routing table, we just implement the right
-method in the right place and TIBET automatically routes it for us even though
-_the URL didn't change_.
+When Staging or Devl is being used they upstage Controller as the
+optional suffix. If the Staging or Devl suffix version isn't found the
+search continues for the Controller suffix and finally the bare name.
+
+Extensions
+..............
+
+One final note. When a segment includes a standard extension such as
+'aspx', 'php', etc. that extension is stripped from any computation.
+
+A url of: http://example.com/index.php?page=foo results in:
+
+    Index[Controller] -> ExampleCom[Controller]
+
+As with all urls the portion after the '?' is placed in the parameter
+list.
+
+### Handler Computation
+
+The handler aspect of routing leverages any optional parameter data as
+well as the current verb and header context. These inputs are fed to a
+policy which checks for the best-possible handler name matches in the
+responder chain.
+
+The handler computation does _not_ alter the responder chain. It alters
+the signal name and/or handler name being checked at any particular time
+during the matching/dispatch process. In effect it has the ability to
+define the action.
+
+##### Verb (aka Action)
+
+By default the current request verb (or verb context) is mapped to a
+CRUD action as follows:
+
+    POST          => Create
+    GET           => Retrieve
+    PATCH/PUT     => Update
+    DELETE        => Delete
+
+During matching, if the last path segment isn't matched as a controller,
+TIBET will attempt to match the last segment as an action. This approach
+is based on the generic pattern implied by Rails' use of 'new' and
+'edit' in URLs.
+
+While routing http://example.com/books/new the following responder chain
+will be checked for an onRetrieve action (assuming a GET verb):
+
+    New[Controller] -> Books[Controller] -> ExampleCom
+
+If TIBET detects a Books[Controller] but no New[Controller] it will try
+treating 'new' as an action specifier by checking for:
+
+    Books[Controller].onNew
+
+This effectively mirrors Rails' behavior without making any particular
+path segment value special.
+
+##### Headers
+
+There are an infinite number of potential request headers. TIBET
+defaults to processing two: Accept and Accept-Language. These two
+headers drive the format and language component of the request name
+respectively.
+
+For example, when the header context includes Accept: application/json
+and Accept-Language: fr TIBET will add Json and French to the request name:
+
+    Books[Controller].onNewJsonFrench
+
+As with TIBET's other searches the matching process will successively
+remove components in an attempt to find the best match:
+
+    Books[Controller].onNewJsonFrench
+    Books[Controller].onNewJson
+    Books[Controller].onNew
+
+TIBET treats the data format as slightly more important than the user
+language. This is done to ensure the expected format is always provided
+when available in an effort to reduce errors resulting from mismatched
+data types.
+
+##### Parameters
+
+TIBET processes both explicit and implicit parameters derived from any 
+URLRequest.
+
+Explicit parameters are simply those provided by standard URL syntax.
+These are the key/value pairs behind the optional '?' in a URL.
+    
+    http://example.com/help?t=foo       => Explicit params: {t: 'foo'}
+
+Implicit parameters are those created by TIBET as a result of processing
+other portions of the URL, in particular the path.
+
+Any time TIBET splits a path it creates an implicit parameter named
+'argv' which contains the ordered list of segment values. For example,
+our earlier URL of http://example.com/books/17/authors/11/lname produces
+an argv of:
+
+    var argv = [ 'books', 17, 'authors', 11, 'lname' ];
+
+This implicit parameter is leveraged during matching and provided as
+part of the signal payload for every URLRequest.
+
 
 ##### Named Parameters
 
-Using argv[0], argv[1], etc. instead of nice semantic names isn't particularly
-friendly. TIBET's answer to this is to let the controller tell us what it wants
-the mappings to be. Assume we've implemented:
+Admittedly, using argv[0], argv[1], etc. instead of semantic names
+isn't particularly friendly. That's one of the key features of
+pattern-driven routing, you get to map positions in URLs to names.
 
-    Authors.setArgvNames([ 'id', 'slot' ]);
+TIBET supports mapping URLs to parameters using regular expressions:
 
-In this case when TIBET invokes a handler on the Author controller the request
-will include both argv (which is always present) as well as named slots for 'id'
-and 'slot' containing the values from argv[0] and argv[1] respectively.
+    URI.addArgvPattern(
+      '/books/(\d+)/authors/(\d+)/(.+)', 
+      ['bookId', 'authId', 'slot']
+    );
 
-If you might be invoked with different numbers of parameters you can change the
-mappings simply by providing different arrays for each unique argv length.
-
-Named parameters are useful for another aspect of the dispatching process. When
-you provide names for argv TIBET alters the signal name dynamically and attempts
-to find the best method using those names.
-
-To continue with our example, we have an Authors controller which maps argv[0]
-to 'id' and argv[1] to 'slot'. Using the number of parameters as a guide TIBET
-will optionally try to find handlers named:
-
-    onRetrieveIdSlot -> onRetrieveId -> onRetrieve
-
-This behavior provides us insight into how TIBET manages the different
-variations which might be viable for GET:
-
-    GET http://foo.xyzcorp.com/books/17/authors           -> onRetrieve
-    GET http://foo.xyzcorp.com/books/17/authors/11        -> onRetrieveId
-    GET http://foo.xyzcorp.com/books/17/authors/11/lname  -> onRetrieveIdSlot
-
-Note however that this behavior isn't limited to the GET verb. You can similarly
-specialize for any verb/arglist combination.
+Note that while this _looks_ similar to a route it's not. The mapping
+here has nothing to do with which controller is invoked. It is only used
+to convert implicit parameters otherwise accessible only via argv into
+named parameters.
 
 
+# Fallback Routes
 
-# Fallback Routing
+As with all other signal handling in TIBET, the Application and URI
+types are part of every responder chain. This means simple applications
+with a limited number of URLs can easily rely on Application or on an
+Application delegate.
 
-What happens if none of what's been discussed handles the request? In that case
-you have a few options. 
-
-Recall that the Application and domain controllers are always a part of every
-resource request. As you might imagine, the URI type is also a part of every
-responder chain.
-
-You can map routes at the URI type itself if you insist. When using this
-approach you provide regular expressions in an order-dependent list much like
-when using Express. The only difference is that you don't provide a callback,
-you provide one or more type names which make up the dynamic portion of the
-responder chain and the signal name to be used. The construction of argv is
-still done and the responder types still define how to map slots to names.
-
-
-
-
-
+If that's not good enough, or if you find you really want to alter how
+routing works, you can also replace the policy functions built into
+TIBET with your own, effectively supplying your own routing algorithm.
 
