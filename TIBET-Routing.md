@@ -416,8 +416,7 @@ chain of:
 Note the Controller suffix is optional. TIBET will check for both
 variants at each step.
 
-A variation based on https://example.com:8080/books/17/authors/11/lname
-would be:
+A variation based on https would be:
 
     SecureLname[Staging|Controller] ->
     SecureAuthors[Staging|Controller] ->
@@ -471,7 +470,7 @@ is based on the generic pattern implied by Rails' use of 'new' and
 'edit' in URLs.
 
 While routing example.com/books/new the following responder chain
-will be checked for an onRetrieve action (assuming a GET verb):
+will be checked for an onRetrieve action:
 
     New[Controller] -> Books[Controller] -> ExampleCom
 
@@ -512,8 +511,7 @@ data types.
 TIBET processes both explicit and implicit parameters derived from any 
 URLRequest.
 
-Explicit parameters are simply those provided by standard URL syntax.
-These are the key/value pairs behind the optional '?' in a URL.
+Explicit parameters are simply those provided by standard URL syntax:
     
     http://example.com/help?t=foo       => Explicit params: {t: 'foo'}
 
@@ -547,7 +545,9 @@ TIBET supports mapping URLs to parameters using regular expressions:
 Note that while this _looks_ similar to a route it's not. The mapping
 here has nothing to do with which controller is invoked. It is only used
 to convert implicit parameters otherwise accessible only via argv into
-named parameters.
+named parameters. Every handler invoked for the URL in our example above
+will receive a bookId, authId, and slot parameter, regardless of which
+responder it resides on.
 
 
 # Fallback Routes
@@ -557,7 +557,12 @@ types are part of every responder chain. This means simple applications
 with a limited number of URLs can easily rely on Application or on an
 Application delegate.
 
+Further, since TIBET is always using a variation on "call best method"
+where we look for the best match and eventually fall back to a more
+generic match you can override onCreate, onRetrieve, onUpdate, onDelete
+in many cases.
+
 If that's not good enough, or if you find you really want to alter how
-routing works, you can also replace the policy functions built into
+routing works, you can _carefully_ replace the policy functions built into
 TIBET with your own, effectively supplying your own routing algorithm.
 
