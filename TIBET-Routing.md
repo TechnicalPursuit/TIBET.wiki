@@ -73,7 +73,7 @@ The second set of four URLs represent the four variations of a GET verb which
 Rails will route by default (List, New, Show, and Edit respectively).
 
 The last three URLs refer to a nested `authors` resource below the `books`
-resource. These represent a form of nested resource reference.
+resource.
 
 ##### Resource Nesting
 
@@ -81,13 +81,14 @@ Experience in the Rails community has shown that nesting resources any deeper
 than a single level as shown here is not best-practice. Rather than nesting
 deeper the preferred pattern is to move the nested resource up to the root of
 the path so you can directly access that resource from the top level controller.
+
 The final URL which references the lname property of author/11 would, in
 best-practice form, be: 
 
     http://foo.example.com/authors/11/lname
 
-So our examples here define what could be considered the minimal list of
-best-practice URLs a REST-oriented process would need to route effectively.
+Our examples here define the minimal list of Semantic URLs which need to
+route effectively.
 
 ### Legacy URLs
 
@@ -390,7 +391,7 @@ mapping in your TIBET configuration.
 When there's a path TIBET splits it and treats each segment value as a
 potential responder.
 
-For http://example.com/books/17/authors/11/lname TIBET would produce:
+For example.com/books/17/authors/11/lname TIBET would produce:
 
     var segments = [ 'books', 17, 'authors', 11, 'lname' ]
 
@@ -430,13 +431,12 @@ When Staging or Devl is being used they upstage Controller as the
 optional suffix. If the Staging or Devl suffix version isn't found the
 search continues for the Controller suffix and finally the bare name.
 
-Extensions
-..............
+Extensions<br/>
+...................
 
 One final note. When a segment includes a standard extension such as
-'aspx', 'php', etc. that extension is stripped from any computation.
-
-A url of: http://example.com/index.php?page=foo results in:
+'aspx', 'php', etc. that extension is stripped from any computation. A
+url of example.com/index.php?page=foo results in:
 
     Index[Controller] -> ExampleCom[Controller]
 
@@ -470,7 +470,7 @@ TIBET will attempt to match the last segment as an action. This approach
 is based on the generic pattern implied by Rails' use of 'new' and
 'edit' in URLs.
 
-While routing http://example.com/books/new the following responder chain
+While routing example.com/books/new the following responder chain
 will be checked for an onRetrieve action (assuming a GET verb):
 
     New[Controller] -> Books[Controller] -> ExampleCom
@@ -522,7 +522,7 @@ other portions of the URL, in particular the path.
 
 Any time TIBET splits a path it creates an implicit parameter named
 'argv' which contains the ordered list of segment values. For example,
-our earlier URL of http://example.com/books/17/authors/11/lname produces
+our earlier URL of example.com/books/17/authors/11/lname produces
 an argv of:
 
     var argv = [ 'books', 17, 'authors', 11, 'lname' ];
