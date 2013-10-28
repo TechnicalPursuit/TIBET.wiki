@@ -1,5 +1,5 @@
 Signaling is central to how everything in TIBET operates, from event handling to
-routing to data binding to Exception handling. Fully embracing signaling is key
+routing, data binding to Exception handling. Fully embracing signaling is key
 to mastering TIBET development.
 
 This document drills deeper into the signaling functionality provided by
@@ -11,8 +11,9 @@ Tap, forwarded to an Event Hub, and dispatched by the Signal Processor to one or
 more handlers on one or more responders. You can also create your own signals
 and fire() them directly from anywhere within your application.
 
-TIBET uses a strict convention-over-configuration approach to signal handling.
-To develop effectively with TIBET signaling you need to know:
+Regardless of how a signal is initiated, TIBET uses a strict
+convention-over-configuration approach to signal handling. To develop
+effectively with TIBET signaling you need to know:
 - how [signals](#signals) and events are related and triggered,
 - how [responders](#responders) and responder chains are computed, and
 - how [handlers](#handlers) are named, matched, and invoked.
@@ -21,10 +22,9 @@ To develop effectively with TIBET signaling you need to know:
 <a id="signals" href="#"></a>
 # Signals
 
-Signals are TIBET's answer to Events in the native JavaScript environment. In
-TIBET when you want to notify observers that something has happened you trigger
-a signal. When a native event has occurred TIBET automatically wraps it in a
-Signal.
+Signals are TIBET's answer to Events in native JavaScript. In TIBET when you
+want to notify observers that something has happened you trigger a signal. When
+a native event has occurred TIBET automatically wraps it in a Signal.
 
 All event-handling in TIBET (other than low-level handling done by the Event Tap
 ) is actually Signal-handling. All handlers invoked by TIBET take a Signal as
@@ -188,7 +188,7 @@ Given capture/at-target/bubble behavior the full responder chain would be:
 This is the mechanism we're all most familiar with, but it has a number of
 issues.
 
-### Registration Issues
+### The DOM Model
 
 The first problem with typical event handling is that handlers must be
 registered directly on the DOM elements in question. That means the handlers
@@ -199,9 +199,11 @@ You can work around explicit registration problems using event futures but that
 approach can create its own issues. With futures you have to manage IDs and
 ensure that the futures are appropriate to the current DOM content.
 
-Whether you use futures or explicit registrations there's no standard or pattern
-to either handler naming or the location of handler registration which would
-help ensure that all handlers for a particular element are managed consistently.
+Whether you use futures or explicit registrations there' no pattern to either
+handler naming or the location of handler registration which would help ensure
+that all handlers for a particular element are managed consistently. You're also
+tied to dispatch patterns dominated by how the DOM is organized, which don't
+match the patterns which optimize how your application should be organized.
 
 In short, maintaining event handlers in a complex page effectively becomes a
 burdensome yet largely boilerplate task that distracts from doing the real work

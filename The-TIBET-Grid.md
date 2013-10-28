@@ -413,7 +413,7 @@ methods on that instance. As a result a lot of type-specific
 customization is possible, including being able to define before and
 after hooks for specific types.
 
-# Additional Reading...
+# Next Steps...
 
 There's a lot more to signaling in TIBET but at this point we've covered the key
 components and design of the Grid itself. Each node in the Grid is a
