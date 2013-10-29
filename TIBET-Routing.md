@@ -82,13 +82,11 @@ than a single level as shown here is not best-practice. Rather than nesting
 deeper the preferred pattern is to move the nested resource up to the root of
 the path so you can directly access that resource from the top level controller.
 
-The final URL which references the lname property of author/11 would, in
-best-practice form, be: 
+The best-practice URL which references the lname property of author/11 would be:
 
     http://foo.example.com/authors/11/lname
 
-Our examples here define the minimal list of Semantic URLs which need to
-route effectively.
+Unfortunately, not all URLs are this straightforward.
 
 ### Legacy URLs
 
@@ -465,17 +463,18 @@ CRUD action as follows:
     DELETE        => Delete
 
 During matching, if the last path segment isn't matched as a controller,
-TIBET will attempt to match the last segment as an action. This approach
-is based on the generic pattern implied by Rails' use of 'new' and
-'edit' in URLs.
+TIBET will attempt to match the unmatched segment as an action. This
+approach is based on the generic pattern implied by Rails' use of 'new'
+and 'edit'.
 
-While routing example.com/books/new the following responder chain
-will be checked for an onRetrieve action:
+For a GET on example.com/books/new the following responder chain
+will be checked for onRetrieve:
 
     New[Controller] -> Books[Controller] -> ExampleCom
 
-If TIBET detects a Books[Controller] but no New[Controller] it will try
-treating 'new' as an action specifier by checking for:
+If TIBET detects a Books[Controller] but no New[Controller] it will
+treat 'new' as an action specifier by checking for onNew rather than
+onRetrieve:
 
     Books[Controller].onNew
 
@@ -529,25 +528,88 @@ This implicit parameter is leveraged during matching and provided as
 part of the signal payload for every URLRequest.
 
 
-##### Named Parameters
+##### Parameter Mapping
 
 Admittedly, using argv[0], argv[1], etc. instead of semantic names
 isn't particularly friendly. That's one of the key features of
 pattern-driven routing, you get to map positions in URLs to names.
 
-TIBET supports mapping URLs to parameters using regular expressions:
+TIBET supports mapping URL components to parameters using regular
+expression syntax coupled to an array of parameter names.
 
     URI.addArgvPattern(
       '/books/(\d+)/authors/(\d+)/(.+)', 
       ['bookId', 'authId', 'slot']
     );
 
-Note that while this _looks_ similar to a route it's not. The mapping
+Note that while this looks similar to a route it's not. The mapping
 here has nothing to do with which controller is invoked. It is only used
 to convert implicit parameters otherwise accessible only via argv into
-named parameters. Every handler invoked for the URL in our example above
-will receive a bookId, authId, and slot parameter, regardless of which
-responder it resides on.
+named parameters. 
+
+##### Handler Specialization
+
+One final specialization attempt is performed by TIBET when looking for
+a matching handler to invoke. Each named parameter is treated as a
+potential action suffix, modifying the signal name on the fly.
+
+If we use our previous example and assume a GET verb context this
+results in TIBET attempting to find handlers which match the following
+alternative handlers (ignoring any origin or state filtering):
+
+    onRetrieveAuthId
+    onRetrieveBookId
+    onRetrieveSlot
+
+Again, keep in mind the responder chain is not being affected here. Only
+the handler name is being altered by virtue of signal name variation.
+
+### All Together Now
+
+Given everything we've outlined so far let's take one final look at how
+our example.com/books/17/authors/11/lname URL will actually route.
+
+The responder chain computation based on scheme://host:port/path results
+in:
+
+    Lname[Controller] ->
+    Authors[Controller] ->
+    Books[Controller] ->
+    FooExampleCom ->
+    ExampleCom
+
+On this list of potential responders TIBET will search for:
+
+    onRetrieveAuthId
+    onRetrieveBookId
+    onRetrieveSlot
+    onRetrieve
+
+Combining our responder chain and handler list information we can
+consider where to put the logic to respond to this URL request.
+
+An LnameController frankly doesn't make sense. We could make it work but
+lname is a leaf data item so it doesn't make a lot of sense to use since
+we'd be forced to work through either book or author to find the data.
+
+We could implement a handler on the BooksController. An onRetreiveBookId
+handler could acquire the book, then follow the author ID to get the
+lname. That approach violates the best practice for nested resources
+though.
+
+In the end the most logical handler would be:
+
+    AuthorsController.addHandler('onRetrieveSlot', function(s) {
+        var id = s.getParameter('authId');
+        var slot = s.getParameter('slot');
+        var data = this.getInstanceById(id).get(slot);
+
+        return this.render(data);
+    });
+
+With this handler we've kept the function as focused on the specific
+task as possible and hosted on the object most likely to be able to
+efficiently access the data and return it in a properly rendered form.
 
 
 # Fallback Routes
