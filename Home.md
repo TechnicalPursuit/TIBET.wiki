@@ -1,11 +1,10 @@
 Welcome to the TIBET development wiki!
 
-The content of this wiki represents a forward-looking blueprint of the TIBET
-product line.
+The content of this wiki represents a forward-looking blueprint of the
+TIBET product line.
 
-If you're not familiar with TIBET we recommend you read [The Zen Of
-TIBET](http://www.technicalpursuit.com/docs/TheZenOfTIBET.pdf) for
-context.
+If you're not familiar with TIBET check out our [Additional
+Reading](#reading) for some context.
 
 
 # The Elements Of TIBET
@@ -47,6 +46,7 @@ TIBET's [Tag Store&trade;](wiki/The-TIBET-Tag-Store) hosts versions of TIBET as
 well as tags and extensions available from both Team TIBET&trade; and members of
 the TIBET community. As such, it forms the hub of the TIBET ecosystem.
 
+<a id="reading" href="#"></a>
 # Additional Reading 
 
 We've been [making web users and developers more
