@@ -1,9 +1,9 @@
 Welcome to the TIBET development wiki!
 
-The content of this wiki represents a forward-looking blueprint of the
+The content of this wiki represents a forward-looking blueprint for the
 TIBET product line.
 
-If you're not familiar with TIBET check out our [Additional
+If you're not familiar with TIBET check out our [Background
 Reading](#reading) for some context.
 
 
@@ -47,7 +47,7 @@ well as tags and extensions available from both Team TIBET&trade; and members of
 the TIBET community. As such, it forms the hub of the TIBET ecosystem.
 
 <a id="reading" href="#"></a>
-# Additional Reading 
+# Background Reading 
 
 We've been [making web users and developers more
 efficient](http://www.technicalpursuit.com/docs/WebUserAndDeveloperEfficiencyWithTIBET.pdf)
