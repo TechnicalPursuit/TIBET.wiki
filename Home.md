@@ -6,6 +6,9 @@ TIBET product line.
 If you're not familiar with TIBET check out our [Background
 Reading](#reading) for some context.
 
+Upcoming TIBET milestones are found in our [development
+roadmap.](wiki/The-TIBET-Development-Roadmap) 
+
 
 # The Elements Of TIBET
 
@@ -58,9 +61,6 @@ efficiency.](http://www.technicalpursuit.com/docs/WebArchitectureAndAuthoringMod
 
 Everything we do is driven by our belief in [The Zen Of
 TIBET.](http://www.technicalpursuit.com/docs/TheZenOfTIBET.pdf) 
-
-Upcoming TIBET milestones are found in [our
-roadmap.](wiki/The-TIBET-Development-Roadmap) 
 
 For more visit <http://www.technicalpursuit.com>.
 
