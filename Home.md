@@ -3,8 +3,8 @@ Welcome to the TIBET development wiki!
 The content of this wiki represents a forward-looking blueprint for the
 TIBET product line.
 
-If you're not familiar with TIBET check out our [Background
-Reading](#reading) for some context.
+If you're not familiar with TIBET check out the [White
+Papers](#whitepapers) for some context.
 
 Upcoming TIBET milestones are found in our [development
 roadmap.](wiki/The-TIBET-Development-Roadmap) 
@@ -49,8 +49,8 @@ TIBET's [Tag Store&trade;](wiki/The-TIBET-Tag-Store) hosts versions of TIBET as
 well as tags and extensions available from both Team TIBET&trade; and members of
 the TIBET community. As such, it forms the hub of the TIBET ecosystem.
 
-<a id="reading" href="#"></a>
-# Background Reading 
+<a id="whitepapers" href="#"></a>
+# White Papers
 
 We've been [making web users and developers more
 efficient](http://www.technicalpursuit.com/docs/WebUserAndDeveloperEfficiencyWithTIBET.pdf)
