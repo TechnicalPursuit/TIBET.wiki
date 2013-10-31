@@ -9,7 +9,7 @@ The kernel provides layered APIs whose primary goals are to support:
 ### Kernel Modules
 
 While we often refer to the kernel as if it were a single component it's
-actually composed of three layered modules:
+actually three layered modules:
 
 - [The MicroKernel](#microkernel) - Container-abstraction primitives and
   interfaces.
@@ -22,15 +22,15 @@ all execution contexts and configurations.
 <a id="configurations" href="#"></a>
 ### Kernel Configurations
 
-The layering of the kernel is focused on supporting the specific needs
-of the different execution contexts we support: the command line (CLI),
-the server, and the client (both framework and IDE).
+The layering of the kernel supports the specific needs of the different
+execution contexts we support: the command line (CLI), the server, and
+the client:
 
-The [TIBET CLI](The-TIBET-Command-Line-(CLI\)) uses just the MicroKernel.<br/>
-The [TIBET Server](The-TIBET-Server) kernel leverages the MicroKernel
-and CS Kernel modules.<br/>
-The [TIBET Client](The-TIBET-Client) relies on all three kernel
-modules.
+- The [TIBET CLI](The-TIBET-Command-Line-(CLI\)) uses just the MicroKernel.<br/>
+- The [TIBET Server](The-TIBET-Server) kernel leverages the MicroKernel
+  and CS Kernel modules.<br/>
+- The [TIBET Client](The-TIBET-Client) relies on all three kernel
+  modules.
 <br/>
 
         TIBET CLI               TIBET Server              TIBET Client

@@ -629,6 +629,9 @@ input formats while ensuring model data conforms to a strict storage format.
 
 You can address these specific cases using inbound and outbound formatters.
 
+<img src="./images/formatters.jpg"/>
+
+
 ### Inbound Formatters
 
 Inbound formatters are a chain of one or more types which transform data flowing
