@@ -1,13 +1,11 @@
 Welcome to the TIBET development wiki!
 
-The content of this wiki represents a forward-looking blueprint for the
-TIBET product line.
+The content of this wiki provides conceptual and design documentation for TIBET.
 
-If you're not familiar with TIBET check out the [White
-Papers](#whitepapers) for some context.
+Our [White Papers](#whitepapers) describe our history, priorities, and design
+beliefs.
 
-Upcoming TIBET milestones are found in our [development
-roadmap.](wiki/The-TIBET-Development-Roadmap) 
+Upcoming TIBET milestones are outlined in our [development roadmap.](wiki/The-TIBET-Development-Roadmap) 
 
 
 # The Elements Of TIBET
