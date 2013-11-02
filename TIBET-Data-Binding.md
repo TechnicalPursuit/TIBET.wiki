@@ -616,7 +616,7 @@ For a full discussion of bind:info elements see the tag type documentation.
 All our uses of binding syntax so far have been simple model references relative
 to some base URN or controller.
 
-In general you should avoid putting more logic in your UI since it's a slippery
+In general you should avoid putting logic in your UI since it's a slippery
 slope. You start with a tweak here, a tweak there. Pretty soon you're writing
 JavaScript in your page (or some watered down variant which amounts to the same
 thing).
@@ -627,96 +627,146 @@ user-friendly form which differs from the data representation of their
 model/source. Likewise, it's common to want to offer users a wide variety of
 input formats while ensuring model data conforms to a strict storage format.
 
-You can address these specific cases using inbound and outbound formatters.
+You can address these specific cases using formatters.
 
 <img src="./images/formatters.jpg" height="50%" width="50%"/>
 
+As the diagram shows, TIBET supports four distinct types of formatters:
 
-### Inbound Formatters
+- Input
+- Error
+- Display
+- Storage
 
-Inbound formatters are a chain of one or more types which transform data flowing
-from the model to the control. An inbound formatter chain allows you to adapt
-model data to the needs of a UI control without using a view model, adapter, or
-custom tag.
+The first two formatters operate independently of any model binding. The latter
+two provide you with lightweight data adapter capabilities relative to a model.
 
-If you visualize model-to-control data flow in UNIX pipe form you'd have:
+### Input Formatters
 
-    Model | Formatters > Control
+Input formatters transform user input into UI content. As a user enters data it
+is processed by any input formatter and the result is placed in the UI. 
+
+If you visualize user-to-control data flow in UNIX pipe form you'd have:
+
+    User | InputFormatter > Control
 
 Translating into the shell's contextual variables gives us this form:
 
-    $_ | Formatters > $BIND
+    $INPUT | InputFormatter > $FOCUS
 
-In concrete terms this might translate into:
+In concrete terms this might translate into an input formatter which trims
+whitespace and converts to uppercase:
+
+    <input type="text" ui:format="$_.trim().uppercase()" />
+
+When a control has a binding the input formatter logic is processed prior to any
+storage formatter logic. From the point of view of the binding it appears as if
+the user actually entered what the input formatter outputs.
+
+An input formatter converts user input. A display formatter converts model data.
+While their output may be identical their logic requirements can vary
+independently given natural differences between model and user-generated data.
+
+### Display Formatters
+
+Display formatters transform data flowing from the model to the control. A
+display formatter allows you to perform lightweight adaptation of model data to
+the needs of a UI control without using a view model, adapter, or custom tag.
+
+If you visualize model-to-control data flow in UNIX pipe form you'd have:
+
+    Model | DisplayFormatter > Control
+
+Translating into the shell's contextual variables gives us this form:
+
+    $BINDIN | DisplayFormatter > $BINDOUT
+
+NOTE that unlike an input formatter the variables here are binding variables,
+$BINDIN and $BINDOUT in particular. These variables are bind-specific variants
+of $STDIN and $STDOUT which provide stdio support for binds in TIBET.
+
+In concrete terms our pipe might translate into a formatter which takes salary
+data in numerical form an adds currency and thousands/decimal separators:
 
     <input type="text" id="salary-field" value="`salary | SalaryDisplay`"/>
 
-The input field shown here takes our salary value, presumably a Number, and
-reformats it via the SalaryDisplay type. Specifically, the shell invokes
-SalaryDisplay.from($\_) where $\_ has been set to the salary value.
+Display formatter's are independent of $FOCUS since the change events which
+trigger a display formatter originate with the model and can occur at any time,
+regardless of the current $FOCUS.
+ 
+### Storage Formatters
 
-### Outbound Formatters
-
-Outbound formatters are chains of one or more types which transform user data
-into something a model can accept. 
+Storage formatters transform control values into something a model can accept.
+In this context by 'control values' we mean the value or values stored in a UI
+control _after_ any input formatter processing has occurred.
 
 As before, you can visualize the data flow in UNIX pipe form as:
 
-    Control | Formatter > Model.data
+    Control | StorageFormatter > Model
 
-The resulting transformation into TSH variables results in the same shell
-expression as an inbound formatter, however $\_ is now the user data and $BIND
-is now the model endpoint:
+The transformation into TSH variables results in the same shell expression as a
+display formatter, however $BINDIN is the control and $BINDOUT is the model:
 
-    $_ | Formatter > $BIND
+    $BINDIN | StorageFormatter > $BINDOUT
 
-Outbound formatters are less common than inbound formatters so TIBET sugars the
-latter and requires you to be more explicit with the former. To use an outbound
-formatter you have to use an expanded form of embedded bind syntax:
+Construction of the pipe is driven by the origin of the Change signal which
+triggers the bind to update. The origin of the bind is set to $BINDIN, the
+target of the bind is set to $BINDOUT.
 
-    <input type="text" id="salary-field"
-      value='`{
-        "in": "salary | SalaryDisplay",
-        "out": "$_ | SalaryStorage"
-      }`'
-    />
+### Error Formatters
 
-TIBET uses embedded JSON strings when you need to describe anything other than a
-simple data source or an inbound formatter chain. In the example above we've
-provided both an inbound and outbound format expression for the salary field.
+Errors happen. And when they happen relative to a control or binding you need a
+way to process them as efficiently as you can process standard data. Error
+formatters give you a way to format and redirect error content as needed.
 
-Formatters allow you to transform data from one type to another, potentially
-adjusting the representation along the way. To the extent that they should fail
-if given bad data they can also double as lightweight type checkers. 
+    $ERROR | ErrorFormatter > $STDERR
 
-### Validators
+Note that error formatters, like input formatters, don't rely on $BIND\*
+variables since they are independent of binds. If a binding does throw an error
+for some reason $ERROR and $STDERR will be used as with any form of error.
+
+### Formatter Syntax
+
+Formatters can be simple or complex, but in all cases they are specified as one
+or more types in a pipeline configuration. For example, we can express our
+earlier input formatter example as:
+
+    <input type="text" ui:format="trim() | uppercase()" />
+
+In this case $\_ is implied (as it is in all TIBET shell processes) and the
+individual trim() and uppercase() steps are applied to that data. The same
+approach can be used for any of the various formatter types.
+
+
+# Validators
 
 Unlike formatters, validators simply check a data value and return a boolean
 result signifying whether the value conforms to some type specification.
 
-Every bind has two endpoints, one in the model and one in the UI. The data at
-each of these endpoints can be constrained to a type as desired.
+<img src="./images/validators.jpg" height="50%" width="50%"/>
 
-##### UI Validation
+As shown here, there are a number of validation options focused on either
+validating the data in the UI, or the data in the model.
 
-If the type applies to the value attribute of a tag you can use the xsi:type
-attribute from XMLSchema to point to either an XMLSchema type or TIBET Type:
+### UI Validation
 
-    <input type="phone" xsi:type="Phone" id="phone-field" value="`phone`"/>
+Simple UI validation is supported via HTML5 through either the standard `type`
+attribute or via a new `pattern` attribute.
+
+TIBET also allows you to use the standard xsi:type attribute to map a field to
+an XMLSchema datatype, or the custom TIBET ui:type attribute to map to either a
+TIBET type or an XMLSchema type.
+
+    <input type="phone" ui:type="Phone" id="phone-field" value="`phone`"/>
 
 In the example above we've added type-checking to a phone number field. The
 type="phone" attribute ensures we get a phone-number input control, but we use
-xsi:type to ensure if the user types in a value we explicitly type-check it.
+ui:type to ensure if the user types in a value we explicitly type-check it.
 
-Type checks imposed by xsi:type operate on the tag value prior to any bind
-processing. In our phone example if the user enters an invalid phone number an
-exception is raised. The model can determine how to process the data from that
-point.
+As with input formatters, type checks imposed by xsi:type an/or ui:type operate
+on the tag value prior to any bind processing.
 
-If you need to validate the type of an attribute other than @value you must use
-the embedded JSON form of binding syntax with a key of 'xsi:type'.
-
-##### Model Validation
+### Model Validation
 
 The best way to define type checks on a model is through the use of a schema.
 
@@ -727,6 +777,9 @@ create your model object attribute definitions via add\*Attribute().
 If your model has interdependent checks it's recommended that you create a
 custom Content subtype to ensure that your model conforms to its data integrity
 requirements at the appropriate points in time (prior to storage for example).
+
+TIBET always performs a lookup for setters and getters when accessing bind data
+so a final option is to implement setters which ensure data integrity.
 
 
 # Model Item Properties
