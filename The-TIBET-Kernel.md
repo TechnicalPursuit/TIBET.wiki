@@ -101,57 +101,64 @@ over a ten-plus year timespan across dozens of browser environments.
 
 Bottom-up, the TMK's individual sub-components include:
 
-- Console: Simple console object API normalization. See
-  http://github.com/cowboy/javascript-debug. This provides baseline
-  logging output hooks.
+##### Console
 
-- Stacker: Consistent call-stack capture logic which is output along
-  with log messages as needed. See
-  http://github.com/eriwen/javascript-stacktrace.
+Simple console object API normalization. See
+http://github.com/cowboy/javascript-debug. This provides baseline
+logging output hooks.
 
-- Sniffer: The sniffer sets the values found in TP.env such as js
-  engine, device, OS, etc. This is implemented as TP.sys.hasFeature and
-  friends.
+##### Stacker
+Consistent call-stack capture logic which is output along with log
+messages as needed. See http://github.com/eriwen/javascript-stacktrace.
 
-- Primitives: JS normalization layer. The lowest virtual machine layer
-  of TIBET. See modernizr et. al. specifically with respect to non-UI
-  patches.
+##### Sniffer
+The sniffer sets the values found in TP.env such as js engine, device,
+OS, etc. This is implemented as TP.sys.hasFeature and friends.
 
-- CoreAPI: API extensions to the Big 8 JavaScript types, particularly
-  Array, Number, and String. See underscore.js, prototype.js, et. al.
+##### Primitives
+JS normalization layer. The lowest virtual machine layer of TIBET. See
+modernizr et. al. specifically with respect to non-UI patches.
 
-- Arglist: The arglist determines content for TP.argv. Parses command
-  line args or url bar text. See
-  http://github.com/substack/node-optimist.
+##### CoreAPI
+API extensions to the Big 8 JavaScript types, particularly Array,
+Number, and String. See underscore.js, prototype.js, et. al.
 
-- CoreIO: Base IO for reading config based on TP.argv. File, http(s),
-  socket, localdb, and cookie data are all possible configuration
-  sources.
+##### Arglist
+The arglist determines content for TP.argv. Parses command line args or
+url bar text. See http://github.com/substack/node-optimist.
 
-- XML API: XML capabilities, particularly SAX parsing. Foundational for
-  Shell and config options. See jsdom, jssax, etc for components.
+##### CoreIO
+Base IO for reading config based on TP.argv. File, http(s), socket,
+localdb, and cookie data are all possible configuration sources.
 
-- Config: Manages app configuration flags/switches. Set/getcfg and
-  defaults for known values and env settings (dev, test, prod, etc).
+##### XML API
+XML capabilities, particularly SAX parsing. Foundational for Shell and
+config options. See jsdom, jssax, etc for components.
 
-- Logger: Colorized, customizable log infrastructure. Logging made sexy
-  based on config data. See Mocha's options for examples.
+##### Config
+Manages app configuration flags/switches. Set/getcfg and defaults for
+known values and env settings (dev, test, prod, etc).
 
-- CoreEvents: Low-level event hooks/signaling and promises. Overlaid by
-  more powerful code in the TCK layer. See
-  https://github.com/kriszyp/node-promise.git
+##### Logger
+Colorized, customizable log infrastructure. Logging made sexy based on
+config data. See Mocha's options for examples.
 
-- MoreIO: IO routines to round out IO isolation layer. Additional IO
-  primitives for shell support. See ncurses etc. for potential for
-  cmdline.
+##### CoreEvents
+Low-level event hooks/signaling and promises. Overlaid by more powerful
+code in the TCK layer. See https://github.com/kriszyp/node-promise.git
+
+##### MoreIO
+IO routines to round out IO isolation layer. Additional IO primitives
+for shell support. See ncurses etc. for potential for cmdline.
   
-- Terminal IO Simple routines to normalize I/O specific to terminal or
-  command line use. Provides a UI via alert, confirm, prompt, etc. for
-  the CLI.
+##### Terminal IO
+Simple routines to normalize I/O specific to terminal or command line
+use. Provides a UI via alert, confirm, prompt, etc. for the CLI.
 
-- Loader: Module/bundle import functionality. Uses TIBET manifest
-  format, but should be compatible with AMD spec. See YUI.Loader,
-  require.js, LabJS, etc.
+##### Loader
+Module/bundle import functionality. Uses TIBET manifest format, but
+should be compatible with AMD spec. See YUI.Loader, require.js, LabJS,
+etc.
 
 Where a reference to an existing project is provided you can assume
 that project inspired the TMK version. A reference here does not
