@@ -99,71 +99,79 @@ over a ten-plus year timespan across dozens of browser environments.
 
 ### TMK Components
 
-Bottom-up, the TMK's individual sub-components include:
+The following sections provide a brief overview of each subcomponent
+layer in the TMK.
+
+Where a reference to an existing project is mentioned you can assume
+that project inspired the TMK version or provided valuable use-case
+information. A reference here does not imply the TMK specifically embeds
+that module.
 
 ##### Console
 
-Simple console object API normalization. See
-http://github.com/cowboy/javascript-debug. This provides baseline
-logging output hooks.
+Simple `console` object API normalization. This provides baseline logging
+output hooks to all frames. First layer so everything can count on
+low-level logging. See http://github.com/cowboy/javascript-debug.
 
 ##### Stacker
-Consistent call-stack capture logic which is output along with log
-messages as needed. See http://github.com/eriwen/javascript-stacktrace.
+Consistent call-stack capture logic which can be output along with log
+messages as needed. Augments first-level logging layer with debugging
+output. See http://github.com/eriwen/javascript-stacktrace.
 
 ##### Sniffer
-The sniffer sets the values found in TP.env such as js engine, device,
-OS, etc. This is implemented as TP.sys.hasFeature and friends.
+The sniffer sets the values found in TP.env such as JS engine, device,
+OS, etc. This is implemented as TP.sys.hasFeature (feature detection) as
+well as user-agent testing. Provides baseline needed to load primitives.
 
 ##### Primitives
-JS normalization layer. The lowest virtual machine layer of TIBET. See
-modernizr et. al. specifically with respect to non-UI patches.
+The baseline JS normalization layer. The lowest virtual machine layer of
+TIBET. Primitives here are those essential to loading subsequent layers.
+See modernizr et. al. with respect to non-UI-related patches.
 
 ##### CoreAPI
 API extensions to the Big 8 JavaScript types, particularly Array,
-Number, and String. See underscore.js, prototype.js, et. al.
+Number, and String. TIBET unabashedly augments native prototypes. See
+underscore.js, underscore\_string.js prototype.js, etc.
 
 ##### Arglist
-The arglist determines content for TP.argv. Parses command line args or
-url bar text. See http://github.com/substack/node-optimist.
+The arglist determines content for TP.argv which is provided for both
+client and server. Parses command line args and/or url bar text. See
+http://github.com/substack/node-optimist for command line variations.
 
 ##### CoreIO
 Base IO for reading config based on TP.argv. File, http(s), socket,
 localdb, and cookie data are all possible configuration sources.
 
 ##### XML API
-XML capabilities, particularly SAX parsing. Foundational for Shell and
-config options. See jsdom, jssax, etc for components.
+XML capabilities, particularly SAX parsing. Foundational for reading
+configuration data and processing low-level TIBET Shell scripts. 
+See jsdom, jssax, etc. for potential components.
 
 ##### Config
 Manages app configuration flags/switches. Set/getcfg and defaults for
-known values and env settings (dev, test, prod, etc).
+known values and env settings (dev, test, prod, etc). Note that config
+and env are different. The env is read-only. The config is writable.
 
 ##### Logger
 Colorized, customizable log infrastructure. Logging made sexy based on
-config data. See Mocha's options for examples.
+config data settings. See Mocha's options for examples.
 
 ##### CoreEvents
 Low-level event hooks/signaling and promises. Overlaid by more powerful
-code in the TCK layer. See https://github.com/kriszyp/node-promise.git
+code in the TCK layer. See https://github.com/kriszyp/node-promise.git.
 
 ##### MoreIO
 IO routines to round out IO isolation layer. Additional IO primitives
-for shell support. See ncurses etc. for potential for cmdline.
+for shell support. See ncurses etc. for potential for cmdline support.
   
 ##### Terminal IO
 Simple routines to normalize I/O specific to terminal or command line
 use. Provides a UI via alert, confirm, prompt, etc. for the CLI.
 
 ##### Loader
-Module/bundle import functionality. Uses TIBET manifest format, but
+Module/bundle import functionality. Uses TIBET manifest format but
 should be compatible with AMD spec. See YUI.Loader, require.js, LabJS,
-etc.
-
-Where a reference to an existing project is provided you can assume
-that project inspired the TMK version. A reference here does not
-imply the TMK specifically embeds that module although that does
-occasionally occur.
+etc. provided that doesn't sacrifice functionality or performance wins.
 
 ### Overlays And Patches
 
@@ -212,46 +220,55 @@ provides a good overview of our design goals, beliefs, and priorities.
 
 ### TCK Components
 
-Bottom-up, the sub-component layers of the TCK include:
-
-    + --------------- +   TIBET's powerful OO foundation, including a true
-    |  MetaObject/OO  |   metaobject layer, full inheritance for types
-    + --------------- +   and instances, and extended reflection support.
-
-    + --------------- +   A unified event-handling framework aka the Grid.
-    | Signaling/Event |   Builds on CoreEvent support in the TMK. See 
-    + --------------- +   documentation on The Grid for more information.
-
-    + --------------- +   Recoverable error/exception handling framework.
-    | Exception/Error |   A signal-based exception subsystem which avoids
-    + --------------- +   pure try/catch and unifies with the TMK Logger.
-
-    + --------------- +   Expanded collection and data structure support
-    | Data Structures |   including state-change signaling integration.
-    + --------------- +   Native type additions are also included here.
-
-    + --------------- +   Event-centric state machine support, which allows
-    |  State Machine  |   any object in TIBET to produce or consume state
-    + --------------- +   transition events as part of its operation.
-
-    + --------------- +   Unified support for running both synchronous and 
-    |   Job Control   |   asynchronous jobs which might include using 
-    + --------------- +   worker threads, timeouts, intervals, etc.
-
-    + --------------- +   Service/Request/Response management and core types.
-    | Workflow Types  |   This layer unifies how TIBET interacts with local 
-    + --------------- +   and remote services regardless of sync/async.
-
-    + --------------- +   URL, DOCTYPE, MIME, Node, and other web types
-    |  Web/WWW Types  |   and related primitives. This layer lets you work
-    + --------------- +   with the core objects of the web with ease.
-
-    + --------------- +   Localization and internationalization APIs.
-    |  Localize/i18n  |   Includes language and device abstractions that
-    + --------------- +   are suitable on both client and server.
-
 Both the [TIBET Client](The-TIBET-Client) and [TIBET Server](The-TIBET-Server)
 rely on the foundation provided by the TCK.
+
+Bottom-up, the sub-component layers of the TCK include:
+
+##### MetaObject / Object Oriented Baseline
+
+TIBET's powerful OO foundation, including a true metaobject layer, full
+inheritance for types and instances, and extended reflection support.
+
+##### Signaling / Events
+
+A unified event-handling framework aka the Grid. Builds on CoreEvent
+support in the TMK. See documentation on The Grid for more information.
+
+##### Exception / Errors
+
+Recoverable error/exception handling framework. A signal-based exception
+subsystem which avoids pure try/catch and unifies with the TMK Logger.
+
+##### Data Structures
+
+Expanded collection and data structure support including state-change
+signaling integration. Native type additions are also included here.
+
+##### State Machines
+
+Event-centric state machine support, which allows any object in TIBET to
+produce or consume state transition events as part of its operation.
+
+##### Job Control
+
+Unified support for running both synchronous and asynchronous jobs which
+might include using worker threads, timeouts, intervals, etc.
+
+##### Workflow Types
+
+Service/Request/Response management and core types. This layer unifies
+how TIBET interacts with local and remote services regardless of
+sync/async.
+
+##### WWW Types
+
+URL, DOCTYPE, MIME, Node, and other web types and related primitives.
+This layer lets you work with the core objects of the web with ease.
+
+##### Localization / I18N
+Localization and internationalization APIs. Includes language and device
+abstractions that are suitable on both client and server.
 
 
 <a id="uikernel" href="#"></a>
@@ -275,25 +292,33 @@ Store&trade;](The-TIBET-Tag-Store).
 
 With no particular layering, the sub-components of the TUK include:
 
-    + --------------- +   Standard mouse, touchpad, and other UI device 
-    |    Device API   |   event interfaces. Objects for Mouse, etc.
-    + --------------- +   are included here. Yes, you can observe(Mouse);
+##### Device API
 
-    + --------------- +   Routines and classes for handing CSS files as well
-    |     CSS API     |   as runtime CSS manipulation and reflection. Note that
-    + --------------- +   templated CSS such as LESS can be plugged in here.
+Standard mouse, touchpad, and other UI device event interfaces. Objects
+for Mouse, etc. are included here. Yes, you can observe(Mouse);
 
-    + --------------- +   DOM support, specifically UI-hosted DOM operations. 
-    |    DHTML API    |   This differs from TIBET's lower-level XML support 
-    + --------------- +   where the document object is not in a UI window.
+##### CSS API
 
-    + --------------- +   SVG and Canvas interfaces. Built on a foundation of
-    |   Graphics API  |   d3.js and extended as needed to handle Canvas apis,
-    + --------------- +   gradients, shadows, and CSS3-driven visual effects.
- 
-    + --------------- +   Unified API for processing XML via XSLT. This
-    |     XSLT API    |   API is used to process stylesheet processing 
-    + --------------- +   instructions as well as tag templates and data.
+Routines and classes for handing CSS files as well as runtime CSS
+manipulation and reflection. Note that templated CSS such as LESS can be
+plugged in here.
+
+##### DHTML API
+
+DOM support, specifically UI-hosted DOM operations. This differs from
+TIBET's lower-level XML support where the document object is not in a UI
+window.
+
+##### Graphics API
+
+SVG and Canvas interfaces. Built on a foundation of d3.js and extended
+as needed to handle Canvas apis, gradients, shadows, and CSS3-driven
+visual effects.
+
+##### XSLT API
+
+Unified API for processing XML via XSLT. This API is used to process
+stylesheet processing instructions as well as tag templates and data.
 
 Note that XSLT support is potentially a CS Kernel component and it will
 likely migrate to the CS Kernel once a stable XSLT module is available
