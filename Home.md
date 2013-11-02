@@ -1,9 +1,10 @@
 ### Welcome to the TIBET development wiki!
 
-The content of this wiki provides conceptual and design documentation for TIBET.
+The content of this wiki consists of conceptual, design, and use case
+documentation for TIBET.
 
-Our [White Papers](#whitepapers) describe our history, priorities, and design
-beliefs.
+Our [White Papers](#whitepapers) describe the history, priorities, and design
+beliefs behind TIBET.
 
 Upcoming TIBET milestones are outlined in our [development roadmap.](wiki/The-TIBET-Development-Roadmap) 
 
@@ -16,8 +17,8 @@ TIBET is organized around four key functional elements:
 
 - [The Kernel](wiki/The-TIBET-Kernel) - A standard API foundation for client
   and server.
-- [The Grid](wiki/The-TIBET-Grid) - A unique signal handling and distribution
-  subsystem.
+- [The Grid](wiki/The-TIBET-Grid) - A unified signaling, routing, and
+  data binding subsystem.
 - [The Shell](wiki/The-TIBET-Shell) - A Unix-inspired execution engine for web
   content.
 - [The Tags](wiki/The-TIBET-Tag-Library) - A library of useful UI and functional
