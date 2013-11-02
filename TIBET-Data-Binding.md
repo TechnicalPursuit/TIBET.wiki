@@ -629,7 +629,7 @@ input formats while ensuring model data conforms to a strict storage format.
 
 You can address these specific cases using inbound and outbound formatters.
 
-<img src="./images/formatters.jpg"/>
+<img src="./images/formatters.jpg" height="50%" width="50%"/>
 
 
 ### Inbound Formatters
