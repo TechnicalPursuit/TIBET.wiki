@@ -26,26 +26,15 @@ The layering of the kernel supports the specific needs of the different
 execution contexts we support: the command line (CLI), the server, and
 the client:
 
-- The [TIBET CLI](The-TIBET-Command-Line-(CLI\)) uses just the MicroKernel.<br/>
+- The [TIBET CLI](The-TIBET-Command-Line-(CLI\)) uses just the MicroKernel.
 - The [TIBET Server](The-TIBET-Server) kernel leverages the MicroKernel
-  and CS Kernel modules.<br/>
+  and CS Kernel modules.
 - The [TIBET Client](The-TIBET-Client) relies on all three kernel
   modules.
-<br/>
 
-        TIBET CLI               TIBET Server              TIBET Client
+<img src="./images/kernel_configurations.jpg"/>
 
-                                                        + ------------- +
-                                                        |   UI Kernel   |
-                                                        + ------------- +
-                                                                ||
-                              + ------------- +         + ------------- +
-                              |   CS Kernel   |         |   CS Kernel   |
-                              + ------------- +         + ------------- +
-                                      ||                        ||
-    + ------------- +         + ------------- +         + ------------- +
-    |  MicroKernel  |         |  MicroKernel  |         |  MicroKernel  |
-    + ------------- +         + ------------- +         + ------------- +
+##### Configuration Management
 
 The [TIBET Loader](The-TIBET-Loader), a key component of the
 MicroKernel, is responsible for loading the right kernel modules as well
@@ -66,19 +55,7 @@ visible surface of the window. This UI frame is where your application renders
 all of its individual screens. Optional data frames can be used to provide
 control over client-side data management.
 
-    +-----------------------------+
-     \                             \
-      \                             \
-    +--\                             \
-     \  \                             \
-      \  \                             \
-       \  \                             \
-        \  \                             \
-         \  \   ui frame (100% x 100%)    \
-          \  +-----------------------------+
-           \                             \ 
-            \  window.top (kernel + app)  \
-             +-----------------------------+
+<img src="./images/kernel_framing.jpg"/>
 
 By using separate iframes for code, data, and UI TIBET's design mirrors
 the separation of concerns found in MVC (Model-View-Controller) designs.
@@ -112,8 +89,8 @@ Via the TMK your applications have access to low-level APIs for:
 At the TMK level these APIs come in the form of primitives, a set of
 functions which are collectively found on the `TP` namespace object. These
 primitives follow a strict naming convention such that all primitives for
-working on a document will be of the form TP.document*, all primitives for
-working with an element are of the form TP.element*, and so on.
+working on a document will be of the form TP.document\*, all primitives for
+working with an element are of the form TP.element\*, and so on.
 
 TIBET relies extensively on the primitives of the TMK, calling them rather than
 their native counterparts. This layered approach means that by porting the
@@ -124,61 +101,57 @@ over a ten-plus year timespan across dozens of browser environments.
 
 Bottom-up, the TMK's individual sub-components include:
 
-    + --------------- +   Simple console object API normalization. See
-    |     Console     |   http://github.com/cowboy/javascript-debug. This
-    + --------------- +   provides baseline logging output hooks.
+- Console: Simple console object API normalization. See
+  http://github.com/cowboy/javascript-debug. This provides baseline
+  logging output hooks.
 
-    + --------------- +   Consistent call-stack capture logic which is
-    |     Stacker     |   output along with log messages as needed. See
-    + --------------- +   http://github.com/eriwen/javascript-stacktrace
+- Stacker: Consistent call-stack capture logic which is output along
+  with log messages as needed. See
+  http://github.com/eriwen/javascript-stacktrace.
 
-    + --------------- +   The sniffer sets the values found in TP.env
-    |     Sniffer     |   such as js engine, device, OS, etc. This is
-    + --------------- +   implemented as TP.sys.hasFeature and friends.
+- Sniffer: The sniffer sets the values found in TP.env such as js
+  engine, device, OS, etc. This is implemented as TP.sys.hasFeature and
+  friends.
 
-    + --------------- +   JS normalization layer. The lowest virtual
-    |    Primitives   |   machine layer of TIBET. See modernizr et. al.
-    + --------------- +   specifically with respect to non-UI patches.
+- Primitives: JS normalization layer. The lowest virtual machine layer
+  of TIBET. See modernizr et. al. specifically with respect to non-UI
+  patches.
 
-    + --------------- +   API extensions to the Big 8 JavaScript
-    |     CoreAPI     |   types, particularly Array, Number, and String.
-    + --------------- +   See underscore.js, prototype.js, et. al.
+- CoreAPI: API extensions to the Big 8 JavaScript types, particularly
+  Array, Number, and String. See underscore.js, prototype.js, et. al.
 
-    + --------------- +   The arglist determines content for TP.argv.
-    |     Arglist     |   Parses command line args or url bar text. See
-    + --------------- +   http://github.com/substack/node-optimist.
+- Arglist: The arglist determines content for TP.argv. Parses command
+  line args or url bar text. See
+  http://github.com/substack/node-optimist.
 
-    + --------------- +   Base IO for reading config based on TP.argv.
-    |     CoreIO      |   File, http(s), socket, localdb, and cookie
-    + --------------- +   data are all possible configuration sources.
+- CoreIO: Base IO for reading config based on TP.argv. File, http(s),
+  socket, localdb, and cookie data are all possible configuration
+  sources.
 
-    + --------------- +   XML capabilities, particularly SAX parsing.
-    |     XML API     |   Foundational for Shell and config options.
-    + --------------- +   See jsdom, jssax, etc for components.
+- XML API: XML capabilities, particularly SAX parsing. Foundational for
+  Shell and config options. See jsdom, jssax, etc for components.
 
-    + --------------- +   Manages app configuration flags/switches.
-    |     Config      |   Set/getcfg and defaults for known values
-    + --------------- +   and env settings (dev, test, prod, etc).
+- Config: Manages app configuration flags/switches. Set/getcfg and
+  defaults for known values and env settings (dev, test, prod, etc).
 
-    + --------------- +   Colorized, customizable log infrastructure.
-    |     Logger      |   Logging made sexy based on config data.
-    + --------------- +   See Mocha's options for examples.
+- Logger: Colorized, customizable log infrastructure. Logging made sexy
+  based on config data. See Mocha's options for examples.
 
-    + --------------- +   Low-level event hooks/signaling and promises.
-    |    CoreEvents   |   Overlaid by more powerful code in the TCK layer.
-    + --------------- +   See https://github.com/kriszyp/node-promise.git
+- CoreEvents: Low-level event hooks/signaling and promises. Overlaid by
+  more powerful code in the TCK layer. See
+  https://github.com/kriszyp/node-promise.git
 
-    + --------------- +   IO routines to round out IO isolation layer.
-    |     MoreIO      |   Additional IO primitives for shell support.
-    + --------------- +   See ncurses etc. for potential for cmdline.
+- MoreIO: IO routines to round out IO isolation layer. Additional IO
+  primitives for shell support. See ncurses etc. for potential for
+  cmdline.
+  
+- Terminal IO Simple routines to normalize I/O specific to terminal or
+  command line use. Provides a UI via alert, confirm, prompt, etc. for
+  the CLI.
 
-    + --------------- +   Simple routines to normalize I/O specific to
-    |   Terminal I/O  |   terminal or command line use. Provides a UI
-    + --------------- +   via alert, confirm, prompt, etc. for the CLI.
-
-    + --------------- +   Module/bundle import functionality. Uses TIBET
-    |     Loader      |   manifest format, but should be compatible with
-    + --------------- +   AMD spec. See YUI.Loader, require.js, LabJS, etc.
+- Loader: Module/bundle import functionality. Uses TIBET manifest
+  format, but should be compatible with AMD spec. See YUI.Loader,
+  require.js, LabJS, etc.
 
 Where a reference to an existing project is provided you can assume
 that project inspired the TMK version. A reference here does not
