@@ -32,7 +32,7 @@ the client:
 - The [TIBET Client](The-TIBET-Client) relies on all three kernel
   modules.
 
-<img src="./images/kernel_configurations.jpg"/>
+<img src="./images/kernel_configurations.jpg" height="50%" width="50%"/>
 
 ##### Configuration Management
 
@@ -55,7 +55,7 @@ visible surface of the window. This UI frame is where your application renders
 all of its individual screens. Optional data frames can be used to provide
 control over client-side data management.
 
-<img src="./images/kernel_framing.jpg"/>
+<img src="./images/kernel_framing.jpg" height="50%" width="50%"/>
 
 By using separate iframes for code, data, and UI TIBET's design mirrors
 the separation of concerns found in MVC (Model-View-Controller) designs.
