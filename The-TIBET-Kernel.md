@@ -32,7 +32,7 @@ the client:
 - The [TIBET Client](The-TIBET-Client) relies on all three kernel
   modules.
 
-<img src="./images/kernel_configurations.jpg" height="50%" width="50%"/>
+<img src="./images/kernel_configurations.jpg" height="40%" width="40%"/>
 
 ##### Configuration Management
 
@@ -61,7 +61,7 @@ By using separate iframes for code, data, and UI TIBET's design mirrors
 the separation of concerns found in MVC (Model-View-Controller) designs.
 This approach allows you to flush the UI (the view) without loss of
 model data or related controller logic. It also makes writing
-larger-scale desktop-level applications much more manageable.
+larger desktop-scale applications much more manageable.
 
 <a id="microkernel" href="#"></a>
 # The MicroKernel (TMK)
@@ -86,16 +86,18 @@ Via the TMK your applications have access to low-level APIs for:
 - unified event handling,
 - dynamic code loading.
 
-At the TMK level these APIs come in the form of primitives, a set of
-functions which are collectively found on the `TP` namespace object. These
-primitives follow a strict naming convention such that all primitives for
-working on a document will be of the form TP.document\*, all primitives for
-working with an element are of the form TP.element\*, and so on.
+At the TMK level these APIs come in the form of what we call primitives,
+a set of functions which are collectively found on the `TP` namespace
+object. These primitives follow a naming convention such that all
+primitives for working on a document will be of the form TP.document\*,
+all primitives for working with an element are of the form TP.element\*,
+and so on.
 
-TIBET relies extensively on the primitives of the TMK, calling them rather than
-their native counterparts. This layered approach means that by porting the
-primitives we effectively port TIBET. This has allowed us to keep TIBET running
-over a ten-plus year timespan across dozens of browser environments.
+Code outside the TMK relies extensively on these primitives, calling
+them rather than their native counterparts. This layered approach means
+that by porting the primitives we effectively port TIBET. This has
+allowed us to keep TIBET running over a ten-plus year timespan across
+dozens of browser environments.
 
 ### TMK Components
 
