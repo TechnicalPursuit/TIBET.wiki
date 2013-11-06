@@ -109,8 +109,6 @@ that project inspired the TMK version or provided valuable use-case
 information. A reference here does not imply the TMK specifically embeds
 that module.
 
-<img src="./images/tmk_modules.jpg"/> 
-
 ##### Console
 
 Simple `console` object API normalization. This provides baseline logging
@@ -227,8 +225,6 @@ provides a good overview of our design goals, beliefs, and priorities.
 Both the [TIBET Client](The-TIBET-Client) and [TIBET Server](The-TIBET-Server)
 rely on the foundation provided by the TCK.
 
-<img src="./images/tck_modules.jpg"/>
-
 ##### MetaObject / Object Oriented Baseline
 
 TIBET's powerful OO foundation, including a true metaobject layer, full
@@ -295,8 +291,6 @@ Store&trade;](The-TIBET-Tag-Store).
 ### TUK Components
 
 With no particular layering, the sub-components of the TUK include:
-
-<img src="./images/tuk_modules.jpg"/>
 
 ##### Device API
 
