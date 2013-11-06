@@ -1,12 +1,3 @@
-<style>
-.floatleft {
-  float: left;
-}
-.floatright {
-  float: rightg;
-}
-</style>
-
 TIBET applications all share a standard foundation -- the TIBET Kernel.
 
 The kernel provides layered APIs whose primary goals are to support:
@@ -41,7 +32,7 @@ the client:
 - The [TIBET Client](The-TIBET-Client) relies on all three kernel
   modules.
 
-<img src="./images/kernel_configurations.jpg" height="40%" width="40%"/>
+<img src="./images/kernel_configurations.jpg" height="45%" width="45%"/>
 
 ##### Configuration Management
 
@@ -64,7 +55,7 @@ visible surface of the window. This UI frame is where your application renders
 all of its individual screens. Optional data frames can be used to provide
 control over client-side data management.
 
-<img src="./images/kernel_framing.jpg" height="50%" width="50%"/>
+<img src="./images/kernel_framing.jpg" height="65%" width="65%"/>
 
 By using separate iframes for code, data, and UI TIBET's design mirrors
 the separation of concerns found in MVC (Model-View-Controller) designs.
@@ -118,7 +109,7 @@ that project inspired the TMK version or provided valuable use-case
 information. A reference here does not imply the TMK specifically embeds
 that module.
 
-<img src="./images/tmk_modules.jpg" class="floatleft"/> 
+<img src="./images/tmk_modules.jpg"/> 
 
 ##### Console
 
@@ -236,7 +227,7 @@ provides a good overview of our design goals, beliefs, and priorities.
 Both the [TIBET Client](The-TIBET-Client) and [TIBET Server](The-TIBET-Server)
 rely on the foundation provided by the TCK.
 
-<img src="./images/tck_modules.jpg" class="floatleft"/>
+<img src="./images/tck_modules.jpg"/>
 
 ##### MetaObject / Object Oriented Baseline
 
@@ -305,7 +296,7 @@ Store&trade;](The-TIBET-Tag-Store).
 
 With no particular layering, the sub-components of the TUK include:
 
-<img src="./images/tuk_modules.jpg" class="floatright"/>
+<img src="./images/tuk_modules.jpg"/>
 
 ##### Device API
 
