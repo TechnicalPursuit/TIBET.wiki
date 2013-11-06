@@ -227,7 +227,7 @@ provides a good overview of our design goals, beliefs, and priorities.
 Both the [TIBET Client](The-TIBET-Client) and [TIBET Server](The-TIBET-Server)
 rely on the foundation provided by the TCK.
 
-<img src="./images/tck_modules.jpg" style="float:right"/>
+![TCK Modules](./images/tck_modules.jpg){: style="float:right"}
 
 ##### MetaObject / Object Oriented Baseline
 
