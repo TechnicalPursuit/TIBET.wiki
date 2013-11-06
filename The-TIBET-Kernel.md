@@ -32,7 +32,7 @@ the client:
 - The [TIBET Client](The-TIBET-Client) relies on all three kernel
   modules.
 
-<img src="./images/kernel_configurations.jpg" height="45%" width="45%"/>
+<img src="./images/kernel_configurations.jpg" height="65%" width="65%"/>
 
 ##### Configuration Management
 
