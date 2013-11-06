@@ -1,3 +1,12 @@
+<style>
+.floatleft {
+  float: left;
+}
+.floatright {
+  float: rightg;
+}
+</style>
+
 TIBET applications all share a standard foundation -- the TIBET Kernel.
 
 The kernel provides layered APIs whose primary goals are to support:
@@ -109,7 +118,7 @@ that project inspired the TMK version or provided valuable use-case
 information. A reference here does not imply the TMK specifically embeds
 that module.
 
-<img src="./images/tmk_modules.jpg" style="float:right"/>
+<img src="./images/tmk_modules.jpg" class="floatleft"/> 
 
 ##### Console
 
@@ -227,7 +236,7 @@ provides a good overview of our design goals, beliefs, and priorities.
 Both the [TIBET Client](The-TIBET-Client) and [TIBET Server](The-TIBET-Server)
 rely on the foundation provided by the TCK.
 
-![TCK Modules](./images/tck_modules.jpg){: style="float:right"}
+<img src="./images/tck_modules.jpg" class="floatleft"/>
 
 ##### MetaObject / Object Oriented Baseline
 
@@ -296,7 +305,7 @@ Store&trade;](The-TIBET-Tag-Store).
 
 With no particular layering, the sub-components of the TUK include:
 
-<img src="./images/tuk_modules.jpg" style="float: right"/>
+<img src="./images/tuk_modules.jpg" class="floatright"/>
 
 ##### Device API
 
