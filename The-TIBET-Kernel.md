@@ -352,13 +352,16 @@ likely migrate to the CS Kernel once a stable XSLT module is available
 for Node.js. In the interim XSLT support resides in the UI kernel.
 
 
-# Kernel + Tags
+# Kernel + Shell + Tags
 
 The kernel is the heart of the TIBET codebase, representing one third to
-one half of the code. What's in the rest? Namespaces of tags and
-helpers, aka the [Tag Library](The-TIBET-Tag-Library).
+one half of the code. What's in the rest? The [Shell](The-TIBET-Shell)
+and namespaces of tags and helpers, aka the [Tag Library](The-TIBET-Tag-Library).
 
-This kernel+tags approach is at the heart of how TIBET is structured.
+This kernel+shell+tags approach is at the heart of how TIBET is structured.
 Every application loads the kernel, then loads whatever unique subset of tags 
-and helper types is appropriate to the specific needs of that application.
+and helper types is appropriate to the specific needs of that
+application. The shell serves as the execution engine for those tags,
+relying on the functionality of the kernel to provide a solid
+foundation.
 

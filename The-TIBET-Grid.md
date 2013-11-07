@@ -309,7 +309,7 @@ There are a number of common policies in TIBET signaling:
   The responder chain is built of controllers, not DOM elements. This includes
   widget, page (aka url), and application controller instances.
 <br/><br/>
-- *Inheritance* - Uses the inheritance chain, not containment chain for response.
+- *Inheritance* - Uses the inheritance chain, not containment for response.
   Often used when signaling outside of the DOM. For example, an LnameChange
   event would typically use inheritance dispatch so that, if no handlers are
   found, lookup would continue through AspectChange, Change and so on.
