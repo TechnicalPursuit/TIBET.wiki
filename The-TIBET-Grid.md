@@ -25,7 +25,7 @@ methods are the central focus for handler execution. By enforcing this
 approach TIBET ensures your code remains organized, maximizes the
 separation of concerns for MVC layers, and minimizes limits on reuse.
 
-### Event Distribution
+### Signal Distribution
 
 We call it The Grid but a grid of what? What are the individual nodes
 and how do we distinguish one from the other? The answer lies in XMPP, the
@@ -38,11 +38,7 @@ scalable, markup-driven, event bus. That makes XMPP a perfect transport
 protocol to use for signal distribution in an XML-friendly framework
 like TIBET.
 
-If you're running a server other than the TIBET server you can leverage a
-separate XMPP server such as ejabberd. The TIBET server is not a full XMPP
-server but it is smart enough to route events between JID-identified clients.
-
-All this distributed event support is optional. You don't need use it
+TIBET's distributed event support is optional. You don't need use it
 unless you specifically want to support cross-client workflows. Still,
 when you're ready to add workflow TIBET is ready to support you.
 
@@ -50,13 +46,20 @@ when you're ready to add workflow TIBET is ready to support you.
 
 Each TIBET Client or TIBET Server endpoint in the Grid has two key components:
 
-    + --------------- +   The Event Tap hooks native events and forwards them
-    |    Event Tap    |   to the Event Hub. The Tap performs pre-filtering
-    + --------------- +   of unwanted events to avoid flooding the Event Hub.
+- an Event "Tap", responsible for event capture, and
+- an Event "Hub" responsible for signal dispatch.
 
-    + --------------- +   The Event Hub is the nexus for all TIBET signals.
-    |    Event Hub    |   Handler matching is primarily convention/reflection
-    + --------------- +   driven to avoid explicit subscription overhead.
+<img src="./images/grid_components.jpg" width="65%" height="65%"/>
+
+As the diagram here shows, each TIBET Client and TIBET Server has a Tap
+and a Hub. The Tap handles incoming native events from its container.
+These may arise due to user input, system interactions, inbound HTTP
+calls, etc. The Hub handles signal distribution both within a signal
+node in the Grid and between Grid nodes.
+
+By adding an XMPP server such as `ejabberd` to the mix you can support
+distribution of events/signals between various nodes in the grid, both
+clients and servers.
 
 # The Event Tap
 
@@ -82,14 +85,6 @@ To support TIBET's multi-iframe architecture, the client-side Tap is
 split between a hook file you include in your UI frame content and
 device-specific types which are loaded in the code frame.
 
-    + --------------- +   An optional script loaded in TIBET-enabled pages.
-    |    Hook File    |   Hooks all events at the document level and forwards
-    + --------------- +   them to the appropriate primitives/device types.
-
-    + --------------- +   Primitives and types for Mouse, Keyboard, etc.
-    |   Device Types  |   Responds to raw events by throttling, debouncing,
-    + --------------- +   partially-normalizing, and queuing with the Hub.
-
 ##### The Hook File
 
 TIBET's architecture leverages a multi-iframe design in which all pages render
@@ -98,19 +93,7 @@ you want to TIBET-enable must include a tiny hook file whose purpose is to
 connect the potentially short-lived JavaScript context of the current page to
 the long-lived JavaScript context of the code-frame.
 
-    +-----------------------------+
-     \                             \
-      \                             \
-    +--\                             \
-     \  \                             \
-      \  \                             \
-       \  \                             \ < - - - - - - - - +
-        \  \                             \                  |
-         \  \   ui frame (100% x 100%)    \                 | hook file
-          \  +-----------------------------+                | connection
-           \                             \                  |
-            \  code frame (kernel + app)  \ < - - - - - - - +
-             +-----------------------------+
+<img src="./images/hook_file.jpg" width="65%" height="65%"/>
  
 The hook file logic you load in a TIBET page connects that page's low-level
 events to the appropriate device primitives/types in the kernel. Every event for
@@ -163,17 +146,17 @@ they are operating.
 
 Each Event Hub is composed of a simple pipeline of components:
 
-    + --------------- +   Input queue for events coming from the Tap. Each
-    |  Event Streams  |   Hub has one input stream but can expose multiple
-    + --------------- +   virtual event streams to its internal components.
-
-    + --------------- +   Optional filtering functions on the event stream.
-    |  Event Filters  |   Can debounce, throttle, & filter raw events before
-    + --------------- +   incurring the overhead of translation to a Signal.
-
-    + --------------- +   The component which observes the input signal stream 
-    | SignalProcessor |   and dispatches those signals. Dispatch involves a 
-    + --------------- +   number of cooperating elements throughout TIBET.
+- Event Streams. Input queue for events coming from the Tap. Each Hub
+  has one input stream but can expose multiple virtual event streams to
+  its internal components.
+<br/><br/>
+- Event Filters. Optional filtering functions on the event stream. Can
+  debounce, throttle, & filter raw events before incurring the overhead
+  of translation to a Signal.
+<br/><br/>
+- SignalProcessor. The component which observes the input signal stream
+  and dispatches those signals. Dispatch involves a number of
+  cooperating elements throughout TIBET.
 
 Events flow into the Event Streams, are filtered, and ultimately read by the
 SignalProcessor which handles matching and dispatching to appropriate handlers.
@@ -221,28 +204,26 @@ handlers that are appropriate. It performs this task any time it is
 notified events have been queued. 
 
 Events are matched with handlers using a combination of data sources and
-components: 
+components.
 
-    Data Sources:
+Data Sources:
 
-    + --------------- +   Metadata about available handlers in the system.
-    | Event Interests |   Unlike other frameworks, TIBET interests are managed
-    + --------------- +   through reflection rather than direct subscription. 
+- Event Interests. Metadata about available handlers in the system.
+  Unlike other frameworks, TIBET interests are managed through
+  reflection rather than direct subscription APIs.
+<br/><br/>
+- Event Policies. Strategy pattern functionality which lets different
+  events use different lookup and dispatch models. Controller, DOM,
+  Inheritance, & Exception policies are built-in examples.
+<br/><br/>
+- Signal-driven state-machine functionality. Handlers are active (hence
+  invocable) only when they match the current application state or are
+  stateless.
+<br/><br/>
+Components:
 
-    + --------------- +   Strategy pattern functionality which lets different
-    |  Event Policies |   events use different lookup and dispatch models i.e.:
-    + --------------- +   Controller, DOM, Inheritance, & Exception.
-
-    + --------------- +   Signal-driven state-machine functionality. Handlers
-    |   Event States  |   are active (hence invocable) only when they match
-    + --------------- +   the current application state or are stateless.
-
-
-    Components:
-
-    + --------------- +   Performs handler lookup and dispatch using methods
-    |   Dispatcher    |   on the specific event/Signal type and its related
-    + --------------- +   policy object(s).
+- The Dispatcher. Performs handler lookup and dispatch using methods on
+  the specific event/Signal type and its related policy object(s).
 
 In some sense the Dispatcher is the only active component in the SP. The
 event interests, policies, and states are resources which the Dispatcher

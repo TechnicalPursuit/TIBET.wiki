@@ -106,6 +106,8 @@ layer in the TMK. Where a reference to an existing project is mentioned
 you can assume that project inspired the TMK version or provided
 valuable use-case information.
 
+<img src="./images/tmk_modules.jpg"/>
+
 ##### Console
 
 Simple `console` object API normalization. This provides baseline
@@ -237,6 +239,8 @@ rely on the foundation provided by the TCK. This layer coupled with the
 TMK provide the baseline of what we call the "common kernel", the kernel
 which is common to TIBET on both sides of the wire.
 
+<img src="./images/tck_modules.jpg"/>
+
 ##### MetaObject / Object Oriented Baseline
 
 TIBET's powerful OO foundation, including a true metaobject layer, full
@@ -308,6 +312,8 @@ Store&trade;](The-TIBET-Tag-Store).
 There's no particular ordering to the components in the TUK. Each of the
 submodules is relatively independent so the order here does not
 necessarily reflect load order or any other form of dependency.
+
+<img src="./images/tuk_modules.jpg"/>
 
 ##### Device API
 
