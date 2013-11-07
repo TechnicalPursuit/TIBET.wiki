@@ -68,7 +68,7 @@ container's event ecosystem. The Tap ensures any native operation which
 triggers events transmits those events to the container's Event Hub
 _without requiring explicit registration_.
 
-<img src="./images/tap_components.jpg" width="65%" height="65%"/>
+<img src="./images/tap_components.jpg" width="45%" height="45%"/>
 
 Since TIBET can run on both client and server there are two versions of the Tap,
 a Client Tap and a Server Tap. 
@@ -163,7 +163,7 @@ Each Event Hub is composed of a simple pipeline of components:
 Events flow into the Event Streams, are filtered, and ultimately read by the
 SignalProcessor which handles matching and dispatching to appropriate handlers.
 
-<img src="./images/hub_components.jpg" width="65%" height="65%"/>
+<img src="./images/hub_components.jpg" width="45%" height="45%"/>
 
 ### Event Streams
 
