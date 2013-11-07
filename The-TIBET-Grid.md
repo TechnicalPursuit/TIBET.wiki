@@ -68,10 +68,22 @@ container's event ecosystem. The Tap ensures any native operation which
 triggers events transmits those events to the container's Event Hub
 _without requiring explicit registration_.
 
-<img src="./images/tap_components.jpg" width="45%" height="45%"/>
-
 Since TIBET can run on both client and server there are two versions of the Tap,
 a Client Tap and a Server Tap. 
+
+### Tap Components
+
+Regardless of which side of the wire TIBET is running on each Tap has
+three standard components:
+
+- Handlers: Preinstalled event handlers which tie TIBET into native
+  events,
+- API wrappers: Function alternatives which ensure API callbacks are
+  captured,
+- Prefilters: Debounce, throttle, and other low-level event
+  normalization.
+
+<img src="./images/tap_components.jpg" width="45%" height="45%"/>
 
 ### The Client Tap
 
