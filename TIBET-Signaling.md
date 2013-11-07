@@ -3,8 +3,8 @@ routing, data binding to Exception handling. Fully embracing signaling is key
 to mastering TIBET development.
 
 This document drills deeper into the signaling functionality provided by
-[The Grid](The-TIBET-Grid), TIBET's core signaling subsystem. If you're not
-familar with The Grid take a few minutes to read that documentation now.
+[the Grid](The-TIBET-Grid), TIBET's core signaling subsystem. If you're not
+familar with the Grid take a few minutes to read that documentation now.
 
 As the Grid discussion outlines, in TIBET raw events are trapped by an Event
 Tap, forwarded to an Event Hub, and dispatched by the Signal Processor to one or
@@ -213,7 +213,7 @@ TIBET takes a different approach.
 
 ### Hijacking The Responder Chain
 
-As The Grid documentation discusses, TIBET's Event Tap essentially captures all
+As the Grid documentation discusses, TIBET's Event Tap essentially captures all
 events of interest and, with a little pre-filtering along the way, feeds them
 into the Event Hub. The Hub's components then use information from the event
 including its origin and type to determine a responder policy which computes the

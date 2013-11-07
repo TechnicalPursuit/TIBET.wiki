@@ -27,7 +27,7 @@ separation of concerns for MVC layers, and minimizes limits on reuse.
 
 ### Signal Distribution
 
-We call it The Grid but a grid of what? What are the individual nodes
+We call it the Grid but a grid of what? What are the individual nodes
 and how do we distinguish one from the other? The answer lies in XMPP, the
 technology behind Google Hangouts, HipChat, and a number of other tools.
 
@@ -42,13 +42,6 @@ TIBET's distributed event support is optional. You don't need use it
 unless you specifically want to support cross-client workflows. Still,
 when you're ready to add workflow TIBET is ready to support you.
 
-### Grid Components
-
-Each TIBET Client or TIBET Server endpoint in the Grid has two key components:
-
-- an Event "Tap", responsible for event capture, and
-- an Event "Hub" responsible for signal dispatch.
-
 <img src="./images/grid_components.jpg" width="65%" height="65%"/>
 
 As the diagram here shows, each TIBET Client and TIBET Server has a Tap
@@ -58,8 +51,15 @@ calls, etc. The Hub handles signal distribution both within a signal
 node in the Grid and between Grid nodes.
 
 By adding an XMPP server such as `ejabberd` to the mix you can support
-distribution of events/signals between various nodes in the grid, both
+distribution of events/signals between various nodes in the Grid, both
 clients and servers.
+
+### Grid Components
+
+Each TIBET Client or TIBET Server node in the Grid has two key components:
+
+- an Event "Tap", responsible for event capture, and
+- an Event "Hub" responsible for signal dispatch.
 
 # The Event Tap
 
@@ -67,6 +67,8 @@ The Event Tap is a layer of logic designed to hook TIBET into each
 container's event ecosystem. The Tap ensures any native operation which
 triggers events transmits those events to the container's Event Hub
 _without requiring explicit registration_.
+
+<img src="./images/tap_components.jpg" width="65%" height="65%"/>
 
 Since TIBET can run on both client and server there are two versions of the Tap,
 a Client Tap and a Server Tap. 
@@ -161,6 +163,8 @@ Each Event Hub is composed of a simple pipeline of components:
 Events flow into the Event Streams, are filtered, and ultimately read by the
 SignalProcessor which handles matching and dispatching to appropriate handlers.
 
+<img src="./images/hub_components.jpg" width="65%" height="65%"/>
+
 ### Event Streams
 
 In TIBET an event stream is a simple abstraction on an Array containing event
@@ -216,10 +220,10 @@ Data Sources:
   events use different lookup and dispatch models. Controller, DOM,
   Inheritance, & Exception policies are built-in examples.
 <br/><br/>
-- Signal-driven state-machine functionality. Handlers are active (hence
-  invocable) only when they match the current application state or are
-  stateless.
-<br/><br/>
+- Application State. Handlers are active (hence invocable) only when
+  they match the current application state or are stateless. TIBET's
+  kernel includes signal-driven state machine support to enable this.
+
 Components:
 
 - The Dispatcher. Performs handler lookup and dispatch using methods on

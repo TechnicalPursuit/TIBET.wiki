@@ -252,7 +252,7 @@ supported. Guardians (aka delegates) are supported. This ain't extend().
 ##### Signaling / Events
 
 The remaining components of TIBET's unified event-handling framework aka
-[The Grid](The-TIBET-Grid). Builds on CoreEvent support in the TMK.
+the [Grid](The-TIBET-Grid). Builds on CoreEvent support in the TMK.
 
 ##### Exception / Errors
 
