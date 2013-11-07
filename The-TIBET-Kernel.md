@@ -102,52 +102,56 @@ dozens of browser environments.
 ### TMK Components
 
 The following sections provide a brief overview of each subcomponent
-layer in the TMK.
-
-Where a reference to an existing project is mentioned you can assume
-that project inspired the TMK version or provided valuable use-case
-information. A reference here does not imply the TMK specifically embeds
-that module.
+layer in the TMK. Where a reference to an existing project is mentioned
+you can assume that project inspired the TMK version or provided
+valuable use-case information.
 
 ##### Console
 
-Simple `console` object API normalization. This provides baseline logging
-output hooks to all frames. First layer so everything can count on
-low-level logging. See http://github.com/cowboy/javascript-debug.
+Simple `console` object API normalization. This provides baseline
+logging output hooks for all TIBET-enabled frames. This loads first so
+everything in TIBET can count on consistent low-level logging. See
+http://github.com/cowboy/javascript-debug as a related example.
 
 ##### Stacker
 Consistent call-stack capture logic which can be output along with log
-messages as needed. Augments first-level logging layer with debugging
-output. See http://github.com/eriwen/javascript-stacktrace.
+messages as needed. Augments `console` logging layer with a way to dump
+debugging data. See http://github.com/eriwen/javascript-stacktrace.
 
 ##### Sniffer
 The sniffer sets the values found in TP.env such as JS engine, device,
-OS, etc. This is implemented as TP.sys.hasFeature (feature detection) as
-well as user-agent testing. Provides baseline needed to load primitives.
+OS, etc. This is implemented as TP.sys.hasFeature (feature detection)
+and TIBET's isUA() user agent testing. This functionality ensures we can
+always load the proper primitives for the current JS container.
 
 ##### Primitives
 The baseline JS normalization layer. The lowest virtual machine layer of
 TIBET. Primitives here are those essential to loading subsequent layers.
-See modernizr et. al. with respect to non-UI-related patches.
+Aspects of modernizr and other shim/polyfill libraries are found here.
 
 ##### CoreAPI
 API extensions to the Big 8 JavaScript types, particularly Array,
-Number, and String. TIBET unabashedly augments native prototypes. See
-underscore.js, underscore\_string.js prototype.js, etc.
+Number, and String. TIBET unabashedly augments native prototypes.
+Aspects of underscore.js, underscore.string.js, prototype.js, and
+similar low-level extension libraries are in this layer.
 
 ##### Arglist
 The arglist determines content for TP.argv which is provided for both
-client and server. Parses command line args and/or url bar text. See
-http://github.com/substack/node-optimist for command line variations.
+client and server. This module provides a way to parse both command line
+args and/or url bar text. Command-line parsing inspired by modules such
+as http://github.com/substack/node-optimist. URL parsing is based on
+simple parameter processing with certain TIBET conventions.
 
 ##### CoreIO
-Base IO for reading config based on TP.argv. File, http(s), socket,
-localdb, and cookie data are all possible configuration sources.
+Base IO primitives for reading startup configuration data based on
+TP.argv. File, http(s), socket, localdb, IndexedDb, and cookie data are
+all possible configuration sources. Cookies are deprecated for this
+purpose however due to performance considerations.
 
 ##### XML API
 XML capabilities, particularly SAX parsing. Foundational for reading
 configuration data and processing low-level TIBET Shell scripts. 
-See jsdom, jssax, etc. for potential components.
+The jsdom and jssax modules provide good source components here.
 
 ##### Config
 Manages app configuration flags/switches. Set/getcfg and defaults for
@@ -156,19 +160,25 @@ and env are different. The env is read-only. The config is writable.
 
 ##### Logger
 Colorized, customizable log infrastructure. Logging made sexy based on
-config data settings. See Mocha's options for examples.
+config data settings. See Mocha's options for examples. Our goal here is
+logging that's readable and powerful enough that it actually helps with
+debugging :).
 
 ##### CoreEvents
 Low-level event hooks/signaling and promises. Overlaid by more powerful
-code in the TCK layer. See https://github.com/kriszyp/node-promise.git.
+code in the TCK layer. See https://github.com/kriszyp/node-promise.git
+for background on promises. The rest is foundational for the Event Tap
+portion of TIBET's signaling subsystem.
 
 ##### MoreIO
 IO routines to round out IO isolation layer. Additional IO primitives
-for shell support. See ncurses etc. for potential for cmdline support.
+for CLI support. See ncurses etc. for potential server-side support of
+an interactive command line.
   
 ##### Terminal IO
 Simple routines to normalize I/O specific to terminal or command line
-use. Provides a UI via alert, confirm, prompt, etc. for the CLI.
+use. Provides a UI via alert, confirm, prompt, etc. for the CLI. Based
+on complexity this layer may load earlier in the sequence.
 
 ##### Loader
 Module/bundle import functionality. Uses TIBET manifest format but
@@ -223,17 +233,22 @@ provides a good overview of our design goals, beliefs, and priorities.
 ### TCK Components
 
 Both the [TIBET Client](The-TIBET-Client) and [TIBET Server](The-TIBET-Server)
-rely on the foundation provided by the TCK.
+rely on the foundation provided by the TCK. This layer coupled with the
+TMK provide the baseline of what we call the "common kernel", the kernel
+which is common to TIBET on both sides of the wire.
 
 ##### MetaObject / Object Oriented Baseline
 
 TIBET's powerful OO foundation, including a true metaobject layer, full
 inheritance for types and instances, and extended reflection support.
+Our approach to OO is class-based as provided by languages such as
+Smalltalk and Self. Types inherit. Instances inherit. Mixins are
+supported. Guardians (aka delegates) are supported. This ain't extend().
 
 ##### Signaling / Events
 
-A unified event-handling framework aka the Grid. Builds on CoreEvent
-support in the TMK. See documentation on The Grid for more information.
+The remaining components of TIBET's unified event-handling framework aka
+[The Grid](The-TIBET-Grid). Builds on CoreEvent support in the TMK.
 
 ##### Exception / Errors
 
@@ -290,24 +305,30 @@ Store&trade;](The-TIBET-Tag-Store).
 
 ### TUK Components
 
-With no particular layering, the sub-components of the TUK include:
+There's no particular ordering to the components in the TUK. Each of the
+submodules is relatively independent so the order here does not
+necessarily reflect load order or any other form of dependency.
 
 ##### Device API
 
 Standard mouse, touchpad, and other UI device event interfaces. Objects
-for Mouse, etc. are included here. Yes, you can observe(Mouse);
+for Mouse, Keyboard, etc. are included here. In TIBET we support loading
+localized keymap files for different keyboards (USASCII101 is standard)
+as well as supporting new devices for specific event handling as needed.
 
 ##### CSS API
 
 Routines and classes for handing CSS files as well as runtime CSS
-manipulation and reflection. Note that templated CSS such as LESS can be
-plugged in here.
+manipulation and reflection. Note that templated CSS engines such as
+LESS can be plugged in here. (LESS is supported by default).
 
 ##### DHTML API
 
 DOM support, specifically UI-hosted DOM operations. This differs from
 TIBET's lower-level XML support where the document object is not in a UI
-window.
+window, hence the DHTML moniker. We distinguish DOM from DHTML to the
+degree that DHTML is concerned with DOM manipulations which occur live
+within a Window context.
 
 ##### Graphics API
 
