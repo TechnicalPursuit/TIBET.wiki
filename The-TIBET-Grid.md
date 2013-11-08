@@ -1,11 +1,16 @@
-The TIBET Grid is a powerful event-centric layer of functionality
-woven into every layer of the [TIBET Kernel](The-TIBET-Kernel).
+The three things a web application needs to communicate with most: the 
+user, the window, and the server, are going to respond asynchronously. As a
+result JavaScript development makes heavy use of events and callbacks.
+
+The TIBET Grid is a powerful event-handling subsystem provided by the [TIBET
+Kernel](The-TIBET-Kernel) which provides a unified model for handling events
+originating in both the current JavaScript container and your own application.
 
 The goals of the Grid are to:
 
-- focus your application development around event handling, 
+- focus your application development efforts around event handling, 
 - put convention before configuration in organizing handler logic, and
-- support workflow-driven applications by leveraging distributed events.
+- support MVC and workflow-driven applications through event handling.
 
 ### Convention-Driven Event Handling
 
@@ -13,17 +18,17 @@ Event handlers you can register from anywhere do, in fact, get registered from
 anywhere. In a large application you eventually end up with handlers everywhere
 and no clear sense of how the system works or where key handlers might reside.
 
-The Grid streamlines development by converting URL requests into events
-and handling every event via a strict convention-driven lookup/dispatch
-mechanism. Thanks to the Grid you rarely need to define a route or
-subscribe to an event of interest; add an event handler conforming to
-TIBET's naming convention and it will automatically be invoked.
-
 A key difference between TIBET and other frameworks is that in TIBET the
 API for adding event handlers adds methods. Controller types and their
 methods are the central focus for handler execution. By enforcing this
 approach TIBET ensures your code remains organized, maximizes the
 separation of concerns for MVC layers, and minimizes limits on reuse.
+
+The Grid further streamlines development by treating URL requests as events
+and handling every event via a strict convention-driven lookup/dispatch
+mechanism. Thanks to the Grid you rarely need to define a route or
+subscribe to an event of interest; add an event handler conforming to
+TIBET's naming conventions and it will automatically be invoked.
 
 ### Signal Distribution
 

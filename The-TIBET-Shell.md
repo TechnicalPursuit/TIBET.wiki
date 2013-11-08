@@ -1,47 +1,128 @@
-Since our earliest work with JavaScript back in 1997 we've found it
-invaluable to have an interactive tool we could use to support debugging
-and experimentation, a "workspace" in Smalltalk terms. But simply
-eval'ing JS was pretty limiting so over time we added little features
-like command history, variables, and substitution.
+Throughout our careers we've found it invaluable to have an interactive
+command line we could use to support debugging and experimentation with
+whatever language we we using, a workspace in Smalltalk terms.
 
-As our use of TIBET's "shell" grew we found ourselves wanting a modular way to
-extend the command set. By that point we were already processing tags as macros 
-and we realized the entire system could be unified using smart tags.
+JavaScript was no different so one of the first things we built back in
+1999 was an interactive console for evaluating JavaScript. Simply
+eval'ing JS was frankly pretty limiting so over time we added shell
+features like aliases, history, variables, substitutions, pipes, and
+redirection to make it easier to interact with live applications.
+
+Eventually we found ourselves wanting a modular way to extend the shell's
+command set. By that point we were treating tags as macros and we
+realized with the right approach the entire system could be unified
+using smart tags.
+
+The modern TSH (TIBET Shell) was born.
+
+The goals of the TSH are to support:
+
+- interactive development and debugging of live applications,
+- type-driven tag processing aligned with web components, and
+- embedded expression processing for data binding, etc.
+
+### Interactive Development
+
+Interactive use of the TSH is enabled through the TIBET
+[CLI](The-TIBET-Command-Line-(CLI\)).
+
+The concrete user interface of the CLI differs between client and server
+due to platform differences however in both environments the CLI provides
+a [REPL](http://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop)
+interface.
+
+
+### Type-Driven Tag Processing
+
+
+### Embedded Expression Processing
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ### Sugared XML Meets UNIX 
 
-Since many developers, ourselves included, don't like typing in XML we use a
-number of sugars, similar to the way HAML, SASS, and CoffeeScript have sugared
-their respective web content formats. (HAML is a good XML shorthand btw).
+TIBET's Shell (TSH) is at the center of markup processing in TIBET.
 
-Today's TSH is at the center of markup processing in TIBET. When you load
-markup it is processed by running your page through the shell as a script.
-There is no difference between a "page" and a "script" in TSH -- tags
-are commands regardless of where they are found. 
+Every page your application loads is effectively run through the shell as
+if it were a script. To the TSH it _is_ a script; a script composed
+of commands expressed in the form of tags.
+
+As the shell reads each tag it looks for a matching type and invokes
+methods on that type to render, awaken (become live in a Window), etc.
+Attributes on the tags are treated as parameters to those methods.
 
 By running the TSH on page content each page is transformed from dry
-markup into a living "script file" which can perform operations far more
-complex than most templating engines are capable of.
+markup into a living script file which can perform operations far more
+complex than most templating engines are capable of. More importantly,
+this logic remains encapsulated in reusable types. 
 
-Most importantly, TIBET tags are not just templating engines, they
-also serve as the controller during runtime event handling. As such,
-tag types are a key aspect of an element's "responder chain" (See [The
-Grid](The-TIBET-Grid) for more details.)
+
+
+Like most developers, we don't like typing XML syntax so we provide
+sugared input forms much like LESS, CoffeeScript, HAML, and Markdown do
+for their respective target formats.
+
+When you type:
+
+    :clear
+
+you're really typing:
+
+    <tsh:clear />
+
+The shell handles all the boilerplate for you, converting your input
+into valid XML and then executing that tag (which clears the console
+btw).
+
+But here's the really cool part...
+
+Put `<tsh:clear/>` in a page and tie that tag to an event and you can
+clear the command line from your application...using nothing but markup.
+
+This is going to change _everything_.
+
+
+
+
+
+
+
+
+
+
+
 
 
 # TSH (TIBET Shell)
  
-The TIBET Shell (TSH) is a lightweight web-content interpreter.
-
-The TSH is an "object shell" in the sense that all content in the shell
+The TSH is an object shell in the sense that all content in the shell
 is manipulated in object form, not string form. Methods on the objects
 being manipulated help define the nature of the processing and the
 ultimate output of each command.
 
 Input to the TSH can be provided in any form that ultimately leads to
-either XML or sugared XML: a DOM node, an XML string, or a "sugared"
-string. The shell's input can also be loaded from a URL provided that
-URL's resource can be resolved into one of the TSH's valid input formats.
+either XML or sugared XML: a DOM node, an XML string, or a sugared
+string. When TIBET can't produce a viable XML node it uses recognizers
+to attempt to discern the type of input. If it looks like CSS TIBET will
+try to wrap it in a `style` tag and process that. If it looks like
+JavaScript TIBET will wrap it in a \<tsh:cmd\> tag. The goal is to
+always find a tag type which can be used to assist the shell in parsing
+and processing your input.
+
+Your input to the shell can be loaded from a URL provided that URL's
+resource can be resolved into one of the TSH's valid input formats.
 
 The TSH relies on the TMK for core services but has no other TIBET dependencies.
 This allows the TSH to be used on the command line, within a TIBET server, or
@@ -63,7 +144,7 @@ providing it with an input file named some\_script\_file.tsh:
     $ tsh some_script_file.tsh  
 
 When executing at the command line in this form the TSH can check for a .xml
-file of the same name. If found, that's the "compiled" form, a form with all
+file of the same name. If found, that's the expanded form, a form with all
 sugaring/expansion already completed, making the operation more efficient.
 
 ### Instance-Based Use
@@ -80,6 +161,8 @@ your specific shell instance's operating parameters.
 
 As mentioned earlier, `input` in the previous example can be anything
 the shell can resolve into either plain or sugared XML form.
+
+This is the approach used by TIBET's [CLI](The-TIBET-Command-Line-(CLI\)).
 
 # TSH Syntax
 
