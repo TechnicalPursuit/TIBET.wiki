@@ -42,24 +42,24 @@ TIBET's distributed event support is optional. You don't need use it
 unless you specifically want to support cross-client workflows. Still,
 when you're ready to add workflow TIBET is ready to support you.
 
-<img src="./images/grid_components.jpg" width="65%" height="65%"/>
-
-As the diagram here shows, each TIBET Client and TIBET Server has a Tap
-and a Hub. The Tap handles incoming native events from its container.
-These may arise due to user input, system interactions, inbound HTTP
-calls, etc. The Hub handles signal distribution both within a signal
-node in the Grid and between Grid nodes.
-
-By adding an XMPP server such as `ejabberd` to the mix you can support
-distribution of events/signals between various nodes in the Grid, both
-clients and servers.
-
 ### Grid Components
 
 Each TIBET Client or TIBET Server node in the Grid has two key components:
 
 - an Event "Tap", responsible for event capture, and
 - an Event "Hub" responsible for signal dispatch.
+
+<img src="./images/grid_components.jpg" width="65%" height="65%"/>
+
+As the diagram here shows, for each node in the Grid the node's Tap
+handles incoming native events from its container. These may arise due
+to user input, system interactions, inbound HTTP calls, etc. The Hub
+handles signal distribution both within a single node in the Grid and
+between Grid nodes.
+
+By adding an XMPP server such as `ejabberd` to the mix you can support
+distribution of events/signals between various nodes in the Grid, both
+clients and servers.
 
 # The Event Tap
 
@@ -129,8 +129,9 @@ discarded. This prefiltering is based primarily on the event type and container.
 For example, resize events, whose firing varies by container, have configurable
 throttle and debounce settings to normalize for container-specific variations.
 
-If an event makes it past the raw throttle and debounce filter the event origin,
-name, and type are normalized and the event is queued with the Event Hub.
+If an event makes it past the raw throttle and debounce prefilter the
+event origin, name, and type are normalized and the event is queued with
+the Event Hub.
 
 ### The Server Tap
 
@@ -160,9 +161,10 @@ they are operating.
 
 Each Event Hub is composed of a simple pipeline of components:
 
-- Event Streams. Input queue for events coming from the Tap. Each Hub
-  has one input stream but can expose multiple virtual event streams to
-  its internal components.
+- Event Queue. The input queue for events from all sources, both the Tap
+  and TIBET fire() calls. One per Hub.
+- Event Streams. Each Hub has one input queue but can expose multiple
+  virtual event streams to its internal components.
 <br/><br/>
 - Event Filters. Optional filtering functions on the event stream. Can
   debounce, throttle, & filter raw events before incurring the overhead
@@ -177,40 +179,48 @@ SignalProcessor which handles matching and dispatching to appropriate handlers.
 
 <img src="./images/hub_components.jpg" width="45%" height="45%"/>
 
+### The Event Queue
+
+Each Hub maintains a single Event Queue, which is essentially an Array
+with a few custom accessor methods. Events picked up by the Tap, or
+events which are triggered via TIBET's signaling calls such as fire()
+are all placed in the Event Queue.
+
+The Event Queue supports an iterator API which allows you to configure
+one or more custom iterators on the Queue. As you iterate across the
+Queue each iterator maintains an Array of the objects which it has
+returned. These arrays are essentially what we refer to as Event Streams.
+
 ### Event Streams
 
-In TIBET an event stream is a simple abstraction on an Array containing event
-objects. The primary purpose of this abstraction, and the related Type which
-provides it, is to give TIBET a single location for managing event processing.
+In TIBET an event stream is a simple abstraction on an Array containing
+event objects.
 
-While there's only one true input stream per Hub there are a conceptually
-unlimited number of virtual event streams emerging from the Event Filter
-subsystem. For example, you can think of all mouse events as forming a
-MouseEvent input stream, or all keyboard events as forming a KeyboardEvent input
-stream. These virtual event streams are the output of event filters.
+While there's only one raw input stream per Hub there are a conceptually
+unlimited number of filtered event streams emerging from the Event Queue
+iterators. For example, you can think of all mouse events as forming a
+MouseEvent input stream, or all keyboard events as forming a KeyboardEvent
+input stream.
 
 ### Event Filters
 
-Hub event filters serve a key purpose in TIBET, namely that of determining
-which events make it out of the Event Stream and into the Signal Processor (SP).
+An EventFilter is a smart iterator, one that skips objects it isn't interested
+in.
 
-An EventFilter is a smart iterator, one that skips objects it isn't
-interested in. While there's only one primary filter you can apply
-multiple filters to the input stream. Using multiple filters may make it
-appear there are multiple streams but there's no underlying overhead
-creating, copying, or moving objects between arrays. There's only one
-array, the primary event queue.
+You can place an Event Filter on either the Event Queue (thereby creating a
+new Event Stream) or on an Event Stream itself, further filtering the objects
+returned from that Stream.
 
 ##### Zero-interest Filtering
 
-A key pre-filter in the filtering pipeline is the zero-interest filter. This
-filter boosts performance by skipping events for which no handler
-registrations exist. If a mouse clicks in the browser but nobody's
-listening it never happened :).
+A key Event Queue filter in the filtering pipeline is the zero-interest filter.
+This filter boosts performance by skipping events for which no handler
+registrations exist. If a mouse clicks in the browser but nobody's listening it
+never happened :).
 
-The matching logic used by the zero-interest filter is based purely on signal
+The matching logic used by the zero-interest filter is based on signal
 name, origin, and state which are sufficient to filter handlers by name.
-See [TIBET Signaling](TIBET-Signaling) for more on handler naming/matching.
+See [TIBET Signaling](TIBET-Signaling) for specifics on this filtering.
 
 # The Signal Processor (SP)
 
@@ -222,7 +232,7 @@ notified events have been queued.
 Events are matched with handlers using a combination of data sources and
 components.
 
-Data Sources:
+##### Data Sources:
 
 - Event Interests. Metadata about available handlers in the system.
   Unlike other frameworks, TIBET interests are managed through
@@ -230,13 +240,13 @@ Data Sources:
 <br/><br/>
 - Event Policies. Strategy pattern functionality which lets different
   events use different lookup and dispatch models. Controller, DOM,
-  Inheritance, & Exception policies are built-in examples.
+  Inheritance, and Exception policies are built-in examples.
 <br/><br/>
 - Application State. Handlers are active (hence invocable) only when
   they match the current application state or are stateless. TIBET's
   kernel includes signal-driven state machine support to enable this.
 
-Components:
+##### Components:
 
 - The Dispatcher. Performs handler lookup and dispatch using methods on
   the specific event/Signal type and its related policy object(s).
@@ -320,7 +330,8 @@ There are a number of common policies in TIBET signaling:
 
 ##### Responder vs. Dispatch Policies
 
-The Exception policy above blurs a distinction that's important to be aware of.
+The Exception policy above highlights a distinction that's important to be aware
+of.
 
 In TIBET there are two distinct types of event policies: responder and dispatch.
 Responder policies are concerned with responder-chain computation.
