@@ -51,7 +51,7 @@ you're really typing:
 
 When you type:
 
-    :test suite=TSH --stop
+    :test suite=TSH -stop
 
 you're really typing:
 
@@ -64,6 +64,11 @@ Here's the really cool part...
 
 Put `<tsh:clear/>` in a page and associate it with some trigger such as
 a button and you can clear the command line using nothing but markup. 
+
+Take a moment to think about that. As you interact with the command line
+you're interactively creating sequences of commands, scripts as it were,
+which are ultimately expressable as tags and which can be used _without
+alteration_ inside your UI.
 
 ### Type-Driven Tag Processing
 
@@ -82,10 +87,47 @@ markup into a living script file which can perform operations far more
 complex than most templating engines are capable of. More importantly,
 this logic remains encapsulated in reusable types. 
 
+##### Custom Tags...or Custom Commands?
+
+When you run into repeating sequences in your pages, for example, a
+common header or footer across all your pages, you can quickly wrap that
+into a custom tag:
+
+    <example:header title="Hi!"/>
+
+    and
+
+    'example:header'.addTypeMethod('render', function(n) {
+      return '<h1 t:tag="example:header">' +
+        n.getAttribute('title') +
+        '<hr></h1>';
+    });
+
+Here we've built a simple header which outputs an H1 with an HR,
+ensuring that the proper CSS hook (via t:tag) and content are rendered.
+
+Now, recall that tags are TSH commands. So I can type the following in
+the CLI:
+
+    example:header title=Hi!
+
+In this case TIBET will render my tag for visual review. Or I can type:
+
+    :test example:header
+
+TIBET will run any unit tests found for the example:header type. (Tests
+in TIBET are associated directly with types and their methods, making it
+easy to check for coverage or to specifically test a type simply by
+messaging it.)
+
+The real point is that thanks to the TSH there's really no difference
+between a custom command and a custom tag...it's all just tag types
+doing what is appropriate based on the methods invoked on them by the
+TSH engine.
+
 ### Embedded Expression Processing
 
-One more area where Shell syntax is leveraged is within attribute
-values in your markup.
+One more area where the TSH is leveraged is for runtime page actions.
 
 We already discussed how TIBET processes your pages like scripts when
 they initially load. During that initial load process the focus is on
@@ -98,8 +140,13 @@ Binding](TIBET-Data-Binding), tying your UI (views) to your data
 
 TIBET uses TSH expressions as binding expressions, giving you full
 access to the Shell in terms of URL resolution, object referencing,
-piping, filtering, and redirection. See the binding documentation for
-more information.
+piping, filtering, and redirection. A full discussion and examples can
+be found in the data binding documentation.
+
+As with our previous discussions it's useful to keep in mind that any
+custom tag you create can be invoked within a runtime expression. So you
+can create advanced logic for data binding or other tasks, embed it in a
+tag, and invoke it easily via the shell.
 
 ### Objects, not Text
 
