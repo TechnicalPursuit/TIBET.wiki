@@ -2,18 +2,16 @@ Throughout our careers we've found it invaluable to have an interactive
 command line we could use to support debugging and experimentation with
 whatever language we we using, a workspace in Smalltalk terms.
 
-JavaScript was no different so one of the first things we built back in
-1999 was an interactive console for evaluating JavaScript. Simply
-eval'ing JS was frankly pretty limiting so over time we added shell
-features like aliases, history, variables, substitutions, pipes, and
-redirection to make it easier to interact with live applications.
+One of the first things we built for TIBET was an interactive console
+for evaluating JavaScript. Simply eval'ing JS is pretty limited though,
+so over time we added shell features like aliases, history, variables,
+substitutions, pipes, and redirection to make it easier to interact with
+live applications directly from the console.
 
-Eventually we found ourselves wanting a modular way to extend the shell's
-command set. By that point we were treating tags as macros and we
+Pretty soon we found ourselves wanting a modular way to extend the shell's
+command set. By that point we were starting to view tags as macros and we
 realized with the right approach the entire system could be unified
-using smart tags.
-
-The modern TSH (TIBET Shell) was born.
+using tags. The modern TSH was born.
 
 The goals of the TSH are to support:
 
@@ -25,7 +23,9 @@ The goals of the TSH are to support:
 
 This simple diagram shows examples of the three ways in which the TSH
 contributes to your development process. In each case, input on the left
-is converted into output to the right by the TSH.
+is converted into output to the right by the TSH. These are simple
+examples, to be sure, but they hopefully help you see that the TSH is at
+the center of most of your TIBET development processes.
 
 ### Interactive Development
 
@@ -37,9 +37,9 @@ due to platform differences however in both environments the CLI provides
 a [REPL](http://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop)
 interface allowing you to interact directly with the shell.
 
-Like most developers, we don't like typing XML syntax so we provide for
-sugared input much like LESS, CoffeeScript, HAML, and Markdown do
-for their respective target formats.
+Like most developers, we don't like typing XML so we provide for sugared
+input much like LESS, CoffeeScript, HAML, and Markdown do for their
+respective target formats.
 
 When you type:
 
@@ -49,16 +49,21 @@ you're really typing:
 
     <tsh:clear />
 
-The shell handles all the boilerplate for you, converting your input
-into valid XML and then executing that tag (which clears the console
-by the way).
+When you type:
 
-But here's the really cool part...
+    :test suite=TSH --stop
+
+you're really typing:
+
+    <tsh:test suite="TSH" stop="true" />
+
+In both cases the shell handles all the boilerplate for you, converting
+your input into valid XML and then invoking execute() on that tag.
+
+Here's the really cool part...
 
 Put `<tsh:clear/>` in a page and associate it with some trigger such as
 a button and you can clear the command line using nothing but markup. 
-
-We think this is going to change _everything_.
 
 ### Type-Driven Tag Processing
 
@@ -79,7 +84,7 @@ this logic remains encapsulated in reusable types.
 
 ### Embedded Expression Processing
 
-One final area where Shell syntax is leveraged is within attribute
+One more area where Shell syntax is leveraged is within attribute
 values in your markup.
 
 We already discussed how TIBET processes your pages like scripts when
@@ -88,7 +93,8 @@ transforming the page into renderable markup (or DOM nodes).
 
 Once your page has loaded there are runtime operations which become
 relevant. Perhaps the most important of these is [Data
-Binding](TIBET-Data-Binding).
+Binding](TIBET-Data-Binding), tying your UI (views) to your data
+(models).
 
 TIBET uses TSH expressions as binding expressions, giving you full
 access to the Shell in terms of URL resolution, object referencing,
@@ -107,10 +113,12 @@ ultimate output of each command.
 When the Shell encounters a piece of text it does everything it can to
 turn that text into an object of some type. Enter 2 and TIBET will
 turn that into the JavaScript number 2, not the string '2'. The same
-holds true for Booleans, Regular Expressions, and other types. When
-processing individual components of your input TIBET is always looking
-for a type and trying to invoke methods on that type, effectively using
-delegation to provide the real engine behind TSH processing.
+holds true for Booleans, RegExps, and other types.
+
+When processing individual components of your input TIBET is always
+looking for a type and trying to invoke methods on that type,
+effectively using delegation to provide the real engine behind TSH
+processing.
 
 
 # TSH Usage
@@ -123,9 +131,6 @@ try to wrap it in a `style` tag and process that. If it looks like
 JavaScript TIBET will wrap it in a \<tsh:cmd\> tag. The goal is to
 always find a tag type which can be used to assist the shell in parsing
 and processing your input.
-
-Your input to the shell can be loaded from a URL provided that URL's
-resource can be resolved into one of the TSH's valid input formats.
 
 ### Command Line Use
 
@@ -222,14 +227,14 @@ the default JS operation.
 
     ! &excl;
 
-History prefix, "imperative" suffix. Equivalent to tcsh's normal history
+History prefix, imperative suffix. Equivalent to tcsh's normal history
 prefixing, so !23 means event 23. Since ! (exclamation point) is legal JS
 but not as an lvalue we require an escape if ! is used as the first character
 of a line you wish to be evaluated as JavaScript rather than TSH.
 
     ~ &tilde;
 
-Path prefix. This is TIBET's "virtual URI" prefix by default; While
+Path prefix. This is TIBET's virtual URI prefix by default; While
 tilde is valid JavaScript syntax for a ones-complement transformation
 that transform isn't common or expected as an lvalue. To get TSH to treat a
 start-of-line ~ as ones-complement you have to escape it.
@@ -280,7 +285,7 @@ a global replace and ^foo^bar^i is case-insensitive.
 
 Used at the start of a line to ask for help on what follows. so ?alias will
 display help on the alias command. When added to a pipe symbol this signifies
-"filter" rather than "transform" as the command to invoke on the object
+filter() rather than transform() as the command to invoke on the object
 which follows. Reserved for URI parameter syntax in other cases. 
 
     $ $dollar;
@@ -295,22 +300,22 @@ be followed by a-z, A-Z, 0-9, and underscore in that form.
 
     .< or .<<
 
-Input redirection and "here document" input. We modify these with a leading "."
+Input redirection and 'here document' input. We modify these with a leading '.'
 to keep parsing simpler between TSH and native JS.
 
     .> or .>>
 
 Output redirection, with and without append semantics. We modify these with a
-leading "." to keep parsing simpler between TSH and native JS.
+leading '.' to keep parsing simpler between TSH and native JS.
 
     .| Standard pipe.
 
 Output from command preceding is piped to second command. We modify these with a
-leading "." to keep parsing simpler between TSH and native JS.
+leading '.' to keep parsing simpler between TSH and native JS.
 
     .|| or .&&
 
-Conditional execution combinators. We modify these with a leading "." to keep
+Conditional execution combinators. We modify these with a leading '.' to keep
 parsing simpler between TSH and native JS.
 
     * &ast;
@@ -338,7 +343,7 @@ how we might leverage those characters to create more powerful
 operators for the shell to leverage.
 
 To simplify our tokenizer/parser operation we chose to prefix typical
-UNIX shell symbols which are valid JS operators with a "." period. As a
+UNIX shell symbols which are valid JS operators with a '.' period. As a
 result UNIX's vertical bar pipe symbol of | becomes .| in TSH.
 
 The following are TSH operators:
@@ -359,7 +364,7 @@ The following are TSH operators:
     .<                    //  input redirection
     .<!                   //  input redirection with force refresh true
 
-    .<< XYZ               //  "here document"
+    .<< XYZ               //  'here document'
 
     .;                    //  pipe segment terminator (start new command)
 
@@ -372,7 +377,7 @@ The following are TSH operators:
     </  />                //  XML tag close operators
 
 Most of the operators should seem familiar, particularly once you ignore
-the leading ".", however the \* and ? are TSH-specific additions. We
+the leading '.', however the \* and ? are TSH-specific additions. We
 cover these two new symbols and their impact on the standard pipe syntax
 in the sections which follow.
 
@@ -380,8 +385,8 @@ in the sections which follow.
 
 TSH sugaring is intended to eliminate the need for entering brackets,
 quotes, or other syntax to identify tags and attribute values. That
-means things like :clear ultimately become <tsh:clear/>, input such as
-:source url=~code.js becomes <tsh:source url="~code.js"/>, etc. 
+means things like :clear ultimately become tsh:clear, input such as
+:source url=~code.js becomes tsh:source url="~code.js", etc. 
 
 Typical command-line flag syntax using either a single or double dash
 prefix also sugar into attribute forms. Using -xyz becomes xyz="true"
@@ -397,11 +402,11 @@ Attribute parameters (named parameters) are quoted:
 
     :source ref=blah  =>  <tsh:source ref="blah"/>
 
-"Switch" parameters are expanded/quoted:
+Switch parameters are expanded/quoted:
 
     :lint -full  =>  <tsh:lint full="true"/>
 
-"Identity" parameters are expanded/quoted:
+Identity parameters are expanded/quoted:
 
     html:checkbox --checked  =>  <html:checkbox checked="checked"/>
 
@@ -429,11 +434,11 @@ typing that into a TSH command line is that the content of that URL is
 accessed and displayed using the shell's default formatter.
 
 The TSH performs conversions such as these using what you might call
-"recognizers", methods on String any other types intended to help the
-TSH find the "best type" to leverage when processing a command.
+recognizers, methods on String any other types intended to help the
+TSH find the best type to leverage when processing a command.
 
-The TSH also recognizes CSS, HTML, XML and a number of other "content
-types" which help it to "do what you intend" without forcing too much
+The TSH also recognizes CSS, HTML, XML and a number of other content
+types which help it to do what you intend without forcing too much
 syntax on you.
 
 # Basic Pipe Operation
@@ -453,8 +458,8 @@ conceptually interpreted as `b.tshTransform(a)`.
     
     a .| b   =>   b.tshTransform(a);
 
-The result of this conceptual rewrite is that you can see that both "a"
-and "b" must resolve to objects for the command to succeed.
+The result of this conceptual rewrite is that you can see that both 'a'
+and 'b' must resolve to objects for the command to succeed.
 
 You can also infer from this conceptual transformation that all pipe and
 redirection symbols in TSH ultimately are sugar for a method name that
@@ -472,7 +477,7 @@ rather than pass the collection as the input value. An example might be:
 
     a .|* b
 
-In this example, assuming "a" was an Array, "b" will be invoked on the
+In this example, assuming 'a' was an Array, 'b' will be invoked on the
 items of the array one at a time rather than the Array itself. The
 rewrite for a splatted pipe would conceptually resemble:
 
@@ -551,7 +556,7 @@ consistent fashion.
 
 ### Multiple Commands (Statement Terminators)
 
-Multiple commands and input can be mixed using "." + semicolon as
+Multiple commands and input can be mixed using '.' + semicolon as
 command terminator:
 
     a .| b .> $x .; $x .|?* /foo/ .> $y
@@ -583,8 +588,16 @@ special and complicated about how you handle asynchronous code in TSH.
 
 Psych!
 
-Async "just works" in TSH. No callback functions, no signal observation,
-nada. Type in what you need and the TSH does the rest, async or not.
+Async 'just works' in TSH. No callback functions, no signal observation,
+nada. Type in what you need and the TSH does the rest. Rather than
+having to write an AJAX call and provide a callback you can do something
+trivial like:
+
+    jsonp://ajax.googleapis.com/ajax/services/search/web q=football v=1.0 .> gooData
+
+JSONP is an asynchronous protocol, but that doesn't bother the shell.
+The URL data will be accessed and the result placed in the variable
+specified without any need for JavaScript coding.
 
 <a id="examples" href="#"/>
 # Usage Examples
