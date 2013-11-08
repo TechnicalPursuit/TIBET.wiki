@@ -23,39 +23,46 @@ The goals of the TSH are to support:
 
 <img src="./images/tibet_shell.jpg" height="65%" width="65%"/>
 
+This simple diagram shows examples of the three ways in which the TSH
+contributes to your development process. In each case, input on the left
+is converted into output to the right by the TSH.
+
 ### Interactive Development
 
-Interactive use of the TSH is enabled through the TIBET
-[CLI](The-TIBET-Command-Line-(CLI\)).
+Interactive use of the TSH is enabled through the TIBET Command Line
+Interface or [CLI](The-TIBET-Command-Line-(CLI\)).
 
 The concrete user interface of the CLI differs between client and server
 due to platform differences however in both environments the CLI provides
 a [REPL](http://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop)
-interface.
+interface allowing you to interact directly with the shell.
 
+Like most developers, we don't like typing XML syntax so we provide for
+sugared input much like LESS, CoffeeScript, HAML, and Markdown do
+for their respective target formats.
+
+When you type:
+
+    :clear
+
+you're really typing:
+
+    <tsh:clear />
+
+The shell handles all the boilerplate for you, converting your input
+into valid XML and then executing that tag (which clears the console
+by the way).
+
+But here's the really cool part...
+
+Put `<tsh:clear/>` in a page and associate it with some trigger such as
+a button and you can clear the command line using nothing but markup. 
+
+We think this is going to change _everything_.
 
 ### Type-Driven Tag Processing
 
-
-### Embedded Expression Processing
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-### Sugared XML Meets UNIX 
-
-TIBET's Shell (TSH) is at the center of markup processing in TIBET.
+The TSH is at the center of markup processing in TIBET.
 
 Every page your application loads is effectively run through the shell as
 if it were a script. To the TSH it _is_ a script; a script composed
@@ -70,54 +77,43 @@ markup into a living script file which can perform operations far more
 complex than most templating engines are capable of. More importantly,
 this logic remains encapsulated in reusable types. 
 
+### Embedded Expression Processing
 
+One final area where Shell syntax is leveraged is within attribute
+values in your markup.
 
-Like most developers, we don't like typing XML syntax so we provide
-sugared input forms much like LESS, CoffeeScript, HAML, and Markdown do
-for their respective target formats.
+We already discussed how TIBET processes your pages like scripts when
+they initially load. During that initial load process the focus is on
+transforming the page into renderable markup (or DOM nodes).
 
-When you type:
+Once your page has loaded there are runtime operations which become
+relevant. Perhaps the most important of these is [Data
+Binding](TIBET-Data-Binding).
 
-    :clear
+TIBET uses TSH expressions as binding expressions, giving you full
+access to the Shell in terms of URL resolution, object referencing,
+piping, filtering, and redirection. See the binding documentation for
+more information.
 
-you're really typing:
+### Objects, not Text
 
-    <tsh:clear />
-
-The shell handles all the boilerplate for you, converting your input
-into valid XML and then executing that tag (which clears the console
-btw).
-
-But here's the really cool part...
-
-Put `<tsh:clear/>` in a page and tie that tag to an event and you can
-clear the command line from your application...using nothing but markup.
-
-This is going to change _everything_.
-
-
-
-
+One more thing deserves a special callout.
 
 The TSH is an object shell in the sense that all content in the shell
 is manipulated in object form, not string form. Methods on the objects
 being manipulated help define the nature of the processing and the
 ultimate output of each command.
 
-
-
-
-
-
-
-
+When the Shell encounters a piece of text it does everything it can to
+turn that text into an object of some type. Enter 2 and TIBET will
+turn that into the JavaScript number 2, not the string '2'. The same
+holds true for Booleans, Regular Expressions, and other types. When
+processing individual components of your input TIBET is always looking
+for a type and trying to invoke methods on that type, effectively using
+delegation to provide the real engine behind TSH processing.
 
 
 # TSH Usage
-
-
-
-
  
 Input to the TSH can be provided in any form that ultimately leads to
 either XML or sugared XML: a DOM node, an XML string, or a sugared
@@ -590,6 +586,7 @@ Psych!
 Async "just works" in TSH. No callback functions, no signal observation,
 nada. Type in what you need and the TSH does the rest, async or not.
 
+<a id="examples" href="#"/>
 # Usage Examples
 
 Access a URL:
