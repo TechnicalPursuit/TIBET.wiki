@@ -21,6 +21,8 @@ The goals of the TSH are to support:
 - type-driven tag processing aligned with web components, and
 - embedded expression processing for data binding, etc.
 
+<img src="./images/tibet_shell.jpg" height="65%" width="65%"/>
+
 ### Interactive Development
 
 Interactive use of the TSH is enabled through the TIBET
@@ -97,21 +99,26 @@ This is going to change _everything_.
 
 
 
-
-
-
-
-
-
-
-
-# TSH (TIBET Shell)
- 
 The TSH is an object shell in the sense that all content in the shell
 is manipulated in object form, not string form. Methods on the objects
 being manipulated help define the nature of the processing and the
 ultimate output of each command.
 
+
+
+
+
+
+
+
+
+
+# TSH Usage
+
+
+
+
+ 
 Input to the TSH can be provided in any form that ultimately leads to
 either XML or sugared XML: a DOM node, an XML string, or a sugared
 string. When TIBET can't produce a viable XML node it uses recognizers
@@ -123,10 +130,6 @@ and processing your input.
 
 Your input to the shell can be loaded from a URL provided that URL's
 resource can be resolved into one of the TSH's valid input formats.
-
-The TSH relies on the TMK for core services but has no other TIBET dependencies.
-This allows the TSH to be used on the command line, within a TIBET server, or
-within a TIBET client without code changes.
 
 ### Command Line Use
 
