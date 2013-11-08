@@ -87,24 +87,41 @@ markup into a living script file which can perform operations far more
 complex than most templating engines are capable of. More importantly,
 this logic remains encapsulated in reusable types. 
 
-##### Custom Tags...or Custom Commands?
+##### Custom Tags
 
-When you run into repeating sequences in your pages, for example, a
-common header or footer across all your pages, you can quickly wrap that
-into a custom tag:
+When you run into repeating sequences in your pages, for example a
+common header or footer across all your pages, you can quickly factor that
+sequence in a reusable custom tag:
 
     <example:header title="Hi!"/>
 
-    and
+We can implement this via:
+
+    UIElement.addSubtype('example:header');
 
     'example:header'.addTypeMethod('render', function(n) {
       return '<h1 t:tag="example:header">' +
         n.getAttribute('title') +
-        '<hr></h1>';
+        '<hr/></h1>';
     });
 
+    and in the CSS:
+
+    /* style our custom tag */
+    example|header {
+    }
+  
+    /* style the hr inside */
+    example|header hr {
+    }
+
 Here we've built a simple header which outputs an H1 with an HR,
-ensuring that the proper CSS hook (via t:tag) and content are rendered.
+ensuring that the proper CSS is also provided. Note how everything is
+encapsulated related to the tag. We don't have class="?" where that
+might not be clearly associated with our header tag. We have CSS that's
+_directly_ tied to the tag since it is _element-specific_ CSS.
+
+##### ...or Custom Commands?
 
 Now, recall that tags are TSH commands. So I can type the following in
 the CLI:
@@ -116,9 +133,9 @@ In this case TIBET will render my tag for visual review. Or I can type:
     :test example:header
 
 TIBET will run any unit tests found for the example:header type. (Tests
-in TIBET are associated directly with types and their methods, making it
-easy to check for coverage or to specifically test a type simply by
-messaging it.)
+in TIBET are associated with types and their methods, making it easy to
+check test coverage or to specifically test a type or method by messaging
+it.)
 
 The real point is that thanks to the TSH there's really no difference
 between a custom command and a custom tag...it's all just tag types
