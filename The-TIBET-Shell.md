@@ -19,7 +19,7 @@ The goals of the TSH are to support:
 - type-driven tag processing aligned with web components, and
 - embedded expression processing for data binding, etc.
 
-<img src="./images/tibet_shell.jpg" height="65%" width="65%"/>
+<img src="./images/tibet_shell.jpg" height="75%" width="75%"/>
 
 This simple diagram shows examples of the three ways in which the TSH
 contributes to your development process. In each case, input on the left
