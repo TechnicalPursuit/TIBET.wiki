@@ -237,8 +237,6 @@ notified events have been queued.
 Events are matched with handlers using a combination of data sources and
 components.
 
-<img src="./images/signal_processor.jpg"/>
-
 ##### Data Sources:
 
 - Event Interests. Metadata about available handlers in the system.
@@ -261,6 +259,8 @@ components.
 In some sense the Dispatcher is the only active component in the SP. The
 event interests, policies, and states are resources which the Dispatcher
 relies upon to help it do intelligent matching and handler invocation.
+
+<img src="./images/signal_processor.jpg"/>
 
 <a id="interests" href="#"></a>
 ### Event Interests
