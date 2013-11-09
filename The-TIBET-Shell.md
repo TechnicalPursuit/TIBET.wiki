@@ -37,9 +37,10 @@ due to platform differences however in both environments the CLI provides
 a [REPL](http://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop)
 interface allowing you to interact directly with the shell.
 
-Like most developers, we don't like typing XML so we provide for sugared
-input much like LESS, CoffeeScript, HAML, and Markdown do for their
-respective target formats.
+The shell operates on XML but, like most developers, we don't like typing
+angle brackets and quotes much. TSH provides for sugared input much like
+LESS, CoffeeScript, HAML, and Markdown do for their respective target
+formats.
 
 When you type:
 
@@ -58,9 +59,14 @@ you're really typing:
     <tsh:test suite="TSH" stop="true" />
 
 In both cases the shell handles all the boilerplate for you, converting
-your input into valid XML and then invoking execute() on that tag.
+your input into valid XML and then invoking execute() on the tag types
+found in your input. (Note the ':' which appears to be a command prefix
+is really the ':' used to separate a prefix and localname. The default
+prefix for tags in the shell is `tsh`).
 
-Here's the really cool part...
+Why does the shell insist on XML? 
+
+Because it lets you do this...
 
 Put `<tsh:clear/>` in a page and associate it with some trigger such as
 a button and you can clear the command line using nothing but markup. 
@@ -80,18 +86,18 @@ of commands expressed in the form of tags.
 
 As the shell reads each tag it looks for a matching type and invokes
 methods on that type to render, awaken (become live in a Window), etc.
-Attributes on the tags are treated as parameters to those methods.
+Attributes are treated as parameters, as is the node itself.
 
-By running the TSH on page content each page is transformed from dry
-markup into a living script file which can perform operations far more
-complex than most templating engines are capable of. More importantly,
-this logic remains encapsulated in reusable types. 
+By running the TSH on your content each page or template is transformed
+from dry markup into a living script file which can perform operations
+far more complex than most templating engines are capable of. More
+importantly, this logic remains encapsulated in reusable tag types.
 
 ##### Custom Tags
 
-When you run into repeating sequences in your pages, for example a
-common header or footer across all your pages, you can quickly factor that
-sequence in a reusable custom tag:
+When you find repeating sequences in your applications, for example a
+common header, footer, or widget across all your pages, you can quickly
+factor that sequence in a reusable custom tag:
 
     <example:header title="Hi!"/>
 
@@ -99,13 +105,13 @@ We can implement this via:
 
     UIElement.addSubtype('example:header');
 
-    'example:header'.addTypeMethod('render', function(n) {
+    'example:header'.addTypeMethod('render', function(node) {
       return '<h1 t:tag="example:header">' +
-        n.getAttribute('title') +
+        node.getAttribute('title') +
         '<hr/></h1>';
     });
 
-    and in the CSS:
+...and in the CSS:
 
     /* style our custom tag */
     example|header {
@@ -115,27 +121,55 @@ We can implement this via:
     example|header hr {
     }
 
-Here we've built a simple header which outputs an H1 with an HR,
+Here we've built a simple header which outputs an `h1` with an `hr`,
 ensuring that the proper CSS is also provided. Note how everything is
-encapsulated related to the tag. We don't have class="?" where that
-might not be clearly associated with our header tag. We have CSS that's
-_directly_ tied to the tag since it is _element-specific_ CSS.
+encapsulated related to the tag. We don't have to worry about ids 
+since TIBET can automatically associate elements with events.
+
+##### Custom CSS
+
+For CSS we can leverage standard CSS syntax for namespaced elements via
+the vertical bar (|). Our `example|header` rule will automatically
+ensure that our header gets the right CSS. We don't have to invent
+arbitrary classes.
+
+Finally, when TIBET encounters UI tags during page or template
+processing it can automatically ensure that the CSS for those tags is
+added to the page. As always, standard methods on the tag type do what's
+right in the 80% case, and you can override and customize to get the
+precise behavior your custom tag requires.
 
 ##### ...or Custom Commands?
 
-Now, recall that tags are TSH commands. So I can type the following in
-the CLI:
+Earlier we pointed out that TSH commands are really just tags. The
+converse is also true. Tags are TSH commands.
+
+Using our `example:header` tag example I can type the following in the CLI:
 
     example:header title=Hi!
 
-In this case TIBET will render my tag for visual review. Or I can type:
+Thanks to the TSH desugaring process that becomes:
+
+    <example:header title="Hi!"/>
+
+The client-side CLI, given that it is a web browser with rendering
+capability, executes UIElements by rendering them (thanks to the default
+implementation of `execute` on UIElement...which you can override as
+always).
+
+In this case TIBET will render our tag for visual review directly in the
+CLI:
+
+    <h1 t:tag="example:header">Hi!<hr/></h1>
+    
+If I want to test the tag I can type:
 
     :test example:header
 
-TIBET will run any unit tests found for the example:header type. (Tests
-in TIBET are associated with types and their methods, making it easy to
-check test coverage or to specifically test a type or method by messaging
-it.)
+In response, TIBET will run any unit tests found for the example:header
+type. (Tests in TIBET are associated with types and their methods,
+making it easy to check test coverage or to test a specific type or
+method by messaging it.)
 
 The real point is that thanks to the TSH there's really no difference
 between a custom command and a custom tag...it's all just tag types
@@ -157,17 +191,18 @@ Binding](TIBET-Data-Binding), tying your UI (views) to your data
 
 TIBET uses TSH expressions as binding expressions, giving you full
 access to the Shell in terms of URL resolution, object referencing,
-piping, filtering, and redirection. A full discussion and examples can
-be found in the data binding documentation.
+piping, filtering, and redirection. A full discussion can be found in
+the data binding documentation.
 
-As with our previous discussions it's useful to keep in mind that any
-custom tag you create can be invoked within a runtime expression. So you
-can create advanced logic for data binding or other tasks, embed it in a
-tag, and invoke it easily via the shell.
+It's useful to keep in mind that, since tags are commands, any custom
+tag you create can be invoked within a runtime expression. So you can
+create advanced logic, embed it in a tag, and invoke it easily via the
+shell at runtime.
 
 ### Objects, not Text
 
-One more thing deserves a special callout.
+We've implied a bit of how the shell works but it's important to be
+clear about one other `feature` of TSH.
 
 The TSH is an object shell in the sense that all content in the shell
 is manipulated in object form, not string form. Methods on the objects
@@ -184,6 +219,9 @@ looking for a type and trying to invoke methods on that type,
 effectively using delegation to provide the real engine behind TSH
 processing.
 
+The TSH's delegation model coupled with TIBET's powerful OO system
+provide an extensible engine you can leverage using common OO actions
+such as subtyping, inheritance, and method overriding/overloading.
 
 # TSH Usage
  
