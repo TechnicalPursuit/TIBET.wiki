@@ -1,5 +1,12 @@
-The TIBET Tag Library (taglib) is a set of common tags provided with TIBET, a
-stdlib of markup-encapsulated functionality for your applications to leverage.
+To simplify development and help start projects off with a more 'markup
+first' mindset TIBET ships with a prebuilt set of common tags. This Tag
+Library or taglib is effectively a stdlib of markup-encapsulated
+functionality for your applications to leverage and extend as needed.
+
+The primary goals of the Tag Library are to:
+- focus your development around the use of standard and custom tags,
+- provide for the 80% cases common to most web applications, and
+- encourage creation, extension, and sharing of common functionality.
 
 The primary clearinghouse for tags and tag sets is the TIBET [Tag
 Store&trade;](The-TIBET-Tag-Store).
@@ -9,10 +16,10 @@ Store&trade;](The-TIBET-Tag-Store).
 In TIBET a tag is a Type associated with markup. This association
 is handled by a strict naming convention.
 
-Tag naming conventions are straightforward. A tag's Type must be named
-using the tag's canonical prefix and local name. As an example, the
-canonical prefix for HTML is 'html' and the local name for a \<div\> is
-'div'. TIBET therefore uses the 'html:div' Type for HTML \<div\> tags.
+Each tag Type must be named using the tag's canonical prefix and local
+name. As an example, the canonical prefix for HTML is 'html' and the
+local name for a \<div\> is 'div'. TIBET therefore uses the 'html:div'
+Type for HTML \<div\> tags.
 
 Virtually everything for a tag is associated through the use of methods
 on the tag types themselves. This allows each tag type to have complete
@@ -45,15 +52,14 @@ are limited to static methods with little or no inheritance._
 
 During translation, which occurs before any UI is placed in a window, methods
 on the tag types are invoked to transform the tag into its window-compatible
-representation. These may produce HTML, but they can also produce SVG or other
+representation. These may produce HTML but they can also produce SVG or other
 visual representations based on the nature of the target canvas.
 
-At runtime, unless overridden by an explicit controller specification,
-the tag type is used as the default controller type for the rendered UI
-elements. Any matching event handler invocations are processed by the 
+At runtime the tag type is used as the default controller for rendered
+UI elements. Any matching event handler invocations are processed by the
 type, which can determine when and if to create a new instance to manage
-the processing. For performance reasons many types make use of a
-singleton instance to limit object creation overhead.
+the processing. _(For performance reasons many types make use of a
+singleton instance.)_
 
 ##### Hello World
 
@@ -78,7 +84,7 @@ The type name we've provided contains both the prefix and localname of
 our new tag type.
 
 You might notice that, due to the embedded colon,  our new Type has a
-name that isn't a legal JavaScript name. That's fine, TIBET let's you
+name that isn't a legal JavaScript name. That's fine, TIBET lets you
 work with that as you'll see in just a moment.
 
 ##### UI Tag Rendering
@@ -299,10 +305,9 @@ of any type.
 
 ### HTML and SVG Tags
 
-A core part of the taglib, but one we don't define explicitly tag by tag, is 
-built-in support for all HTML and SVG tags. These tags all have types in TIBET.
-We focus here on the tags which aren't found in HTML5, but which are consistent
-representations of widgets most applications require.
+A core part of the taglib, but one we don't describe explicitly tag by
+tag, is built-in support for all HTML5 and SVG tags. These tags all have
+types in TIBET under the canonical prefixes 'html' and 'svg' respectively.
 
 ### UI Chrome Tags
 
