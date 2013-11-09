@@ -111,7 +111,17 @@ We can implement this via:
         '<hr/></h1>';
     });
 
-...and in the CSS:
+Here we've built a simple header which outputs an `h1` with an `hr`.
+Note how everything is encapsulated related to the tag. We don't have to
+worry about ids since TIBET can automatically associate elements with
+events.
+
+##### Custom CSS
+
+For CSS we can leverage standard CSS syntax for namespaced elements via
+the vertical bar (|). Our `example|header` rule will automatically
+ensure that our header gets the right CSS. We don't have to invent
+arbitrary classes.
 
     /* style our custom tag */
     example|header {
@@ -121,23 +131,11 @@ We can implement this via:
     example|header hr {
     }
 
-Here we've built a simple header which outputs an `h1` with an `hr`,
-ensuring that the proper CSS is also provided. Note how everything is
-encapsulated related to the tag. We don't have to worry about ids 
-since TIBET can automatically associate elements with events.
-
-##### Custom CSS
-
-For CSS we can leverage standard CSS syntax for namespaced elements via
-the vertical bar (|). Our `example|header` rule will automatically
-ensure that our header gets the right CSS. We don't have to invent
-arbitrary classes.
-
-Finally, when TIBET encounters UI tags during page or template
-processing it can automatically ensure that the CSS for those tags is
-added to the page. As always, standard methods on the tag type do what's
-right in the 80% case, and you can override and customize to get the
-precise behavior your custom tag requires.
+When TIBET encounters UI tags during page or template processing it can
+automatically ensure that the CSS for those tags is added to the page.
+As always, standard methods on the tag type do what's right in the 80%
+case, and you can override and customize to get the precise behavior
+your custom tag requires.
 
 ##### ...or Custom Commands?
 
