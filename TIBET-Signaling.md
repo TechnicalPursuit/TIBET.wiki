@@ -1,15 +1,15 @@
 Signaling is central to how everything in TIBET operates, from event handling to
-routing, data binding to Exception handling. Fully embracing signaling is key
-to mastering TIBET development.
+routing, data binding to Exception handling. Fully embracing signaling is one
+of the keys to mastering TIBET development.
 
-This document drills deeper into the signaling functionality provided by
-[the Grid](The-TIBET-Grid), TIBET's core signaling subsystem. If you're not
+This document drills deeper into the signaling functionality provided by the
+[Grid](The-TIBET-Grid), TIBET's core signaling subsystem. If you're not
 familar with the Grid take a few minutes to read that documentation now.
 
 As the Grid discussion outlines, in TIBET raw events are trapped by an Event
 Tap, forwarded to an Event Hub, and dispatched by the Signal Processor to one or
 more handlers on one or more responders. You can also create your own signals
-and fire() them directly from anywhere within your application.
+and `fire()` them directly from anywhere within your application.
 
 Regardless of how a signal is initiated, TIBET uses a strict
 convention-over-configuration approach to signal handling. To develop
@@ -18,23 +18,25 @@ effectively with TIBET signaling you need to know:
 - how [responders](#responders) and responder chains are computed, and
 - how [handlers](#handlers) are named, matched, and invoked.
 
+The rest of this document covers these three elements in detail.
 
 <a id="signals" href="#"></a>
 # Signals
 
 Signals are TIBET's answer to Events in native JavaScript. In TIBET when you
 want to notify observers that something has happened you trigger a signal. When
-a native event has occurred TIBET automatically wraps it in a Signal.
+a native event has occurred TIBET automatically wraps it in a Signal and
+triggers it.
 
-All event-handling in TIBET (other than low-level handling done by the Event Tap
+All event-handling in TIBET (other than low-level work done by the Event Tap
 ) is actually Signal-handling. All handlers invoked by TIBET take a Signal as
 their first parameter, even handlers whose ultimate goal is to process a native
 event.
 
 ### Signal Types
 
-The TIBET Signal hierarchy is quite large (in the hundreds) but there are three
-branches which matter most:
+The TIBET Signal hierarchy is quite large but there are three branches which
+matter most:
 
 - Generic signals
 - Event signals
@@ -42,27 +44,28 @@ branches which matter most:
 
 ##### Generic Signals
 
-In TIBET you can create a lightweight signal from nothing but a string:
+In TIBET you can create a generic signal from nothing but a string:
 
     "Foo".fire();
 
-That's it. Using the fire() method on a string converts that string into a
-Signal instance with a signalName of "Foo" and queues it with the signaling
-system. Any onFoo handlers in the responder chain will be invoked as a result.
+That's it. Using the `fire()` method on a string converts that string into a
+Signal instance with a `signalName` matching the string value. The fire method
+then queues the signal with the Event Hub. Any handlers in the responder chain
+will be invoked as a result.
 
 Signals created from strings for which no previous Signal type exists are
-flyweight signals which leverage the generic Signal type's signalName property
-to limit the need for subtyping. Such signals are extremely useful and
-extremely common.
+flyweight signals which leverage the generic Signal type's `signalName` property
+to spoof their true type. Such signals are extremely useful since they keep
+subtype creation to a minimum.
 
 If your signal will have custom behavior, or needs to inherit from a specific
-Signal supertype, you can use addSubtype:
+Signal supertype, you can use `addSubtype()`:
 
     HelpSignal.addSubtype('HintRequest');
     HintRequest.fire();
 
-Here we've created a subtype of HelpSignal named HintRequest. Using the fire()
-method on the type to triggers firing of an instance of that signal type.
+Here we've created a subtype of HelpSignal named HintRequest. Using the `fire()`
+method of the signal type triggers firing of an instance of that type.
 
 Most non-DOM signal types use Inheritance dispatch policies. In our example
 handlers for HintRequest will be checked first, then handlers for HelpSignal.
@@ -77,7 +80,6 @@ ensure cross-container Event differences are handled properly.
 
 You don't normally create and fire an Event signal yourself, they're created by
 the signaling system after the low-level Event is captured by the Event Tap.
-Before a handler is invoked each Event instance is wrapped in a Signal.
 
 That said, you can create and fire EventSignals for unit tests, functional
 tests, or automation scripts. Doing so will cause a synthetic event to be
@@ -89,25 +91,26 @@ difference.
 In the example above we've triggered a ClickEvent (TIBET's wrapper for a native
 Click) providing x and y data for the click.
 
-Event signals use DOM-related responder and dispatch policies by default.
+Event signals use DOM-related responder and dispatch policies by default to
+maintain consistency with how native events fire.
 
 ##### Exception Signals
 
-JavaScript includes a try/catch mechanism triggered by the throw() call. This
+JavaScript includes a try/catch mechanism triggered by the `throw()` call. This
 low-level error-handling mechanism is extremely useful but it is limited in that
 you can't recover and continue from a throw call. TIBET Exceptions are
 different.
 
 TIBET includes a signal-based Exception subsystem that relies on a hierarchy of
 Signal subtypes rooted at Exception. When you encounter a problem in your TIBET
-code you should raise() an Exception instead of throw()ing an Error:
+code you should `raise()` an Exception instead of throwing an Error:
 
     this.raise('FileAccessException', {...});
 
-The raise() call is a wrapper which fire()'s exception signals. Handlers in your
+The `raise()` call is a wrapper which fires exception signals. Handlers in your
 code are invoked to handle the Exception as with any Signal type. If any handler
-invokes preventDefault() the exception is considered handled, otherwise throw()
-is called.
+invokes `preventDefault()` the exception is considered handled, otherwise a
+`throw()` call is made.
 
 By using signaling to support exception handling TIBET gives you a way to
 perform comprehensive and recoverable error handing. Exceptions don't
@@ -115,13 +118,13 @@ immediately imply the call stack will be terminated as with try/catch.
 
 ### Signal Data
 
-Generic signals are typically triggered using the fire() call. Event signals are
-typically triggered in response to low-level Event traps in the Grid. Exceptions
-are typically triggered via raise().
+Generic signals are typically triggered using the `fire()` call. Event signals
+are typically triggered in response to low-level Event traps in the Grid.
+Exceptions are typically triggered via `raise()`.
 
 In all three cases TIBET uses a variation on the old "Who, What, Where, When,
-Why, How?" model with respect to the information it likes to have with respect
-to a particular signal instance:
+Why, How?" model with respect to the information it likes to have regarding
+a particular signal instance:
 
 <pre>
 - Who:   The "origin" of the signal in TIBET terms. DOM target/srcElement.
@@ -134,15 +137,16 @@ to a particular signal instance:
 
 Generic signals are typically a combination of origin and signal type, although
 origin is optional. If the signal needs to communicate other data that can be
-passed to the fire() call, whose parameters define the signal payload.
+passed to the `fire()` call, whose parameters define the signal payload.
 
-Event signals contain the original Event object as their payload. The origin is
-set by the target or srcElement if there is one. Otherwise any information from
-the Event which might provide a meaningful origin is used.
+Event signals contain the original Event object in addition to any optional
+payload. The origin is set by the target or srcElement if there is one.
+Otherwise any information from the Event which might provide a meaningful origin
+is used.
 
-Exceptions raise()d outside of a try/catch typically contain a payload with an
+Exceptions raised outside of a try/catch typically contain a payload with an
 error message and contextual data on the error. Exceptions raised within a
-try/catch typically contain the Error instance as their payload.
+try/catch typically contain the Error instance in addition to their payload.
 
 Once a signal has been triggered the signaling system takes over to find
 appropriate responders and handlers.

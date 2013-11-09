@@ -237,6 +237,8 @@ notified events have been queued.
 Events are matched with handlers using a combination of data sources and
 components.
 
+<img src="./images/signal_processor.jpg" />
+
 ##### Data Sources:
 
 - Event Interests. Metadata about available handlers in the system.
