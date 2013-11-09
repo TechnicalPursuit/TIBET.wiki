@@ -237,7 +237,7 @@ notified events have been queued.
 Events are matched with handlers using a combination of data sources and
 components.
 
-<img src="./images/signal_processor.jpg" />
+<img src="./images/signal_processor.jpg" height="80%" width="80%" />
 
 ##### Data Sources:
 
