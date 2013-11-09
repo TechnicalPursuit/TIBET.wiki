@@ -28,8 +28,8 @@ want to notify observers that something has happened you trigger a signal. When
 a native event has occurred TIBET automatically wraps it in a Signal and
 triggers it.
 
-All event-handling in TIBET (other than low-level work done by the Event Tap
-) is actually Signal-handling. All handlers invoked by TIBET take a Signal as
+All event-handling in TIBET (other than low-level work done by the Event Tap)
+is actually Signal-handling. All handlers invoked by TIBET take a Signal as
 their first parameter, even handlers whose ultimate goal is to process a native
 event.
 
@@ -49,14 +49,17 @@ In TIBET you can create a generic signal from nothing but a string:
     "Foo".fire();
 
 That's it. Using the `fire()` method on a string converts that string into a
-Signal instance with a `signalName` matching the string value. The fire method
-then queues the signal with the Event Hub. Any handlers in the responder chain
-will be invoked as a result.
+Signal instance with a `signalName` matching the string. The fire method then
+queues the signal with the Event Hub. Any matching handlers in the responder
+chain will be invoked.
 
-Signals created from strings for which no previous Signal type exists are
-flyweight signals which leverage the generic Signal type's `signalName` property
-to spoof their true type. Such signals are extremely useful since they keep
-subtype creation to a minimum.
+    Application.addHandler('onFoo', function(s) {
+      console.log('Got a Foo signal: ' + TP.dump(s));
+    });
+
+Signals created from strings for which no previous Signal type exists leverage
+the generic Signal type's `signalName` property to spoof their type. Such
+signals are extremely useful since they keep subtype creation to a minimum.
 
 If your signal will have custom behavior, or needs to inherit from a specific
 Signal supertype, you can use `addSubtype()`:
@@ -65,12 +68,20 @@ Signal supertype, you can use `addSubtype()`:
     HintRequest.fire();
 
 Here we've created a subtype of HelpSignal named HintRequest. Using the `fire()`
-method of the signal type triggers firing of an instance of that type.
+method of the signal type triggers firing of an instance of that type. Here
+we're triggering a HintRequest instance with an empty origin, payload, etc.
+Still, any matching handlers in the current responder chain for HintRequest will
+be invoked in response.
 
 Most non-DOM signal types use Inheritance dispatch policies. In our example
 handlers for HintRequest will be checked first, then handlers for HelpSignal.
+This chain continues through the top-level Signal type (unless a subtype
+truncates it).
+
+  onHintRequest -> onHelpRequest -> onRequest -> onSignal
+
 Inheritance firing allows handlers to be invoked in most-specific to
-least-specific order.
+least-specific order which can be extremely useful in certain design patterns.
 
 ##### Event Signals
 
@@ -90,6 +101,10 @@ difference.
 
 In the example above we've triggered a ClickEvent (TIBET's wrapper for a native
 Click) providing x and y data for the click.
+
+    Application.addHandler('onClickEvent', function(s) {
+      console.log('Got a click event: ' + TP.dump(s.getEvent()));
+    });
 
 Event signals use DOM-related responder and dispatch policies by default to
 maintain consistency with how native events fire.
@@ -112,6 +127,16 @@ code are invoked to handle the Exception as with any Signal type. If any handler
 invokes `preventDefault()` the exception is considered handled, otherwise a
 `throw()` call is made.
 
+    Application.addHandler('onFileAccessException', function(s) {
+      var exception = s.getException();
+
+      console.log(s.getSignalName() + ': ' + TP.dump(exception));
+
+      // For demo purposes, consider this exception handled. As a result the
+      // system will not throw('FileAccessException');
+      s.preventDefault();
+    });
+
 By using signaling to support exception handling TIBET gives you a way to
 perform comprehensive and recoverable error handing. Exceptions don't
 immediately imply the call stack will be terminated as with try/catch.
@@ -127,7 +152,7 @@ Why, How?" model with respect to the information it likes to have regarding
 a particular signal instance:
 
 <pre>
-- Who:   The "origin" of the signal in TIBET terms. DOM target/srcElement.
+- Who:   The origin of the signal in TIBET terms. DOM target/srcElement.
 - What:  The signal name/type (and potentially an underlying Event or Error).
 - Where: Optional grid endpoint identifier (JID) for distributed signaling.
 - When:  Timestamp for the signal. Created automatically.
@@ -135,18 +160,26 @@ a particular signal instance:
 - How:   Responder/Dispatch policy specification. Literally how to process.
 </pre>
 
-Generic signals are typically a combination of origin and signal type, although
-origin is optional. If the signal needs to communicate other data that can be
-passed to the `fire()` call, whose parameters define the signal payload.
+Generic signals typically use a combination of origin and signal type, although
+origin is usually implied by the method call itself. If the signal needs to
+communicate other data that can be passed to the `fire()` call, whose parameters
+define the signal payload.
+
+    // Fire a signal from an object ('who', which becomes the origin) and
+    // include payload data. Notice the parameters here are 'what' and 'why'. 
+    this.fire('Foo', {bar: 1, baz: 2 });
 
 Event signals contain the original Event object in addition to any optional
-payload. The origin is set by the target or srcElement if there is one.
+payload. The origin is set to the DOM `target` or `srcElement` if there is one.
 Otherwise any information from the Event which might provide a meaningful origin
 is used.
 
 Exceptions raised outside of a try/catch typically contain a payload with an
 error message and contextual data on the error. Exceptions raised within a
 try/catch typically contain the Error instance in addition to their payload.
+
+    // NOTE: Strings for Exceptions are automatically localized.
+    this.raise('InvalidParameter', {msg: 'Age cannot be negative.'});
 
 Once a signal has been triggered the signaling system takes over to find
 appropriate responders and handlers.
@@ -183,13 +216,13 @@ With normal event handling the objects which can respond to that click are:
 
 We call the objects in this chain responders.
 
-Given capture/at-target/bubble behavior the full responder chain would be: 
+Given DOM capture/at-target/bubble behavior the full responder chain would be: 
 
     document -> body -> div.content -> form     (the capture phase)
     button                                      (the 'at target' phase)
     form -> div.content -> body -> document     (the bubble phase)
 
-This is the mechanism we're all most familiar with, but it has a number of
+This is the mechanism you're most likely familiar with, but it has a number of
 issues.
 
 ### The DOM Model
@@ -200,14 +233,15 @@ can't be installed until the element(s) exist. In addition, it means handlers
 should be dismantled and reinstalled if the DOM is being rebuilt dynamically.
 
 You can work around explicit registration problems using event futures but that
-approach can create its own issues. With futures you have to manage IDs and
-ensure that the futures are appropriate to the current DOM content.
+approach can create its own issues. With most futures implementations you have
+to manage IDs and ensure that the futures are appropriate to the current DOM
+content.
 
 Whether you use futures or explicit registrations there's no standard for
 handler naming or the location of handler registration which would ensure
 all handlers for a particular element are managed consistently. You're also
 tied to dispatch patterns dominated by how the DOM is organized, patterns which
-don't optimize how your application should be organized.
+don't always match how your application should be organized.
 
 In short, maintaining event handlers in a complex page effectively becomes a
 burdensome yet largely boilerplate task that distracts from doing the real work
@@ -220,10 +254,10 @@ TIBET takes a different approach.
 As the Grid documentation discusses, TIBET's Event Tap essentially captures all
 events of interest and, with a little pre-filtering along the way, feeds them
 into the Event Hub. The Hub's components then use information from the event
-including its origin and type to determine a responder policy which computes the
-appropriate responder chain.
+including its origin and type to determine a responder policy to compute a
+responder chain.
 
-For standard HTML elements the responder policy defaults to DOM so the behavior
+For standard HTML elements the responder policy defaults to `DOM` so behavior
 is consistent with how native signaling works. Still, by taking over the process
 of DOM computation and dispatch TIBET is able to simulate precise capture/bubble
 semantics even in browsers that don't support it natively.
@@ -234,8 +268,36 @@ opaque (this is sometimes referred to as the shadow DOM in other contexts). In
 these cases TIBET defaults to a policy we call Controller, which relies not on
 DOM containment but on Controller-level containment.
 
-By computing its own responder chain TIBET opens the door to a much more
-powerful set of responders.
+Let's look back at that HTML, but this time assume the div/form/button elements
+are there because of a custom tag (help:form) which renders those as part of its
+responsibilities as a widget:
+
+    <html>
+    <head>
+      ...
+    </head>
+    <body>
+      <header>...</header>
+      <div t:tag="help:form">
+        <form>
+          <button class="help" id="help-button">Help</button>
+        </form>  
+      <div>
+      <footer>...</footer>
+    </body>
+    </html>
+
+Using Controller policies TIBET would compute a responder chain of:
+
+    Application -> URI      (the capture phase)
+    help:form               (the 'at target' phase)
+    URI -> Application      (the bubble phase)
+
+As you can see, this is much more focused on where functionality is most likely
+to reside, and on where you _want_ it to reside in terms of organizing your
+application's components and controllers.
+
+Even when TIBET uses a DOM responder policy, there's still a powerful twist.
 
 ### Tags are Responders
 
@@ -252,31 +314,30 @@ previous example's button click:
     html:form
     html:button
 
-These native tag types are built in to TIBET and they provide consistent API for
-interacting with the underlying native elements they wrap. One portion of that
-API supplies default event handling logic.
+These native tag types are built-in and they provide consistent API for
+interacting with the underlying native elements they wrap. For example, all tags
+implement a `getValue()` call which returns their value attribute, their child
+content, or some other value depending on the tag type. HTML `select` tags are
+an example of a tag which provides custom getValue processing.
 
-It turns out there's a sixth, less obvious place, to find our click handler:
+As an aside, there's a sixth less obvious place to find our click handler:
 
     TP.Mouse
-
-This latter type is checked due to the event type rather than the event origin.
 
 When TIBET computes responders it considers not only the origin (in this case
 our button element) but the event type (in this case a mouse click). For mouse
 events TIBET has a special type, TP.Mouse, which can manage common handlers.
 
-For our simple button click we don't really want to add a handler method to the
-default elements we've listed here. Doing so wouldn't reflect good factoring. We
-could create custom tags to solve this problem (and we'll get to that shortly)
-but for something this simple we should do something quicker and easier, yet
-still reusable.
+It's unusual to extend a native tag type since their behavior is relatively
+fixed by the specification and should remain so. Given that we don't want to
+directly alter a native tag type to install a click handler what other options
+do we have?
 
 ### Application is a Responder
 
 TIBET's next change to typical responder chain handling is the addition of an
 ever-present Application type. This type is always given an opportunity to 
-handle any signals for your application, regardless of their source or type. 
+handle any signals for your application regardless of their source or type. 
 
 A simple application with very little complexity could have an signal handler
 for our Help button click registered via:
@@ -286,8 +347,17 @@ for our Help button click registered via:
 If we want to reuse that handler all we need to do is reuse our Application
 extension. We don't have to rely on the HelpButton object existing, nor do we
 care if it ceases to exist. Likewise we don't have code mixed into the UI or
-placed, unnamed, into some random source file. Any application with a
-'HelpButton' origin can reuse this handler.
+placed, unnamed, into some random source file. Any application which triggers
+Click events from a HelpButton origin can reuse this handler.
+
+Keep in mind, since everything is string-based in TIBET you can trigger that
+handler using nothing more than:
+
+    ClickEvent.fire('HelpButton');
+
+or
+   
+    'HelpButton'.fire(ClickEvent);
 
 What if our Application isn't quite so simple and we need to organize our logic
 by screen (or more accurately by URL)? In that case, we can use our knowledge of
