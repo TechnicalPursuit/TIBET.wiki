@@ -1,6 +1,6 @@
 Routing maps an incoming URL request to an appropriate handler. This
-functionality is a central feature of how web servers function and its a
-powerful way to help manage your client-side logic as well.
+functionality is a central feature of how web servers function and it's
+a powerful way to help manage your client-side logic as well.
 
 Client or server, the basic goals of every routing solution are simple:
 
@@ -43,7 +43,7 @@ has several maintanance issues for larger-scale applications.
 
 ### Semantic URLs
 
-In general RESTful web services tend to use so-called [Clean
+Most RESTful web services tend to use so-called [Clean
 URLs](http://en.wikipedia.org/wiki/Clean_URL) or [Semantic
 URLs](http://en.wikipedia.org/wiki/Semantic_URL) which rely entirely on
 the path component to identify domain resources.
@@ -99,7 +99,8 @@ To integrate effectively with legacy systems or external systems which
 are not using Semantic URL formats it's important that you be able to
 leverage parameter names as part of your routing.
 
-Here are a few examples of legacy URLs which should route properly:
+Here are a few examples of legacy URLs which should route properly an
+any viable solution:
 
     http://example.com/index.php?page=foo
     http://example.com/index.php?page=consulting/marketing
@@ -117,7 +118,7 @@ high-priority goal.
 Our experience with other routing models led us to the conclusion that
 they inevitably become a maintenance issue.
 
-If you can imagine a web application with over 500 distinct screens and
+If you can imagine a web application with hundreds of distinct screens and
 thousands of actions (yes, we've built them) you can imagine how quickly
 current approaches can become unweildy.
 
@@ -146,7 +147,7 @@ payload.
 
 The specifics of how each URL component, verb, and header value contribute
 to the responder, signal, and payload are covered in our discussion of
-what we call the Routing Algorithm.
+what we call the [routing algorithm](#algorithm).
 
 ### Client URL Tap
 
@@ -167,11 +168,8 @@ tag-level requests:
 
     <a href="TP.go2({original-href})"></a>
 
-Coupled with event awareness is TIBET's tracking of URLs which loaded your
-application's various components. This metadata about the URLs which
-make up the components of your application is managed by the TIBET
-Loader.
-
+Once a URL change notification has been received TIBET processes it
+based on its component parts.
 
 # URL Components
 
@@ -189,11 +187,15 @@ A typical client-side TIBET url would be structured as:
 
 Since the server portion would normally not be interesting to the client (and
 vice versa) TIBET defaults to essentially ignoring the path[?params]
-portion and expects a client-specific path[?params] format for the fragment.
+portion and expects a client-specific variant of path[?params] in the fragment.
 
 A simple transformation in which the path?params portion is replaced by 
 the #fragment\_path?parameters portion results in a client-side URL format whose
 only identifying difference is the leading '#' on the 'path'.
+
+    scheme://host[:port]/path[?params]
+
+vs:
 
     scheme://host[:port]/#fragment_path[?params]
 
@@ -219,7 +221,7 @@ The host portion of a url provides us with an opportunity to help developers
 organize functionality around domains and subdomains. By using the host to
 inform a responder chain we achieve this goal. 
 
-If we look at a domain of 'foo.example.com' we can imagine that the subdomain
+If we look at a domain of `foo.example.com` we can imagine that the subdomain
 is a bit more specialized but there may well be common functionality which
 could be shared for all example.com sites. This realization means a URL of:
 
@@ -248,13 +250,16 @@ turned off, remapped, or overridden via explicit TIBET configuration flags.
 
 Processing the path is the most challenging part of routing since the
 path can provide a mix of controller, action, and implicit parameter
-data. The added complexity for TIBET normalizing the URL based on any
-fragment present.
+data. The added complexity for TIBET is normalizing the URL based on 
+any fragment present.
 
-Rather than relying on a set of patterns TIBET uses a single fixed
-pattern for all URL processing. We simply pull the URL apart into its
-components and pull the path apart into segments based on standard
-separator characters.
+Rather than relying on a set of developer-supplied patterns TIBET uses a
+single fixed pattern for all URL processing. We simply pull the URL
+apart into components and pull the path apart into segments based on
+standard separators.
+
+Processing of the segment data is covered in the [routing
+algorithm](#algorithm).
 
 ### Parameters
 
@@ -263,7 +268,10 @@ key/value pairs to the URL in normal fashion.
 
     http://example.com/help?t=foo       => Help params: {t: 'foo'}
 
-Note that parameter names are leveraged by the routing algorithm.
+When dealing with client-side URLs the parameters can be provided in the
+fragment using a pattern which mirrors that of server-side parameters.
+
+Note that parameter names are leveraged by the [routing algorithm](#algorithm).
 
 
 # Request Verbs
@@ -285,8 +293,8 @@ As you may know, Rails has 4 mappings for GET based on additional criteria:
     GET w /edit   => Edit
 
 Some argue these variations aren't particularly RESTy since they invoke
-actions. We're not going to be pendantic either way. TIBET uses every
-part of a request in a consistent manner, REST or not.
+actions. We're not going to be pendantic about it either way. Instead
+TIBET uses every part of a request in a consistent manner, REST or not.
 
 In the client you might argue there's no request verb. You're right of
 course. Still, the client is the origin for all server calls. The client
@@ -313,10 +321,11 @@ list of headers which would be appropriate if the server were doing all
 the work. TIBET relies on this header context to assist with routing.
 
 
+<a id="algorithm" href="#"></a>
 # The Routing Algorithm
 
 TIBET's routing algorithm is actually implemented by leveraging TIBET's
-[Signaling](TIBET-Signaling) subsytem.
+[Signaling](TIBET-Signaling) subsystem.
 
 As the Signaling discussion points out, there are two dimensions to
 every signaling match: responders and handlers. The specific responder
@@ -347,7 +356,7 @@ respond to an HTTPS request using a controller which does not start with
 ##### Host
 
 As mentioned earlier, the host component is used to generate what we
-call domain controller names. For example, a host of foo.example.com
+call domain controller names. For example, a host of `foo.example.com`
 will result in the computation of a responder chain which includes:
 
     FooExampleCom -> ExampleCom
@@ -358,9 +367,9 @@ For HTTPS requests this would be:
 
 ##### Port
 
-Port numbers are normally ignored, unless you've enabled TIBET's
+Port numbers are normally ignored unless you've enabled TIBET's
 port-to-environment mapping. In that case certain default ports are
-considered special:
+mapped as follows:
 
 <pre>
     80    =>    Production (Prod)
@@ -382,14 +391,15 @@ Use of port 8080 would result in:
     FooExampleComStaging -> ExampleComStaging
 
 By default TIBET does _not_ use port number. You must enable port
-mapping in your TIBET configuration.
+mapping in your TIBET configuration. The specific mappings are also
+configurable so you can adjust to the needs of your environment.
 
 ##### Path
 
 When there's a path TIBET splits it and treats each segment value as a
-potential responder.
+potential responder in a somewhat "optimistic routing" model.
 
-For example.com/books/17/authors/11/lname TIBET would produce:
+For `http://example.com/books/17/authors/11/lname` TIBET would produce:
 
     var segments = [ 'books', 17, 'authors', 11, 'lname' ]
 
@@ -467,7 +477,7 @@ TIBET will attempt to match the unmatched segment as an action. This
 approach is based on the generic pattern implied by Rails' use of 'new'
 and 'edit'.
 
-For a GET on example.com/books/new the following responder chain
+For a GET on `http://example.com/books/new` the following responder chain
 will be checked for onRetrieve:
 
     New[Controller] -> Books[Controller] -> ExampleCom
@@ -488,8 +498,8 @@ defaults to processing two: Accept and Accept-Language. These two
 headers drive the format and language component of the request name
 respectively.
 
-For example, when the header context includes Accept: application/json
-and Accept-Language: fr TIBET will add Json and French to the request name:
+For example, when the header context includes `Accept: application/json`
+and `Accept-Language: fr` TIBET adds Json and French to the request name:
 
     Books[Controller].onNewJsonFrench
 
@@ -519,19 +529,18 @@ other portions of the URL, in particular the path.
 
 Any time TIBET splits a path it creates an implicit parameter named
 'argv' which contains the ordered list of segment values. For example,
-our earlier URL of example.com/books/17/authors/11/lname produces
-an argv of:
+our earlier URL of `http://example.com/books/17/authors/11/lname`
+produces an argv of:
 
     var argv = [ 'books', 17, 'authors', 11, 'lname' ];
 
 This implicit parameter is leveraged during matching and provided as
 part of the signal payload for every URLRequest.
 
-
 ##### Parameter Mapping
 
 Admittedly, using argv[0], argv[1], etc. instead of semantic names
-isn't particularly friendly. That's one of the key features of
+isn't particularly friendly. That's perhaps the key feature of
 pattern-driven routing, you get to map positions in URLs to names.
 
 TIBET supports mapping URL components to parameters using regular
@@ -543,9 +552,10 @@ expression syntax coupled to an array of parameter names.
     );
 
 Note that while this looks similar to a route it's not. The mapping
-here has nothing to do with which controller is invoked. It is only used
-to convert implicit parameters otherwise accessible only via argv into
-named parameters. 
+here has nothing to do with which controller is invoked, that's
+determined by the responder computation (which for this example would
+focus on 'books' and 'authors' controllers. The patterns here are used
+purely to convert implicit argv parameters into named parameters.
 
 ##### Handler Specialization
 
@@ -567,7 +577,7 @@ the handler name is being altered by virtue of signal name variation.
 ### All Together Now
 
 Given everything we've outlined so far let's take one final look at how
-our example.com/books/17/authors/11/lname URL will actually route.
+our `http://example.com/books/17/authors/11/lname` URL will actually route.
 
 The responder chain computation based on scheme://host:port/path results
 in:
@@ -586,7 +596,8 @@ On this list of potential responders TIBET will search for:
     onRetrieve
 
 Combining our responder chain and handler list information we can
-consider where to put the logic to respond to this URL request.
+consider where to put the logic to respond to this URL request. (TIBET
+provides a shell command which dumps this list for you for reference).
 
 An LnameController frankly doesn't make sense. We could make it work but
 lname is a leaf data item so it doesn't make a lot of sense to use since
@@ -594,10 +605,10 @@ we'd be forced to work through either book or author to find the data.
 
 We could implement a handler on the BooksController. An onRetreiveBookId
 handler could acquire the book, then follow the author ID to get the
-lname. That approach violates the best practice for nested resources
+lname. That approach violates recommended best practice for nested resources
 though.
 
-In the end the most logical handler would be:
+In the end the most logical handler seems to be:
 
     AuthorsController.addHandler('onRetrieveSlot', function(s) {
         var id = s.getParameter('authId');

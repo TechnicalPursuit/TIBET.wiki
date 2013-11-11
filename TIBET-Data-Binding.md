@@ -10,7 +10,7 @@ document before proceeding.
 Everything you can do via binding syntax can be done using signaling however,
 TIBET's binding sugars:
 
-- eliminate boilerplate Change nofification handlers,
+- eliminate boilerplate Change notification handlers,
 - support one-way and two-way observation and update, and
 - integrate with TIBET Shell for formatting and validation.
 
@@ -107,9 +107,10 @@ Note that TIBET's binding syntax doesn't conflict with your use of templating
 syntax for pages using handlebars ({{var}}) or similar bracketed syntax.
 That's by design so you can mix both templating and binding in your page.
 
-Expressions processed by the binding subsystem are simplified TIBET Shell
-expressions, which means you have a fair amount of flexibility in specifying
-your data sources. One common approach is to refer to a URN holding the data:
+Expressions processed by the binding subsystem are [TIBET
+Shell](The-TIBET-Shell) expressions, which means you have a fair amount of
+flexibility in specifying your data sources. One common approach is to refer to
+a URN holding the data:
 
     <input type="text" value="`urn::currentEmployee#lname`"/>
 
@@ -121,14 +122,14 @@ In this latter case we've effectively created a read-only bind since there's no
 means by which the user can edit the span's content. Nevertheless, if the value
 of urn::currentEmployee#name were to change the span content would be updated. 
 
-You should bind scalar controls to scalar data sources and collection-oriented
-controls to collections. For example, the typical bind for an input field should
-be to a scalar while the typical bind for a select control's option set should
-be to a collection.
+As you can imagine, you should bind scalar controls to scalar data sources and
+collection-oriented controls to collections. The typical bind for an input field
+should be to a scalar while the typical bind for a `select` option set should be
+to a collection.
 
-TIBET's tag type wrappers will automatically process their data sources in the
+TIBET's built-in tag types will automatically process their data sources in the
 appropriate fashion without the need for special repeat syntax provided you bind
-them to the right source data.
+them to the right source data type.
 
 # Binding Scopes
 
@@ -275,19 +276,73 @@ As TIBET iterates in response to the bind:repeat attribute value it places the
 current item from the model into the TIBET shell variable $\_. We reference
 this variable to access the individual slots we need for each \<td\> element.
 
-A variation on repeat is simplified range iteration:
+A variation on repeat is simplified range iteration using TIBET's range/slice
+syntax:
 
-    <tr bind:repeat="1 to 10">
+    <tr bind:repeat="[1:10]">
       ...
     </tr>
 
-When you have a fixed range for your iteration you can use this N-to-M syntax to
-avoid an extra bind. In this case the $SCOPE for templated content will be taken
-from any bind:scope in context.
+When you have a fixed range for your iteration you can use this [n:m] syntax to
+avoid an extra bind. You can also iterate in steps as needed. Here we're
+iterating across odd indices from 1 through 10 (1, 3, 5, 7, 9):
 
-Repeats can be nested. TIBET will update $\_ and other binding variables within
-each nested scope to ensure that the appropriate variable resolution occurs for
-each iteration context.
+    <tr bind:repeat="[1:10:2]">
+      ...
+    </tr>
+
+When using bind:repeat the $SCOPE for your templated content will be taken
+from whatever bind:scope in context.
+
+# Nested Binds
+
+Binds can be nested. In the example below we have a table displaying address
+information nested within a larger table displaying employee records. (All
+discussions of whether lists or other HTML would be more semantic aside). In the
+nested table we reference $\_.address as a bind scope and subsequently access
+each field from that scope to display the nested table information.
+
+    <table>
+      <tr>
+        <th>Lastname</th>
+        <th>Firstname</th>
+        <th>Phone</th>
+        <th>Date Of Birth</th>
+        <th>Address</th>
+      </tr>
+
+      <tr bind:repeat="employees">
+
+        <td><input type="text" value="`$_.fname`"/></td>
+        <td><input type="text" value="`$_.lname`"/></td>
+        <td><input type="text" value="`$_.phone`"/></td>
+        <td><input type="text" value="`$_.dob`"/></td>
+        <td>
+          <table>
+            <tr>
+              <th>Street</th>
+              <th>City</th>
+              <th>State</th>
+              <th>Zip</th>
+            </tr>
+
+            <tr bind:scope="$_.address">
+
+              <td><input type="text" value="`street`"/></td>
+              <td><input type="text" value="`city`"/></td>
+              <td><input type="text" value="`state`"/></td>
+              <td><input type="text" value="`zip`"/></td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+
+    </table>
+
+When you're working with nested repeats TIBET will automatically update $\_ and
+other binding variables within each nested scope to ensure that the appropriate
+variable resolution occurs for each iteration context.
+
 
 # CRUD Support
 
@@ -295,11 +350,10 @@ When dealing with the master portion of a master/detail application one
 of the central questions is how to support the various CRUD methods
 (Create, Retrieve, Update, Delete) which allow modifying the collection?
 
-The short answer is through a combination of signaling and binding syntax. The
-slightly longer answer is that TIBET expects a certain set of signals which are
-specific to item manipulation within a collection. By ensuring that you trigger
-these signals and target them at the proper model containers you can easily
-process CRUD updates to your model objects.
+TIBET expects a certain set of signals specific to item manipulation within a
+collection. By ensuring that you trigger these signals and target them at the
+proper model containers you can easily process CRUD updates for your model
+objects.
 
 ### Create
 
@@ -307,9 +361,9 @@ Creating a new record and ensuring it is properly added to the model is
 the first requirement for CRUD support. The tricky part of Create is that there
 are so many alternatives for the UI control which might trigger it.
 
-Whether it's an input field triggering Create on change, an empty table row that
-triggers Create on entry, or an Add button which triggers Create on Activate,
-our task is the same: bind activation of the control to the CreateItem operation
+Whether it's an input field triggering Create on Change, an empty table row that
+triggers Create on Focus, or an Add button which triggers Create on Activate,
+our task is the same: bind activation of a control to the CreateItem operation
 of a model.
 
     <input type="text" on:change="CreateItem" bind:scope="employees"/>
@@ -350,7 +404,7 @@ binding scope.
 
 While they're usually triggered implicitly, retrieve operations can also be
 triggered using a RetrieveItem signal containing the record identifier being
-requested (or the access path). If you want an entire collection you can use a
+requested (or an access path). If you want an entire collection you can use a
 record identifier of '*'.
 
 ### Update
@@ -435,7 +489,7 @@ the CreateItem signal is fired TIBET will include whatever object is returned by
 $SCOPE.get('employees') on the front of the responder chain.
 
 Why does bind:scope affect your responder chain? In this case the answer is
-because we're talking about \*Item signals. Recall that TIBET uses both the
+because we're talking about CRUD \*Item signals. Recall that TIBET uses both the
 signal origin and signal type to determine responder and dispatch policies. The
 CRUD signals point to a responder policy which relies on binding scopes rather
 than other objects to define its responder chain.
@@ -557,9 +611,9 @@ In the example above our span is holding a message. It might be a warning, an
 error, or a status message. The content of the message is bound to the 'message'
 aspect of $SCOPE but the class is bound to the 'messageClass' aspect.
 
-The 'bind:in=' prefixes tell TIBET these are read-only bindings so no change
-handlers from the UI are necessary. Depending on the tag bind:in can often
-be inferred and left off:
+The 'bind:in=' prefix in our example tells TIBET these are read-only bindings so
+no change handlers from the UI are necessary. Depending on the tag bind:in can
+often be inferred and left off:
 
     <span class="`messageClass`">`message`</span>
 
@@ -586,7 +640,7 @@ attribute itself. Which leads us to our next topic.
 A third way to specify a bind is to use a separate bind element linked to the
 target element through a bind:id attribute:
 
-    <bind:info id="message-bind" in="messageClass" target="@class" />
+    <bind:info id="message-bind" in="messageClass" value="@class" />
 
     <span bind:id="message-bind">`message`</span>
     <button bind:id="message-bind">Dismiss</button>
@@ -605,7 +659,7 @@ solution for existence attributes:
 
 In this case we've externalized the binding data for an existence attribute
 we want to manage based on the value of a bind expression. Using 'exist' rather
-than 'target' we control whether @required exists, not its attribute value.
+than 'value' we control whether @required exists, not its attribute value.
 
 For a full discussion of bind:info elements see the tag type documentation.
 
@@ -614,12 +668,12 @@ For a full discussion of bind:info elements see the tag type documentation.
 # Formatters
 
 All our uses of binding syntax so far have been simple model references relative
-to some base URN or controller.
+to some base URN or controller. That's somewhat by design since our feeling is
+that in general you should avoid putting logic in your UI.
 
-In general you should avoid putting logic in your UI since it's a slippery
-slope. You start with a tweak here, a tweak there. Pretty soon you're writing
-JavaScript in your page (or some watered down variant which amounts to the same
-thing).
+History in the web shows embedding logic in pages is a slippery slope. You start
+with a tweak here, a tweak there. Pretty soon you're writing complex JavaScript
+into your page (or some watered down variant which amounts to the same thing).
 
 That said, there are times when being limited to just defining a data source
 isn't sufficient. It's a common requirement for UI elements to display data in a
@@ -634,9 +688,9 @@ You can address these specific cases using formatters.
 As the diagram shows, TIBET supports four distinct types of formatters:
 
 - Input
-- Error
 - Display
 - Storage
+- Error
 
 The first two formatters operate independently of any model binding. The latter
 two provide you with lightweight data adapter capabilities relative to a model.
@@ -644,7 +698,9 @@ two provide you with lightweight data adapter capabilities relative to a model.
 ### Input Formatters
 
 Input formatters transform user input into UI content. As a user enters data it
-is processed by any input formatter and the result is placed in the UI. 
+is processed by any input formatter present and the result is placed in the UI.
+This process is entirely independent of whether the control is bound since no
+model is involved.
 
 If you visualize user-to-control data flow in UNIX pipe form you'd have:
 
@@ -657,15 +713,24 @@ Translating into the shell's contextual variables gives us this form:
 In concrete terms this might translate into an input formatter which trims
 whitespace and converts to uppercase:
 
-    <input type="text" ui:format="$_.trim().uppercase()" />
+    <input type="text" ui:format="trim().uppercase()" />
 
-When a control has a binding the input formatter logic is processed prior to any
-storage formatter logic. From the point of view of the binding it appears as if
-the user actually entered what the input formatter outputs.
+Note that since input formatting is independent of whether a bind exists input
+formatters don't use binding syntax, instead they make use of TIBET's built-in
+'ui:' namespace which is used for general purpose UI customizations.
 
-An input formatter converts user input. A display formatter converts model data.
-While their output may be identical their logic requirements can vary
-independently given natural differences between model and user-generated data.
+When a control does have a binding any input formatter logic is processed prior
+to any binding logic. From the point of view of the binding it appears as if the
+user actually entered what the input formatter outputs.
+
+Another important distinction is that input formatting does not trigger Change
+on the control from a bind perspective _unless `ui:incremental` is true_.
+
+    <input type="text" ui:format="trim().uppercase()" ui:incremental="true" />
+
+With incremental set to true as soon as the input formatter completes and a new
+field value is produced any associated binding is activated to update the model.
+If the formatter doesn't end up changing the UI value no update is triggered.
 
 ### Display Formatters
 
@@ -686,13 +751,18 @@ $BINDIN and $BINDOUT in particular. These variables are bind-specific variants
 of $STDIN and $STDOUT which provide stdio support for binds in TIBET.
 
 In concrete terms our pipe might translate into a formatter which takes salary
-data in numerical form an adds currency and thousands/decimal separators:
+data in numerical form and adds currency and thousands/decimal separators:
 
-    <input type="text" id="salary-field" value="`salary | SalaryDisplay`"/>
+    <input type="text" id="salary-field"
+      value="`bind:in=salary | SalaryDisplay`"/>
 
-Display formatter's are independent of $FOCUS since the change events which
+Display formatters are independent of $FOCUS since the change events which
 trigger a display formatter originate with the model and can occur at any time,
 regardless of the current $FOCUS.
+
+Display formatters are by far the most common type so TIBET sugars for those a
+little more, allowing  you to leave off the 'bind:in=' prefix provided there is
+no storage formatter present.
  
 ### Storage Formatters
 
@@ -705,19 +775,35 @@ As before, you can visualize the data flow in UNIX pipe form as:
     Control | StorageFormatter > Model
 
 The transformation into TSH variables results in the same shell expression as a
-display formatter, however $BINDIN is the control and $BINDOUT is the model:
+display formatter, however in the case of a storage formatter chain $BINDIN is
+the control and $BINDOUT is the model:
 
     $BINDIN | StorageFormatter > $BINDOUT
 
 Construction of the pipe is driven by the origin of the Change signal which
 triggers the bind to update. The origin of the bind is set to $BINDIN, the
 target of the bind is set to $BINDOUT.
+    
+    <input type="text" id="salary-field"
+      value="`bind:in=salary | SalaryDisplay; bind:out=Salary | salary`"/>
+
+In the example above we've added an storage formatter to our salary field which
+runs the value in the control through the Salary type, presumably removing any
+formatting such as currency or thousands-separators before targeting the model.
+
+In cases where you have a bidirectional model binding you can leave off the
+bind: prefixing and TIBET will default to a bind:io setting:
+
+    <input type="text" id="salary-field" value="`salary`"/>
+
+In cases like this the model itself is presumably performing any display or
+storage formatting work rather than relying on formatters for adaptation.
 
 ### Error Formatters
 
-Errors happen. And when they happen relative to a control or binding you need a
-way to process them as efficiently as you can process standard data. Error
-formatters give you a way to format and redirect error content as needed.
+When something goes wrong in a formatter, or with respect to user input, its
+nice to have a controllable way to manage error reporting. Error formatters are
+essentially "stderr" for any formatter pipes you've configured for a control.
 
     $ERROR | ErrorFormatter > $STDERR
 
@@ -764,7 +850,7 @@ type="phone" attribute ensures we get a phone-number input control, but we use
 ui:type to ensure if the user types in a value we explicitly type-check it.
 
 As with input formatters, type checks imposed by xsi:type an/or ui:type operate
-on the tag value prior to any bind processing.
+on the data value prior to any bind processing.
 
 ### Model Validation
 
@@ -774,7 +860,7 @@ TIBET's Content types let you associate an XMLSchema or JSONSchema with raw XML
 or JSON respectively. You can also define attribute-level type checks when you
 create your model object attribute definitions via add\*Attribute().
 
-If your model has interdependent checks it's recommended that you create a
+If your model has inter-dependent checks it's recommended that you create a
 custom Content subtype to ensure that your model conforms to its data integrity
 requirements at the appropriate points in time (prior to storage for example).
 
@@ -804,27 +890,84 @@ XForms 1.x relies entirely on XML for model data making many of these MIPs seem
 kludgey. However, the core use cases remain valid with respect to how model data
 should interact with your display and submission processes.
 
-### Type & Constraint
-
-The type and constraint MIPs relate to data validation. Via type and constraint
-you are able to specify either an XMLSchema type or a constraint function to be
-used to validate model data. Validation can be immediate or prior to submission.
+### Type
 
 Hopefully our discussion of formatters and validators shows you how to address
-these MIPs in TIBET. To recap, you can use xsi:type to manage a control's value
-or you can use a Content type plus an XML or JSON schema to manage model data
-integrity.
+the type MIP in TIBET both for models and controls.
+
+To recap, you can use xsi:type to map to an XMLSchema type, TIBET's ui:type slot
+to reference a TIBET type for validation, or a Content type wrapper plus an XML
+or JSON schema to manage model data integrity.
+
+### Constraint
+
+There are a number of constraints which can make more complex forms easier to
+construct. These constraints tend to fall into a small set of common categories.
+Some are limits, like the min/max-length attributes from HTML. Others involve
+comparisions between fields (or by inference their underlying models).
+
+##### Limits
+
+Common limit constraints which can make forms more functional include:
+
+- min-length: control value (usually text) must be at least this long
+- max-length: control value (usually text) length may not exceed N
+- min-selected: control or group must have at least N selected items
+- max-selected: control or group may have no more than N selected items
+- min-value: control value must be equal-to-or-greater-than N
+- max-value: control value must be less-than-or-equal-to N
+
+Note that value-related min/max constraints should work for all ordinal
+data types which includes numbers, dates, times, durations, etc).
+
+##### Comparisons
+
+There are a number of interesting use cases found in common web forms. For
+example, email addresses are often entered twice, leading to a requirement that
+two fields share a value (even though they're not bound to the same model).
+Similar comparisons include:
+
+- equal-to: value of control 'a' is equal to value of control 'b'.
+- nequal-to: values in control 'a' and control 'b' are not the same.
+- unique: value in a control is unique across values on the page. 
+- more-than/less-than: common for ordinal fields defining ranges of dates etc.
+
+##### Conditions
+
+A few special "matchers" relate to particular control types and their common
+usage. For example, file pickers often need constraints such as "pick an image
+(jpg, gif, png)" or "must be a pdf". The platform file selection controls have
+no means by which to enforce such constraints so they must be placed on the
+field tied to the picker. The 'pattern' attribute is one way to provide this.
+It's likely that shorthand for common patterns will need to be added over time.
 
 ### Calculate
 
 The calculate MIP provided XForms with a means by which model values could be
-computed. This was challenging in XML but is trivial in JavaScript. As a
-result you can usually rely on simple setter/getter logic to compute values.
+computed. As you might infer, since binding expression are TSH expressions you
+can perform limited computation in binds:
 
-As you might infer, since binding expression are TSH expressions you can perform
-*limited* computation in binds. If you need more complex computation logic we
-recommend implementing a setter or a lazy getter on a view model, adapter, or
-custom tag.
+    <input type="text" id="tax-field" value="`subtotal * tax_rate`"/>
+
+TSH, at least the new/improved TSH, can process basic arithmetic and boolean
+operations along with parenthesis for specifying precedence:
+
+- addition (+)
+- subtraction (-)
+- multiplication (*)
+- division (/)
+- modulo (%)
+- not, or, and, xor
+- eq, ne, gt, lt, ge, le
+- empty?
+- true?
+- false?
+- undef?
+- null?
+
+If you need more complex computation logic we recommend implementing a setter or
+a lazy getter on a view model, adapter, or custom tag so you can take advantage
+of the full compute power available via JavaScript.
 
 ### P3PType
 
@@ -832,30 +975,82 @@ The P3P (Platform for Privacy Preferences Project) type MIP was intended as a
 means for protecting user data which might be of a private nature. This MIP has
 since been deprecated in XForms 2.0 and is unsupported.
 
-### Readonly and Required
+### Readonly
 
-In HTML5 readonly and required are existence attributes which affect display of
-the control.
+Controls which are readonly often render in a way which communicates that they
+cannot be updated. This often takes the form of a grayed-out appearance, but it
+may also result in a completely different set of markup being rendered.
 
-As discussed earlier, you can manage existence attributes in TIBET using a
-bind:info element or by using TIBET's pclass:-prefixed attributes
-pclass:readonly and pclass:required. (The pclass: prefix refers to the fact that
-these are pseudo-classes).
+The readonly state itself is an existence attribute in HTML5 so we need to
+manage that particular propertly via external binds. When the native UI
+rendering is insufficient you may want to rely on TIBET's pclass:readonly
+attribute instead. This latter attribute provides you with a way to tell a TIBET
+control that it's readonly without invoking the native rendering engine.
 
-We generally recommend using pclass: attributes since they provide more control
-and will toggle the associated existence attributes for you as needed. Note that
-custom tags rarely make use of the built-in readonly/required UI attributes.
+### Required
 
-### Relevant (aka Show/Hide)
+The 'required' attribute of HTML5 is an existence attribute, meaning it's best
+to manage it via an external binding element or by using TIBET's pclass:required
+attribute instead.
+
+In advanced forms the logic behind whether a particular control's value is
+required can be extremely complex. To make matters worse, advanced forms are
+often 'advanced' because they work with respect to multiple controls. 
+
+Some examples are:
+
+- require a particular control to have a value
+- require all visible controls to have a value
+- require at least one from a set of discrete values (think 'radio')
+- require at least one from a set of discrete controls (think 'checkboxes')
+- require either no fields, or all fields to have a value (table row)
+
+With multiple groups:
+
+- require a selection from either group 'a' or group 'b'
+- require at least one selection from group 'a' and group 'b'
+
+More cases are clearly possible.
+
+The majority of these scenarios, thankfully, can be expressed as variations on
+the 'min-selected' and 'max-selected' constraints provided you can refer to
+other controls and/or models within those attributes and include calculations.
+
+### Relevant
 
 The HTML5 specification failed to bring across the 'relevant' attribute from
 XForms, which is a shame since it's such a common behavior in modern web UI.
 When a control isn't relevant it's typically hidden. When it's relevant it's
-shown.
+shown. Alternatively, some UI designers choose to enable/disable controls when
+they're relevant/non-relevant. Either way, reflecting relevancy is central to a
+lot of modern UI design in the web.
 
-In TIBET you can use pclass:relevant coupled with a bind to drive relevancy from
-an underlying model. TIBET's built-in CSS styles leverage pclass|relevant to
-properly show/hide the affected elements automatically.
+Relevancy can be driven by virtually any combination of comparison, calculation,
+and field value. A common example is whether an SSN field is needed based on
+whether the user checks that they are a U.S. Citizen. Similar examples abound.
+
+The best approach from the UI layer is to leverage TIBET's pclass:relevant
+attribute and bind it to an underlying computation engine, preferably one which
+includes state-machine awareness to keep your form logic modularized and
+reusable.
+
+### Enabled/Disabled
+
+Not strictly a MIP, a control's enabled/disabled state is typically tied to
+whether the control is a) relevant, b) readonly. There are a wide variety of use
+cases here. Just be aware that TIBET treats enabled/disabled as a unique state,
+not as something immediately implied by relevancy, readonly, or a combination of
+the two.
+
+### Valid/Invalid
+
+Any circumstance in which a type or constraint MIP fails will cause a field to
+be considered 'invalid'. This state can also occur if data feeding a calculate
+or similar expression raises an exception. 
+
+As with the other HTML5 existence attributes you can choose to use TIBET's
+pclass:invalid attribute rather than the build-in attribute so you retain
+control over how rendering proceeds.
 
 # Binding Expressions Revisited
 
@@ -916,7 +1111,7 @@ attributes such as bind:in, bind:out, bind:scope, etc. Here's the full list:
 - bind:err    - Binding error expression (stderr -> expression).
 - bind:exist  - Existence attribute to target + expression.
 - bind:repeat - Repeating template $INPUT specifier.
-- bind:target - Expression resolving to $BIND, the bind's target.
+- bind:value  - Expression resolving to $BIND, the bind's value target.
 
 For a full breakdown of the bind:info element and bind attributes see
 documentation on TIBET's bind namespace.
