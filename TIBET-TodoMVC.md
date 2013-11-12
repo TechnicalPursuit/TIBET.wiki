@@ -83,7 +83,7 @@ should use bower for package management._
 
 ### Code
 
-_Please try to keep the HTML as close to the template as possible_
+_Please try to keep the HTML as close to the template as possible._
 
 ...snipped...
 
@@ -92,13 +92,13 @@ _Please try to keep the HTML as close to the template as possible_
     underlying types. As a result we've chosen to replace the default HTML
     template with what we believe is cleaner, more maintainable markup
     which embodies how a typical TIBET solution would be constructed.
-
+<br/>
     <html leng="en">
       <head>
         <meta charset="utf-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <title>TIBET TodoMVC</title>
-        <!-- CSS is injected by tags as needed -->
+        <!-- CSS is injected by TIBET upon use of todo:app -->
       </head>
       <body>
         <!-- Here's the app, embeddable in any page at any granularity -->
