@@ -18,11 +18,21 @@ Let's get started.
 
 # Application Specification
 
+We have created this short spec to help you create awesome and
+consistent todo apps. Make sure to not only read it, but also
+understand.
+
     Our goal is to recreate the functionality requirements of the
     specification. We feel a proper assessment of the differences between
     TIBET and other options implies that everything else is optional.
 
 ## Template Application
+
+Our template should be used as the base when implementing a todo app.
+Before implementing, we recommend you interact with some of the other
+apps to see how they're built and how they behave. Check out the
+Backbone app if you need a reference implementation. If something is
+unclear or could be improved, let us know.
 
     TIBET defines its own templates in a `dna` directory. For this example
     we've chose to implement a zero-server version of TodoMVC based on the
@@ -32,23 +42,48 @@ Let's get started.
 
 ### Directory Structure
 
+Recommended file structure:
+
+...snipped...
+
+Try to follow this structure as close a possible while still keeping to
+the framework’s best practices.
+
+...snipped...
+
+Keep in mind that framework best practices on how to structure your app
+comes first.
+
     TIBET's directory structure is defined by each unique `dna` template.
     The structure of the 'zero' template is what is found here.
 
 ### README
 
-    You're reading it :)
+All examples should include a README describing the framework, the
+general implementation and the build process if required. There is an
+example readme included in the template.
+
 
 ### Dependency Management
 
-    TIBET provides package management via the [TIBET
-    Loader](The-TIBET-Loader).
+Unless it conflicts with the project's best practices, your example
+should use bower for package management...
+
+ ...snipped...
+
+    TIBET provides package management via the [TIBET Loader](The-TIBET-Loader).
 
 ### Code
 
+Please try to keep the HTML as close to the template as possible...
+
+...snipped...
+
+
     TIBET's value proposition centers around using semantic markup tied to
     underlying types. As a result we've chosen to replace the default HTML
-    template with what we believe is cleaner, more maintainable markup.
+    template with what we believe is cleaner, more maintainable markup
+    which embodies how a typical TIBET solution would be constructed.
 
     <html leng="en">
       <head>
@@ -58,6 +93,7 @@ Let's get started.
         <!-- CSS is injected by tags as needed -->
       </head>
       <body>
+        <!-- Here's the app, embeddable in any page at any granularity -->
         <todo:app/>
       </body>
     </html>
@@ -68,7 +104,9 @@ Let's get started.
 
     We consider this to be the "non-negotiable" part of the TodoMVC spec.
 
-### Baseline
+    Below is the top-level code which implements the application tag and
+    associated elements. The specific functionality requirement
+    additions to this baseline are covered in their individual sections.
 
     // todo_app.js
     Application.addSubtype('todo:app');
