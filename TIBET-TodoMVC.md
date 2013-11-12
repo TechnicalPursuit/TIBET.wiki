@@ -52,12 +52,12 @@ unclear or could be improved, let us know._
 
 _Recommended file structure:_
 
-...snipped...
+_...snipped..._
 
 _Try to follow this structure as close a possible while still keeping to
 the framework’s best practices._
 
-...snipped...
+_...snipped..._
 
 _Keep in mind that framework best practices on how to structure your app
 comes first._
@@ -77,7 +77,7 @@ example readme included in the template._
 _Unless it conflicts with the project's best practices, your example
 should use bower for package management._
 
- ...snipped...
+ _...snipped..._
 
     TIBET provides package management via the [TIBET Loader](The-TIBET-Loader).
 
@@ -85,14 +85,15 @@ should use bower for package management._
 
 _Please try to keep the HTML as close to the template as possible._
 
-...snipped...
-
+_...snipped..._
 
     TIBET's value proposition centers around using semantic markup tied to
     underlying types. As a result we've chosen to replace the default HTML
     template with what we believe is cleaner, more maintainable markup
     which embodies how a typical TIBET solution would be constructed.
-<br/>
+
+Here's the TIBET version:
+
     <html leng="en">
       <head>
         <meta charset="utf-8">
@@ -106,15 +107,13 @@ _Please try to keep the HTML as close to the template as possible._
       </body>
     </html>
 
-    We've followed TIBET's coding standard in developing this application.
-
 ## Functionality
 
-    We consider this to be the "non-negotiable" part of the TodoMVC spec.
+We consider this to be the "non-negotiable" part of the TodoMVC spec.
 
-    Below is the top-level code which implements the application tag and
-    associated elements. The specific functionality requirement
-    additions to this baseline are covered in their individual sections.
+Below is the top-level code which implements the application tag and
+associated elements. The specific functionality requirement
+additions to this baseline are covered in their individual sections.
 
     // todo_app.js
     Application.addSubtype('todo:app');
