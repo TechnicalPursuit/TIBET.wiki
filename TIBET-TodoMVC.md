@@ -13,14 +13,22 @@ In the sections below we'll take each heading from the original
 specification and describe how a TIBET solution would be implemented to
 meet the spirit and intent of that section.
 
+In the sections which follow note that we've italicized the original
+specification text segments and typically placed our "response" in a
+code block to help set off the TIBET portion of the spec from the
+original requirement statement(s). In places where we removed content
+we've added `...snipped...` text to point that out. Usually this was
+some aspect of the specification we felt was overspecified given the
+goal of comparing _different_ approaches.
+
 Let's get started.
 
 
 # Application Specification
 
-We have created this short spec to help you create awesome and
+_We have created this short spec to help you create awesome and
 consistent todo apps. Make sure to not only read it, but also
-understand.
+understand._
 
     Our goal is to recreate the functionality requirements of the
     specification. We feel a proper assessment of the differences between
@@ -28,11 +36,11 @@ understand.
 
 ## Template Application
 
-Our template should be used as the base when implementing a todo app.
+_Our template should be used as the base when implementing a todo app.
 Before implementing, we recommend you interact with some of the other
 apps to see how they're built and how they behave. Check out the
 Backbone app if you need a reference implementation. If something is
-unclear or could be improved, let us know.
+unclear or could be improved, let us know._
 
     TIBET defines its own templates in a `dna` directory. For this example
     we've chose to implement a zero-server version of TodoMVC based on the
@@ -42,7 +50,7 @@ unclear or could be improved, let us know.
 
 ### Directory Structure
 
-Recommended file structure:
+_Recommended file structure:
 
 ...snipped...
 
@@ -52,32 +60,32 @@ the framework’s best practices.
 ...snipped...
 
 Keep in mind that framework best practices on how to structure your app
-comes first.
+comes first._
 
     TIBET's directory structure is defined by each unique `dna` template.
     The structure of the 'zero' template is what is found here.
 
 ### README
 
-All examples should include a README describing the framework, the
+_All examples should include a README describing the framework, the
 general implementation and the build process if required. There is an
-example readme included in the template.
+example readme included in the template._
 
 
 ### Dependency Management
 
-Unless it conflicts with the project's best practices, your example
+_Unless it conflicts with the project's best practices, your example
 should use bower for package management...
 
- ...snipped...
+ ...snipped..._
 
     TIBET provides package management via the [TIBET Loader](The-TIBET-Loader).
 
 ### Code
 
-Please try to keep the HTML as close to the template as possible...
+_Please try to keep the HTML as close to the template as possible...
 
-...snipped...
+...snipped..._
 
 
     TIBET's value proposition centers around using semantic markup tied to
@@ -143,7 +151,7 @@ Please try to keep the HTML as close to the template as possible...
 
 ### No todos
 
-When there are no todos, `#main` and `#footer` should be hidden.
+_When there are no todos, `#main` and `#footer` should be hidden._
 
     <!-- Two elements sharing bind to control relevancy -->
 
@@ -159,10 +167,10 @@ When there are no todos, `#main` and `#footer` should be hidden.
 
 ### New todo
 
-New todos are entered in the input at the top of the app. Pressing Enter
+_New todos are entered in the input at the top of the app. Pressing Enter
 creates the todo, appends it to the todo list and clears the input. Make
 sure to `.trim()` the input and then check that it's not empty before
-creating a new todo.
+creating a new todo._
 
     <!-- proposed ui:trim to trim input via regex on blur/enter -->
     <input id="new-todo" placeholder="What needs to be done?" autofocus
@@ -198,11 +206,11 @@ creating a new todo.
 
 ### Mark all as complete
 
-This checkbox toggles all the todos to the same state as itself. Make
+_This checkbox toggles all the todos to the same state as itself. Make
 sure to clear the checked state after the the "Clear completed" button
 is clicked. The "Mark all as complete" checkbox should also be updated
 when single todo items are checked/unchecked. Eg. When all the todos are
-checked it should also get checked.
+checked it should also get checked._
 
     <input id="toggle-all" type="checkbox" />
 
@@ -212,7 +220,7 @@ checked it should also get checked.
 
 ### Item
 
-A todo item has three possible interactions:
+_A todo item has three possible interactions:
 
 1. Clicking the checkbox marks the todo as complete by updating it's
    `completed` value and toggling the class `completed` on it's parent
@@ -221,54 +229,53 @@ A todo item has three possible interactions:
 2. Double-clicking the `<label>` activates editing mode, by toggling the
    `.editing` class on it's `<li>`
 
-3. Hovering over the todo shows the remove button (`.destroy`)
-
+3. Hovering over the todo shows the remove button (`.destroy`)_
 
 
 
 ### Editing
 
-When editing mode is activated it will hide the other controls and bring
+_When editing mode is activated it will hide the other controls and bring
 forward an input that contains the todo title, which should be focused
 (`.focus()`). The edit should be saved on both blur and enter, and the
 `editing` class should be removed. Make sure to `.trim()` the input and
 then check that it's not empty. If it's empty the todo should instead be
 destroyed. If escape is pressed during the edit, the edit state should
-be left and any changes be discarded.
+be left and any changes be discarded._
 
 
 
 ### Counter
 
-Displays the number of active todos in a pluralized form. Make sure the
+_Displays the number of active todos in a pluralized form. Make sure the
 number is wrapped by a `<strong>` tag. Also make sure to pluralize the
 `item` word correctly: `0 items`, `1 item`, `2 items`. Example: **2**
-items left
+items left_
 
 
 
 
 ### Clear completed button
 
-Displays the number of completed todos, and when clicked, removes them.
-Should be hidden when there are no completed todos.
+_Displays the number of completed todos, and when clicked, removes them.
+Should be hidden when there are no completed todos._
 
 
 
 ### Persistence
 
-Your app should dynamically persist the todos to localStorage. If the
+_Your app should dynamically persist the todos to localStorage. If the
 framework has capabilities for persisting data (i.e. Backbone.sync), use
 that, otherwise vanilla localStorage. If possible, use the keys `id`,
 `title`, `completed` for each item. Make sure to use this format for the
 localStorage name: `todos-[framework]`. Editing mode should not be
-persisted.
+persisted._
 
 
 
 ### Routing
 
-Routing is required for all frameworks. Use the built-in capabilities if
+_Routing is required for all frameworks. Use the built-in capabilities if
 supported, otherwise use the  [Flatiron
 Director](https://github.com/flatiron/director) routing library located
 in the `/assets` folder. The following routes should be implemented:
@@ -278,6 +285,8 @@ model level and the `selected` class on the filter links should be
 toggled. When an item is updated while in a filtered state, it should be
 updated accordingly. E.g. if the filter is `Active` and the item is
 checked, it should be hidden. Make sure the active filter is persisted
-on reload.
+on reload._
+
+
 
 
