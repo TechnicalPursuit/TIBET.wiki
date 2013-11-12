@@ -13,14 +13,13 @@ In the sections below we'll take each heading from the original
 specification and describe how a TIBET solution would be implemented to
 meet the spirit and intent of that section.
 
-In the sections which follow note that we've italicized the original
-specification text segments and placed our response in a code block to
-help set off the TIBET portion of the spec from the original requirement
-statement(s). In places where we removed content we've added
-`...snipped...` text to point that out. Usually this was some aspect of
-the specification we felt was overspecified given the goal of comparing
-_different_ approaches. We consider the `Functionality` section
-inviolate and everything else to be largely meaningless boilerplate.
+For clarity we've italicized the original specification text segments
+and placed our response in standard text and/or code blocks to highlight
+the TIBET solution. In places where we removed content from the original
+specification we've added `...snipped...` text to point that out.
+Usually this was some aspect of the original which we felt was
+overspecified given the goal of comparing _different_ approaches. We
+consider the `Functionality` section inviolate, nothing more.
 
 Let's get started.
 
@@ -34,6 +33,7 @@ understand._
     Our goal is to recreate the functionality requirements of the
     specification. We feel a proper assessment of the differences between
     TIBET and other options implies that everything else is optional.
+    We've kept to best practices for TIBET in non-functionality areas.
 
 ## Template Application
 
@@ -101,10 +101,9 @@ Here's the TIBET version:
         <meta charset="utf-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <title>TIBET TodoMVC</title>
-        <!-- CSS is injected by TIBET upon use of todo:app -->
       </head>
       <body>
-        <!-- Here's the app, embeddable in any page at any granularity -->
+        <!-- Here's the app, CSS for this tag auto-inserts via TIBET -->
         <todo:app/>
       </body>
     </html>
@@ -117,36 +116,40 @@ Below is the top-level code which implements the application tag and
 associated elements. The specific functionality requirement
 additions to this baseline are covered in their individual sections.
 
-    // todo_app.js
+todo\_app.js
+
     Application.addSubtype('todo:app');
     
-    // todo_app.xml
+todo\_app.xml
+
     <section t:tag={{@@typename}}>
       <todo:header title="todos"/>
       <todo:content/>
       <todo:footer/>
     <section>
 
-    // todo_header.js
+todo\_header.js
+
     'html:header'.addSubtype('todo:header');
 
-    // todo_header.xml
+todo\_header.xml
+
     <header t:tag="{{@@typename}}"/>
       <h1>{{@title}}</h1>
       <input placeholder="What needs to be done?" autofocus
         on:change="CreateItem" />
     </header>
 
-    // todo_content.js
+todo\_content.js
 
 
-    // todo_content.xml
+todo\_content.xml
 
 
-    // todo_footer.js
+todo\_footer.js
     ...
 
-    // todo_footer.xml
+todo\_footer.xml
     ...
 
 
@@ -154,11 +157,10 @@ additions to this baseline are covered in their individual sections.
 
 _When there are no todos, `#main` and `#footer` should be hidden._
 
-    <!-- Two elements sharing bind to control relevancy -->
+    <!-- Two elements sharing a common bind to control relevancy -->
 
     <section id="main" bind:id="no-todos">
     <footer id="footer" bind:id="no-todos">
-
 
     <!-- NOTE get() extension here via '?' to convert value to boolean.
          This lets us avoid expressions like length == 0 everywhere.
@@ -173,10 +175,9 @@ creates the todo, appends it to the todo list and clears the input. Make
 sure to `.trim()` the input and then check that it's not empty before
 creating a new todo._
 
-    <!-- proposed ui:trim to trim input via regex on blur/enter -->
+    <!-- Use an input formatter to trim whitespace from user input. -->
     <input id="new-todo" placeholder="What needs to be done?" autofocus
-        on:change="CreateTodo" ui:trim="/ /g" />
-
+        on:change="CreateTodo" ui:format="/ /g" />
 
     // Create a smart todos list tag.
     'html:ul'.addSubtype('demo:todos');
@@ -213,7 +214,7 @@ is clicked. The "Mark all as complete" checkbox should also be updated
 when single todo items are checked/unchecked. Eg. When all the todos are
 checked it should also get checked._
 
-    <input id="toggle-all" type="checkbox" />
+_\<input id="toggle-all" type="checkbox" /\>_
 
 
 
