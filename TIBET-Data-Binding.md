@@ -688,9 +688,9 @@ You can address these specific cases using formatters.
 As the diagram shows, TIBET supports four distinct types of formatters:
 
 - Input
+- Error
 - Display
 - Storage
-- Error
 
 The first two formatters operate independently of any model binding. The latter
 two provide you with lightweight data adapter capabilities relative to a model.
@@ -699,8 +699,7 @@ two provide you with lightweight data adapter capabilities relative to a model.
 
 Input formatters transform user input into UI content. As a user enters data it
 is processed by any input formatter present and the result is placed in the UI.
-This process is entirely independent of whether the control is bound since no
-model is involved.
+This process is entirely independent of whether the control is bound to a model.
 
 If you visualize user-to-control data flow in UNIX pipe form you'd have:
 
@@ -710,8 +709,8 @@ Translating into the shell's contextual variables gives us this form:
 
     $INPUT | InputFormatter > $FOCUS
 
-In concrete terms this might translate into an input formatter which trims
-whitespace and converts to uppercase:
+In concrete terms an example might be an input formatter which trims
+whitespace and converts everything to uppercase:
 
     <input type="text" ui:format="trim().uppercase()" />
 
@@ -723,14 +722,33 @@ When a control does have a binding any input formatter logic is processed prior
 to any binding logic. From the point of view of the binding it appears as if the
 user actually entered what the input formatter outputs.
 
-Another important distinction is that input formatting does not trigger Change
-on the control from a bind perspective _unless `ui:incremental` is true_.
+A related point is that input formatting does not trigger Change on the control
+from a bind perspective _unless `ui:incremental` is true_.
 
     <input type="text" ui:format="trim().uppercase()" ui:incremental="true" />
 
 With incremental set to true as soon as the input formatter completes and a new
 field value is produced any associated binding is activated to update the model.
 If the formatter doesn't end up changing the UI value no update is triggered.
+
+### Error Formatters
+
+When something goes wrong in a formatter its nice to have a controllable way to
+manage those errors. Error formatters are essentially "stderr" for any formatter
+pipes you've configured for a control.
+
+    $INPUT | ErrorFormatter
+
+Note that error formatters, like input formatters, don't rely on $BIND\*
+variables since they are independent of binds. Essentially an error formatter is
+an optional TSH expression defining what to do in case of UI-related errors.
+
+    <input type="text" ui:error=".> #message-bar" />
+
+Here we're directing any error output to the element whose ID is 'message-bar'.
+Presumably that's a styled element on the page we're using for message display
+to the user. In the absense of an error formatter any error is handled by the
+responder chain per normal signaling and exception handling rules.
 
 ### Display Formatters
 
@@ -798,18 +816,6 @@ bind: prefixing and TIBET will default to a bind:io setting:
 
 In cases like this the model itself is presumably performing any display or
 storage formatting work rather than relying on formatters for adaptation.
-
-### Error Formatters
-
-When something goes wrong in a formatter, or with respect to user input, its
-nice to have a controllable way to manage error reporting. Error formatters are
-essentially "stderr" for any formatter pipes you've configured for a control.
-
-    $ERROR | ErrorFormatter > $STDERR
-
-Note that error formatters, like input formatters, don't rely on $BIND\*
-variables since they are independent of binds. If a binding does throw an error
-for some reason $ERROR and $STDERR will be used as with any form of error.
 
 ### Formatter Syntax
 
@@ -925,7 +931,7 @@ data types which includes numbers, dates, times, durations, etc).
 There are a number of interesting use cases found in common web forms. For
 example, email addresses are often entered twice, leading to a requirement that
 two fields share a value (even though they're not bound to the same model).
-Similar comparisons include:
+Common comparisons include:
 
 - equal-to: value of control 'a' is equal to value of control 'b'.
 - nequal-to: values in control 'a' and control 'b' are not the same.
@@ -939,17 +945,18 @@ usage. For example, file pickers often need constraints such as "pick an image
 (jpg, gif, png)" or "must be a pdf". The platform file selection controls have
 no means by which to enforce such constraints so they must be placed on the
 field tied to the picker. The 'pattern' attribute is one way to provide this.
-It's likely that shorthand for common patterns will need to be added over time.
+It's likely that shorthand for common patterns will need to be added over time
+to minimize the chance for errors in specifying patterns however.
 
 ### Calculate
 
 The calculate MIP provided XForms with a means by which model values could be
-computed. As you might infer, since binding expression are TSH expressions you
-can perform limited computation in binds:
+computed. As you might infer since binding expression are TSH expressions you
+can perform limited amounts computation in binds:
 
     <input type="text" id="tax-field" value="`subtotal * tax_rate`"/>
 
-TSH, at least the new/improved TSH, can process basic arithmetic and boolean
+TSH, at least the new/improved TSH 5.0, can process basic math and boolean
 operations along with parenthesis for specifying precedence:
 
 - addition (+)
@@ -977,15 +984,20 @@ since been deprecated in XForms 2.0 and is unsupported.
 
 ### Readonly
 
-Controls which are readonly often render in a way which communicates that they
-cannot be updated. This often takes the form of a grayed-out appearance, but it
-may also result in a completely different set of markup being rendered.
+Controls which are readonly often rely on CSS provided by the user-agent (aka
+Browser) which causes them to render in a way which communicates that they
+cannot be updated. This often takes the form of a grayed-out appearance.
 
 The readonly state itself is an existence attribute in HTML5 so we need to
 manage that particular propertly via external binds. When the native UI
 rendering is insufficient you may want to rely on TIBET's pclass:readonly
 attribute instead. This latter attribute provides you with a way to tell a TIBET
-control that it's readonly without invoking the native rendering engine.
+control that it's readonly without any built-in CSS implications.
+
+In more advanced forms controls may require a completely different collection
+of markup to be rendered when the control is read-only. This scenario can be
+managed through the use of custom tags which are aware of the readonly state and
+implement renderReadonly() coupled with state-specific CSS for the control.
 
 ### Required
 
@@ -995,9 +1007,10 @@ attribute instead.
 
 In advanced forms the logic behind whether a particular control's value is
 required can be extremely complex. To make matters worse, advanced forms are
-often 'advanced' because they work with respect to multiple controls. 
+often 'advanced' because they coordinate multiple controls in just such a
+fashion.
 
-Some examples are:
+Some examples of variations on required state are:
 
 - require a particular control to have a value
 - require all visible controls to have a value
@@ -1005,38 +1018,42 @@ Some examples are:
 - require at least one from a set of discrete controls (think 'checkboxes')
 - require either no fields, or all fields to have a value (table row)
 
-With multiple groups:
+With multiple groups of controls we may also see cases which:
 
-- require a selection from either group 'a' or group 'b'
-- require at least one selection from group 'a' and group 'b'
+- require a selection (or value) from group 'a' or group 'b'
+- require a selection (or value) from group 'a' and group 'b'
 
 More cases are clearly possible.
 
-The majority of these scenarios, thankfully, can be expressed as variations on
-the 'min-selected' and 'max-selected' constraints provided you can refer to
-other controls and/or models within those attributes and include calculations.
+Attributes leveraging the ui: namespace/prefix support most of the common cases
+you're likely to encounter. When those are insufficient you can delegate to a
+controller type instead.
 
 ### Relevant
 
 The HTML5 specification failed to bring across the 'relevant' attribute from
 XForms, which is a shame since it's such a common behavior in modern web UI.
-When a control isn't relevant it's typically hidden. When it's relevant it's
-shown. Alternatively, some UI designers choose to enable/disable controls when
-they're relevant/non-relevant. Either way, reflecting relevancy is central to a
-lot of modern UI design in the web.
+
+When a control isn't relevant a typical design choice is to hide that control.
+Alternatively, some UI designers choose to enable/disable controls when they're
+relevant/non-relevant. Either way, reflecting relevancy is central to a lot of
+modern UI design.
 
 Relevancy can be driven by virtually any combination of comparison, calculation,
 and field value. A common example is whether an SSN field is needed based on
 whether the user checks that they are a U.S. Citizen. Similar examples abound.
 
-The best approach from the UI layer is to leverage TIBET's pclass:relevant
+You can use binding expressions coupled with TIBET's pclass:relevant attribute
+to manage most of the simple cases. 
+
+For more complex cases the best approach is to leverage TIBET's pclass:relevant
 attribute and bind it to an underlying computation engine, preferably one which
 includes state-machine awareness to keep your form logic modularized and
 reusable.
 
 ### Enabled/Disabled
 
-Not strictly a MIP, a control's enabled/disabled state is typically tied to
+Not strictly a MIP, a control's enabled/disabled state is typically related to
 whether the control is a) relevant, b) readonly. There are a wide variety of use
 cases here. Just be aware that TIBET treats enabled/disabled as a unique state,
 not as something immediately implied by relevancy, readonly, or a combination of
@@ -1049,16 +1066,17 @@ be considered 'invalid'. This state can also occur if data feeding a calculate
 or similar expression raises an exception. 
 
 As with the other HTML5 existence attributes you can choose to use TIBET's
-pclass:invalid attribute rather than the build-in attribute so you retain
-control over how rendering proceeds.
+pclass:invalid attribute rather than the built-in attribute so you retain a bit
+more control over how you handle invalid control values.
+
 
 # Binding Expressions Revisited
 
-Binding expressions are actually TIBET Shell expressions. When you specify
-urn::currentEmployee#lname that expression is evaluated by the shell and the
-result is returned. That means you can expand your binding expressions to
-include pipes and other TSH-isms. The one exception is raw JavaScript is
-not allowed for security reasons. (You can't use the \<tsh:cmd\> tag.)
+As stated earlier, binding expressions are TIBET Shell expressions. When you
+specify urn::currentEmployee#lname that expression is evaluated by the shell and
+the result is returned. That means you can expand your binding expressions to
+include pipes and other TSH-isms. The one exception is raw JavaScript is not
+allowed for security reasons. (You can't use the \<tsh:cmd\> tag.)
 
 When using more complex TSH syntax in your binding expressions you typically
 have to specify separate expressions for the bind:in and bind:out aspects. A
@@ -1096,6 +1114,12 @@ In this example we've leveraged a bind:info element to externalize the binding
 metadata. We then reference that binding specification from our input field via
 the bind:id attribute. This approach lets you share common binding data across
 fields.
+
+As shown earlier, you can also embed bind:\* attributes within a binding
+expression as in:
+
+    <input type="text" id="salary-field"
+      value="`bind:in=salary | SalaryDisplay; bind:out=$_ | SalaryStorage`"/>
 
 ### Binding Attributes
 

@@ -554,7 +554,7 @@ expression syntax coupled to an array of parameter names.
 Note that while this looks similar to a route it's not. The mapping
 here has nothing to do with which controller is invoked, that's
 determined by the responder computation (which for this example would
-focus on 'books' and 'authors' controllers. The patterns here are used
+focus on 'books' and 'authors' controllers). The patterns here are used
 purely to convert implicit argv parameters into named parameters.
 
 ##### Handler Specialization
@@ -625,17 +625,24 @@ efficiently access the data and return it in a properly rendered form.
 
 # Fallback Routes
 
-As with all other signal handling in TIBET, the Application and URI
-types are part of every responder chain. This means simple applications
-with a limited number of URLs can easily rely on Application or on an
-Application delegate.
+It's useful to keep in mind that the Application and URI types are part
+of every responder chain. This means simple applications with a limited
+number of URLs can easily rely on Application or a domain controller for
+their handlers.
 
-Further, since TIBET is always using a variation on "call best method"
-where we look for the best match and eventually fall back to a more
-generic match you can override onCreate, onRetrieve, onUpdate, onDelete
-in many cases.
+A second thing to remember is that TIBET is almost always using a
+variation of our "call best method" pattern searching from most-specific
+to least-specific for a good method. As a result you can often simply
+override a generic handler such as onCreate, onRetrieve, onUpdate, or
+onDelete to provide custom behavior without the need for special routes.
+
+Given that TIBET will a) use Application and URI in all cases, and b)
+TIBET will always ultimately route to a top-level generic handler, you
+can inject your own routing logic by overriding the proper top-level
+handlers if you must.
 
 If that's not good enough, or if you find you really want to alter how
-routing works, you can _carefully_ replace the policy functions built into
-TIBET with your own, effectively supplying your own routing algorithm.
+routing works, you can _carefully_ replace the policy functions associated
+with URLRequest with your own policies, effectively supplying your own
+routing algorithm logic.
 
