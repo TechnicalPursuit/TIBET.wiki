@@ -14,12 +14,13 @@ specification and describe how a TIBET solution would be implemented to
 meet the spirit and intent of that section.
 
 In the sections which follow note that we've italicized the original
-specification text segments and typically placed our "response" in a
-code block to help set off the TIBET portion of the spec from the
-original requirement statement(s). In places where we removed content
-we've added `...snipped...` text to point that out. Usually this was
-some aspect of the specification we felt was overspecified given the
-goal of comparing _different_ approaches.
+specification text segments and placed our response in a code block to
+help set off the TIBET portion of the spec from the original requirement
+statement(s). In places where we removed content we've added
+`...snipped...` text to point that out. Usually this was some aspect of
+the specification we felt was overspecified given the goal of comparing
+_different_ approaches. We consider the `Functionality` section
+inviolate and everything else to be largely meaningless boilerplate.
 
 Let's get started.
 
@@ -71,6 +72,7 @@ _All examples should include a README describing the framework, the
 general implementation and the build process if required. There is an
 example readme included in the template._
 
+    You're reading it :)
 
 ### Dependency Management
 
