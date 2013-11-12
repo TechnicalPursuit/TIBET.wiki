@@ -81,7 +81,12 @@ should use bower for package management._
 
  _...snipped..._
 
-    TIBET provides package management via the [TIBET Loader](The-TIBET-Loader).
+    TIBET provides package management via the TIBET Loader.
+
+# TODO: Add sample content for TIBETTodo manifest here.
+
+
+
 
 ### Code
 
@@ -157,16 +162,15 @@ todo\_footer.xml
 
 _When there are no todos, `#main` and `#footer` should be hidden._
 
-    <!-- Two elements sharing a common bind to control relevancy -->
-
     <section id="main" bind:id="no-todos">
     <footer id="footer" bind:id="no-todos">
 
-    <!-- NOTE get() extension here via '?' to convert value to boolean.
-         This lets us avoid expressions like length == 0 everywhere.
-     -->
+    <bind:info id="no-todos" in="`todos.size?` value="pclass:relevant" />
 
-    <bind:info id="no-todos" in="`todos.size?` target="pclass:relevant" />
+In the code above we share a bind:info element which accesses todos.size
+to determine if there are todos. The result of size? (true if non-zero)
+is placed on the #main and #footer elements in the pclass:relevant
+attribute. Default CSS for pclass:relevant will show/hide as needed.
 
 ### New todo
 
@@ -175,9 +179,14 @@ creates the todo, appends it to the todo list and clears the input. Make
 sure to `.trim()` the input and then check that it's not empty before
 creating a new todo._
 
-    <!-- Use an input formatter to trim whitespace from user input. -->
     <input id="new-todo" placeholder="What needs to be done?" autofocus
-        on:change="CreateTodo" ui:format="/ /g" />
+        on:change="CreateTodo" ui:format="$_.trim()" />
+
+Two additions to the input tag are made. The on:change attribute
+triggers a CreateTodo signal which supports the Enter operation. The
+ui:format attribute associates an input formatter with the field which
+trims the value of $\_ (TIBET's handle to the current input).
+
 
     // Create a smart todos list tag.
     'html:ul'.addSubtype('demo:todos');
