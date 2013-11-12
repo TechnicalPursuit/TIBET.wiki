@@ -50,16 +50,16 @@ unclear or could be improved, let us know._
 
 ### Directory Structure
 
-_Recommended file structure:
+_Recommended file structure:_
 
 ...snipped...
 
-Try to follow this structure as close a possible while still keeping to
-the framework’s best practices.
+_Try to follow this structure as close a possible while still keeping to
+the framework’s best practices._
 
 ...snipped...
 
-Keep in mind that framework best practices on how to structure your app
+_Keep in mind that framework best practices on how to structure your app
 comes first._
 
     TIBET's directory structure is defined by each unique `dna` template.
@@ -75,17 +75,17 @@ example readme included in the template._
 ### Dependency Management
 
 _Unless it conflicts with the project's best practices, your example
-should use bower for package management...
+should use bower for package management._
 
- ...snipped..._
+ ...snipped...
 
     TIBET provides package management via the [TIBET Loader](The-TIBET-Loader).
 
 ### Code
 
-_Please try to keep the HTML as close to the template as possible...
+_Please try to keep the HTML as close to the template as possible_
 
-...snipped..._
+...snipped...
 
 
     TIBET's value proposition centers around using semantic markup tied to
@@ -220,16 +220,16 @@ checked it should also get checked._
 
 ### Item
 
-_A todo item has three possible interactions:
+_A todo item has three possible interactions:_
 
-1. Clicking the checkbox marks the todo as complete by updating it's
+_1. Clicking the checkbox marks the todo as complete by updating it's
    `completed` value and toggling the class `completed` on it's parent
-`<li>`
+`<li>`_
 
-2. Double-clicking the `<label>` activates editing mode, by toggling the
-   `.editing` class on it's `<li>`
+_2. Double-clicking the `<label>` activates editing mode, by toggling the
+   `.editing` class on it's `<li>`_
 
-3. Hovering over the todo shows the remove button (`.destroy`)_
+_3. Hovering over the todo shows the remove button (`.destroy`)_
 
 
 
