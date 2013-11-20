@@ -1,5 +1,5 @@
 [TodoMVC](http://todomvc.com) is a web Todo application specification
-whose solutions can be used to compare JavaScript frameworks. Solutions
+whose solutions provide a way to compare JavaScript frameworks. Solutions
 for TodoMVC have been created in Backbone, Angular, and dozens of other
 competing JavaScript frameworks. This document represents a design
 blueprint for implementing TodoMVC in TIBET.
@@ -83,7 +83,7 @@ should use bower for package management._
 
     TIBET provides package management via the TIBET Loader.
 
-# TODO: Add sample content for TIBETTodo manifest here.
+# TODO: Add sample content for TIBET TodoMVC manifest here.
 
 
 
@@ -99,6 +99,74 @@ _...snipped..._
     template with what we believe is cleaner, more maintainable markup
     which embodies how a typical TIBET solution would be constructed.
 
+    That said, most of the original template file content can still be
+    found, it's just been refactored into separate component tags.
+
+For reference, here's the original, minus the HTML comments:
+
+    <!doctype html>
+    <html lang="en">
+      <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>Template • TodoMVC</title>
+        <link rel="stylesheet" href="bower_components/todomvc-common/base.css">
+        <link rel="stylesheet" href="css/app.css">
+      </head>
+      <body>
+        <section id="todoapp">
+          <header id="header">
+            <h1>todos</h1>
+            <input id="new-todo" placeholder="What needs to be done?" autofocus>
+          </header>
+          <section id="main">
+            <input id="toggle-all" type="checkbox">
+            <label for="toggle-all">Mark all as complete</label>
+            <ul id="todo-list">
+              <li class="completed">
+                <div class="view">
+                  <input class="toggle" type="checkbox" checked>
+                  <label>Create a TodoMVC template</label>
+                  <button class="destroy"></button>
+                </div>
+                <input class="edit" value="Create a TodoMVC template">
+              </li>
+              <li>
+                <div class="view">
+                  <input class="toggle" type="checkbox">
+                  <label>Rule the web</label>
+                  <button class="destroy"></button>
+                </div>
+                <input class="edit" value="Rule the web">
+              </li>
+            </ul>
+          </section>
+          <footer id="footer">
+            <span id="todo-count"><strong>1</strong> item left</span>
+            <ul id="filters">
+              <li>
+                <a class="selected" href="#/">All</a>
+              </li>
+              <li>
+                <a href="#/active">Active</a>
+              </li>
+              <li>
+                <a href="#/completed">Completed</a>
+              </li>
+            </ul>
+            <button id="clear-completed">Clear completed (1)</button>
+          </footer>
+        </section>
+        <footer id="info">
+          <p>Double-click to edit a todo</p>
+          <p>Created by <a href="http://todomvc.com">you</a></p>
+          <p>Part of <a href="http://todomvc.com">TodoMVC</a></p>
+        </footer>
+        <script src="bower_components/todomvc-common/base.js"></script>
+        <script src="js/app.js"></script>
+      </body>
+    </html>
+
 Here's the TIBET version:
 
     <html leng="en">
@@ -108,54 +176,387 @@ Here's the TIBET version:
         <title>TIBET TodoMVC</title>
       </head>
       <body>
-        <!-- Here's the app, CSS for this tag auto-inserts via TIBET -->
         <todo:app/>
+        <t:strings>{
+          "todo-app-author": "Team TIBET",
+          "todo-app-instructions": "Double-click to edit a todo,
+          "todo-app-url": "http://www.technicalpursuit.com",
+          "todo-clear-label": "Clear completed",
+          "todo-filter-active": "Active",
+          "todo-filter-all": "All",
+          "todo-filter-completed": "Completed",
+          "todo-input-title": "todos",
+          "todo-input-placeholder": "What needs to be done?",
+          "todo-match-label": "Mark all as complete"
+        }</t:strings>
       </body>
     </html>
+
+In TIBET an application like this should be built to be embeddable in a
+larger application context. As a result we factor the entire thing into
+a top-level tag, todo:app in this case. Within the implementation and
+templating for that tag you'll find the various parts which make up the
+application. Those are factored into their own sub-tags as appropriate.
 
 ## Functionality
 
 We consider this to be the "non-negotiable" part of the TodoMVC spec.
 
-Below is the top-level code which implements the application tag and
-associated elements. The specific functionality requirement
-additions to this baseline are covered in their individual sections.
+We start out with an overview of the baseline tags and their
+implementations. Once this foundation has been covered the individual
+sections discuss how their particular functional requirement is
+supported by the content here.
+
+One point we should make before going further is that we've purposely
+done a "heavy tag" treatment here even though in some sense that's not
+necessary for an application this small. Our rationale was simple. TIBET
+was designed for applications of much larger scale where a significant
+part of the value proposition is the creation of a large reusable
+library of tags. We could have done the entire application using nothing
+but markup and a single application controller, instead we used a set of
+custom tags to help demonstrate how a larger application might be built.
+
+# Markup
+
+The basic hierarchy of semantic tags is:
+
+    todo:app
+      todo:input
+      todo:match
+      todo:list
+        todo:item
+      todo:status
+          todo:count
+          todo:filters
+          todo:clear
+
+todo\_app.xml
+
+    <section t:tag={{@@typename}} bind:scope="`todos`">
+      <todo:input/>
+      <section>
+        <todo:match/>
+        <todo:list/>
+      <section>
+      <todo:status/>
+    <section>
+    <footer id="info">
+      <p>{{@@@instructions}}</p>
+      <p>Created by <a href="{{@@@url}}">{{@@@author}}</a></p>
+      <p>Part of <a href="http://todomvc.com">TodoMVC</a></p>
+    </footer>
+
+todo\_input.xml
+
+    <header t:tag="{{@@typename}}"/>
+      <h1>{{@@@title}}</h1>
+      <input placeholder="{{@@@placeholder}}" autofocus on:change="TodoInput" />
+    </header>
+
+todo\_match.xml
+
+    <div t:tag="{{@@typename}}">
+      <input id="{{@@oid}}-match" type="checkbox" on:activate="MatchTodoState">
+      <label for="{{@@oid}}-match">Mark all as complete</label>
+    </div>
+
+todo\_list.xml
+
+!!! TODO !!! Replace with an example of overriding render() ??
+
+    <ul t:tag="{{@@typename}}" bind:repeat="`model`">
+    </ul>
+
+todo\_item.xml
+
+    <li t:tag="{{@@typename}}">
+      <div>
+        <input type="checkbox">
+        <label>`title`</label>
+        <button></button>
+      </div>
+      <input value="`title`">
+    </li>
+
+todo\_status.xml
+
+    <footer t:tag="{{@@typename}}">
+      <todo:count/>
+      <todo:filters/>
+      <todo:clear/>
+    </footer>
+
+
+todo\_count.xml
+
+      <span t:tag="{{@@typename}}"><strong>`itemCount`</strong>`itemText`</span>
+
+
+todo\_filters.xml
+
+      <ul t:tag="{{@@typename}}">
+        <li>
+          <a class="selected" href="#/">{{@@@all}}</a>
+        </li>
+        <li>
+          <a href="#/active">{{@@@active}}</a>
+        </li>
+        <li>
+          <a href="#/completed">{{@@@completed}}</a>
+        </li>
+      </ul>
+
+
+todo\_clear.xml
+
+      <!-- Hidden if no completed items are left ↓ -->
+      <button>{{@@@label}} (`itemCount`)</button>
+
+
+# CSS
+
+todo\_item.css
+
+Note that since we've got the ability to specialize via the outer tag we
+can get rid of the rampant classitis and stick to elements and simple
+child or descendant selectors.
+
+    todo|item input {
+      /* formerly class=toggle */
+    }
+
+    todo|item button {
+      /* formerly class=destroy */
+    }
+
+    todo|item > div {
+      /* formerly class=view */
+    }
+
+    todo|item > input {
+      /* formerly class=edit */
+    }
+
+
+
+# JavaScript
+
+!!! TODO !!! Need to tie in to application startup sequence. That's
+where we create our todo:model, load it from any previous localStorage,
+etc. etc.
+
+todo_model.js
+
+    /**
+     * Create a new subtype specific to managing JSON-formatted content.
+     */
+    TP.JSONContent.addSubtype('todo:model');
 
 todo\_app.js
 
-    Application.addSubtype('todo:app');
-    
-todo\_app.xml
+    'html:section'.addSubtype('todo:app');
 
-    <section t:tag={{@@typename}}>
-      <todo:header title="todos"/>
-      <todo:content/>
-      <todo:footer/>
-    <section>
+    'todo:app'.addTypeMethod('activate', function() {
+    });
 
-todo\_header.js
+    /**
+     * Each todo:app tag manages a todos list which serves as the model for
+     * the embedded controls etc.
+     * @type {Array}
+     */
+    'todo:app'.addInstAttribute('todos');
 
-    'html:header'.addSubtype('todo:header');
+    /**
+     */
+    'todo:app'.addTypeConstant('localStorageId', 'todos-tibet');
 
-todo\_header.xml
+    /**
+     * Handle notification of a TodoInput signal. These are sent by the
+     * todo:input tag any time the content of the cell is altered.
+     * @param {TodoInput} signal The signal instance containing input
+     *  data.
+     */
+    'todo:app'.addHandler('onTodoInput', function(signal) {
 
-    <header t:tag="{{@@typename}}"/>
-      <h1>{{@title}}</h1>
-      <input placeholder="What needs to be done?" autofocus
-        on:change="CreateItem" />
-    </header>
+!!! TODO !!! Add functionality :)
 
-todo\_content.js
+    });
 
 
-todo\_content.xml
+!!! TODO !!! This needs to tie in to TML/TMX and manifest (localizing a
+string table).
+
+    Application.registerString('input-prompt', 'What needs to be done?');
+    Application.registerString('info-how', 'Double-click to edit a todo');
+
+!!! TODO !!! these tie in to @url, @author, etc. update as needed.
+
+    this.set('url', 'http://technicalpursuit.com');
+    this.set('author', 'Team TIBET');
+    this.set('title', 'todos');
 
 
-todo\_footer.js
-    ...
+todo\_input.js
 
-todo\_footer.xml
-    ...
+    'html:header'.addSubtype('todo:input');
+
+
+todo\_status.js
+
+    'html:footer'.addSubtype('todo:status');
+
+
+todo\_list.js
+
+    'html:ul'.addSubtype('todo:list');
+
+    /**
+     * Create a new todo list whose item data can be found in the model
+     * object provided.
+     * @param {todo:model} model An object conforming to the todo:model format.
+     */
+    'todo:list'.addTypeMethod('construct', function(model) {
+    });
+
+
+    /**
+     * The model whose data drives the item display for the list. This
+     * value is typically set in the constructor.
+     */
+    'todo:list'.addInstAttribute('model');
+
+
+    // ---
+    // CRUD Support
+    // ---
+
+    'todo:list'.addHandler('onCreateItem', function(s) {
+    });
+
+    'todo:list'.addHandler('onDeleteItem', function(s) {
+    });
+
+    'todo:list'.addHandler('onUpdateItem', function(s) {
+    });
+
+
+    // ---
+    // Completion
+    // ---
+
+    'todo:list'.addHandler('onMatchTodoState', function(s) {
+      this.setItemValues(signal.getOrigin().getValue());
+    });
+
+    'todo:list'.addInstMethod('setItemValues', function(flag) {
+    });
+
+    // ---
+    // Display
+    // ---
+
+    'todo:list'.addHandler('onFilterItems', function(s) {
+    });
+
+
+
+todo\_item.js
+
+    'html:li'.addSubtype('todo:item');
+
+
+    'todo:item'.addHandler('onComplete', function(s) {
+    });
+
+    'todo:item'.addHandler('onDelete', function(s) {
+    });
+
+    'todo:item'.addHandler('onEdit', function(s) {
+    });
+
+    'todo:item'.addHandler('onHover', function(s) {
+    });
+
+
+todo\_count.js
+
+
+    // Pluralize (0 items, 1 item, 2 items)
+
+
+todo\_filters.js
+
+
+Implement routes for:
+
+- \#/          all - default
+- \#/active    
+- \#/completed  
+
+Also support #!/ as a prefix
+
+
+## Summary
+
+
+### Regarding IDs
+
+TIBET makes most explicit ID assignment unnecessary. Whenever you use a
+custom tag inside a template TIBET will automatically those child
+components ids based on the container's ID.
+
+Assume the following markup:
+
+    <section t:tag="example:hello" id="XYZ">
+      <custom:tag/>
+    </section>
+
+TIBET will automatically assign custom:tag an ID of "XYZ-custom-tag". If
+the current template does not specify an ID (you shouldn't) and isn't
+inheriting an ID in this fashion TIBET will generate and OID and assign
+it.
+
+The use of automatic IDs helps to support TIBET's getComponent() API by
+making it possible to quickly generate an ID which can be used to find
+the component in question. For example, if we were in a piece of code
+for our example:hello tag above and invoked
+this.getComponent('custom:tag') TIBET can use
+getElementById(this.getOID() + '-custom-tag') to find it.
+
+### Regarding String Lookup
+
+TIBET will automatically look up strings using the current tag type when
+you use a prefix of @@@. For example '@@@who' when used within the
+template of a hypothetical example:hello tag would look for a localized
+string keyed by 'example-hello-who'. This approach allows you to extract
+the strings from essentially all of your tags and place them in a single
+string table (or a set of them) which can be managed more effectively.
+
+When a string cannot be found TIBET will simply use the key itself.
+Depending on the environment TIBET may also convert the key into a link
+to help you quickly add a definition to your current string table.
+
+A TIBET Shell command, :strings, can tell you which strings are needed
+for a particular tag (and all it's subtags) with respect to their
+templates. Strings accessed via JavaScript should be listed as part of
+the documentation for each tag.
+
+### LMU / LOC
+
+We've covered the entire application in quick summary form. To put it
+all into context here are some simple statistics for comparison:
+
+                  Markup        Markup-Embedded JS      External JavaScript
+
+    Angular
+
+    Backbone
+
+    TIBET
+
+
+With that out of the way let's look deeper at the individual functional
+requirements and how the TIBET solution addresses them.
 
 
 ### No todos
@@ -286,8 +687,8 @@ persisted._
 
 ### Routing
 
-_Routing is required for all frameworks. Use the built-in capabilities if
-supported, otherwise use the  [Flatiron
+_Routing is required for all frameworks. Use the built-in capabilities
+if supported, otherwise use the  [Flatiron
 Director](https://github.com/flatiron/director) routing library located
 in the `/assets` folder. The following routes should be implemented:
 `#/` (all - default), `#/active` and `#/completed` (`#!/` is also
