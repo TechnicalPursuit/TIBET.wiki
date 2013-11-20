@@ -230,7 +230,7 @@ The basic hierarchy of semantic tags is:
           todo:filters
           todo:clear
 
-todo\_app.xml
+### todo\_app.xml
 
     <section t:tag={{@@typename}} bind:scope="`todos`">
       <todo:input/>
@@ -246,28 +246,26 @@ todo\_app.xml
       <p>Part of <a href="http://todomvc.com">TodoMVC</a></p>
     </footer>
 
-todo\_input.xml
+### todo\_input.xml
 
     <header t:tag="{{@@typename}}"/>
       <h1>{{@@@title}}</h1>
       <input placeholder="{{@@@placeholder}}" autofocus on:change="TodoInput" />
     </header>
 
-todo\_match.xml
+### todo\_match.xml
 
     <div t:tag="{{@@typename}}">
       <input id="{{@@oid}}-match" type="checkbox" on:activate="MatchTodoState">
       <label for="{{@@oid}}-match">Mark all as complete</label>
     </div>
 
-todo\_list.xml
-
-!!! TODO !!! Replace with an example of overriding render() ??
+### todo\_list.xml
 
     <ul t:tag="{{@@typename}}" bind:repeat="`model`">
     </ul>
 
-todo\_item.xml
+### todo\_item.xml
 
     <li t:tag="{{@@typename}}">
       <div>
@@ -278,7 +276,7 @@ todo\_item.xml
       <input value="`title`">
     </li>
 
-todo\_status.xml
+### todo\_status.xml
 
     <footer t:tag="{{@@typename}}">
       <todo:count/>
@@ -287,12 +285,11 @@ todo\_status.xml
     </footer>
 
 
-todo\_count.xml
+### todo\_count.xml
 
       <span t:tag="{{@@typename}}"><strong>`itemCount`</strong>`itemText`</span>
 
-
-todo\_filters.xml
+### todo\_filters.xml
 
       <ul t:tag="{{@@typename}}">
         <li>
@@ -306,16 +303,73 @@ todo\_filters.xml
         </li>
       </ul>
 
+### todo\_clear.xml
 
-todo\_clear.xml
+      <button t:tag="{{@@typename}}">{{@@@label}} (`itemCount`)</button>
 
-      <!-- Hidden if no completed items are left ↓ -->
-      <button>{{@@@label}} (`itemCount`)</button>
+### All Together Now...
 
+Here it is fully expanded but with the variables still in place:
+
+    <section t:tag={{@@typename}} bind:scope="`todos`">
+      <header t:tag="{{@@typename}}"/>
+        <h1>{{@@@title}}</h1>
+        <input placeholder="{{@@@placeholder}}" autofocus on:change="TodoInput" />
+      </header>
+      <section>
+        <div t:tag="{{@@typename}}">
+          <input id="{{@@oid}}-match" type="checkbox" on:activate="MatchTodoState">
+          <label for="{{@@oid}}-match">Mark all as complete</label>
+        </div>
+        <ul t:tag="{{@@typename}}" bind:repeat="`model`">
+          <li t:tag="{{@@typename}}">
+            <div>
+              <input type="checkbox">
+              <label>`title`</label>
+              <button></button>
+            </div>
+            <input value="`title`">
+          </li>
+        </ul>
+      <section>
+      <footer t:tag="{{@@typename}}">
+        <span t:tag="{{@@typename}}"><strong>`itemCount`</strong>`itemText`</span>
+        <ul t:tag="{{@@typename}}">
+          <li>
+            <a class="selected" href="#/">{{@@@all}}</a>
+          </li>
+          <li>
+            <a href="#/active">{{@@@active}}</a>
+          </li>
+          <li>
+            <a href="#/completed">{{@@@completed}}</a>
+          </li>
+        </ul>
+        <button t:tag="{{@@typename}}">{{@@@label}} (`itemCount`)</button>
+      </footer>
+    <section>
+    <footer id="info">
+      <p>{{@@@instructions}}</p>
+      <p>Created by <a href="{{@@@url}}">{{@@@author}}</a></p>
+      <p>Part of <a href="http://todomvc.com">TodoMVC</a></p>
+    </footer>
+
+With the markup in place let's take a look at the changes to the CSS.
 
 # CSS
 
-todo\_item.css
+
+
+
+### todo\_app.css
+
+### todo\_input.css
+
+### todo\_match.css
+
+### todo\_list.css
+
+### todo\_item.css
 
 Note that since we've got the ability to specialize via the outer tag we
 can get rid of the rampant classitis and stick to elements and simple
@@ -337,22 +391,34 @@ child or descendant selectors.
       /* formerly class=edit */
     }
 
+### todo\_status.css
+
+### todo\_count.css
+
+### todo\_filters.css
+
+### todo\_clear.css
+
+
 
 
 # JavaScript
 
-!!! TODO !!! Need to tie in to application startup sequence. That's
-where we create our todo:model, load it from any previous localStorage,
-etc. etc.
+### Application.js
 
-todo_model.js
+    // Tie our root tag into the Application responder chain.
+    Application.addDelegate('todo:app');
+
+
+### todo_model.js
 
     /**
      * Create a new subtype specific to managing JSON-formatted content.
      */
     TP.JSONContent.addSubtype('todo:model');
 
-todo\_app.js
+
+### todo\_app.js
 
     'html:section'.addSubtype('todo:app');
 
@@ -370,6 +436,18 @@ todo\_app.js
      */
     'todo:app'.addTypeConstant('localStorageId', 'todos-tibet');
 
+
+    /**
+     * TIBET signals AppStart when it launches so this is our entry
+     * point into the application startup sequence. Screw DOMContentLoaded.
+     */
+    'todo:app'.addHandler('onAppStart', function(signal) {
+
+this.createModel();
+
+    });
+
+
     /**
      * Handle notification of a TodoInput signal. These are sent by the
      * todo:input tag any time the content of the cell is altered.
@@ -383,30 +461,17 @@ todo\_app.js
     });
 
 
-!!! TODO !!! This needs to tie in to TML/TMX and manifest (localizing a
-string table).
-
-    Application.registerString('input-prompt', 'What needs to be done?');
-    Application.registerString('info-how', 'Double-click to edit a todo');
-
-!!! TODO !!! these tie in to @url, @author, etc. update as needed.
-
-    this.set('url', 'http://technicalpursuit.com');
-    this.set('author', 'Team TIBET');
-    this.set('title', 'todos');
-
-
-todo\_input.js
+### todo\_input.js
 
     'html:header'.addSubtype('todo:input');
 
 
-todo\_status.js
+### todo\_status.js
 
     'html:footer'.addSubtype('todo:status');
 
 
-todo\_list.js
+### todo\_list.js
 
     'html:ul'.addSubtype('todo:list');
 
@@ -460,7 +525,7 @@ todo\_list.js
 
 
 
-todo\_item.js
+### todo\_item.js
 
     'html:li'.addSubtype('todo:item');
 
@@ -478,13 +543,13 @@ todo\_item.js
     });
 
 
-todo\_count.js
+### todo\_count.js
 
 
     // Pluralize (0 items, 1 item, 2 items)
 
 
-todo\_filters.js
+### todo\_filters.js
 
 
 Implement routes for:
