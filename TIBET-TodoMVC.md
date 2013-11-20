@@ -167,9 +167,34 @@ For reference, here's the original, minus the HTML comments:
       </body>
     </html>
 
+We'll get to the TIBET version in just a moment...
+
+## Functionality
+
+We consider this to be the "non-negotiable" part of the TodoMVC spec.
+
+We start out with an overview of the baseline tags and their
+implementations. Once this foundation has been covered the individual
+sections discuss how their particular functional requirement is
+supported by the content here.
+
+One point we should make before going further is that we've purposely
+done a "heavy tag" treatment here even though in some sense that's not
+necessary for an application this small. Our rationale was simple. TIBET
+was designed for applications of much larger scale where a significant
+part of the value proposition is the creation of a large reusable
+library of tags. We could have done the entire application using nothing
+but markup and a single application controller, instead we used a set of
+custom tags to help demonstrate how a larger application might be built.
+
+# Markup
+
+### index.html
+
 Here's the TIBET version:
 
-    <html leng="en">
+    <!doctype html>
+    <html lang="en" xmlns="http://www.w3.org/1999/xhtml">
       <head>
         <meta charset="utf-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -192,33 +217,15 @@ Here's the TIBET version:
       </body>
     </html>
 
-In TIBET an application like this should be built to be embeddable in a
+In TIBET a utility like this should be built to be embeddable in a
 larger application context. As a result we factor the entire thing into
-a top-level tag, todo:app in this case. Within the implementation and
-templating for that tag you'll find the various parts which make up the
-application. Those are factored into their own sub-tags as appropriate.
+a top-level tag, todo:app in this case. The remaining content here is
+essentially an inline string table. This contains the key/value pairs
+for the various strings which are used in the application's tag set.
+These could alternatively be loaded via a src="" attribute to load a
+localized set of strings for the same keys.
 
-## Functionality
-
-We consider this to be the "non-negotiable" part of the TodoMVC spec.
-
-We start out with an overview of the baseline tags and their
-implementations. Once this foundation has been covered the individual
-sections discuss how their particular functional requirement is
-supported by the content here.
-
-One point we should make before going further is that we've purposely
-done a "heavy tag" treatment here even though in some sense that's not
-necessary for an application this small. Our rationale was simple. TIBET
-was designed for applications of much larger scale where a significant
-part of the value proposition is the creation of a large reusable
-library of tags. We could have done the entire application using nothing
-but markup and a single application controller, instead we used a set of
-custom tags to help demonstrate how a larger application might be built.
-
-# Markup
-
-The basic hierarchy of semantic tags is:
+The basic hierarchy of semantic tags which expand from todo:app is:
 
     todo:app
       todo:input
@@ -240,7 +247,7 @@ The basic hierarchy of semantic tags is:
       <section>
       <todo:status/>
     <section>
-    <footer id="info">
+    <footer>
       <p>{{@@@instructions}}</p>
       <p>Created by <a href="{{@@@url}}">{{@@@author}}</a></p>
       <p>Part of <a href="http://todomvc.com">TodoMVC</a></p>
@@ -348,7 +355,7 @@ Here it is fully expanded but with the variables still in place:
         <button t:tag="{{@@typename}}">{{@@@label}} (`itemCount`)</button>
       </footer>
     <section>
-    <footer id="info">
+    <footer>
       <p>{{@@@instructions}}</p>
       <p>Created by <a href="{{@@@url}}">{{@@@author}}</a></p>
       <p>Part of <a href="http://todomvc.com">TodoMVC</a></p>
@@ -358,51 +365,201 @@ With the markup in place let's take a look at the changes to the CSS.
 
 # CSS
 
+One of the issues with larger web applications is the tendency for
+everything to become qualified via CSS ids and class names. This often
+ends up a lot like the HTML "div-itis" problem. Before you know it
+you have CSS files with dozens of IDs and hundreds of classnames which
+are essentially lousy encodings of tag names and states. That's just
+plain wrong. Still, it's understandable when you don't have semantic
+markup. Which is where TIBET comes in.
 
+TIBET automatically associates CSS with your tags. When you use a tag in
+your markup TIBET will query the tag type for CSS information and then
+ensure that the proper CSS content is loaded for those tags. Also, TIBET
+makes use of CSS's standard support for namespace-qualified elements via
+the vertical bar symbol as in:
 
+    prefix|localname {
+    }
+
+Below we've provided a quick overview of the default CSS arrangement
+TIBET would expect given our custom tag development to this point. One
+thing you'll note is the almost complete lack of ID and class selectors.
+This dramatically increases the reusability of the CSS without tedious
+copy/paste and editing of IDs.
+
+For clarity we've left out the actual declarations and focused purely on
+the file and rule organization here.
 
 ### todo\_app.css
 
+Top-level `#todoapp` and `#main` rules go here.
+
+    /* general "background" styling */
+    todo|app {
+    }
+
+    /* common styles for placeholder formatting */
+    todo|app input::{{@browser}}-placeholder
+    }
+
+    /* formerly #main. The tag only has one child section element. */
+    todo|app > section {
+    }
+
+    /* formerly #info. The info footer lives inside our app tag. */
+    todo|app > footer {
+    }
+
 ### todo\_input.css
+
+Existing `#todoapp h1`, and `#header` rules go here.
+
+    /* formerly #header */
+    todo|input {
+    }
+
+    todo|input:before {
+    }
+
+    /* style the h1 */
+    todo|input h1 {
+    }
+
+    /* formerly #new-todo */
+    todo|input input {
+    }
 
 ### todo\_match.css
 
+Existing `#toggle-all` variants and `label[for="toggle-all"]` rules go here.
+
+    /* formerly #toggle-all */
+    todo|match input {
+    }
+
+    /* formerly label[for="toggle-all"] */
+    todo|match label {
+    }
+
 ### todo\_list.css
 
+Most `#todo-list` variants do not go here since they're actually styles
+for the items in the list, not the list itself. Variants of `#todo-list
+li` are more appropriately `todo|item` rules.
+
+    /* formerly #todo-list */
+    todo|list {
+    }
+
+If you did want to override the default style for a list item within our
+particular container type you could do it via:
+
+    todo|list todo|item {
+    }
+
+If you wanted to change it for a specific instance of list you could
+fall back to an ID or other qualifier as in:
+
+    todo|list#urgent-todos todo|item {
+    }
+
 ### todo\_item.css
+
+Most importantly we move all `#todo-list li` rules here and update them
+to be item-related.
+
+    /* formerly #todo-list li */
+    todo|item {
+    }
+
+    /* formerly #todo-list li:last-child */
+    todo|item:last-child {
+    }
+
+    ...
 
 Note that since we've got the ability to specialize via the outer tag we
 can get rid of the rampant classitis and stick to elements and simple
 child or descendant selectors.
 
+    /* formerly #todo-list li .toggle */ 
     todo|item input {
-      /* formerly class=toggle */
     }
 
-    todo|item button {
-      /* formerly class=destroy */
-    }
-
+    /* formerly #todo-list li .view */
     todo|item > div {
-      /* formerly class=view */
     }
 
+    /* formerly #todo-list li .edit */
     todo|item > input {
-      /* formerly class=edit */
     }
+
+    /* formerly #todo-list li .destroy */
+    todo|item button {
+    }
+
+We can certainly further quality the button or other sub-component
+elements in the previous examples but we don't really need to. The
+selectors provided here are sufficient for the current markup and travel
+with it automatically.
 
 ### todo\_status.css
 
+Rules for `#footer` go here.
+
+    /* formerly #footer */
+    todo|status {
+    }
+
 ### todo\_count.css
+
+Any `#todo-count` rules should go here.
+
+    todo|count {
+    }
 
 ### todo\_filters.css
 
+Anything formerly qualified via `#filters` would go here.
+
+    todo|filters {
+    }
+
+    todo|filters li {
+    }
+
+    ...
+
+Other than swapping a less-maintainable ID selector for an element
+selector the rules for #filters map over pretty directly since the final
+markup content of the tag matches the original markup pretty closely.
+
 ### todo\_clear.css
 
+Previous rules for `#clear-completed` go here.
 
+    /* formerly #clear-completed */
+    todo|clear {
+    }
 
+### All together...
+
+TIBET automatically merges CSS files for the tags you use into the page
+for you. In this particular case, since all these tags reside in the
+`todo` namespace, it's likely that a namespace-wide CSS file would exist
+(or could be built via concatenation and compression into LESS) which
+all tags in the todo namespace would defer to. This would allow TIBET to
+load the single CSS file for `todo:` as soon as it saw that namespace
+in a page.
 
 # JavaScript
+
+With our markup and CSS in place it's time to examine the JavaScript we
+need to write to support our application behaviors. It's important to
+keep in mind how TIBET handles [Signaling](TIBET-Signaling) and
+[Routing](TIBET-Routing) as you move forward.
+
 
 ### Application.js
 
