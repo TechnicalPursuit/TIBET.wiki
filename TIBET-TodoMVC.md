@@ -15,11 +15,13 @@ meet the spirit and intent of that section.
 
 For clarity we've italicized the original specification text segments
 and placed our response in standard text and/or code blocks to highlight
-the TIBET solution. In places where we removed content from the original
-specification we've added `...snipped...` text to point that out.
-Usually this was some aspect of the original which we felt was
-overspecified given the goal of comparing _different_ approaches. We
-consider the `Functionality` section inviolate, nothing more.
+the TIBET solution.
+
+In places we've removed content from the original specification and
+noted them as `...snipped...` to point that out. Usually this was some
+aspect of the original which we felt was overspecified given the goal of
+comparing different approaches. Anything which specified "how" we've
+essentially ignored in favor of "what".
 
 Let's get started.
 
@@ -82,11 +84,6 @@ should use bower for package management._
  _...snipped..._
 
     TIBET provides package management via the TIBET Loader.
-
-# TODO: Add sample content for TIBET TodoMVC manifest here.
-
-
-
 
 ### Code
 
@@ -169,7 +166,7 @@ For reference, here's the original, minus the HTML comments:
 
 We'll get to the TIBET version in just a moment...
 
-## Functionality
+## Functionality (Overview)
 
 We consider this to be the "non-negotiable" part of the TodoMVC spec.
 
@@ -183,15 +180,21 @@ done a "heavy tag" treatment here even though in some sense that's not
 necessary for an application this small. Our rationale was simple. TIBET
 was designed for applications of much larger scale where a significant
 part of the value proposition is the creation of a large reusable
-library of tags. We could have done the entire application using nothing
-but markup and a single application controller, instead we used a set of
-custom tags to help demonstrate how a larger application might be built.
+library of tags. We could have done the entire application using a
+standard HTML5 markup and a single application controller, instead we
+used a set of custom tags to help demonstrate how a larger application
+should be built to maximize reuse across your entire development team.
 
-# Markup
+### Markup
 
-### index.html
+##### index.html
 
-Here's the TIBET version:
+Here's the TIBET version of index.html. Note that there are effectively
+two tags, a todo:app tag which encapsulates the entire application and a
+t:strings tag which provides a localizable string table for the tag and
+its descendants. One final point is that TIBET is an _X_HTML5 platform.
+All TIBET template files must be well-formed XHTML. We've used the extension
+`.xml` below to reinforce that point.
 
     <!doctype html>
     <html lang="en" xmlns="http://www.w3.org/1999/xhtml">
@@ -201,8 +204,8 @@ Here's the TIBET version:
         <title>TIBET TodoMVC</title>
       </head>
       <body>
-        <todo:app/>
-        <t:strings>{
+        <todo:app t:strings="todo-strings"/>
+        <t:strings id="todo-strings">{
           "todo-app-author": "Team TIBET",
           "todo-app-instructions": "Double-click to edit a todo,
           "todo-app-url": "http://www.technicalpursuit.com",
@@ -212,40 +215,34 @@ Here's the TIBET version:
           "todo-filter-completed": "Completed",
           "todo-input-title": "todos",
           "todo-input-placeholder": "What needs to be done?",
-          "todo-match-label": "Mark all as complete"
+          "todo-toggle-label": "Mark all as complete"
         }</t:strings>
       </body>
     </html>
 
-In TIBET a utility like this should be built to be embeddable in a
-larger application context. As a result we factor the entire thing into
-a top-level tag, todo:app in this case. The remaining content here is
-essentially an inline string table. This contains the key/value pairs
-for the various strings which are used in the application's tag set.
-These could alternatively be loaded via a src="" attribute to load a
-localized set of strings for the same keys.
-
-The basic hierarchy of semantic tags which expand from todo:app is:
+The basic hierarchy of semantic tags which expand below todo:app is:
 
     todo:app
-      todo:input
-      todo:match
-      todo:list
-        todo:item
-      todo:status
-          todo:count
-          todo:filters
-          todo:clear
+      todo:input            // the input cell
+      todo:toggle           // the complete-all checkbox
+      todo:list             // the todo list itself
+        todo:item           // an individual todo list item.
+      todo:status           // the application 'status bar'
+          todo:count        // current todo list counter
+          todo:filters      // filter control (all, active, completed)
+          todo:clear        // the clear-completed control
 
-### todo\_app.xml
+Each of these tag templates is outlined in the sections below.
+
+##### todo\_app.xml
 
     <section t:tag={{@@typename}} bind:scope="`todos`">
       <todo:input/>
+      <section pclass:irrelevant="`size?`">
+        <todo:toggle checked="`isComplete?`"/>
+        <todo:list bind:in="`getTodos`"/>
       <section>
-        <todo:match/>
-        <todo:list/>
-      <section>
-      <todo:status/>
+      <todo:status pclass:irrelevant="`size?`"/>
     <section>
     <footer>
       <p>{{@@@instructions}}</p>
@@ -253,37 +250,36 @@ The basic hierarchy of semantic tags which expand from todo:app is:
       <p>Part of <a href="http://todomvc.com">TodoMVC</a></p>
     </footer>
 
-### todo\_input.xml
+##### todo\_input.xml
 
     <header t:tag="{{@@typename}}"/>
       <h1>{{@@@title}}</h1>
-      <input placeholder="{{@@@placeholder}}" autofocus on:change="TodoInput" />
+      <input placeholder="{{@@@placeholder}}" autofocus on:change="TodoInput"
+        ui:format="trim"/>
     </header>
 
-### todo\_match.xml
+##### todo\_toggle.xml
 
     <div t:tag="{{@@typename}}">
-      <input id="{{@@oid}}-match" type="checkbox" on:activate="MatchTodoState">
-      <label for="{{@@oid}}-match">Mark all as complete</label>
+      <input id="{{@@oid}}-toggle" type="checkbox" on:activate="ToggleAll">
+      <label for="{{@@oid}}-toggle">Mark all as complete</label>
     </div>
 
-### todo\_list.xml
+##### todo\_list.xml
 
-    <ul t:tag="{{@@typename}}" bind:repeat="`model`">
+    <ul t:tag="{{@@typename}}" bind:repeat>
     </ul>
 
-### todo\_item.xml
+##### todo\_item.xml
 
     <li t:tag="{{@@typename}}">
-      <div>
-        <input type="checkbox">
-        <label>`title`</label>
-        <button></button>
-      </div>
+      <input type="checkbox" on:activate="ToggleComplete"/>
+      <label>`title`</label>
       <input value="`title`">
+      <button></button>
     </li>
 
-### todo\_status.xml
+##### todo\_status.xml
 
     <footer t:tag="{{@@typename}}">
       <todo:count/>
@@ -291,44 +287,45 @@ The basic hierarchy of semantic tags which expand from todo:app is:
       <todo:clear/>
     </footer>
 
-
-### todo\_count.xml
+##### todo\_count.xml
 
       <span t:tag="{{@@typename}}"><strong>`itemCount`</strong>`itemText`</span>
 
-### todo\_filters.xml
+##### todo\_filters.xml
 
       <ul t:tag="{{@@typename}}">
-        <li>
+        <li title="All">
           <a class="selected" href="#/">{{@@@all}}</a>
         </li>
-        <li>
+        <li title="Active">
           <a href="#/active">{{@@@active}}</a>
         </li>
-        <li>
+        <li title="Completed">
           <a href="#/completed">{{@@@completed}}</a>
         </li>
       </ul>
 
-### todo\_clear.xml
+##### todo\_clear.xml
 
-      <button t:tag="{{@@typename}}">{{@@@label}} (`itemCount`)</button>
+      <button t:tag="{{@@typename}}">{{@@@label}} (`completedSize`)</button>
 
-### All Together Now...
+##### All Together...
 
-Here it is fully expanded but with the variables still in place:
+For comparision, if you fully expand the individual templates into a
+single top-level index.html style form you'd have:
 
     <section t:tag={{@@typename}} bind:scope="`todos`">
       <header t:tag="{{@@typename}}"/>
         <h1>{{@@@title}}</h1>
-        <input placeholder="{{@@@placeholder}}" autofocus on:change="TodoInput" />
+        <input placeholder="{{@@@placeholder}}" autofocus on:change="TodoInput"
+          ui:format="trim"/>
       </header>
       <section>
         <div t:tag="{{@@typename}}">
-          <input id="{{@@oid}}-match" type="checkbox" on:activate="MatchTodoState">
-          <label for="{{@@oid}}-match">Mark all as complete</label>
+          <input id="{{@@oid}}-toggle" type="checkbox" on:activate="ToggleAll">
+          <label for="{{@@oid}}-toggle">Mark all as complete</label>
         </div>
-        <ul t:tag="{{@@typename}}" bind:repeat="`model`">
+        <ul t:tag="{{@@typename}}" bind:repeat>
           <li t:tag="{{@@typename}}">
             <div>
               <input type="checkbox">
@@ -363,43 +360,63 @@ Here it is fully expanded but with the variables still in place:
 
 With the markup in place let's take a look at the changes to the CSS.
 
-# CSS
+### CSS
 
-One of the issues with larger web applications is the tendency for
+One of the big issues with larger web applications is the tendency for
 everything to become qualified via CSS ids and class names. This often
-ends up a lot like the HTML "div-itis" problem. Before you know it
-you have CSS files with dozens of IDs and hundreds of classnames which
-are essentially lousy encodings of tag names and states. That's just
-plain wrong. Still, it's understandable when you don't have semantic
-markup. Which is where TIBET comes in.
+ends up as "class-itis", a variation on the HTML "div-itis" problem.
 
-TIBET automatically associates CSS with your tags. When you use a tag in
-your markup TIBET will query the tag type for CSS information and then
-ensure that the proper CSS content is loaded for those tags. Also, TIBET
-makes use of CSS's standard support for namespace-qualified elements via
-the vertical bar symbol as in:
+It's unfortunatly all too common to have CSS files with dozens of IDs
+and hundreds of classnames which are essentially lousy encodings of tag
+names and states. That's just plain wrong and it's due largely to a lack
+of semantic markup.
+
+TIBET's approach provides the semantic markup you need to create CSS
+that doesn't rely on IDs and classes when it should be relying on tags.
+
+To make things easy, TIBET automatically loads your CSS with your tags.
+When you use a tag in your markup TIBET will query the tag type for any
+CSS metadata and then ensure that the proper CSS content is loaded for
+those tags.
+
+The proper way to refer to a custom tag, since TIBET uses XHTML (the XML
+form of HTML) is to use the following rule form:
 
     prefix|localname {
     }
 
-Below we've provided a quick overview of the default CSS arrangement
-TIBET would expect given our custom tag development to this point. One
-thing you'll note is the almost complete lack of ID and class selectors.
-This dramatically increases the reusability of the CSS without tedious
-copy/paste and editing of IDs.
+This is standard CSS for associating a rule with an XML element. The
+prefix must be defined in an @namespace rule, but TIBET handles much of
+that for you provided that you're using the canonical prefixes for each
+namespace URL.
 
-For clarity we've left out the actual declarations and focused purely on
-the file and rule organization here.
+In the sections below we've left out the individual declarations except
+where they vary from those found in base.css. The focus here is on how
+TIBET would reorganize the base.css rules to improve clarity and
+long-term maintainability.
 
-### todo\_app.css
+##### CSS Reset
 
-Top-level `#todoapp` and `#main` rules go here.
+Before we look at the individual tags we should point out that TIBET
+automatically includes a common CSS reset file which sets a baseline for
+common elements like html, body, lists, etc. to ensure that the style
+sheets set by different user agents don't create an inconsistent
+foundation.
 
-    /* general "background" styling */
+##### todo\_app.css
+
+Top-level `#todoapp`, `#main`, and `#info` rules go here, but they get
+converted from their current ID-driven model to tag-driven versions. The
+`#todoapp h1` rule in the default template is poorly organized since the
+h1 element is more relevant to the header section than the overall app.
+It should have been `#header h1`, but either way it migrates to the
+todo|input tag's CSS file in the TIBET version.
+
+    /* formerly #todoapp */
     todo|app {
     }
 
-    /* common styles for placeholder formatting */
+    /* formerly #todoapp input::... */
     todo|app input::{{@browser}}-placeholder
     }
 
@@ -411,18 +428,31 @@ Top-level `#todoapp` and `#main` rules go here.
     todo|app > footer {
     }
 
-### todo\_input.css
+    /* formerly #info a */
+    todo|app > footer a {
+    }
 
-Existing `#todoapp h1`, and `#header` rules go here.
+One rule we add here is a relevancy-driven rule. With this rule we're
+saying that any descendant element of the todo:app tag which is flagged
+irrelevant will, by default, be set to diplay:none. The attribute itself
+is managed by the types.
+
+    todo|app *[pclass:irrelevant] {
+      display: none;
+    }
+
+##### todo\_input.css
+
+Existing `#todoapp h1`, and `#header` rules migrate to the todo:input
+tag.
 
     /* formerly #header */
     todo|input {
     }
 
-    todo|input:before {
-    }
+    ...snipped...
 
-    /* style the h1 */
+    /* formerly #todoapp h1 */
     todo|input h1 {
     }
 
@@ -430,30 +460,31 @@ Existing `#todoapp h1`, and `#header` rules go here.
     todo|input input {
     }
 
-### todo\_match.css
+##### todo\_toggle.css
 
-Existing `#toggle-all` variants and `label[for="toggle-all"]` rules go here.
+Existing `#toggle-all` variants and `label[for="toggle-all"]` rules go here. The original toggle-all element was the pure input cell. In our case we've created a DIV wrapper which holds the input and label elements so the rules reflect that change via child selectors.
 
     /* formerly #toggle-all */
-    todo|match input {
+    todo|toggle > input {
     }
 
     /* formerly label[for="toggle-all"] */
-    todo|match label {
+    todo|toggle > label {
     }
 
-### todo\_list.css
+##### todo\_list.css
 
-Most `#todo-list` variants do not go here since they're actually styles
+All `#todo-list li` variants go elsewhere since they're actually styles
 for the items in the list, not the list itself. Variants of `#todo-list
-li` are more appropriately `todo|item` rules.
+li` are more appropriately `todo|item` rules. What's left is a single
+rule.
 
     /* formerly #todo-list */
     todo|list {
     }
 
-If you did want to override the default style for a list item within our
-particular container type you could do it via:
+If you did want to override the default style for a list item within
+this particular container type you could do it via:
 
     todo|list todo|item {
     }
@@ -464,10 +495,18 @@ fall back to an ID or other qualifier as in:
     todo|list#urgent-todos todo|item {
     }
 
-### todo\_item.css
+##### todo\_item.css
 
-Most importantly we move all `#todo-list li` rules here and update them
-to be item-related.
+The bulk of the template CSS rules are `#todo-list li` rules which
+we organize as todo|item rules. We don't list them all here but assume
+they all migrate to the item's CSS file.
+
+There are a couple of minor changes to the default template structure
+here. First, the enclosing \<div class="view"\> element has been
+removed. Second, the label and input cell have been placed together. As
+a result the rules in the CSS have to be altered to not assume a div and
+the layout declarations must be updated to match the original display
+format.
 
     /* formerly #todo-list li */
     todo|item {
@@ -477,10 +516,10 @@ to be item-related.
     todo|item:last-child {
     }
 
-    ...
+    ...snipped...
 
 Note that since we've got the ability to specialize via the outer tag we
-can get rid of the rampant classitis and stick to elements and simple
+can get rid of the rampant classitis and stick to todo|item with simple
 child or descendant selectors.
 
     /* formerly #todo-list li .toggle */ 
@@ -499,43 +538,41 @@ child or descendant selectors.
     todo|item button {
     }
 
-We can certainly further quality the button or other sub-component
-elements in the previous examples but we don't really need to. The
-selectors provided here are sufficient for the current markup and travel
-with it automatically.
+We could further quality the button or other sub-component elements in
+the previous rules but we don't really need to. The selectors provided
+here are sufficient for the current markup and are easiest to maintain.
 
-### todo\_status.css
+##### todo\_status.css
 
-Rules for `#footer` go here.
+Rules for the former `#footer` go here. 
 
     /* formerly #footer */
     todo|status {
     }
 
-### todo\_count.css
+    ...snipped...
 
-Any `#todo-count` rules should go here.
+##### todo\_count.css
+
+Any `#todo-count` rules go here.
 
     todo|count {
     }
 
-### todo\_filters.css
+##### todo\_filters.css
 
-Anything formerly qualified via `#filters` would go here.
+Anything formerly qualified via `#filters` goes here. Other than swapping
+a less-maintainable ID selector for an element selector the rules for
+\#filters map over pretty directly since the markup of todo:filter
+matches the original markup.
 
+    /* formerly #filters */
     todo|filters {
     }
 
-    todo|filters li {
-    }
+    ...snipped...
 
-    ...
-
-Other than swapping a less-maintainable ID selector for an element
-selector the rules for #filters map over pretty directly since the final
-markup content of the tag matches the original markup pretty closely.
-
-### todo\_clear.css
+##### todo\_clear.css
 
 Previous rules for `#clear-completed` go here.
 
@@ -543,92 +580,319 @@ Previous rules for `#clear-completed` go here.
     todo|clear {
     }
 
-### All together...
+    todo|clear:hover {
+    }
+
+##### All together...
 
 TIBET automatically merges CSS files for the tags you use into the page
 for you. In this particular case, since all these tags reside in the
-`todo` namespace, it's likely that a namespace-wide CSS file would exist
-(or could be built via concatenation and compression into LESS) which
-all tags in the todo namespace would defer to. This would allow TIBET to
-load the single CSS file for `todo:` as soon as it saw that namespace
-in a page.
+`todo` namespace, a namespace-wide CSS file would exist in the form of
+@import rules referencing each element in the namespace. This file can
+be pre-processed into a single contatenated and compressed (into LESS)
+file which is loaded for the namespace if desired.
 
-# JavaScript
+    @namespace todo "http://www.technicalpursuit.com/2013/todomvc"
+
+    @import ("todo_app.css")
+    @import ("todo_input.css")
+    @import ("todo_toggle.css")
+    @import ("todo_list.css")
+    @import ("todo_item.css")
+    @import ("todo_status.css")
+    @import ("todo_count.css")
+    @import ("todo_filters.css")
+    @import ("todo_clear.css")
+
+
+### JavaScript
 
 With our markup and CSS in place it's time to examine the JavaScript we
-need to write to support our application behaviors. It's important to
-keep in mind how TIBET handles [Signaling](TIBET-Signaling) and
-[Routing](TIBET-Routing) as you move forward.
+need to write to support our application behaviors.
+
+The goal of TIBET's [Signaling](TIBET-Signaling),
+[Routing](TIBET-Routing), and [Data Binding](TIBET-Data-Binding)
+support is to minimize the need for JavaScript, particularly any kind of
+repetitive boilerplate.
 
 
-### Application.js
+##### main.js
 
-    // Tie our root tag into the Application responder chain.
+The main.js file is the bootstrap file for all TIBET applications. This
+is the logical place to put any startup code for your application.
+
+    /*
+     * Tie our root tag into the Application responder chain. Doing this
+     * allows us to keep all our "Todo-as-an-application" controller
+     * logic centralized in the todo:app tag.
+     */
     Application.addDelegate('todo:app');
 
 
-### todo_model.js
+##### todo\_model.js
+
+Since we have a specific data model which includes a number of
+behavioral rules the best approach is to create a Content subtype which
+lets us leverage built-in support for loading, storing, validating, and
+otherwise managing our model.
+
+The code here assumes our model is JSON-based and has the following
+general form:
+
+    {
+      "todos": [
+        {
+          "id": <number>,
+          "title": <string>,
+          "completed": <string.boolean>
+        }
+      ],
+      "filter": <string.constant>
+    }
+
+The todos array contains entries for each todo item. Keys are those
+provided by the specification: id, title, completed. The filter key is
+used to store the current filtering state of the model (per the spec).
+
+    // ---
+    // Type Definition
+    // ---
 
     /**
-     * Create a new subtype specific to managing JSON-formatted content.
+     * Create a type specific to managing todo:list/todo:item data. This
+     * gives us a way to add validation and notification logic in the
+     * right place, at the model.
      */
     TP.JSONContent.addSubtype('todo:model');
 
+    /**
+     * Provide type-specific filtering constants. These should be used
+     * by any callers who want to update the filter property.
+     */
+    'todo:model'.addTypeConstant('FILTER', {
+      ALL: 'all',
+      ACTIVE: 'active',
+      COMPLETE: 'complete'
+    });
 
-### todo\_app.js
+    // Tell this type it should default load() and save() calls to
+    // localStorage.
+    'todo:model'.setStorageDefault(TP.CONTENT.STORAGE.LOCAL);
 
-    'html:section'.addSubtype('todo:app');
+    /**
+     * Define the ID used when storing the content in local storage. The
+     *  built-in TP.Content save() and load() operations will look for this.
+     * @type {String}
+     */
+    'todo:model'.setTypeConstant('LOCAL_STORAGE_ID', 'todos-tibet');
 
-    'todo:app'.addTypeMethod('activate', function() {
+    // ---
+    // Instance Definition
+    // ---
+
+One thing of note here. In TIBET the get() call will automatically look
+for a full getter and call it if found. If you call this.get('todos')
+and there's a getTodos method it will be called. If not the value of the
+todos slot is accessed by calling upon this.$get('todos'). As a result
+when you want to access a slot without triggering a method wrapper you
+often call this.$get(). In fact, you _must_ use this.$get() in any
+getter itself or you'll trigger a recursion. 
+
+The reason for pointing all that out is that in many of the calls below
+we use this.$get('todos') because the getTodos call returns _filtered_
+results and many of the other methods need to work on the full list.
+
+    /**
+     * Clear all todos from the list which have been completed.
+     */
+    'todo:model'.addInstMethod('clearCompleted', function() {
+      this.$get('todos').compact(function(todo) {
+        return todo.get('completed'); 
+      });
     });
 
     /**
+     * Returns the count of completed items in the list.
+     * @return {Number}
+     */
+    'todo:model'.addInstMethod('getCompletedSize', function() {
+      return this.$get('todos').select(function(todo) {
+        return todo.get('completed');
+      }).getSize();
+    })
+
+    /**
+     * Returns the current filter value.
+     * @return {String}
+     */
+    'todo:model'.addInstMethod('getFilter', function() {
+      return this.get('filter')
+    }); 
+
+ 
+    /**
+     * Returns the size, aka length, of the current todo list.
+     * @return {Number}
+     */
+    'todo:model'.addInstMethod('getSize', function() {
+      return this.$get('todos').getSize();
+    })
+
+    /**
+     * Return true if all items in the list are complete.
+     * @return {Boolean}
+     */
+    'todo:model'.addInstMethod('isComplete', function() {
+      return this.getSize() === this.getCompletedSize(); 
+    });
+
+
+
+
+##### todo\_app.js
+
+Each custom tag we want to use needs a type to go with it. Typically
+when encapsulating pre-existing HTML as we're doing in this case you'd
+just subtype off of the original markup. This approach means that by
+default when the tag renders it will get the behavior found in that
+supertype. In particular, if we didn't alter the template or rendering
+for our todo:app tag we'd see it render as an html:section.
+
+    'html:section'.addSubtype('todo:app');
+
+    /**
+     * Define the default model type to use. This gives us a variation
+     * on dependency injection which allows us to alter model type use.
+     * @type {TP.Content}
+     */
+    'todo:app'.addTypeAttribute('modelType', 'todo:model');
+
+    // ---
+    // Instance Definition
+    // --- 
+
+    /**
      * Each todo:app tag manages a todos list which serves as the model for
-     * the embedded controls etc.
+     * the embedded controls etc. That list is stored as 'todos'.
      * @type {Array}
      */
     'todo:app'.addInstAttribute('todos');
 
     /**
+     * Do lazy model construction for each unique todo:app instance.
      */
-    'todo:app'.addTypeConstant('localStorageId', 'todos-tibet');
+    'todo:app'.addInstMethod('getTodos', function(signal) {
+  
+      // Use the low-level getter to access the attribute. We do
+      // this since we're currently in getTodos and calling
+      // this.get('todos') would trigger recursion.
+      var model = this.$get('todos');
+      
+      if (TP.notValid(model)) {
+        model = this.get('modelType').construct();
+        model.load();
+        this.set('todos', model);
+      }
 
-
-    /**
-     * TIBET signals AppStart when it launches so this is our entry
-     * point into the application startup sequence. Screw DOMContentLoaded.
-     */
-    'todo:app'.addHandler('onAppStart', function(signal) {
-
-this.createModel();
-
+      return model;
     });
 
+    // ---
+    // Event handlers
+    // --- 
 
     /**
-     * Handle notification of a TodoInput signal. These are sent by the
-     * todo:input tag any time the content of the cell is altered.
-     * @param {TodoInput} signal The signal instance containing input
-     *  data.
+     * Respond to notifications of activation of the todo:clear control.
      */
-    'todo:app'.addHandler('onTodoInput', function(signal) {
-
-!!! TODO !!! Add functionality :)
-
+    'todo:app'.addHandler('onClearCompleted', function(signal) {
+      this.getTodos().clearCompleted();
     });
 
+    /**
+     * Respond to notifications of activation of the todo:toggle
+     * control. Our goal is to set all items in the todo list to have
+     * a completed state matching the checked state of the checkbox.
+     */
+    'todo:app'.addHandler('onToggleAll', function(signal) {
+      var checkbox = signal.getOrigin();
+      this.getComponent('todo:list').setItemValues('completed',
+        checkbox.isChecked());
+    });
 
-### todo\_input.js
+    // ---
+    // Routes
+    // ---
+
+    'todo:app'.addHandler('onRetrieve', function(signal) {
+      this.getTodos().set('filter', 'todo:model'.FILTER.ALL);
+    });
+
+    'todo:app'.addHandler('onRetrieveActive', function(signal) {
+      this.getTodos().set('filter', 'todo:model'.FILTER.ACTIVE);
+    });
+
+    'todo:app'.addHandler('onRetrieveCompleted', function(signal) {
+      this.getTodos().set('filter', 'todo:model'.FILTER.COMPLETE);
+    });
+
+##### todo\_input.js
+
+The input tag contains the former #new-todo input cell. The container
+itself was an html:header so we subtype from that.
 
     'html:header'.addSubtype('todo:input');
 
+    /**
+     * Respond to notifications of new todo input.
+     * @param {TodoInput} signal The signal instance containing our
+     *     input cell and data.
+     */
+    'todo:input'.addHandler('onTodoInput', function(signal) {
 
-### todo\_status.js
+      var elem = signal.getOrigin();
+      var value = elem.getValue();
 
-    'html:footer'.addSubtype('todo:status');
+      // Verify field isn't empty. If our markup is working properly we
+      // shouldn't be notified of input when it's empty since we're
+      // using an input formatter with 'trim'. But if the markup were to
+      // change we'd still want to verify things here in the handler.
+      if (value === '') {
+        return;
+      }
+
+      // Trigger a signal with the value of the new todo. This should be
+      // picked up by a controller on the responder chain to update the
+      // model.
+      this.signal('CreateItem', value);
+
+      // Clear the input cell.
+      elem.clear();
+    });
 
 
-### todo\_list.js
+##### todo\_toggle.js
+
+The former `#toggle-all` checkbox is now part of the todo:toggle tag.
+The tag itself outputs a DIV element to encapsulate the input and label
+elements which made up the former toggle.
+
+    'html:div'.addSubtype('todo:toggle');
+
+    /**
+     * Observe any changes to overall list completion state. This
+     * lets us update when all items are completed.
+     */
+    'todo:toggle'.addHandler('onRefreshToggle', function(signal) {
+      var model = signal.getOrigin();
+      this.getElement().setChecked(!model.hasActiveTodos());
+    });
+
+One thing to point out is there's no "click handler" for this control.
+The checkbox markup includes on:activate="ToggleAll". The result is
+that our control will automatically trigger a semantic event without the
+need for a click handler.
+
+##### todo\_list.js
 
     'html:ul'.addSubtype('todo:list');
 
@@ -652,13 +916,13 @@ this.createModel();
     // CRUD Support
     // ---
 
-    'todo:list'.addHandler('onCreateItem', function(s) {
+    'todo:list'.addHandler('onCreateItem', function(signal) {
     });
 
-    'todo:list'.addHandler('onDeleteItem', function(s) {
+    'todo:list'.addHandler('onDeleteItem', function(signal) {
     });
 
-    'todo:list'.addHandler('onUpdateItem', function(s) {
+    'todo:list'.addHandler('onUpdateItem', function(signal) {
     });
 
 
@@ -666,59 +930,146 @@ this.createModel();
     // Completion
     // ---
 
-    'todo:list'.addHandler('onMatchTodoState', function(s) {
-      this.setItemValues(signal.getOrigin().getValue());
-    });
-
-    'todo:list'.addInstMethod('setItemValues', function(flag) {
+    /**
+     * Update the value for a particular slot (attribute/property) on
+     * all items in the list.
+     */
+    'todo:list'.addInstMethod('setItemValues', function(slot, value) {
+      var items = this.getComponents('todo:item');
+      items.map(function(item) {
+        item.set(slot, value);
+      });
     });
 
     // ---
     // Display
     // ---
 
-    'todo:list'.addHandler('onFilterItems', function(s) {
+    'todo:list'.addHandler('onFilterItems', function(signal) {
+
+// Iterate over items in the list and update their relevant status so
+our CSS can show/hide them.
+
     });
 
 
 
-### todo\_item.js
+##### todo\_item.js
 
     'html:li'.addSubtype('todo:item');
 
+    'todo:item'.addHandler('onChangeOfEditCell', function(signal) {
 
-    'todo:item'.addHandler('onComplete', function(s) {
+// Changes in state from the editing cell trigger either a new title or
+// deletion of the item if the text is empty.
+
     });
 
-    'todo:item'.addHandler('onDelete', function(s) {
+    'todo:item'.addHandler('onComplete', function(signal) {
+
+// Respond to notifications from the complete checkbox subcomponent.
+
     });
 
-    'todo:item'.addHandler('onEdit', function(s) {
+    'todo:item'.addHandler('onDelete', function(signal) {
+
+// Respond to notifications from the delete button subcomponent.
+
     });
 
-    'todo:item'.addHandler('onHover', function(s) {
+    'todo:item'.addHandler('onEdit', function(signal) {
+
+// Display the editing input variant.
+
+// This should hide other controls and focus the input editing cell. 
+
     });
 
 
-### todo\_count.js
+    'todo:item'.addHandler('onHover', function(signal) {
+
+// Update the appropriate hover attribute to drive delete button
+// visibility (Template CSS may already do this...);
+
+    });
 
 
-    // Pluralize (0 items, 1 item, 2 items)
+##### todo\_status.js
+
+    'html:footer'.addSubtype('todo:status');
 
 
-### todo\_filters.js
+##### todo\_count.js
+
+    'html:span'.addSubtype('todo:count');
+
+    /**
+     * Pluralize (0 items, 1 item, 2 items)
+     * @param {Number} count The item count to determine the text for.
+     */
+    'todo:count'.addTypeMethod('pluralize', function(count) {
+
+        if (count === 1) {
+          return 'item';
+        } else {
+          return 'items';
+        }
+    });
+
+
+    'todo:count'.addHandler('onCompleteChange', function(signal) {
+     
+    });
+
+
+##### todo\_filters.js
 
 
 Implement routes for:
 
 - \#/          all - default
+
+
+
 - \#/active    
+
+
+
 - \#/completed  
+
+
 
 Also support #!/ as a prefix
 
 
-## Summary
+##### todo\_clear.js
+
+    'html:button'.addSubtype('todo:clear');
+
+    'todo:clear'.addHandler('onClearCompleted', function(signal) {
+    });
+
+
+    'todo:clear'.addHandler('onCompleteChange', function(signal) {
+        
+// If the number of completed items is 0 then we hide the control.
+
+// If the number of completed items is > 1 update the button text and
+// display the button.
+
+    });    
+
+
+### All Together...
+
+We've provided pretty heavily commented code to this point. Let's take a
+look at it in a bit more typical form:
+
+
+
+
+
+
 
 
 ### Regarding IDs
@@ -781,19 +1132,22 @@ With that out of the way let's look deeper at the individual functional
 requirements and how the TIBET solution addresses them.
 
 
+# Functionality (Item-By-Item)
+
 ### No todos
 
 _When there are no todos, `#main` and `#footer` should be hidden._
 
-    <section id="main" bind:id="no-todos">
-    <footer id="footer" bind:id="no-todos">
+The following CSS rule, coupled with logic in the various tag types,
+ensures any element flagged as irrelevant will not be shown.
 
-    <bind:info id="no-todos" in="`todos.size?` value="pclass:relevant" />
+    todo|app *[pclass:irrelevant] {
+    }
 
-In the code above we share a bind:info element which accesses todos.size
-to determine if there are todos. The result of size? (true if non-zero)
-is placed on the #main and #footer elements in the pclass:relevant
-attribute. Default CSS for pclass:relevant will show/hide as needed.
+Setting the attribute value can be done via data binding or as the
+result of logic in one or more change notification handlers.
+
+!!! TODO !!! note which approach was finally used.
 
 ### New todo
 
@@ -802,41 +1156,9 @@ creates the todo, appends it to the todo list and clears the input. Make
 sure to `.trim()` the input and then check that it's not empty before
 creating a new todo._
 
-    <input id="new-todo" placeholder="What needs to be done?" autofocus
-        on:change="CreateTodo" ui:format="$_.trim()" />
-
-Two additions to the input tag are made. The on:change attribute
-triggers a CreateTodo signal which supports the Enter operation. The
-ui:format attribute associates an input formatter with the field which
-trims the value of $\_ (TIBET's handle to the current input).
 
 
-    // Create a smart todos list tag.
-    'html:ul'.addSubtype('demo:todos');
-    'demo:todos'.addTypeMethod('onCreateTodo', function(s) {
-    });
 
-    // Create a smart todo item tag.
-    'html:li'.addSubtype('demo:todo');
-    'demo:todo'.addMethod('render', function(n) {
-        // li, div, input, label, button....
-    });
-
-    // This lets default $SCOPE find 'todos' without extra bind:scope.
-    Application.addTypeAttribute('todos', []);
-
-    // Be ready for input of new todo items.
-    Application.addHandler('onCreateTodo', function(s) {
-
-        // clear the input field. the signal's origin should be the
-        // input field, wrapped for easy messaging.
-        s.getOrigin().clear();
-
-        // create a new todo item from the signal value (title). This 
-        // should cause a change notification which triggers the list to
-        // update with the new item.
-        this.get('todos').add('demo:todo'.construct(s.getValue()));
-    });
 
 ### Mark all as complete
 
