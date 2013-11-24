@@ -1615,7 +1615,12 @@ reusable todo:model type.
 The bulk of the remaining logic is in two places, the todo:app tag and
 the todo:item tag. This makes sense since the items are what we're
 really interacting with and the todo:app tag is the controller which
-bridges between our loosely-coupled components and our model.
+bridges between our loosely-coupled components and our model. Most
+importantly in our minds is that each chunk of functionality is bound
+tightly to the tags it operates on via the tag type system. None of
+these components have direct connections to each other, all can be
+swapped out, upgraded, removed, etc. without impacting the overall
+application or the code in the other components.
 
 # Functionality (Item-By-Item)
 
