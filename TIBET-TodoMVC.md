@@ -32,10 +32,10 @@ _We have created this short spec to help you create awesome and
 consistent todo apps. Make sure to not only read it, but also
 understand._
 
-    Our goal is to recreate the functionality requirements of the
-    specification. We feel a proper assessment of the differences between
-    TIBET and other options implies that everything else is optional.
-    We've kept to best practices for TIBET in non-functionality areas.
+Our goal is to recreate the functionality requirements of the
+specification. We feel a proper assessment of the differences between
+TIBET and other options implies that everything else is optional.
+We've kept to best practices for TIBET in non-functionality areas.
 
 ## Template Application
 
@@ -45,9 +45,9 @@ apps to see how they're built and how they behave. Check out the
 Backbone app if you need a reference implementation. If something is
 unclear or could be improved, let us know._
 
-    TIBET defines its own templates in a `dna` directory. For this example
-    we've chose to implement a zero-server version of TodoMVC based on the
-    'zero' dna template.
+TIBET defines its own templates in a `dna` directory. For this example
+we've chose to implement a zero-server version of TodoMVC based on the
+'zero' dna template.
 
 ## Structure
 
@@ -65,8 +65,8 @@ _...snipped..._
 _Keep in mind that framework best practices on how to structure your app
 comes first._
 
-    TIBET's directory structure is defined by each unique `dna` template.
-    The structure of the 'zero' template is what is found here.
+TIBET's directory structure is defined by each unique `dna` template.
+The structure of the 'zero' template is what is found here.
 
 ### README
 
@@ -74,7 +74,7 @@ _All examples should include a README describing the framework, the
 general implementation and the build process if required. There is an
 example readme included in the template._
 
-    You're reading it :)
+You're reading it :)
 
 ### Dependency Management
 
@@ -83,7 +83,7 @@ should use bower for package management._
 
  _...snipped..._
 
-    TIBET provides package management via the TIBET Loader.
+TIBET provides package management via the TIBET Loader.
 
 ### Code
 
@@ -91,78 +91,80 @@ _Please try to keep the HTML as close to the template as possible._
 
 _...snipped..._
 
-    TIBET's value proposition centers around using semantic markup tied to
-    underlying types. As a result we've chosen to replace the default HTML
-    template with what we believe is cleaner, more maintainable markup
-    which embodies how a typical TIBET solution would be constructed.
+TIBET's value proposition centers around using semantic markup tied to
+underlying types. As a result we've chosen to replace the default HTML
+template with what we believe is cleaner, more maintainable markup
+which embodies how a typical TIBET solution would be constructed.
 
-    That said, most of the original template file content can still be
-    found, it's just been refactored into separate component tags.
+That said, most of the original template file content can still be
+found, it's just been refactored into separate component tags.
 
 For reference, here's the original, minus the HTML comments:
 
-    <!doctype html>
-    <html lang="en">
-      <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <title>Template • TodoMVC</title>
-        <link rel="stylesheet" href="bower_components/todomvc-common/base.css">
-        <link rel="stylesheet" href="css/app.css">
-      </head>
-      <body>
-        <section id="todoapp">
-          <header id="header">
-            <h1>todos</h1>
-            <input id="new-todo" placeholder="What needs to be done?" autofocus>
-          </header>
-          <section id="main">
-            <input id="toggle-all" type="checkbox">
-            <label for="toggle-all">Mark all as complete</label>
-            <ul id="todo-list">
-              <li class="completed">
-                <div class="view">
-                  <input class="toggle" type="checkbox" checked>
-                  <label>Create a TodoMVC template</label>
-                  <button class="destroy"></button>
-                </div>
-                <input class="edit" value="Create a TodoMVC template">
-              </li>
-              <li>
-                <div class="view">
-                  <input class="toggle" type="checkbox">
-                  <label>Rule the web</label>
-                  <button class="destroy"></button>
-                </div>
-                <input class="edit" value="Rule the web">
-              </li>
-            </ul>
-          </section>
-          <footer id="footer">
-            <span id="todo-count"><strong>1</strong> item left</span>
-            <ul id="filters">
-              <li>
-                <a class="selected" href="#/">All</a>
-              </li>
-              <li>
-                <a href="#/active">Active</a>
-              </li>
-              <li>
-                <a href="#/completed">Completed</a>
-              </li>
-            </ul>
-            <button id="clear-completed">Clear completed (1)</button>
-          </footer>
-        </section>
-        <footer id="info">
-          <p>Double-click to edit a todo</p>
-          <p>Created by <a href="http://todomvc.com">you</a></p>
-          <p>Part of <a href="http://todomvc.com">TodoMVC</a></p>
-        </footer>
-        <script src="bower_components/todomvc-common/base.js"></script>
-        <script src="js/app.js"></script>
-      </body>
-    </html>
+```
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Template • TodoMVC</title>
+    <link rel="stylesheet" href="bower_components/todomvc-common/base.css">
+    <link rel="stylesheet" href="css/app.css">
+  </head>
+  <body>
+    <section id="todoapp">
+      <header id="header">
+        <h1>todos</h1>
+        <input id="new-todo" placeholder="What needs to be done?" autofocus>
+      </header>
+      <section id="main">
+        <input id="toggle-all" type="checkbox">
+        <label for="toggle-all">Mark all as complete</label>
+        <ul id="todo-list">
+          <li class="completed">
+            <div class="view">
+              <input class="toggle" type="checkbox" checked>
+              <label>Create a TodoMVC template</label>
+              <button class="destroy"></button>
+            </div>
+            <input class="edit" value="Create a TodoMVC template">
+          </li>
+          <li>
+            <div class="view">
+              <input class="toggle" type="checkbox">
+              <label>Rule the web</label>
+              <button class="destroy"></button>
+            </div>
+            <input class="edit" value="Rule the web">
+          </li>
+        </ul>
+      </section>
+      <footer id="footer">
+        <span id="todo-count"><strong>1</strong> item left</span>
+        <ul id="filters">
+          <li>
+            <a class="selected" href="#/">All</a>
+          </li>
+          <li>
+            <a href="#/active">Active</a>
+          </li>
+          <li>
+            <a href="#/completed">Completed</a>
+          </li>
+        </ul>
+        <button id="clear-completed">Clear completed (1)</button>
+      </footer>
+    </section>
+    <footer id="info">
+      <p>Double-click to edit a todo</p>
+      <p>Created by <a href="http://todomvc.com">you</a></p>
+      <p>Part of <a href="http://todomvc.com">TodoMVC</a></p>
+    </footer>
+    <script src="bower_components/todomvc-common/base.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
+```
 
 We'll get to the TIBET version in just a moment...
 
