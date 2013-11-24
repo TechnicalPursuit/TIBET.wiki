@@ -73,7 +73,7 @@ in TIBET:
 
 #### Test runner
 
-The test runner in TIBET is the 'runUnitTests()' method inherited by all objects
+The test runner in TIBET is the 'runTests()' method inherited by all objects
 in the system.
 
 #### Test case
@@ -100,7 +100,7 @@ tests.
 
 ### Test execution
 
-To execute tests in TIBET, simply message the object with the '.runUnitTests()'
+To execute tests in TIBET, simply message the object with the '.runTests()'
 message. This includes objects that are methods (i.e. bound Function objects)
 that have had tests installed on them. Note that most of the time, you will not
 invoke this method directly, but will use the TIBET Shell 'tsh:test' command to
@@ -159,7 +159,7 @@ TP.MyCorp.Foo.describe(
 Then, let's run this test:
 
 ```
-TP.MyCorp.Foo.runUnitTests();
+TP.MyCorp.Foo.runTests();
 ```
 
 This test will fail, since there is no instance method named 'fluffy' on this
@@ -175,7 +175,7 @@ function () {
 and re-run our test:
 
 ```
-TP.MyCorp.Foo.runUnitTests();
+TP.MyCorp.Foo.runTests();
 ```
 
 This test will now succeed.
@@ -488,23 +488,38 @@ TP.MyCorp.Foo.describe(
         this.it(
             'should have a "fluffy" method',
             function () {
-                TP.assert.isMethod(testObj.getInstMethod('fluffy'));
+                this.assert.isMethod(testObj.getInstMethod('fluffy'));
             });
     });
 ```
 
 If, on the other hand, we want a test that will never be inherited by
-TP.MyCorp.Bar but that would run for TP.MyCorp.Foo we'd use 'itLocal':
+TP.MyCorp.Bar but that would run for TP.MyCorp.Foo we'd use 'local.describe' for
+test suites:
+
+```
+TP.MyCorp.Foo.local.describe(
+    'A test suite testing whether "fluffy" is a method'
+    function (testObj) {
+
+        this.it(
+            'should have a "fluffy" method',
+            function () {
+                this.assert.isMethod(testObj.getInstMethod('fluffy'));
+            });
+    });
+```
+or 'local.it' for individual test cases:
 
 ```
 TP.MyCorp.Foo.describe(
     'A test suite testing whether "fluffy" is a method'
     function (testObj) {
 
-        this.itLocal(
+        this.local.it(
             'should have a "fluffy" method',
             function () {
-                TP.assert.isMethod(testObj.getInstMethod('fluffy'));
+                this.assert.isMethod(testObj.getInstMethod('fluffy'));
             });
     });
 ```
@@ -533,9 +548,6 @@ contracts.
 
 #### Method tests
 
-To unit test the individual methods of types and instances we have to look to a
-slightly different syntax, the add*MethodTest group of methods.
-
 We mentioned earlier that Functions instances are first class objects in
 JavaScript. This means that a function, say TIBET's "getSize" method on Array,
 can have properties of its own. In terms of testing this means you can assign a
@@ -551,31 +563,34 @@ to getBar using:
 
 Method-level tests:
 
+Let's write a test that tests a hypothetical getFoo type method on
+TP.MyCorp.Foo.
+
 ```
-TP.MyCorp.Foo.getTypeMethod('getBar').describe(
-    'A test suite testing whether the owner of this method is a type'
+TP.MyCorp.Foo.getTypeMethod('getFoo').describe(
+    'Test that the "getFoo" type method's owner is TP.MyCorp.Foo',
     function (testObj) {
 
         this.it(
-            'should be that the owner is a TIBET type',
+            '...',
             function () {
-                TP.assert.isType(testObj[TP.OWNER]);
+                this.assert.isType(testObj[TP.OWNER]);
             });
     });
 ```
 
-To continue our example, to add a test to a hypothetical getSize instance method
+To continue our example, to add a test to a hypothetical getBar instance method
 on TP.MyCorp.Foo we'd use:
 
 ```
 TP.MyCorp.Foo.getInstMethod('getBar').describe(
-    'A test suite testing whether the owner of this method is a type'
+    'Test that the "getBar" instance method's owner is TP.MyCorp.Foo',
     function (testObj) {
 
         this.it(
-            'should be that the owner is a TIBET type',
+            '...',
             function () {
-                TP.assert.isType(testObj[TP.OWNER]);
+                this.assert.isType(testObj[TP.OWNER]);
             });
     });
 ```
@@ -585,13 +600,13 @@ use:
 
 ```
 TP.MyCorp.Foo.getLocalMethod('getFooBar').describe(
-    'A test suite testing whether the owner of this method is a type'
+    'Test that the "getFooBar" local method's owner is TP.MyCorp.Foo',
     function (testObj) {
 
         this.it(
-            'should be that the owner is a TIBET type',
+            '...',
             function () {
-                TP.assert.isType(testObj[TP.OWNER]);
+                this.assert.isType(testObj[TP.OWNER]);
             });
     });
 ```
@@ -608,14 +623,14 @@ adding "local" tests to them.
 To add an object test to the instance itself you'd use something like:
 
 ```
-fooObj.describe(
-    'A test suite testing an object instance'
+TP.MyCorp.describe(
+    'A test suite testing TP.MyCorp'
     function (testObj) {
 
         this.it(
             'should have a method named "fluffy"',
             function () {
-                TP.assert.isMethod(testObj.getLocalMethod('fluffy'));
+                this.assert.isMethod(testObj.getLocalMethod('fluffy'));
             });
     });
 ```
@@ -627,14 +642,14 @@ Objects:
 
 ```
 fooObj.getLocalMethod('myOwnMethod').describe(
-    'A test suite testing an object instance'
+    'A test suite testing "myOwnMethod" an object instance'
     function (testObj) {
 
         this.it(
             'should be that the owner is the "fooObj"',
             function () {
-                TP.assert.isType(testObj[TP.OWNER]) &&
-                    TP.assert.identical(testObj[TP.OWNER], fooObj);
+                this.assert.isType(testObj[TP.OWNER]) &&
+                    this.assert.identical(testObj[TP.OWNER], fooObj);
             });
     });
 ```
@@ -644,14 +659,14 @@ fooObj.getLocalMethod('myOwnMethod').describe(
 If you're used to using xUnit-style test frameworks you may find the whole idea
 of attaching tests directly to objects a bit foreign. You might find yourself
 simply wanting to create tests which don't appear to have a natural "owner"
-object. That's fine. Construct any object you like and associate the tests with
+object. That's fine. Construct a TP.test.Suite and associate the tests with
 that object.
 
 ```
-myRandomTestSuite = TP.oc();
+myRandomTestSuite = TP.test.Suite.construct();
 myRandomTestSuite.describe(
     'A random test suite',
-    function (testObjWeDontCareAbout) {
+    function (testSuiteItselfWeMightNotCareAbout) {
 
         this.it(
             'should pass this test',
@@ -663,7 +678,7 @@ myRandomTestSuite.describe(
 And then invoke the tests by executing:
 
 ```
-myRandomTestSuite.runUnitTests();
+myRandomTestSuite.runTests();
 ```
 
 Since you can create any object configuration you like, and still rely on
@@ -678,7 +693,9 @@ with producing code coverage maps.
 TIBET includes the excellent [Sinon](sinonjs.org) library to provide
 functionality for using testing spies, stubs and mocks in your tests. Note that
 the creation of these is slightly different given the OO nature of TIBET. The
-main differences are:
+main differences are noted below.
+
+#### Spies
 
 * Creating an anonymous spy:
 
@@ -691,7 +708,7 @@ main differences are:
     In TIBET, you use:
 
     ```
-    var mySpy = TP.sinon.spy();
+    var mySpy = TP.test.spy();
     ```
 
 * Creating a spy on an existing function:
@@ -710,6 +727,8 @@ main differences are:
 
 * Creating a spy on an object method:
 
+    Assume the following object has been created:
+
     ```
     //  Create an instance of 'TP.MyCorp.Foo'
     var fooInst = TP.MyCorp.Foo.construct();
@@ -721,26 +740,39 @@ main differences are:
     var spiedMethod = sinon.spy(fooInst, 'fluffy');
     ```
 
-    In TIBET, you use:
+    In TIBET, if you don't want to affect other instances, you'll want to spy on
+    the 'local' method. For this you use:
 
     ```
-    //  By going after a 'local copy' of the method, we don't affect other
-    //  instances.
-    fooInst.getLocalMethod('fluffy').installSpy();
-
-    //  If we want to affect all instances of 'TP.MyCorp.Foo', we can use this:
-    TP.MyCorp.Foo.getInstMethod('fluffy').installSpy();
+    fooInst.addLocalSpy('fluffy');
+    ```
+    or if you want to affect all instances, you spy on the 'instance' method:
+    ```
+    TP.MyCorp.Foo.addInstSpy('fluffy');
     ```
 
-    Note that to 'restore' the original method, use the standard restore method
-    provided by Sinon:
+* Restoring the original method:
+
+    If we want to 'restore' the original method, in Sinon we'd use:
+
+    ```
+    spiedMethod.restore();
+    ```
+
+    In TIBET, you use either:
 
     ```
     //  restores the original method on the object.
     fooInst.getLocalMethod('fluffy').restore();
-    //  OR:
+    ```
+    or
+    ```
     TP.MyCorp.Foo.getInstMethod('fluffy').restore();
     ```
+
+    depending on how you installed the spy above.
+
+#### Stubs
 
 * Creating an anonymous stub:
 
@@ -753,10 +785,12 @@ main differences are:
     In TIBET, you use:
 
     ```
-    var myStub = TP.sinon.stub();
+    var myStub = TP.test.stub();
     ```
 
 * Creating a stub on an object method:
+
+    Assume the following object has been created:
 
     ```
     //  Create an instance of 'TP.MyCorp.Foo'
@@ -769,24 +803,27 @@ main differences are:
     var stubbedMethod = sinon.stub(fooInst, 'fluffy');
     ```
 
-    In TIBET, you use:
+    In TIBET, if you don't want to affect other instances, you'll want to stub
+    out the 'local' method. For this you use:
 
     ```
-    fooInst.getLocalMethod('fluffy').installStub();
+    fooInst.addLocalStub('fluffy');
     ```
-
-    OR (see above):
-
+    or if you want to affect all instances, you stub out the 'instance' method:
     ```
-    TP.MyCorp.Foo.getInstMethod('fluffy').installStub();
+    TP.MyCorp.Foo.addInstStub('fluffy');
     ```
 
 * Creating a stub on an object method with a custom stubbing function:
 
+    Assume the following object has been created:
+
     ```
     //  As above, assume instance of 'TP.MyCorp.Foo'
     var fooInst = TP.MyCorp.Foo.construct();
-
+    ```
+    And assume the following 'custom stub' function has been created:
+    ```
     //  Create a custom stubbing function
     var customStubFunction = function () {... a custom stub function...};
     ```
@@ -797,25 +834,82 @@ main differences are:
     var stubbedMethod = sinon.stub(fooInst, 'fluffy', customStubFunction);
     ```
 
+    In TIBET, if you don't want to affect other instances, you'll want to stub
+    out the 'local' method. For this you use:
+
+    ```
+    fooInst.addLocalStub('fluffy', customStubFunction);
+    ```
+    or if you want to affect all instances, you stub out the 'instance' method:
+    ```
+    TP.MyCorp.Foo.addInstStub('fluffy', customStubFunction);
+    ```
+
+* Restoring the original method:
+
+    As with spies, you can 'restore' the original method.
+
+    If we want to 'restore' the original method, in Sinon we'd use:
+
+    ```
+    stubbedMethod.restore();
+    ```
+
+    In TIBET, you use either:
+
+    ```
+    //  restores the original method on the object.
+    fooInst.getLocalMethod('fluffy').restore();
+    ```
+    or
+    ```
+    TP.MyCorp.Foo.getInstMethod('fluffy').restore();
+    ```
+
+    depending on how you installed the stub above.
+
+#### Mocks
+
+* Creating a mock object from an object:
+
+    In Sinon, you would use:
+
+    ```
+    var myMock = sinon.mock(myObj);
+    ```
+
     In TIBET, you use:
 
     ```
-    var stubbedMethod = fooInst.getLocalMethod('fluffy').asStub(
-                            customStubFunction);
+    var myMock = TP.test.mock(myObj);
     ```
 
-    OR (see above):
+* Setting an expection for a method on a mock
+
+    In Sinon, you would use:
 
     ```
-    var stubbedMethod = TP.MyCorp.Foo.getInstMethod('fluffy').asStub(
-                            customStubFunction);
+    myMock.expects('fluffy').atLeast(2).atMost(5);
     ```
 
-    As with spies, to 'restore' the original method use the standard restore
-    method provided by Sinon:
+    In TIBET, you use (it's the same):
 
     ```
-    stubbedMethod.restore();  //  restores the original method on the object.
+    myMock.expects('fluffy').atLeast(2).atMost(5);
+    ```
+
+* Restoring all of the original mocked methods on a mocked object:
+
+    If we want to 'restore' the original methods, in Sinon we'd use:
+
+    ```
+    myMock.restore();
+    ```
+
+    In TIBET, you use (it's the same)
+
+    ```
+    myMock.restore();
     ```
 
 ##### Common uses of spies & stubs
@@ -826,7 +920,7 @@ main differences are:
     supply it as the callback. Invoke the method and then inspect the spy:
 
     ```
-    spiedCallbackFunc = TP.sinon.spy();
+    spiedCallbackFunc = TP.test.spy();
 
     fooObj.myMethod(spiedCallbackFunc);
 
@@ -839,7 +933,7 @@ main differences are:
     fooType = TP.MyCorp.Foo;
     fooInst = FooType.construct();
 
-    FooType.getInstMethod('fluffy').installSpy();
+    FooType.addInstSpy('fluffy');
 
     fooInst.fluffy();
 
@@ -865,12 +959,12 @@ main differences are:
 ### Test execution
 
 At the JavaScript level you execute tests for an object by invoking the
-runUnitTests() method of that object. The default runUnitTests() method will
+runTests() method of that object. The default runTests() method will
 check for any test suites on the receiving object and invoke them. Any unique
-methods of that receiver are also collected and their runUnitTests() method is
+methods of that receiver are also collected and their runTests() method is
 called to execute any test suites found on those methods. Finally, if the
 top-level receiver is a Type then, by default, its instance prototype object is
-also messaged via runUnitTests() to trigger testing of the instance pathway for
+also messaged via runTests() to trigger testing of the instance pathway for
 that type.
 
 Type-level tests:
@@ -879,20 +973,20 @@ Type-level tests:
 //  NB: This runs *both* Type-level and Instance-level tests for
 //  'TP.MyCorp.Foo' as well as any for supertypes of 'TP.MyCorp.Foo'
 
-TP.MyCorp.Foo.runUnitTests();
+TP.MyCorp.Foo.runTests();
 ```
 
 Method-level tests:
 
 ```
 //  Type-level method
-TP.MyCorp.Foo.getInstMethod('getFoo').runUnitTests();
+TP.MyCorp.Foo.getInstMethod('getFoo').runTests();
 
 //  Instance-level method
-TP.MyCorp.Foo.getInstMethod('getBar').runUnitTests();
+TP.MyCorp.Foo.getInstMethod('getBar').runTests();
 
 //  Local-level method
-TP.MyCorp.Foo.getLocalMethod('getFoo').runUnitTests();
+TP.MyCorp.Foo.getLocalMethod('getFoo').runTests();
 
 ```
 
@@ -901,7 +995,7 @@ Object-level tests:
 ```
 fooObj = TP.MyCorp.Foo.construct();
 
-fooObj.runUnitTests();
+fooObj.runTests();
 
 ```
 
@@ -921,14 +1015,14 @@ supertypes be tested. These filters make it easy to run what are in effect
 inheritance.
 
 Note that structural flags for testing are only available for the TIBET Shell's
-'tsh:test' command. You cannot supply them to the runUnitTests() method itself.
-Parameters provided to the runUnitTests() method are specific to the nature of
+'tsh:test' command. You cannot supply them to the runTests() method itself.
+Parameters provided to the runTests() method are specific to the nature of
 the test, not the structural scope of the test. The invoking command, tsh:test,
 handles processing the structural parameters to create the overall test
 "work list" of objects.
 
 On the other hand, parameters which control which tests to run can be supplied
-to the 'runUnitTests()' method (since you already have a handle to the objects
+to the 'runTests()' method (since you already have a handle to the objects
 to be tested).
 
 Note that any of these filter parameters can be combined.
@@ -944,7 +1038,7 @@ Note that any of these filter parameters can be combined.
     By default, executing this:
 
     ```
-    fooObj.runUnitTests();
+    fooObj.runTests();
     ```
 
     will execute all of the local, instance and type-level tests.
@@ -954,10 +1048,10 @@ Note that any of these filter parameters can be combined.
 
     ```
     //  Only run local and instance tests and do not run type tests.
-    fooObj.runUnitTests(TP.hc('typeTests', false));
+    fooObj.runTests(TP.hc('typeTests', false));
 
     //  Don't run any tests on the object, only method-level tests.
-    fooObj.runUnitTests(
+    fooObj.runTests(
         TP.hc('typeTests', false, 'instanceTests', false, 'localTests', false));
     ```
 
@@ -967,7 +1061,7 @@ Note that any of these filter parameters can be combined.
     To enable this, use:
 
     ```
-    TP.MyCorp.Foo.runUnitTests(TP.hc('inheritTests', true));
+    TP.MyCorp.Foo.runTests(TP.hc('inheritTests', true));
     ```
 
 * Don't run method tests with type level tests:
@@ -976,7 +1070,7 @@ Note that any of these filter parameters can be combined.
     prevent this, use:
 
     ```
-    TP.MyCorp.Foo.runUnitTests(TP.hc('methodTests', false));
+    TP.MyCorp.Foo.runTests(TP.hc('methodTests', false));
     ```
 
 ### Test "pages"
@@ -997,8 +1091,8 @@ the documentation for tsh:test.
 
 ### Test assertions
 
-[TODO: This entire section to be replaced when we finalize TP.assert.\*,
-TP.refute.\* and TP.expect.\*]
+[TODO: This entire section to be replaced when we finalize this.assert.\*,
+this.refute.\* and this.expect.\*]
 
 TIBET defines numerous TP.assert* functions which combine finer-grained error
 reporting with one of TIBET's standard "test functions". An example is the
