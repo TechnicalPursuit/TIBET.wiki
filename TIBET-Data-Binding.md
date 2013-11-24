@@ -1036,15 +1036,18 @@ XForms, which is a shame since it's such a common behavior in modern web UI.
 
 When a control isn't relevant a typical design choice is to hide that control.
 Alternatively, some UI designers choose to enable/disable controls when they're
-relevant/non-relevant. Either way, reflecting relevancy is central to a lot of
+relevant/irrelevant. Either way, reflecting relevancy is central to a lot of
 modern UI design.
 
 Relevancy can be driven by virtually any combination of comparison, calculation,
 and field value. A common example is whether an SSN field is needed based on
 whether the user checks that they are a U.S. Citizen. Similar examples abound.
 
-You can use binding expressions coupled with TIBET's pclass:relevant attribute
-to manage most of the simple cases. 
+You can use binding expressions coupled with TIBET's pclass:irrelevant
+attribute to manage most of the simple cases. Note that, like disabled
+and readonly, the attribute is actually describing the 'inverse case'
+from the default. By default we assume elements are relevant. We only
+add the attribute when they are clearly not relevant.
 
 For more complex cases the best approach is to leverage TIBET's pclass:relevant
 attribute and bind it to an underlying computation engine, preferably one which
