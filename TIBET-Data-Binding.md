@@ -635,16 +635,16 @@ There are a couple of ways of dealing with these attributes, all of which
 require that you externalize the binding specification since you can't use the
 attribute itself. Which leads us to our next topic.
 
-##### bind: attributes
+##### exist: attributes
 
-The simplest way to manage existence attributes is to use their 'bind:'
-variants. The bind: namespace provides attributes which map to the
-existence attributes. So we can updat ea checkbox's checked state as
+The simplest way to manage existence attributes is to use their 'exist:'
+variants. The exist: namespace provides attributes which map to the
+existence attributes. So we can update a checkbox's checked state as
 follows:
   
-    <input type="checkbox" bind:checked="`binding_expression`" />
+    <input type="checkbox" exist:checked="`binding_expression`" />
 
-In the example above we've used the bind:checked attribute to create a
+In the example above we've used the exist:checked attribute to create a
 bind-driven checked attribute for our checkbox. You can do the same for
 all the existence attributes.
 

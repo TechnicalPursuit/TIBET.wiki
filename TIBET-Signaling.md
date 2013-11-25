@@ -14,6 +14,7 @@ process signals you create and `fire()` from within your application.
 Regardless of how a signal is initiated, TIBET uses a strict
 convention-over-configuration approach to signal handling. To develop
 effectively with TIBET signaling you need to know:
+
 - how [signals](#signals) and events are related and triggered,
 - how [responders](#responders) and responder chains are computed, and
 - how [handlers](#handlers) are named, matched, and invoked.
