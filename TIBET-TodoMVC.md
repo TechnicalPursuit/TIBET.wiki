@@ -2,28 +2,33 @@
 whose solutions provide a way to compare JavaScript frameworks. Solutions
 for TodoMVC have been created in Backbone, Angular, and dozens of other
 competing JavaScript frameworks. This document represents a design
-blueprint for implementing TodoMVC in TIBET.
+blueprint and instructional walkthrough for implementing TodoMVC in TIBET.
 
 The [specification](https://github.com/tastejs/todomvc/blob/gh-pages/app-spec.md)
 is relatively simple but its functional requirements span the most
 common operations found in modern web applications such as data binding
 and routing.
 
-In the sections below we'll take each heading from the original
-specification and describe how a TIBET solution would be implemented to
-meet the spirit and intent of that section.
+For background on how TIBET deals with these subjects you may want to
+read:
+
+- [The TIBET Grid](The-TIBET-Grid)
+- [TIBET Signaling](TIBET-Signaling)
+- [TIBET Routing](TIBET-Routing)
+- [TIBET Data Binding](TIBET-Data-Binding)
 
 ##### Document Formatting
 
 For clarity we've italicized any original specification text segments
 and placed our response in standard text and/or code blocks to highlight
-the TIBET solution.
+the TIBET solution. If you see italics think "Specification".
 
-In places we've removed content from the original specification and
-noted them as `...snipped...` to point that out. Usually this was some
-aspect of the original which we felt was overspecified given the goal of
-comparing different approaches. Anything which specified "how" we've
-essentially ignored in favor of "what".
+In a few places we've removed content from the original specification and
+noted them as `...snipped...` to point that out. Sometimes this is
+purely to avoid overhead, but on occasion it's due to some aspect of the
+original which we felt was overspecified given the goal of comparing
+different approaches. Anything which specified "how to do it" we've
+essentially ignored in favor of "what should it do".
 
 Let's get started.
 
@@ -34,10 +39,10 @@ _We have created this short spec to help you create awesome and
 consistent todo apps. Make sure to not only read it, but also
 understand._
 
-Our goal is to recreate the functionality requirements of the
-specification. We feel a proper assessment of the differences between
-TIBET and other options implies that everything else is optional.
-We've kept to best practices for TIBET in non-functionality areas.
+Our goal is to recreate the functional requirements of the
+specification. We feel proper assessment of the differences between
+alternatives implies everything else is optional. We've kept to best
+practices for TIBET in non-functionality areas.
 
 ## Template Application
 
@@ -78,7 +83,7 @@ _All examples should include a README describing the framework, the
 general implementation and the build process if required. There is an
 example readme included in the template._
 
-You're reading it :)
+See the repository for the example itself.
 
 ### Dependency Management
 
@@ -102,11 +107,11 @@ _...snipped..._
 
 TIBET's value proposition centers around using semantic markup tied to
 underlying types. As a result we've chosen to replace the default HTML
-template with what we believe is cleaner, more maintainable markup
+template with what we believe is more reusable semantic markup
 which embodies how a typical TIBET solution would be constructed.
 
 That said, most of the original template content can still be
-found, it's just been refactored into separate component tags.
+found, it's just been refactored into component tags.
 
 For reference, here's the original, minus the HTML comments:
 
@@ -177,7 +182,7 @@ For reference, here's the original, minus the HTML comments:
 
 We'll get to the TIBET version in just a moment...
 
-## Functionality (Overview)
+## Functionality (Baseline)
 
 We consider this to be the "non-negotiable" part of the TodoMVC spec.
 
@@ -191,21 +196,27 @@ done a "heavy tag" treatment here even though in some sense that's not
 necessary for an application this small. Our rationale was simple. TIBET
 was designed for applications of much larger scale where a significant
 part of the value proposition is the creation of a large reusable
-library of tags. We could have done the entire application using a
-standard HTML5 markup and a single application controller, instead we
-used a set of custom tags to help demonstrate how a larger application
-should be built to maximize reuse across your entire development team.
+library of tags.
+
+We could have done the application using standard HTML5 markup and a
+single application controller, instead we used a set of custom tags to
+demonstrate how a larger application should be built to maximize reuse
+across your development team.
 
 ### Markup
 
-##### index.html
+##### index.xhtml
 
-Here's the TIBET version of index.html. Note that there are effectively
-two tags, a todo:app tag which encapsulates the entire application and a
-t:strings tag which provides a localizable string table for the tag and
-its descendants. One final point is that TIBET is an XHTML5 platform.
+Here's the TIBET version of index.html. Note that there are three
+top-level tags: a todo:app tag which encapsulates TodoMVC widgets and
+controllers, a t:url tag which defines the data source and storage
+parameters, and a t:strings tag which provides a localizable string
+table for the todo:app tag and its descendants. Each will be covered in
+detail.
+
+One final point before we go any further is that TIBET is an XHTML5 platform.
 All TIBET template files must be well-formed XHTML. We've used the extension
-`.xhtml` below to reinforce that point.
+`.xhtml` to reinforce that point.
 
 ```
 <!doctype html>
@@ -216,7 +227,12 @@ All TIBET template files must be well-formed XHTML. We've used the extension
     <title>TIBET TodoMVC</title>
   </head>
   <body>
-    <todo:app t:strings="todo-strings"/>
+    <todo:app bind:scope="#todos" t:strings="todo-strings"/>
+
+    <t:url id="todos" href="localdb://todos-tibet"
+      content="todo:model"
+      save="snapshot" />
+
     <t:strings id="todo-strings"><![CDATA[{
       "todo:app:author": "Team TIBET",
       "todo:app:instructions": "Double-click to edit a todo",
@@ -263,17 +279,17 @@ Each of these tag templates is outlined in the sections below.
 ##### todo\_app.xhtml
 
 The top-level todo:app tag's template is perhaps the most important one.
-This is where the entire structure of the application is defined, and
+This is where the overall structure of the application is defined, and
 where many of the most important bindings are declared.
 
 ```
-<section t:tag="{{@@typename}}" bind:scope="`todos`">
+<section t:tag="{{@@typename}}">
   <todo:input/>
-  <section exist:irrelevant="`!size?`">
-    <todo:toggle exist:checked="`complete?`"/>
-    <todo:list bind:in="`todos`"/>
+  <section exist:irrelevant="`empty`">
+    <todo:toggle exist:checked="`isComplete`"/>
+    <todo:list bind:in="todos"/>
   </section>
-  <todo:status exist:irrelevant="`!size?`"/>
+  <todo:status exist:irrelevant="`empty`"/>
 </section>
 <footer>
   <p>{{@@@instructions}}</p>
@@ -287,7 +303,7 @@ Since this is our first template file let's take it line-by-line.
 ###### Line 1
 
 ```
-<section t:tag="{{@@typename}}" bind:scope="`todos`">
+<section t:tag="{{@@typename}}">
 ```
 
 This is the section element formerly known as #todoapp. The t:tag
@@ -305,16 +321,51 @@ is the value, effectively `this.typename()` or, if that doesn't exist,
 The resulting `t:tag="{{@@typename}}"` syntax is an idiom you'll see
 throughout TIBET templates.
 
+##### Copied attributes
+
+Whenever you use a custom tag and template TIBET will automatically copy
+any attributes on the original tag (as authored) onto the first tag it
+encounters in your template.
+
+Although you don't see them on the template we authored the tag as:
+
+```
+<todo:app bind:scope="#todos" t:strings="todo-strings"/>
+```
+
+As a result of how it was authored our outer tag really is:
+
+```
+<section t:tag="{{@@typename}}" bind:scope="#todos" t:strings="todo-strings"/>
+```
+
 The bind:scope attribute is part of TIBET's [Data
 Binding](TIBET-Data-Binding) subsystem. The bind:scope attribute defines
 a binding scope, essentially an object which serves as the root for any
 descendant binds.
 
-We define our top-level data-binding scope as `todos`. As we'll see in
-the JavaScript section, the todo list model is configured such that this
-`todos` reference ultimately resolved to our todo:model instance.
+In our case we've bound our todo:app instance to the data represented by
+the TIBET URL localdb://todos-tibet, a reference to a localStorage location
+whose key is 'todos-tibet'. This is accomplished by referencing
+'#todos' in our bind:scope attribute.
 
+In a similar fashion we reference a string table by using the t:strings
+attribute and pointing to our inline string table element. Both the
+string table and the t:url tag can leverage inline or remote (href) data.
 
+##### TIBET localdb URLs
+
+Without getting too sidetracked, TIBET's URI types include both standard
+schemes such as http, https, and webdav: as well as a few non-standard
+ones like localdb. The scheme (aka protocol) tells TIBET which specific
+type should handle the URL.
+
+Our localdb://todos-tibet URL will be handled by a type which is aware
+of what's needed to load and save data to and from localStorage. That
+type also understands we may want to snapshot data whenever it changes,
+or allow it to be dirty, or support undo, etc. In our case we want
+snapshotting and we want to use the todo:model type to serve as our
+content interface.
 
 ###### Line 2
 
@@ -329,33 +380,21 @@ what's in that template shortly.
 ###### Line 3
 
 ```
-<section exist:irrelevant="`!size?`">
+<section exist:irrelevant="`empty`">
 ```
 
-We've introduced a new prefix here, `exist`. This prefix is a
-TIBET default which is used for binding so-called "existence
+We've introduced a new prefix here, `exist:`. This prefix is a
+TIBET extension which is used for binding so-called "existence
 attributes". As discussed in [TIBET Binding](TIBET-Data-Binding) these
 attributes are a challenge since their mere existence is enough to set
 them to 'true' in all cases. Here we only want the irrelevant attribute
-if our binding expression `!size?` evaluates to true.
-
-What does that binding expression actually say? You may recall that
-binding expressions are really just access paths in TIBET terminology.
-So in a simple sense this is equivalent to running get('!size?') against
-our binding scope.
+if our binding expression `empty` evaluates to true.
 
 Any time you're reading a binding expression you can convert it to an
 access path where the path is made up of all the bind references between
 your current element and the top of the page. At the top level we're
-looking at `resolve('todos')` while here we're trying to
-`resolve('todos.!size?')`.
-
-TIBET uses the '?' suffix in a fashion similar to Ruby in that it
-essentially is shorthand for 'asBoolean()'. The ? binds more tightly
-than the ! so this ultimately translates into 'not(size.asBoolean())'.
-If size is 0 the boolean is false, which is inverted by not(). So our
-expression will return 'true' when size is 0. Hence when size is 0 this
-section is marked irrelevant.
+looking at `resolve('#todos')` while here we're resolving
+`#todos.empty`.
 
 Why 'irrelevant' rather than 'relevant'? Because we want an attribute
 that defines the exception case not the default case. For example,
@@ -367,33 +406,32 @@ irrelevant rather than relevant.
 ###### Line 4
 
 ```
-<todo:toggle exist:checked="`complete?`"/>
+<todo:toggle exist:checked="`isComplete`"/>
 ```
 
 Another example of an existence attribute binding. In this case we want
-our checked state to be driven by `resolve('todos.complete?')`. As we'll
-see, `complete` is ultimately a method on todo:model which returns true
+our checked state to be driven by `resolve('#todos.isComplete')`. As we'll
+see, `isComplete` is ultimately a method on todo:model which returns true
 if all the todo items have been completed. So this binding allows us to
 mirror the proper state of the list on the toggle.
-
 
 ###### Line 5
 
 ```
-<todo:list bind:in="`todos`"/>
+<todo:list bind:in="todos"/>
 ```
 
 Perhaps the most important widget, the todo:list itself. The template
 for the list is covered a bit later. For now just note that we're
-introducing another bind: attribute here. Instead of bind:scope we're
-using bind:in. 
+introducing another bind-prefixed attribute here. Instead of bind:scope
+we're using bind:in. 
 
 The bind:in attributes defines STDIN, effectively making this a
 read-only binding. The list itself has no ability to update (items do)
 so the list uses a read-only binding syntax. Note this means we'll
-`resolve('todos.todos')`. Yeah, that's a thing. The todo:model instance
-(todos) has a getTodos method which returns the filtered list of items.
-That's what we bind our list to...the filtered item list.
+`resolve('#todos.todos')`. Yeah, that's a thing. The todo:model instance
+accessed via #todos has a getTodos method which returns the filtered list
+of items. That's what we bind our list to...the filtered item list.
 
 ###### Line 6
 
@@ -406,7 +444,7 @@ Close the section-formerly-known-as-#main.
 ###### Line 7
 
 ```
-<todo:status exist:irrelevant="`!size?`"/>
+<todo:status exist:irrelevant="`empty`"/>
 ```
 
 Essentially identical to Line 3, but we're marking our todo:status
@@ -430,7 +468,7 @@ Close the section-formerly-known-as-#todoapp.
 Open the original footer section from the template. In translating the
 suggested index.html template into tags we decided to retain the footer
 pretty much as-is. Factoring into a tag didn't make a lot of sense for
-this application.
+this demonstration.
 
 ###### Line 10
 
@@ -440,11 +478,11 @@ this application.
 
 Another of those pesky helper methods...or is it? Actually this is a
 string-table lookup. Note the three (3) `@@@` commat symbols. This is a
-TIBET convention which allows you to reference string table keys from
-within your templates.
+TIBET convention which allows you to reference localizable string table
+keys from directly within your templates.
 
 The key you use in your template can be simple like `instructions` is
-here. But TIBET will automatically qualify it with the type associated
+here. TIBET will automatically qualify keys with the type associated
 with the template. So the real key here is `todo:app:instructions`.
 
 ##### String Tables
@@ -481,14 +519,14 @@ more templates, but to recap:
 @@@ - String reference. Effectively $TAG.getString(@@typename + ':' + X).
 ```
 
-That's it for the todo:app template. Let's move on.
+That's it for the todo:app tag template. Let's move on.
 
 ##### todo\_input.xhtml
 
 ```
 <header t:tag="{{@@typename}}"/>
   <h1>{{@@@title}}</h1>
-  <input placeholder="{{@@@placeholder}}" autofocus on:change="TodoInput" ui:format="trim()"/>
+  <input placeholder="{{@@@placeholder}}" autofocus on:change="CreateItem" ui:format="trim()"/>
 </header>
 ```
 
@@ -515,20 +553,21 @@ the key is really `todo:input:title`.
 ###### Line 3
 
 ```
-<input placeholder="{{@@@placeholder}}" autofocus on:change="TodoInput" ui:format="trim()"/>
+<input placeholder="{{@@@placeholder}}" autofocus on:change="CreateItem" ui:format="trim()"/>
 ```
 
 Here we're using @@@ to access a placeholder string. That's nothing new
-at this point but we've also introduced two new things: an on:change and
+at this point but we have introduced two new things: an on:change and
 a ui:format attribute.
 
 ##### on:* (on:star) events
 
-TIBET uses the on: attribute prefix to remap low-level events into semantic
-signals. The prefix remains the same, but the portion of the attribute
+As part of the [TIBET Signaling](TIBET-Signaling) subsystem TIBET uses
+the on: attribute prefix to remap low-level events into semantic
+signals. The prefix on: is essentially ignored but the portion of the attribute
 name after the colon names the low-level event being remapped.
 
-For example, to remap some common events you might use:
+For example, to remap some common HTML5 events you might use:
 
 ```
 onclick => on:click="Toggle"
@@ -550,8 +589,8 @@ uses to blend click and key events for certain controls.
 ##### ui:format
 
 The ui:format attribute defines an input formatter. Input formatters are
-discussed in the documentation on TIBET Binding although they're
-strictly speaking orthoganal to binds.
+discussed in the documentation on [Data Binding](TIBET-Data-Binding) although
+they're actually orthoganal to binds.
 
 The ui:format attribute is effectively sugar for:
 
@@ -560,16 +599,14 @@ TP.format($INPUT, value);
 ```
 
 The 'value' in the previous code snippet is whatever the attribute value
-is set to.
-
-Our specific example here therefore translates to:
+is set to. Our specific example here therefore translates to:
 
 ```
 TP.format($INPUT, 'trim()');
 ```
 
 This invokes the format call with the trim() function as the format
-which results in all leading and training whitespace being stripped from
+resulting in all leading and training whitespace being stripped from
 the user's input.
 
 ###### Line 4
@@ -579,6 +616,19 @@ the user's input.
 ```
 
 Close the header for our todo|input.
+
+##### Recap
+
+This particular widget is named todo:input, but if you take a look at it
+you'll see that it actually has no dependencies on Todo items. It's a
+generic input control which fires a CreateItem event when it receives
+new input, which it trim()'s. 
+
+If we named it something a little more generic, say item:input, and
+documented that it took a placeholder string, trim()'d input, and fired
+CreateItem, we could reuse it in any application.
+
+That's the point of TIBET's approach. Don't code what you can't reuse.
 
 For the templates which follow we'll skip the line-by-line and provide
 summary discussions since we've covered most of the unique aspects and
@@ -597,12 +647,14 @@ By now the t:tag="{{@@typename}}}" idiom should be apparent. This small
 snippet is used on virtually every custom tag template to ensure that
 the original tag type is preserved on the HTML5 actually being rendered.
 
-In this template we've introduced the @@oid helper method. As mentioned
+In this template we introduce the @@oid helper method. As mentioned
 earlier the @@ prefix defines a helper method call. TIBET automatically
 looks for a method on the current tag type, and failing that will try to
 invoke get() using the name. In this case that results in a get('oid')
 call which returns the current instance's OID value. This gives your
 templates a way to leverage a common root UUID.
+
+###### Attribute copy-down
 
 Perhaps the most interesting part here is the exist:checked="@"
 reference. The exist:checked attribute is one we've seen before. What
@@ -613,10 +665,10 @@ copies the attribute from the enclosing context down onto the current
 tag. This shorthand makes it easy to use outer tag attributes as
 parameters for internal tags.
 
-While we're on the subject we should point out that all attributes on
+While we're on the subject we should restate that all attributes on
 the original outer tag are automatically copied onto the template's
 outer tag. So regardless of which attributes we use on the original
-todo:toggle they'll automatically be on our DIV in this case.
+todo:toggle they'll automatically be on our 'div' in this case.
 
 ##### todo\_list.xhtml
 
@@ -630,8 +682,9 @@ On the surface this one's pretty simple, it's a 'ul' for our todo:list
 containing a todo:item as a repeating template. How do we know it
 repeats? The bind:repeat attribute on the item tells us.
 
-The value of a bind:repeat attribute is a condition. The best way to
-think of a bind:repeat is to imagine the following code:
+What makes this a little more interesting than it might first appear is
+that the value of a bind:repeat attribute is a condition. The best way to
+think of a bind:repeat is to imagine the following pseudocode:
 
 ```
 $REPEAT = resolve($TAG.getAttribute('bind:repeat'));
@@ -646,7 +699,7 @@ for ($ITEM in $SCOPE) {
 
 What we see here is effectively a `for/in/while` loop. The for/in
 portion is `for $ITEM in $SCOPE` where $SCOPE refers to the current
-binding scope ('todos.todos' based on our todo:app template).
+binding scope ('#todos.todos' based on our todo:app template).
 
 The `while` condition is whatever expression is found in bind:repeat. In
 our example that expression is set to 'true' which is equivalent to
@@ -657,30 +710,31 @@ saying `while(true)` or, iterate across "all the things".
 ```
 <li t:tag="{{@@typename}}">
   <input type="checkbox" exist:checked="`completed`"/>
-  <label on:dblclick="EditTodo">`title`</label>
-  <input type="text" value="`title`" on:change="TodoEdited">
-  <button on:activate="DeleteTodo"></button>
+  <label on:dblclick="EditItem">`title`</label>
+  <input type="text" value="`title`" on:change="ItemEdited">
+  <button on:activate="DeleteItem"></button>
 </li>
 ```
 
 The todo:item template contains a single 'li' element which holds the
-controls which are specific to a single todo item.
+controls specific to a single todo item.
 
 The checkbox has its checked attribute bound to the completed property
 of the current $SCOPE (which will effectively be $ITEM based on the
-bind:repeat attribute which is automatically copied to the 'li').
+bind:repeat attribute which is automatically copied to the 'li' from the
+todo:item element in our todo:list template).
 
-The label has a "content binding" for the title property of $ITEM. It
-also uses an on:dblclick attribute to remap dblclick events into
-EditTodo events. This allows our controller to implement onEditTodo
-rather than onDblclick.
+The label has a "content binding" for the title property. It also uses
+an on:dblclick attribute to remap dblclick events into EditItem events.
+This allows our controller to implement onEditItem rather than
+onDblclick.
 
-The text field has an attribute-value binding for title. It also uses
-on:change to trigger a TodoEdited event. This event tells the controller
+The text field has an attribute value binding for title. It also uses
+on:change to trigger a ItemEdited event. This event tells the controller
 that a new title has been provided. Logic for how to process the update
 is in the controller.
 
-Finally, the button uses on:activate to trigger a DeleteTodo event. The
+Finally, the button uses on:activate to trigger a DeleteItem event. The
 controller can then access the current item's index and request that the
 model remove the item at that index. Change notification from the model
 will trigger rendering updates.
@@ -706,9 +760,8 @@ clear completed controls. It doesn't require anything special itself.
 ```
 
 Most of what you see here should feel pretty familiar by now. We've got
-a simple span with our t:tag idiom. And we've got a bind to
-`activeCount` which ultimately expands to resolve('todos.activeCount').
-Nothing new.
+a simple span with our t:tag idiom and we've got a bind to
+`activeCount` which ultimately expands to resolve('#todos.activeCount').
 
 We also have a helper method reference to @@pluralize with activeCount
 as the parameter value. This requires TIBET to do a little extra work
@@ -716,6 +769,24 @@ since we're dealing with a binding inside a template substitution. The
 implication here being that TIBET has to handle things in the right
 order to properly resolve nested substitutions of this form. Which it
 does :).
+
+##### Helper Methods
+
+We've mentioned helper methods briefly already as operations prefixed by
+'@@'. The examples in the TodoMVC application here are pretty simple,
+but you can make things more complex by adding a Type in front of the
+helper function name. 
+
+For example, we could move our pluralize method onto the String type so
+it's more accessible to all applications and tags. In that case we might
+invoke it via something like:
+
+```
+@@String.pluralize(`activeCount`, 'item')
+```
+
+Being able to access helpers from other types is a fairly simple
+extension but one that lets you factor your code more effectively.
 
 ##### todo\_filters.xhtml
 
@@ -736,18 +807,40 @@ does :).
 For the filter controls we've kept the original markup largely intact
 but we've made a few key additions.
 
-We added data-filter="\*" attributes to make it easier to adjust the
-class="selected" attribute from the original template and CSS to the
+We added data-filter="\*" attributes to make it easier to match the
+class="selected" attribute from the original template to the
 proper link element. In this case there's a bit of a hidden dependency
-in that our values here must match those in the todo:model for the
-matching filter. This is likely a given since this widget is built
-specifically for that model. To make the widget more reusable we'd want
-to get the values for these filters from the bound model.
+in that our values on the link elements must match those in the todo:model
+type. This isn't terrible since this widget is built specifically for that
+model. Still, to make the widget more reusable we'd want to get the values 
+for these filters directly from the model.
 
 On the 'ul' we've added a data-filter attribute bound to the 'filter'
 property of the current $SCOPE (aka the model). This binding gives us a
-way to access the value at runtime so we can update our display any time
-the filter changes.
+way to access the model's stored filter value at runtime so we can update
+our display any time the filter changes.
+
+##### One-time bindings
+
+We mentioned above that a more reusable and maintainable version
+wouldn't hardcode the string values of 'all', 'active', and 'complete'.
+
+In the alternative presented below we leverage a one-shot binding to
+access the model (it's what's in $SCOPE after all) and then
+resolve('type.FILTER.ACTIVE'). This essentially does a
+$SCOPE.get('type').get('FILTER').get('ACTIVE') which should return the
+current encoding for the constant in question:
+
+```
+<a href="#/active" data-filter="``type.FILTER.ACTIVE``">{{@@@active}}</a>
+```
+
+If you look closely at the above example you'll see that we've used
+doubled backticks for the bind. This syntax tells TIBET this is a
+one-time binding, effectively like {{ }}, but for a bind. This is
+necessary here since we want to access data through a bind but we're
+accessing a constant. Having TIBET maintain binding overhead after the
+initial values are set isn't worthwhile.
 
 ##### todo\_clear.xhtml
 
@@ -763,44 +856,53 @@ value is true. We're translating activation into ClearCompleted to make
 our controller logic more literate. And we're binding the completeCount
 value of our model into the text of the button.
 
+What's the `!completeCount?` syntax all about?
+
+TIBET uses the '?' suffix much like Ruby, as shorthand for
+'asBoolean()'. So 'completeCount?' means take the result of
+get('completeCount') and add asBoolean() to it. If completeCount returns
+0 we get 'false', otherwise we get 'true'. We then take that value and
+negate it via the leading '!'. The result is that we'll get an
+irrelevant attribute when the completeCount is 0.
+
 ##### All Together...
 
-If you fully expand all our templates into a single top-level index.html
+If you fully expand all our templates into a single top-level index.xhtml
 (with tagnames in place) you'd have:
 
 ```
-<section t:tag="todo:app" bind:scope="`todos`">
+<section t:tag="todo:app" bind:scope="#todos">
   <header t:tag="todo:input"/>
     <h1>{{@@@title}}</h1>
     <input type="text" placeholder="{{@@@placeholder}}" autofocus
-      on:change="TodoInput" ui:format="trim"/>
+      on:change="CreateItem" ui:format="trim"/>
   </header>
-  <section exist:irrelevant="`!size?`">
-    <div t:tag="todo:complete" exist:checked="`complete?`">
+  <section exist:irrelevant="`empty`">
+    <div t:tag="todo:complete" exist:checked="`isComplete`">
       <input id="{{@@oid}}-toggle" type="checkbox" exist:checked="@">
       <label for="{{@@oid}}-toggle">Mark all as complete</label>
     </div>
-    <ul t:tag="todo:list" bind:repeat="$SCOPE" bind:in="`todos`">
-      <li t:tag="todo:item" bind:in="$ITEM">
+    <ul t:tag="todo:list" bind:in="`todos`">
+      <li t:tag="todo:item" bind:repeat="true">
         <input type="checkbox" exist:checked="`completed`"/>
-        <label on:dblclick="EditTodo">`title`</label>
-        <input type="text" value="`title`" on:change="TodoEdited">
-        <button on:activate="DeleteTodo"></button>
+        <label on:dblclick="EditItem">`title`</label>
+        <input type="text" value="`title`" on:change="ItemEdited">
+        <button on:activate="DeleteItem"></button>
       </li>
     </ul>
   </section>
-  <footer t:tag="todo:status" exist:irrelevant="`!size?`">
+  <footer t:tag="todo:status" exist:irrelevant="`empty`">
     <span t:tag="tod:count"><strong>`activeCount`</strong>
       {{@@pluralize(`activeCount`)}} left</span>
     <ul t:tag="todo:filters" on:click="SetFilter" data-filter="`filter`">
       <li>
-        <a href="#/" title="all">{{@@@all}}</a>
+        <a href="#/" data-filter="all">{{@@@all}}</a>
       </li>
       <li>
-        <a href="#/active" title="active">{{@@@active}}</a>
+        <a href="#/active" data-filter="active">{{@@@active}}</a>
       </li>
       <li>
-        <a href="#/completed" title="completed">{{@@@completed}}</a>
+        <a href="#/completed" data-filter="completed">{{@@@completed}}</a>
       </li>
     </ul>
     <button t:tag="todo:clear" exist:irrelevant="`!completeCount?`"
@@ -819,7 +921,15 @@ using this as your index.html while putting all your logic into a single
 application controller. But that doesn't provide a very useful
 comparison of how the framework stacks up when trying to build
 large-scale applications. Factoring into reusable tags hopefully helps
-you see how a large application is much easier to maintain.
+you see how a large application is much easier to maintain using TIBET
+and semantic markup you can reuse as tag bundles.
+
+One additional point we'll make regards MVC. You might have noticed all
+the binds point to the model. There are no bindings to a controller.
+That's in keeping with the proper separation of concerns for classical
+MVC. The views observe the model for state change. The controllers
+observe the views for events. As we'll see when we get to the JavaScript
+section that's precisely how TIBET organizes your code.
 
 With the markup in place let's take a look at the changes to the CSS.
 
@@ -829,7 +939,7 @@ One of the big issues with larger web applications is the tendency for
 everything to become qualified via CSS ids and class names. This often
 ends up as "class-itis", a variation on the HTML "div-itis" problem.
 
-It's unfortunatly all too common to have CSS files with dozens of IDs
+It's unfortunately all too common to have CSS files with dozens of IDs
 and hundreds of classnames which are essentially lousy encodings of tag
 names and states. That's just plain wrong and it's due largely to a lack
 of semantic markup.
@@ -856,9 +966,9 @@ that for you provided that you're using the canonical prefixes for each
 namespace URL.
 
 In the sections below we've left out the individual declarations except
-where they vary from those found in base.css. The focus here is on how
-TIBET would reorganize the base.css rules to improve clarity and
-long-term maintainability.
+where they vary from those found in the specification's base.css file.
+The focus here is on how TIBET would reorganize the base.css rules to
+improve clarity and long-term maintainability.
 
 ##### CSS Reset
 
@@ -1081,6 +1191,12 @@ for you. In this particular case, since all these tags reside in the
 be pre-processed into a single contatenated and compressed (into LESS)
 file which is loaded for the namespace if desired.
 
+##### todo\_.css
+
+Yeah, that's the name. Think of it as 'todo:' converted to something you
+can store on a file system. All common CSS for the todo: namespace can
+be found in todo\_.css.
+
 ```
 @namespace todo url("http://www.technicalpursuit.com/2013/todomvc");
 
@@ -1100,33 +1216,33 @@ file which is loaded for the namespace if desired.
 With our markup and CSS in place it's time to examine the JavaScript we
 need to write to support our application behaviors.
 
-The goal of TIBET's [Signaling](TIBET-Signaling),
+One key goal of TIBET's [Signaling](TIBET-Signaling),
 [Routing](TIBET-Routing), and [Data Binding](TIBET-Data-Binding)
-support is to minimize the need for JavaScript, particularly any kind of
-repetitive boilerplate. Our goal is to focus code where it provides the
-most leverage, namely on creating intelligent reusable model objects and
-controllers.
+support is to minimize the need any kind of repetitive boilerplate code.
+
+We don't think you can entirely eliminate JavaScript. XForms tried that
+and it didn't turn out too well. 
+
+We _do_ think you can try to keep the focus of your code where it
+provides the most leverage, namely on creating intelligent, reusable
+models and controllers.
 
 ##### main.js
 
-The main.js file is the bootstrap file for all TIBET applications. This
-is the logical place to put any startup code for your application. In
-our case we need to attach our controller to the Application as a
-delegate. 
+The main.js file is a common bootstrap file for all TIBET applications.
+This is the logical place to put any startup configuration logic for your
+application. In our case we need to attach our controller to the
+Application as a delegate. 
+
+```
+Application.addHandler('onAppStart', function(signal) {
+  this.addDelegate('todo:app');
+});
+```
 
 Making todo:app an Application delegate means it will be in the
 responder chain for every event which isn't handled by some lower-level
 component.
-
-```
-/*
- * Tie our root tag into the Application responder chain. Doing this
- * allows us to keep all our "Todo-as-an-application" controller
- * logic centralized in the todo:app tag.
- */
-Application.addDelegate('todo:app');
-```
-
 
 ##### todo\_model.js
 
@@ -1176,14 +1292,6 @@ TP.JSONContent.addSubtype('todo:model');
   completed: false
 }); 
 
-// Tell this model type to snapshot with every change. This will
-// cause the data to be saved any time the model changes.
-'todo:model'.setStorageCycle(TP.CONTENT.STORAGE.SNAPSHOT);
-
-// Tell this type it should default load() and save() calls to
-// localStorage. This is an inherited behavior from TP.Content.
-'todo:model'.setStorageType(TP.CONTENT.STORAGE.LOCAL);
-
 /**
  * Provide type-specific filtering constants. These should be used
  * by any callers who want to update the filter property.
@@ -1194,13 +1302,6 @@ TP.JSONContent.addSubtype('todo:model');
   ACTIVE: 'active',
   COMPLETE: 'complete'
 });
-
-/**
- * Define the ID used when storing the content in local storage. The
- * built-in TP.Content save() and load() operations will look for this.
- * @type {String}
- */
-'todo:model'.setTypeConstant('LOCAL_STORAGE_ID', 'todos-tibet');
 
 // ---
 // Instance Definition
@@ -1213,14 +1314,6 @@ TP.JSONContent.addSubtype('todo:model');
   this.$get('todos').compact(function(todo) {
     return todo.get('completed'); 
   });
-});
-
-/**
- * Return true if all items in the list are complete.
- * @return {Boolean}
- */
-'todo:model'.addInstMethod('complete', function() {
-  return this.getActiveCount() === 0;
 });
 
 /**
@@ -1241,7 +1334,7 @@ TP.JSONContent.addSubtype('todo:model');
   return this.$get('todos').select(function(todo) {
     return todo.get('completed');
   }).getSize();
-})
+});
 
 /**
  * Returns the current filter value.
@@ -1250,15 +1343,6 @@ TP.JSONContent.addSubtype('todo:model');
 'todo:model'.addInstMethod('getFilter', function() {
   return this.get('filter')
 }); 
-
-
-/**
- * Returns the size, aka length, of the current todo list.
- * @return {Number}
- */
-'todo:model'.addInstMethod('getSize', function() {
-  return this.$get('todos').getSize();
-})
 
 /**
  * Return the todo items which are appropriate for the current
@@ -1280,6 +1364,14 @@ TP.JSONContent.addSubtype('todo:model');
     default:
       return this.$get('todos');
   }
+});
+
+/**
+ * Return true if all items in the list are complete.
+ * @return {Boolean}
+ */
+'todo:model'.addInstMethod('isComplete', function() {
+  return this.getActiveCount() === 0;
 });
 
 /**
@@ -1306,74 +1398,6 @@ TP.JSONContent.addSubtype('todo:model');
   this.set('filter', filter);
 });
 
-// ---
-// Event Handlers
-// ---
-
-/**
- * Respond to notifications of activation of the todo:clear control.
- */
-'todo:model'.addHandler('onClearCompleted', function(signal) {
-  this.clearCompleted();
-});
-
-/**
- * Respond to notification of a new todo item title in the input
- * cell. The result is creation of a new item.
- * @param {Signal} signal The CreateTodo signal being handled.
- */
-'todo:model'.addHandler('onCreateTodo', function(signal) {
-  // Invoke the default TP.Content addItem call. NB: it will signal
-  // change for us.
-  this.addItem(signal.getPayload());
-});
-
-/**
- * Respond to notifications to remove a todo item. The index should
-   be provided in the payload.
- */ 
-'todo:model'.addHandler('onDeleteTodo', function(signal) {
-  var index = signal.getPayload().get('index');
-  if (TP.isNumber(index)) {
-    this.$get('todos').removeAt(index);
-    this.changed();
-  }
-});
-
-/**
- */
-'todo:model'.addHandler('onSelectFilter', function(signal) {
-  this.set('filter', signal.getValue());
-});
-
-/**
- * Respond to notifications to toggle (actually just set) the
- * completion state of a particular item. The index and complete
- * state should be in the signal payload.
- */
-'todo:model'.addHandler('onToggleComplete', function(signal) {
-  var payload = signal.getPayload();
-  var index = payload.get('index');
-  if (TP.isNumber(index)) {
-    var todo = this.$get('todos').at(index);
-    todo.set('completed', payload.get('completed'));
-    this.changed(todo);
-  }
-});
-
-/**
- * Respond to notifications that an item has been updated. The index
- * of the item and the new title should be in the signal.
- */
-'todo:model'.addHandler('onUpdateTodo', function(signal) {
-  var payload = signal.getPayload();
-  var index = payload.get('index');
-  if (TP.isNumber(index)) {
-    var todo = this.$get('todos').at(payload.get('index'));
-    todo.set('title', payload.get('title'));
-    this.changed(todo);
-  }
-});
 ```
 
 ##### todo\_app.js
@@ -1388,51 +1412,45 @@ for our todo:app tag we'd see it render as an html:section.
 ```
 'html:section'.addSubtype('todo:app');
 
-/**
- * Define the default model type to use. This gives us a variation
- * on dependency injection which allows us to alter model type use.
- * @type {TP.Content}
- */
-'todo:app'.addTypeAttribute('modelType', 'todo:model');
-
-// ---
-// Instance Definition
-// --- 
-
-/**
- * Each todo:app tag manages a todos list which serves as the model for
- * the embedded controls etc. That list is stored as 'todos'.
- * @type {Array}
- */
-'todo:app'.addInstAttribute('todos');
-
-/**
- * Do lazy model construction for each unique todo:app instance.
- */
-'todo:app'.addInstMethod('getTodos', function(signal) {
-
-  // Use the low-level getter to access the attribute. We do
-  // this since we're currently in getTodos and calling
-  // this.get('todos') would trigger recursion.
-  var model = this.$get('todos');
-
-  if (TP.notValid(model)) {
-    model = this.get('modelType').construct();
-    model.load();
-    this.set('todos', model);
-
-    // This is key. Make the model a delegate so it can handle
-    // events which are specific to the model without us having to
-    // write boilerplate methods to forward to it.
-    this.addDelegate(model);
-  }
-
-  return model;
-});
-
 // ---
 // Event handlers
 // --- 
+
+/**
+ * Respond to notifications of activation of the todo:clear control.
+ */
+'todo:app'.addHandler('onClearCompleted', function(signal) {
+  this.clearCompleted();
+});
+
+/**
+ * Respond to notification of a new todo item title in the input
+ * cell. The result is creation of a new item.
+ * @param {Signal} signal The CreateTodo signal being handled.
+ */
+'todo:app'.addHandler('onCreateTodo', function(signal) {
+  // Invoke the default TP.Content addItem call. NB: it will signal
+  // change for us.
+  this.addItem(signal.getPayload());
+});
+
+/**
+ * Respond to notifications to remove a todo item. The index should
+   be provided in the payload.
+ */ 
+'todo:app'.addHandler('onDeleteItem', function(signal) {
+  var index = signal.getPayload().get('index');
+  if (TP.isNumber(index)) {
+    this.$get('todos').removeAt(index);
+    this.changed();
+  }
+});
+
+/**
+ */
+'todo:app'.addHandler('onSelectFilter', function(signal) {
+  this.set('filter', signal.getValue());
+});
 
 /**
  * Respond to notifications of activation of the todo:toggle
@@ -1442,6 +1460,35 @@ for our todo:app tag we'd see it render as an html:section.
 'todo:app'.addHandler('onToggleAll', function(signal) {
   var checkbox = signal.getOrigin();
   this.getTodos().setComplete(checkbox.isChecked());
+});
+
+/**
+ * Respond to notifications to toggle (actually just set) the
+ * completion state of a particular item. The index and complete
+ * state should be in the signal payload.
+ */
+'todo:app'.addHandler('onToggleComplete', function(signal) {
+  var payload = signal.getPayload();
+  var index = payload.get('index');
+  if (TP.isNumber(index)) {
+    var todo = this.$get('todos').at(index);
+    todo.set('completed', payload.get('completed'));
+    this.changed(todo);
+  }
+});
+
+/**
+ * Respond to notifications that an item has been updated. The index
+ * of the item and the new title should be in the signal.
+ */
+'todo:app'.addHandler('onUpdateTodo', function(signal) {
+  var payload = signal.getPayload();
+  var index = payload.get('index');
+  if (TP.isNumber(index)) {
+    var todo = this.$get('todos').at(payload.get('index'));
+    todo.set('title', payload.get('title'));
+    this.changed(todo);
+  }
 });
 
 // ---
@@ -1471,10 +1518,10 @@ itself was an html:header so we subtype from that.
 
 /**
  * Respond to notifications of new todo input.
- * @param {TodoInput} signal The signal instance containing our
+ * @param {CreateItem} signal The signal instance containing our
  *     input cell and data.
  */
-'todo:input'.addHandler('onTodoInput', function(signal) {
+'todo:input'.addHandler('onCreateItem', function(signal) {
 
   var elem = signal.getOrigin();
   var value = elem.getValue();
@@ -1505,18 +1552,10 @@ elements which made up the former toggle.
 
 ```
 'html:div'.addSubtype('todo:toggle');
-
-/**
- * Observe any changes to overall list completion state. This
- * lets us update when all items are completed.
- */
-'todo:toggle'.addHandler('onRefreshToggle', function(signal) {
-  var model = signal.getOrigin();
-  this.getElement().setChecked(!model.hasActiveTodos());
-});
 ```
 
 One thing to point out is there's no "click handler" for this control.
+
 The checkbox markup includes on:activate="ToggleAll". The result is
 that our control will automatically trigger a semantic event without the
 need for a click handler.
@@ -1552,14 +1591,14 @@ todo:item.
  * This should notify the model to delete the time. The change
  * notice triggered by that should cause the list to re-render.
  */
-'todo:item'.addHandler('onDeleteTodo', function(signal) {
-  this.signal('DeleteTodo', { index: this.getIndex() });
+'todo:item'.addHandler('onDeleteItem', function(signal) {
+  this.signal('DeleteItem', { index: this.getIndex() });
 });
 
 /**
  * Respond to requests to edit a todo item's title.
  */
-'todo:item'.addHandler('onEditTodo', function(signal) {
+'todo:item'.addHandler('onEditItem', function(signal) {
 
   // Set the value of the input cell to the value of the label/item.
   this.getComponent('input[type="text"]').setValue(
@@ -1572,19 +1611,19 @@ todo:item.
 /**
  * Respond to notifications that an editing sequence has finished.
  */
-'todo:item'.addHandler('onTodoEdited', function(signal) {
+'todo:item'.addHandler('onItemEdited', function(signal) {
   
   var input = signal.getOrigin();
 
   // If the input cell is empty that's a delete.
   if (input.getValue() === '') {
-    this.signal('DeleteTodo', { index: this.getIndex() });
+    this.signal('DeleteItem', { index: this.getIndex() });
     return;
   }
 
   // If the input cell has a new title from our current title we update
   // the model appropriately.
-  this.signal('TodoEdited', {
+  this.signal('ItemEdited', {
     index: this.getIndex(),
     title: input.getValue()
   });
@@ -1714,25 +1753,16 @@ TP.JSONContent.addSubtype('todo:model');
   completed: false
 }); 
 
-'todo:model'.setStorageCycle(TP.CONTENT.STORAGE.SNAPSHOT);
-'todo:model'.setStorageType(TP.CONTENT.STORAGE.LOCAL);
-
 'todo:model'.addTypeConstant('FILTER', {
   ALL: 'all',
   ACTIVE: 'active',
   COMPLETE: 'complete'
 });
 
-'todo:model'.setTypeConstant('LOCAL_STORAGE_ID', 'todos-tibet');
-
 'todo:model'.addInstMethod('clearCompleted', function() {
   this.$get('todos').compact(function(todo) {
     return todo.get('completed'); 
   });
-});
-
-'todo:model'.addInstMethod('complete', function() {
-  return this.getActiveCount() === 0;
 });
 
 'todo:model'.addInstMethod('getActiveCount', function() {
@@ -1745,14 +1775,6 @@ TP.JSONContent.addSubtype('todo:model');
   return this.$get('todos').select(function(todo) {
     return todo.get('completed');
   }).getSize();
-})
-
-'todo:model'.addInstMethod('getFilter', function() {
-  return this.get('filter')
-}); 
-
-'todo:model'.addInstMethod('getSize', function() {
-  return this.$get('todos').getSize();
 })
 
 'todo:model'.addInstMethod('getTodos', function() {
@@ -1773,6 +1795,10 @@ TP.JSONContent.addSubtype('todo:model');
   }
 });
 
+'todo:model'.addInstMethod('isComplete', function() {
+  return this.getActiveCount() === 0;
+});
+
 'todo:model'.addInstMethod('setComplete', function(flag) {
   var todos = this.get('todos');
   todos.perform(function(todo) {
@@ -1789,17 +1815,21 @@ TP.JSONContent.addSubtype('todo:model');
   this.set('filter', filter);
 });
 
-'todo:model'.addHandler('onClearCompleted', function(signal) {
+// todo\_app.js
+
+'html:section'.addSubtype('todo:app');
+
+'todo:app'.addHandler('onClearCompleted', function(signal) {
   this.clearCompleted();
 });
 
-'todo:model'.addHandler('onCreateTodo', function(signal) {
+'todo:app'.addHandler('onCreateTodo', function(signal) {
   // Invoke the default TP.Content addItem call. NB: it will signal
   // change for us.
   this.addItem(signal.getPayload());
 });
 
-'todo:model'.addHandler('onDeleteTodo', function(signal) {
+'todo:app'.addHandler('onDeleteItem', function(signal) {
   var index = signal.getPayload().get('index');
   if (TP.isNumber(index)) {
     this.$get('todos').removeAt(index);
@@ -1807,7 +1837,12 @@ TP.JSONContent.addSubtype('todo:model');
   }
 });
 
-'todo:model'.addHandler('onToggleComplete', function(signal) {
+'todo:app'.addHandler('onToggleAll', function(signal) {
+  var checkbox = signal.getOrigin();
+  this.getTodos().setComplete(checkbox.isChecked());
+});
+
+'todo:app'.addHandler('onToggleComplete', function(signal) {
   var payload = signal.getPayload();
   var index = payload.get('index');
   if (TP.isNumber(index)) {
@@ -1817,7 +1852,7 @@ TP.JSONContent.addSubtype('todo:model');
   }
 });
 
-'todo:model'.addHandler('onUpdateTodo', function(signal) {
+'todo:app'.addHandler('onUpdateTodo', function(signal) {
   var payload = signal.getPayload();
   var index = payload.get('index');
   if (TP.isNumber(index)) {
@@ -1825,33 +1860,6 @@ TP.JSONContent.addSubtype('todo:model');
     todo.set('title', payload.get('title'));
     this.changed(todo);
   }
-});
-
-// todo\_app.js
-
-'html:section'.addSubtype('todo:app');
-
-'todo:app'.addTypeAttribute('modelType', 'todo:model');
-
-'todo:app'.addInstAttribute('todos');
-
-'todo:app'.addInstMethod('getTodos', function(signal) {
-  var model = this.$get('todos');
-
-  if (TP.notValid(model)) {
-    model = this.get('modelType').construct();
-    model.load();
-    this.set('todos', model);
-
-    this.addDelegate(model);
-  }
-
-  return model;
-});
-
-'todo:app'.addHandler('onToggleAll', function(signal) {
-  var checkbox = signal.getOrigin();
-  this.getTodos().setComplete(checkbox.isChecked());
 });
 
 'todo:app'.addHandler('onRetrieve', function(signal) {
@@ -1870,7 +1878,7 @@ TP.JSONContent.addSubtype('todo:model');
 
 'html:header'.addSubtype('todo:input');
 
-'todo:input'.addHandler('onTodoInput', function(signal) {
+'todo:input'.addHandler('onCreateItem', function(signal) {
   var elem = signal.getOrigin();
   var value = elem.getValue();
 
@@ -1885,11 +1893,6 @@ TP.JSONContent.addSubtype('todo:model');
 // todo\_toggle.js
 
 'html:div'.addSubtype('todo:toggle');
-
-'todo:toggle'.addHandler('onRefreshToggle', function(signal) {
-  var model = signal.getOrigin();
-  this.getElement().setChecked(!model.hasActiveTodos());
-});
 
 // todo\_list.js
 
@@ -1906,25 +1909,25 @@ TP.JSONContent.addSubtype('todo:model');
   });
 });
 
-'todo:item'.addHandler('onDeleteTodo', function(signal) {
-  this.signal('DeleteTodo', { index: this.getIndex() });
+'todo:item'.addHandler('onDeleteItem', function(signal) {
+  this.signal('DeleteItem', { index: this.getIndex() });
 });
 
-'todo:item'.addHandler('onEditTodo', function(signal) {
+'todo:item'.addHandler('onEditItem', function(signal) {
   this.getComponent('input[type="text"]').setValue(
     this.getComponent('label').getValue());
   this.addClass('edit');
 });
 
-'todo:item'.addHandler('onTodoEdited', function(signal) {
+'todo:item'.addHandler('onItemEdited', function(signal) {
   var input = signal.getOrigin();
 
   if (input.getValue() === '') {
-    this.signal('DeleteTodo', { index: this.getIndex() });
+    this.signal('DeleteItem', { index: this.getIndex() });
     return;
   }
 
-  this.signal('TodoEdited', {
+  this.signal('ItemEdited', {
     index: this.getIndex(),
     title: input.getValue()
   });
