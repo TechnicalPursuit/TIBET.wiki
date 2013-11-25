@@ -1426,9 +1426,9 @@ for our todo:app tag we'd see it render as an html:section.
 /**
  * Respond to notification of a new todo item title in the input
  * cell. The result is creation of a new item.
- * @param {Signal} signal The CreateTodo signal being handled.
+ * @param {Signal} signal The CreateItem signal being handled.
  */
-'todo:app'.addHandler('onCreateTodo', function(signal) {
+'todo:app'.addHandler('onCreateItem', function(signal) {
   // Invoke the default TP.Content addItem call. NB: it will signal
   // change for us.
   this.addItem(signal.getPayload());
@@ -1481,7 +1481,7 @@ for our todo:app tag we'd see it render as an html:section.
  * Respond to notifications that an item has been updated. The index
  * of the item and the new title should be in the signal.
  */
-'todo:app'.addHandler('onUpdateTodo', function(signal) {
+'todo:app'.addHandler('onUpdateItem', function(signal) {
   var payload = signal.getPayload();
   var index = payload.get('index');
   if (TP.isNumber(index)) {
@@ -1537,7 +1537,7 @@ itself was an html:header so we subtype from that.
   // Trigger a signal with the value of the new todo. This should be
   // picked up by a controller on the responder chain to update the
   // model.
-  this.signal('CreateTodo', {title: value});
+  this.signal('CreateItem', {title: value});
 
   // Clear the input cell.
   elem.clear();
@@ -1823,7 +1823,7 @@ TP.JSONContent.addSubtype('todo:model');
   this.clearCompleted();
 });
 
-'todo:app'.addHandler('onCreateTodo', function(signal) {
+'todo:app'.addHandler('onCreateItem', function(signal) {
   // Invoke the default TP.Content addItem call. NB: it will signal
   // change for us.
   this.addItem(signal.getPayload());
@@ -1852,7 +1852,7 @@ TP.JSONContent.addSubtype('todo:model');
   }
 });
 
-'todo:app'.addHandler('onUpdateTodo', function(signal) {
+'todo:app'.addHandler('onUpdateItem', function(signal) {
   var payload = signal.getPayload();
   var index = payload.get('index');
   if (TP.isNumber(index)) {
@@ -1886,7 +1886,7 @@ TP.JSONContent.addSubtype('todo:model');
     return;
   }
 
-  this.signal('CreateTodo', {title: value});
+  this.signal('CreateItem', {title: value});
   elem.clear();
 });
 
