@@ -709,7 +709,7 @@ saying `while(true)` or, iterate across "all the things".
 
 ```
 <li t:tag="{{@@typename}}">
-  <input type="checkbox" exist:checked="`completed`"/>
+  <input type="checkbox" exist:checked="`completed`" on:activate="ToggleComplete"/>
   <label on:dblclick="EditItem">`title`</label>
   <input type="text" value="`title`" on:change="ItemEdited">
   <button on:activate="DeleteItem"></button>
@@ -722,7 +722,8 @@ controls specific to a single todo item.
 The checkbox has its checked attribute bound to the completed property
 of the current $SCOPE (which will effectively be $ITEM based on the
 bind:repeat attribute which is automatically copied to the 'li' from the
-todo:item element in our todo:list template).
+todo:item element in our todo:list template). It also maps any
+activation of the control to fire a ToggleComplete signal.
 
 The label has a "content binding" for the title property. It also uses
 an on:dblclick attribute to remap dblclick events into EditItem events.
@@ -884,7 +885,7 @@ If you fully expand all our templates into a single top-level index.xhtml
     </div>
     <ul t:tag="todo:list" bind:in="`todos`">
       <li t:tag="todo:item" bind:repeat="true">
-        <input type="checkbox" exist:checked="`completed`"/>
+        <input type="checkbox" exist:checked="`completed`" on:activate="ToggleComplete"/>
         <label on:dblclick="EditItem">`title`</label>
         <input type="text" value="`title`" on:change="ItemEdited">
         <button on:activate="DeleteItem"></button>
@@ -1231,18 +1232,21 @@ models and controllers.
 
 The main.js file is a common bootstrap file for all TIBET applications.
 This is the logical place to put any startup configuration logic for your
-application. In our case we need to attach our controller to the
-Application as a delegate. 
+application you don't want in a specific tag type. 
+
+For everything to work properly we need to attach our controller to the
+Application as a delegate. This will tie our todo:app tag into the
+responder chain so it can serve as a common handler for events.
+
+TIBET sends an AppStart sequence of signals when it begins running your
+application so an easy way to tie our controller into place is to
+leverage an onAppStart handler.
 
 ```
 Application.addHandler('onAppStart', function(signal) {
   this.addDelegate('todo:app');
 });
 ```
-
-Making todo:app an Application delegate means it will be in the
-responder chain for every event which isn't handled by some lower-level
-component.
 
 ##### todo\_model.js
 
@@ -1267,34 +1271,41 @@ general form:
 ```
 
 The todos array contains entries for each todo item. Keys are based on
-the specification: title, completed. We dispense with the
-specification-recommended 'id' key since unique ids aren't necessary,
-the index in the todo list is sufficient for all the operations we
-support. The filter key is used to store the current filtering state of
-the model (per the spec).
+suggestions from the specification: title, completed. We dispense with the
+specification-recommended 'id' key since unique ids aren't necessary.
+
+The filter key is used to store the current filtering state of the model
+(per the spec).
+
+Below is the implementation in heavily commented form to help clarify
+the purpose of each method in the model. Note that we've commented on
+which controls impact/require which methods. This isn't typical for a
+model obviously since we don't want the model to be aware of its
+consumers. For example purposes it helps clarify things though.
 
 ```
 // ---
 // Type Definition
 // ---
 
-/**
- * Create a type specific to managing todo:list/todo:item data. 
- */
 TP.JSONContent.addSubtype('todo:model');
 
 // Tell the type what key is used to access the item array.
+// TP.JSONContent provides generic support for collection-oriented JSON.
 'todo:model'.setItemKey('todos');
 
-// Tell the type what object to clone as an item template.
+// Tell the type what object to clone as an item template. Along with
+// collection-oriented support the TP.JSONContent type provides basic
+// CRUD support. We need to tell it what to use during addItem calls.
 'todo:model'.setItemTemplate({
   title: 'title',
   completed: false
 }); 
 
 /**
- * Provide type-specific filtering constants. These should be used
- * by any callers who want to update the filter property.
+ * Provide type-specific filtering constants. Strictly-speaking we could
+ * skip these and avoid validating the filter setting. Or we could use a
+ * JSON Schema to define them. For this demo we'll do it manually.
  * @type {Enum}
  */
 'todo:model'.addTypeConstant('FILTER', {
@@ -1308,66 +1319,66 @@ TP.JSONContent.addSubtype('todo:model');
 // ---
 
 /**
- * Clear all todos from the list which have been completed.
+ * Clear all todos from the list which have been completed. The
+ * todo:clear control ultimately results in this method being called.
  */
 'todo:model'.addInstMethod('clearCompleted', function() {
-  this.$get('todos').compact(function(todo) {
+  this.$get('content').compact(function(todo) {
     return todo.get('completed'); 
   });
+  this.changed();
 });
 
 /**
- * Return the count of active items still todo.
+ * Return the count of active items still todo. The todo:count control
+ * makes use of this information.
  * @return {Number}
  */
 'todo:model'.addInstMethod('getActiveCount', function() {
-  return this.$get('todos').select(function(todo) {
+  return this.$get('content').select(function(todo) {
     return !todo.get('completed');
   }).getSize();
 })
 
 /**
- * Returns the count of completed items in the list.
+ * Returns the count of completed items in the list. The todo:clear
+ * control displays this number for reference.
  * @return {Number}
  */
 'todo:model'.addInstMethod('getCompleteCount', function() {
-  return this.$get('todos').select(function(todo) {
+  return this.$get('content').select(function(todo) {
     return todo.get('completed');
   }).getSize();
 });
 
 /**
- * Returns the current filter value.
- * @return {String}
- */
-'todo:model'.addInstMethod('getFilter', function() {
-  return this.get('filter')
-}); 
-
-/**
  * Return the todo items which are appropriate for the current
- * filter state.
+ * filter state. The todo:list control displays only those items which
+ * match the current filter state. This provides that list.
  */
 'todo:model'.addInstMethod('getTodos', function() {
+  var type = this.get('type');
   var filter = this.get('filter');
 
   switch (filter) {
     case type.FILTER.ACTIVE:
-      return this.$get('todos').select(function(todo) {
+      return this.$get('content').select(function(todo) {
         return !todo.get('completed');
       });
       break;
     case type.FILTER.COMPLETE:
-      return this.$get('todos').select(function(todo) {
+      return this.$get('content').select(function(todo) {
         return todo.get('completed');
       });
     default:
-      return this.$get('todos');
+      return this.$get('content');
   }
 });
 
 /**
- * Return true if all items in the list are complete.
+ * Return true if all items in the list are complete. The todo:toggle
+ * control relies on this to ensure it reflects the proper state. If all
+ * items are complete then the toggle is checked.
  * @return {Boolean}
  */
 'todo:model'.addInstMethod('isComplete', function() {
@@ -1375,19 +1386,22 @@ TP.JSONContent.addSubtype('todo:model');
 });
 
 /**
- * Set the completed state on all todos to the value provided.
+ * Set the completed state on all todos to the value provided. The
+ * todo:toggle control ultimately triggers this method to force all
+ * items to reflect whatever state the toggle has.
  * @param {Boolean} flag The new completed state to be set.
  */
 'todo:model'.addInstMethod('setComplete', function(flag) {
-  var todos = this.get('todos');
+  var todos = this.get('content');
   todos.perform(function(todo) {
-    todo.set('completed', flag);
+    todo.set('completed', flag, false);   // turn off signaling w/'false'
   });
-  this.changed(todos);
+  this.changed(todos);    // signal once all changes are complete.
 });
 
 /**
- * Sets the current filter for Todo items.
+ * Sets the current filter observed by the getTodos method. The
+ * todo:filters control ultimately directs the value here.
  * @param {String} filter A filter string from the FILTER constants.
  */
 'todo:model'.addInstMethod('setFilter', function(filter) {
@@ -1395,118 +1409,193 @@ TP.JSONContent.addSubtype('todo:model');
   if (!filters.hasKey(filter)) {
     this.raise('InvalidFilter', filter);
   }
-  this.set('filter', filter);
+  this.set('filter', filter);   // This triggers change() for us.
 });
-
 ```
+
+That's our model.
+
+As you'd expect todo:model is focused on encapsulating the actual data
+such that consumers are not aware of whether it's stored as JSON, XML,
+random strings, etc. The only thing that consumers need to be concerned
+about is the API the model supports and that it trigger the proper
+change() notifications when it mutates.
+
+Although we've gone to the trouble to comment on related controls it's
+important to note that this model is completely reusable regardless of
+the specifics of any particular UI. We can build any Todo UI we'd like
+using this model.
+
+On to the primary controller.
 
 ##### todo\_app.js
 
-Each custom tag we want to use needs a type to go with it. Typically
-when encapsulating pre-existing HTML as we're doing in this case you'd
-just subtype off of the original markup. This approach means that by
-default when the tag renders it will get the behavior found in that
-supertype. In particular, if we didn't alter the template or rendering
-for our todo:app tag we'd see it render as an html:section.
+The todo:app tag is an example of what we'd call a "controller tag" in
+that its responsibilities focus on managing the events across a set of
+subcomponents and tying them to a model. It's an "application
+controller" in classical MVC terms.
+
+As we showed in the template overview the todo:app tag is a section
+element which renders the various tags which make up the 'real UI'.
+Those tags trigger events which trickle up the responder chain through
+their encapsulating tags. 
+
+The todo:app tag's role is to provide a common binding scope for the
+model, thereby tying that model to the embedded controls, and to provide
+a common backstop for the events triggered by those embedded controls.
 
 ```
 'html:section'.addSubtype('todo:app');
 
 // ---
-// Event handlers
-// --- 
+// CRUD Handlers
+// ---
 
 /**
- * Respond to notifications of activation of the todo:clear control.
- */
-'todo:app'.addHandler('onClearCompleted', function(signal) {
-  this.clearCompleted();
-});
-
-/**
- * Respond to notification of a new todo item title in the input
- * cell. The result is creation of a new item.
+ * Respond to notifications of new item content in the todo:input cell.
  * @param {Signal} signal The CreateItem signal being handled.
  */
 'todo:app'.addHandler('onCreateItem', function(signal) {
-  // Invoke the default TP.Content addItem call. NB: it will signal
-  // change for us.
-  this.addItem(signal.getPayload());
+  this.getModel().createItem(signal.getPayload());
 });
 
 /**
- * Respond to notifications to remove a todo item. The index should
-   be provided in the payload.
+ * Respond to notifications from the todo:item's delete button.
+ * @param {Signal} signal The DeleteItem signal being handled.
  */ 
 'todo:app'.addHandler('onDeleteItem', function(signal) {
-  var index = signal.getPayload().get('index');
-  if (TP.isNumber(index)) {
-    this.$get('todos').removeAt(index);
-    this.changed();
-  }
+  this.getModel().deleteItem(signal.getPayload());
 });
 
 /**
- */
-'todo:app'.addHandler('onSelectFilter', function(signal) {
-  this.set('filter', signal.getValue());
-});
-
-/**
- * Respond to notifications of activation of the todo:toggle
- * control. Our goal is to set all items in the todo list to have
- * a completed state matching the checked state of the checkbox.
- */
-'todo:app'.addHandler('onToggleAll', function(signal) {
-  var checkbox = signal.getOrigin();
-  this.getTodos().setComplete(checkbox.isChecked());
-});
-
-/**
- * Respond to notifications to toggle (actually just set) the
- * completion state of a particular item. The index and complete
- * state should be in the signal payload.
- */
-'todo:app'.addHandler('onToggleComplete', function(signal) {
-  var payload = signal.getPayload();
-  var index = payload.get('index');
-  if (TP.isNumber(index)) {
-    var todo = this.$get('todos').at(index);
-    todo.set('completed', payload.get('completed'));
-    this.changed(todo);
-  }
-});
-
-/**
- * Respond to notifications that an item has been updated. The index
- * of the item and the new title should be in the signal.
+ * Respond to notifications that a todo:item input cell has changed value.
+ * @param {Signal} signal The UpdateItem signal being handled.
  */
 'todo:app'.addHandler('onUpdateItem', function(signal) {
-  var payload = signal.getPayload();
-  var index = payload.get('index');
-  if (TP.isNumber(index)) {
-    var todo = this.$get('todos').at(payload.get('index'));
-    todo.set('title', payload.get('title'));
-    this.changed(todo);
-  }
+  this.getModel().updateItem(signal.getPayload());
+});
+
+// ---
+// Non-CRUD Handlers
+// ---
+
+/**
+ * Respond to notifications of activation of the todo:clear control.
+ * @param {Signal} signal The ClearCompleted signal being handled.
+ */
+'todo:app'.addHandler('onClearCompleted', function(signal) {
+  this.getModel().clearCompleted();
+});
+
+/**
+ * Respond to notifications from the todo:filters control of filter change.
+ * @param {Signal} signal The SetFilter signal being handled.
+ */
+'todo:app'.addHandler('onSetFilter', function(signal) {
+  this.getModel().setFilter(signal.getPayload('value'));
+});
+
+/**
+ * Respond to notifications of activation of the todo:toggle control.
+ * @param {Signal} signal The ToggleAll signal being handled.
+ */
+'todo:app'.addHandler('onToggleAll', function(signal) {
+  this.getModel().setComplete(signal.getPayload('value'));
 });
 
 // ---
 // Routes
 // ---
 
+// Routes of the form '/'
 'todo:app'.addHandler('onRetrieve', function(signal) {
-  this.getTodos().set('filter', 'todo:model'.FILTER.ALL);
+  this.getModel().set('filter', this.getModel().getType().FILTER.ALL);
 });
 
+// Routes of the form '/active'
 'todo:app'.addHandler('onRetrieveActive', function(signal) {
-  this.getTodos().set('filter', 'todo:model'.FILTER.ACTIVE);
+  this.getModel().set('filter', this.getModel().getType().FILTER.ACTIVE);
 });
 
+// Routes of the form '/completed'
 'todo:app'.addHandler('onRetrieveCompleted', function(signal) {
-  this.getTodos().set('filter', 'todo:model'.FILTER.COMPLETE);
+  this.getModel().set('filter', this.getModel().getType().FILTER.COMPLETE);
 });
 ```
+
+One thing that should jump out at you right away is how the CRUD methods
+look an awful lot like boilerplate code. And you'd be right. Which is
+why you don't actually have to implement them. You can remove all that
+code and add one line:
+
+```
+'todo:app'.addMixin('t:crud');
+```
+
+This mixes in default handlers for all CRUD-related methods which
+forward to the receiver's model instance.
+
+With that change our todo:app controller is reduced to:
+
+```
+'html:section'.addSubtype('todo:app');
+
+// Add default model CRUD support.
+'todo:app'.addMixin('t:crud');
+
+/**
+ * Respond to notifications of activation of the todo:clear control.
+ * @param {Signal} signal The ClearCompleted signal being handled.
+ */
+'todo:app'.addHandler('onClearCompleted', function(signal) {
+  this.getModel().clearCompleted();
+});
+
+/**
+ * Respond to notifications from the todo:filters control of filter change.
+ * @param {Signal} signal The SetFilter signal being handled.
+ */
+'todo:app'.addHandler('onSetFilter', function(signal) {
+  this.getModel().setFilter(signal.getPayload('value'));
+});
+
+/**
+ * Respond to notifications of activation of the todo:toggle control.
+ * @param {Signal} signal The ToggleAll signal being handled.
+ */
+'todo:app'.addHandler('onToggleAll', function(signal) {
+  this.getModel().setComplete(signal.getPayload('value'));
+});
+
+// ---
+// Routes
+// ---
+
+// Routes of the form '/'
+'todo:app'.addHandler('onRetrieve', function(signal) {
+  this.getModel().set('filter', this.getModel().getType().FILTER.ALL);
+});
+
+// Routes of the form '/active'
+'todo:app'.addHandler('onRetrieveActive', function(signal) {
+  this.getModel().set('filter', this.getModel().getType().FILTER.ACTIVE);
+});
+
+// Routes of the form '/completed'
+'todo:app'.addHandler('onRetrieveCompleted', function(signal) {
+  this.getModel().set('filter', this.getModel().getType().FILTER.COMPLETE);
+});
+```
+
+With that change we're left with a few wrappers for API specific to the
+particular model we're using and the routing handlers for our
+application's routes.
+
+The remaining files are widget-specific and their construction is one of
+the reasons this controller is so simple. As you'll notice, there are no
+dependencies in this controller on any particular control elements or
+APIs. The entire interface is defined in terms of signals and their
+payloads. That's about as loosely-coupled as you can get.
 
 ##### todo\_input.js
 
@@ -1522,21 +1611,15 @@ itself was an html:header so we subtype from that.
  *     input cell and data.
  */
 'todo:input'.addHandler('onCreateItem', function(signal) {
-
   var elem = signal.getOrigin();
   var value = elem.getValue();
 
-  // Verify field isn't empty. If our markup is working properly we
-  // shouldn't be notified of input when it's empty since we're
-  // using an input formatter with 'trim'. But if the markup were to
-  // change we'd still want to verify things here in the handler.
-  if (value === '') {
+  // Ensure field has a true value. Otherwise this is a noop per spec.
+  if (value.trim() === '') {
     return;
   }
 
-  // Trigger a signal with the value of the new todo. This should be
-  // picked up by a controller on the responder chain to update the
-  // model.
+  // Fire a signal containing the title/value pair for the new item.
   this.signal('CreateItem', {title: value});
 
   // Clear the input cell.
@@ -1544,21 +1627,37 @@ itself was an html:header so we subtype from that.
 });
 ```
 
+As you'll notice, this control has no direct dependency on a model or
+any other component. It operates independently and encapsulates the
+specific nature of the elements it contains. Signaling provides the
+connection.
+
 ##### todo\_toggle.js
 
 The former `#toggle-all` checkbox is now part of the todo:toggle tag.
-The tag itself outputs a DIV element to encapsulate the input and label
+The tag itself outputs a 'div' element to encapsulate the input and label
 elements which made up the former toggle.
 
 ```
 'html:div'.addSubtype('todo:toggle');
+
+/**
+ * Respond to notifications of activation of the todo:toggle checkbox.
+ * @param {Signal} signal The ToggleAll signal being handled.
+ */
+'todo:app'.addHandler('onToggleAll', function(signal) {
+  var elem = signal.getOrigin();
+  var value = elem.isChecked();
+
+  this.signal('ToggleAll', {value: value});
+});
 ```
 
-One thing to point out is there's no "click handler" for this control.
-
-The checkbox markup includes on:activate="ToggleAll". The result is
-that our control will automatically trigger a semantic event without the
-need for a click handler.
+As with our todo:input cell, the todo:toggle control's logic revolves
+around handling events from its specific markup and recasting them into
+a public "API" of signals other components can respond to. This approach
+allows each control to completely alter its internals without any impact
+on components which have embedded it.
 
 ##### todo\_list.js
 
@@ -1566,10 +1665,9 @@ need for a click handler.
 'html:ul'.addSubtype('todo:list');
 ```
 
-Yep, that's it for the list. There's no functionality specific to the
-list itself which isn't default behavior for lists in general. We only
-use a custom subtype because we want custom items in the form of
-todo:item.
+There's no functionality specific to the list itself which isn't default
+behavior for lists in general. We only use a custom subtype because we
+want custom items in the form of todo:item tags.
 
 ##### todo\_item.js
 
@@ -1577,64 +1675,71 @@ todo:item.
 'html:li'.addSubtype('todo:item');
 
 /**
- * Respond to notification that an item should toggle its
- * completion state.
-'todo:item'.addHandler('onToggleComplete', function(signal) {
-  this.signal('ToggleTodoComplete', {
-    index: this.getIndex(),
-    completed: signal.getOrigin().getValue()
-  });
-});
-
-/**
  * Respond to notification that the delete button has been pressed.
- * This should notify the model to delete the time. The change
- * notice triggered by that should cause the list to re-render.
+ * @param {Signal} signal The DeleteItem signal being handled.
  */
 'todo:item'.addHandler('onDeleteItem', function(signal) {
-  this.signal('DeleteItem', { index: this.getIndex() });
+  var elem = signal.getOrigin();
+  var index = elem.getIndex();
+
+  this.signal('DeleteItem', {index: index});
 });
 
 /**
  * Respond to requests to edit a todo item's title.
+ * @param {Signal} signal The EditItem signal being handled.
  */
 'todo:item'.addHandler('onEditItem', function(signal) {
-
-  // Set the value of the input cell to the value of the label/item.
-  this.getComponent('input[type="text"]').setValue(
-    this.getComponent('label').getValue());
-
-  // Update the class so our CSS will show/hide the right subelements.
   this.addClass('edit');
 });
 
 /**
  * Respond to notifications that an editing sequence has finished.
+ * @param {Signal} signal The ItemEdited signal being handled.
  */
 'todo:item'.addHandler('onItemEdited', function(signal) {
-  
-  var input = signal.getOrigin();
+  var elem = signal.getOrigin(); 
+  var index = elem.getIndex();
+  var value = input.getValue().trim();
 
   // If the input cell is empty that's a delete.
-  if (input.getValue() === '') {
-    this.signal('DeleteItem', { index: this.getIndex() });
+  if (value === '') {
+    this.signal('DeleteItem', {index: index});
     return;
   }
 
-  // If the input cell has a new title from our current title we update
-  // the model appropriately.
-  this.signal('ItemEdited', {
-    index: this.getIndex(),
-    title: input.getValue()
-  });
+  // If the input cell has a new title from our current title we update.
+  this.signal('UpdateItem', {index: index, title: value});
 
   // Clear the value of the input cell.
-  input.clear();
+  elem.clear();
 
   // Remove the editor class so we go back to displaying normally.
-  this.removeClass('edit');
+  elem.removeClass('edit');
+});
+
+/**
+ * Respond to notifications from the completion checkbox.
+ * @param {Signal} signal The ToggleComplete signal being handled.
+ */
+'todo:item'.addHandler('onToggleComplete', function(signal) {
+  var elem = signal.getOrigin();
+  var index = elem.getIndex();
+  var value = elem.isChecked();
+
+  this.signal('UpdateItem', {index: index, completed: value});
 });
 ```
+
+Our todo:input effectively has two means by which you can delete an
+item, one by which you can update its completion status, and one by
+which you can update its title. These are all managed through the
+handlers on this type.
+
+Changes that need to be reflected in the model are signaled using either
+a DeleteItem or UpdateItem signal containing the item index and any
+additional data necessary. This represents the "model API" which
+connects the controls.
 
 ##### todo\_status.js
 
@@ -1668,6 +1773,11 @@ it to update its display. The only thing we need to do is supply a
 helper method in the form of pluralize() which can return the proper
 form of 'item' or 'items'.
 
+In a more reusable implementation we'd probably move the pluralize
+function to the String class via an extension and update the binding to
+use @@String.pluralize. Over time we'd be able to make pluralize more
+generic and powerful.
+
 ##### todo\_filters.js
 
 ```
@@ -1675,19 +1785,20 @@ form of 'item' or 'items'.
 
 /**
  * Respond to notification of a click on one of the filters.
- * @param {Signal} signal The signal containing selection data.
+ * @param {Signal} signal The SetFilter signal being handled.
  */
 'todo:filters'.addHandler('onSetFilter', function(signal) {
-  var origin = signal.getOrigin();
+  var elem = signal.getOrigin();
 
-  // Find the appropriate link element.
-  if (origin.getTagType() === 'html:a') {
-    link = origin;
+  // Find the appropriate link element. To be explicit we should be sure
+  // we didn't get the click from an 'li'.
+  if (elem.getTagType() === 'html:a') {
+    link = elem;
   } else {
-    link = origin.getComponent('a');
+    link = elem.getComponent('a');
   } 
 
-  this.signal('SelectFilter', link.getAttribute('title'));
+  this.signal('SetFilter', {value: link.getAttribute('data-filter')});
 });
 
 /**
@@ -1698,21 +1809,16 @@ form of 'item' or 'items'.
  * particular widget.
  */
 'todo:filters'.addInstMethod('render', function(node) {
-  
-  // Do the normal rendering work.
+  // TIBET'an for "callSuper", but smart enough to handle JS quirks.
   this.callNextMethod('render', node);
 
-  // Make sure we reflect the proper link as selected.
   this.refreshSelected();
 });
 
 /**
- * Set the proper link to selected based on the current filter
- * value.
+ * Set the proper link to selected based on the current filter.
  */
 'todo:filters'.addInstMethod('refreshSelected', function() {
-  // Update to display the proper style for the current filter
-  // state.
   var filter = this.getAttribute('data-filter');
   this.getComponents('a').perform(function(link) {
     if (link.getAttribute('title') === filter) {
@@ -1723,6 +1829,16 @@ form of 'item' or 'items'.
   });
 });
 ```
+
+There's a little more going on in this widget, largely due to our need
+to migrate a class="selected" value to the proper link so it matches
+whatever value the model has for 'filter'.
+
+Of special note is that in this widget we override the default 'render'
+method so we can add the refreshSelected call. The callNextMethod
+invocation is TIBET's way of doing a 'callSuper' but it's smart enough
+to handle cases where the object has its own "local" method and to avoid
+hard-coded dependencies on supertypes.
 
 ##### todo\_clear.js
 
@@ -1739,11 +1855,7 @@ We've provided pretty heavily commented code to this point. Let's take a
 look at it without all the comments and commentary.
 
 ```
-//  main.js
-
-Application.addDelegate('todo:app');
-
-//  todo\_model.js
+// todo_model.js
 
 TP.JSONContent.addSubtype('todo:model');
 
@@ -1760,38 +1872,40 @@ TP.JSONContent.addSubtype('todo:model');
 });
 
 'todo:model'.addInstMethod('clearCompleted', function() {
-  this.$get('todos').compact(function(todo) {
+  this.$get('content').compact(function(todo) {
     return todo.get('completed'); 
   });
+  this.changed();
 });
 
 'todo:model'.addInstMethod('getActiveCount', function() {
-  return this.$get('todos').select(function(todo) {
+  return this.$get('content').select(function(todo) {
     return !todo.get('completed');
   }).getSize();
 })
 
 'todo:model'.addInstMethod('getCompleteCount', function() {
-  return this.$get('todos').select(function(todo) {
+  return this.$get('content').select(function(todo) {
     return todo.get('completed');
   }).getSize();
-})
+});
 
 'todo:model'.addInstMethod('getTodos', function() {
+  var type = this.get('type');
   var filter = this.get('filter');
 
   switch (filter) {
     case type.FILTER.ACTIVE:
-      return this.$get('todos').select(function(todo) {
+      return this.$get('content').select(function(todo) {
         return !todo.get('completed');
       });
       break;
     case type.FILTER.COMPLETE:
-      return this.$get('todos').select(function(todo) {
+      return this.$get('content').select(function(todo) {
         return todo.get('completed');
       });
     default:
-      return this.$get('todos');
+      return this.$get('content');
   }
 });
 
@@ -1800,9 +1914,9 @@ TP.JSONContent.addSubtype('todo:model');
 });
 
 'todo:model'.addInstMethod('setComplete', function(flag) {
-  var todos = this.get('todos');
+  var todos = this.get('content');
   todos.perform(function(todo) {
-    todo.set('completed', flag);
+    todo.set('completed', flag, false);
   });
   this.changed(todos);
 });
@@ -1815,66 +1929,37 @@ TP.JSONContent.addSubtype('todo:model');
   this.set('filter', filter);
 });
 
-// todo\_app.js
+// todo_app.js
 
 'html:section'.addSubtype('todo:app');
 
+'todo:app'.addMixin('t:crud');
+
 'todo:app'.addHandler('onClearCompleted', function(signal) {
-  this.clearCompleted();
+  this.getModel().clearCompleted();
 });
 
-'todo:app'.addHandler('onCreateItem', function(signal) {
-  // Invoke the default TP.Content addItem call. NB: it will signal
-  // change for us.
-  this.addItem(signal.getPayload());
-});
-
-'todo:app'.addHandler('onDeleteItem', function(signal) {
-  var index = signal.getPayload().get('index');
-  if (TP.isNumber(index)) {
-    this.$get('todos').removeAt(index);
-    this.changed();
-  }
+'todo:app'.addHandler('onSetFilter', function(signal) {
+  this.getModel().setFilter(signal.getPayload('value'));
 });
 
 'todo:app'.addHandler('onToggleAll', function(signal) {
-  var checkbox = signal.getOrigin();
-  this.getTodos().setComplete(checkbox.isChecked());
-});
-
-'todo:app'.addHandler('onToggleComplete', function(signal) {
-  var payload = signal.getPayload();
-  var index = payload.get('index');
-  if (TP.isNumber(index)) {
-    var todo = this.$get('todos').at(index);
-    todo.set('completed', payload.get('completed'));
-    this.changed(todo);
-  }
-});
-
-'todo:app'.addHandler('onUpdateItem', function(signal) {
-  var payload = signal.getPayload();
-  var index = payload.get('index');
-  if (TP.isNumber(index)) {
-    var todo = this.$get('todos').at(payload.get('index'));
-    todo.set('title', payload.get('title'));
-    this.changed(todo);
-  }
+  this.getModel().setComplete(signal.getPayload('value'));
 });
 
 'todo:app'.addHandler('onRetrieve', function(signal) {
-  this.getTodos().set('filter', 'todo:model'.FILTER.ALL);
+  this.getModel().set('filter', this.getModel().getType().FILTER.ALL);
 });
 
 'todo:app'.addHandler('onRetrieveActive', function(signal) {
-  this.getTodos().set('filter', 'todo:model'.FILTER.ACTIVE);
+  this.getModel().set('filter', this.getModel().getType().FILTER.ACTIVE);
 });
 
 'todo:app'.addHandler('onRetrieveCompleted', function(signal) {
-  this.getTodos().set('filter', 'todo:model'.FILTER.COMPLETE);
+  this.getModel().set('filter', this.getModel().getType().FILTER.COMPLETE);
 });
 
-// todo\_input.js
+// todo_input.js
 
 'html:header'.addSubtype('todo:input');
 
@@ -1882,65 +1967,76 @@ TP.JSONContent.addSubtype('todo:model');
   var elem = signal.getOrigin();
   var value = elem.getValue();
 
-  if (value === '') {
+  if (value.trim() === '') {
     return;
   }
 
+  // Fire a signal containing the title/value pair for the new item.
   this.signal('CreateItem', {title: value});
+
+  // Clear the input cell.
   elem.clear();
 });
 
-// todo\_toggle.js
+// todo_toggle.js
 
 'html:div'.addSubtype('todo:toggle');
 
-// todo\_list.js
+'todo:app'.addHandler('onToggleAll', function(signal) {
+  var elem = signal.getOrigin();
+  var value = elem.isChecked();
+
+  this.signal('ToggleAll', {value: value});
+});
+
+// todo_list.js
 
 'html:ul'.addSubtype('todo:list');
 
-// todo\_item.js
+// todo_item.js
 
 'html:li'.addSubtype('todo:item');
 
-'todo:item'.addHandler('onToggleComplete', function(signal) {
-  this.signal('ToggleTodoComplete', {
-    index: this.getIndex(),
-    completed: signal.getOrigin().getValue()
-  });
-});
-
 'todo:item'.addHandler('onDeleteItem', function(signal) {
-  this.signal('DeleteItem', { index: this.getIndex() });
+  var elem = signal.getOrigin();
+  var index = elem.getIndex();
+
+  this.signal('DeleteItem', {index: index});
 });
 
 'todo:item'.addHandler('onEditItem', function(signal) {
-  this.getComponent('input[type="text"]').setValue(
-    this.getComponent('label').getValue());
   this.addClass('edit');
 });
 
 'todo:item'.addHandler('onItemEdited', function(signal) {
-  var input = signal.getOrigin();
+  var elem = signal.getOrigin(); 
+  var index = elem.getIndex();
+  var value = input.getValue().trim();
 
-  if (input.getValue() === '') {
-    this.signal('DeleteItem', { index: this.getIndex() });
+  if (value === '') {
+    this.signal('DeleteItem', {index: index});
     return;
   }
 
-  this.signal('ItemEdited', {
-    index: this.getIndex(),
-    title: input.getValue()
-  });
+  this.signal('UpdateItem', {index: index, title: value});
 
-  input.clear();
-  this.removeClass('edit');
+  elem.clear();
+  elem.removeClass('edit');
 });
 
-// todo\_status.js
+'todo:item'.addHandler('onToggleComplete', function(signal) {
+  var elem = signal.getOrigin();
+  var index = elem.getIndex();
+  var value = elem.isChecked();
+
+  this.signal('UpdateItem', {index: index, completed: value});
+});
+
+// todo_status.js
 
 'html:footer'.addSubtype('todo:status');
 
-// todo\_count.js
+// todo_count.js
 
 'html:span'.addSubtype('todo:count');
 
@@ -1952,20 +2048,20 @@ TP.JSONContent.addSubtype('todo:model');
     }
 });
 
-// todo\_filters.js
+// todo_filters.js
 
 'html:ul'.addSubtype('todo:filters');
 
 'todo:filters'.addHandler('onSetFilter', function(signal) {
-  var origin = signal.getOrigin();
+  var elem = signal.getOrigin();
 
-  if (origin.getTagType() === 'html:a') {
-    link = origin;
+  if (elem.getTagType() === 'html:a') {
+    link = elem;
   } else {
-    link = origin.getComponent('a');
+    link = elem.getComponent('a');
   } 
 
-  this.signal('SelectFilter', link.getAttribute('title'));
+  this.signal('SetFilter', {value: link.getAttribute('data-filter')});
 });
 
 'todo:filters'.addInstMethod('render', function(node) {
@@ -1984,7 +2080,7 @@ TP.JSONContent.addSubtype('todo:model');
   });
 });
 
-// todo\_clear.js
+// todo_clear.js
 
 'html:button'.addSubtype('todo:clear');
 ```
@@ -1992,18 +2088,27 @@ TP.JSONContent.addSubtype('todo:model');
 ### Summary
 
 All told, and depending on your particular formatting preferences, we're
-looking at roughly 200 lines of code, half of which are focused on the
-reusable todo:model type.
+looking at roughly 200 lines of code. The thing is, virtually all of
+that code is reusable.
 
-The bulk of the remaining logic is in two places, the todo:app tag and
-the todo:item tag. This makes sense since the items are what we're
-really interacting with and the todo:app tag is the controller which
-bridges between our loosely-coupled components and our model. Most
-importantly in our minds is that each chunk of functionality is bound
-tightly to the tags it operates on via the tag type system. None of
-these components have direct connections to each other, all can be
-swapped out, upgraded, removed, etc. without impacting the overall
-application or the code in the other components.
+Each widget is fully encapsulated. There is no leakage of what specific
+elements make up each widget. 
+
+At the model level there is no leakage of what the nature of the model
+might be. It could be JSON. It could be XML. It could be some other
+format. All that matters is its API.
+
+In a similar fashion, if you look back at the todo:app controller you'll
+notice it doesn't access a single element of UI, nor does it rely on
+specific knowledge of the model other than its public API. The todo:app
+could have leveraged a model stored in an Amazon bucket and written in XML
+and it wouldn't have to change a single line of code.
+
+Finally, you'll notice that there's essentially zero boilerplate code.
+No addListener calls. No element-specific calls. Everything is
+encapsulated such that the widgets, controllers, and models can all
+change independently as long as they maintain the same API and signaling
+payload interfaces.
 
 # Functionality (Item-By-Item)
 
@@ -2027,6 +2132,7 @@ creates the todo, appends it to the todo list and clears the input. Make
 sure to `.trim()` the input and then check that it's not empty before
 creating a new todo._
 
+See the todo:item tag and the CreateItem event handlers.
 
 ### Mark all as complete
 
@@ -2038,6 +2144,7 @@ checked it should also get checked._
 
 _\<input id="toggle-all" type="checkbox" /\>_
 
+See the todo:toggle tag and the ToggleAll event handlers.
 
 ### Item
 
@@ -2052,7 +2159,7 @@ _2. Double-clicking the `<label>` activates editing mode, by toggling the
 
 _3. Hovering over the todo shows the remove button (`.destroy`)_
 
-
+See the todo:item tag and the DeleteItem and UpdateItem event handlers.
 
 ### Editing
 
@@ -2064,7 +2171,7 @@ then check that it's not empty. If it's empty the todo should instead be
 destroyed. If escape is pressed during the edit, the edit state should
 be left and any changes be discarded._
 
-
+See the todo:item tag and the onEditItem and onItemEdited handlers.
 
 ### Counter
 
@@ -2073,15 +2180,14 @@ number is wrapped by a `<strong>` tag. Also make sure to pluralize the
 `item` word correctly: `0 items`, `1 item`, `2 items`. Example: **2**
 items left_
 
-
-
+See the todo:count tag and its bindings.
 
 ### Clear completed button
 
 _Displays the number of completed todos, and when clicked, removes them.
 Should be hidden when there are no completed todos._
 
-
+See the todo:clear tag and the ClearCompleted event handlers.
 
 ### Persistence
 
@@ -2092,7 +2198,9 @@ that, otherwise vanilla localStorage. If possible, use the keys `id`,
 localStorage name: `todos-[framework]`. Editing mode should not be
 persisted._
 
-
+See the t:url tag. It supports this via the localdb: url and save
+attributes (as well as a lot of other data access/storage
+functionality).
 
 ### Routing
 
@@ -2108,6 +2216,22 @@ updated accordingly. E.g. if the filter is `Active` and the item is
 checked, it should be hidden. Make sure the active filter is persisted
 on reload._
 
+See the todo:app tag's onRetrieve\* handlers. These are the handlers for
+the routes specified. They update the current model filter and the rest
+is handled by MVC behaviors.
 
+# Summary
 
+We hope this demo walkthrough has given you a good idea of how TIBET
+differs from other frameworks. 
+
+The focus in TIBET is on creating simple, reusable widgets, models, and
+controllers. Those components are then coupled via signaling to create
+an extremely loosely-coupled application. No boilerplate code is used.
+
+Regardless of whether the TIBET solution embodies the fewest lines of
+code we believe it embodies the solution which maximizes the number of
+reusable components and minimizes the amount of unreusable code.
+
+That's our goal.
 
