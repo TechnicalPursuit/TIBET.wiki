@@ -1149,7 +1149,6 @@ attributes such as bind:in, bind:out, bind:scope, etc. Here's the full list:
 - bind:out    - Outbound binding expression (control -> model).
 - bind:io     - Bi-directional binding expression.
 - bind:err    - Binding error expression (stderr -> expression).
-- bind:exist  - Existence attribute to target + expression.
 - bind:repeat - Repeating template $INPUT specifier.
 - bind:value  - Expression resolving to $BIND, the bind's value target.
 

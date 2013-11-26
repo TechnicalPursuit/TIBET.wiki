@@ -711,7 +711,7 @@ saying `while(true)` or, iterate across "all the things".
 <li t:tag="{{@@typename}}">
   <input type="checkbox" exist:checked="`completed`" on:activate="ToggleComplete"/>
   <label on:dblclick="EditItem">`title`</label>
-  <input type="text" value="`title`" on:change="ItemEdited">
+  <input type="text" on:change="ItemEdited">
   <button on:activate="DeleteItem"></button>
 </li>
 ```
@@ -887,7 +887,7 @@ If you fully expand all our templates into a single top-level index.xhtml
       <li t:tag="todo:item" bind:repeat="true">
         <input type="checkbox" exist:checked="`completed`" on:activate="ToggleComplete"/>
         <label on:dblclick="EditItem">`title`</label>
-        <input type="text" value="`title`" on:change="ItemEdited">
+        <input type="text" on:change="ItemEdited">
         <button on:activate="DeleteItem"></button>
       </li>
     </ul>
@@ -1690,7 +1690,26 @@ want custom items in the form of todo:item tags.
  * @param {Signal} signal The EditItem signal being handled.
  */
 'todo:item'.addHandler('onEditItem', function(signal) {
+  // Set editing input text to current title.
+  var inputs = this.getComponents('input');
+  inputs.last().setValue(inputs.first().getValue());
+
+  // Add edit class to trigger UI updates.
   this.addClass('edit');
+
+  // Fork a focus call to let things reflow, then focus.
+  setTimeout(function() {
+    this.getComponent('input[type="text"]').focus();
+  }.bind(this), 0);
+});
+
+/**
+ * Respond to notification that the Escape key has been pressed.
+ * @param {Signal} signal The EscapePress signal being handled.
+ */
+'todo:item'.addHandler('onEscapePress', function(signal) {
+  elem.removeClass('edit');
+  this.getComponents('input').last().clear();
 });
 
 /**
@@ -1971,10 +1990,7 @@ TP.JSONContent.addSubtype('todo:model');
     return;
   }
 
-  // Fire a signal containing the title/value pair for the new item.
   this.signal('CreateItem', {title: value});
-
-  // Clear the input cell.
   elem.clear();
 });
 
@@ -2005,7 +2021,17 @@ TP.JSONContent.addSubtype('todo:model');
 });
 
 'todo:item'.addHandler('onEditItem', function(signal) {
+  var inputs = this.getComponents('input');
+  inputs.last().setValue(inputs.first().getValue());
   this.addClass('edit');
+  setTimeout(function() {
+    this.getComponent('input[type="text"]').focus();
+  }.bind(this), 0);
+});
+
+'todo:item'.addHandler('onEscapePress', function(signal) {
+  elem.removeClass('edit');
+  this.getComponents('input').last().clear();
 });
 
 'todo:item'.addHandler('onItemEdited', function(signal) {
@@ -2087,27 +2113,27 @@ TP.JSONContent.addSubtype('todo:model');
 
 ### Summary
 
-All told, and depending on your particular formatting preferences, we're
-looking at roughly 200 lines of code. The thing is, virtually all of
-that code is reusable.
+All told we're looking at roughly 170 lines of code, virtually all of it reusable.
+
+The model doesn't leak the nature or structure of the data in any way. It
+could be JSON. It could be XML. It could be a custom format. It doesn't
+matter since all access is through a controlled API. No slot access is
+allowed, nor would it work.
 
 Each widget is fully encapsulated. There is no leakage of what specific
-elements make up each widget. 
+elements make up each widget, nor do they manage any state. Each
+widget produced is essentially a controller for its particular markup.
+Signals connect it to the app.
 
-At the model level there is no leakage of what the nature of the model
-might be. It could be JSON. It could be XML. It could be some other
-format. All that matters is its API.
+The todo:app controller doesn't access a single DOM element, nor does it
+rely on knowledge of the model other than the public API. It doesn't
+create the model, it uses one which could reside in localStorage on the
+file system, or in an Amazon bucket.
 
-In a similar fashion, if you look back at the todo:app controller you'll
-notice it doesn't access a single element of UI, nor does it rely on
-specific knowledge of the model other than its public API. The todo:app
-could have leveraged a model stored in an Amazon bucket and written in XML
-and it wouldn't have to change a single line of code.
-
-Finally, you'll notice that there's essentially zero boilerplate code.
-No addListener calls. No element-specific calls. Everything is
+Finally, you'll notice that there's zero boilerplate code. No
+addListener calls. No DOM calls. No classitis. No divitis. Everything is
 encapsulated such that the widgets, controllers, and models can all
-change independently as long as they maintain the same API and signaling
+change independently as long as they maintain their API and signaling
 payload interfaces.
 
 # Functionality (Item-By-Item)
@@ -2116,14 +2142,12 @@ payload interfaces.
 
 _When there are no todos, `#main` and `#footer` should be hidden._
 
-The following CSS rule, coupled with logic in the various tag types,
-ensures any element flagged as irrelevant will not be shown.
+Bindings to the exist:irrelevant attribute, coupled with the CSS rule
+below, ensure that irrelevant controls aren't shown.
 
     todo|app *[pclass:irrelevant] {
+      display:none;
     }
-
-The tags which rely on this behavior typically do it via the use of the
-exist:irrelevant attribute.
 
 ### New todo
 
@@ -2132,7 +2156,8 @@ creates the todo, appends it to the todo list and clears the input. Make
 sure to `.trim()` the input and then check that it's not empty before
 creating a new todo._
 
-See the todo:item tag and the CreateItem event handlers.
+See the todo:item tag and the CreateItem event handlers. This reusable
+widget provides support for each of the features listed.
 
 ### Mark all as complete
 
@@ -2144,7 +2169,10 @@ checked it should also get checked._
 
 _\<input id="toggle-all" type="checkbox" /\>_
 
-See the todo:toggle tag and the ToggleAll event handlers.
+See the todo:toggle tag and the ToggleAll event handlers. The bind shown
+here ensures the proper state is displayed:
+
+    <todo:toggle exist:checked="`isComplete`"/>
 
 ### Item
 
@@ -2160,6 +2188,7 @@ _2. Double-clicking the `<label>` activates editing mode, by toggling the
 _3. Hovering over the todo shows the remove button (`.destroy`)_
 
 See the todo:item tag and the DeleteItem and UpdateItem event handlers.
+CSS handles the hover scenario.
 
 ### Editing
 
@@ -2171,7 +2200,7 @@ then check that it's not empty. If it's empty the todo should instead be
 destroyed. If escape is pressed during the edit, the edit state should
 be left and any changes be discarded._
 
-See the todo:item tag and the onEditItem and onItemEdited handlers.
+See the todo:item tag's onEditItem, onItemEdited, and onEscapePress handlers.
 
 ### Counter
 
@@ -2225,13 +2254,14 @@ is handled by MVC behaviors.
 We hope this demo walkthrough has given you a good idea of how TIBET
 differs from other frameworks. 
 
-The focus in TIBET is on creating simple, reusable widgets, models, and
-controllers. Those components are then coupled via signaling to create
-an extremely loosely-coupled application. No boilerplate code is used.
+TIBET's focus on semantic markup loosely-coupled through semantic events
+means the overwhelming majority of code can be made more reusable and
+more maintainable with a minimum of boilerplate.
 
-Regardless of whether the TIBET solution embodies the fewest lines of
-code we believe it embodies the solution which maximizes the number of
-reusable components and minimizes the amount of unreusable code.
+We believe TIBET's approach maximizes the number of reusable components
+and minimizes "use-once" code. The more you work with TIBET the more
+reusable components you add to your toolkit and the faster you're able
+to tackle new projects.
 
-That's our goal.
+That increase in leverage is at the core of what TIBET is about.
 

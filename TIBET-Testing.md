@@ -1,225 +1,398 @@
-## Testing code in TIBET
-
-TIBET is different from most other JavaScript frameworks. Not only are there
-numerous syntactic differences, there are also clear functional differences. The
-result of these differences is that we felt we'd be limiting TIBET, and as a
-result limiting you, if all we did was copy patterns designed around the 'page'
-or 'function' as the quantum of web development or port testing logic designed
-for a language with significantly different syntax and features.
+TIBET is different from most other JavaScript frameworks. Not only are
+there numerous syntactic differences there are clear functional
+differences. The result is we felt we'd be limiting TIBET, and limiting
+you, if all we did was copy testing patterns designed with 'page' or
+'function' as the quantum of web development. In TIBET you test objects.
 
 Our goals for TIBET's test framework included:
 
-* testing from an OO-centric perspective rather than a "test page" or "function"
-  perspective
-* using test definition syntax consistent with an object-oriented mindset, a
-  behavior-driven development (BDD) mindset and TIBET syntax
-* using unique properties of JavaScript and TIBET to maximize test leverage,
-  relying on reflection and metadata to help execute test "suites"
-* using that same reflection data to drive code coverage reporting and worklists
-* remaining consistent with existing test frameworks to the extent that doing so
-  didn't interfere with any of the other goals just mentioned.
+- Using an approach consistent with TIBET's unabashedly OO model,
+- Ensuring popular TDD/BDD style test definition syntax was preserved,
+- Leveraging reflection and metadata to help derive test suites, and
+- Supporting both interactive and CI-integrated test execution.
 
-### How testing is different in TIBET.
+##### Terminology
 
-The main difference in testing TIBET code is the location of tests - they are
-placed on the object to be tested - whether that object is a Type, a Method or
-an instance of a Type.
+Before we go any further let's review some terminology. Our base terminology
+mirrors xUnit terminology surrounding testing:
 
-The decision to place tests directly on the objects and/or functions they test
-is a somewhat unique and potentially controversial one.
+Test Runner: The component responsible for executing tests.<br/>
+Test Fixture: An object or other component which supports running a test.<br/>
+Test Case: A single test, aka a 'Test' or 'Test Function'.<br/>
+Test Suite: A collection of zero or more tests. Often shares fixtures.<br/>
 
-Some of our decision is driven by the simple fact that JavaScript isn't Java.
-Unlike Java it's not a problem to add other objects to an existing Type or
-Method in JavaScript. As a result we don't have to rely on a parallel type
-hierarchy to support creating tests. Likewise, we don't have to rely on certain
-techniques common in Java testing to create seams where none exist.
+The following terms sometimes have varying definitions. These are ours:
 
-By putting all of your 'describe' methods in a separate file and loading that
-file only when TIBET is being run in development or test mode, you can keep all
-of your test code separate and yet keep it related directly to the types being
-tested. "Spy"ing on functions with "testing versions" is also possible so that,
-for example, low-level I/O functions might be replaced with test versions in a
-form of "global pre-test setup" which stubs I/O as needed.
+Unit Test: A test focused on validating the contract of a single method.<br/>
+Functional Test: A test which validates the contract of two or more units.<br/>
 
-The rest of our decision to place test suites directly on their related objects
-is based on what that can do for reflection and coverage reporting.
+With that out of the way let's examine each of our goals for TIBET testing in a
+bit more detail.
 
-Since Type tests live on the Type objects and their prototypes we can quickly
-reflect to see which types have no tests. We can likewise use reflection to see
-which types have no instance-level tests. And finally, we can reflect on all the
-functions in TIBET to see which still need tests -- all without having to run a
-separate coverage analysis tool.
+### Testing OObjects
 
-By placing test suites directly on the objects they test we get clear,
-unambiguous reporting on how much test coverage we truly have.
+The fundamental guarantee of object-oriented languages is that
+instances of a type should behave consistently with instances of
+its supertypes. This implies that tests you write for your supertype
+should, if properly written, pass for instances of any subtype of that
+type. If they don't then you've created a subtype that violates the
+guarantee (or written tests with inappropriate dependencies).
 
-But wait...there's more :).
+In TIBET your tests are always associated with an object, typically a
+Type or Method, which is the subject of the test.
 
-In an OO system a true measure of test coverage should include not just the
-unique counts of methods, but also the combination of those methods being run on
-all the types they apply to. In other words, ensuring full coverage means having
-tests for every method and then running those methods on every type using the
-"inherited tests" flag. Because tests in TIBET are assigned to objects, not
-simply dropped on the window object as global functions, they have clear
-inheritance pathways that support full OO coverage testing. Leveraging this
-approach to testing can combat "the fragile base class" problem simply by
-running tests from the changed class downward through the inheritance hierarchy
-and specifying the use of inherited tests.
+Using reflection you can ask a Type or Method for its tests and it can
+give you the list. This has several powerful implications:
 
-### Terminology
+- You can ask any Type or Method to run its tests. Every object has a
+  test suite;
+- A Type can ask its supertypes for their tests and run them as well;
+- A Method can ask supertype implementations for their tests and run
+  them;
+- TIBET's tools can tell you which Types and Methods have tests and
+  which don't.
 
-Here are the canonical terms around testing frameworks and how they're realized
-in TIBET:
+By associating all tests with an object TIBET enables a completely
+different approach to OO testing, one that comes with built-in coverage
+reporting at the Type and Method level without the need for additional
+tooling.
 
-#### Test runner
+### TDD/BDD Syntax
 
-The test runner in TIBET is the 'runTests()' method inherited by all objects
-in the system.
-
-#### Test case
-
-A test that has been added to an instance of TP.core.TestSuite in TIBET via the
-'is' message to the test suite object. See below for more details.
-
-#### Test fixture
-
-Test fixtures are typically those things that need to be in place before a test
-can be run. In TIBET, test fixtures are installed via 'setup' and 'teardown'
-functions that will be executed as part of a test suite and are installed on the
-test suite via the 'before', 'after', 'beforeEach' and 'afterEach' methods. See
-below for more details.
-
-#### Test suite
-
-A test suite in most test frameworks is typically a group of tests that share a
-set of test fixtures (i.e. setup and teardown methods). It is that way in TIBET
-as well. Where TIBET differs is that instances of TP.core.TestSuite in TIBET are
-created by sending the 'describe' message to a TIBET type, method or object and
-are then 'installed' on that type, method or object as one of the receiver's
-tests.
-
-### Test execution
-
-To execute tests in TIBET, simply message the object with the '.runTests()'
-message. This includes objects that are methods (i.e. bound Function objects)
-that have had tests installed on them. Note that most of the time, you will not
-invoke this method directly, but will use the TIBET Shell 'tsh:test' command to
-invoke tests on an object.
-
-### Authoring tests
-
-To define the test suites themselves we followed the same approach we took with
-defining other aspects of an object -- we use '<receiver>.describe(...)' method
-where receiver can be a type, a method or an instance object. As with other
-TIBET "method definition" methods this approach provides us with a lot more
-metadata regarding test methods than might otherwise be available.
-
-As you may know, TIBET takes full advantage of JavaScript's ability to have
-"instance specific" or "local" functionality. In addition you have all the
-capabilities of a full class-based inheritance system as well. This means you
-have a variety of choices on where to place your tests for maximum leverage and
-control.
-
-Defining tests in TIBET is therefore a matter of selecting a target object,
-usually a Type, and using the 'describe' method. Then one or more tests can be
-added to the test suite by using the 'it' method and within that test, a variety
-of methods can be used to control the test. Let's take a look at all of that.
-
-#### Writing tests
-
-The simplest example of a test in TIBET is a type-level test. For this example,
-we'll assume that we have a TP.MyCorp.Foo type which is a subtype of
-TP.lang.Object. Further we have a TP.MyCorp.Bar type which is a subtype of
-TP.MyCorp.Foo.
+A very popular test definition syntax uses code in the following form:
 
 ```
-TP.lang.Object.addSubtype('MyCorp.Foo');
-TP.MyCorp.Foo.addSubtype('MyCorp.Bar');
-```
+describe('a suite of tests', function() {
+  it('should do x', function() {
+    ...
+  });
 
-Let's describe a simple test suite for the TP.MyCorp.Foo type:
-
-```
-TP.MyCorp.Foo.describe(
-    'A test suite testing whether "fluffy" is a method'
-    function (testObj) {
-
-        //  NB: 'testObj' is the object we're testing
-
-        //  NB: 'this' at this level is the TestSuite object.
-        this.it(
-            'should have a "fluffy" method',
-            function () {
-                //  NB: 'this' at this level is the TestCase object.
-                this.assert.isMethod(testObj.getInstMethod('fluffy'));
-            });
-    });
-```
-
-Then, let's run this test:
-
-```
-TP.MyCorp.Foo.runTests();
-```
-
-This test will fail, since there is no instance method named 'fluffy' on this
-type. Let's fix that:
-
-```
-TP.MyCorp.Foo.addInstMethod('fluffy',
-function () {
-    TP.info('Hi from fluffy!', TP.LOG, arguments);
+  it('should also do y', function() {
+    ...
+  });
 });
 ```
 
-and re-run our test:
+Coupled with this behavior-driven test definition syntax are several popular
+variations on syntax specific to testing expectations and noting success or
+failure.
+
+Assert:
+
+```
+assertEqual(x, 3);
+
+assertNull(y);
+
+fail('oops!');
+```
+
+Expect:
+
+```
+expect(x).to.equal(3);
+
+expect(y).to.be.null();
+```
+
+Our goal for TIBET's testing was to preserve as much of the flavor of these
+popular testing alternatives as possible while supporting our goals for OO
+testing. What we ended up with is a message-based variation we feel meets
+those goals.
+
+In TIBET you define tests using messages targeting the object you're testing:
+
+```
+// Test the Foo type
+Foo.describe('a type test', function() {
+  this.it('it has a construct method', function() {
+    ...
+  });
+});
+
+// Test the Foo.construct method
+Foo.construct.describe('test the construct method', function() {
+  this.it('requires a parameter', function() {
+    ...
+  });
+});
+```
+
+We'll present more examples shortly, for now just notice that we're invoking
+`describe` as a method, not a global function. Also, we're invoking `this.it`
+rather than calling a global it() function. We'll explain these changes in
+detail a bit later.
+
+### Interactive vs. Automated Execution
+
+Interactive testing in TIBET is accomplished via the [TIBET CLI](The-TIBET-CLI)
+which is available both in the client and on the server. 
+
+When you're running on the server you can invoke the `tibet test` command:
+
+```
+tibet test [suite|all]
+```
+
+TIBET supports the `npm` standard for invoking tests as well:
+
+```
+npm test
+```
+
+TIBET's ability to run the test harness from the command line gives you an easy
+way to integrate your tests with a continuous integration (CI) system.
+
+In the client CLI (available in both the Console and IDE) you'd enter:
+
+```
+:test [object|"all"]
+
+OR, if you have an object to message:
+
+object.runTests();
+```
+
+We'll cover a lot more about test execution but before we do let's dig into how
+you go about authoring your tests.
+
+# Authoring tests
+
+To define tests for an object we followed the same approach we took with
+defining other aspects of an object -- we use methods. As with other TIBET
+definition methods this approach provides us with a lot more metadata
+regarding test methods than might otherwise be available.
+
+As you may know, TIBET takes full advantage of JavaScript's ability to have
+instance specific or what we refer to as local functionality. This means
+you can target a single instance, all instances, or the Type for testing.
+
+Defining tests in TIBET is a simple matter of selecting a target object
+and using the 'describe' method. The result of invoking describe() is that the
+target object has a new TP.test.Suite created and added to the test suite list
+for that object. An object can have an unlimited number of suites assigned to
+it.
+
+The function you pass to describe() should define one or more individual tests
+by invoking `this.it`. Why the 'this' prefix? Because `it()` is a method on the
+TP.test.Suite class and that's the object in scope when your test suite function
+is run. We'll see why having the test.Suite as our 'this' object is a powerful
+option as we discuss testing in more depth.
+
+With that short introduction let's look at a typical development sequence.
+
+### TDD TIBET-Style
+
+Let's assume that we need a subtype of TP.lang.Object named TP.MyCorp.Foo 
+and a TP.MyCorp.Bar subtype of Foo. We can create those two quickly with the
+following two lines of code:
+
+```
+TP.lang.Object.addSubtype('MyCorp.Foo');
+TP.MyCorp.Foo.addSubtype('Bar');
+```
+
+We don't want to write code without writing tests, preferably first, so let's
+add a simple test suite for the TP.MyCorp.Foo type. Since this is a type one
+focal point for testing is confirming whether it implements a specific API:
+
+```
+TP.MyCorp.Foo.describe('Test Foo API', function (testObj) {
+    // The testObj param is always set to the object messaged via describe().
+
+    // The 'it' method is always sent to the current test.Suite instance.
+    this.it('should have a "double" method', function () {
+
+      // Inside a test 'this' is a reference to a test.Case instance.
+      this.assert.isMethod(testObj.getInstMethod('double'));
+    });
+  });
+```
+
+Let's run our new type-level test:
 
 ```
 TP.MyCorp.Foo.runTests();
+...
+Fail
 ```
 
-This test will now succeed.
+Our test will fail since we haven't defined a 'double' instance method on this
+type. Let's fix that:
 
-#### Assertions
+```
+TP.MyCorp.Foo.addInstMethod('double',
+function () {
+  // We'll add a method body later.
+});
+```
 
-TIBET supports two different ways of writing assertions into your test:
+Let's re-run our type-level tests:
 
-* A classical 'assert' interface. This can be accessed within a test by using
-'this.assert' as we saw before:
+```
+TP.MyCorp.Foo.runTests();
+...
+Pass
+```
 
-    ```
-    this.assert.isMethod(testObj.getInstMethod('fluffy'));
-    ```
+Our type test should now succeed. But are we done?
 
-    To easily test for negative conditions, TIBET also provides a 'refute'
-    interface:
+Here's where TIBET's approach starts to pay special dividends. Since every test
+is associated with an object, and all objects can inversely reflect on their
+tests, we can ask our target objects whether there are missing tests:
 
-    ```
-    this.refute.isMethod(testObj.getInstMethod('fluffy'));
-    ```
+```
+TP.MyCorp.Foo.missingTests();
+...
+inst.double
+```
 
-* An 'expect' style interface:
+Looks like we have no tests for our 'double' method. Let's fix that next.
 
-    ```
-    this.expect(testObj.getInstMethod('fluffy')).to.be.a('Method');
-    this.expect(testObj.getInstMethod('fluffy')).not.to.be.a('Method');
-    ```
+```
+TP.MyCorp.Foo.getInstMethod('double').describe('Test double operation',
+  function(testObj) {
+    this.it('should double input', function() {
+      var inst = testObj.construct();
+      this.expect(inst.double(2)).to.equal(4);
+    }); 
+});
+```
 
-There are many assertions that can be used in tests. See below for all of the
-different kinds of assertions that can be used.
+Let's run our new method-level test:
 
-#### Test control methods
+```
+TP.MyCorp.Foo.getInstMethod('double').runTests();
+...
+Fail
+```
 
-There are variety of ways that tests can be controlled. This is done by methods
-on both the TestSuite and TestCase types. Let's take a look at them.
+That should fail since 'double' has no method body, just a stub. Let's fix that.
 
-##### Setting up before a test
+```
+TP.MyCorp.Foo.addInstMethod('double',
+function (in) {
+  return in * 2; 
+});
+```
 
-Sometimes you want to execute 'set up' code that will run before all of the
-tests in the test suite execute or before each test executes. This can be done
-with the 'before' and 'beforeEach' methods:
+Let's re-run our method-level test:
 
-Suite-level 'setup':
+```
+TP.MyCorp.Foo.getInstMethod('double').runTests();
+...
+Pass
+```
+
+This should now succeed. Are we done now?
+
+```
+TP.MyCorp.Foo.missingTests();
+...
+Minimal coverage exists.
+```
+
+In this case TIBET tells us 'Minimal coverage exists.' which means there's at
+least one test case for the type and for each method on the type. Obviously we
+can improve beyond a single test per method but at least we know we don't have
+obvious gaps.
+
+We can proceed in this fashion, creating a stub Type, method, or object, adding
+tests describing how that object should function, then working to make those
+tests pass, in TDD fashion. At various points we can ask about missing tests to
+direct our efforts.
+
+We can also do one more thing unique to TIBET.
+
+We can run our tests for Foo on Bar:
+
+```
+TP.MyCorp.Bar.runTests({'inherited': true});
+...
+Pass
+```
+
+Since Bar is a subtype of Foo we can access tests on Foo via inheritance and
+reflection. These tests should pass since Bar is expected to be a usable
+replacement for an instance of Foo. If a test fails it implies that either some
+method override within Bar failed to hold to the full contract imposed by Foo or
+that the test on Foo made assumptions which were too narrow for the contract.
+Either way being able to run inherited tests protects the system from
+encountering issues often used as excuses to avoid using inheritance such as
+fragile base classes, improper uses of method overriding, etc.
+
+### Verifying Expectations
+
+TIBET currently supports two ways of verifying expectations in your tests, a
+classic 'assert' API , and an 'expect' API.
+
+##### Assert
+
+In earlier examples we showed that TIBET replaces global functions with methods.
+This is also true for the 'assert' interface. When defining your assertions you
+use `this.assert`:
+
+```
+this.assert.isMethod(testObj.getInstMethod('double'));
+```
+
+To easily test for negative conditions, TIBET also provides 'refute':
+
+```
+this.refute.isMethod(testObj.getInstMethod('single'));
+```
+
+There are a wide variety of specific assert-prefixed tests you can leverage in
+your tests. For the full list see the TP.test.Case API documentation. Why
+TP.test.Case? Because that's the type you're messaging via `this` when you're
+inside a test case.
+
+##### Expect
+
+Expect is similar to assert in that you invoke a method rather than calling a
+global function:
+
+```
+this.expect(testObj.getInstMethod('double')).to.be.a('Method');
+this.expect(testObj.getInstMethod('single')).not.to.be.a('Method');
+```
+
+As with `assert`, there are a wide variety of operations you can use with the
+`expect` interface. The full set of options is provided with the TP.test.Case
+API documentation.
+
+##### Fail
+
+When your test logic is too complex for a simple assert or expect call you can
+fail tests manually by calling `this.fail()`:
+
+```
+TP.MyCorp.Foo.describe('Test Foo Type', function (testObj) {
+  this.it('should do X', function () {
+    if (some_nasty_condition) {
+      this.fail();
+    }
+  });
+});
+```
+
+### Test Context
+
+Tests should, by default, be run in a clean context, one free of any leftover
+data or other things which might influence the test. Related to this is the need
+for tests to be able to rely on consistent data and context.
+
+You can provide a consistent context for your tests by leveraging so-called
+setup and teardown functions.
+
+##### Setup
+
+Sometimes you want to execute a block of code that will run before all of the
+tests in a specific test suite execute or before each individual test executes.
+This can be done with the 'before' and 'beforeEach' methods on test.Suite and
+test.Case.
+
+###### test.Suite Setup
 
 ```
 TP.MyCorp.Foo.describe(
@@ -244,7 +417,7 @@ TP.MyCorp.Foo.describe(
     });
 ```
 
-Per-test 'setup':
+###### test.Case Setup
 
 ```
 TP.MyCorp.Foo.describe(
@@ -269,11 +442,13 @@ TP.MyCorp.Foo.describe(
     });
 ```
 
+##### Teardown
+
 Similarly, there are times you want to execute 'tear down' code that will run
 after all of the tests in the test suite execute or after each text executes.
 This can be done with the 'after' and 'afterEach' methods:
 
-Suite-level 'teardown':
+###### test.Suite Teardown
 
 ```
 TP.MyCorp.Foo.describe(
@@ -298,7 +473,7 @@ TP.MyCorp.Foo.describe(
     });
 ```
 
-Per-test 'teardown':
+###### test.Case Teardown
 
 ```
 TP.MyCorp.Foo.describe(
@@ -324,7 +499,7 @@ TP.MyCorp.Foo.describe(
 ```
 
 
-##### Deferring a test
+### Deferred Tests
 
 Occasionally, a test should be deferred or skipped until later. This can be done
 by using 'describe.defer()' at the test suite level or 'it.defer()' test case
@@ -360,7 +535,7 @@ TP.MyCorp.Foo.describe(
     });
 ```
 
-##### Making a test exclusive
+### Exclusive Tests
 
 Sometimes, during the development process, you'll want to make a test exclusive
 (i.e. be the only one that is executed). This is done by using the
@@ -400,7 +575,7 @@ TP.MyCorp.Foo.describe(
 ```
 
     
-##### Setting a test timeout
+### Test Timeouts
 
 Sometimes you want to establish a specific amount of time that a test case or
 test suite can execute and then it should time out after that. This can be done
@@ -444,34 +619,12 @@ TP.MyCorp.Foo.describe(
     });
 ```
 
-##### Failing a test
-
-A test can be 'failed' directly (a manual version of what assertions do
-automatically). To fail a test, call 'this.fail()' manually:
-
-```
-TP.MyCorp.Foo.describe(
-    'A test suite testing whether "fluffy" is a method'
-    function (testObj) {
-
-        this.it(
-            'should have a "fluffy" method',
-            function () {
-                ...
-                //  'this' at this level is the TestCase object. Let's fail
-                //  just this test.
-                this.fail();
-
-            });
-    });
-```
-
-### Placement of tests
+# Test Targets
 
 Test suites can be placed on Types, Methods and object instances. Let's take a
 look at these various kinds of tests in more detail:
 
-#### Type tests
+### Type Tests
 
 Keeping in mind that in TIBET there is true inheritance of type methods, not
 simply static method support, we have a variety of test alternatives for testing
@@ -546,7 +699,7 @@ of all, they can do this without getting mixed in with "method tests" whose
 purpose is to ensure the methods you've implemented adhere to their individual
 contracts.
 
-#### Method tests
+### Method Tests
 
 We mentioned earlier that Functions instances are first class objects in
 JavaScript. This means that a function, say TIBET's "getSize" method on Array,
@@ -611,7 +764,7 @@ TP.MyCorp.Foo.getLocalMethod('getFooBar').describe(
     });
 ```
 
-#### Object tests
+### Object Tests
 
 Although it's not often that you'll want to test 'object instances', there is an
 interesting situation that comes up fairly often in JavaScript. Many times
@@ -654,7 +807,7 @@ fooObj.getLocalMethod('myOwnMethod').describe(
     });
 ```
 
-#### "Detached" tests
+### "Detached" Tests
 
 If you're used to using xUnit-style test frameworks you may find the whole idea
 of attaching tests directly to objects a bit foreign. You might find yourself
@@ -688,14 +841,14 @@ flexible enough to let you configure your tests any way you like. Just be aware
 that when you use the "detached test" approach TIBET can't help you as easily
 with producing code coverage maps.
 
-### Spying on object, methods and functions
+# Spies, Stubs, and Mocks
 
 TIBET includes the excellent [Sinon](sinonjs.org) library to provide
 functionality for using testing spies, stubs and mocks in your tests. Note that
 the creation of these is slightly different given the OO nature of TIBET. The
 main differences are noted below.
 
-#### Spies
+### Spies
 
 * Creating an anonymous spy:
 
@@ -772,7 +925,7 @@ main differences are noted below.
 
     depending on how you installed the spy above.
 
-#### Stubs
+### Stubs
 
 * Creating an anonymous stub:
 
@@ -868,7 +1021,7 @@ main differences are noted below.
 
     depending on how you installed the stub above.
 
-#### Mocks
+### Mocks
 
 * Creating a mock object from an object:
 
@@ -912,7 +1065,7 @@ main differences are noted below.
     myMock.restore();
     ```
 
-##### Common uses of spies & stubs
+### Common Uses Uf Spies And Stubs
 
 * Spying on a method callback function
 
@@ -956,7 +1109,7 @@ main differences are noted below.
 
 [TODO: Do more examples]
 
-### Test execution
+# Test Execution
 
 At the JavaScript level you execute tests for an object by invoking the
 runTests() method of that object. The default runTests() method will
@@ -999,7 +1152,7 @@ fooObj.runTests();
 
 ```
 
-##### Testing parameters
+### Testing parameters
 
 When an object is tested there are a wide variety of parameters which can be
 used to control the test. These parameters fall into two broad categories: those

@@ -9,6 +9,7 @@ beliefs behind TIBET.
 Upcoming TIBET milestones are outlined in our [development roadmap.](wiki/The-TIBET-Development-Roadmap) 
 
 
+<a id="elements" href="#"></a>
 # The Elements Of TIBET
 
 ### Functional Components
@@ -47,6 +48,16 @@ TIBET's functional elements are leveraged in four execution contexts:
 TIBET's [Tag Store&trade;](wiki/The-TIBET-Tag-Store) hosts versions of TIBET as
 well as tags and extensions available from both Team TIBET&trade; and members of
 the TIBET community. As such, it forms the hub of the TIBET ecosystem.
+
+
+<a id="howtos" href="#"></a>
+# How-To's
+
+- [TIBET Testing](TIBET-Testing) - An introduction to TIBET's testing
+  infrastructure.
+- [TIBET TodoMVC](TIBET-TodoMVC) - A complete breakdown of authoring
+  TodoMVC in TIBET.
+
 
 <a id="whitepapers" href="#"></a>
 # White Papers
