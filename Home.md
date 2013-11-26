@@ -1,13 +1,9 @@
 ### Welcome to the TIBET development wiki!
 
-The content of this wiki consists of conceptual, design, and use case
+The content here is focused on forward-looking conceptual, design, and use case
 documentation for TIBET.
 
-Our [White Papers](#whitepapers) describe the history, priorities, and design
-beliefs behind TIBET.
-
-Upcoming TIBET milestones are outlined in our [development roadmap.](wiki/The-TIBET-Development-Roadmap) 
-
+For documentation on released versions of TIBET see <http://www.technicalpursuit.com>.
 
 <a id="elements" href="#"></a>
 # The Elements Of TIBET
@@ -50,10 +46,10 @@ well as tags and extensions available from both Team TIBET&trade; and members of
 the TIBET community. As such, it forms the hub of the TIBET ecosystem.
 
 
-<a id="howtos" href="#"></a>
-# How-To's / Case Studies
+<a id="elements" href="#"></a>
+# Additional Reading
 
-### How-To's
+### Drill-Downs
 
 - [Data Binding](TIBET-Data-Binding) - Change notification and data
   binding TIBET-style.
@@ -70,17 +66,16 @@ the TIBET community. As such, it forms the hub of the TIBET ecosystem.
 
 
 <a id="whitepapers" href="#"></a>
-# White Papers
+### White Papers
 
-We've been [making web users and developers more
-efficient](http://www.technicalpursuit.com/docs/WebUserAndDeveloperEfficiencyWithTIBET.pdf)
-since 1997. 
-
-We see architecture and authoring model as [the real keys to
-efficiency.](http://www.technicalpursuit.com/docs/WebArchitectureAndAuthoringModels.pdf)
-
-Everything we do is driven by our belief in [The Zen Of
-TIBET.](http://www.technicalpursuit.com/docs/TheZenOfTIBET.pdf) 
+- [The Zen Of
+  TIBET.](http://www.technicalpursuit.com/docs/TheZenOfTIBET.pdf) - A
+look at the principles and priorities driving TIBET's design.
+- [The Keys to TIBET](http://www.technicalpursuit.com/docs/WebArchitectureAndAuthoringModels.pdf)
+Architecture and authoring model are the real keys to TIBET's efficiency.
+- [The Origins Of
+  TIBET](http://www.technicalpursuit.com/docs/WebUserAndDeveloperEfficiencyWithTIBET.pdf)
+What we've learned about efficient web development building TIBET.
 
 For more visit <http://www.technicalpursuit.com>.
 
