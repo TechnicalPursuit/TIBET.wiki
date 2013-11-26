@@ -51,11 +51,21 @@ the TIBET community. As such, it forms the hub of the TIBET ecosystem.
 
 
 <a id="howtos" href="#"></a>
-# How-To's
+# How-To's / Case Studies
 
-- [TIBET Testing](TIBET-Testing) - An introduction to TIBET's testing
+### How-To's
+
+- [Data Binding](TIBET-Data-Binding) - Change notification and data
+  binding TIBET-style.
+- [Routing](TIBET-Routing) - How TIBET manages ResourceRequests and
+  Routing.
+- [Signaling](TIBET-Signaling) - Signaling and signal handling in TIBET.
+- [Testing](TIBET-Testing) - An introduction to TIBET's testing
   infrastructure.
-- [TIBET TodoMVC](TIBET-TodoMVC) - A complete breakdown of authoring
+
+### Case Studies
+
+- [TIBET TodoMVC](TIBET-TodoMVC) - A in-depth walkthrough of authoring
   TodoMVC in TIBET.
 
 
