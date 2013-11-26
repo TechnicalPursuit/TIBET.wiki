@@ -33,8 +33,8 @@ Authoring in TIBET centers on being efficient and effective with:
 
 - [Testing](TIBET-Testing) - TIBET's OO-driven TDD/BDD testing 
   infrastructure.
-- Custom Tags - Organizing and modularizing applications via
-  tags.
+- [Semantic Tags](TIBET-Semantic-Tags) - Organizing and modularizing
+  applications via tags.
 - [Signaling](TIBET-Signaling) - Signaling, Events, and signal handling
   in TIBET.
 - [Data Binding](TIBET-Data-Binding) - Change notification and data
@@ -85,12 +85,11 @@ for TIBET tags and tools.
 ### White Papers
 
 - [The Zen Of
-  TIBET.](http://www.technicalpursuit.com/docs/TheZenOfTIBET.pdf) - A
+  TIBET](http://www.technicalpursuit.com/docs/TheZenOfTIBET.pdf) - A
 look at the principles and priorities driving TIBET's design.
-- [The Keys to TIBET](http://www.technicalpursuit.com/docs/WebArchitectureAndAuthoringModels.pdf)
+- [The Keys to TIBET](http://www.technicalpursuit.com/docs/WebArchitectureAndAuthoringModels.pdf) -
 Architecture and authoring model are the real keys to TIBET's efficiency.
 - [The Origins Of
-  TIBET](http://www.technicalpursuit.com/docs/WebUserAndDeveloperEfficiencyWithTIBET.pdf)
-What we've learned about efficient web development building TIBET.
-
+  TIBET](http://www.technicalpursuit.com/docs/WebUserAndDeveloperEfficiencyWithTIBET.pdf) -
+Making web users and developers efficient led us to build TIBET.
 
