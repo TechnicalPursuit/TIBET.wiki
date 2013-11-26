@@ -1,63 +1,79 @@
 ### Welcome to the TIBET development wiki!
 
-The content here is focused on forward-looking conceptual, design, and use case
-documentation for TIBET.
+The content here is focused on *forward-looking* conceptual, design, and
+use case documentation for TIBET.
 
-For documentation on released versions of TIBET see <http://www.technicalpursuit.com>.
+For more information or for current API documentation see <http://www.technicalpursuit.com>.
+
 
 <a id="elements" href="#"></a>
 # The Elements Of TIBET
 
-### Functional Components
+### Architectural Elements
 
-TIBET is organized around four key functional elements:
+TIBET is organized around four primary functional elements:
 
-- [The Kernel](wiki/The-TIBET-Kernel) - A standard API foundation for client
+- [The Kernel](wiki/The-TIBET-Kernel) - A stable API foundation for client
   and server.
 - [The Grid](wiki/The-TIBET-Grid) - A unified signaling, routing, and
   data binding subsystem.
 - [The Shell](wiki/The-TIBET-Shell) - A Unix-inspired execution engine for web
   content.
-- [The Tags](wiki/The-TIBET-Tag-Library) - A library of useful UI and functional
-  tags/macros.
+- [The Tags](wiki/The-TIBET-Tag-System) - A unique approach to authoring
+  via semantic markup.
 
 There is a "Fifth Element" as it were, which is also key to using TIBET:
 
 - [The Loader](wiki/The-TIBET-Loader) - A high-performance application
   component loader.
 
-### Execution Contexts
+### Authoring Elements
 
-TIBET's functional elements are leveraged in four execution contexts:
+Authoring in TIBET centers on being efficient and effective with:
 
-- [The CLI](wiki/The-TIBET-Command-Line-(CLI\)) - TIBET's universal command line
-  for client and server.
-- [The Client](wiki/The-TIBET-Client) - A zero-server, zero-reload-capable
-  client platform.
-- [The Server](wiki/The-TIBET-Server) - A modularized, signal-driven, data
-  access server.
-- [The IDE](wiki/The-TIBET-Immersive-Development-Environment-(IDE\)) - A fully
-  immersive Smalltalk-inspired development environment.
-
-### The Tag Store&trade;
-
-TIBET's [Tag Store&trade;](wiki/The-TIBET-Tag-Store) hosts versions of TIBET as
-well as tags and extensions available from both Team TIBET&trade; and members of
-the TIBET community. As such, it forms the hub of the TIBET ecosystem.
-
-
-<a id="elements" href="#"></a>
-# Additional Reading
-
-### Drill-Downs
-
+- [Testing](TIBET-Testing) - TIBET's OO-driven TDD/BDD testing 
+  infrastructure.
+- Custom Tags - Organizing and modularizing applications via
+  tags.
+- [Signaling](TIBET-Signaling) - Signaling, Events, and signal handling
+  in TIBET.
 - [Data Binding](TIBET-Data-Binding) - Change notification and data
   binding TIBET-style.
 - [Routing](TIBET-Routing) - How TIBET manages ResourceRequests and
   Routing.
-- [Signaling](TIBET-Signaling) - Signaling and signal handling in TIBET.
-- [Testing](TIBET-Testing) - An introduction to TIBET's testing
-  infrastructure.
+
+<a id="toolsandtags" href="#"></a>
+# Tools and Tags
+
+### TIBET's Tools
+
+TIBET's tools let you work interactively while your application runs:
+
+- [The CLI](wiki/The-TIBET-Command-Line-(CLI\)) - TIBET's server-side
+  command-line and related command set.
+- [The Console](wiki/The-TIBET-Console) - TIBET's interactive client-side
+  development terminal.
+- [The IDE](wiki/The-TIBET-Immersive-Development-Environment-(IDE\)) - A fully
+  immersive Smalltalk-inspired development environment.
+- [The Server](wiki/The-TIBET-Server) - When you want a single-vendor
+  full-stack web solution.
+
+### TIBET's Tags
+
+The standard tag set and your custom tags create a powerful toolbox:
+
+- [stdtags](wiki/The-TIBET-Tag-Library) - TIBET's standard library of
+  UI, action, and info tags.
+- TODO: namespace-qualified subsets here. (xmpp, tsh, etc.)
+
+### The Tag Store&trade;
+
+TIBET's [Tag Store&trade;](wiki/The-TIBET-Tag-Store) is a clearinghouse
+for TIBET tags and tools.
+
+
+<a id="elements" href="#"></a>
+# Additional Reading
 
 ### Case Studies
 
@@ -77,5 +93,4 @@ Architecture and authoring model are the real keys to TIBET's efficiency.
   TIBET](http://www.technicalpursuit.com/docs/WebUserAndDeveloperEfficiencyWithTIBET.pdf)
 What we've learned about efficient web development building TIBET.
 
-For more visit <http://www.technicalpursuit.com>.
 
