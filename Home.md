@@ -3,7 +3,7 @@
 The content here is focused on *forward-looking* conceptual, design, and
 use case documentation for TIBET.
 
-For more information or for current API documentation see <http://www.technicalpursuit.com>.
+For more information or for current API documentation see <http://technicalpursuit.com>.
 
 
 <a id="elements" href="#"></a>
@@ -85,11 +85,11 @@ for TIBET tags and tools.
 ### White Papers
 
 - [The Zen Of
-  TIBET](http://www.technicalpursuit.com/docs/TheZenOfTIBET.pdf) - A
+  TIBET](http://technicalpursuit.com/docs/TheZenOfTIBET.pdf) - A
 look at the principles and priorities driving TIBET's design.
-- [The Keys to TIBET](http://www.technicalpursuit.com/docs/WebArchitectureAndAuthoringModels.pdf) -
+- [The Keys to TIBET](http://technicalpursuit.com/docs/WebArchitectureAndAuthoringModels.pdf) -
 Architecture and authoring model are the real keys to TIBET's efficiency.
 - [The Origins Of
-  TIBET](http://www.technicalpursuit.com/docs/WebUserAndDeveloperEfficiencyWithTIBET.pdf) -
+  TIBET](http://technicalpursuit.com/docs/WebUserAndDeveloperEfficiencyWithTIBET.pdf) -
 Making web users and developers efficient led us to build TIBET.
 
