@@ -62,7 +62,7 @@ TIBET's tools let you work interactively while your application runs:
 
 The standard tag set and your custom tags create a powerful toolbox:
 
-- [stdtags](wiki/The-TIBET-Tag-Library) - TIBET's standard library of
+- [taglib](wiki/The-TIBET-Tag-Library) - TIBET's standard library of
   UI, action, and info tags.
 - TODO: namespace-qualified subsets here. (xmpp, tsh, etc.)
 

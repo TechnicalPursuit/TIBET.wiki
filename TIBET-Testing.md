@@ -21,15 +21,10 @@ Test Fixture: An object or other component which supports running a test.<br/>
 Test Case: A single test, aka a 'Test' or 'Test Function'.<br/>
 Test Suite: A collection of zero or more tests. Often shares fixtures.<br/>
 
-The following terms sometimes have varying definitions. These are ours:
-
-Unit Test: A test focused on validating the contract of a single method.<br/>
-Functional Test: A test which validates the contract of two or more units.<br/>
-
 With that out of the way let's examine each of our goals for TIBET testing in a
 bit more detail.
 
-### Testing OObjects
+### Testing OO-bjects
 
 The fundamental guarantee of object-oriented languages is that
 instances of a type should behave consistently with instances of
@@ -39,22 +34,22 @@ type. If they don't then you've created a subtype that violates the
 guarantee (or written tests with inappropriate dependencies).
 
 In TIBET your tests are always associated with an object, typically a
-Type or Method, which is the subject of the test.
+type or method, which is the subject of the test.
 
-Using reflection you can ask a Type or Method for its tests and it can
+Using reflection you can ask a type or method for its tests and it can
 give you the list. This has several powerful implications:
 
-- You can ask any Type or Method to run its tests. Every object has a
+- You can ask any type or method to run its tests. Every object has a
   test suite;
-- A Type can ask its supertypes for their tests and run them as well;
-- A Method can ask supertype implementations for their tests and run
+- A type can ask its supertypes for their tests and run them as well;
+- A method can ask supertype implementations for their tests and run
   them;
-- TIBET's tools can tell you which Types and Methods have tests and
+- TIBET's tools can tell you which types and methods have tests and
   which don't.
 
 By associating all tests with an object TIBET enables a completely
 different approach to OO testing, one that comes with built-in coverage
-reporting at the Type and Method level without the need for additional
+reporting at the type and method level without the need for additional
 tooling.
 
 ### TDD/BDD Syntax
@@ -148,7 +143,7 @@ In the client CLI (available in both the Console and IDE) you'd enter:
 ```
 :test [object|"all"]
 
-OR, if you have an object to message:
+// OR, if you have an object to message:
 
 object.runTests();
 ```
@@ -156,7 +151,7 @@ object.runTests();
 We'll cover a lot more about test execution but before we do let's dig into how
 you go about authoring your tests.
 
-# Authoring tests
+# Authoring Tests
 
 To define tests for an object we followed the same approach we took with
 defining other aspects of an object -- we use methods. As with other TIBET
@@ -165,7 +160,7 @@ regarding test methods than might otherwise be available.
 
 As you may know, TIBET takes full advantage of JavaScript's ability to have
 instance specific or what we refer to as local functionality. This means
-you can target a single instance, all instances, or the Type for testing.
+you can target a single instance, all instances, or the type for testing.
 
 Defining tests in TIBET is a simple matter of selecting a target object
 and using the 'describe' method. The result of invoking describe() is that the
@@ -183,21 +178,25 @@ With that short introduction let's look at a typical development sequence.
 
 ### TDD TIBET-Style
 
-Let's assume that we need a subtype of TP.lang.Object named TP.MyCorp.Foo 
-and a TP.MyCorp.Bar subtype of Foo. We can create those two quickly with the
+Test-Driven Development (TDD) is an excellent way to approach your development
+process and it's an approach TIBET supports very naturally. We walk through a
+sample sequence here to give you a quick introduction to TDD in TIBET.
+
+Let's assume that we need a subtype of TP.lang.Object named TP.example.Foo 
+and a TP.example.Bar subtype of Foo. We can create those two quickly with the
 following two lines of code:
 
 ```
-TP.lang.Object.addSubtype('MyCorp.Foo');
-TP.MyCorp.Foo.addSubtype('Bar');
+TP.lang.Object.addSubtype('example.Foo');
+TP.example.Foo.addSubtype('Bar');
 ```
 
 We don't want to write code without writing tests, preferably first, so let's
-add a simple test suite for the TP.MyCorp.Foo type. Since this is a type one
+add a simple test suite for the TP.example.Foo type. Since this is a type one
 focal point for testing is confirming whether it implements a specific API:
 
 ```
-TP.MyCorp.Foo.describe('Test Foo API', function (testObj) {
+TP.example.Foo.describe('Test Foo API', function (testObj) {
     // The testObj param is always set to the object messaged via describe().
 
     // The 'it' method is always sent to the current test.Suite instance.
@@ -212,7 +211,7 @@ TP.MyCorp.Foo.describe('Test Foo API', function (testObj) {
 Let's run our new type-level test:
 
 ```
-TP.MyCorp.Foo.runTests();
+TP.example.Foo.runTests();
 ...
 Fail
 ```
@@ -221,7 +220,7 @@ Our test will fail since we haven't defined a 'double' instance method on this
 type. Let's fix that:
 
 ```
-TP.MyCorp.Foo.addInstMethod('double',
+TP.example.Foo.addInstMethod('double',
 function () {
   // We'll add a method body later.
 });
@@ -230,7 +229,7 @@ function () {
 Let's re-run our type-level tests:
 
 ```
-TP.MyCorp.Foo.runTests();
+TP.example.Foo.runTests();
 ...
 Pass
 ```
@@ -242,7 +241,7 @@ is associated with an object, and all objects can inversely reflect on their
 tests, we can ask our target objects whether there are missing tests:
 
 ```
-TP.MyCorp.Foo.missingTests();
+TP.example.Foo.missingTests();
 ...
 inst.double
 ```
@@ -250,7 +249,7 @@ inst.double
 Looks like we have no tests for our 'double' method. Let's fix that next.
 
 ```
-TP.MyCorp.Foo.getInstMethod('double').describe('Test double operation',
+TP.example.Foo.getInstMethod('double').describe('Test double operation',
   function(testObj) {
     this.it('should double input', function() {
       var inst = testObj.construct();
@@ -262,7 +261,7 @@ TP.MyCorp.Foo.getInstMethod('double').describe('Test double operation',
 Let's run our new method-level test:
 
 ```
-TP.MyCorp.Foo.getInstMethod('double').runTests();
+TP.example.Foo.getInstMethod('double').runTests();
 ...
 Fail
 ```
@@ -270,7 +269,7 @@ Fail
 That should fail since 'double' has no method body, just a stub. Let's fix that.
 
 ```
-TP.MyCorp.Foo.addInstMethod('double',
+TP.example.Foo.addInstMethod('double',
 function (in) {
   return in * 2; 
 });
@@ -279,7 +278,7 @@ function (in) {
 Let's re-run our method-level test:
 
 ```
-TP.MyCorp.Foo.getInstMethod('double').runTests();
+TP.example.Foo.getInstMethod('double').runTests();
 ...
 Pass
 ```
@@ -287,7 +286,7 @@ Pass
 This should now succeed. Are we done now?
 
 ```
-TP.MyCorp.Foo.missingTests();
+TP.example.Foo.missingTests();
 ...
 Minimal coverage exists.
 ```
@@ -297,17 +296,15 @@ least one test case for the type and for each method on the type. Obviously we
 can improve beyond a single test per method but at least we know we don't have
 obvious gaps.
 
-We can proceed in this fashion, creating a stub Type, method, or object, adding
+We can proceed in this fashion, creating a stub type, method, or object, adding
 tests describing how that object should function, then working to make those
 tests pass, in TDD fashion. At various points we can ask about missing tests to
 direct our efforts.
 
-We can also do one more thing unique to TIBET.
-
-We can run our tests for Foo on Bar:
+We can also do one more thing unique to TIBET. We can run our tests on Bar:
 
 ```
-TP.MyCorp.Bar.runTests({'inherited': true});
+TP.example.Bar.runTests({'inherited': true});
 ...
 Pass
 ```
@@ -367,8 +364,9 @@ When your test logic is too complex for a simple assert or expect call you can
 fail tests manually by calling `this.fail()`:
 
 ```
-TP.MyCorp.Foo.describe('Test Foo Type', function (testObj) {
+TP.example.Foo.describe('Test Foo Type', function (testObj) {
   this.it('should do X', function () {
+    ...
     if (some_nasty_condition) {
       this.fail();
     }
@@ -376,265 +374,698 @@ TP.MyCorp.Foo.describe('Test Foo Type', function (testObj) {
 });
 ```
 
-### Test Context
+### Setting Time Limits
 
-Tests should, by default, be run in a clean context, one free of any leftover
-data or other things which might influence the test. Related to this is the need
-for tests to be able to rely on consistent data and context.
+Depending on the nature of your tests you may need to define a time limit for
+either your test suite or for specific test cases. As with much of the TIBET
+test harness functionality you can accomplish this by messaging the test.Suite
+or test.Case directly.
 
-You can provide a consistent context for your tests by leveraging so-called
-setup and teardown functions.
+The `timeout` message sent to either your test suite or test case takes a number
+of milliseconds. If the test takes any longer than that it will automatically be
+fail()'d with a TestTimeout exception.
+
+##### test.Suite timeout()
+
+```
+TP.example.Foo.describe('Test Foo Type', function (testObj) {
+
+  // If the suite takes longer than 2 seconds time it out.
+  this.timeout(2000);
+
+  ...
+});
+```
+
+##### test.Case timeout()
+
+```
+TP.example.Foo.describe('Test Foo Type', function (testObj) {
+
+  ...
+
+  // If this test case takes more than a second to run time it out.
+  this.it('should do X', function () {
+    ...
+  }).timeout(1000);
+
+  ...
+});
+```
+
+### Maintaining Test Context
+
+Tests should be run in a consistent context, one free of any leftover data or
+other things which might influence the test. To ensure tests have a consistent
+environment and a consistent set of baseline data you can make use of setup and
+teardown functions.
 
 ##### Setup
 
-Sometimes you want to execute a block of code that will run before all of the
-tests in a specific test suite execute or before each individual test executes.
-This can be done with the 'before' and 'beforeEach' methods on test.Suite and
-test.Case.
+Depending on your requirements you may need to perform pre-test configuration at
+either the test suite or test case level. This can be done using either the
+`before` or `beforeEach` call on TP.test.Suite.
 
-###### test.Suite Setup
-
-```
-TP.MyCorp.Foo.describe(
-    'A test suite testing whether our bunny instance has a "fluffy" method'
-    function (testObj) {
-
-        //  NB: 'testObj' is the object we're testing
-
-        //  This method will be run once before all of the tests
-        this.before(
-            function () {
-                console.log('Setup suite');
-            });
-
-        //  NB: 'this' at this level is the TestSuite object.
-        this.it(
-            'should have a "fluffy" method',
-            function () {
-                //  NB: 'this' at this level is the TestCase object.
-                this.assert.isMethod(testObj.getInstMethod('fluffy'));
-            });
-    });
-```
-
-###### test.Case Setup
+###### test.Suite before()
 
 ```
-TP.MyCorp.Foo.describe(
-    'A test suite testing whether our bunny instance has a "fluffy" method'
-    function (testObj) {
+TP.example.Foo.describe('Test Foo Type', function (testObj) {
 
-        //  NB: 'testObj' is the object we're testing
+  // Perform one-time setup which runs _BEFORE THE FIRST_ test case.
+  this.before(function () {
+    ...
+  });
 
-        //  This method will be run before *each* all of the tests
-        this.beforeEach(
-            function () {
-                console.log('Setup each test');
-            });
+  ...
+});
+```
 
-        //  NB: 'this' at this level is the TestSuite object.
-        this.it(
-            'should have a "fluffy" method',
-            function () {
-                //  NB: 'this' at this level is the TestCase object.
-                this.assert.isMethod(testObj.getInstMethod('fluffy'));
-            });
-    });
+###### test.Suite beforeEach()
+
+```
+TP.example.Foo.describe('Test Foo Type', function (testObj) {
+
+  // Perform setup which runs _BEFORE EACH_ test case.
+  this.beforeEach(function () {
+    ...
+  });
+
+  ...
+});
 ```
 
 ##### Teardown
 
-Similarly, there are times you want to execute 'tear down' code that will run
-after all of the tests in the test suite execute or after each text executes.
-This can be done with the 'after' and 'afterEach' methods:
+If your tests rely on the creation of objects, or establisment of connections,
+or any other infrastructure which should be undone after completion you can use
+either `after` or `afterEach` methods to accomplish that.
 
-###### test.Suite Teardown
-
-```
-TP.MyCorp.Foo.describe(
-    'A test suite testing whether our bunny instance has a "fluffy" method'
-    function (testObj) {
-
-        //  NB: 'testObj' is the object we're testing
-
-        //  This method will be run once after all of the tests
-        this.after(
-            function () {
-                console.log('Teardown suite');
-            });
-
-        //  NB: 'this' at this level is the TestSuite object.
-        this.it(
-            'should have a "fluffy" method',
-            function () {
-                //  NB: 'this' at this level is the TestCase object.
-                this.assert.isMethod(testObj.getInstMethod('fluffy'));
-            });
-    });
-```
-
-###### test.Case Teardown
+###### test.Suite after()
 
 ```
-TP.MyCorp.Foo.describe(
-    'A test suite testing whether our bunny instance has a "fluffy" method'
-    function (testObj) {
+TP.example.Foo.describe('Test Foo Type', function (testObj) {
 
-        //  NB: 'testObj' is the object we're testing
+  // Perform one-time teardown which runs _AFTER THE LAST_ test case.
+  this.after(function () {
+    ...
+  });
 
-        //  This method will be run after *each* all of the tests
-        this.afterEach(
-            function () {
-                console.log('Teardown each test');
-            });
-
-        //  NB: 'this' at this level is the TestSuite object.
-        this.it(
-            'should have a "fluffy" method',
-            function () {
-                //  NB: 'this' at this level is the TestCase object.
-                this.assert.isMethod(testObj.getInstMethod('fluffy'));
-            });
-    });
+  ...
+});
 ```
 
-
-### Deferred Tests
-
-Occasionally, a test should be deferred or skipped until later. This can be done
-by using 'describe.defer()' at the test suite level or 'it.defer()' test case
-level:
-
-Defer an entire test suite:
+###### test.Suite afterEach()
 
 ```
-TP.MyCorp.Foo.describe.defer(
-    'A test suite testing whether "fluffy" is a method'
-    function (testObj) {
+TP.example.Foo.describe('Test Foo Type', function (testObj) {
 
-        this.it(
-            'should have a "fluffy" method',
-            function () {
-                ...
-            });
-    });
+  // Perform teardown which runs _AFTER EACH_ test case.
+  this.afterEach(function () {
+    ...
+  });
+
+  ...
+});
 ```
 
-Defer a single test case:
+### Deferring Tests
+
+When you're following good Test-Driven Development processes it's not unusual to
+realize the need for tests which you know you can't possibly pass at the moment,
+a test you should write now, in the moment, but which you don't want to run yet.
+
+You can defer a test by calling `defer()` on `describe` or `it` depending on
+whether your goal is to defer an entire suite or just a single test case.
+
+As you can see in the examples provided below the `defer` call takes a reason
+which is output during test execution to help you remember why a test has been
+deferred and help trigger you to remove the deferral when it not longer applies.
+
+##### test.Suite defer()
+
+In the example below we're deferring this entire test suite:
 
 ```
-TP.MyCorp.Foo.describe(
-    'A test suite testing whether "fluffy" is a method'
-    function (testObj) {
+TP.example.Foo.describe('Test Foo Type', function (testObj) {
 
-        this.it.defer(
-            'should have a "fluffy" method',
-            function () {
-                ...
-            });
-    });
+    ...
+
+}).defer('This needs to wait until we do Z');
+```
+
+##### test.Case defer()
+
+In the example below we've deferred the first test case (should do X):
+
+```
+TP.example.Foo.describe('Test Foo Type', function (testObj) {
+
+  ...
+
+  this.it('should do X', function () {
+    ...
+  }).defer('This needs to wait until we do Z');
+
+  ...
+});
 ```
 
 ### Exclusive Tests
 
-Sometimes, during the development process, you'll want to make a test exclusive
-(i.e. be the only one that is executed). This is done by using the
-'describe.only()' method for test suites and the 'it.only()' method for test
-cases:
+Test execution happens at the test suite level, meaning test suites typically
+run as an all-or-nothing affair. When you're in the heat of fixing a specific
+test case failure however that can mean extra development delays.
 
-Make an entire test suite exclusive:
+To keep your testing cycles short when you're focusing on a single test case you
+can use the `only` method.
 
-```
-TP.MyCorp.Foo.describe.only(
-    'A test suite testing whether "fluffy" is a method'
-    function (testObj) {
+##### test.Suite only()
 
-        //  Tests inside of this suite will be the only ones executed
-
-        this.it(
-            'should have a "fluffy" method',
-            function () {
-                ...
-            });
-    });
-```
-
-Make a single test case exclusive:
+When you've defined multiple test suites for a target but only want to run a
+particular suite you can mark it with `only` as shown below:
 
 ```
-TP.MyCorp.Foo.describe(
-    'A test suite testing whether "fluffy" is a method'
-    function (testObj) {
+TP.example.Foo.describe('Test Foo Type', function (testObj) {
 
-        this.it.only(
-            'should have a "fluffy" method',
-            function () {
-                //  This test will be the only one executed.
-            });
-    });
+    ...
+
+}).only();
 ```
 
-    
-### Test Timeouts
+##### test.Case only()
 
-Sometimes you want to establish a specific amount of time that a test case or
-test suite can execute and then it should time out after that. This can be done
-by calling 'this.timeout(<numOfMS>)' at either the test suite or test case
-level:
-
-Set a timeout for an entire test suite:
+When you're drilling down to a specific test case you can mark it as the `only`
+one to run by messaging the test.Case returned from the `it` call:
 
 ```
-TP.MyCorp.Foo.describe(
-    'A test suite testing whether "fluffy" is a method'
-    function (testObj) {
+TP.example.Foo.describe('Test Foo Type', function (testObj) {
 
-        //  'this' at this level is the TestSuite object. Let's set a
-        //  timeout for the suite
-        this.timeout(2000);
+  ...
 
-        this.it(
-            'should have a "fluffy" method',
-            function () {
-                ...
-            });
-    });
+  this.it('should do X', function () {
+    ...
+  }).only();
+
+  ...
+});
 ```
 
-Set a timeout for a single test case:
+# Spies, Stubs, and Mocks
+
+When you're building tests you often have to verify:
+
+- certain methods are accessed appropriately,
+- that specific actions be taken (or not taken), and
+- that specific expections are consistently met.
+
+These requirements sum up the basic roles of spies, stubs, and mocks
+respectively.
+
+### TP.test and Sinon
+
+TIBET maps the excellent [Sinon](sinonjs.org) library API onto the TP.test
+object for use in adding spies, stubs and mocks to your tests. The TP.test
+object provides access to the entire API of the `sinon` object.
+
+Here's a partial list of the API you can access via TP.test:
 
 ```
-TP.MyCorp.Foo.describe(
-    'A test suite testing whether "fluffy" is a method'
-    function (testObj) {
+var spy = TP.test.spy();
 
-        this.it(
-            'should have a "fluffy" method',
-            function () {
-                ...
-                //  'this' at this level is the TestCase object. Let's set a
-                //  timeout for just this test.
-                this.timeout(500);
-            });
-    });
+var stub = TP.test.stub();
+
+var mock = TP.test.mock();
+
+var clock = TP.test.useFakeTimers();
+
+var xhr = TP.test.useFakeXMLHttpRequest();
+
+var server = TP.test.fakeServer.create();
 ```
 
-# Test Targets
+### Sinon/TIBET Method Sugars
 
-Test suites can be placed on Types, Methods and object instances. Let's take a
-look at these various kinds of tests in more detail:
+While all of Sinon is available to you via the TP.test namespace there are
+aspects of TIBET's OO system which make using unsugared Sinon API cumbersome.
 
-### Type Tests
+In TIBET if you want to stub a method you have to get access to the function,
+create the stub, then position the stub in place of the original method on the
+proper prototype or target. Sinon's API can't do that for you automatically, but
+TIBET can.
 
-Keeping in mind that in TIBET there is true inheritance of type methods, not
-simply static method support, we have a variety of test alternatives for testing
-TP.MyCorp.Foo, TP.MyCorp.Bar and their instances.
+In the sections below we outline the basic sugars for Sinon API you have in
+TIBET.
 
-To create a test suite on TP.MyCorp.Foo that would also be run when testing
-TP.MyCorp.Bar we'd use:
+### Spies
+
+As you may know, a spy records function call data so you can query it later to
+confirm your expectations.
+
+A spy can wrap an existing function or it can be "anonymous", meaning there's no
+original function being wrapped.
+
+##### Creating An Anonymous Spy
+
+Anonymous spies don't wrap functions, so you create them via the TP.test
+namespace.
 
 ```
-TP.MyCorp.Foo.describe(
+var spy = TP.test.spy();
+```
+
+##### Spying On A Function
+
+Every function can return itself in spy form in response to asSpy:
+
+```
+var spy = TP.test.spy(function() {...});
+
+// OR, if you have a function (func in this example):
+
+var spy = TP.test.spy(func);
+```
+
+##### Spying On A Type Method
+
+There's shorthand for wrapping type methods which is similar to adding the
+method to begin with:
+
+```
+var spy = TP.example.Foo.addTypeSpy('getBar');
+```
+
+##### Spying On An Instance Method
+
+Instance method spies can be installed via `addInstSpy`. This avoids the
+need to get a handle to the method itself.
+
+```
+var spy = TP.example.Foo.addInstSpy('double');
+```
+
+##### Spying On A Local Method
+
+If you only want the spy to be installed on a single instance, not all
+instances, use addSpy:
+
+```
+var inst = TP.example.Foo.construct();
+
+inst.addSpy('double');
+```
+
+### Stubs
+
+Stubs are spies with the special behavior that they never invoke their wrapped
+function. 
+
+Like spies, you can have anonymous stubs or stubs which wrap a function. Unlike
+spies, with a stub you can optionally provide an alternative implementation for
+the function you're wrapping. By default a stub is effectively an anonymous spy.
+
+##### Creating An Anonymous Stub
+
+Anonymous stubs don't wrap functions, so you create them via the TP.test
+namespace.
+
+```
+var stub = TP.test.stub();
+```
+
+##### Stubbing A Function
+
+```
+var stub = TP.test.stub(function() {...});
+
+// OR, if you have a function (func in this example):
+
+var stub = TP.test.stub(func);
+```
+
+##### Stubbing A Type Method
+
+There's shorthand for wrapping type methods which is similar to adding the
+method to begin with:
+
+```
+var stub = TP.example.Foo.addTypeStub('getBar');
+```
+
+##### Stubbing An Instance Method
+
+Instance method spies can be installed via `addInstStub`. This avoids the
+need to get a handle to the method itself.
+
+```
+var stub = TP.example.Foo.addInstStub('double');
+```
+
+##### Stubbing A Local Method
+
+If you only want the stub to be installed on a single instance, not all
+instances, use addStub:
+
+```
+var inst = TP.example.Foo.construct();
+
+inst.addStub('double');
+```
+
+##### Providing Alternative Behavior
+
+What makes stubs interesting relative to spies is they provide alternative behavior.
+If you stub an existing method calls to that method no longer perform any
+activity. To provide alternative functionality add a function to your stub call
+variant:
+
+```
+var logger = function() { console.log('called a stub!') };
+
+var stub = TP.test.stub(logger);
+
+var stub = TP.test.stub(function() {...}, logger);
+
+var stub = TP.test.stub(func, logger);
+
+var stub = TP.example.Foo.addTypeStub('getBar', logger);
+
+var stub = TP.example.Foo.addInstStub('double', logger);
+
+var inst = TP.example.Foo.construct();
+inst.addStub('double', logger);
+```
+
+In each of the variants above we've added a reference to a `logger` function
+which will serve as the method body for the stub.
+
+##### Restoring An Original Function/Method
+
+The general answer to restoring a spied-upon or stubbed function is to message
+the spy/stub via `restore`:
+
+```
+spy.restore();
+
+// OR
+
+stub.restore();
+```
+
+In TIBET there are also `restore` variants for type, instance, and local methods:
+
+```
+TP.example.Foo.restoreTypeMethod('getBar');
+
+var spy = TP.example.Foo.restoreInstMethod('double');
+
+inst.restoreMethod('double');
+```
+
+
+### Mocks
+
+To quote the Sinon documentation:
+
+    Mocks (and mock expectations) are fake methods (like spies) with
+    pre-programmed behavior (like stubs) as well as pre-programmed expectations.
+
+Using mocks in TIBET is identical to using them in Sinon, with the one exception
+being that you access the initial Mock constructor via TP.test:
+
+```
+var mock = TP.test.mock(anObj);
+```
+
+Once you have the mock reference the rest is standard Sinon API:
+
+```
+// Setting an expection for a method on a mock:
+mock.expects('double').atLeast(1).atMost(1);
+
+// Restoring original methods on a mocked object:
+mock.restore();
+```
+
+# Test Scenarios
+
+In the sections which follow we cover the most common test situations and give
+an example of how you'd target and structure your test to achieve your goals.
+
+### Verifying APIs (Interfaces)
+
+As we saw in our earlier walkthrough of TDD in TIBET your first steps are often
+creating new types to support an API. The next thing you want to do is set up
+breaking tests which verify your API, then you'll add method stubs, then add
+method unit tests, and finally working implementations of those methods.
+
+##### Testing Type Interfaces
+
+Let's test an API. For this test we attach our test suite to the Foo type we're
+testing. The individual test cases are set up to simply ensure that each of the
+methods in our API exist:
+
+```
+TP.example.Foo.describe("Test Foo's Type API", function(testObj) {
+
+  this.it('should implement double', function(testObj) {
+    this.expect(testObj.double).to.be.a('Method');
+  });
+
+  this.it('should implement triple', function(testObj) {
+    this.expect(testObj.triple).to.be.a('Method');
+  });
+});
+```
+
+##### Testing Instance Interfaces
+
+You can test the API of an instance of the Foo type using identical test 
+syntax but targeted at Foo's `inst` reference:
+
+```
+TP.example.Foo.inst.describe("Test Foo's Instance API", function(testObj) {
+
+  this.it('should implement double', function(testObj) {
+    this.expect(testObj.double).to.be.a('Method');
+  });
+
+  this.it('should implement triple', function(testObj) {
+    this.expect(testObj.triple).to.be.a('Method');
+  });
+
+});
+```
+
+##### Testing Object/Namespace Interfaces
+
+While it's not common to want to test the API of an anonymous object, there's a
+pretty common kind of generic object you'll often encounter in JavaScript, a
+so-called "Namespace". This JavaScript namespace object isn't to be confused
+with an XML namespace, instead it's a generic object which acts as a collection
+of related methods. These namespace objects are the perfect target for API
+tests.
+
+In the example below we test our TP.test namespace for three of the Sinon API
+methods we expect it to publish:
+
+```
+TP.test.describe('Test the Test API', function(testObj) {
+
+  this.it('should implement spy', function(testObj) {
+    this.expect(testObj.spy).to.be.a('Method');
+  });
+
+  this.it('should implement stub', function(testObj) {
+    this.expect(testObj.stub).to.be.a('Method');
+  });
+
+  this.it('should implement mock', function(testObj) {
+    this.expect(testObj.mock).to.be.a('Method');
+  });
+});
+```
+
+### Verifying Attributes
+
+Verifying attributes means checking to ensure that the public attributes of an
+object are accessible and defined.
+
+In TIBET the add\*Attribute method variations all initialize new attributes to
+null. This makes it easy to tell the difference between something that _should_
+exist but which has no value, and something that isn't a true attribute.
+
+One thing to note in property tests. We DO NOT use direct slot access. In
+other words we DO NOT use `testObj.config`. When testing properties of objects
+in TIBET you should always test them through `get()`, just as you would access
+them via code.
+
+##### Verifying Type Properties
+
+```
+TP.example.Foo.describe('Test Foo Type Properties', function(testObj) {
+  this.it('should publish a test slot', function(testObj) {
+    this.expect(testObj.get('test')).to.be.defined();
+  });
+});
+```
+
+##### Verifying Instance Properties
+
+```
+TP.example.Foo.inst.describe('Test Foo Instance Properties', function(testObj) {
+  this.it('should publish a sample slot', function(testObj) {
+    this.expect(testObj.get('sample')).to.be.defined();
+  });
+});
+```
+
+##### Verifying Object/Namespace Properties
+
+```
+TP.test.describe('Test the Test properties', function(testObj) {
+  this.it('should publish a config slot', function(testObj) {
+    this.expect(testObj.get('config')).to.be.defined();
+  });
+});
+```
+
+### Verifying Constants
+
+Testing for constants is similar to testing for attributes but you approach it
+differently specifically because you DO NOT use get(), you use direct slot
+access since that's how constants are used within source code.
+
+At this point we'll stop showing three variations whose only difference is the
+object being messaged by describe(). Here's a test to ensure our Foo type
+exports an important constant:
+
+```
+TP.example.Foo.describe('Test Foo Type Constants', function(testObj) {
+  this.it('should export a TIBET constant', function(testObj)
+    this.expect(testObj.TIBET).to.be.defined();
+  });
+});
+
+```
+
+### Testing Methods
+
+As we've seen in the previous examples a test suite is defined by calling
+describe() and targeting the object being tested. This has several effects.
+First, it ensures the testObj passed in to your test suite or test case is the
+object you expect. Second, it provides TIBET with metadata about which objects
+have tests and which don't.
+
+So far we've been targeting types, type prototypes (via the 'inst' getter), or
+namespace objects.
+
+How do we target methods?
+
+It turns out we can target methods using a couple of approaches:
+
+- Via TIBET's reflection API (getTypeMethod, getInstMethod, getLocalMethod),
+- Via sugared getters and test definition APIs.
+
+##### Testing Type Methods
+
+For type methods things are simple since type methods are always public slots on
+the type:
+
+```
+TP.example.Foo.addY.describe('Test the addY method', function(testObj) {
+  this.it('should add Y', function(testObj) {
+    this.expect(testObj.addY('X')).to.equal('XY');
+  })
+});
+```
+
+TIBET doesn't use closures or other means to try to enforce privacy. Private
+methods in TIBET start with a single '$' character so we can test them just as
+easily. In fact, ensuring you can test _everything_ is part of the rationale
+behind using naming conventions and tooling rather than closures and a lot of
+boilerplate export code.
+
+```
+TP.example.Foo.$get.describe('Test the $get method', function(testObj) {
+  this.it('should return addY', function(testObj) {
+    this.expect(testObj.$get('addY')).to.be(testObj.addY);
+  })
+});
+```
+
+##### Testing Instance Methods
+
+Testing instance methods requires you to use a bit more syntax to target the
+methods under test and to invoke them.
+
+You can use TIBET's reflection API to get the method handle:
+
+```
+TP.example.Foo.getInstMethod('sample').describe('Test sample instance method', function(testObj) {
+  this.it('should return a number', function(testObj) {
+    this.expect(testObj.ownerApply()).to.be.a('Number');
+  });
+});
+```
+
+##### Testing Object/Namespace Methods
+
+As with type methods, object/namespace methods are public slots on the target
+object. All we have to do is message the function directly and we can define
+tests for it:
+
+```
+TP.test.spy.describe('Test the spy function', function(testObj) {
+  this.it('should create a new spy when invoked', function(testObj) {
+    this.expect(testObj()).to.be.defined();
+  });
+});
+```
+
+### Testing Tag Expansion
+### Testing Templating
+### Testing DOM Structure
+### Testing CSS Layout
+### Testing Event Handlers
+### Testing Data Bindings
+### Testing Routes
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+##### Inherited Tests
+
+To create a test suite on TP.example.Foo that would also be run when testing
+TP.example.Bar we'd use:
+
+```
+TP.example.Foo.describe(
     'A test suite testing whether "fluffy" is a method'
     function (testObj) {
 
@@ -647,11 +1078,11 @@ TP.MyCorp.Foo.describe(
 ```
 
 If, on the other hand, we want a test that will never be inherited by
-TP.MyCorp.Bar but that would run for TP.MyCorp.Foo we'd use 'local.describe' for
+TP.example.Bar but that would run for TP.example.Foo we'd use 'local.describe' for
 test suites:
 
 ```
-TP.MyCorp.Foo.local.describe(
+TP.example.Foo.local.describe(
     'A test suite testing whether "fluffy" is a method'
     function (testObj) {
 
@@ -665,7 +1096,7 @@ TP.MyCorp.Foo.local.describe(
 or 'local.it' for individual test cases:
 
 ```
-TP.MyCorp.Foo.describe(
+TP.example.Foo.describe(
     'A test suite testing whether "fluffy" is a method'
     function (testObj) {
 
@@ -678,7 +1109,7 @@ TP.MyCorp.Foo.describe(
 ```
 
 Note that there's no way to create tests that run on ***instances*** of
-TP.MyCorp.Foo which are not also available to instances of TP.MyCorp.Bar. The
+TP.example.Foo which are not also available to instances of TP.example.Bar. The
 test framework, however, does provide ways to turn off execution of inherited
 instance-level tests if you wish (see below).
 
@@ -699,113 +1130,16 @@ of all, they can do this without getting mixed in with "method tests" whose
 purpose is to ensure the methods you've implemented adhere to their individual
 contracts.
 
-### Method Tests
 
-We mentioned earlier that Functions instances are first class objects in
-JavaScript. This means that a function, say TIBET's "getSize" method on Array,
-can have properties of its own. In terms of testing this means you can assign a
-test suite directly to the getSize() method itself. These test suites can then
-be discovered via reflection when you ask to test that method. That's exactly
-what TIBET does in its tooling.
 
-As with type tests, a few examples are probably helpful here.
 
-Let's go back to our TP.MyCorp.Foo and TP.MyCorp.Bar types. Assume that we have
-a getBar type method on TP.MyCorp.Foo that we'd like to test. We can add a test
-to getBar using:
 
-Method-level tests:
 
-Let's write a test that tests a hypothetical getFoo type method on
-TP.MyCorp.Foo.
 
-```
-TP.MyCorp.Foo.getTypeMethod('getFoo').describe(
-    'Test that the "getFoo" type method's owner is TP.MyCorp.Foo',
-    function (testObj) {
 
-        this.it(
-            '...',
-            function () {
-                this.assert.isType(testObj[TP.OWNER]);
-            });
-    });
-```
 
-To continue our example, to add a test to a hypothetical getBar instance method
-on TP.MyCorp.Foo we'd use:
 
-```
-TP.MyCorp.Foo.getInstMethod('getBar').describe(
-    'Test that the "getBar" instance method's owner is TP.MyCorp.Foo',
-    function (testObj) {
 
-        this.it(
-            '...',
-            function () {
-                this.assert.isType(testObj[TP.OWNER]);
-            });
-    });
-```
-
-Finally, if there were a local method on TP.MyCorp.Foo named getFooBar we might
-use:
-
-```
-TP.MyCorp.Foo.getLocalMethod('getFooBar').describe(
-    'Test that the "getFooBar" local method's owner is TP.MyCorp.Foo',
-    function (testObj) {
-
-        this.it(
-            '...',
-            function () {
-                this.assert.isType(testObj[TP.OWNER]);
-            });
-    });
-```
-
-### Object Tests
-
-Although it's not often that you'll want to test 'object instances', there is an
-interesting situation that comes up fairly often in JavaScript. Many times
-object instances get used as 'namespaces' or function containers. TIBET examples
-are the TP, TP.sys, and TP.boot objects. These are all specific instances of a
-type, not types in themselves. How would you test these "named instances"? By
-adding "local" tests to them.
-
-To add an object test to the instance itself you'd use something like:
-
-```
-TP.MyCorp.describe(
-    'A test suite testing TP.MyCorp'
-    function (testObj) {
-
-        this.it(
-            'should have a method named "fluffy"',
-            function () {
-                this.assert.isMethod(testObj.getLocalMethod('fluffy'));
-            });
-    });
-```
-
-Like any other objects in the system, if you want to test a method of one of
-your named instances you can use something similar to the following:
-
-Objects:
-
-```
-fooObj.getLocalMethod('myOwnMethod').describe(
-    'A test suite testing "myOwnMethod" an object instance'
-    function (testObj) {
-
-        this.it(
-            'should be that the owner is the "fooObj"',
-            function () {
-                this.assert.isType(testObj[TP.OWNER]) &&
-                    this.assert.identical(testObj[TP.OWNER], fooObj);
-            });
-    });
-```
 
 ### "Detached" Tests
 
@@ -841,273 +1175,17 @@ flexible enough to let you configure your tests any way you like. Just be aware
 that when you use the "detached test" approach TIBET can't help you as easily
 with producing code coverage maps.
 
-# Spies, Stubs, and Mocks
 
-TIBET includes the excellent [Sinon](sinonjs.org) library to provide
-functionality for using testing spies, stubs and mocks in your tests. Note that
-the creation of these is slightly different given the OO nature of TIBET. The
-main differences are noted below.
 
-### Spies
 
-* Creating an anonymous spy:
 
-    In Sinon, you would use:
 
-    ```
-    var mySpy = sinon.spy();
-    ```
 
-    In TIBET, you use:
 
-    ```
-    var mySpy = TP.test.spy();
-    ```
 
-* Creating a spy on an existing function:
 
-    In Sinon, you would use:
 
-    ```
-    var spiedFunction = sinon.spy(origFunction);
-    ```
 
-    In TIBET, you use:
-
-    ```
-    var spiedFunction = origFunction.asSpy();
-    ```
-
-* Creating a spy on an object method:
-
-    Assume the following object has been created:
-
-    ```
-    //  Create an instance of 'TP.MyCorp.Foo'
-    var fooInst = TP.MyCorp.Foo.construct();
-    ```
-
-    In Sinon, you would use:
-
-    ```
-    var spiedMethod = sinon.spy(fooInst, 'fluffy');
-    ```
-
-    In TIBET, if you don't want to affect other instances, you'll want to spy on
-    the 'local' method. For this you use:
-
-    ```
-    fooInst.addLocalSpy('fluffy');
-    ```
-    or if you want to affect all instances, you spy on the 'instance' method:
-    ```
-    TP.MyCorp.Foo.addInstSpy('fluffy');
-    ```
-
-* Restoring the original method:
-
-    If we want to 'restore' the original method, in Sinon we'd use:
-
-    ```
-    spiedMethod.restore();
-    ```
-
-    In TIBET, you use either:
-
-    ```
-    //  restores the original method on the object.
-    fooInst.getLocalMethod('fluffy').restore();
-    ```
-    or
-    ```
-    TP.MyCorp.Foo.getInstMethod('fluffy').restore();
-    ```
-
-    depending on how you installed the spy above.
-
-### Stubs
-
-* Creating an anonymous stub:
-
-    In Sinon, you would use:
-
-    ```
-    var myStub = sinon.stub();
-    ```
-
-    In TIBET, you use:
-
-    ```
-    var myStub = TP.test.stub();
-    ```
-
-* Creating a stub on an object method:
-
-    Assume the following object has been created:
-
-    ```
-    //  Create an instance of 'TP.MyCorp.Foo'
-    var fooInst = TP.MyCorp.Foo.construct();
-    ```
-
-    In Sinon, you would use:
-
-    ```
-    var stubbedMethod = sinon.stub(fooInst, 'fluffy');
-    ```
-
-    In TIBET, if you don't want to affect other instances, you'll want to stub
-    out the 'local' method. For this you use:
-
-    ```
-    fooInst.addLocalStub('fluffy');
-    ```
-    or if you want to affect all instances, you stub out the 'instance' method:
-    ```
-    TP.MyCorp.Foo.addInstStub('fluffy');
-    ```
-
-* Creating a stub on an object method with a custom stubbing function:
-
-    Assume the following object has been created:
-
-    ```
-    //  As above, assume instance of 'TP.MyCorp.Foo'
-    var fooInst = TP.MyCorp.Foo.construct();
-    ```
-    And assume the following 'custom stub' function has been created:
-    ```
-    //  Create a custom stubbing function
-    var customStubFunction = function () {... a custom stub function...};
-    ```
-
-    In Sinon, you would use:
-
-    ```
-    var stubbedMethod = sinon.stub(fooInst, 'fluffy', customStubFunction);
-    ```
-
-    In TIBET, if you don't want to affect other instances, you'll want to stub
-    out the 'local' method. For this you use:
-
-    ```
-    fooInst.addLocalStub('fluffy', customStubFunction);
-    ```
-    or if you want to affect all instances, you stub out the 'instance' method:
-    ```
-    TP.MyCorp.Foo.addInstStub('fluffy', customStubFunction);
-    ```
-
-* Restoring the original method:
-
-    As with spies, you can 'restore' the original method.
-
-    If we want to 'restore' the original method, in Sinon we'd use:
-
-    ```
-    stubbedMethod.restore();
-    ```
-
-    In TIBET, you use either:
-
-    ```
-    //  restores the original method on the object.
-    fooInst.getLocalMethod('fluffy').restore();
-    ```
-    or
-    ```
-    TP.MyCorp.Foo.getInstMethod('fluffy').restore();
-    ```
-
-    depending on how you installed the stub above.
-
-### Mocks
-
-* Creating a mock object from an object:
-
-    In Sinon, you would use:
-
-    ```
-    var myMock = sinon.mock(myObj);
-    ```
-
-    In TIBET, you use:
-
-    ```
-    var myMock = TP.test.mock(myObj);
-    ```
-
-* Setting an expection for a method on a mock
-
-    In Sinon, you would use:
-
-    ```
-    myMock.expects('fluffy').atLeast(2).atMost(5);
-    ```
-
-    In TIBET, you use (it's the same):
-
-    ```
-    myMock.expects('fluffy').atLeast(2).atMost(5);
-    ```
-
-* Restoring all of the original mocked methods on a mocked object:
-
-    If we want to 'restore' the original methods, in Sinon we'd use:
-
-    ```
-    myMock.restore();
-    ```
-
-    In TIBET, you use (it's the same)
-
-    ```
-    myMock.restore();
-    ```
-
-### Common Uses Uf Spies And Stubs
-
-* Spying on a method callback function
-
-    To spy on a method callback function in TIBET, create an anonymous spy and
-    supply it as the callback. Invoke the method and then inspect the spy:
-
-    ```
-    spiedCallbackFunc = TP.test.spy();
-
-    fooObj.myMethod(spiedCallbackFunc);
-
-    this.assert.isTrue(spiedCallbackFunc.calledOnce)
-    ```
-
-* Spying on a method
-
-    ```
-    fooType = TP.MyCorp.Foo;
-    fooInst = FooType.construct();
-
-    FooType.addInstSpy('fluffy');
-
-    fooInst.fluffy();
-
-    this.assert.isTrue(FooType.getInstMethod('fluffy').calledOnce) 
-
-    FooType.getInstMethod('fluffy').restore();
-    ```
-
-* Spying on all methods of an object
-
-    ```
-    fooInst.installSpy();
-
-    fooInst.fluffy();
-
-    this.assert.isTrue(fooInst.fluffy.toHaveBeenCalled());
-
-    fooInst.restore();
-    ```
-
-[TODO: Do more examples]
 
 # Test Execution
 
@@ -1116,37 +1194,37 @@ runTests() method of that object. The default runTests() method will
 check for any test suites on the receiving object and invoke them. Any unique
 methods of that receiver are also collected and their runTests() method is
 called to execute any test suites found on those methods. Finally, if the
-top-level receiver is a Type then, by default, its instance prototype object is
+top-level receiver is a type then, by default, its instance prototype object is
 also messaged via runTests() to trigger testing of the instance pathway for
 that type.
 
 Type-level tests:
 
 ```
-//  NB: This runs *both* Type-level and Instance-level tests for
-//  'TP.MyCorp.Foo' as well as any for supertypes of 'TP.MyCorp.Foo'
+//  NB: This runs *both* type-level and instance-level tests for
+//  'TP.example.Foo' as well as any for supertypes of 'TP.example.Foo'
 
-TP.MyCorp.Foo.runTests();
+TP.example.Foo.runTests();
 ```
 
 Method-level tests:
 
 ```
 //  Type-level method
-TP.MyCorp.Foo.getInstMethod('getFoo').runTests();
+TP.example.Foo.getInstMethod('getFoo').runTests();
 
 //  Instance-level method
-TP.MyCorp.Foo.getInstMethod('getBar').runTests();
+TP.example.Foo.getInstMethod('getBar').runTests();
 
 //  Local-level method
-TP.MyCorp.Foo.getLocalMethod('getFoo').runTests();
+TP.example.Foo.getLocalMethod('getFoo').runTests();
 
 ```
 
 Object-level tests:
 
 ```
-fooObj = TP.MyCorp.Foo.construct();
+fooObj = TP.example.Foo.construct();
 
 fooObj.runTests();
 
@@ -1185,7 +1263,7 @@ Note that any of these filter parameters can be combined.
     Assume the following:
 
     ```
-    fooObj = TP.MyCorp.Foo.construct();
+    fooObj = TP.example.Foo.construct();
     ```
 
     By default, executing this:
@@ -1214,7 +1292,7 @@ Note that any of these filter parameters can be combined.
     To enable this, use:
 
     ```
-    TP.MyCorp.Foo.runTests(TP.hc('inheritTests', true));
+    TP.example.Foo.runTests(TP.hc('inheritTests', true));
     ```
 
 * Don't run method tests with type level tests:
@@ -1223,7 +1301,7 @@ Note that any of these filter parameters can be combined.
     prevent this, use:
 
     ```
-    TP.MyCorp.Foo.runTests(TP.hc('methodTests', false));
+    TP.example.Foo.runTests(TP.hc('methodTests', false));
     ```
 
 ### Test "pages"
