@@ -53,49 +53,10 @@ well as built-in coverage reporting at the type and method level of granularity.
 
 ### Test Definition Syntax
 
-A very popular approach to test definition uses a describe/it syntax as follows:
-
-```
-describe('a suite of tests', function() {
-  it('should do x', function() {
-    ...
-  });
-
-  it('should also do y', function() {
-    ...
-  });
-});
-```
-
-Coupled with this behavior-driven test definition syntax are several popular
-variations on syntax specific to testing expectations and signaling failure.
-
-Assert:
-
-```
-assertEqual(x, 3);
-assertNull(y);
-```
-
-Expect:
-
-```
-expect(x).to.equal(3);
-expect(y).to.be.null();
-```
-
-Fail:
-
-```
-fail('oops!');
-```
-
-### TIBET's describe/it Methods
-
-Our goal for TIBET's testing was to preserve as much of the flavor of these
-popular testing alternatives as possible while supporting our goals for OO
-testing. What we ended up with is a message-based variation we feel meets
-those goals.
+Our goal for TIBET's testing API was to preserve as much of the flavor of the
+popular `describe` and `it` syntax for test definition as possible while
+supporting our goals for OO testing. What we ended up with is a message-based
+variation on describe/it.
 
 In TIBET you define tests using messages targeting the object you're testing:
 
@@ -139,7 +100,7 @@ TP.example.Foo.inst.getMethod('double').describe('a double test suite', function
 Notice that we're invoking `describe` as a method, not a global function. Also,
 we're invoking `this.it` rather than calling a global it() function.
 
-### this And testObj
+##### this And testObj
 
 Within your test functions there are two objects of particular interest, `this`
 and `arguments[0]` (canonically `testObj`).
@@ -155,7 +116,7 @@ Methods on test.Suite and test.Case allow you to fail the suite/case, time it
 out, or control it in other ways. The majority of test-related functionality,
 including assertions, expectations, matchers, etc. are methods on these objects.
 
-##### The Object-Under-Test
+###### The Object-Under-Test
 
 Each function you pass to `describe` or `it` receives a standard set of
 parameters. The first of these is always the "object under test". This object is
@@ -167,6 +128,62 @@ the type. Message a namespace and testObj will be the namespace.
 
 Understanding what's in scope via `this` and what object will be provided as
 your `testObj` is key to writing successful tests.
+
+### Verifying Expectations
+
+TIBET currently supports two ways of verifying expectations in your tests, a
+classic 'assert' API , and an 'expect' API.
+
+##### Assert
+
+In earlier examples we showed that TIBET replaces global functions with methods.
+This is also true for the 'assert' interface. When defining your assertions you
+use `this.assert`:
+
+```
+this.assert.isMethod(testObj.getMethod('double'));
+```
+
+To easily test for negative conditions, TIBET also provides 'refute':
+
+```
+this.refute.isMethod(testObj.getMethod('single'));
+```
+
+There are a wide variety of specific assert-prefixed tests you can leverage in
+your tests. For the full list see the TP.test.Case API documentation. Why
+TP.test.Case? Because that's the type you're messaging via `this` when you're
+inside a test case.
+
+##### Expect
+
+Expect is similar to assert in that you invoke a method rather than calling a
+global function:
+
+```
+this.expect(testObj.getMethod('double')).to.be.a('Method');
+this.expect(testObj.getMethod('single')).not.to.be.a('Method');
+```
+
+As with `assert`, there are a wide variety of operations you can use with the
+`expect` interface. The full set of options is provided with the TP.test.Case
+API documentation.
+
+##### Fail
+
+When your test logic is too complex for a simple assert or expect call you can
+fail tests manually by calling `this.fail()`:
+
+```
+TP.example.Foo.describe('Test Foo Type', function (testObj) {
+  this.it('should do X', function () {
+    ...
+    if (some_nasty_condition) {
+      this.fail();
+    }
+  });
+});
+```
 
 ### Interactive vs. Automated Execution
 
@@ -199,9 +216,9 @@ object.runTests();
 ```
 
 We'll cover a lot more about test execution but before we do let's dig into how
-you go about authoring your tests.
+you might go about authoring your tests.
 
-# Authoring Tests
+# Authoring Basics
 
 To define tests for an object we followed the same approach we took with
 defining other aspects of an object -- we use methods. As with other TIBET
@@ -367,97 +384,6 @@ Either way being able to run inherited tests protects the system from
 encountering issues often used as excuses to avoid using inheritance such as
 fragile base classes, improper uses of method overriding, etc.
 
-### Verifying Expectations
-
-TIBET currently supports two ways of verifying expectations in your tests, a
-classic 'assert' API , and an 'expect' API.
-
-##### Assert
-
-In earlier examples we showed that TIBET replaces global functions with methods.
-This is also true for the 'assert' interface. When defining your assertions you
-use `this.assert`:
-
-```
-this.assert.isMethod(testObj.getMethod('double'));
-```
-
-To easily test for negative conditions, TIBET also provides 'refute':
-
-```
-this.refute.isMethod(testObj.getMethod('single'));
-```
-
-There are a wide variety of specific assert-prefixed tests you can leverage in
-your tests. For the full list see the TP.test.Case API documentation. Why
-TP.test.Case? Because that's the type you're messaging via `this` when you're
-inside a test case.
-
-##### Expect
-
-Expect is similar to assert in that you invoke a method rather than calling a
-global function:
-
-```
-this.expect(testObj.getMethod('double')).to.be.a('Method');
-this.expect(testObj.getMethod('single')).not.to.be.a('Method');
-```
-
-As with `assert`, there are a wide variety of operations you can use with the
-`expect` interface. The full set of options is provided with the TP.test.Case
-API documentation.
-
-##### Fail
-
-When your test logic is too complex for a simple assert or expect call you can
-fail tests manually by calling `this.fail()`:
-
-```
-TP.example.Foo.describe('Test Foo Type', function (testObj) {
-  this.it('should do X', function () {
-    ...
-    if (some_nasty_condition) {
-      this.fail();
-    }
-  });
-});
-```
-
-### Setting Time Limits
-
-Depending on the nature of your tests you may need to define a time limit for
-either your test suite or for specific test cases. As with much of the TIBET
-test harness functionality you can accomplish this by messaging the test.Suite
-or test.Case directly.
-
-The `timeout` message sent to either your test suite or test case takes a number
-of milliseconds. If the test takes any longer than that it will automatically be
-fail()'d with a TestTimeout exception.
-
-##### test.Suite timeout()
-
-```
-TP.example.Foo.describe('Test Foo Type', function (testObj) {
-  // If the suite takes longer than 2 seconds time it out.
-  this.timeout(2000);
-  ...
-});
-```
-
-##### test.Case timeout()
-
-```
-TP.example.Foo.describe('Test Foo Type', function (testObj) {
-  ...
-  // If this test case takes more than a second to run time it out.
-  this.it('should do X', function () {
-    this.timeout(1000);
-    ...
-  });
-  ...
-});
-```
-
 ### Maintaining Test Context
 
 Tests should be run in a consistent context, one free of any leftover data or
@@ -523,6 +449,41 @@ TP.example.Foo.describe('Test Foo Type', function (testObj) {
 
   // Perform teardown which runs _AFTER EACH_ test case.
   this.afterEach(function () {
+    ...
+  });
+  ...
+});
+```
+
+### Setting Time Limits
+
+Depending on the nature of your tests you may need to define a time limit for
+either your test suite or for specific test cases. As with much of the TIBET
+test harness functionality you can accomplish this by messaging the test.Suite
+or test.Case directly.
+
+The `timeout` message sent to either your test suite or test case takes a number
+of milliseconds. If the test takes any longer than that it will automatically be
+fail()'d with a TestTimeout exception.
+
+##### test.Suite timeout()
+
+```
+TP.example.Foo.describe('Test Foo Type', function (testObj) {
+  // If the suite takes longer than 2 seconds time it out.
+  this.timeout(2000);
+  ...
+});
+```
+
+##### test.Case timeout()
+
+```
+TP.example.Foo.describe('Test Foo Type', function (testObj) {
+  ...
+  // If this test case takes more than a second to run time it out.
+  this.it('should do X', function () {
+    this.timeout(1000);
     ...
   });
   ...
@@ -602,6 +563,38 @@ TP.example.Foo.describe('Test Foo Type', function (testObj) {
   ...
 });
 ```
+
+### Detached Tests
+
+If you're used to using xUnit-style test frameworks you may find the whole idea
+of attaching tests directly to objects a bit foreign. You might find yourself
+simply wanting to create tests which don't appear to have a natural owner.
+
+Strictly speaking you can never have a truly detached test in TIBET. But you can
+obviously create a random object whose only purpose is to give you a place to
+create 'detached tests'.
+
+For a variety of reasons we recommend you avoid this practice; there are usually
+better ways to organize tests. In fact, the sense that a test has no good owner
+is often a sign that you're missing a controller. Still, if you must, use a
+TP.test.Group subtype:
+
+```
+TP.test.Group.addSubtype('RandomUITests');
+RandomUITests.describe('A random test suite', function(testObj) {
+  this.it('should do random testing', function(testObj) {
+    ...
+  });
+})
+```
+
+Since you can create any object configuration you like and still rely on
+inheritance and reflection to help you find tests, you can choose to organize
+your test functions on an independent object hierarchy if you like.
+
+TIBET is flexible enough to let you configure your tests any way you like. Just
+be aware that when you use a detached test approach you're breaking TIBET's
+ability to give you full coverage analysis at the type and method level.
 
 # Spies, Stubs, and Mocks
 
@@ -842,7 +835,7 @@ mock.expects('double').atLeast(1).atMost(1);
 mock.restore();
 ```
 
-# Test Scenarios
+# Testing Cookbook
 
 In the sections which follow we cover the most common test situations and give
 an example of how you'd target and structure your test to achieve your goals.
@@ -1161,105 +1154,55 @@ them inheritable since there is no inheritance behavior between random instances
 of Object (other than through their prototype...in which case it's an instance
 test).
 
-### Detached Tests
-
-If you're used to using xUnit-style test frameworks you may find the whole idea
-of attaching tests directly to objects a bit foreign. You might find yourself
-simply wanting to create tests which don't appear to have a natural owner.
-
-Strictly speaking you can never have a truly detached test in TIBET. But you can
-obviously create a random object whose only purpose is to give you a place to
-create 'detached tests'.
-
-For a variety of reasons we recommend you avoid this practice; there are usually
-better ways to organize tests. In fact, the sense that a test has no good owner
-is often a sign that you're missing a controller. Still, if you must, use a
-TP.test.Group subtype:
-
-```
-TP.test.Group.addSubtype('RandomUITests');
-RandomUITests.describe('A random test suite', function(testObj) {
-  this.it('should do random testing', function(testObj) {
-    ...
-  });
-})
-```
-
-Since you can create any object configuration you like and still rely on
-inheritance and reflection to help you find tests, you can choose to organize
-your test functions on an independent object hierarchy if you like.
-
-TIBET is flexible enough to let you configure your tests any way you like. Just
-be aware that when you use a detached test approach you're breaking TIBET's
-ability to give you full coverage analysis at the type and method level.
-
-
-
-
-
-
-
 ### Testing Tag Expansion
+
+!!! TODO !!!
+
 ### Testing Templating
+
+!!! TODO !!!
+
 ### Testing DOM Structure
+
+!!! TODO !!!
+
 ### Testing CSS Layout
+
+!!! TODO !!!
+
 ### Testing Event Handlers
+
+!!! TODO !!!
+
 ### Testing Data Bindings
+
+!!! TODO !!!
+
 ### Testing Routes
 
-### Test Pages
+!!! TODO !!!
 
-Most other testing harnesses for JavaScript rely on test functions placed in
-HTML pages which include the testing logic in each page. This approach can be
-mimicked in TIBET by placing the tsh:test tag in a page and relating it to an
-event such as TP.sig.DocumentLoaded to cause the tag to execute on load.
+### Test Automation
 
-You can also trigger test execution using the tsh:test command as part of any
-TIBET shell script. In the latter case when testing is being done interactively
-the result output is typically written to the TIBET console.
+If you've done much testing of UI for web applications you've probably run
+across the Selenium automation framework. While it's often referred to as a
+testing framework we tend to think of it as an automation engine, which is
+then leveraged by the asserts and other machinery.
 
-For a full description of the flags available for controlling test execution see
-the documentation for tsh:test.
+In TIBET the role of test automation is handled by the TIBET shell and the
+various commands it has at its disposal. Since TIBET's shell includes full
+support for pipes, including asynchronous pipes, as well as various forms of
+input, output, and error redirection there's a significant amount of power
+available to you for test automation through the TSH.
 
-[TODO: Usage examples]
+Coupled with the shell's ability to script activity is TIBET's leverage of
+signaling. TIBET's EventSignal subtypes give you the means by which to trigger
+native events and target them as you like. Combining this signaling with
+scripting means you can build automation sequences for your testing which can
+simulate arbitrary sequences of user actions.
 
-### Test assertions
-
-[TODO: This entire section to be replaced when we finalize this.assert.\*,
-this.refute.\* and this.expect.\*]
-
-TIBET defines numerous TP.assert* functions which combine finer-grained error
-reporting with one of TIBET's standard "test functions". An example is the
-TP.assertNotBlank() function, which is an assertion form of the TP.notBlank()
-test function found in TIBET. While it's possible to use
-TP.assert(TP.notBlank(val)) as a test the TP.assertNotBlank() wrapper provides
-a default error message which tells you more about the specifics of the failed
-assertion.
-
-A simple example for testing a social security number field's value might be:
-
-    TP.assertNotBlank(ssnField.getValue());
-
-If the assertion fails in this case the message would include not only that the
-assertion failed, but a message that a value was blank that should not have
-been. You can add an optional error message to include if you like, however
-NOTE THAT IN TIBET THE TESTED DATA ALWAYS COMES FIRST:
-
-    TP.assertNotBlank(ssnField.getValue(), 'SSN should not be blank.');
-
-Assertions use TIBET's TP.raise() operation to signal an AssertionFailed
-exception which is handled by the test execution machinery as a "fail"
-condition. Any exceptions other than AssertionFailed which are either raised or
-thrown during test operations are treated as "error" conditions.
-
-
-
-
-
-
-
-
-
+See the documentation on the [TIBET Shell](The-TIBET-Shell) and [TIBET
+Signaling](TIBET-Signaling) for more information.
 
 
 # Test Execution
@@ -1398,28 +1341,6 @@ Parameters in this group include:
 - timeout - time out the test run after a millisecond count,
 - suiteTimeout - enforce a global test.Suite timeout value.
 - caseTimeout - enforce a global test.Case timeout value.
-
-### Test Automation
-
-If you've done much testing of UI for web applications you've probably run
-across the Selenium automation framework. While it's often referred to as a
-testing framework we tend to think of it as an automation engine, which is
-then leveraged by the asserts and other machinery.
-
-In TIBET the role of test automation is handled by the TIBET shell and the
-various commands it has at its disposal. Since TIBET's shell includes full
-support for pipes, including asynchronous pipes, as well as various forms of
-input, output, and error redirection there's a significant amount of power
-available to you for test automation through the TSH.
-
-Coupled with the shell's ability to script activity is TIBET's leverage of
-signaling. TIBET's EventSignal subtypes give you the means by which to trigger
-native events and target them as you like. Combining this signaling with
-scripting means you can build automation sequences for your testing which can
-simulate arbitrary sequences of user actions.
-
-See the documentation on the [TIBET Shell](The-TIBET-Shell) and [TIBET
-Signaling](TIBET-Signaling) for more information.
 
 ### CI Integration
 
