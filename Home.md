@@ -17,26 +17,26 @@ TIBET is organized around four primary functional elements:
 
 - <a
   href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Kernel"
-target="_blank">The Kernel</a> - A stable API foundation for client and
-server.
+target="_blank">The Kernel</a> - A stable API foundation across web
+browsers/servers.
 - <a
   href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Grid"
 target="_blank">The Grid</a> - A unified signaling, routing, and data binding
 subsystem.
 - <a
   href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Shell"
-target="_blank">The Shell</a> - A Unix-inspired execution engine for web
-content.
+target="_blank">The Shell</a> - A Unix-inspired execution engine for
+semantic tags.
 - <a
   href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Tag-System"
-target="_blank">The Tags</a> - A unique approach to authoring via
-semantic markup.
+target="_blank">The Tags</a> - An authoring system for developing
+via semantic tags.
 
 There is a "Fifth Element" as it were, which is also key to using TIBET:
 
 - <a
   href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Loader"
-target="_blank">The Loader</a> - A high-performance application
+target="_blank">The Loader</a> - A high-performance zero-server
 component loader.
 
 <a name="authoring" href="#"></a>
@@ -45,23 +45,23 @@ component loader.
 Authoring in TIBET centers on being efficient and effective with:
 
 - <a href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Testing"
-  target="_blank">Testing</a> - TIBET's OO-driven TDD/BDD testing
-infrastructure.
+  target="_blank">Testing</a> - OO-driven TDD/BDD unit, integration, and
+interaction testing.
 - <a
   href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Semantic-Tags"
-target="_blank">Semantic Tags</a> - Organizing and modularizing
+target="_blank">Semantic Tags</a> - Organizing and modularizing your
 applications via tags.
 - <a
   href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Signaling"
-target="_blank">Signaling</a> - Signaling, Events, and signal handling in
-TIBET.
+target="_blank">Signaling</a> - Responding to native and semantic events
+and signals.
+- <a href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Routing"
+  target="_blank">Routing</a> - Responding to URLRequests and URL
+hash/history changes.
 - <a
   href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Data-Binding"
-target="_blank">Data Binding</a> - Change notification and data binding
-TIBET-style.
-- <a href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Routing"
-  target="_blank">Routing</a> - How TIBET manages ResourceRequests and
-Routing.
+target="_blank">Data Binding</a> - Simplifying MVC authoring using data
+binding sugars.
 
 # Tools and Tags
 
@@ -72,20 +72,20 @@ TIBET's tools let you work interactively while your application runs:
 
 - <a
   href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Command-Line-(CLI)"
-target="_blank">The CLI</a> - TIBET's server-side command-line and
-related command set.
+target="_blank">The CLI</a> - A node.js-based command line for
+application and server management.
 - <a
   href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Console"
-target="_blank">The Console</a> - TIBET's interactive client-side
-development terminal.
+target="_blank">The Console</a> - A fully-interactive client-side TIBET
+Shell (TSH) terminal.
 - <a
   href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Immersive-Development-Environment-(IDE)"
-target="_blank">The IDE</a> - A fully immersive Smalltalk-inspired
+target="_blank">The IDE</a> - A fully-immersive Smalltalk-inspired
 development environment.
 - <a
   href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Server"
-target="_blank">The Server</a> - When you want a single-vendor
-full-stack web solution.
+target="_blank">The Server</a> - A full-stack option for running TIBET
+on both sides of the wire.
 
 <a name="tags" href="#"></a>
 ### TIBET's Tags
@@ -94,8 +94,7 @@ The standard tag set and your custom tags create a powerful toolbox:
 
 - <a
   href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Tag-Library"
-target="_blank">taglib</a> - TIBET's standard library of UI, action, and
-info tags.
+target="_blank">taglib</a> - A standard library of UI, action, and info tags.
 - TODO: namespace-qualified subsets here. (bind, exist, tibet, tsh, ui,
   xmpp etc.)
 
@@ -122,7 +121,7 @@ authoring TodoMVC in TIBET.
 ### White Papers
 
 - <a href="http://technicalpursuit.com/docs/TheZenOfTIBET.pdf"
-  target="_blank">The Zen Of TIBET</a> - A look at the principles and
+  target="_blank">The Zen Of TIBET</a> - A look at the problems, principles, and
 priorities driving TIBET's design.
 - <a
   href="http://technicalpursuit.com/docs/TheKeysToTIBET.pdf"
@@ -131,5 +130,5 @@ are the real keys to TIBET's efficiency.
 - <a
   href="http://technicalpursuit.com/docs/TheOriginsOfTIBET.pdf"
 target="_blank">The Origins Of TIBET</a> - Making web users and
-developers efficient led us to build TIBET.
+developers more efficient led us to build TIBET.
 
