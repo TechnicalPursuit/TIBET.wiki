@@ -125,11 +125,11 @@ authoring TodoMVC in TIBET.
   target="_blank">The Zen Of TIBET</a> - A look at the principles and
 priorities driving TIBET's design.
 - <a
-  href="http://technicalpursuit.com/docs/WebArchitectureAndAuthoringModels.pdf"
+  href="http://technicalpursuit.com/docs/TheKeysToTIBET.pdf"
 target="_blank">The Keys To TIBET</a> - Architecture and authoring model
 are the real keys to TIBET's efficiency.
 - <a
-  href="http://technicalpursuit.com/docs/WebUserAndDeveloperEfficiencyWithTIBET.pdf"
+  href="http://technicalpursuit.com/docs/TheOriginsOfTIBET.pdf"
 target="_blank">The Origins Of TIBET</a> - Making web users and
 developers efficient led us to build TIBET.
 
