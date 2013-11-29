@@ -6,10 +6,10 @@ use case documentation for TIBET.
 For more information or for current API documentation see <http://technicalpursuit.com>.
 
 
-<a id="elements" href="#"></a>
+<a name="elements" href="#"></a>
 # The Elements Of TIBET
 
-<a id="architecture" href="#"></a>
+<a name="architecture" href="#"></a>
 ### Architectural Elements
 
 TIBET is organized around four primary functional elements:
@@ -28,7 +28,7 @@ There is a "Fifth Element" as it were, which is also key to using TIBET:
 - [The Loader](wiki/The-TIBET-Loader) - A high-performance application
   component loader.
 
-<a id="authoring" href="#"></a>
+<a name="authoring" href="#"></a>
 ### Authoring Elements
 
 Authoring in TIBET centers on being efficient and effective with:
@@ -46,7 +46,7 @@ Authoring in TIBET centers on being efficient and effective with:
 
 # Tools and Tags
 
-<a id="tools" href="#"></a>
+<a name="tools" href="#"></a>
 ### TIBET's Tools
 
 TIBET's tools let you work interactively while your application runs:
@@ -60,7 +60,7 @@ TIBET's tools let you work interactively while your application runs:
 - [The Server](wiki/The-TIBET-Server) - When you want a single-vendor
   full-stack web solution.
 
-<a id="tags" href="#"></a>
+<a name="tags" href="#"></a>
 ### TIBET's Tags
 
 The standard tag set and your custom tags create a powerful toolbox:
@@ -75,17 +75,17 @@ TIBET's [Tag Store&trade;](wiki/The-TIBET-Tag-Store) is a clearinghouse
 for TIBET tags and tools.
 
 
-<a id="elements" href="#"></a>
+<a name="elements" href="#"></a>
 # Additional Reading
 
-<a id="casestudies" href="#"></a>
+<a name="casestudies" href="#"></a>
 ### Case Studies
 
 - [TIBET TodoMVC](TIBET-TodoMVC) - A in-depth walkthrough of authoring
   TodoMVC in TIBET.
 
 
-<a id="whitepapers" href="#"></a>
+<a name="whitepapers" href="#"></a>
 ### White Papers
 
 - [The Zen Of
