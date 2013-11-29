@@ -114,7 +114,7 @@ and tools.
 
 - <a href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-TodoMVC"
   target="_blank">TIBET TodoMVC</a> - A in-depth walkthrough of
-authoring TodoMVC in TIBET.
+authoring <a href="http://todomvc.com/" target="_blank">TodoMVC</a> in TIBET.
 
 
 <a name="whitepapers" href="#"></a>
