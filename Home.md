@@ -9,6 +9,7 @@ For more information or for current API documentation see <http://technicalpursu
 <a id="elements" href="#"></a>
 # The Elements Of TIBET
 
+<a id="architecture" href="#"></a>
 ### Architectural Elements
 
 TIBET is organized around four primary functional elements:
@@ -27,6 +28,7 @@ There is a "Fifth Element" as it were, which is also key to using TIBET:
 - [The Loader](wiki/The-TIBET-Loader) - A high-performance application
   component loader.
 
+<a id="authoring" href="#"></a>
 ### Authoring Elements
 
 Authoring in TIBET centers on being efficient and effective with:
@@ -42,9 +44,9 @@ Authoring in TIBET centers on being efficient and effective with:
 - [Routing](TIBET-Routing) - How TIBET manages ResourceRequests and
   Routing.
 
-<a id="toolsandtags" href="#"></a>
 # Tools and Tags
 
+<a id="tools" href="#"></a>
 ### TIBET's Tools
 
 TIBET's tools let you work interactively while your application runs:
@@ -58,6 +60,7 @@ TIBET's tools let you work interactively while your application runs:
 - [The Server](wiki/The-TIBET-Server) - When you want a single-vendor
   full-stack web solution.
 
+<a id="tags" href="#"></a>
 ### TIBET's Tags
 
 The standard tag set and your custom tags create a powerful toolbox:
@@ -75,6 +78,7 @@ for TIBET tags and tools.
 <a id="elements" href="#"></a>
 # Additional Reading
 
+<a id="casestudies" href="#"></a>
 ### Case Studies
 
 - [TIBET TodoMVC](TIBET-TodoMVC) - A in-depth walkthrough of authoring

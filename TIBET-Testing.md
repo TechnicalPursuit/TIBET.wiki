@@ -187,7 +187,7 @@ TP.example.Foo.describe('Test Foo Type', function (testObj) {
 
 ### Interactive vs. Automated Execution
 
-Interactive testing in TIBET is accomplished via the [TIBET CLI](The-TIBET-CLI)
+Interactive testing in TIBET is accomplished via the [TIBET CLI](The-TIBET-Command-Line (CLI))
 which is available both in the client and on the server. 
 
 When you're running on the server you can invoke the `tibet test` command:
@@ -1158,7 +1158,7 @@ test).
 
 !!! TODO !!!
 
-### Testing Templating
+### Testing Template Substitution
 
 !!! TODO !!!
 
@@ -1166,7 +1166,7 @@ test).
 
 !!! TODO !!!
 
-### Testing CSS Layout
+### Testing CSS Rules/Declarations 
 
 !!! TODO !!!
 
@@ -1182,7 +1182,7 @@ test).
 
 !!! TODO !!!
 
-### Test Automation
+### Simulating Users
 
 If you've done much testing of UI for web applications you've probably run
 across the Selenium automation framework. While it's often referred to as a
