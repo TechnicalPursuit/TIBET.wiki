@@ -6,8 +6,7 @@ use case documentation for TIBET.
 For more information or for current API documentation see <http://technicalpursuit.com>.
 
 
-<a name="elements" href="#"></a>
-# The Elements Of TIBET
+# <a name="elements" href="#"></a>The Elements Of TIBET
 
 <a name="architecture" href="#"></a>
 ### Architectural Elements
