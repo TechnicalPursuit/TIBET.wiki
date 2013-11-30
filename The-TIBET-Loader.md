@@ -1,40 +1,289 @@
-The TIBET Loader is a manifest and reflection-driven component loader for
-JavaScript applications and their resources.
+The TIBET Loader is a manifest and reflection-driven application and
+component loader. The Loader, aka the "Boot System", reads a TIBET manifest
+file whose semantic tags define your application components and
+parameters. Using information in your manifest file the Loader will
+launch your application using the most efficient approach possible.
 
-blah blah goals are:
+The TIBET Loader does much more than a typical "script loader". While
+loading your application modules is certainly a key aspect of the
+Loader's job it also manages a number of other tasks related to booting
+your application efficiently.
 
-- a 
-- b 
-- c 
+The specific goals of the Loader include:
 
-### Subhead
+- Support high-speed parallel loading of code from multiple sources
+  without requiring a server or connectivity.
+- Provide startup infrastructure including supported platform checks,
+  boot progress, and login support.
+- Remain forward-compatible such that modules of various formats (AMD,
+  CJS, Harmony) can be loaded.
+
+# Module Loading: A Brief History
+
+In the beginning there was the `script` tag. Developers would place
+`script` elements in their HTML pages and the browser would load them as
+it encountered them. And for a while that worked just fine.
+
+As web sites began to evolve into web applications the number of scripts
+being loaded started to increase and developers started combining code
+from multiple libraries. Or they tried to anyway. Without a clean way to
+modularize code developers often struggled to manage code between
+libraries and find ways to avoid naming collisions.
+
+### The JavaScript Module Pattern
+
+A de-facto standard for modularizing JavaScript started to arise, which
+is outlined very effectively at <a
+  href="http://www.adequatelygood.com/JavaScript-Module-Pattern-In-Depth.html"
+target="_blank">www.adequatelygood.com/JavaScript-Module-Pattern-In-Depth</a>.
+
+In short, JavaScript developers were encouraged to put their code into a form
+similar to:
+
+```
+(function() {
+  // Everything here is function-scoped (provided 'var' is used).
+  // Globals are still visible/accessible or can be defined as needed.
+}());
+```
+
+As the content of the previously mentioned link outlines there are a
+number of variations on this basic pattern regarding private-vs-public
+properties, exports, etc. but the core pattern remains.
+
+### The Rise Of The Script Loader
+
+The JavaScript module pattern solves a number of issues regarding
+visibility and potential collision between modules. And that's a good
+thing. But it doesn't solve problems regarding module dependencies
+or problems related to loading modules from multiple sources such as
+CDNs. Script-loaders rose largely to address these issues.
+
+Script-loaders come in a variety of forms but they all share a need for
+information on module dependencies.
+
+To address the need for expressing module dependencies two primary
+variations arose, one specific to synchronous loading on the server
+via a `require` function, and one focused on asynchronous loading which
+uses `describe`.
+
+These variations, as well as proposed changes to the JavaScript language
+itself in support of modules, are covered in depth in <a
+href="http://addyosmani.com/writing-modular-js/"
+target="_blank">addyosmani.com/writing-modular-js</a>, an excellent
+overview of AMD, CommonJS, and Harmony modules.
+
+A brief syntax summary is provided below.
+
+### CommonJS
+
+The CommonJS approach is well-suited to use on the server where
+synchronous loading via built-in IO is efficient.
+
+The API is defined by three things: a `require` function, an `exports`
+variable, and a `module` variable.
+
+```
+/**
+ * Loads the module identified by moduleId and returns a handle to it.
+ * @param {string} moduleId The name/id of the module to load.
+ * @return {Object} Returns the exported module object for moduleId.
+ */
+require(moduleId);
+```
+
+Modules loaded by require don't have to follow any particular form, but
+they are required to place any public exports on a property of that name
+which is provided by the implementation:
+
+```
+// This file doesn't have to be in any particular format such as the
+// JavaScript module pattern. It just has to use `exports` to export API.
+exports.foo = function() {
+  console.log('Foo!');
+};
+
+// Doesn't hurt to ensure module.id is set.
+module.id = "WeNeedThis";
+```
+
+Using `require` is relatively trivial.
+
+Assuming the code for your dependency is in the proper location you can
+use `require` as follows:
+
+```
+var needed = require('WeNeedThis');
+needed.foo();   // Invoke exported functionality from the WeNeedThis module.
+```
 
 
-... more stuff ;) ...
+### Asynchronous Module Definition (AMD)
+
+The AMD specification revolves around a `define` function which allows you to
+define modules which can be loaded asynchronously. The API for `define` is
+overloaded in that the first two parameters are optional.
+
+### define()
+
+The `define` function is used to define modules and their dependencies:
+
+```
+/**
+ * @param {string?} moduleId Optional moduleId.
+ * @param {Array.<string>?} dependencies, Array of module names this module depends on.
+ * @param {Function} moduleFunc The function whose execution defines/installs the
+ *     module. Note that this function should take parameters which map to the
+ *     dependencies (in order) and return a reference to the module object defined.
+ */
+define(moduleId, dependencies, moduleFunc);
+```
+
+You can invoke `define` in any one of several forms:
+
+```
+// Anonymous define, no dependencies:
+define(function() {
+  return {
+    'foo': function() {
+      console.log('Foo!');
+    }
+  };
+});
+
+// Anonymous define with dependencies:
+define(['logger'], function(logger) {
+  return {
+    'foo': function() {
+      logger.log('Foo!');
+    }
+  };
+});
+
+// Named define with dependencies:
+define('WeNeedThis', ['logger'], function(logger) {
+  return {
+    'foo': function() {
+      logger.log('Foo!');
+    }
+  };
+});
+```
+
+If the dependencies argument is omitted the specific AMD loader can
+_optionally_ scan the code for `require` statements. This is only done
+when the first argument to the moduleFunc is literally `require` meaning
+the `require` function is a local function passed in to `define`.
+
+```
+define(['require'], function(require) {
+});
+
+define(function(require, exports, module) {
+});
+```
+
+### require()
+
+In the AMD ecosystem `require` is used in a slightly different fashion
+from its use within CommonJS. In AMD `require` is used to load dynamic
+dependencies, those which can't be defined explicitly in the second
+argument to `define`.
+
+The AMD `require` API has two variants:
+
+- require(String)
+- require(Array, Function)
+
+As you can see, the require(String) variant has a lot of caveats, the
+primary being that it doesn't actually dynamically load the requested
+module, it can only patch in a reference to an already-loaded one:
+
+```
+/**
+ * Synchronously return a reference to the module object referenced by
+ * moduleId. If the requested module hasn't been loaded already this
+ * call MUST throw an error per the spec.
+ * @param {string} moduleId The name of the module to load. Resolution
+ * of this moduleId is absolute, not relative.
+ * @throw Error Throws an Error if the module isn't already loaded.
+ * @return Object Returns the module export for the moduleId provided.
+ */
+require(moduleId);
+```
+
+An example call might be:
+
+```
+define(function(require) {
+  var x = require('x');
+})
+```
+
+The require(Array, Function) variant is asynchronous and more suited to
+a pure AMD approach:
+
+```
+/**
+ * Asynchronously load dependencies, then invoke callback function.
+ * @param {Array.<string>} dependencies, Array of module names the
+ *     callback functionality depends on.
+ * @param {Function} callback A callback invoked upon loading of all
+ *     dependencies. The specific modules named are passed as parameters in the
+ *     order named.
+ * @throw Error Throws and Error if the dependencies can't be loaded.
+ */
+require(dependencies, callback);
+```
+
+When your module's dependencies may vary you can leverage `require` to
+load computed dependencies:
+
+```
+define(function(require) { 
+  ...
+  require('x', 'y'], function(x, y) {
+    // 'x' and 'y' are loaded and available.
+  }); 
+});
+```
+
+The introduction of new proposed API for JavaScript in the Harmony
+specification makes both of these approaches obsolete.
+
+### Harmony Modules
+
+In Harmony the proposal is to add new keywords to the language which
+handle `module`, `import`, and `export` definitions for you. These
+keywords operate independently of any particular file format so you
+don't need to use the JavaScript module form, `define`, `require`, or
+`exports` as in CommonJS or AMD.
+
+To define a 'Foo' module which exports a 'foo' object:
+
+```
+module Foo{
+  export var foo = {
+    log: function() {
+      console.log('Foo!');
+    }
+  };
+}
+```
+
+In the consumer of module 'Foo':
+
+```
+import foo from Foo;
+foo.log();
+```
+
+As you can see, there's no special format to the files per se, just use
+of the `module`, `import`, and `export` keywords.
+
+# TIBET Modules
 
 
-
-### Code Overlays
-
-
-Modern JavaScript development often involved creating "modules" using one of a
-variety of formats, the two most common being the CommonJS and AMD formats. 
-
-
-CommonJS modules rely on two primary 
-
-
-
-### Patch Sets
-
-
-JavaScript is a dynamic language, one that doesn't require you to recompile to
-potentially offer a "patch" to an existing set of functionality. Providing a new
-
-implementation of a buggy function is all that's needed, not a full rebuild and
-redeploy of an entire codebase. We feel this "ship a patch" mechanism should be
-
-supportable 
 
 
 
@@ -46,14 +295,26 @@ supportable
 
 
 
+### Application Images
 
 
+### Application Change Sets
+
+
+
+
+
+!!! TODO !!! Add TODO's for all the Figure's that we keep in the flow.
+
+!!! TODO !!! Update template discussion to fit multiple templates.
+
+!!! TODO !!! Move Project Creation to front of this. More "Tutorial" order.
+!!! TODO !!! Move "simplest possible tibet.xml" to the front. Drill down.
+
+!!! TODO !!! TIBETParameters.js as a file no longer exists. Update.
 
 
 ... from here down is content from old Boot System Guide ...
-
-
-
 
 
 # Startup Basics
