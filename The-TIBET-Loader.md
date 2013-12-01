@@ -4,21 +4,62 @@ file whose semantic tags define your application components and
 parameters. Using information in your manifest file the Loader will
 launch your application using the most efficient approach possible.
 
-The TIBET Loader does much more than a typical "script loader". While
-loading your application modules is certainly a key aspect of the
-Loader's job it also manages a number of other tasks related to booting
-your application efficiently.
+The TIBET Loader does much more than a typical "script loader".
 
-The specific goals of the Loader include:
+While loading your application modules is a key aspect of the Loader's
+job the Loader also manages a number of other tasks related to booting
+your application. These include providing common startup logic, ensuring
+components are cached properly for offline operation, and supporting a
+variety of configuration parameters controlling your application.
 
-- Support high-speed parallel loading of code from multiple sources
-  without requiring a server or connectivity.
-- Provide startup infrastructure including supported platform checks,
+Specific goals of the Loader include:
+
+- Supporting parallel loading of code from multiple sources without
+  requiring servers or network connectivity.
+- Providing startup infrastructure including supported platform checks,
   boot progress, and login support.
-- Remain forward-compatible such that modules of various formats (AMD,
+- Remaining forward-compatible such that modules of various formats (AMD,
   CJS, Harmony) can be loaded.
 
-# Module Loading: A Brief History
+
+<a name="zero" href="#"></a>
+### Zero Server
+
+
+
+
+### Application Images
+
+
+### Application Change Sets
+
+
+
+
+
+!!! TODO !!! Add TODO's for all the Figure's that we keep in the flow.
+
+!!! TODO !!! Update template discussion to fit multiple templates.
+
+!!! TODO !!! Move Project Creation to front of this. More "Tutorial" order.
+!!! TODO !!! Move "simplest possible tibet.xml" to the front. Drill down.
+
+!!! TODO !!! TIBETParameters.js as a file no longer exists. Update.
+
+
+
+
+
+
+
+
+
+# TIBET Modules
+
+
+
+
+### Module Loading: A Brief History
 
 In the beginning there was the `script` tag. Developers would place
 `script` elements in their HTML pages and the browser would load them as
@@ -30,7 +71,7 @@ from multiple libraries. Or they tried to anyway. Without a clean way to
 modularize code developers often struggled to manage code between
 libraries and find ways to avoid naming collisions.
 
-### The JavaScript Module Pattern
+##### The JavaScript Module Pattern
 
 A de-facto standard for modularizing JavaScript started to arise, which
 is outlined very effectively at <a
@@ -51,7 +92,7 @@ As the content of the previously mentioned link outlines there are a
 number of variations on this basic pattern regarding private-vs-public
 properties, exports, etc. but the core pattern remains.
 
-### The Rise Of The Script Loader
+##### The Rise Of The Script Loader
 
 The JavaScript module pattern solves a number of issues regarding
 visibility and potential collision between modules. And that's a good
@@ -75,7 +116,7 @@ overview of AMD, CommonJS, and Harmony modules.
 
 A brief syntax summary is provided below.
 
-### CommonJS
+##### CommonJS
 
 The CommonJS approach is well-suited to use on the server where
 synchronous loading via built-in IO is efficient.
@@ -118,13 +159,13 @@ needed.foo();   // Invoke exported functionality from the WeNeedThis module.
 ```
 
 
-### Asynchronous Module Definition (AMD)
+##### Asynchronous Module Definition (AMD)
 
 The AMD specification revolves around a `define` function which allows you to
 define modules which can be loaded asynchronously. The API for `define` is
 overloaded in that the first two parameters are optional.
 
-### define()
+###### define()
 
 The `define` function is used to define modules and their dependencies:
 
@@ -183,7 +224,7 @@ define(function(require, exports, module) {
 });
 ```
 
-### require()
+###### require()
 
 In the AMD ecosystem `require` is used in a slightly different fashion
 from its use within CommonJS. In AMD `require` is used to load dynamic
@@ -242,7 +283,7 @@ load computed dependencies:
 ```
 define(function(require) { 
   ...
-  require('x', 'y'], function(x, y) {
+  require(['x', 'y'], function(x, y) {
     // 'x' and 'y' are loaded and available.
   }); 
 });
@@ -251,7 +292,7 @@ define(function(require) {
 The introduction of new proposed API for JavaScript in the Harmony
 specification makes both of these approaches obsolete.
 
-### Harmony Modules
+##### Harmony Modules
 
 In Harmony the proposal is to add new keywords to the language which
 handle `module`, `import`, and `export` definitions for you. These
@@ -281,37 +322,71 @@ foo.log();
 As you can see, there's no special format to the files per se, just use
 of the `module`, `import`, and `export` keywords.
 
-# TIBET Modules
+
+### The TIBET Module Format
+
+
+CommonJS wrapper:
+
+```
+require();
+exports.foo = foo;
+module.id = 'foo';
+```
+
+
+AMD wrapper:
+
+```
+describe(name, deps, func(dep1, dep2, ...) { ... });
+```
+
+
+Harmony wrapper:
+
+
+```
+module foo {
+  import bar;
+
+  export baz = {
+    'blah': function() { console.log('Blah!') }
+  };
+}
+```
+
+
+```
+// The loader itself is running from TMK via:
+(function() {
+
+  var T = {};
+
+  T.module = function(localName, manifestName) {
+
+    // Note that 'this' points to 'T' object here.
+
+  };
+
+  T.module('sys', moduleRef);
+
+
+
+  loadAllTheThings: function() {
+    
+  });
+...
+
+  loadAllTheThings(list);
+
+  // Export T.
+  return T;
+}());
+```
 
 
 
 
-
-
-
-<a name="zero" href="#"></a>
-### Zero Server
-
-
-
-
-### Application Images
-
-
-### Application Change Sets
-
-
-
-
-
-!!! TODO !!! Add TODO's for all the Figure's that we keep in the flow.
-
-!!! TODO !!! Update template discussion to fit multiple templates.
-
-!!! TODO !!! Move Project Creation to front of this. More "Tutorial" order.
-!!! TODO !!! Move "simplest possible tibet.xml" to the front. Drill down.
-
-!!! TODO !!! TIBETParameters.js as a file no longer exists. Update.
 
 
 ... from here down is content from old Boot System Guide ...
