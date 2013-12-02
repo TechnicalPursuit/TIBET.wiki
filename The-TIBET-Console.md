@@ -1,6 +1,16 @@
 The TIBET Console....
 
+!!! TODO !!! Add standard "Goal Summary"
 
+!!! TODO !!! Rework the content from the old guide and move it "above
+the line"
+
+!!! TODO !!! Properly quote embedded command text to set it off visually.
+
+
+###########
+
+Old console guide content below here 
 
 
 ### The TIBET™ Console in Perspective
@@ -652,7 +662,7 @@ The syntax of the :set command is simple:
 ###### Command Syntax:
 
 ```
-:set [variable] [value]
+[tsh]:set [variable] [value]
 ```
 
 As you can see, :set takes two optional parameters, a variable name and a
@@ -1908,12 +1918,12 @@ to help you manage user profile data.
 ### Compiling Pages
 
 ##### :compile  
-  TODO!!!
+  TODO
 
 ### Expiring Content Caches
 
 ##### :expire 
-  TODO!!!
+  TODO
 
 ### Cleaning Up HTML
 
@@ -1949,7 +1959,7 @@ to help you manage user profile data.
 ### Working with Paths
 
 ##### :base
-  TODO!!!
+  TODO
 ##### :cd 
   alters the shell's path list and updates the current path index 
 ##### :ls 
@@ -1992,7 +2002,7 @@ to help you manage user profile data.
 ### Building A Deployment Package
 
 ##### :package
-  TODO!!!
+  TODO
 
 ### Managing Background Tasks
 
@@ -2006,12 +2016,12 @@ to help you manage user profile data.
 ### Running OS Commands
 
 ##### :execute  
-  TODO!!!
+  TODO
 
 ### Viewing Reference Materials
 
 ##### :keys
-  TODO!!!
+  TODO
 ##### :colors 
   displays a table of the web-safe color chart with hex keys
 ##### :entities 
@@ -2041,7 +2051,7 @@ to learn about TIBET’s capabilities as you interact with the objects in
 your applications.
 
 The reflection capabilities of TIBET are leveraged extensively by
-:reflect to produce documentation whose endpoints provide direct access
+\:reflect to produce documentation whose endpoints provide direct access
 to the running code. By browsing to a desired method or attribute you
 can edit it directly within the TSH, saving your changes as needed.
 
@@ -2064,7 +2074,7 @@ having to reload the entire application or reenter data. Only the TIBET
 code frame is affected, your UI remains intact.
 
 There’s a lot more to the TSH as you’ll see, but you’ll find that
-:reflect and :source are two of your most powerful allies in getting
+\:reflect and :source are two of your most powerful allies in getting
 work done quickly and efficiently.
 
 ### The shell() Function
@@ -2120,8 +2130,8 @@ The : and # prefixes can both be used with a numeric index into the
 history list. Putting a trailing ! on the entry will cause immediate
 evaluation, while just using the number will cause the entry to be
 placed in the input cell for editing and evaluation. You can also place
-#-prefixed entries anywhere on a command line, for example :snippet -a
-#23 ! adds the history entry at index 23 to the snippet list. As with
+\#-prefixed entries anywhere on a command line, for example :snippet -a
+\#23 ! adds the history entry at index 23 to the snippet list. As with
 the Unix shells, entries in single quotes will not be expanded while
 those in double quotes will. Using the form #N:W will index to a
 specific word in entry N. Word indexes start at 0. 
@@ -2149,7 +2159,7 @@ See :help snippet for more information.
 A common practice is to use a favorite editor such as vi or emacs to
 edit your source code files, then want to update the running TIBET
 application with your edits. This can be accomplished quickly via the
-:source command. The :source command takes a single argument, a typename
+\:source command. The :source command takes a single argument, a typename
 or function specification ([object.]functionName) and will attempt to
 locate the file from which that type or function was loaded. If
 successful, that file will be reimported, automatically updating your

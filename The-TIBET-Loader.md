@@ -22,26 +22,11 @@ Specific goals of the Loader include:
   CJS, Harmony) can be loaded.
 
 
-<a name="zero" href="#"></a>
-### Zero Server
-
-
-
-
-### Application Images
-
-
-### Application Change Sets
-
-
-
-
-
-!!! TODO !!! Add TODO's for all the Figure's that we keep in the flow.
 
 !!! TODO !!! Update template discussion to fit multiple templates.
 
-!!! TODO !!! Move Project Creation to front of this. More "Tutorial" order.
+!!! TODO !!! Move Project Creation to front. More "Tutorial" order.
+
 !!! TODO !!! Move "simplest possible tibet.xml" to the front. Drill down.
 
 !!! TODO !!! TIBETParameters.js as a file no longer exists. Update.
@@ -49,15 +34,7 @@ Specific goals of the Loader include:
 
 
 
-
-
-
-
-
 # TIBET Modules
-
-
-
 
 ### Module Loading: A Brief History
 
@@ -325,6 +302,7 @@ of the `module`, `import`, and `export` keywords.
 
 ### The TIBET Module Format
 
+!!! TODO !!! This section is under construction.
 
 CommonJS wrapper:
 
@@ -389,8 +367,9 @@ module foo {
 
 
 
-... from here down is content from old Boot System Guide ...
-
+!!!
+from here down is content from old Boot System Guide ...
+!!!
 
 # Startup Basics
 
@@ -528,14 +507,14 @@ Let's walk through this.
 
 
 ```
-Figure 2-1 TIBET Startup Flow (tp_splash.html, template_*.html)
+TODO: Figure 2-1 TIBET Startup Flow (tp_splash.html, template_*.html)
 ```
 
 As step 1 we presume the user opens index.html, which checks to
 see if JS is enabled. If not the page tp\_nojs.html is displayed:
 
 ```
-Figure 2-2 No JavaScript (tp_nojs.html)
+TODO: Figure 2-2 No JavaScript (tp_nojs.html)
 ```
 
 If JavaScript is enabled the next check is for a supported browser. If the
@@ -543,7 +522,7 @@ user's browser isn't supported by TIBET or by your application the page
 tp\_unsupported.html is shown:
 
 ```
-Figure 2-3 Unsupported Browser (tp_unsupported.html)
+TODO: Figure 2-3 Unsupported Browser (tp_unsupported.html)
 ```
 
 When you request use of a login page the user is directed to tp\_login.html.
@@ -551,14 +530,14 @@ This file serves as a stand-in for a login page you'd display before loading
 any application code:
 
 ```
-Figure 2-4 Login (tp_login.html)
+TODO: Figure 2-4 Login (tp_login.html)
 ```
 
 In its default form the login page directs the user to tp\_ndx.html, or
 tp\_login\_error.html when there's been a login error:
 
 ```
-Figure 2-5 Login Error (tp_login_error.html)
+TODO: Figure 2-5 Login Error (tp_login_error.html)
 ```
 
 For HTTP-based applications you'll want to update the login page to route
@@ -595,7 +574,7 @@ TIBET-INF directory, or missing (or invalid) tibet.xml file you'll be directed
 to the tp\_bugs.html page:
 
 ```
-Figure 2-6 "Bug Page" (tp_bugs.html)
+TODO: Figure 2-6 "Bug Page" (tp_bugs.html)
 ```
 
 ##### Startup Preferences
@@ -614,7 +593,7 @@ Startup preferences let you control the visual display model of the application
 during launch as well as the level of debugging output provided:
 
 ```
-Figure 2-7 Startup Preferences (tp_login_prefs.html)
+TODO: Figure 2-7 Startup Preferences (tp_login_prefs.html)
 ```
 
 In Figure 2-7 you can see the default settings for TIBET application startup.
@@ -631,14 +610,14 @@ fastest of the boot displays, providing simple text progress updates. Graphical
 mode is the default:
 
 ```
-Figure 2-8 "Graphic" Startup
+TODO: Figure 2-8 "Graphic" Startup
 ```
 
 Counter mode counts down the number of elements loaded as the image below,
 taken when 19 of 62 files had loaded, shows:
 
 ```
-Figure 2-9 "Counter" Startup
+TODO: Figure 2-9 "Counter" Startup
 ```
 
 Console mode is the final built-in display option. This is the format you'll
@@ -649,7 +628,7 @@ including the various paths it is using for relative file resolution as it
 boots.
 
 ```
-Figure 2-10 "Console" Startup
+TODO: Figure 2-10 "Console" Startup
 ```
 
 The display above is a standard console display showing the files being loaded
@@ -673,7 +652,7 @@ with a "pause page" that lets you show the boot log and optionally start up the
 debugger of your choice:
 
 ```
-Figure 2-11 Template tp_pause.html
+TODO: Figure 2-11 Template tp_pause.html
 ```
 
 When you're running with the default pause page configured you can use the
@@ -791,7 +770,7 @@ whenever TIBET can't find a module file you've requested for your application,
 which is essentially what happens with a bad libroot value:
 
 ```
-Figure 3-1 Bad/Missing tibet.libroot
+TODO: Figure 3-1 Bad/Missing tibet.libroot
 ```
 
 At this point however, we'll assume you were successful in launching the
@@ -856,7 +835,7 @@ When using the default login page you'll see something like the following
 before any code loads:
 
 ```
-Figure 2-1 TIBET Login Page Template
+TODO: Figure 3-2 TIBET Login Page Template
 ```
 
 The default version of the login page simply checks the username value against
