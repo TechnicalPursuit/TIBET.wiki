@@ -1,19 +1,34 @@
 ### Welcome to the TIBET development wiki!
 
-The content here is focused on *forward-looking* conceptual, design, and
+The content here is focused on conceptual, design, and
 use case documentation for TIBET.
 
-For more information or for current API documentation see <a
+Detailed API documentation is generated from within TIBET itself
+via the `:man` command.
+
+For more information on TIBET and TPI products and services see <a
 href="http://technicalpursuit.com" target="_blank">technicalpursuit.com</a>.
 
 
 <a name="elements" href="#"></a>
 # The Elements Of TIBET
 
+As discussed <a href="http://technicalpursuit.com/docs/TheKeysToTIBET.pdf"
+target="_blank">elsewhere</a> TIBET is focused on improving web
+development on two axes:
+
+- Architecture - How application layers are organized and distributed, and
+- Authoring Model - How application components are authored and shared.
+
+```
+TODO: Architecture & Authoring Diagram
+```
+
+
 <a name="architecture" href="#"></a>
 ### Architectural Elements
 
-TIBET is organized around four primary functional elements:
+TIBET's architecture is organized around four primary functional elements:
 
 - <a
   href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Kernel"
@@ -26,31 +41,42 @@ subsystem.
 - <a
   href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Shell"
 target="_blank">The Shell</a> - A Unix-inspired execution engine for
-semantic tags.
+semantic markup.
 - <a
   href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Tag-System"
 target="_blank">The Tags</a> - An authoring system for developing
 via semantic tags.
 
-There is a "Fifth Element" as it were, which is also key to using TIBET:
+There's an optional "Fifth Element" which further enhances the core
+architecture:
 
 - <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Loader"
-target="_blank">The Loader</a> - A high-performance zero-server
-component loader.
+  href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Server"
+target="_blank">The Server</a> - An optional component for running
+full-stack TIBET applications.
 
 <a name="authoring" href="#"></a>
 ### Authoring Elements
 
 Authoring in TIBET centers on being efficient and effective with:
 
-- <a href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Testing"
-  target="_blank">Testing</a> - OO-driven TDD/BDD unit, integration, and
-interaction testing.
+##### Core Modules, Types, & APIs
+
+- <a
+  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Objects"
+target="_blank">Modules And Types</a> - Organizing JavaScript
+functionality via modules and types.
 - <a
   href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Semantic-Tags"
-target="_blank">Semantic Tags</a> - Organizing and modularizing your
-applications via tags.
+target="_blank">Semantic Tags</a> - Tying application components to
+types via MVC and tags.
+- <a
+  href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Standard-Library"
+target="_blank">TIBET's stdlib</a> - Taking advantage of pre-built types
+and native type extension APIs.
+
+##### Core Subsystems & Sugars
+
 - <a
   href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Signaling"
 target="_blank">Signaling</a> - Responding to native and semantic events
@@ -62,6 +88,27 @@ hash/history changes.
   href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Data-Binding"
 target="_blank">Data Binding</a> - Simplifying MVC authoring using data
 binding sugars.
+
+##### Core Development Processes
+
+- <a
+  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Loading"
+target="_blank">Loading</a> - Packaging and loading application
+components for maximum efficiency.
+- <a
+  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Scripting"
+  target="_blank">Scripting</a> - Using the TIBET Shell (TSH) for
+interactive development and automation.
+- <a href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Testing"
+  target="_blank">Testing</a> - Driving development with TIBET's
+OO-based TDD/BDD testing infrastructure.
+
+The most common authoring use cases and best-practices are covered in:
+
+- <a
+  href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Cookbook"
+  target="_blank">TIBET Cookbook</a> - A collection of common authoring
+questions and their answers.
 
 # Tools and Tags
 
@@ -82,19 +129,16 @@ Shell (TSH) terminal.
   href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Immersive-Development-Environment-(IDE)"
 target="_blank">The IDE</a> - A fully-immersive Smalltalk-inspired
 development environment.
-- <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Server"
-target="_blank">The Server</a> - A full-stack option for running TIBET
-on both sides of the wire.
-
 <a name="tags" href="#"></a>
+
 ### TIBET's Tags
 
 The standard tag set and your custom tags create a powerful toolbox:
 
 - <a
   href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Tag-Library"
-target="_blank">taglib</a> - A standard library of UI, action, and info tags.
+target="_blank">TIBET's taglib</a> - A standard library of UI, action,
+  and info tags.
 - TODO: namespace-qualified subsets here. (bind, exist, tibet, tsh, ui,
   xmpp etc.)
 
