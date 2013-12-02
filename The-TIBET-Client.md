@@ -61,18 +61,18 @@ where your application renders all of its individual screens.
 
 ```
 +-----------------------------+
-\                             \
  \                             \
+  \                             \
 +--\                             \
-\  \                             \
  \  \                             \
   \  \                             \
    \  \                             \
-    \  \   ui frame (100% x 100%)    \
-     \  +-----------------------------+
-      \                             \ 
-       \  window.top (kernel + app)  \
-        +-----------------------------+
+    \  \                             \
+     \  \   ui frame (100% x 100%)    \
+      \  +-----------------------------+
+       \                             \ 
+        \  window.top (kernel + app)  \
+         +-----------------------------+
 ```
 
 By separating the code from the UI frame TIBET allows you to completely
