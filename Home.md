@@ -92,7 +92,7 @@ binding sugars.
 ##### Core Development Processes
 
 - <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Loading"
+  href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Loader"
 target="_blank">Loading</a> - Packaging and loading application
 components for maximum efficiency.
 - <a
