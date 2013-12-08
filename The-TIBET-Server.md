@@ -1,17 +1,36 @@
-The TIBET Server is a Node.js-based server whose goal is to provide full-stack
-capability to TIBET developers.
+There are a lot of moving parts in a typical web application these days. Between
+client-side components, a web server, an application server, an in-memory cache
+or two, and a database it's a bit of a jumble, particularly when each component
+is provided by a different vendor. 
 
-It's not required that you run a TIBET Server with your applications but
-it does offer some nice benefits. Programming with TIBET on both sides
-of the wire can be very productive.
+The optional TIBET Server removes some of this complexity by giving you a
+consistent framework to develop for regardless of whether it's client-side or
+server-side.
+
+The goals of the TIBET Server include:
+
+- Providing a consistent programming model for both client and server.
+- Ensuring the TIBET IDE and other client-side tools have REST support.
+- Supporting XMPP-based signal distribution between TIBET [Grid](The-TIBET-Grid)
+  nodes.
+
+Note that so-called "mobile code", code which runs identically on client and
+server, is not a specific goal. While well-factored TIBET code may well be able
+to migrate from client to server or vice versa we don't consider that a
+requirement.
 
 ### Server Components
 
-The TIBET Server loads the TIBET MicroKernel, the TIBET Client/Server
-Kernel, and the TIBET Shell. These three components provide the Server
-with all the core functionality it requires. A set of baseline command
-tags suitable for execution on the server are also loaded.
+The TIBET Server is a Node.js-based server layered above the Connect.js
+platform. The Connect platform provides common HTTP server functionality
+including support for authentication, content processing, error handling,
+etc.
 
+On startup the TIBET Server loads the
+[MicroKernel](The-TIBET-Kernel#microkernel), the [Client/Server
+Kernel](The-TIBET-Kernel#cskernel), and the [TIBET Shell](The-TIBET-Shell).
+These three components provide the Server with all the core functionality it
+requires.
 
     + --------------------------------------- +
     |             Server Tag Set              |
@@ -23,6 +42,10 @@ tags suitable for execution on the server are also loaded.
              ||                      ||
     + --------------------------------------- +
     |               MicroKernel               |
+    + --------------------------------------- +
+                         ||
+    + --------------------------------------- +
+    |               Connect.js                |
     + --------------------------------------- +
                          ||
     + --------------------------------------- +
