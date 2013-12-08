@@ -27,8 +27,8 @@ including support for authentication, content processing, error handling,
 etc.
 
 On startup the TIBET Server loads the
-[MicroKernel](The-TIBET-Kernel#microkernel), the [Client/Server
-Kernel](The-TIBET-Kernel#cskernel), and the [TIBET Shell](The-TIBET-Shell).
+[MicroKernel](The-TIBET-Kernel#wiki-microkernel), the [Client/Server
+Kernel](The-TIBET-Kernel#wiki-cskernel), and the [TIBET Shell](The-TIBET-Shell).
 These three components provide the Server with all the core functionality it
 requires.
 
