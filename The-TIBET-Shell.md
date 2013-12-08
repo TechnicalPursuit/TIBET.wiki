@@ -1,6 +1,6 @@
 Throughout our careers we've found it invaluable to have an interactive
 command line we could use to support debugging and experimentation with
-whatever language we we using, a workspace in Smalltalk terms.
+whatever language we were using, a workspace in Smalltalk terms.
 
 One of the first things we built for TIBET was an interactive console
 for evaluating JavaScript. Simply eval'ing JS is pretty limited though,

@@ -4,6 +4,9 @@ Library or taglib is effectively a stdlib of markup-encapsulated
 functionality for your applications to leverage and extend as needed.
 
 The primary goals of the Tag Library are to:
+
+!!! TODO !!! These goals overlap with those in the Tag System document. Update.
+
 - focus your development around the use of standard and custom tags,
 - provide for the 80% cases common to most web applications, and
 - encourage creation, extension, and sharing of common functionality.
