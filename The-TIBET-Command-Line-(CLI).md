@@ -297,25 +297,3 @@ have loops, if/then/else checks, and other logical constructs within your
 tag-based (but heavily-sugared) input. See [The Tags](The-TIBET-Tag-Library) for
 more detail and a partial list of common tags.
 
-# Client-Side CLI
-
-The CLI in the client doesn't operate any differently, it just has a few
-different command options available to it since it's focused on browser
-development. As a result commands for running interactive JavaScript, or
-rendering interactive HTML snippets, are a larger part of the tag set.
-
-    + --------------------------------------- +
-    |             Client Tag Set              |
-    + --------------------------------------- +
-             ||                      ||
-    + --------------- +     + --------------- +
-    |   TIBET Shell   |=====|    C/S Kernel   |
-    + --------------- +     + --------------- +
-             ||                      ||
-    + --------------------------------------- +
-    |               MicroKernel               |
-    + --------------------------------------- +
-
-For a sense of the kinds of tags available to the CLI in both client and server
-take a look at the [TIBET Tag Library](The-TIBET-Tag-Library).
-
