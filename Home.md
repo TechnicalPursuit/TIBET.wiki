@@ -60,20 +60,20 @@ full-stack TIBET applications.
 
 Authoring in TIBET centers on being efficient and effective with:
 
-##### Core Modules, Types, & APIs
+##### Core OO, APIs, and Tags
 
 - <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Objects"
-target="_blank">Modules And Types</a> - Organizing JavaScript
-functionality via modules and types.
-- <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Semantic-Tags"
-target="_blank">Semantic Tags</a> - Tying application components to
-types via MVC and tags.
+  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-OO"
+target="_blank">OO In TIBET</a> - Organizing JavaScript
+functionality via classical OO types.
 - <a
   href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Standard-Library"
 target="_blank">TIBET's stdlib</a> - Taking advantage of pre-built types
 and native type extension APIs.
+- <a
+  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Semantic-Tags"
+target="_blank">Semantic Tags</a> - Tying application components to
+types via MVC and tags.
 
 ##### Core Subsystems & Sugars
 
