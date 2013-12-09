@@ -1,23 +1,21 @@
-There are a lot of moving parts in a typical web application these days. Between
-client-side components, a web server, an application server, an in-memory cache
-or two, and a database it's a bit of a jumble, particularly when each component
-is provided by a different vendor. 
+There are a lot of moving parts in a typical web application these days. With
+the advent of Node.js it's finally possible to reduce some of that complexity by
+using a common technology on both the client and server.
 
-The optional TIBET Server removes some of this complexity by giving you a
-consistent framework to develop for regardless of whether it's client-side or
-server-side.
+The optional TIBET Server provides you with the ability to run TIBET on both
+sides of the wire, giving you a consistent development model and a single vendor
+responsible for ensuring your application foundation is stable.
 
 The goals of the TIBET Server include:
 
-- Providing a consistent programming model for both client and server.
-- Ensuring the TIBET IDE and other client-side tools have REST support.
+- Providing a consistent programming model for both client and server,
+- Ensuring the TIBET IDE and other client-side tools have REST support, and
 - Supporting XMPP-based signal distribution between TIBET [Grid](The-TIBET-Grid)
   nodes.
 
-Note that so-called "mobile code", code which runs identically on client and
-server, is not a specific goal. While well-factored TIBET code may well be able
-to migrate from client to server or vice versa we don't consider that a
-requirement.
+Note that so-called "mobile code", code which can migrate without change from
+client to server, is not a goal. While well-factored TIBET code may be able
+to migrate between client to server we don't consider that a requirement.
 
 ### Server Components
 
@@ -32,10 +30,6 @@ Kernel](The-TIBET-Kernel#wiki-cskernel), and the [TIBET Shell](The-TIBET-Shell).
 These three components provide the Server with all the core functionality it
 requires.
 
-    + --------------------------------------- +
-    |             Server Tag Set              |
-    + --------------------------------------- +
-             ||                      ||
     + --------------- +     + --------------- +
     |   TIBET Shell   |=====|    C/S Kernel   |
     + --------------- +     + --------------- +
@@ -52,146 +46,199 @@ requires.
     |                 Node.js                 |
     + --------------------------------------- +
 
-# Server Operation
+### Server Operation
 
-The Server leverages [The Grid](The-TIBET-Grid), which is an integral
-part of the Client/Server Kernel, to manage all event and request
-processing. As such, a vanilla TIBET Server is a very simple engine.
+The TIBET Server is actually a very simple engine.
 
-As described in The Grid document, inbound requests to the server are
-converted into resource requests. The specific event names for the
-requests are derived via convention by parsing the URI. Once an event
-name has been determined the system uses standard event-handler lookup
-logic to locate the handler or handlers for the request.
+Like the TIBET Client, the Server relies on the TIBET [Grid](The-TIBET-Grid) and
+its [Signaling](TIBET-Signaling) and [Routing](TIBET-Routing) behavior to manage
+requests.
 
-To get real work done, you load one or more types containing event
-handlers into the Server, otherwise it will quietly run but won't
-actually produce output since no handlers will be found for your inbound
-resource requests.
+Inbound requests to the Server are converted into resource requests by the
+server-side Event Tap. The resulting requests are then forwarded to the Server's
+Event Hub for processing, just as similar requests are handled in the Client.
 
-# Alternative Servers
+The specific event names for requests are derived via convention by parsing the
+URI. Once an event name has been determined the system uses standard
+event-handler lookup logic to locate the handler or handlers for the request.
+The "routing algorithm" behind all this is described in detail in the
+[Routing](TIBET-Routing) document.
 
-With TIBET you can use any REST-capable server you desire -- or no
-server. TIBET is entirely server-agnostic.
+As you might imagine, if you don't load any types into the Server the only event
+handlers will be those which are loaded by default, and they don't do much. That
+means a vanilla TIBET Server will start but won't start providing real value
+until you develop the types and handlers which support your application
+requirements.
 
-### TIBET 
+# Server Development
 
-Create a full-stack client/server TIBET application using:
+Developing code for the TIBET Server is, in a very real sense, identical to
+building code for the TIBET Client. That's the whole point really. In both
+environments your programming efforts focus on building out a set of types and
+handlers which support the "routes" implied by the URLs your users will be
+accessing.
 
-    tibet clone tibet {path}
+The Routing documentation has a lot of coverage of how URLs are converted into
+URLRequests. Those requests are then handled by the standard TIBET Signaling
+infrastructure which matches requests to handlers.
 
-This command will clone a TIBET client/server template you can run from
-within your newly created application {path} via: 
+### Hello World, Server-Side
 
-    cd {path}
-    npm start
+As a simple example let's imagine we want to develop a Hello World
+application which runs on the TIBET Server.
 
-    open http://127.0.0.1:3000/index.html
+For our simple example we'll assume the URL will be
+`http://127.0.0.1:3000/hello`.
 
-### Node.js + Connect
+If we consider how URLs convert into requests, and how TIBET signaling will look
+for a matching handler, we have a couple of options. 
 
-To use a generic Node.js server based on Connect use:
+First, we could implement a handler on the Application type, since that type is
+always in the responder chain:
 
-    tibet clone connect {path}
+    Application.addHandler('onRetrieveHello', function(req) {
+        request.setResponse('hello world!'); 
+        request.complete();
+    });
 
-This command will create a simple node.js application based on Connect
-to get
-you started. You can run your new application using:
+Not very reusable.
 
-    cd {path}
-    npm start
+Alternatively we could create a Hello controller type and make that a delegate
+which handles the request instead:
 
-    open http://127.0.0.1:3000/index.html
+    URLController.addSubtype('HelloController');
 
-### Ruby-On-Rails 
+    HelloController.addHandler('onRetrieve', function(req) {
+        request.setResponse('hello world!'); 
+        request.complete();
+    });
 
-TIBET also includes a Rails 3.x REST-driven application template. To use
-this
-option invoke:
+Since we've subtyped URLController we've ensured that our controller will be
+in the responder chain. TIBET's standard process will convert our inbound URL
+and follow the routing algorithm.
 
-    tibet clone rails3 {path}
+Since 'hello' is in the path TIBET will be looking for a HelloController or
+Hello type to handle th request. The verb will be 'GET' which translates into a
+Retrieve operation. The result is a match on the HelloController's onRetrieve
+handler.
 
-Run your new application using:
+### Summary
 
-    cd {path}
-    ./script/server
+While this is a simple example it demonstrates pretty much everything you need
+to know to get started developing for the TIBET Server. The thing to remember is
+that you've got all of TIBET at your disposal.
 
-    open http://127.0.0.1:3000/index.html
+Routing and Signaling work on the Server _identically_ to how they function in
+the Client. They're both standard 'nodes' in the TIBET Grid. 
 
-### CouchDB 
+The key difference between Server and Client is that the Server does not load
+the [UI Kernel](The-TIBET-Kernel#wiki-uikernel). The CS Kernel loads on both
+Client and Server however the implementation of various external I/O routines
+differs. That's about it.
 
-TIBET can leverage CouchDB as a server, running your application as a
-CouchApp.
-To create an application of this form:
+# Server Administration
 
-1. Make sure your CouchDB server is running,
-2. Note the URL of your CouchDB server,
-3. Install a new app into CouchDB via:<br/>
-<pre>
-    tibet clone couch {couch-url} {path}
+Starting, stopping, and otherwise administering the server is done via the
+[TIBET Command Line](The-TIBET-Command-Line-(CLI\)).
 
-    open {couch-url}/{path}
-</pre>
+### Starting The Server
 
-### Apache et. al.
+To start the Server use `tibet server start`:
 
-In virtually all other cases you can simply link TIBET into the proper
-directory for your server and add a reference to `tibet.js` to your
-index.html. When you open your index.html file TIBET will attempt to
-boot using the URL it was loaded from to find application resources.
+    tibet server start [--port {portnum}] [parameter=value] [...]
 
-Link TIBET into your server's directory tree using:
+You can provide optional startup parameters simply by naming them and providing
+a value as in:
 
-    tibet link {path}
+    tibet server start log.level=INFO
 
-### Zero Server
+In the example here we've started the Server and set the logging level to INFO
+(which is a _lot_ of data). 
 
-TIBET's micro-kernel (tibet.js) supports launching applications directly
-from
-the file system without a server of any kind. To create a TIBET
-application of
-this form use:
+### Stopping The Server
 
-    tibet clone zero {path}
+To stop a running TIBET Server use `tibet server stop`:
 
-TIBET will create a new directory containing a simple application whose
-entry
-point is the index.html file at the top of the directory tree. You can
-open this
-file from the command line or by navigating to it from a modern web
-browser to
-launch your application. (See File-based Security for additional
-details).
+    tibet server stop
 
-    open index.html 
+Under normal circumstances the stop command will stop accepting new requests but
+will complete processing any requests which are already active. You can force an
+immediate shutdown using the `--now` flag:
 
-OR, in a browser:
+    tibet server stop --now
 
-    file://{path}/index.html
+### Displaying Server Parameters
 
-##### File-based Security 
+You can display the current Server's parameter set using `tibet server getcfg`:
 
-NOTE that some browsers have security constraints which may interfere
-with
-launching from the file system. Depending on your deployment
-requirements you
-can choose to configure your browser to allow file-system launching,
-install
-your application as a browser extension, or use a temporary HTTP server
-to
-bootstrap your application into browser storage where it can then run
-offline.
+    tibet server getcfg [parameter]
 
-##### Http-based Bootstrap
+If you omit the paramter the command will display all configuration parameters.
 
-If you're uncomfortable launching directly from the file system you can
-still
-build applications that are pure client, you just need to launch the
-initial
-index.html file from a web server, let TIBET load itself into your
-browser once,
-and from that point on you can run your application as if you're
-offline.
-TIBET is fully capable of running without communicating with a server to
-launch.
+### Changing Server Parameters
+
+You can alter a runtime configuration parameter using `tibet server setcfg`:
+
+    tibet server setcfg {parameter} {value}
+
+If the parameter is successfully updated you'll see the new value reflected back
+to you. If there's a problem setting the parameter an appropriate error message
+is printed.
+
+### Viewing Server Modules
+
+The modules the Server has loaded can be displayed using `tibet server modules`:
+
+    tibet server modules [pattern]
+
+If you add an optional regular expression pattern you'll only see modules which
+match the pattern.
+
+### Loading Server Modules
+
+The TIBET Server is hot load/reload capable. That means you can load or reload a
+module at any time during Server operation. You load modules using the `tibet
+server load` command:
+
+    tibet server load {module}
+
+Modules will display their standard loading output as they load and the data is
+also written to the Server log.
+
+### Disabling Server Modules
+
+You can disable a currently loaded module using the `tibet server disable`
+command:
+
+    tibet server disable {module}
+
+The module remains loaded but will no longer contribute to processing requests.
+
+### Viewing Server Logs
+
+All activity in the Server is logged based on TIBET's standard logging-related
+configuration parameters. You can view the log using the `tibet show log`
+command:
+
+    tibet server log [--tail]
+
+If you use the `--tail` option the log will continue to display in real time.
+
+### Viewing A Client Log
+
+If you know the JID (JabberID) of a specific TIBET Client endpoint that you want
+to observe you can view a filtered log using: 
+
+    tibet server log --jid {jid}
+
+Only logging specific to that JID will be displayed. This can be very useful to
+help you debug a specific Client.
+
+### Viewing Server Help
+
+You can view a list of available Server commands via `tibet server help`:
+
+    tibet server help [command]
+
+Providing an optional command name will dump usage information for that command.
 
