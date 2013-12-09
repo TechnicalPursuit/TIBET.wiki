@@ -167,6 +167,18 @@ immediate shutdown using the `--now` flag:
 
     tibet server stop --now
 
+### Restarting The Server
+
+You can restart the server, reloading all its components, by using
+`tibet server restart`:
+
+    tibet server restart
+
+As with the `stop` command, a `--now` option causes an immediate
+restart, otherwise inbound requests are rejected and any active requests
+are completed before the restart occurs.
+
+
 ### Displaying Server Parameters
 
 You can display the current Server's parameter set using `tibet server getcfg`:

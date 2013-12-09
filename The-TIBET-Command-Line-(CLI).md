@@ -1,13 +1,14 @@
-The TIBET Command Line (CLI) provides a user interface and execution context for
-a [TIBET Shell](The-TIBET-Shell) instance. The CLI runs on both the client and
-server, albeit with slightly different UI and command specifics.
+To make working with TIBET easier the installation process creates a
+`tibet` command. This command gives you access to a [TIBET
+Shell](The-TIBET-Shell) instance on the server, meaning you can run
+commands in the form of tags.
 
-In both environments the CLI's user interface consists primarily of a prompt
-where you can enter a command and see the results of its output. The simplicity
-of this interface can be a bit deceiving though, particularly in the client
-where HTML and SVG are used for rendering. 
+What commands? 
 
-# Server-Side CLI
+- Commands to create, extend, test, and deploy your application, and
+- Commands to manage an optional TIBET Server instance.
+
+### CLI Components
 
 The server-side CLI is a Node.js script which creates a TSH instance and simple
 UI and then waits for your input. In this regard the TSH is TIBET's REPL. On the
@@ -19,7 +20,7 @@ As with all TSH processing, input to the CLI's TSH instance is mapped to tags
 which are then executed. The tag set loaded on the server differs from that of
 the client in that it has commands which are appropriate for the server only.
 
-<pre>
+```
     + --------------------------------------- +
     |             Server Tag Set              |
     + --------------------------------------- +
@@ -31,19 +32,19 @@ the client in that it has commands which are appropriate for the server only.
     + --------------------------------------- +
     |               MicroKernel               |
     + --------------------------------------- +
-</pre>
+```
 
 On the server side the CLI's command set is focused on three activities: 
 
 - application development
-- runtime administration
+- server administration
 - interactive scripting
 
 
 # Application Development
 
-In the context of the CLI, "application development" refers to the various
-development lifecycle events all applications require. This includes:
+In the context of the CLI, application development refers to the
+lifecycle events all applications require including:
 
 - application creation
 - application extension
@@ -53,8 +54,8 @@ development lifecycle events all applications require. This includes:
 
 ### Application Creation
 
-If you want to create a new application which will use a new set of server-side
-components you use the `tibet clone` command:
+To create a new application which will use a new set of server-side
+components you use `tibet clone`:
 
     tibet> clone {template} {target} {options}
 
@@ -62,21 +63,19 @@ The clone command builds a new application named {target} by cloning a template
 referenced by {template} and putting the newly cloned application code in the 
 location specified by {target}.
 
-You can clone any existing application (or any template of any scale for that
-matter) using this command. 
+You can clone any existing application (or any template) using this
+command. The template and target specifiers are expected to be URIs,
+typically file:// uris or TIBET virtual uris. Absolute and relative path
+references also work.
 
-The template and target specifiers are expected to be URIs, typically file://
-uris or TIBET virtual uris. Absolute and relative path references also work.
+Templates are stored in the TIBET platform's `dna` directory. Currently
+supported templates include:
 
-Templates are stored in the TIBET platform's `dna` directory.
-
-Currently supported templates include:
-
-* tibet - Uses the optional TIBET server.
+* tibet - Uses the optional [TIBET Server](The-TIBET-Server).
 * connect - Uses Node.js + 'connect'.
 * rails3 - Uses a Rails 3.x server. (Requires Ruby/Rails to be installed.)
 * couch - Uses CouchDB as the server. (Requires CouchDB to be installed.)
-* zero - Uses a "Zero Server" configuration.
+* zero - Uses a "Zero Server" configuration to create standalone applications.
 
 ##### TIBET 
 
@@ -84,8 +83,8 @@ Create a full-stack client/server TIBET application using:
 
     tibet clone tibet {path}
 
-This command will clone a TIBET client/server template you can run from
-within your newly created application {path} via: 
+This command clones a TIBET client/server template you can run from
+within your new application {path} via: 
 
     cd {path}
     npm start
@@ -98,8 +97,7 @@ To use a generic Node.js server based on Connect use:
 
     tibet clone connect {path}
 
-This command will create a simple node.js application based on Connect
-to get
+This command will create a simple node.js application based on Connect to get
 you started. You can run your new application using:
 
     cd {path}
@@ -110,8 +108,7 @@ you started. You can run your new application using:
 ##### Ruby-On-Rails 
 
 TIBET also includes a Rails 3.x REST-driven application template. To use
-this
-option invoke:
+this option invoke:
 
     tibet clone rails3 {path}
 
@@ -124,18 +121,16 @@ Run your new application using:
 
 ##### CouchDB 
 
-TIBET can leverage CouchDB as a server, running your application as a
-CouchApp.
-To create an application of this form:
+TIBET can leverage CouchDB as a server and run your application as a
+CouchApp. To use CouchDB:
 
 1. Make sure your CouchDB server is running,
 2. Note the URL of your CouchDB server,
 3. Install a new app into CouchDB via:<br/>
-<pre>
+    ```
     tibet clone couch {couch-url} {path}
-
     open {couch-url}/{path}
-</pre>
+    ```
 
 ##### Apache et. al.
 
@@ -151,21 +146,16 @@ Link TIBET into your server's directory tree using:
 ##### Zero Server
 
 TIBET's micro-kernel (tibet.js) supports launching applications directly
-from
-the file system without a server of any kind. To create a TIBET
-application of
-this form use:
+from the file system without a server of any kind. To create a TIBET
+application of this form use:
 
     tibet clone zero {path}
 
 TIBET will create a new directory containing a simple application whose
-entry
-point is the index.html file at the top of the directory tree. You can
-open this
-file from the command line or by navigating to it from a modern web
-browser to
-launch your application. (See File-based Security for additional
-details).
+entry point is the index.html file at the top of the directory tree. You
+can open this file from the command line or by navigating to it from a
+modern web browser to launch your application. (See File-based Security
+for additional details).
 
     open index.html 
 
@@ -176,29 +166,20 @@ OR, in a browser:
 ###### File-based Security 
 
 NOTE that some browsers have security constraints which may interfere
-with
-launching from the file system. Depending on your deployment
-requirements you
-can choose to configure your browser to allow file-system launching,
-install
-your application as a browser extension, or use a temporary HTTP server
-to
-bootstrap your application into browser storage where it can then run
-offline.
+with launching from the file system. Depending on your deployment
+requirements you can choose to configure your browser to allow
+file-system launching, install your application as a browser extension,
+or use a temporary HTTP server to bootstrap your application into
+browser storage where it can then run offline.
 
 ###### Http-based Bootstrap
 
 If you're uncomfortable launching directly from the file system you can
-still
-build applications that are pure client, you just need to launch the
-initial
-index.html file from a web server, let TIBET load itself into your
-browser once,
-and from that point on you can run your application as if you're
-offline.
-TIBET is fully capable of running without communicating with a server to
-launch.
-
+still build applications that are pure client, you just need to launch
+the initial index.html file from a web server, let TIBET load itself
+into your browser once, and from that point on you can run your
+application as if you're offline. TIBET is fully capable of running
+without communicating with a server to launch.
 
 
 ### Application Extension
@@ -226,6 +207,9 @@ not directory or file scanning.
 
 The {target} is expected to be a URI, typically a file:// uri, TIBET virtual
 uri, or an object identity URN. 
+
+For a full discussion of how to test your TIBET application see [TIBET
+Testing](TIBET-Testing).
 
 ### Freezing a TIBET version
 
@@ -271,29 +255,38 @@ In this case the target is resolved first, and then asked to process a deploy()
 operation with the source as input. So a target which resolves to Heroku
 might do a Heroku-specific deployment sequence.
 
-# Runtime Administration
+# Server Administration
 
-Common commands for TIBET administration include:
+Common commands for TIBET Server administration include:
 
 - server start - start a new server root node.
 - server stop - stop a running server node.
 - server restart - restart a running node.
-- server config - adjust server configuration
+- server getcfg - read server configuration
+- server setcfg - alter server configuration
 - server load - load a module into a node.
-- server unload - unload a module from a node.
 
 We won't go into detail here as the pattern should be clear by now. Each command
 looks up a tag, in this case, the <tsh:server> tag, and uses the rest of
 the command line to provide that tag with attribute/child content as parameters.
 The specifics of what happens next are up to the tag type.
 
+For a full list of Server commands see the documentation on the [TIBET
+Server](The-TIBET-Server).
+
 # Interactive Scripting
 
 Interactive scripting sounds like a special case, but in reality it's just more
 of the same. The TSH instance driven by the 'tibet' command responds to all
-input in the same fashion, by looking up tags and invoking their methods. To
-support interactive scripting TIBET comes with standard tags that allow you to
-have loops, if/then/else checks, and other logical constructs within your
-tag-based (but heavily-sugared) input. See [The Tags](The-TIBET-Tag-Library) for
-more detail and a partial list of common tags.
+input in the same fashion, by looking up tags and invoking their methods.
+
+To support interactive scripting TIBET comes with standard tags that
+allow you to have loops, if/then/else checks, and other logical
+constructs within your tag-based (but heavily-sugared) input. 
+
+See TIBET's [taglib](The-TIBET-Tag-Library) for more detail and a
+partial list of common tags.
+
+
+
 
