@@ -24,7 +24,6 @@ development on two axes:
 TODO: Architecture & Authoring Diagram
 ```
 
-
 <a name="architecture" href="#"></a>
 ### Architectural Elements
 
@@ -103,13 +102,6 @@ interactive development and automation.
   target="_blank">Testing</a> - Driving development with TIBET's
 OO-based TDD/BDD testing infrastructure.
 
-The most common authoring use cases and best-practices are covered in:
-
-- <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Cookbook"
-  target="_blank">TIBET Cookbook</a> - A collection of common authoring
-questions and their answers.
-
 # Tools and Tags
 
 <a name="tools" href="#"></a>
@@ -152,6 +144,18 @@ and tools.
 
 <a name="elements" href="#"></a>
 # Additional Reading
+
+<a name="quickrefs" href="#"></a>
+### Quick References
+
+- <a
+  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-vs-JS"
+  target="_blank">TIBET vs. JavaScript</a> - Coverage of the
+authoring changes TIBET requires for success.
+- <a
+  href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Cookbook"
+  target="_blank">TIBET Cookbook</a> - A collection of common authoring
+questions and TIBET solutions.
 
 <a name="casestudies" href="#"></a>
 ### Case Studies
