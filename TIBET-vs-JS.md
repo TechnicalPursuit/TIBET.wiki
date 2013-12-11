@@ -221,16 +221,16 @@ Not bad for just asking you to stop using functions as types.
 
 ### Use isType(), not typeof === 'function'.
 
-Using typeof === 'function' is only part of the answer since any
+Using typeof === 'function' doesn't answer the real question since any
 function could be used as a constructor if you put `new` in front if it.
-So while you might combine `typeof` with a name check to see if the
+While you might combine `typeof` with a name check to see if the
 function's name starts with an uppercase letter there's effectively _no
 way_ in JavaScript to be sure a function instance is a type per se.
 
 ```
 // DON'T WASTE YOUR TIME
 if (typeof(NewType) === 'function') {
-  // Test the name...if it has one...etc.
+  // Test the name for Titlecase...if it has one...useless.
 }
 ```
 
