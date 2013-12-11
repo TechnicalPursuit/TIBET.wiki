@@ -1,4 +1,16 @@
+Right from the start, beginning with our very first <a href="http://technicalpursuit.com/docs/TheOriginsOfTIBET.pdf"
+target="_blank">Enterprise-scale web project</a>, we realized eliminating
+HTTP overhead was central to creating high-performance, scalable, web
+applications.
+
+A key part of our solution was to design an architecture which loaded
+code once rather than with every page. That design decision led us to an
+approach that benefitted from having a standardized library of shared
+code. A web kernel of sorts.
+
 TIBET applications all share a standard foundation -- the TIBET Kernel.
+
+### Kernel Goals
 
 The kernel provides layered APIs whose primary goals are to support:
 

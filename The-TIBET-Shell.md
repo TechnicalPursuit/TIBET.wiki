@@ -1,4 +1,4 @@
-Throughout our careers we've found it invaluable to have an interactive
+As developers we've always found it invaluable to have an interactive
 command line we could use to support debugging and experimentation with
 whatever language we were using, a workspace in Smalltalk terms.
 
@@ -13,23 +13,19 @@ command set. By that point we were starting to view tags as macros and we
 realized with the right approach the entire system could be unified
 using tags. The modern TSH was born.
 
+### Shell Goals
+
 The goals of the TSH are to support:
 
 - interactive development and debugging of live applications,
 - type-driven tag processing aligned with web components, and
 - embedded expression processing for data binding, etc.
 
-<img src="./images/tibet_shell.jpg" height="75%" width="75%"/>
-
-This simple diagram shows examples of the three ways in which the TSH
-contributes to your development process. In each case, input on the left
-is converted into output to the right by the TSH. These are simple
-examples, to be sure, but they hopefully help you see that the TSH is at
-the center of most of your TIBET development processes.
-
 ### Interactive Development
 
-Interactive use of the TSH is enabled through the [TIBET CLI](The-TIBET-Command-Line-(CLI\)) and its client-side counterpart the [TIBET Console](The-TIBET-Console).
+Interactive use of the TSH is enabled through the [TIBET
+CLI](The-TIBET-Command-Line-(CLI\)) and its client-side counterpart the
+[TIBET Console](The-TIBET-Console).
 
 The concrete user interface of the CLI and Console differs due to
 platform differences however in both environments the UI provides a
@@ -43,19 +39,27 @@ formats.
 
 When you type:
 
-    :clear
+```
+:clear
+```
 
 you're really typing:
 
-    <tsh:clear />
+```
+<tsh:clear />
+```
 
 When you type:
 
-    :test suite=TSH -stop
+```
+:test suite=TSH -stop
+```
 
 you're really typing:
 
-    <tsh:test suite="TSH" stop="true" />
+```
+<tsh:test suite="TSH" stop="true" />
+```
 
 In both cases the shell handles all the boilerplate for you, converting
 your input into valid XML and then invoking execute() on the tag types
@@ -98,17 +102,21 @@ When you find repeating sequences in your applications, for example a
 common header, footer, or widget across all your pages, you can quickly
 factor that sequence in a reusable custom tag:
 
-    <example:header title="Hi!"/>
+```
+<example:header title="Hi!"/>
+```
 
 We can implement this via:
 
-    UIElement.addSubtype('example:header');
+```
+UIElement.addSubtype('example:header');
 
-    'example:header'.addTypeMethod('render', function(node) {
-      return '<h1 t:tag="example:header">' +
-        node.getAttribute('title') +
-        '<hr/></h1>';
-    });
+'example:header'.addTypeMethod('render', function(node) {
+  return '<h1 t:tag="example:header">' +
+    node.getAttribute('title') +
+    '<hr/></h1>';
+});
+```
 
 Here we've built a simple header which outputs an `h1` with an `hr`.
 Note how everything is encapsulated related to the tag. We don't have to
@@ -122,13 +130,15 @@ the vertical bar (|). Our `example|header` rule will automatically
 ensure that our header gets the right CSS. We don't have to invent
 arbitrary classes.
 
-    /* style our custom tag */
-    example|header {
-    }
-  
-    /* style the hr inside */
-    example|header hr {
-    }
+```
+/* style our custom tag */
+example|header {
+}
+
+/* style the hr inside */
+example|header hr {
+}
+```
 
 When TIBET encounters UI tags during page or template processing it can
 automatically ensure that the CSS for those tags is added to the page.
@@ -143,11 +153,15 @@ converse is also true. Tags are TSH commands.
 
 Using our `example:header` tag example I can type the following:
 
-    example:header title=Hi!
+```
+example:header title=Hi!
+```
 
 Thanks to the TSH desugaring process that becomes:
 
-    <example:header title="Hi!"/>
+```
+<example:header title="Hi!"/>
+```
 
 The TIBET Console, given that it is a web application with rendering
 capability, executes UIElements by rendering them (thanks to the default
@@ -157,11 +171,15 @@ always).
 In this case TIBET will render our tag for visual review directly in the
 Console:
 
-    <h1 t:tag="example:header">Hi!<hr/></h1>
+```
+<h1 t:tag="example:header">Hi!<hr/></h1>
+```
     
 If I want to test the tag I can type:
 
-    :test example:header
+```
+:test example:header
+```
 
 In response, TIBET will run any unit tests found for the example:header
 type. (Tests in TIBET are associated with types and their methods,
@@ -233,8 +251,8 @@ and processing your input.
 
 ### Command Line Use
 
-The TSH can be run at the command line using the `tsh` command installed
-with TIBET.
+The TSH can be run at [the command line](The-TIBET-Command-Line-(CLI\))
+using the `tsh` command installed with TIBET.
 
 The trickiest part of command-line TSH is escaping the content you want to
 run so native Unix or Windows command line processing doesn't interfere.
@@ -243,21 +261,38 @@ put the TIBET shell commands into a file and run that.
 
 The following example shows running the TSH as a command-line executable,
 providing it with an input file named some\_script\_file.tsh:
- 
-    $ tsh some_script_file.tsh  
+
+``` 
+$ tsh some_script_file.tsh  
+``` 
 
 When executing at the command line in this form the TSH can check for a .xml
 file of the same name. If found, that's the expanded form, a form with all
 sugaring/expansion already completed, making the operation more efficient.
+
+### Console/IDE Use
+
+TIBET's client-side tools integrate a [TIBET Console](The-TIBET-Console)
+which gives you full TSH access.
+
+Using the standalone Console or the embedded console provided by the
+[TIBET IDE](The-TIBET-Immersive-Development-Environment-(IDE\)) you can
+enter any valid TSH command and see the results immediately rendered in
+the client.
+
+These two client-side tools are central to developing in TIBET and in
+getting the most out of the TIBET Shell.
 
 ### Instance-Based Use
 
 When using the TSH from within a TIBET application you create an instance and
 invoke it on raw input or an input source using the following approach:
 
-    var TSH = TP.require('tsh');
-    var tsh = TSH.construct();
-    var result = tsh.run(input);
+```
+var TSH = TP.require('tsh');
+var tsh = TSH.construct();
+var result = tsh.run(input);
+```
 
 You can provide environment/configuration settings to construct() to configure
 your specific shell instance's operating parameters.
@@ -282,13 +317,17 @@ The following characters are not part of the JS operator set, meaning they are
 never valid in unquoted portions of JS source. That being the case we've used
 them as primary tokens.
 
-    @ &commat;
+```
+@ &commat;
+```
 
 Load/execute TSH script URL. This is analoguous to the Oracle command line's
 use of @ as a way of loading a SQL file and running it. In our case however the
 URL must reference a valid resource containing TSH input.
 
-    \ &bsol;
+```
+\ &bsol;
+```
 
 Escape character. Used to escape the first command character from shell
 processing so you can enter lines starting with @ or other symbols which might
@@ -296,7 +335,9 @@ otherwise cause special processing to occur. Anywhere else on the command line
 this symbol is handled by the responder itself as an escape of the character
 which follows, just as in standard JavaScript.
 
-    ` &grave;
+```
+` &grave;
+```
 
 Command substitution. If a command line includes unquoted backticks the contents
 are extracted, processed, and the results are spliced back into the original
@@ -307,7 +348,9 @@ NOTE: There is discussion of using this character in future versions of the
 JavaScript language so its use may require prefixing, escaping, or other
 adjustments once the new usage model has been finalized.
 
-    # &num;
+```
+# &num;
+```
 
 Fragment/barename prefix. We use a leading # in standard URI fragment fashion
 to allow easy references to elements within the current target document. A pipe
@@ -322,21 +365,27 @@ found in valid JS or in cases where they might be legal but are used so
 infrequently in interactive operation that we require a leading \ to get
 the default JS operation.
 
-    ! &excl;
+```
+! &excl;
+```
 
 History prefix, imperative suffix. Equivalent to tcsh's normal history
 prefixing, so !23 means event 23. Since ! (exclamation point) is legal JS
 but not as an lvalue we require an escape if ! is used as the first character
 of a line you wish to be evaluated as JavaScript rather than TSH.
 
-    ~ &tilde;
+```
+~ &tilde;
+```
 
 Path prefix. This is TIBET's virtual URI prefix by default; While
 tilde is valid JavaScript syntax for a ones-complement transformation
 that transform isn't common or expected as an lvalue. To get TSH to treat a
 start-of-line ~ as ones-complement you have to escape it.
 
-    . &period;
+```
+. &period;
+```
 
 Path prefix, operator prefix. Used to delimit operators by placing a period
 before the corresponding tcsh construct. For example, .| is a pipe in TSH. Also
@@ -349,43 +398,57 @@ The following characters are valid operators but are binary or trinary in
 nature so they are potentially useful when used as a leading or trailing
 character since that wouldn't be valid JS.
 
-    / &sol;
+```
+/ &sol;
+```
 
 Used in conjunction with ~ and . for paths as in ~/foo, ./, or ../. In most
 other cases presumed to be the intro to an inline RegExp instance
 provided at least one additional / is found in the command line.
 
-    = &equals;
+```
+= &equals;
+```
 
 Used at the start of a pipe segment as sugar for the tsh:where tag, which serves
 as a filter on content.
 
-    & &amp;
+```
+& &amp;
+```
 
 When prefixed (.&) this operator will pipe stderr rather than stdout. Also used
 in certain combinations to signify that error data is flowing. Reserved as a
 suffix for causing a command line to be forked into a worker thread.
 
-    % &percnt;
+```
+% &percnt;
+```
 
 Job access. When used alone this lists the current Job instances which are
 running. By listing them you can then kill off pending/pesky ones. When used as
 a unary prefix to a number that job is listed.
 
-    ^ &circ;
+```
+^ &circ;
+```
 
 Used at start of line to perform simple RegExp replacements on prior command
 line input. Similar to tcsh, but we also process trailing flags so ^foo^bar^g is
 a global replace and ^foo^bar^i is case-insensitive.
 
-    ? &quest;
+```
+? &quest;
+```
 
 Used at the start of a line to ask for help on what follows. so ?alias will
 display help on the alias command. When added to a pipe symbol this signifies
 filter() rather than transform() as the command to invoke on the object
 which follows. Reserved for URI parameter syntax in other cases. 
 
-    $ $dollar;
+```
+$ $dollar;
+```
 
 ${var} is used to specify that var should be looked up in the shell's list of
 variables. Shell variables are set using :set var and can be viewed by entering
@@ -395,31 +458,43 @@ Note that unlike standard shells you must use bracketed notation for TSH shell
 variables since $ is valid JS as part of an identifier, but it can only
 be followed by a-z, A-Z, 0-9, and underscore in that form.
 
-    .< or .<<
+```
+.< or .<<
+```
 
 Input redirection and 'here document' input. We modify these with a leading '.'
 to keep parsing simpler between TSH and native JS.
 
-    .> or .>>
+```
+.> or .>>
+```
 
 Output redirection, with and without append semantics. We modify these with a
 leading '.' to keep parsing simpler between TSH and native JS.
 
-    .| Standard pipe.
+```
+.| Standard pipe.
+```
 
 Output from command preceding is piped to second command. We modify these with a
 leading '.' to keep parsing simpler between TSH and native JS.
 
-    .|| or .&&
+```
+.|| or .&&
+```
 
 Conditional execution combinators. We modify these with a leading '.' to keep
 parsing simpler between TSH and native JS.
 
-    * &ast;
+```
+* &ast;
+```
 
 Reserved for URI expansion.
 
-    : &colon;
+```
+: &colon;
+```
 
 Namespace qualifier. When a command is entered it is always checked for a : to
 determine whether a command is being entered or native JS.
@@ -445,33 +520,35 @@ result UNIX's vertical bar pipe symbol of | becomes .| in TSH.
 
 The following are TSH operators:
 
-    .|  .&  .|&           //  pipe w/wo stderr
-    .|*  .&*  .|&*        //  pipe w/wo stderr (splat means iterate)
-    .|?  .&?  .|&?        //  pipe w/wo stderr (? means filter follows)
+```
+.|  .&  .|&           //  pipe w/wo stderr
+.|*  .&*  .|&*        //  pipe w/wo stderr (splat means iterate)
+.|?  .&?  .|&?        //  pipe w/wo stderr (? means filter follows)
 
-    .|?*  .&?*  .|&?*     //  pipe w/wo stderr (iterate and filter)
+.|?*  .&?*  .|&?*     //  pipe w/wo stderr (iterate and filter)
 
-    .||  .&&              //  conditional pipes
+.||  .&&              //  conditional pipes
 
-    .>  .&>  .>&          //  output w/wo stderr
-    .>!  .&>!  .>&!       //  output w/wo stderr (! means save/force)
-    .>>  .&>>  .>>&       //  output and append w/wo stderr
-    .>>!  .&>>!  .>>&!    //  output and append w/wo stderr (save/force)
+.>  .&>  .>&          //  output w/wo stderr
+.>!  .&>!  .>&!       //  output w/wo stderr (! means save/force)
+.>>  .&>>  .>>&       //  output and append w/wo stderr
+.>>!  .&>>!  .>>&!    //  output and append w/wo stderr (save/force)
 
-    .<                    //  input redirection
-    .<!                   //  input redirection with force refresh true
+.<                    //  input redirection
+.<!                   //  input redirection with force refresh true
 
-    .<< XYZ               //  'here document'
+.<< XYZ               //  'here document'
 
-    .;                    //  pipe segment terminator (start new command)
+.;                    //  pipe segment terminator (start new command)
 
-    .((  .))              //  nested tsh:script with new request
-    .{{  .}}              //  nested tsh:script with shared request
-    .[[  .]]              //  CDATA content sugar
+.((  .))              //  nested tsh:script with new request
+.{{  .}}              //  nested tsh:script with shared request
+.[[  .]]              //  CDATA content sugar
 
-    <?  ?>                //  XML processing instruction
-    <![  ]]>              //  XML CDATA open and close
-    </  />                //  XML tag close operators
+<?  ?>                //  XML processing instruction
+<![  ]]>              //  XML CDATA open and close
+</  />                //  XML tag close operators
+```
 
 Most of the operators should seem familiar, particularly once you ignore
 the leading '.', however the \* and ? are TSH-specific additions. We
@@ -493,24 +570,33 @@ XML standard so -xyz does not simply add "xyz" without a value.)
 
 Tag input lines (foo:bar, :bar, etc) are seen as their XML equivalent:
 
-    :clear  =>  <tsh:clear/>
+```
+:clear  =>  <tsh:clear/>
+```
 
 Attribute parameters (named parameters) are quoted:
 
-    :source ref=blah  =>  <tsh:source ref="blah"/>
+```
+:source ref=blah  =>  <tsh:source ref="blah"/>
+```
 
 Switch parameters are expanded/quoted:
 
-    :lint -full  =>  <tsh:lint full="true"/>
+```
+:lint -full  =>  <tsh:lint full="true"/>
+```
 
 Identity parameters are expanded/quoted:
 
-    html:checkbox --checked  =>  <html:checkbox checked="checked"/>
+```
+html:checkbox --checked  =>  <html:checkbox checked="checked"/>
+```
 
 Positional parameters are placed in an argv attribute:
  
-    :lint a b c  =>  <tsh:lint argv="a b c"/>
-
+```
+:lint a b c  =>  <tsh:lint argv="a b c"/>
+```
 
 ### TSH Recognizers
 
@@ -520,7 +606,9 @@ handles URLs.
 
 Imagine typing the following into a typical JavaScript console:
 
-    http://www.google.com 
+```
+http://www.google.com 
+```
 
 It's not a string since there are no quotes and it's clearly not valid,
 executable, JavaScript. The typical JavaScript console will throw an

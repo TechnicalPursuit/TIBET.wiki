@@ -6,6 +6,8 @@ The optional TIBET Server provides you with the ability to run TIBET on both
 sides of the wire, giving you a consistent development model and a single vendor
 responsible for ensuring your application foundation is stable.
 
+### Server Goals
+
 The goals of the TIBET Server include:
 
 - Providing a consistent programming model for both client and server,
@@ -29,6 +31,10 @@ On startup the TIBET Server loads the
 Kernel](The-TIBET-Kernel#wiki-cskernel), and the [TIBET Shell](The-TIBET-Shell).
 These three components provide the Server with all the core functionality it
 requires.
+
+```
+TODO: Figure 1 - Server Components (Remove ASCII Art)
+```
 
     + --------------- +     + --------------- +
     |   TIBET Shell   |=====|    C/S Kernel   |
@@ -58,11 +64,56 @@ Inbound requests to the Server are converted into resource requests by the
 server-side Event Tap. The resulting requests are then forwarded to the Server's
 Event Hub for processing, just as similar requests are handled in the Client.
 
+```
+TODO: Figure 2 - Diagram Of Request Handling Flow
+```
+
 The specific event names for requests are derived via convention by parsing the
 URI. Once an event name has been determined the system uses standard
 event-handler lookup logic to locate the handler or handlers for the request.
 The "routing algorithm" behind all this is described in detail in the
 [Routing](TIBET-Routing) document.
+
+For context let's review how
+`http://example.com/books/17/authors/11/lname` will route.
+
+The responder chain computation based on scheme://host:port/path results
+in:
+
+```
+Lname[Controller] ->
+Authors[Controller] ->
+Books[Controller] ->
+FooExampleCom ->
+ExampleCom
+```
+
+On this list of potential responders TIBET will search for:
+
+```
+onRetrieveAuthId
+onRetrieveBookId
+onRetrieveSlot
+onRetrieve
+```
+
+Combining our responder chain and handler list information we can
+consider where to put the logic to respond to this URL request.
+
+In the end the most logical handler is likely to be:
+
+```
+AuthorsController.addHandler('onRetrieveSlot', function(s) {
+  var id = s.getParameter('authId');
+  var slot = s.getParameter('slot');
+  var data = this.getInstanceById(id).get(slot);
+
+  return this.render(data);
+});
+```
+
+If we create that handler and ensure it's loaded via the [TIBET
+Loader](The-TIBET-Loader) our server can handle requests to our URL.
 
 As you might imagine, if you don't load any types into the Server the only event
 handlers will be those which are loaded by default, and they don't do much. That
@@ -96,22 +147,27 @@ for a matching handler, we have a couple of options.
 First, we could implement a handler on the Application type, since that type is
 always in the responder chain:
 
-    Application.addHandler('onRetrieveHello', function(req) {
-        request.setResponse('hello world!'); 
-        request.complete();
-    });
+```
+Application.addHandler('onRetrieveHello', function(req) {
+    request.setResponse('hello world!'); 
+    request.complete();
+});
+```
 
-Not very reusable.
+That's an easy solution that's quick to implement. Unfortunately it's
+not very reusable. We can fix that.
 
-Alternatively we could create a Hello controller type and make that a delegate
-which handles the request instead:
+A more reusable approach is to create a Hello controller type and make
+that a delegate which handles the request:
 
-    URLController.addSubtype('HelloController');
+```
+URLController.addSubtype('HelloController');
 
-    HelloController.addHandler('onRetrieve', function(req) {
-        request.setResponse('hello world!'); 
-        request.complete();
-    });
+HelloController.addHandler('onRetrieve', function(req) {
+    request.setResponse('hello world!'); 
+    request.complete();
+});
+```
 
 Since we've subtyped URLController we've ensured that our controller will be
 in the responder chain. TIBET's standard process will convert our inbound URL
@@ -129,7 +185,9 @@ to know to get started developing for the TIBET Server. The thing to remember is
 that you've got all of TIBET at your disposal.
 
 Routing and Signaling work on the Server _identically_ to how they function in
-the Client. They're both standard 'nodes' in the TIBET Grid. 
+the Client. They're both standard 'nodes' in the TIBET Grid. The result
+is that your TIBET Server code is simply TIBET code built to handle
+inbound routes.
 
 The key difference between Server and Client is that the Server does not load
 the [UI Kernel](The-TIBET-Kernel#wiki-uikernel). The CS Kernel loads on both
@@ -145,12 +203,16 @@ Starting, stopping, and otherwise administering the server is done via the
 
 To start the Server use `tibet server start`:
 
-    tibet server start [--port {portnum}] [parameter=value] [...]
+```
+tibet server start [--port {portnum}] [parameter=value] [...]
+```
 
 You can provide optional startup parameters simply by naming them and providing
 a value as in:
 
-    tibet server start log.level=INFO
+```
+tibet server start log.level=INFO
+```
 
 In the example here we've started the Server and set the logging level to INFO
 (which is a _lot_ of data). 
@@ -159,20 +221,26 @@ In the example here we've started the Server and set the logging level to INFO
 
 To stop a running TIBET Server use `tibet server stop`:
 
-    tibet server stop
+```
+tibet server stop
+```
 
 Under normal circumstances the stop command will stop accepting new requests but
 will complete processing any requests which are already active. You can force an
 immediate shutdown using the `--now` flag:
 
-    tibet server stop --now
+```
+tibet server stop --now
+```
 
 ### Restarting The Server
 
 You can restart the server, reloading all its components, by using
 `tibet server restart`:
 
-    tibet server restart
+```
+tibet server restart
+```
 
 As with the `stop` command, a `--now` option causes an immediate
 restart, otherwise inbound requests are rejected and any active requests
@@ -183,15 +251,19 @@ are completed before the restart occurs.
 
 You can display the current Server's parameter set using `tibet server getcfg`:
 
-    tibet server getcfg [parameter]
+```
+tibet server getcfg [parameter]
+```
 
-If you omit the paramter the command will display all configuration parameters.
+If you omit the parameter the command will display all configuration parameters.
 
 ### Changing Server Parameters
 
 You can alter a runtime configuration parameter using `tibet server setcfg`:
 
-    tibet server setcfg {parameter} {value}
+```
+tibet server setcfg {parameter} {value}
+```
 
 If the parameter is successfully updated you'll see the new value reflected back
 to you. If there's a problem setting the parameter an appropriate error message
@@ -201,7 +273,9 @@ is printed.
 
 The modules the Server has loaded can be displayed using `tibet server modules`:
 
-    tibet server modules [pattern]
+```
+tibet server modules [pattern]
+```
 
 If you add an optional regular expression pattern you'll only see modules which
 match the pattern.
@@ -212,7 +286,9 @@ The TIBET Server is hot load/reload capable. That means you can load or reload a
 module at any time during Server operation. You load modules using the `tibet
 server load` command:
 
-    tibet server load {module}
+```
+tibet server load {module}
+```
 
 Modules will display their standard loading output as they load and the data is
 also written to the Server log.
@@ -222,7 +298,9 @@ also written to the Server log.
 You can disable a currently loaded module using the `tibet server disable`
 command:
 
-    tibet server disable {module}
+```
+tibet server disable {module}
+```
 
 The module remains loaded but will no longer contribute to processing requests.
 
@@ -232,7 +310,9 @@ All activity in the Server is logged based on TIBET's standard logging-related
 configuration parameters. You can view the log using the `tibet show log`
 command:
 
-    tibet server log [--tail]
+```
+tibet server log [--tail]
+```
 
 If you use the `--tail` option the log will continue to display in real time.
 
@@ -241,7 +321,9 @@ If you use the `--tail` option the log will continue to display in real time.
 If you know the JID (JabberID) of a specific TIBET Client endpoint that you want
 to observe you can view a filtered log using: 
 
-    tibet server log --jid {jid}
+```
+tibet server log --jid {jid}
+```
 
 Only logging specific to that JID will be displayed. This can be very useful to
 help you debug a specific Client.
@@ -250,7 +332,9 @@ help you debug a specific Client.
 
 You can view a list of available Server commands via `tibet server help`:
 
-    tibet server help [command]
+```
+tibet server help [command]
+```
 
 Providing an optional command name will dump usage information for that command.
 

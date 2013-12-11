@@ -1,22 +1,30 @@
 If the web had been forced to rely on JavaScript programming to produce web
 sites, blogs, articles, etc. we'd have never seen a billion pages.
-The web grew to scale because it relied on markup as the primary authoring medium.
+The web grew to scale because it relied on markup as the primary
+authoring medium.
 
 When we look at the millions of custom applications which need to be
-ported to the web we can't help but think that we need to take the same approach to application development - make markup the primary authoring medium.
+ported to the web we can't help but think that we need to take the same
+approach to application development - make markup the primary authoring
+medium.
 
-While some might feel HTML5 takes care of the issue we strongly disagree. The markup needed for applications varies widely from markup for blogs and online news. We're not writing articles in sections -- we're building _applications_.
+While some might feel HTML5 takes care of the issue we strongly
+disagree. The markup needed for applications varies widely from markup
+for blogs and online news. We're not writing articles in sections --
+we're building _applications_.
 
 There are no elements in HTML5 for a menu bar, a toolbar, a status bar, tabs,
 dialog panels, drawers, tree-grids, or enterprise-level data tables. There's no
 markup for business graphics such as bar chart, line chart, etc. The
 gap is huge. Building these out of native HTML5 is certainly possible,
-but that's an approach entirely devoid of leverage. It won't scale.
+but that's an approach devoid of leverage. It won't scale.
 
-The TIBET Tag System is a layer of infrastructure built atop the
-[Kernel](The-TIBET-Kernel), the [Grid](The-TIBET-Grid), and the
+The TIBET Tag System is a layer of infrastructure built atop the TIBET
+[Kernel](The-TIBET-Kernel), [Grid](The-TIBET-Grid), and
 [Shell](The-TIBET-Shell) which supports creation, combination, and reuse
 of application-level semantic markup in the form of "smart tags".
+
+### Tag System Goals
 
 The primary goals of the Tag System are to:
 
@@ -25,7 +33,7 @@ The primary goals of the Tag System are to:
 - support an "authoring pyramid" which matches the existing developer
   pool.
 
-### What Exactly Is A Tag?
+### What's A Tag?
 
 In TIBET a "tag" is a type associated with markup.
 

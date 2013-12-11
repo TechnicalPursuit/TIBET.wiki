@@ -6,6 +6,8 @@ The TIBET Grid is a powerful event-handling subsystem provided by the [TIBET
 Kernel](The-TIBET-Kernel) which provides a unified model for handling events
 originating in both the current JavaScript container and your own application.
 
+### Grid Goals
+
 The goals of the Grid are to:
 
 - focus your application development efforts around event handling, 
@@ -294,7 +296,9 @@ Every object can serve as an event origin, regardless of type. In fact, you
 don't even need an object to serve as a signal origin. You can signal in TIBET
 using nothing but a string; no DOM element, emitter, or event supertype needed:
 
-    'MyCoolSignal'.fire();
+```
+'MyCoolSignal'.fire();
+```
 
 As mentioned in [Event Interests](#interests), creation of an 'onMyCoolSignal'
 method implicitly observes MyCoolSignal events. Assuming such a handler exists
