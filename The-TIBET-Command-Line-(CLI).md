@@ -1,45 +1,29 @@
-To make working with TIBET easier the installation process creates a
-`tibet` command. This command gives you access to a [TIBET
-Shell](The-TIBET-Shell) instance on the server, meaning you can run
-commands in the form of tags.
+With any application development process there are inevitable
+administrative tasks to perform. You need to create your application,
+you need to reconfigure its components, you need to test it.
 
-What commands? 
-
-- Commands to create, extend, test, and deploy your application, and
-- Commands to manage an optional TIBET Server instance.
-
-### CLI Components
-
-The server-side CLI is a Node.js script which creates a TSH instance and simple
-UI and then waits for your input. In this regard the TSH is TIBET's REPL. On the
-server the CLI is invoked through the `tsh` or `tibet` commands. The `tsh`
-command is a pure TSH CLI while the `tibet` command restricts TSH input to a
-specific subset of commands.
+When TIBET installs it creates two commands, `tsh` and `tibet`, which
+give you access to a [TIBET Shell](The-TIBET-Shell) embedded in a simple
+Node.js-based REPL interface.
 
 As with all TSH processing, input to the CLI's TSH instance is mapped to tags
 which are then executed. The tag set loaded on the server differs from that of
 the client in that it has commands which are appropriate for the server only.
 
+What commands? 
+
+- Commands to create, extend, test, and deploy your application, and
+- Commands to manage an optional TIBET Server instance.
+- Commands to support interactive server-side scripting.
+
+### CLI Components
+
+The CLI is a simple wrapper on a TIBET [Kernel](The-TIBET-Kernel) and
+[Shell](The-TIBET-Shell) bundle:
+
 ```
-    + --------------------------------------- +
-    |             Server Tag Set              |
-    + --------------------------------------- +
-             ||                      ||
-    + --------------- +     + --------------- +
-    |   TIBET Shell   |=====|    C/S Kernel   |
-    + --------------- +     + --------------- +
-             ||                      ||
-    + --------------------------------------- +
-    |               MicroKernel               |
-    + --------------------------------------- +
+TODO: Figure 1 - CLI Components
 ```
-
-On the server side the CLI's command set is focused on three activities: 
-
-- application development
-- server administration
-- interactive scripting
-
 
 # Application Development
 
@@ -126,7 +110,7 @@ CouchApp. To use CouchDB:
 
 1. Make sure your CouchDB server is running,
 2. Note the URL of your CouchDB server,
-3. Install a new app into CouchDB via:<br/>
+3. Install a new app into CouchDB via:
     ```
     tibet clone couch {couch-url} {path}
     open {couch-url}/{path}
@@ -266,17 +250,12 @@ Common commands for TIBET Server administration include:
 - server setcfg - alter server configuration
 - server load - load a module into a node.
 
-We won't go into detail here as the pattern should be clear by now. Each command
-looks up a tag, in this case, the <tsh:server> tag, and uses the rest of
-the command line to provide that tag with attribute/child content as parameters.
-The specifics of what happens next are up to the tag type.
-
 For a full list of Server commands see the documentation on the [TIBET
 Server](The-TIBET-Server).
 
 # Interactive Scripting
 
-Interactive scripting sounds like a special case, but in reality it's just more
+Interactive scripting sounds like a special case but in reality it's more
 of the same. The TSH instance driven by the 'tibet' command responds to all
 input in the same fashion, by looking up tags and invoking their methods.
 
@@ -286,7 +265,4 @@ constructs within your tag-based (but heavily-sugared) input.
 
 See TIBET's [taglib](The-TIBET-Tag-Library) for more detail and a
 partial list of common tags.
-
-
-
 
