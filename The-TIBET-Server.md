@@ -33,24 +33,8 @@ These three components provide the Server with all the core functionality it
 requires.
 
 ```
-TODO: Figure 1 - Server Components (Remove ASCII Art)
+TODO: Figure 1 - Server Components
 ```
-
-    + --------------- +     + --------------- +
-    |   TIBET Shell   |=====|    C/S Kernel   |
-    + --------------- +     + --------------- +
-             ||                      ||
-    + --------------------------------------- +
-    |               MicroKernel               |
-    + --------------------------------------- +
-                         ||
-    + --------------------------------------- +
-    |               Connect.js                |
-    + --------------------------------------- +
-                         ||
-    + --------------------------------------- +
-    |                 Node.js                 |
-    + --------------------------------------- +
 
 ### Server Operation
 
@@ -138,21 +122,27 @@ infrastructure which matches requests to handlers.
 
 ### Hello World, Server-Side
 
-As a simple example let's imagine we want to develop a Hello World
+As a simple example, imagine we want to develop a Hello World
 application which runs on the TIBET Server.
 
-For our simple example we'll assume the URL will be
+For our simple example we'll assume the URL is
 `http://127.0.0.1:3000/hello`.
 
-If we consider how URLs convert into requests, and how TIBET signaling will look
-for a matching handler, we have a couple of options. 
+Focusing on how URLs are routed to a matching handler gives us a
+couple of options provided we remember:
+
+- this is a GET request and GET translates to a 'Retrieve' verb,
+- the path 'hello' can be used either for controller or action naming.
+
+Given those preconditions we can decide how to proceed.
 
 First, we could implement a handler on the Application type, since that type is
-always in the responder chain:
+always in the responder chain. Since we're using a controller that's not
+named 'Hello' or a variant we have to put 'Hello' in the action:
 
 ```
 Application.addHandler('onRetrieveHello', function(req) {
-    request.setResponse('hello world!'); 
+    request.setResponse('Hello World!'); 
     request.complete();
 });
 ```
@@ -161,31 +151,30 @@ That's an easy solution that's quick to implement. Unfortunately it's
 not very reusable. We can fix that.
 
 A more reusable approach is to create a Hello controller type and make
-that a delegate which handles the request:
+that a delegate which handles the request. Since our controller now has
+the 'Hello' portion we no longer need 'Hello' in the action:
 
 ```
 URLController.addSubtype('HelloController');
 
 HelloController.addHandler('onRetrieve', function(req) {
-    request.setResponse('hello world!'); 
+    request.setResponse('Hello World!'); 
     request.complete();
 });
 ```
 
-Since we've subtyped URLController we've ensured that our controller will be
-in the responder chain. TIBET's standard process will convert our inbound URL
-and follow the routing algorithm.
-
-Since 'hello' is in the path TIBET will be looking for a HelloController or
-Hello type to handle th request. The verb will be 'GET' which translates into a
-Retrieve operation. The result is a match on the HelloController's onRetrieve
-handler.
+In our second example we've subtyped URLController. That type has
+behavior which helps us in this case since it ensures that our
+controller will be in the responder chain. No additional work is
+necessary.
 
 ### Summary
 
 While this is a simple example it demonstrates pretty much everything you need
-to know to get started developing for the TIBET Server. The thing to remember is
-that you've got all of TIBET at your disposal.
+to know to get started developing for the TIBET Server. By combining an
+awareness of the Grid (and it's related Signaling and Routing
+documentation) with awareness of how to load code in TIBET via the
+Loader you have everything you need to use TIBET server-side.
 
 Routing and Signaling work on the Server _identically_ to how they function in
 the Client. They're both standard 'nodes' in the TIBET Grid. The result
