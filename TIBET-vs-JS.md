@@ -221,16 +221,17 @@ Not bad for just asking you to stop using functions as types.
 
 ### Use isType(), not typeof === 'function'.
 
-The native JavaScript `typeof` function doesn't do what you want if what you
-want is to know what type of object you have in OO terms. Instead it tells you
-what the primitive JavaScript type is: object, number, string, or boolean.
-
-That's not what we want 95% of the time and the other 5% of cases are
-questionable practice.
+Using typeof === 'function' is only part of the answer since any
+function could be used as a constructor if you put `new` in front if it.
+So while you might combine `typeof` with a name check to see if the
+function's name starts with an uppercase letter there's effectively _no
+way_ in JavaScript to be sure a function instance is a type per se.
 
 ```
 // DON'T WASTE YOUR TIME
-typeof(NewType) // => 'object' => useless
+if (typeof(NewType) === 'function') {
+  // Test the name...if it has one...etc.
+}
 ```
 
 In TIBET you should always use the `isType()` call:
@@ -420,9 +421,15 @@ TP.isMemberOf(obj, TypeOrTypeName);
 
 ### Use getTypeName(), not typeof.
 
-As mentioned earlier the `typeof` operator is effectively useless, particularly
-with respect to true type checking. If you must know the name of the current
-type you can ask via `getTypeName()`.
+The native JavaScript `typeof` function doesn't do what you want if what you
+want is to know what type of object you have in OO terms. Instead it tells you
+what the primitive JavaScript type is: object, number, string, boolean,
+or function.
+
+That's not what we want 95% of the time and the other 5% of cases are
+questionable practice.
+
+If you must know the name of the current type you can ask via `getTypeName()`.
 
 Use:
 
