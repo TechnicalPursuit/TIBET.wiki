@@ -588,7 +588,8 @@ in:
     FooExampleCom ->
     ExampleCom
 
-On this list of potential responders TIBET will search for:
+On this list of potential responders TIBET will search for handlers
+matching:
 
     onRetrieveAuthId
     onRetrieveBookId

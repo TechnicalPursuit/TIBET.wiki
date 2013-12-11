@@ -74,7 +74,7 @@ event-handler lookup logic to locate the handler or handlers for the request.
 The "routing algorithm" behind all this is described in detail in the
 [Routing](TIBET-Routing) document.
 
-For context let's review how
+For context let's see how
 `http://example.com/books/17/authors/11/lname` will route.
 
 The responder chain computation based on scheme://host:port/path results
@@ -88,7 +88,8 @@ FooExampleCom ->
 ExampleCom
 ```
 
-On this list of potential responders TIBET will search for:
+On this list of potential responders TIBET will search for handlers
+matching:
 
 ```
 onRetrieveAuthId
