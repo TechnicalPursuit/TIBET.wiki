@@ -1,4 +1,4 @@
-1001 ### Recipes for web development!
+1001 Recipes for web development in TIBET!
 
 Ok. Maybe not. But there's a lot here :)
 
