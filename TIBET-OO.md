@@ -275,7 +275,7 @@ NewSubtype.addTypeMethod(‘initialize’, function() {
 });
 ```
 
-##### Define An Instance Initializer:
+###### Define An Instance Initializer:
 
 You can control instance initialization by creating an 'init' instance
 method for the type:
@@ -449,16 +449,7 @@ of it for you.
 Of course, the implication for polymorphism should also be clear. Objects that
 don't respond directly to certain methods can often be treated polymorphically
 by TIBET. The inferencer will do the work of writing all those wrapper
-functions for you. Unlike Java where you'd be writing multiple versions of
-round() for each and every combination of types in the system, TIBET writes
-them for you. As long as the baseline type conversions are sound you'll
-get valid results.
-
-With TIBET, the interface for an object is actually the sum of the interfaces
-of all the types it can be converted to, plus its own interface. When we say
-there are over 3000 methods in TIBET we're not counting all those inferences.
-That means TIBET is a lot more powerful, supporting a lot more functionality,
-than it appears to.
+functions for you.
 
 ### Encapsulation
 
@@ -504,45 +495,20 @@ it.
 
 # Summary
 
-With full support for type and instance inheritance, single and multiple
-inheritance, mix-ins, interfaces, and local programming there truly isn't
-anything you can't model efficiently in TIBET. 
+Our experience shows that while a functional programming model is
+effective, particularly for smaller applications, it often fails to stay
+manageable as application size grows. Strict discipline is required to
+avoid issues.
 
-Unsure about the value of things like multiple inheritance? We've found it's
-critically useful. Look over the HTML tag hierarchy and try to model it
-efficiently in single-inheritance. Unfortunately, you can't.
+With a classical OO structure the code tends to be more self-organizing
+and predictable for new developers joining a team. This is consistent
+with what we've seen with other convention-over-configuration tools.
 
-Select's are groups. Forms are groups. Radio's are groups. Lists are groups.
-Each has elements that behave as items. But none would properly fall below
-the other in an isA relationship.
+With TIBET we've taken what we believe are the most important features
+of classical OO and added a few innovative twists to help them keep code
+size small. This latter consideration is key for code deploying via
+HTTP.
 
-With TIBET we define Groupness and Itemness as types, and then map it onto
-each of these types, keeping the system small and reusing common functionality.
-A single-inheritance model would require duplicate code, defeating the purpose
-of the whole reuse thing. Using TIBET’s guardian support is essentially like
-having aspect-oriented JavaScript. 
-
-For polymorphism TIBET clearly raises the bar. None of today's common languages
-support the functionality found in TIBET's method inferencing and type
-conversion system. And yet, these features allowed us to write a system that
-remains small but includes an incredible amount of power. If you compute the
-total number of possibilities for polymorphic behavior via inferencing, the API
-for TIBET would likely run into the tens of thousands of methods.
-
-TIBET does have some things on the horizon that should make it a lot easier to
-enforce encapsulation to some degree. We've got some room to grow by enforcing
-set()/get() utilization. Once you've got control over the API all things are
-possible -- which is what encapsulation is all about.
-
-So why put all this energy into OO support? Simple. Reuse matters even more
-when you're not only trying to build serious applications but trying to keep
-them small enough to serve from an embedded device or over a slow web
-connection. 
-
-Inheritance and polymorphism support in TIBET are aimed squarely at reducing
-code size, as is our get()/set() model. We've worked hard to provide these
-features not simply because they work to keep application development
-manageable, they work to keep the applications small.
-
-
-
+Finally, having control over type definition gives TIBET a huge store of
+metadata which helps drive both the runtime system and our [development
+tools](Home#wiki-tools).
