@@ -262,9 +262,9 @@ put the TIBET shell commands into a file and run that.
 The following example shows running the TSH as a command-line executable,
 providing it with an input file named some\_script\_file.tsh:
 
-``` 
-tsh some_script_file.tsh  
-``` 
+```
+tsh some_script_file.tsh
+```
 
 When executing at the command line in this form the TSH can check for a .xml
 file of the same name. If found, that's the expanded form, a form with all
@@ -450,9 +450,9 @@ which follows. Reserved for URI parameter syntax in other cases.
 $ $dollar;
 ```
 
-${var} is used to specify that var should be looked up in the shell's list of
+A ${var} is used to specify that var should be looked up in the shell's list of
 variables. Shell variables are set using :set var and can be viewed by entering
-:set with no variable name. :unset removes them.
+ :set with no variable name. :unset removes them.
 
 Note that unlike standard shells you must use bracketed notation for TSH shell
 variables since $ is valid JS as part of an identifier, but it can only
