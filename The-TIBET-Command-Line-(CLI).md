@@ -156,6 +156,19 @@ file-system launching, install your application as a browser extension,
 or use a temporary HTTP server to bootstrap your application into
 browser storage where it can then run offline.
 
+Firefox requires the following to allow file-system launching:
+
+1. enter 'about:config' in the URL bar
+2. set the 'security.fileuri.strict_origin_policy' to 'false'.
+
+Chrome requires the following to allow file-system launching:
+
+1. Execute Chrome from the command line with the following flag:
+
+    --allow-file-access-from-files
+
+Safari requires no special configuation to allow file-system launching.
+
 ###### Http-based Bootstrap
 
 If you're uncomfortable launching directly from the file system you can
