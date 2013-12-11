@@ -263,7 +263,7 @@ The following example shows running the TSH as a command-line executable,
 providing it with an input file named some\_script\_file.tsh:
 
 ``` 
-$ tsh some_script_file.tsh  
+tsh some_script_file.tsh  
 ``` 
 
 When executing at the command line in this form the TSH can check for a .xml
