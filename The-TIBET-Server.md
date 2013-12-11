@@ -58,7 +58,9 @@ The TIBET Server is actually a very simple engine.
 
 Like the TIBET Client, the Server relies on the TIBET [Grid](The-TIBET-Grid) and
 its [Signaling](TIBET-Signaling) and [Routing](TIBET-Routing) behavior to manage
-requests.
+requests. If you haven't read those documents you should. The Server
+doesn't add anything new, it simply provides an execution context for
+the functionality described there, particularly with respect to Routing.
 
 Inbound requests to the Server are converted into resource requests by the
 server-side Event Tap. The resulting requests are then forwarded to the Server's
