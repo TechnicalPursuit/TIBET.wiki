@@ -1,7 +1,7 @@
 Back in 1997 we built a 50,000 line JavaScript application that ran entirely in
 the browser using nothing but JSON on the wire to communicate with an Oracle
-database. To organize the code via types we used a clone() operation similar to
-today's extends(). It "worked". But it didn't scale well and it led to a very
+database. To organize the code via types we used a clone() method similar to
+today's extends(). It worked. But it didn't scale well and it led to a very
 brittle inheritance and message-overriding model.
 
 As we continued to develop in JavaScript we found ourselves needing a much
@@ -11,7 +11,9 @@ created it.
 
 TIBET is a classical type-based object-oriented platform with a metaobject
 system supporting reflection, delegation, missing methods, and more. Most
-importantly TIBET is 100% pure JavaScript.
+importantly it's all implemented as 100% pure JavaScript.
+
+### OO Goals
 
 The primary goals of TIBET's OO subsystem include:
 
@@ -19,159 +21,208 @@ The primary goals of TIBET's OO subsystem include:
 - Providing low-maintenance ways to override or invoke supertype methods, and
 - Supporting encapsulation and late-binding to isolate properties and methods.
 
-### The TIBET "Dialect"
+### The TIBET Dialect
 
-To support our feature requirements TIBET uses functions to replace many of the
-commonly used keywords and idioms in JavaScript, particularly around object
-construction and property access. You can think of it as a dialect of
-JavaScript.
+To support our feature requirements TIBET uses functions rather than
+several commonly used JavaScript keywords and idioms. You can think of
+it as an opinionated dialect of JavaScript. A strongly opinionated
+dialect.
 
 For example, TIBET uses a construct() method rather than the `new` keyword to
 create new instances. Likewise, TIBET uses `set()` and `get()` methods rather
 than direct property access for all attribute manipulations.
 
-Check out [TIBET for JavaScript Programmers](TIBET-vs-JS) for a full discussion
-of the common deltas when using TIBET.
+Our [TIBET vs. JavaScript](TIBET-vs-JS) document gives you the full list
+of differences when writing TIBET rather than native JavaScript. It's
+not a huge list, but some of the changes aren't optional if you want
+your TIBET applications to function properly.
 
-# Object-Oriented JavaScript
+As that document discusses most of our changes follow from our decision
+to make TIBET a classical OO platform.
+
+# OO Definitions
 
 Ask 100 programmers what object-orientation is and you're likely to get 100
 distinct answers. It's an unfortunate reality of our industry that terms
 are often twisted by marketers until they start to lose their clarity and
-their value. Still, we'll venture that OO is defined by four key features:
-messaging, encapsulation, polymorphism, and inheritance.
+their value. Still, we'll venture that OO is defined by three key features:
+messaging, polymorphism, and encapsulation. While not strictly required
+we believe inheritance's contributions to reuse make it worthwhile as
+well.
 
-For purposes of this discussion, messaging has little impact as all languages
-claiming any support of OO seem to support messaging syntax in some form or
-another. Support for the other three is where OO languages tend to differ.
+Because we want to be clear about what _we_ mean when we discuss OO
+we've taken a few paragraphs in each section which follows to define each
+term as we use it. You can disagree. Just be aware TIBET uses these
+definitions.
 
-### Inheritance
-
-Inheritance is, quite simply, the ability of children to reuse behavior and
-attributes defined by their ancestors. In programming language terms, the
-children are referred to as subclasses or subtypes, while ancestors are referred
-to as superclasses or supertypes. (TIBET uses the term "type" rather than
-class.)
-
-When children can inherit from multiple parents that's known as "multiple
-inheritance", an extension over the single-parent form known as "single
-inheritance" found in most languages.
+### Messaging
 
 The operations a particular object can perform to get work done are typically
 referred to as methods. Methods associated directly with a type are known as
-"type methods". Methods associated with individual "instances" of a Type are
-known as instance methods. Certain languages (VB, Self, JavaScript, etc.) also
-allow individual instances to have methods which are "local" to the instance,
-and not shared by other objects. In TIBET we refer to these as "local methods". 
+type methods or, in some languages, static methods. Methods
+associated with individual instances of a type are known as instance
+methods. Certain languages (VB, Self, JavaScript, etc.) also allow
+individual instances to have methods which are local to the instance. We
+call these local methods.
 
-OO languages differ greatly on their treatment of types. Some use a type model
-in which the type object isn't a true object (i.e it doesn’t inherit behavior
-from a "metatype"). C++ and Java are examples. While Java is certainly better
-than C++ in this regard, there are limitations in Java resulting from the fact
-that Java classes aren't true instances. These limitations become most obvious
-when dealing with class methods and inheritance of class behavior.
+Invoking a particular method on an object is referred to as messaging
+the object.
 
-##### TIBET-an OO
+Messaging is perhaps the central feature of OO in that its use directly
+supports the other two key features. If you're not using messages you're
+unlikely to be leveraging polymorphism and you're probably violating
+encapsulation.
 
-TIBET's support for inheritance includes type objects as first-class citizens.
+### Polymorphism
 
-For example, type methods in TIBET can override and invoke supertype type
-methods. Java, for example, does not fully support this. While Java class
-methods can "shadow" or conceal ancestral methods, they don't override them.
-
-TIBET provides full reflection capability, allowing you to query the system for
-types, methods, and attributes at the type, instance, and local levels. TIBET's
-reflection and inheritance function even in the face of run-time modification. 
-
-Native JS, and other JS libraries, don't support reflection in this fashion
-since they don't have a meta-system. As you may know, JavaScript’s typeof
-operator can't tell you the type of an object with any detail.
-
-In addition to classical inheritance you can still "mix in" behavior in a
-fashion similar to how `extends` works in other frameworks. You can tell an
-object to mix in a method or set of methods from any other object in the
-system. You can also mix in attribute values as needed to support method
-requirements.
-
-Because it's based on JavaScript, a language which supports local
-specialization of instances, TIBET also supports local methods and attributes
-at the type and instance level. Every object has the ability to be completely
-unique.
-
-To keep all this functionality easy to use TIBET uses a set of common functions
-to create types and instances, or to associate behavior with types or
-instances. This approach is different from JavaScript as well as most other
-languages in which a keyword is typically used rather than a function. 
-
-A few examples help show how TIBET makes using inheritance simple from a
-definition perspective.
-
-##### Define a new Subtype (addSubtype): 
+The most misunderstood element of OO has to be <a
+href="http://en.wikipedia.org/wiki/Polymorphism_(computer_science"
+target="_blank">polymorphism</a>. For our purposes the definition is
+simple:
 
 ```
-Supertype.addSubtype('NewSubtypeName');
+The provision of a single interface to entities of different types.
 ```
 
-##### Define a new Subtype with a "namespace" qualifier: 
+In terms of how polymorphism is achieved, whether by subtyping,
+generics, or some other means, we try to avoid putting any constraints
+on the development model. For what it's worth TIBET supports pretty much
+all variants.
+
+### Encapsulation
+
+One could argue that without encapsulation you can't possibly have
+objects. After all, a defining characteristic of an object is the
+integration of state and behavior -- particularly integration such that
+the state can't be corrupted. That means using only messaging for access
+and completely encapsulating the state.
+
+Encapsulation is what protects programmers from corrupting data by manipulating
+it directly. You'd never do that, right?
+
+### Inheritance
+
+Inheritance is the ability of children to reuse behavior and attributes
+defined by their ancestors. In programming terms, the children are
+referred to as subclasses or subtypes, while ancestors are referred to
+as superclasses or supertypes.
+
+TIBET uses the term type rather than class specifically to avoid
+confusion with the reserved `class` keyword in JavaScript.  TIBET types
+are _not_ JavaScript classes, nor is it likely they ever will be.
+
+When children can inherit from multiple parents that's known as
+multiple inheritance, an extension over the single-parent form
+referred to as single inheritance.
+
+Inheritance isn't the only way to achieve reuse but we feel it's the
+one most suitable to building large-scale applications. In our
+experience JavaScript's functional approach tends to degrade at about
+30k lines of code.
+
+# TIBET-an OO
+
+With our definitions in place let's look at how TIBET supports the core
+tenets of Object-Oriented development.
+
+### Messaging
+
+Messaging is built in to JavaScript via the `.` and `()` operators so to
+some extent messaging support is outside of TIBET's scope, it's a
+natural feature of the underlying platform.
+
+Unfortunately the JavaScript language doesn't use messaging for some of
+it's most critical functionality. Instead JavaScript has taken a
+`keyword` approach which robs it of significant power. 
+
+TIBET changes that, replacing most keywords with methods, putting
+control back in your hands.
+
+Specific examples of TIBET's methods-first mindset can be found
+throughout the sections which follow.
+
+### Inheritance
+
+While inheritance is a bit orthoganal to pure OO we consider it a
+first-class citizen in TIBET because it has such a direct impact on how
+types, their attributes, and their methods are defined.
+
+There's a good discussion in [TIBET vs. JavaScript](TIBET-vs-JS)
+about the shift from keywords to methods as they relate to type
+construction. We'll simply summarize the TIBET API here.
+
+#### Inheritance Structure
+
+###### Define A Subtype: 
 
 ```
-Supertype.addSubtype('NamespaceName:SubtypeName');
+Supertype.addSubtype('NewSubtype');
 ```
 
-##### Define a multiple-path lookup chain aka a 'delegate' (addGuardian):
+###### Define A Namespaced Subtype: 
 
 ```
-NewSubtypeName.addGuardian(GuardianType);
+// Use this for JavaScript namespace.
+Supertype.addSubtype('NamespaceName.Subtype');
+
+// or
+
+// Use this for an XML namespace.
+Supertype.addSubtype('NamespaceName:Subtype');
 ```
 
-##### Define a type method (addTypeMethod): 
+###### Define A Delegate (non-invasive multiple inheritance):
 
 ```
-NewSubtypeName.addTypeMethod('aTypeMethod', function() {
+NewSubtype.addGuardian(GuardianType);
+```
+
+#### Behavior Definition
+
+###### Define A Type Method (inherited by subtypes): 
+
+```
+NewSubtype.addTypeMethod('aTypeMethod', function() {
   // type method functionality
 });
 ```
 
-##### Define an instance method (addInstMethod): 
+###### Define An Instance Method (inherited by subtype instances): 
 
 ```
-NewSubtypeName.addInstMethod('anInstMethod', function() {
+NewSubtype.addInstMethod('anInstMethod', function() {
   // inst method functionality
 });
 ```
 
-##### Define a "local" method (addLocalMethod):
+###### Define A Local Method (not inherited):
 
 ```
-anInstanceOrType.addLocalMethod('aLocalMethod', function() {
-  // local method functionality only this object will have
+anyObject.addLocalMethod('aLocalMethod', function() {
+  // method functionality only this object will have.
 });
 ```
+
+#### Attribute Definition
 
 Having defined your type structure and the behavior of the various types and
 their instances, you’ll want to define attributes next. As you might imagine,
 the methods for attribute definition follow a similar pattern to those for
 method definition.
 
-##### Define a type attribute (addTypeAttribute):
+###### Define A Type Attribute (inherited by subtypes):
 
 ```
-NewSubtypeName.addTypeAttribute(‘attributeName’, defaultValue);
+NewSubtype.addTypeAttribute(‘attributeName’, defaultValue);
 ```
 
-##### Define a type constant (addTypeConstant):
+###### Define An Instance Attribute (inherited by subtype instances):
 
 ```
-NewSubtypeName.addTypeConstant(‘CONSTANT_NAME’, constantValue);
+NewSubtype.addInstAttribute(‘attributeName’, defaultValue);
 ```
 
-##### Define an instance attribute (addInstAttribute):
-
-```
-NewSubtypeName.addInstAttribute(‘attributeName’, defaultValue);
-```
-
-##### Define a local attribute (addLocalAttribute):
+###### Define A Local Attribute (not inherited):
 
 ```
 anInstanceOrType.addLocalAttribute(‘attributeName’, attributeValue);
@@ -179,162 +230,200 @@ anInstanceOrType.addLocalAttribute(‘attributeName’, attributeValue);
 
 One thing to note is that JavaScript’s copy-on-write semantics don’t hold true
 for reference types (Array and Object in particular) so you typically won’t
-assign an Array or "Dictionary" in an addInstAttribute method, you’ll set up
-the instance’s value for reference type variables in the type’s "init" method
+assign an Array or Dictionary in an addInstAttribute method, you’ll set up
+the instance’s value for reference type variables in the type’s init method
 (discussed a bit later).
 
-##### Define a shared type attribute (setTypeAttribute):
+###### Define A Shared Type Attribute (inherited by subtypes but shared value):
 
 ```
-NewSubtypeName.setTypeAttribute(‘attributeName’, sharedValue);
+NewSubtype.setTypeAttribute(‘attributeName’, sharedValue);
 ```
 
 Shared attributes are rare, but they’re occasionally useful. These work similar
-to "pooled" variables from Smalltalk, allowing a set of types to have a common
+to pooled variables from Smalltalk, allowing a set of types to have a common
 shared value for an attribute. This is a little different from a type attribute
 defined via addTypeAttribute in which each Type object has a unique value for
 the attribute.
 
-##### Define a type initializer (initialize):
+#### Initializers
 
-You can define a one-time execution method for types to initialize their values
-by creating an `initialize` method for the type. TIBET will automatically find
-and execute these methods when your type loads:
+In TIBET you can initialize both instances and types. In both cases the
+object being initialized is initialized only once.
+
+For types initialization happens after all types have been loaded but
+before AppStart is signaled.
+
+For instances it happens after allocation but before the instance is
+returned for use.
+
+All instance initializers should invoke `callNextMethod` to ensure top-down
+initializtion occurs properly. Type initializers _must not_ call their
+supertype initializer. TIBET will do that automatically.
+
+###### Define A Type Initializer:
+
+You can define a one-time initializer for a type by defining an
+`initialize` type method:
 
 ```
-NewSubtypeName.addTypeMethod(‘initialize’, function() { 
-  // Initialize the type once, on load.
+NewSubtype.addTypeMethod(‘initialize’, function() { 
+  // DO NOT CALL callNextMethod here!
+
+  // Perform one-time type configuration...
+  ...
 });
 ```
 
-##### Define an instance initializer (init):
+##### Define An Instance Initializer:
 
-You can control instance initialization by creating an instance method named
-‘init" for your types:
+You can control instance initialization by creating an 'init' instance
+method for the type:
 
 ```
-NewSubtypeName.addInstMethod(‘init’, function() {
+NewSubtype.addInstMethod(‘init’, function() {
+  // Do this first, or right after inbound parameter cleanup.
   this.callNextMethod();
-  //  custom initialization work here
-  return this;
+
+  // Custom initialization work here...
+  ...
+
+  // Return an alternative object if you need to here.
 });
 ```
 
-There are a couple things to note here that are unique to TIBET.
+#### Overrides
 
-First, you should almost always use the `callNextMethod` method, TIBET’s
-version of "callSuper". This ensures that supertype instance initialization
-occurs in the proper top-down order.
+Using inheritance implies you'll often need to alter how a subtype
+responds to messages. With TIBET you can easily override supertype
+methods and invoke them as needed in your new implementation.
 
-Second, you should return the object which should be used as the instance. Note
-that you can return an object other than ‘this’ if you desire, allowing you to
-further specialize types if necessary.
+###### Override (and invoke) A Supertype Method:
 
-Third, you might note that the function (i.e. your method body) is actually
-being passed as a parameter to the addInstMethod function, so there should not
-be a semicolon after the closing curly brace or you’ll get a syntax error.
-Following TIBET coding style guidelines will save you trouble.
-
-##### Override a type constructor (construct);
-
-Yes, you can change how objects of a type are created, just override
-construct(). It’s a bit tricky and you may want to review the various
-implementations of construct in the TIBET source, but you can use this approach
-to implement singletons, to keep instance registries, or support other
-functionality. 
+The first step to overriding is simply to define the method in a
+subtype:
 
 ```
-NewSubtypeName.addTypeMethod(‘construct’, function() {
-  //  manage object creation here. usually via a 
-  //  callNextMethod, but possibly this.$alloc()
+NewSubtype.addInstMethod('doX', function() {
+  // Do this to invoke the supertype verion...
+  this.callNextMethod();
+
+  // Add your custom stuff here...
 });
 ```
 
-As you can see, with TIBET you have complete control of virtually every aspect
-of things.
-
-##### Invoke a supertype method implementation (from a type or instance): 
+If you need to change the parameters being passed to the supertype call
+use this variant:
 
 ```
-// with an explicit argument list
-this.callNextMethod(arg1, arg2, ...);
+NewSubtype.addInstMethod('doX', function() {
+  // Adjust parameters as needed...
+ 
+  // Call super with explicit parameters. 
+  this.callNextMethod(a, b, c, ...);
+
+  // More custom stuff here...
+});
+```
+###### Override A Type Constructor (advanced):
+
+While it's not common to override the actual constructor function for
+a type you can do it. The default `construct()` method invokes an
+allocation function to get an instance, then invokes the `init()` method
+of that instance.
+
+Normally you can simply override `init()` and you're all set. But what
+if you want your type to manage allocation differently? Perhaps you want
+to manage a singleton, or count instance creations, etc. 
+
+In those cases you can override `construct()`, which effectively puts
+you ahead of the invocation of `new` which typically happens in the
+allocator.
+
+```
+NewSubtype.addTypeMethod(‘construct’, function() {
+  // Manage object creation here. usually via a 
+  // callNextMethod, but possibly this.$alloc()
+  var inst = ....
+
+  // Be sure to invoke 'init'....
+  return inst.init(); 
+});
 ```
 
-OR
+#### The callNextMethod method
 
-```
-// using the arguments array of the current method (implicit)
-this.callNextMethod();
-```
+The `callNextMethod` name is specifically _not_  `callSuper*` because
+JavaScript, and hence TIBET, can also have local methods.
 
-TIBET’s callNextMethod routine works from local to instance or type searching
-for the next method that should be called.
+If you message an object that object might have a local method which can
+respond. If not it looks at its type's prototype. From there it moves on
+to the prototype (aka supertype) chain.
 
-For example, if you have a local method defined on an instance the next method
-to call would be the instance method of the same name as defined for the
-receiving instance’s type. If that type doesn’t have an instance method of that
-name the search will begin working its way up the type hierarchy to find the
-next method. This process works for both instance method and type methods so
-you can locally program any object and still callNextMethod properly.
+Note that the first step in that process does not go to the supertype
+of the object. It goes from the object to the object's type. In some
+sense it goes to the next prototype, which may not be up but rather
+sideways.
+
+TIBET takes all of this into account when computing the right methods to
+call.
 
 ### Polymorphism
 
-The most misunderstood element of OO has to be polymorphism. Because many
-programmers have been weaned on static class-based, single-inheritance,
-single-root systems they often equate polymorphism with inheritance. It’s such
-a problem a new term, "duck typing", has arisen to say "polymorphic but not via
-inheritance" (which is redundant).
+As defined, polymorphism just means that different objects of random
+types can respond to a message.
 
-TIBET supports polymorphism in the most flexible fashion possible. Since local
-programming is possible in TIBET you can define methods of the same name on any
-combination of instances you like, without using inheritance to do it. You can
-also do this via a guardian or via mixins, neither of which rely on inheritance.
+In TIBET you can provide the implementations which back those messages
+in a number of ways:
 
-Most importantly, you can add a common root method as a default implementation.
-This is useful since without being able to simply message an object and rely on
-it to respond you don't really have the freedom polymorphism is designed to
-provide -- you have to fall back on type-checking (or at least
-interface-checking) before messaging.
+- Inheritance - Types across the system can inherit their method
+  implementations.
+- Guardians - Guardians are delegates checked when the needed method
+  wasn't inherited.
+- Mixins - You can mix in (aka copy) methods from any object to any
+  other object.
+- Inference - Objects can perform automatic type conversion to an
+  implementing type.
 
-TIBET also supports polymorphism across types and instances. Java, for example,
-can't do this since a type and instance method of the same name cannot exist.
-This becomes particularly important in the TIBET [Tag
-System](The-TIBET-Tag-System) where a type or instance may be handing events.
+Of these four two are particularly interesting since they diverge from
+how many other systems work.
 
-In TIBET, you can simultaneously leverage inheritance and override method
-implementations at any level of the type hierarchy. When invoked via
-JavaScript's method invocation syntax (obj.func()) the proper method
-implementation will be found and executed whether you're targeting a type or an
-instance.
+##### Guardians
 
-TIBET takes polymorphism one step further however, offering a truly
-groundbreaking feature in support of polymorphic programming – method
-inference.
+In TIBET you can not only define a supertype, you can add one or more
+guardians for a type. Each type can have one and only one true
+supertype, but it can have any number of guardians.
+
+A guardian is a type whose methods serve as backups for cases where the
+type itself doesn't have an implementation. This gives you a form of
+multiple inheritance, but one that is explicitly ordered and specific to
+the type.
+
+##### Inferencing
 
 When methods are defined in TIBET the system keeps track of which objects
 implement each method signature as part of the system's metadata. The system
-also creates a "default implementation" as a method "backstop". 
+also creates a default implementation as a method backstop. 
 
 The result is a TIBET implementation of something similar to Smalltalk's
-"doesNotUnderstand" (DNU), Objective-C's "forward", or Ruby's "method\_missing".
+doesNotUnderstand (DNU), Objective-C's forward, or Ruby's method\_missing.
 TIBET's handling of a DNU is where things get interesting.
 
 As a trivial example let's say you have a String and you'd like to round the
-value contained in that string as in: 
+value. You want to say:
 
 ```
 "123.45".round(); 
 ```
 
-Strictly speaking, Strings don't respond to round(). But Numbers do and Strings
-know how to transform themselves into Numbers via asNumber(). Thanks to its
-metadata TIBET knows all of this so TIBET can automatically perform the
-transformation and return the proper result.
+By default Strings don't respond to round(). But Numbers do and Strings
+know how to transform themselves into Numbers. Thanks to its metadata
+TIBET knows this and can use it to resolve that unimplemented method for
+us.
 
 Moreover, TIBET is smart about the transformation and performs this process by
 creating a round() method for Strings and storing it on the object/type in
-question so the second time you invoke round() there’s no overhead, it’s as if
-you wrote the method yourself. 
+question so the next time you invoke round() there’s no overhead:
 
 Here's a sample of TIBET's log output for that operation: 
 
@@ -362,8 +451,8 @@ don't respond directly to certain methods can often be treated polymorphically
 by TIBET. The inferencer will do the work of writing all those wrapper
 functions for you. Unlike Java where you'd be writing multiple versions of
 round() for each and every combination of types in the system, TIBET writes
-them for you. As long as the baseline type conversions are sound (not lossy)
-you'll get proper results.
+them for you. As long as the baseline type conversions are sound you'll
+get valid results.
 
 With TIBET, the interface for an object is actually the sum of the interfaces
 of all the types it can be converted to, plus its own interface. When we say
@@ -373,54 +462,14 @@ than it appears to.
 
 ### Encapsulation
 
-One could argue that without encapsulation you can't possibly have objects.
-After all, the defining characteristic of an object was supposed to be the
-integration of state and behavior -- particularly integration such that the
-state couldn't be corrupted. That meant using only behaviors, and completely
-encapsulating the state.
+To support encapsulation to the greatest extent possible, TIBET
+implements a standard set()/get() method pair that offers a lot of power
+without some of the limitations of native setter/getter functions.
 
-Encapsulation is what protects programmers from corrupting data by manipulating
-it directly. You'd never do that, right?
-
-If inheritance is about reuse and polymorphism is about thinking in interfaces
-(aka "abstract types" or, G\*d forbid, "duck" types if you prefer) then
-encapsulation is about thinking about messaging objects rather than poking at
-slots.
-
-To support encapsulation to the greatest extent possible, TIBET implements a
-standard set()/get() method pair that offers a lot of power. While
-encapsulation isn't strictly enforced in TIBET it is certainly _encouraged_ by
-these interfaces.
-
-As shown earlier, TIBET uses a function-based syntax to define types and their
-attributes. Here's a sample type:
+Let's say we want to access the lastname of a new instance of Person:
 
 ```
-MyType.addSubtype('MySubtype');
-
-MySubtype.addInstAttribute('lastname');
-
-MySubtype.addInstMethod('getLastname', function() {
-  return this.$get('lastname');
-});
-```
-
-In TIBET, you define attributes using the add\*Attribute() method on the object
-you're targeting. Where does it put the attribute? Currently in the same place
-you'd expect it, directly on the object if it's a local attribute, or on the
-proper prototype object if its a Type or Instance attribute. That means doing
-direct slot access (in violation of encapsulation) will work.
-
-To avoid the direct slot approach and offer some additional power TIBET
-requires the use of get() and set() methods or certain other functions don't
-operate properly. It's a not-so-gentle way of saying we enforce set()/get().
-Each of these methods follows a simple lookup strategy.
-
-Let's say we want to access the lastname of a new instance of MySubtype, a form
-of Person:
-
-```
-inst = MySubtype.construct();
+inst = Person.construct();
 lname = inst.get('lastname');
 ```
 
@@ -440,27 +489,18 @@ The nice thing about this approach is:
 - you don't have to write hundreds of setBlah/getBlah methods, and
 - consumers of types can use a late-bound and specializable API.
 
-The best part of the TIBET approach is it's impact on maintainability. 
+The best part of the TIBET approach is the impact on maintainability. 
 
 As you need to implement smarter setters and getters in your application they
 automatically get used, without you having to go back and update the code that
-calls them. This is similar to the behavior of the setter and getter
-functionality which has finally found its way into modern browsers, but TIBET's
-set() and get() calls provide more power and control.
+calls them.
 
-There's a lot more possible though. Imagine that TIBET's implementation of
-add\*Attribute decided to store the data somewhere else, somewhere other than
-directly on the object. And imagine that the get() call knew how to find it.
-Now, when you break the rules and try to get the data via a slot call you'll
-find an error instead. 
-
-Where the set/get calls actually search could vary based on public, private,
-protected, or final attribute status. Currently TIBET coding standards use
-prefixes of underscore for protected and a dollar sign ($) for private. Two
-dollar signs ($$) signifies an internal variable. All other variables are
-considered "public". Of course, true enforcement of that's all in the future.
-But the API to make it possible is there today – itself an example of
-encapsulation at work :).
+If all this sounds similar to the behavior of the setter and getter
+functionality which has finally found its way into modern browsers it
+should. Of course, TIBET has had this feature since 1999. Still, we
+believe even in modern browsers having complete control over the API via
+methods you can override and extend with additional parameters is worth
+it.
 
 # Summary
 
@@ -469,18 +509,18 @@ inheritance, mix-ins, interfaces, and local programming there truly isn't
 anything you can't model efficiently in TIBET. 
 
 Unsure about the value of things like multiple inheritance? We've found it's
-critically useful. Look over the HTML tag "hierarchy" and try to model it
+critically useful. Look over the HTML tag hierarchy and try to model it
 efficiently in single-inheritance. Unfortunately, you can't.
 
 Select's are groups. Forms are groups. Radio's are groups. Lists are groups.
-Each has elements that behave as "items". But none would properly fall below
+Each has elements that behave as items. But none would properly fall below
 the other in an isA relationship.
 
-With TIBET we define "Groupness" and "Itemness" as types, and then map it onto
+With TIBET we define Groupness and Itemness as types, and then map it onto
 each of these types, keeping the system small and reusing common functionality.
 A single-inheritance model would require duplicate code, defeating the purpose
-of the whole "reuse thing". Using TIBET’s guardian support is essentially like
-having "aspect-oriented JavaScript". 
+of the whole reuse thing. Using TIBET’s guardian support is essentially like
+having aspect-oriented JavaScript. 
 
 For polymorphism TIBET clearly raises the bar. None of today's common languages
 support the functionality found in TIBET's method inferencing and type
