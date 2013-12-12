@@ -1,12 +1,9 @@
-TIBET's Shell, coupled with the CLI and Console, let you approach
-development in an entirely new way.
 
 !!! TODO !!!
 
 Goals:
 
 !!! TODO !!!
-
 
 # Object Resolution
 
@@ -248,5 +245,268 @@ Invoke a Google Map:
     <xctrls:map type="google"/>
 
 
+
+
+# The Web Shell (TSH)
+
+The previous sections introduced the common commands, variables, and
+input processing steps used by the TDC and TPShell. In this section
+we’ll take things a bit further and dig deeply into the TIBET Shell
+(TSH), the primary shell you’ll use in your day-to-day work with TIBET.
+
+As part of our walkthrough of the TSH we’ll also be covering the
+commands it inherits from TPShell in detail, giving you a complete
+picture of the functionality available via the TSH.
+
+We start off with a look at the concepts and commands that help you set
+up your work environment so you can be your most productive.
+
+
+##### :login
+  logs in as a specific user
+##### :logout
+  logs out of the current shell, saving profile data and changes
+##### :quit
+  logs out of the current shell without saving any profile data or changes 
+##### :save
+  saves profile data (or objects)
+##### :set
+  profile-specific shell variables
+
+### Controlling Your Environment
+
+##### :set  
+  sets or shows the value for a shell variable 
+##### :flags  
+  displays a table of TIBET control flags 
+##### :printenv 
+  prints the shell environment data 
+
+### Managing the Display
+
+##### :clear  
+  clears the display 
+##### :resize 
+  resizes the console for proper fit to the enclosing window
+
+### Getting Help
+
+##### :help 
+  displays a list of available help topics, or help on a single topic 
+##### :docs 
+  displays a list available TIBET documentation
+##### :demos  
+  displays a list of available demos 
+##### :bugs
+  opens a window on the TPI bug tracking system 
+
+### Reducing Typing
+
+##### :alias  
+  displays or manipulates shell command aliases 
+##### :history  
+  displays the history list, or a specific history entry 
+##### :snippet  
+  manipulates or displays the snippet list 
+##### :halo
+  configures the TIBET Halo on a target document 
+##### :clear  
+  clears a shell list
+
+###  Working with Code
+
+##### :globals  
+  displays available global variables, functions, or types 
+##### :implementers
+    returns a list of objects which implement a particular method
+##### :source 
+  imports the file of source code which loaded a type or method 
+##### :import 
+  imports a file, type, or a TIBET source module target 
+##### :lint 
+  runs a quality control check for common JavaScript coding errors 
+##### :test 
+  displays or executes available TIBET unit tests 
+
+### Working with "Content"
+
+##### :load 
+  loads a URI, reading in either XML or text content 
+##### :save 
+  saves an object to a target path 
+##### :sync 
+  synchronizes a target file relative to a source file 
+
+### Compiling Pages
+
+##### :compile  
+  TODO
+
+### Expiring Content Caches
+
+##### :expire 
+  TODO
+
+### Cleaning Up HTML
+
+##### :tidy
+  runs the W3C's tidy service against a URI 
+
+### Validating Content
+
+##### :validate 
+  runs the W3C's validation service against a URI 
+
+### XPath Visualization
+
+##### :xpath
+  displays visual results of running an XPath on a file or node 
+
+### XSLT Processing
+
+##### :xslt 
+  transforms a file or node using an XSLT file or node 
+
+### Working with Objects
+
+##### :edit 
+  displays an object editor for a specific object 
+##### :inspect  
+  displays an object inspector for a specific object 
+##### :reflect  
+  displays dynamically generated documentation on an object 
+##### :save 
+  saves an object to a target path 
+
+### Working with Paths
+
+##### :base
+  TODO
+##### :cd 
+  alters the shell's path list and updates the current path index 
+##### :ls 
+  lists the contents of the current path or a specified path 
+##### :paths  
+  displays the current path list 
+##### :popd 
+  pops a path off the path list 
+##### :pushd  
+  pushes a new path on the current path list 
+
+### Working with Windows
+
+##### :context  
+  sets or displays the current evaluation context (TPShell)
+##### :instrument 
+  instruments a window with basic TIBET interaction hooks
+##### :halo 
+  configures the TIBET Halo on a target document 
+##### :highlight
+  TODO!!! highlights based on a CSS selector query
+
+### Leveraging the Logs
+
+##### :clear  
+  clears a TIBET log 
+##### :log  
+  displays one of the various TIBET activity logs 
+##### :flags
+  log-specific flags
+##### :line 
+  displays a line, or range of lines from a file 
+
+### Managing Change Sets
+
+##### :change 
+  creates a new entry in the current change set 
+##### :logout / :quit revisited
+
+### Building A Deployment Package
+
+##### :package
+  TODO
+
+### Managing Background Tasks
+
+##### & and &&
+  forking and polling
+##### :jobs 
+  displays a table of active timeouts and alarms 
+##### :kill 
+  kills a specific job in the job list (an alarm or timeout)
+
+### Running OS Commands
+
+##### :execute  
+  TODO
+
+### Viewing Reference Materials
+
+##### :keys
+  TODO
+##### :colors 
+  displays a table of the web-safe color chart with hex keys
+##### :entities 
+  displays a table of the XHTML entities and their characters 
+##### :specs
+  TODO!!! W3C Specifications
+
+### Viewing TIBET Metadata
+
+##### :counts 
+  displays a table of object creation counts for TIBET
+##### :interests  
+  displays all registered XML Event interests (observations) 
+##### :reflect  
+  displays dynamically generated documentation on an object 
+
+### Reflection
+
+Perhaps the most powerful, yet often under-utilized, feature of the TSH
+is the :reflect command. 
+
+Using the :reflect command you can explore TIBET, or get information
+about the interfaces available on the current object you’re holding. For
+example, when you get an object back from a command you can use :reflect
+to see what methods you can use to interact with it. This is a great way
+to learn about TIBET’s capabilities as you interact with the objects in
+your applications.
+
+The reflection capabilities of TIBET are leveraged extensively by
+\:reflect to produce documentation whose endpoints provide direct access
+to the running code. By browsing to a desired method or attribute you
+can edit it directly within the TSH, saving your changes as needed.
+
+TIBET's documentation is generated directly from the source in a manner
+similar to that of javadoc, but we feel TIBET's functionality is far
+more powerful in that a) it is automatically updated as you edit the
+code and that b) it can interact directly with the source -- running TSH
+commands directly from links in the documentation itself.
+
+### Dynamic Loading
+
+In addition to :reflect you’ll probably find yourself using the :source
+command quite often in your daily TIBET development work.
+
+The :source command allows you to refer to a Type or Function and have
+that object’s source code file re-imported. Since it’s often more
+efficient to edit large source files outside of the browser this feature
+lets you quickly re-import code, updating your runtime system without
+having to reload the entire application or reenter data. Only the TIBET
+code frame is affected, your UI remains intact.
+
+There’s a lot more to the TSH as you’ll see, but you’ll find that
+\:reflect and :source are two of your most powerful allies in getting
+work done quickly and efficiently.
+
+### The shell() Function
+
+Shell functionality can be accessed via signaling a TPShellRequest or
+via the executeShellScript command. Both approaches allow you to pass
+"scripts" directly to a shell for processing without requiring that the
+TDC serve as the user interface. This functionality is also found in the
+shell() command available from instrumented windows, meaning
+applications can call TIBET shell scripts. The TDC actually does this.
+All of the TDC’s menu items invoke shell scripts to perform their tasks.
 
 
