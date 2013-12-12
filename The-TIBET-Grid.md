@@ -170,16 +170,12 @@ Each Event Hub is composed of a simple pipeline of components:
 
 - Event Queue. The input queue for events from all sources, both the Tap
   and TIBET fire() calls. One per Hub.
-- Event Streams. Each Hub has one input queue but can expose multiple
-  virtual event streams to its internal components.
-<br/><br/>
+- Event Streams. Each Hub has one queue but can expose multiple
+  event streams to its internal components.
 - Event Filters. Optional filtering functions on the event stream. Can
-  debounce, throttle, & filter raw events before incurring the overhead
-  of translation to a Signal.
-<br/><br/>
-- SignalProcessor. The component which observes the input signal stream
-  and dispatches those signals. Dispatch involves a number of
-  cooperating elements throughout TIBET.
+  debounce, throttle, & filter raw events.
+- SignalProcessor. Reads the input signal stream
+  and dispatches those signals to matching handlers.
 
 Events flow into the Event Streams, are filtered, and ultimately read by the
 SignalProcessor which handles matching and dispatching to appropriate handlers.
@@ -190,7 +186,7 @@ SignalProcessor which handles matching and dispatching to appropriate handlers.
 
 Each Hub maintains a single Event Queue, which is essentially an Array
 with a few custom accessor methods. Events picked up by the Tap, or
-events which are triggered via TIBET's signaling calls such as fire()
+events which are triggered via TIBET's signaling calls such as `fire()`
 are all placed in the Event Queue.
 
 The Event Queue supports an iterator API which allows you to configure
@@ -244,11 +240,9 @@ components.
 - Event Interests. Metadata about available handlers in the system.
   Unlike other frameworks, TIBET interests are managed through
   reflection rather than direct subscription APIs.
-<br/><br/>
 - Event Policies. Strategy pattern functionality which lets different
   events use different lookup and dispatch models. Controller, DOM,
   Inheritance, and Exception policies are built-in examples.
-<br/><br/>
 - Application State. Handlers are active (hence invocable) only when
   they match the current application state or are stateless. TIBET's
   kernel includes signal-driven state machine support to enable this.
@@ -267,10 +261,11 @@ relies upon to help it do intelligent matching and handler invocation.
 <a id="interests" href="#"></a>
 ### Event Interests
 
-Historically TIBET Signal observation was explicit via observe() and ignore()
-methods available on every object. As of TIBET 5.0 explicit observation is
-unneccesary and considered harmful. Large-scale applications using explicit
-observation patterns have proven to inevitably become hard to maintain.
+Historically TIBET Signal observation was explicit via `observe()` and
+`ignore()` methods available on every object. As of TIBET 5.0 explicit
+observation is unneccesary and considered harmful. Large-scale
+applications using explicit observation patterns have proven to
+inevitably become hard to maintain.
 
 Observe is implicit and happens any time you define a method whose name
 matches TIBET's handler convention. For example, to respond to a Click event
@@ -304,16 +299,18 @@ As mentioned in [Event Interests](#interests), creation of an 'onMyCoolSignal'
 method implicitly observes MyCoolSignal events. Assuming such a handler exists
 our MyCoolSignal will find its way to the Event Dispatcher.
 
-The question is, which handlers should be invoked for a specific fire() call?
+The question is, which handlers should be invoked for a specific `fire()` call?
 The answer lies in how the particular signal's responder chain is computed.
 
 ##### Responder Chains
 
 A responder chain is a list of objects which are appropriate observers for a
-signal. To use a familiar example from the DOM, the responder chain for
-a mouse click is the containment hierarchy for the target element. So a
-button contained in a form, contained in a div, contained in the body
-would have a responder chain of button -> form -> div -> body -> document.
+signal.
+
+To use a familiar example from the DOM, the responder chain for a mouse
+click is the containment hierarchy for the target element. So a button
+contained in a form, contained in a div, contained in the body would
+have a responder chain of `button -> form -> div -> body -> document`.
 
 Responder-chain construction in TIBET is policy-driven, where policy is our
 concrete term for Strategy pattern use. Policies are chosen by looking at the

@@ -1,14 +1,18 @@
-Right from the start, beginning with our very first <a href="http://technicalpursuit.com/docs/TheOriginsOfTIBET.pdf"
-target="_blank">Enterprise-scale web project</a>, we realized eliminating
-HTTP overhead was central to creating high-performance, scalable, web
-applications.
+From our earliest days building <a
+href="http://technicalpursuit.com/docs/TheOriginsOfTIBET.pdf"
+target="_blank">Enterprise-scale web applications</a> we realized
+eliminating HTTP overhead was central to creating high-performance,
+scalable, web applications. Coupled with that was the realization that
+enterprises need to support multiple applications, applications which
+can often benefit from shared infrastructure.
 
-A key part of our solution was to design an architecture which loaded
-code once rather than with every page. That design decision led us to an
-approach that benefitted from having a standardized library of shared
-code. A web kernel of sorts.
+Reducing HTTP overhead led us to an architecture which loads code once
+rather than with every page. Supporting multiple applications
+efficiently led us to factor that code into a shared library of
+standardized APIs. A web kernel of sorts.
 
-TIBET applications all share a standard foundation -- the TIBET Kernel.
+Over the years that kernel concept has evolved to become the foundation
+of all TIBET applications -- the TIBET Kernel.
 
 ### Kernel Goals
 
@@ -147,7 +151,7 @@ Aspects of modernizr and other shim/polyfill libraries are found here.
 API extensions to the Big 8 JavaScript types, particularly Array,
 Number, and String. TIBET unabashedly augments native prototypes.
 Aspects of underscore.js, underscore.string.js, prototype.js, and
-similar low-level extension libraries are in this layer.
+similar low-level extension libraries are here.
 
 ##### Arglist
 The arglist determines content for TP.argv which is provided for both
@@ -175,7 +179,7 @@ and env are different. The env is read-only. The config is writable.
 ##### Logger
 Colorized, customizable log infrastructure. Logging made sexy based on
 config data settings. See Mocha's options for examples. Our goal here is
-logging that's readable and powerful enough that it actually helps with
+logging that's readable and powerful enough it actually helps with
 debugging :).
 
 ##### CoreEvents
@@ -186,8 +190,8 @@ portion of TIBET's signaling subsystem.
 
 ##### MoreIO
 IO routines to round out IO isolation layer. Additional IO primitives
-for CLI support. See ncurses etc. for potential server-side support of
-an interactive command line.
+for CLI support. See ncurses etc. for examples of server-side support 
+for an interactive command line UI.
   
 ##### Terminal IO
 Simple routines to normalize I/O specific to terminal or command line
@@ -197,7 +201,7 @@ on complexity this layer may load earlier in the sequence.
 ##### Loader
 Module/bundle import functionality. Uses TIBET manifest format but
 should be compatible with AMD spec. See YUI.Loader, require.js, LabJS,
-etc. provided that doesn't sacrifice functionality or performance wins.
+etc. but based on a fundamentally different approach based on manifests.
 
 ### Overlays And Patches
 
@@ -257,9 +261,10 @@ which is common to TIBET on both sides of the wire.
 
 TIBET's powerful OO foundation, including a true metaobject layer, full
 inheritance for types and instances, and extended reflection support.
-Our approach to OO is class-based as provided by languages such as
-Smalltalk and Self. Types inherit. Instances inherit. Mixins are
-supported. Guardians (aka delegates) are supported. This ain't extend().
+Our [approach to OO](TIBET-OO) is class-based as provided by languages
+such as Smalltalk and Self. Types inherit. Instances inherit. Mixins are
+supported. Guardians (aka delegates) are supported. And a few more
+twists :).
 
 ##### Signaling / Events
 
@@ -315,9 +320,9 @@ It's important to point out that the UI Kernel does NOT include widgets.
 
 In TIBET all widgets are tags. As a result, widgets in TIBET are found
 in the [TIBET Tag Library](The-TIBET-Tag-Library). If you're interested
-in learning more about widget and tag functionality in TIBET review the
-tag library documentation and the discussion of the [Tag
-Store&trade;](The-TIBET-Tag-Store).
+in learning more about widget and tag functionality review the tag
+library documentation and the discussion of the [Tag
+System](The-TIBET-Tag-System).
 
 ### TUK Components
 
@@ -345,14 +350,14 @@ LESS can be plugged in here. (LESS is supported by default).
 DOM support, specifically UI-hosted DOM operations. This differs from
 TIBET's lower-level XML support where the document object is not in a UI
 window, hence the DHTML moniker. We distinguish DOM from DHTML to the
-degree that DHTML is concerned with DOM manipulations which occur live
+degree that DHTML is concerned with DOM manipulations which occur 
 within a Window context.
 
 ##### Graphics API
 
 SVG and Canvas interfaces. Built on a foundation of d3.js and extended
 as needed to handle Canvas apis, gradients, shadows, and CSS3-driven
-visual effects.
+visual effects. (Future).
 
 ##### XSLT API
 
@@ -366,11 +371,12 @@ for Node.js. In the interim XSLT support resides in the UI kernel.
 
 # Kernel + Shell + Tags
 
-The kernel is the heart of the TIBET codebase, representing one third to
-one half of the code. What's in the rest? The [Shell](The-TIBET-Shell)
-and namespaces of tags and helpers, aka the [Tag Library](The-TIBET-Tag-Library).
+The full kernel is the heart of the TIBET codebase, representing one
+third to one half of the code. What's in the rest? The
+[Shell](The-TIBET-Shell) and namespaces of tags and helpers, aka the
+[Tag Library](The-TIBET-Tag-Library).
 
-This kernel+shell+tags approach is at the heart of how TIBET is structured.
+This kernel+shell+tags approach is a central organizing model for TIBET.
 Every application loads the kernel, then loads whatever unique subset of tags 
 and helper types is appropriate to the specific needs of that
 application. The shell serves as the execution engine for those tags,

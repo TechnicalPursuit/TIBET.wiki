@@ -1,28 +1,43 @@
-As you may have read in other TIBET documentation, our first web project was
-extremely ambitious. It was 1997 and the project involved porting roughly 100
-order-entry screens covering 11 separate product lines from Delphi to the web.
+These days having a JavaScript Console isn't particularly interesting
+in and of itself; most modern browsers have a way to get to a console
+for simple eval() processing.
 
-By the time we were done with that project we’d learned a lot about what to do,
-what not to do, and what tools were needed if you were going to work inside a
-browser for any length of time. One obvious requirement was a JavaScript
-evaluator.
+On the other hand, if you're trying to build web applications of
+significant size which rely heavily on JavaScript today's tools quickly
+run out of steam.
 
-If you’ve worked with Mozilla browsers you’re probably familiar with the
-Mozilla JavaScript Console. Until we developed the TDC this was about the only
-option we had for evaluating JavaScript.
+For our work on large enterprise web applications we continually found
+ourselves wishing we had something that would let us target different
+windows or frames with expressions; that would let us create aliases or
+snippets so we could reduce typing; that would let us have a history
+list; and much more.
 
-Unfortunately, IE had no corollary tool and the Mozilla JavaScript Console is
-severely limited. Other than running extremely simple JavaScript expressions
-it’s essentially bankrupt of features.
+In essence, we missed the features we were used to from years of
+development on NeXTs and other UNIX platforms. We wanted a web shell.
+The TIBET Console and the [TIBET Shell](The-TIBET-Shell) are the result
+of that desire.
 
-We continually found ourselves wishing we had something that would let
-us target different windows or frames with expressions; that would let
-us create aliases or snippets so we could reduce typing; that would let
-us have a history list; and much more. In essence, we missed the
-features we were used to from years of development on NeXTs and other
-UNIX platforms. We wanted a web shell.
+### TDC (TIBET Developer Console) Goals
 
-The TIBET Console and the [TIBET Shell](The-TIBET-Shell) are the result of that desire.
+With the TDC our goals were simple:
+
+- Evaluate web content (HTML, CSS, JS) and TSH tag syntax properly,
+- Render results in any target window or back to the console as desired,
+- Run seamlessly within the larger TIBET IDE or as a standalone tool.
+
+### TDC + Shell
+
+The majority of functionality you access via the TDC is actually provided
+by whichever underlying Shell you're connected to. It turns out there
+are actually three (3) shells you'll typically interact with:
+
+- TSH - The TIBET shell (aka web shell) focused on application authoring,
+- TDB - The Debug shell which provides access to JavaScript debugger APIs,
+- YAK&trade; - Our XMPP/Jabber shell which lets you chat interactively.
+
+To get the most out of this document you should be familiar with the
+[TIBET Shell](The-TIBET-Shell). The TDB and YAK are covered later.
+
 
 # TDC Overview
 
@@ -46,51 +61,202 @@ TODO: Figure 1-2 TIBET Developer Console (TDC)
 ```
 
 As mentioned in the Introduction the TDC and shells are actually separate
-components in an MVC design. The "view" and "controller" logic of the TDC are
+components in an MVC design. The view and controller logic of the TDC are
 designed to mirror the look and feel of a command line terminal, adjusted to
 make that terminal more productive for a TIBET developer.
 
-At the top is a menu bar containing several items from "File" to "Help"
-(actually there are two in this display; the TDC’s menu is just below the
-browser’s menu). Just below the TDC menu bar is a toolbar containing icons for
-controlling some of the console’s common flags via the mouse.
+### The Input Cell
 
-At the bottom of the console is a status bar which displays a variety of
-information including your evaluation context, the last command’s $RESULT
-object (more on this in a moment), the clock and eval() times of the last
-command, object creation counts for the last execution, $STATUS, etc.
+The TDC provides you with an input cell to enter command text. In most
+REPL environments the input cell is a single-line text field. In the TDC
+it’s actually a dynamic control capable of multi-line input.
+
+##### Entering Multi-line Commands
+
+The TDC’s input cell is flexible and will grow to fit your command input as you
+type. Just use the [Return] key as you would in a standard text editor and the
+TDC will adjust to fit. For example:
+
+```
+TODO: Figure 1-3 Multi-line Input
+```
+
+Within the input cell you can also use the [Tab] key to indent text so it’s
+easier for you to see what you’re working with. When you’re ready to evaluate
+the cell contents just press [Shift-Return]:
+
+```
+TODO: Figure 1-4 Multi-line Evaluation
+```
+
+Since the TDC is providing the controller logic in our MVC design let’s
+look at a few more of the command key sequences it supports.
+
+##### Key Sequences
+
+The TDC uses a number of keyboard sequences to support common operations. Most
+TDC keyboard mappings make use of the Shift key to avoid overlap with the Ctrl
+and/or Alt mappings found in the common browsers. This approach means the
+standard navigation keys such as Home, End, etc., will work within the input
+cell as you’d expect, as will the various arrow keys. It’s important to keep in
+mind that the console handles these key mappings, not the shells. The shells
+are unaware of the UI, responding only to requests to run scripts by creating
+responses and signaling their completion.
+
+```
+Shift-Return    Sends the current input cell text to the current shell for
+                processing. This can be altered if a command makes a
+                UserInputRequest, thereby gaining control over subsequent
+                input. See Shift-Esc for more info. 
+
+Shift-Delete    Clears the current input cell text. (Similar to Ctrl-U in UNIX
+                environments).
+
+Shift-Esc       Cancels the current command or request controlling input
+                handling. When a command wants input it can make a
+                UserInputRequest to gain control over subsequent Shift-Return
+                input. Until the command completes or Shift-Esc is executed all
+                input is passed to the command rather than the current
+                shell.
+
+Shift-Up        Shifts the current shell’s history list index down by one
+                (decrements it) and returns the history list entry at
+                that index. 
+
+Shift-Down      Shifts the current shell’s history list index up by one
+                (increments it) and returns the history list entry at
+                that index. 
+
+Shift-Right     Shifts the shell index down by one (decrements it) and
+                makes the shell at that index the current shell. 
+
+Shift-Left      Shifts the shell index up by one (increments it) and makes
+                the shell at that index the current shell.
+```
+
+<center>Table 1-1 (common key sequences)</center>
+
+We’ll cover the last two items listed here a little later; in the meantime
+let’s take a closer look at the sequences you’ll use consistently in the
+various shells. 
+
+##### Evaluating Command Input
+
+As you’ve seen, [Shift-Return] "Sends the current input cell text to the
+current shell for processing". That’s a fancy way of saying your input gets
+processed by the current shell (with a few caveats that don’t apply at this
+point). How that processing really occurs is covered in detail in the sections
+on the shells themselves.
+
+##### Clearing the Input Cell
+
+The [Shift-Delete] sequence lets you clear a long line of input with a simple
+command sequence, much like the Ctrl-U sequence in a UNIX command line
+environment. This can be very helpful when you’ve mistakenly opened the input
+cell on a function or other object you realize isn’t what you wanted to edit. A
+quick [Shift-Delete] will clear the input cell so you’re ready to go again.
+
+##### Cancelling an Input Request
+
+[Shift-Escape] is a little different, but useful when dealing with the shell’s
+interactive prompting. 
+
+When a shell needs input from the user (that’s you) it makes a
+UserInputRequest, literally signaling via TIBET’s event system that it
+needs data from the user to continue. The TDC, as a UserIOService,
+observes these requests and displays the request’s prompt string. You
+can think of this sequence as TIBET’s signaling equivalent of the
+JavaScript prompt or confirm functions.
+
+While processing a modal request of this form the console stops listening to
+your commands until you’ve responded via [Shift-Return]. Of course sometimes
+the response you want to give is Cancel. That’s where [Shift-Escape] comes
+in. [Shift-Escape] cancels the current input request, returning control to the
+shell so you can resume your tasks.
+
+##### Accessing Command History
+
+[Shift-Up] and [Shift-Down] mirror the Up/Down arrow key sequences most command
+environments support for moving through your command history. Since the input
+cell is multi-line and the arrow keys need to move you within the text itself
+we require the Shift key to trigger history traversal. Each entry is placed in
+the input cell so you can edit it as needed, then use [Shift-Return] to (re)run
+it.
+
+### Targets 
+
+As mentioned earlier the TDC lets you interact with multiple shells, what we
+call targets, from the same command line. This feature is supported by the
+TDC as part of the functionality of the controller since in essence what this
+lets you do is dynamically switch the underlying model.
+
+Shell targeting functionality is accessed via an @ prefix which is
+processed by the console, not the shell:
+
+```
+@[?|anIndex|shellID]
+
+anIndex Number    A numerical shell index
+shellID String    A shell ID such as ‘YAK’ or ‘TSH’
+```
+
+To display the current shell identifier use the zero argument form:
+
+```
+@
+```
+
+To display the available shells use the single argument form with a ?:
+
+```
+@?
+```
+
+To select a specific shell use the one argument form with an ID string:
+
+```
+@TSH
+```
+
+NOTE: Each new shell instance is registered with a unique ID. This ID not only
+allows you to access a shell from the console, it lets you target a shell
+when using the shell() function. For more on the shell() function see the next
+section.
+
+To select the first shell use the one argument form with an index:
+
+```
+@0
+```
 
 ### Objects In / Object Out
 
-One of the most valuable aspects of the TDC interface is the $RESULT display,
+When you interact with a shell via the TDC the results of your input are
+stored in a `$RESULT` variable.
+
+One of the most valuable aspects of the TDC interface is the `$RESULT` display,
 which helps you see what kind of object you’ve been returned in response to
-your command input.
+your input.
 
-Notice we said "object", not "string". While it’s certainly true that some of
-the objects returned from commands are strings it’s important to remember that
-such strings are String instances. That means they’re capable of being messaged
-and manipulated like any other object.
+Notice we said object, not string.
 
-TIBET’s shells are object shells, using objects as their input and output data
-types.
-
-When you evaluate 1+2 in the TDC the result isn’t the string "3", it’s the
+When you evaluate 1+2 in the TDC the result isn’t the string 3, it’s the
 Number instance 3. That Number can be messaged or manipulated using any method
 Number objects respond to. When constructing pipes or other command sequences
 in the shell it’s important to keep this in mind. 
 
-With that understanding it might be more clear how the $RESULT display is
-critical to using the TDC effectively – it tells you what kind of object you’re
-dealing with so you can message it effectively.
+The $RESULT display is critical to using the TDC effectively – it tells
+you what kind of object you’re dealing with so you can message it
+effectively.
 
 ### Hypertext Output
 
-A second important aspect of the TDC which might not be immediately apparent –
+Another important aspect of the TDC which might not be immediately apparent –
 particularly if you’re used to text-based consoles -- is that the TDC is a
 hypertext console, not a text console. This has powerful implications for what
 might be returned in response to your command input.
 
-When you evaluate 1+2 you see "3" and, although the previous discussion tells
+When you evaluate 1+2 you see 3 and, although the previous discussion tells
 you that’s a Number rather than a String, it doesn’t do much to show off
 hypertext as a result format.
 
@@ -99,34 +265,40 @@ lets you see the current flag settings, it lets you set them via HTML controls.
 That’s a big jump from having static text returned via a normal shell – it
 means TDC output is effectively application content.
 
-In essence, the TDC is a "hypertext object shell for the web" -- an AJAX
-application whose command results can be anything from a collection of objects
-to fully interactive "mini-applications"; all capable of altering state,
-accessing web services, or doing anything else you’d care to script from a
-browser.
-
-Sort of shifts the argument about command-line vs. GUI. Then again, with TIBET
-we’ve always thought it was silly to argue about "or" when you could have
-"and".
+In essence, the TDC is a hypertext object shell -- an AJAX application
+whose command results can be anything from a collection of objects to
+fully interactive mini-applications; all capable of altering state,
+accessing web services, or doing anything else you’d care to script from
+a browser.
 
 ### Menu Operation
 
 One final aspect of the TDC that may be a shift from what you expect is that
 the menus you see often simply invoke shell commands. In this regard the TDC is
 a working example of an application whose functionality is defined as much by
-"TIBET shell scripts" as by JavaScript or XML constructs.
+TSH scripts as by JavaScript or XML constructs.
 
 As a nice side effect of this design, when you use the TDC’s menus you’ll see
 each shell command echo in the console, teaching you what shell commands you’d
 use to support various operations.
 
+##### The shell() Function
+
+Shell functionality can be accessed via signaling a TPShellRequest or
+via the executeShellScript command. Both approaches allow you to pass
+"scripts" directly to a shell for processing without requiring that the
+TDC serve as the user interface. This functionality is also found in the
+shell() command available from instrumented windows, meaning
+applications can call TIBET shell scripts. The TDC actually does this.
+All of the TDC’s menu items invoke shell scripts to perform their tasks.
+
 ### Logging In
 
-When the TDC starts it has to connect to a shell to have a valid "model" to
+When the TDC starts it has to connect to a shell to have a valid model to
 work with. By default the TDC starts up with a TSH instance which handles the
 majority of your requests. Before handling your requests however, the shell
 makes a request of its own so it can determine what profile information to make
-use of. The TDC responds to this "user input request" by showing a username
+use of. The TDC responds to this user input request by showing a username
 prompt followed by a dynamic password prompt which reflects the username you
 enter:
 
@@ -154,185 +326,38 @@ tsh» :login [Shift-Return]
 
 NOTE: Commands in this document use a ":" (colon) prefix. A colon prefix tells
 the shell to use the default command namespace. For example, the :login command
-here is really the tsh:login command, but we can leave off the leading "tsh"
+here is really the tsh:login command, but we can leave off the leading tsh
 when running in that shell. For more on this subject see the discussion on the
 colon prefix in a later section.
 
-# The Input Cell
+### Working with Profiles
 
-The TDC provides you with an "input cell" to enter command text. So far we’ve
-treated the input cell as a single-line text field. It’s actually a dynamic
-control capable of multi-line input.
+Each of the TIBET shells make use of an optional login process which, at
+the very least, helps them determine which user profile you want to
+load.
 
-### Entering Multi-line Commands
+As with all other TIBET configuration files, user profile data is stored
+in an XML format making it easier to process. The file name follows a
+pattern of .SHELL\_username\_login.xml where SHELL is the shell name (TSH,
+TDB, YAK) and username is replaced with your username. For a TSH login
+using the username demo this means the shell looks for the file
+.TSH\_demo\_login.xml in the TIBET-INF directory of the TDC application to
+locate your profile data.
 
-The TDC’s input cell is flexible and will grow to fit your command input as you
-type. Just use the [Return] key as you would in a standard text editor and the
-TDC will adjust to fit. For example:
+You can use the :save command to save some or all of your profile data
+at any time but normally this data is saved when you :logout of the
+shell (subject to certain variable settings). To avoid saving profile
+data you can use the :quit command to exit the shell rather than :logout.
 
-```
-TODO: Figure 1-3 Multi-line Input
-```
-
-Within the input cell you can also use the [Tab] key to indent text so it’s
-easier for you to see what you’re working with. When you’re ready to evaluate
-the cell contents just press [Shift-Return]:
-
-```
-TODO: Figure 1-4 Multi-line Evaluation
-```
-
-We’ve already mentioned using [Shift-Return] as a way of causing command
-evaluation to occur. Since the TDC is providing the controller logic in our MVC
-design let’s look at a few more of the command key sequences it supports.
-
-### Key Sequences
-
-The TDC uses a number of keyboard sequences to support common operations. Most
-TDC keyboard mappings make use of the Shift key to avoid overlap with the Ctrl
-and/or Alt mappings found in the common browsers. This approach means the
-standard navigation keys such as Home, End, etc., will work within the input
-cell as you’d expect, as will the various arrow keys. It’s important to keep in
-mind that the console handles these key mappings, not the shells. The shells
-are unaware of the UI, responding only to requests to run scripts by creating
-responses and signaling their completion.
-
-```
-Shift-Return    Sends the current input cell text to the current responder for
-                processing. This can be altered if a command makes a
-                UserInputRequest, thereby gaining control over subsequent
-                input. See Shift-Esc for more info. 
-
-Shift-Delete    Clears the current input cell text. (Similar to Ctrl-U in UNIX
-                environments).
-
-Shift-Esc       Cancels the current command or request controlling input
-                handling. When a command wants input it can make a
-                UserInputRequest to gain control over subsequent Shift-Return
-                input. Until the command completes or Shift-Esc is executed all
-                input is passed to the command rather than the current responder.
-
-Shift-Up        Shifts the current responder’s history list index down by one
-                (decrements it) and returns the history list entry at that index. 
-
-Shift-Down      Shifts the current responder’s history list index up by one
-                (increments it) and returns the history list entry at that index. 
-
-Shift-Right     Shifts the responder index down by one (decrements it) and
-                makes the responder at that index the current responder. 
-
-Shift-Left      Shifts the responder index up by one (increments it) and makes
-                the responder at that index the current responder.
-```
-
-<center>Table 1-1 (common key sequences)</center>
-
-We’ll cover the last two items listed here a little later; in the meantime
-let’s take a closer look at the sequences you’ll use consistently in the
-various shells. 
-
-### Evaluating Command Input
-
-As you’ve seen, [Shift-Return] "Sends the current input cell text to the
-current responder for processing". That’s a fancy way of saying your input gets
-processed by the current shell (with a few caveats that don’t apply at this
-point). How that processing really occurs is covered in detail in the sections
-on the shells themselves but for the moment you can think of it as a JavaScript
-eval().
-
-### Clearing the Input Cell
-
-The [Shift-Delete] sequence lets you clear a long line of input with a simple
-command sequence, much like the Ctrl-U sequence in a UNIX command line
-environment. This can be very helpful when you’ve mistakenly opened the input
-cell on a function or other object you realize isn’t what you wanted to edit. A
-quick [Shift-Delete] will clear the input cell so you’re ready to go again.
-
-### Cancelling an Input Request
-
-[Shift-Escape] is a little different, but useful when dealing with the shell’s
-interactive prompting. 
-
-When a shell needs input from the user (that’s you) it makes a
-UserInputRequest, literally signaling via TIBET’s event system that it needs
-data from the user to continue. The TDC, as a UserIOService, observes these
-requests and displays the request’s prompt string. You can think of this
-sequence as TIBET’s signaling equivalent of the JavaScript "prompt" or
-"confirm" functions.
-
-While processing a modal request of this form the console "stops listening" to
-your commands until you’ve responded via [Shift-Return]. Of course sometimes
-the response you want to give is "Cancel". That’s where [Shift-Escape] comes
-in. [Shift-Escape] cancels the current input request, returning control to the
-shell so you can resume your tasks.
-
-### Accessing Command History
-
-[Shift-Up] and [Shift-Down] mirror the Up/Down arrow key sequences most command
-environments support for moving through your command history. Since the input
-cell is multi-line and the arrow keys need to move you within the text itself
-we require the Shift key to trigger history traversal. Each entry is placed in
-the input cell so you can edit it as needed, then use [Shift-Return] to (re)run
-it.
-
-We’ll talk about history in a lot more detail in a later section.
-
-### Responders
-
-As mentioned earlier the TDC lets you interact with multiple shells, what we
-call "responders", from the same command line. This feature is supported by the
-TDC as part of the functionality of the controller since in essence what this
-lets you do is dynamically switch the underlying model.
-
-Responder functionality is accessed via an @ prefix which is processed by the
-console, not the shell:
-
-```
-@[?|anIndex|shellID]
-
-anIndex Number    A numerical responder index
-shellID String    A shell ID such as ‘YAK’ or ‘TSH’
-```
-
-To display the current responder identifier use the zero argument form:
-
-```
-@
-```
-
-To display the available responders use the single argument form with a ?:
-
-```
-@?
-```
-
-To select a specific responder use the one argument form with an ID string:
-
-```
-@TSH
-```
-
-NOTE: Each new shell instance is registered with a unique ID. This ID not only
-allows you to access a responder from the console, it lets you target a shell
-when using the shell() function. For more on the shell() function see the next
-section.
-
-To select the first responder use the one argument form with an index:
-
-```
-@0
-```
-
-At this point we’ve covered the major elements of the TDC UI including the
-input cell, status bar, and menu mechanism. We’ve also looked at the
-controller-supported event handling such as keyboard hooks and how the TDC lets
-you switch shells as you need to access different functionality.
+The important thing to keep in mind is that none of the login/logout
+processing in the TSH has any security implications – it is used solely
+to help you manage user profile data.
 
 # Shell Overview
 
 The previous section introduced you to the TDC console, the component providing
 the View and Controller logic that defines much of the TDC’s user interface. In
-this section we’re going to spend some time introducing you to the "Models",
+this section we’re going to spend some time introducing you to the models,
 the shells which respond to your input and provide the TDC with its content. In
 particular we’ll introduce you to the TPShell, TSH, TDB, and YAK™ shells.
 
@@ -345,8 +370,8 @@ As we alluded to earlier, to support command-style interaction TIBET provides a
 TPShell supertype along with specific subtypes for processing different forms
 of command input. The TIBET Shell (TSH) and TIBET Debugging Shell (TDB) handle
 interactive web development tasks and are modeled on the TCSH from UNIX. The
-YAK™ shell, on the other hand, isn’t a command shell per se; it’s a "chat
-shell" supporting interactive chat (IM) based on the XMPP (Jabber) protocol.
+YAK™ shell, on the other hand, isn’t a command shell per se; it’s a chat
+shell supporting interactive chat (IM) based on the XMPP (Jabber) protocol.
 You can create custom shells simply by creating new subtypes of the TPShell
 type supplied with TIBET.
 
@@ -366,7 +391,7 @@ alias     returns or updates shell command aliases
 bugs      accesses the current bug tracking system 
 cd        alters the shell's path list and updates the current path index 
 clear     clears the display, a shell list (history etc.), or a TIBET log 
-context   returns or updates the current command evaluation or "target" context 
+context   returns or updates the current command evaluation or target context 
 demos     returns a list of available demos 
 docs      returns a list available documentation
 help      returns a list of available help topics, or help on a single topic 
@@ -403,9 +428,9 @@ operation feel more like Windows.
 
 ##### Contexts
 
-The :context command lets you define the "target" for any text you enter. Since
+The :context command lets you define the target for any text you enter. Since
 the TSH and TDB are dealing with an environment in which different windows or
-frames can have different JavaScript functionality, "where" a command executes
+frames can have different JavaScript functionality, where a command executes
 can alter the results you get. For JS shells the default context is the TIBET
 code frame, top.tibet. In the YAK™ shell the context is the target JID.
 
@@ -436,7 +461,7 @@ serialization.
 
 A :snippet is a special form of history entry. Since command history is
 constantly changing it’s not truly persistent. The :snippet command lets you
-define command chunks, in a sense "mini-scripts" in a list that’s easily
+define command chunks, in a sense mini-scripts in a list that’s easily
 accessible from the console. Using snippets is a great way to speed up
 development. For example, when iterating on a particular element of your
 application you can create a set of snippets, then remove them when you
@@ -454,13 +479,13 @@ commands and processing options which are specific to developing JavaScript or
 TIBET applications. Everything from loading source code to processing XSLT
 transforms is handled by the TSH command set.
 
-The TSH draws a lot of inspiration from the TCSH (the "T C-Shell") from UNIX,
+The TSH draws a lot of inspiration from the TCSH (the T C-Shell) from UNIX,
 meaning many of the commands, variables, and processing operations will be
 familiar to you if you’ve ever worked with the TCSH or CSH shells. For those of
 you who aren’t familiar with those environments we hope you’ll appreciate some
 of the power of the features they inspired in the TSH.
 
-For example, when you want a command to "fork" so it runs via setTimeout or
+For example, when you want a command to fork so it runs via setTimeout or
 setInterval you add a trailing & or && to the command line. You can then use
 the :jobs command to list jobs and :kill to stop a job from running. Unlike
 many other toolkits, or JavaScript itself, TIBET tracks asynchronous operations
@@ -599,9 +624,10 @@ quick command in the TSH or TDB shell.
 ##### Summary
 
 Each of the concrete shell types (TSH, TDB, and YAK) is covered in detail in a
-later section so we’ve just tried to summarize them here to give you an overall
-picture of what’s available. To complete that process we need to look at
-features they all inherit from the TPShell. We’ll start with shell variables.
+other documentation so we’ve just tried to summarize them here to give
+you an overall picture of what’s available. To complete that process we
+need to look at features they all inherit from the TPShell. We’ll start
+with shell variables.
 
 ### Shell Variables
 
@@ -796,35 +822,35 @@ Prefix processing happens early in the command handling sequence so
 understanding how to leverage prefixes is an important element of getting the
 most out of the TDC. 
 
-##### @ (commat) -- Responder content
+##### @ (commat) -- Shell target
 
 The TDC allows you to manage multiple shells via what is known as the
-"responder list". This list is an ordered list of shells which have been
+target list. This list is an ordered list of shells which have been
 created within the context of the current console. In other words, you can
 create a TSH shell, a YAK shell, and other shell instances within the console
-and then switch between them via responder commands prefixed with an @ symbol.
+and then switch between them via target commands prefixed with an @ symbol.
 (Future versions may also support tabbed access to multiple shells). 
 
 The @ symbol is actually handled by the console controller rather than any
 particular shell. The controller captures this prefix so it is never seen by an
 underlying shell. Rather, the controller uses the information provided to set
-the current responder to a particular shell instance.
+the current shell to a particular shell instance.
 
 The @ prefix works much like a history prefix in that it can refer to a
-specific responder, a specific index, or a relative index into the responder
-list. @TSH will set the current responder to the shell whose ID is 'TSH', @0
-will set the responder to the one at index 0 in the responder list, and @+1
-will increment the responder index by 1. The Shift-Right and Shift-Left keys
-also shift responder indexes.
+specific shell, a specific index, or a relative index into the shell
+target list. @TSH will set the current shell to the shell whose ID
+is 'TSH', @0 will set the shell to the one at index 0 in the shell
+target list, and @+1 will increment the shell index by 1. The
+Shift-Right and Shift-Left keys also shift shell target indexes.
 
-You can view the responder list by using @? (commat-quest). 
+You can view the shell target list by using @? (commat-quest). 
 
 ##### \* (ast) -- Non-rewritable content
 
 The TSH and other shells perform what we call 'command rewriting' where
 aliases, history events, command substitutions, etc. are expanded into the
 command text before it is passed along for evaluation. In certain circumstances
-this is "a bad thing", like when you're editing method text which contains
+this is a bad thing, like when you're editing method text which contains
 characters the shell would otherwise alter during command rewriting.
 
 To tell the shell that it should not perform any command rewriting you can use
@@ -854,7 +880,7 @@ A leading colon is syntactic sugar for specifying a namespace-qualified command
 (Action).
 
 Actions are essentially a way of replacing JavaScript expressions with XML
-"macros". XForms is a W3C standard that uses this approach extensively as a way
+macros. XForms is a W3C standard that uses this approach extensively as a way
 of reducing the need for scripting. For example, in XForms you’d use
 <xforms:setfocus control="inputField" /> to replace the equivalent JavaScript
 call to document.getObjectById(‘inputField’).focus().
@@ -911,7 +937,7 @@ you can easily view and manage polling.
 Any time the shell rewrites a command the default behavior is to replace
 the input cell content with the rewritten content without executing it.
 This allows you to review the altered command text before execution. You
-can override this behavior by entering a trailing "!" after the command
+can override this behavior by entering a trailing ! after the command
 text. For example, #23 will cause the input cell to display event 23's
 text for editing and evaluation. #23! will run history event 23
 immediately.
@@ -927,154 +953,18 @@ before actual execution. You can place a % (percent) sign at the end of
 the command text to force this behavior. See the file menu options for
 examples.
 
-### Command Rewriting
-
-Like the TCSH on which it was modeled, the TSH includes features such as
-alias, history, variable, and command substitution. The TSH also adds
-markup and URI rewriting which assist with certain browser-specific
-operations. All of these features rely on command rewriting --
-processing which occurs before your input is evaluated by the JavaScript
-interpreter.
-
-##### Order of operations
-
-Rewriting in the TSH occurs in the following order:
-
-```
-prefix processing
-suffix processing
-history ^ processing
-history # processing
-alias substitution
-variable substitution
-command substitution
-markup rewriting
-URI rewriting 
-```
-
-##### Prefix processing
-
-Prefix processing takes care of any leading @, :, \* or other prefix
-aliases and updates the command request as needed. If the \* prefix is
-found no other processing takes place and the command input is passed
-along for evaluation. 
-
-See :help prefixes for more information. 
-
-##### Suffix processing
-
-Suffix processing removes the suffix text from the command and updates
-flags on the command request which control execution. This includes the
-fork (&) and execute (!) flags which control how soon a command is
-evaluated – if at all.
-
-See :help suffixes for more information. 
-
-##### History ^ processing
-
-Like UNIX shells, the syntax ^foo^bar will cause the prior command
-line's references to foo to be replaced with bar. In TIBET this syntax
-can be expanded using the regular expression flags 'g' or 'i' as in
-^foo^bar^gi to make the replacement global and case-insensitive. This is
-essentially a form of history processing since it operates on the last
-command input text.
-
-See :help history for more information.
-
-##### History \# processing
-
-History events using a # prefix are processed next. These may occur at
-any location on the command line and follow the standard rules for UNIX
-history events. History events follow the form #N:W where N is a history
-event index and W is a word index (where word indexing starts with 0). 
-
-When enclosed in single quotes no substitution is performed. When
-enclosed in double quotes substitution proceeds as normal. When the #
-isn’t followed by a number, +, or – it is ignored.
-
-See :help history for more information.
-
-##### Alias substititution
-
-The shells support simple command aliasing where the first word of any
-input is checked for an alias definition. Alias definitions can be made
-recursively so exercise care in their definition. The final result of
-alias translation is substituted for the alias within the command line.
-
-See :help alias for more information. 
-
-##### Variable substitution
-
-The various shells support variable definition much like the UNIX
-shells. You can use the set command to set a variable, or display
-variable values. You can replace content in a command line with the
-value of a variable using the syntax ${VARNAME} where VARNAME is the
-case-sensitive name of the variable you want to use. Note that unlike
-UNIX shells you cannot use the $VARNAME syntax since $ is a valid
-character for JavaScript identifiers, you must include the "{" and "}".
-
-When enclosed in single quotes no substitution is performed. When
-enclosed in double quotes substitution proceeds as normal. 
-
-##### Command substitution
-
-Command substitution is a powerful feature that lets you inject the
-results of one command into the text of another. TIBET's syntax for this
-operation matches that of UNIX shells, using the 'backtick' or accent
-grave character `. This syntax is also used by TIBET's ACP processing
-with respect to attribute values as in <mytag
-color="`this.get('defaultColor')`" />. 
-
-Don't forget to include external "s when you need to replace a portion
-of a string in context. For example, if you want to set a window
-location to a file using a relative path you might enter:
-
-```
-window.location= "`uri('~/TIBET-INF/help/TPShell/substitutions.html').getLocation()`"; 
-```
-
-Note that the preceding command would not work properly without the
-enclosing double quotes. As another example, here's how you would use
-the shell's ability to expand paths to create a new TPURI for the
-alias.html help file:
-
-```
-myuri=uri("`this.expandPath('~/TIBET-INF/help/TPShell/alias.html')`")!
-```
-
-When enclosed in single quotes no substitution is performed. When
-enclosed in double quotes substitution proceeds as normal. 
-
-##### Markup rewriting
-
-The shell recognizes content which starts with < and ends with > as
-markup. Markup strings are processed using TIBET’s tag processing
-machinery so you can test tag sets via the console. See the
-processContent() method on TPURI for more information on content
-processing in TIBET.
-
-##### URI rewriting
-
-Whenever you enter something TIBET recognizes as a URI into the system
-TIBET will attempt to resolve that URI in a way that’s consistent with
-how the browser might resolve it. That’s fine for many situations, but
-it doesn’t do much to reduce typing of complex URI strings. To help with
-this problem the shells support an xml:base command which defines the
-current base URI to use when resolving relative paths. By default this
-is set to ensure browser-compatible behavior.
-
 ### Pipes
 
 One particularly powerful feature of the TSH hasn’t been covered yet --
-its ability to process "pipes" and "redirects" much like a UNIX shell. 
+its ability to process pipes and redirects much like a UNIX shell. 
 
-A UNIX pipe is made up of a series of commands that are "chained" such
+A UNIX pipe is made up of a series of commands that are chained such
 that each command in the pipe uses the output from the prior command as
-its input. A "redirect" lets you specify a source or sink for the pipe,
+its input. A redirect lets you specify a source or sink for the pipe,
 typically in the form of a file of input data or a file used to capture
 the output.
 
-By combining individual commands that "do one thing well" a pipe lets
+By combining individual commands that do one thing well a pipe lets
 you create the shell equivalent of using well-factored object methods –
 creating powerful functionality through reuse.
 
@@ -1100,7 +990,7 @@ those forms support window references. TIBET URIs are discussed in
 detail in the TIBET Developer Kit (TDK) Guide. 
 
 TIBET pipes make use of a special variable, $\_, to maintain continuity
-between commands. To be "well behaved" a pipe segment must read $\_ as
+between commands. To be well behaved a pipe segment must read $\_ as
 its input object and write $\_ as its output object. The various shells
 also automatically use $\_ as a synonym for $RESULT, ensuring commands
 have a default data source to read from when no other input is provided.
@@ -1146,49 +1036,283 @@ What you’ll find if you work with the TDC for any period of time is that
 you’ll cycle through small sets of commands repeatedly. By bringing up
 the history display you can quickly re-run a sequence of commands simply
 by clicking their associated links. If you have a command you use all
-the time you can click the "S"nippet link to make it a snippet,
+the time you can click the [S]nippet link to make it a snippet,
 protecting it against aging off your history list.
 
+# TSH Commands Revisited
+
+The previous sections introduced the common commands, variables, and
+input processing steps used by the TDC and TPShell. In this section
+we’ll take things a bit further and dig deeply into the TIBET Shell
+(TSH), the primary shell you’ll use in your day-to-day work with TIBET.
+
+As part of our walkthrough of the TSH we’ll also be covering the
+commands it inherits from TPShell in detail, giving you a complete
+picture of the functionality available via the TSH.
+
+We start off with a look at the concepts and commands that help you set
+up your work environment so you can be your most productive.
 
 
+##### :login
+  logs in as a specific user
+##### :logout
+  logs out of the current shell, saving profile data and changes
+##### :quit
+  logs out of the current shell without saving any profile data or changes 
+##### :save
+  saves profile data (or objects)
+##### :set
+  profile-specific shell variables
 
+### Controlling Your Environment
+
+##### :set  
+  sets or shows the value for a shell variable 
+##### :flags  
+  displays a table of TIBET control flags 
+##### :printenv 
+  prints the shell environment data 
+
+### Managing the Display
+
+##### :clear  
+  clears the display 
+##### :resize 
+  resizes the console for proper fit to the enclosing window
+
+### Getting Help
+
+##### :help 
+  displays a list of available help topics, or help on a single topic 
+##### :docs 
+  displays a list available TIBET documentation
+##### :demos  
+  displays a list of available demos 
+##### :bugs
+  opens a window on the TPI bug tracking system 
+
+### Reducing Typing
+
+##### :alias  
+  displays or manipulates shell command aliases 
+##### :history  
+  displays the history list, or a specific history entry 
+##### :snippet  
+  manipulates or displays the snippet list 
+##### :halo
+  configures the TIBET Halo on a target document 
+##### :clear  
+  clears a shell list
+
+###  Working with Code
+
+##### :globals  
+  displays available global variables, functions, or types 
+##### :implementers
+    returns a list of objects which implement a particular method
+##### :source 
+  imports the file of source code which loaded a type or method 
+##### :import 
+  imports a file, type, or a TIBET source module target 
+##### :lint 
+  runs a quality control check for common JavaScript coding errors 
+##### :test 
+  displays or executes available TIBET unit tests 
+
+### Working with "Content"
+
+##### :load 
+  loads a URI, reading in either XML or text content 
+##### :save 
+  saves an object to a target path 
+##### :sync 
+  synchronizes a target file relative to a source file 
+
+### Compiling Pages
+
+##### :compile  
+  TODO
+
+### Expiring Content Caches
+
+##### :expire 
+  TODO
+
+### Cleaning Up HTML
+
+##### :tidy
+  runs the W3C's tidy service against a URI 
+
+### Validating Content
+
+##### :validate 
+  runs the W3C's validation service against a URI 
+
+### XPath Visualization
+
+##### :xpath
+  displays visual results of running an XPath on a file or node 
+
+### XSLT Processing
+
+##### :xslt 
+  transforms a file or node using an XSLT file or node 
+
+### Working with Objects
+
+##### :edit 
+  displays an object editor for a specific object 
+##### :inspect  
+  displays an object inspector for a specific object 
+##### :reflect  
+  displays dynamically generated documentation on an object 
+##### :save 
+  saves an object to a target path 
+
+### Working with Paths
+
+##### :base
+  TODO
+##### :cd 
+  alters the shell's path list and updates the current path index 
+##### :ls 
+  lists the contents of the current path or a specified path 
+##### :paths  
+  displays the current path list 
+##### :popd 
+  pops a path off the path list 
+##### :pushd  
+  pushes a new path on the current path list 
+
+### Working with Windows
+
+##### :context  
+  sets or displays the current evaluation context (TPShell)
+##### :instrument 
+  instruments a window with basic TIBET interaction hooks
+##### :halo 
+  configures the TIBET Halo on a target document 
+##### :highlight
+  TODO!!! highlights based on a CSS selector query
+
+### Leveraging the Logs
+
+##### :clear  
+  clears a TIBET log 
+##### :log  
+  displays one of the various TIBET activity logs 
+##### :flags
+  log-specific flags
+##### :line 
+  displays a line, or range of lines from a file 
+
+### Managing Change Sets
+
+##### :change 
+  creates a new entry in the current change set 
+##### :logout / :quit revisited
+
+### Building A Deployment Package
+
+##### :package
+  TODO
+
+### Managing Background Tasks
+
+##### & and &&
+  forking and polling
+##### :jobs 
+  displays a table of active timeouts and alarms 
+##### :kill 
+  kills a specific job in the job list (an alarm or timeout)
+
+### Running OS Commands
+
+##### :execute  
+  TODO
+
+### Viewing Reference Materials
+
+##### :keys
+  TODO
+##### :colors 
+  displays a table of the web-safe color chart with hex keys
+##### :entities 
+  displays a table of the XHTML entities and their characters 
+##### :specs
+  TODO!!! W3C Specifications
+
+### Viewing TIBET Metadata
+
+##### :counts 
+  displays a table of object creation counts for TIBET
+##### :interests  
+  displays all registered XML Event interests (observations) 
+##### :reflect  
+  displays dynamically generated documentation on an object 
+
+### Reflection
+
+Perhaps the most powerful, yet often under-utilized, feature of the TSH
+is the :reflect command. 
+
+Using the :reflect command you can explore TIBET, or get information
+about the interfaces available on the current object you’re holding. For
+example, when you get an object back from a command you can use :reflect
+to see what methods you can use to interact with it. This is a great way
+to learn about TIBET’s capabilities as you interact with the objects in
+your applications.
+
+The reflection capabilities of TIBET are leveraged extensively by
+\:reflect to produce documentation whose endpoints provide direct access
+to the running code. By browsing to a desired method or attribute you
+can edit it directly within the TSH, saving your changes as needed.
+
+TIBET's documentation is generated directly from the source in a manner
+similar to that of javadoc, but we feel TIBET's functionality is far
+more powerful in that a) it is automatically updated as you edit the
+code and that b) it can interact directly with the source -- running TSH
+commands directly from links in the documentation itself.
+
+### Dynamic Loading
+
+In addition to :reflect you’ll probably find yourself using the :source
+command quite often in your daily TIBET development work.
+
+The :source command allows you to refer to a Type or Function and have
+that object’s source code file re-imported. Since it’s often more
+efficient to edit large source files outside of the browser this feature
+lets you quickly re-import code, updating your runtime system without
+having to reload the entire application or reenter data. Only the TIBET
+code frame is affected, your UI remains intact.
+
+There’s a lot more to the TSH as you’ll see, but you’ll find that
+\:reflect and :source are two of your most powerful allies in getting
+work done quickly and efficiently.
 
 
 # TDC Walkthrough
 
-Before we dive into the shells more deeply we’re going to work through a
-series of examples that focus on basic aspects of the development
-process and how you accomplish them in the TDC. One thing you should be
-aware of is that the TDC isn’t TIBET-specific; you can use it with any
-project.
-
-We built the TDK to support a specific type of web-based application
-(Client/SOA) and that profile doesn’t match all web-based projects. At
-the same time, the typical web development cycle and its requirement for
-inspecting and manipulating your HTML, CSS, and JavaScript to create
-applications doesn’t change just because you’re not using the TDK. What
-we’ve found is that the TDC can help you with the web development
-process regardless of which underlying platform you’re using.
-
 There are two general approaches to using the TDC with your apps:
-"external" and "embedded". 
+external and embedded. 
 
-In "external" mode you’ll start the console by launching it as an
+In external mode you’ll start the console by launching it as an
 independent TIBET application. You then open one or more windows to load
 your target application code or web site. The external console approach
 allows you to keep the console’s code independent from your application
 and also allows you to use the console with web content that you don’t
 control or that isn’t TIBET-based.
 
-In "embedded" mode you include the TDC’s configuration data in your
-application’s tibet.xml file (see the TIBET Boot System Guide for more
+In embedded mode you include the TDC’s configuration data in your
+application’s tibet.xml file (see the [TIBET Loader](The-TIBET-Loader) for more
 info). In the embedded model the console isn’t displayed until you
 activate it, typically in response to pressing a command key mapped to
 the tibet.tshkey boot property (Escape by default). This can be a useful
 way to work when building applications where you may want to optionally
 open the console for debugging.
 
-In this walkthrough we’ll be using "external" mode, running the console
+In this walkthrough we’ll be using external mode, running the console
 independently of any specific TIBET application. You can start the TDC
 in this fashion directly from the TIBET Introduction page.
 
@@ -1208,23 +1332,22 @@ In the examples which follow we’ll be using some snippets of TIBET
 syntax particular to aiding the development process. Don’t worry if
 these don’t seem familiar to you, the focus here is on getting used to
 using the command line as a way of gaining control over your
-application, not on learning TIBET syntax -- that’s a subject for
-another document ;).
+application.
 
 ### Step 1 – Create a Window
 
 Our first step in working with an external console is to create a new
-window we can use to work on our "application". We do that by creating
+window we can use to work on our application. We do that by creating
 an instance of TIBET’s TPWindow type:
 
 ```
 tsh» win=TPWindow.create(); [Shift-Return]
 ```
 
-This will return a TPWindow instance, placing it in the variable "win"
+This will return a TPWindow instance, placing it in the variable `win`
 for later reference. It will also automatically name our window with a
 unique identifier  for easy identification (window\_1 for the first
-window, window\_2 for the second, and so on). We now have a "canvas" to
+window, window\_2 for the second, and so on). We now have a canvas to
 work with.
 
 ### Step 2 – Load a Page
@@ -1241,7 +1364,7 @@ Notice that we’re using a URI format prefixed with ~/TIBET-INF here.
 This format is one of the nicer features of TIBET, allowing you to refer
 to files regardless of whether you launched from the file system or the
 web. Notice that we didn’t say file:// or http:// here. The leading ~
-without any additional text refers to the current application’s "home",
+without any additional text refers to the current application’s home,
 in this case the TDC’s home.
 
 NOTE: TIBET URIs are discussed in detail in the TIBET Developer Kit
@@ -1279,7 +1402,7 @@ standard JavaScript syntax or the TIBET equivalent:
 tsh» textfield=win.getDocument().getElementById('textfield'); [Shift-Return]
 ```
 
-OR to work from native JavaScript first get the "native window" and then
+OR to work from native JavaScript first get the native window and then
 use standard JS:
 
 ```
@@ -1287,7 +1410,7 @@ tsh» nativeWin = win.getNativeWindow(); [Shift-Return]
 tsh» textfield = nativeWin.document.getElementById(‘textfield’); [Shift-Return]
 ```
 
-Presuming you used the first syntax, working via the TIBET "wrapper"
+Presuming you used the first syntax, working via the TIBET wrapper
 objects, your console should now contain output reflecting both your
 command input and the text field element you’ve acquired:
 
@@ -1347,7 +1470,7 @@ sheet for an element.
 
 The display from the :inspect command may vary depending on the output
 formatter you use in your command line. In the display below it consists
-of a table containing keys and collapsible "cells" which allow you to
+of a table containing keys and collapsible cells which allow you to
 view the values for the element’s properties. In the following Figure
 we’ve returned to our textfield element and used :inspect to view its
 attributes:
@@ -1415,14 +1538,14 @@ properties in your target browser to get things just right.
 
 The nice thing about the TDC is that it’s running along with your
 application’s pages so you get true WYSIWYG behavior. You’re not working
-by "remote control" in an external editing environment and then
+by remote control in an external editing environment and then
 reloading the page to see if you got the changes right, you’re
 "Developing where you Deploy" as we like to say, and the difference is
 pretty dramatic as you can see.
 
 ### Lather, Rinse, Repeat
 
-Let’s say you wanted the field background to be "green" instead, or
+Let’s say you wanted the field background to be green instead, or
 you’d like to at least see how it’d look before deciding. You have
 several options for redoing your manipulation with minimal typing.
 
@@ -1456,7 +1579,7 @@ As you may have read in some of our other documents, we started out as
 NeXT developers, did a short stint with Smalltalk, then started working
 with the web and JavaScript. As a result, our vision for TIBET has been
 influenced heavily by the NeXT/Apple InterfaceBuilder tool and the
-"morphic" interface from Smalltalk/Self/Squeak.
+morphic interface from Smalltalk/Self/Squeak.
 
 If you’re familiar with any of those tools you may have an inkling of
 what we’re about to discuss, and if not we hope you’ll be pleased with
@@ -1467,7 +1590,7 @@ functions.
 First, you have to imagine that your browser _is_ an IDE. What would
 that be like? Well, you’d be able to just bring up pages, manipulate
 them until they were correct, and save the results. As you just saw, the
-TDC already lets you do that but in a fairly "manual" way -- by entering
+TDC already lets you do that but in a fairly manual way -- by entering
 commands. 
 
 If you’re like us you’d say "Cool, but I don’t want to type that much,
@@ -1556,7 +1679,7 @@ context menu for that document.
 
 The halo is more than just a way to focus on an element. What we want to
 do most of the time is manipulate the element graphically – we want a
-"GUI Builder" – and the halo is the core of that tool.
+GUI Builder – and the halo is the core of that tool.
 
 To refresh our memory, here’s our text field with the halo active:
 
@@ -1566,13 +1689,12 @@ TODO: Figure 2-14 (texfield :halo)
 
 The halo’s UI controls, seen here as colored dots, map to commands. In
 combination with the Shift, Alt, and Control keys you use the mouse on
-specific "triggers" to copy, move, resize, redistribute,  delete,
+specific triggers to copy, move, resize, redistribute,  delete,
 palletize, inspect, or edit the $HALO element. A drag-and-drop palette
 of objects completes a basic GUI Builder, allowing you to visually
 define the layout of your pages.
 
-To take TIBET’s GUI Builder to the next level – the TIBET level  -- the
-halo is augmented by "connectors", graphical elements that let you
+The halo is augmented by connectors, graphical elements that let you
 define connections (relationships) between elements. As with the halo,
 the specific nature of the relationship implied by a connector can be
 changed via modifier keys. Some common relationships in TIBET
@@ -1740,7 +1862,7 @@ Let’s repeat that process quickly with the markup of our document. This
 time we’ll have to work a little harder to get a proper string
 representation since how markup is serialized varies between browser and
 document type. XML and HTML documents don’t follow the same rules even
-within the same browser so you have to ask "nicely" to get a usable
+within the same browser so you have to ask nicely to get a usable
 string representation in these cases.
 
 Start by entering :save and pressing [Shift-Return].
@@ -1787,7 +1909,7 @@ everything you type will be evaluted in the context of that window.
 
 Having set your context you can now load your application by entering
 location='http://mysite/mypage.html'; To support certain TIBET
-interactions with that window you may need to "instrument it" after
+interactions with that window you may need to instrument it after
 loading new pages via :instrument win; or by adding TIBET's onload
 functionality to your page. Either way, what you type will now be
 evaluated within that window. This allows you to interact with
@@ -1844,7 +1966,7 @@ application with your edits. This can be accomplished quickly via the
 or function specification ([object.]functionName) and will attempt to
 locate the file from which that type or function was loaded. If
 successful, that file will be reimported, automatically updating your
-running TIBET application. This is accomplished via TIBET's "load node"
+running TIBET application. This is accomplished via TIBET's load node
 tracking feature, which allows TIBET to perform a variety of functions
 relative to source files. 
 
