@@ -1,8 +1,16 @@
-1001 Recipes for web development in TIBET!
+1001 recipes for web development in TIBET! Ok. Maybe not. But there's a
+bunch :)
 
-Ok. Maybe not. But there's a lot here :)
+Our focus here is on helping you accomplish common tasks in TIBET which
+differ from their standard JavaScript treatment, are non-trivial in
+standard JavaScript, or for which there's there's no true corollary in
+JavaScript.
 
-# The "Big 8"
+If you're looking for [TIBET Shell](The-TIBET-Shell) recipes you'll find
+them in [TIBET Scripting](TIBET-Scripting) which focuses exclusively on
+TSH.
+
+# The "JavaScript 8"
 
 ## Strings
 
@@ -711,6 +719,7 @@ Ok. Maybe not. But there's a lot here :)
 # Client-Side
 
 ## The Environment
+
 ### Detecting the Browser Brand
 
 !!! TODO !!!
@@ -1004,6 +1013,7 @@ Ok. Maybe not. But there's a lot here :)
 
 
 ## Cascading Style Sheets (CSS)
+
 ### Assigning Style Sheet Rules to an Element Globally
 
 !!! TODO !!!

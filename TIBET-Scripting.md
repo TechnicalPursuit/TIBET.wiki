@@ -3,10 +3,15 @@ give you a lot of raw material for scripting your applications via markup. In
 this document we'll explore some common scenarios which should help you get
 more out of the shell and tag library.
 
-To get the most out of this document you should be familiar with the [Shell],
-[Tag Library], and [Console]. If you haven't reviewed those documents we'd
-recommend you do that before working through the examples presented here.
+To get the most out of this document you should be familiar with the
+[Shell](The-TIBET-Shell), [Tag Library](The-TIBET-Tag-Library), and
+[Console](The-TIBET-Console). If you haven't reviewed those documents
+we'd recommend you do that before working through the examples presented
+here.
 
+This document is presented in an expanded cookbook format and focuses on
+TSH. If you'd like help with general TIBET recipes see the [TIBET
+Cookbook](The-TIBET-Cookbook).
 
 # Data Access
 
