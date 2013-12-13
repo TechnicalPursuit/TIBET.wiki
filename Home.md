@@ -46,7 +46,7 @@ semantic markup.
 target="_blank">The Tags</a> - An authoring system for developing
 via semantic tags.
 
-There's an optional "Fifth Element" which further enhances the core
+There's an optional "Fifth Element" which supports a full-stack TIBET
 architecture:
 
 - <a
@@ -152,6 +152,14 @@ and tools.
   href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-vs-JS"
   target="_blank">TIBET vs. JavaScript</a> - Coverage of the
 authoring changes TIBET requires for success.
+- <a
+  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Best-Practices"
+  target="_blank">TIBET Best Practices</a> - A set of best-practice
+guidelines specific to TIBET development.
+- <a
+  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Design-Patterns"
+  target="_blank">TIBET Design Patterns</a> - A look at common design
+patterns and how to implement them.
 - <a
   href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Cookbook"
   target="_blank">TIBET Cookbook</a> - A collection of common authoring
