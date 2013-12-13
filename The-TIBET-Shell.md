@@ -8,10 +8,10 @@ so over time we added shell features like aliases, history, variables,
 substitutions, pipes, and redirection to make it easier to interact with
 live applications directly from the console.
 
-Pretty soon we found ourselves wanting a modular way to extend the shell's
-command set. By that point we were starting to view tags as macros and we
-realized with the right approach the entire system could be unified
-using tags. The modern TSH was born.
+Pretty soon we found ourselves wanting a way to extend the shell's
+command set. By that point we were starting to view tags as macros and
+we realized the entire system could be unified via smart tags. The
+modern TSH was born.
 
 ### Shell Goals
 
@@ -929,6 +929,6 @@ Hopefully this document has given you a good introduction into the
 purpose behind the Shell, the basic ways in which it can be leveraged,
 and the core syntax.
 
-For examples of how to leverage the Shell in your development see our
-[Scripting](TIBET-Scripting) documentation.
+For examples of how to leverage the Shell in your development see 
+[TIBET Scripting](TIBET-Scripting).
 

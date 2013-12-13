@@ -2,9 +2,15 @@ The three things a web application needs to communicate with most: the
 user, the window, and the server, are going to respond asynchronously. As a
 result JavaScript development makes heavy use of events and callbacks.
 
-The TIBET Grid is a powerful event-handling subsystem provided by the [TIBET
-Kernel](The-TIBET-Kernel) which provides a unified model for handling events
-originating in both the current JavaScript container and your own application.
+Unfortunately, event handlers you can register from anywhere do, in
+fact, get registered from anywhere. Without discipline you can easily
+end up with handlers everywhere and no clear sense of how the system
+works or where key handlers reside.
+
+The TIBET Grid is a powerful convention-driven event-handling subsystem
+provided by the [TIBET Kernel](The-TIBET-Kernel) which provides a
+organized way to handle events originating in both the current
+JavaScript container and your own application.
 
 ### Grid Goals
 
@@ -15,10 +21,6 @@ The goals of the Grid are to:
 - support MVC and workflow-driven applications through event handling.
 
 ### Convention-Driven Event Handling
-
-Event handlers you can register from anywhere do, in fact, get registered from
-anywhere. In a large application you eventually end up with handlers everywhere
-and no clear sense of how the system works or where key handlers might reside.
 
 A key difference between TIBET and other frameworks is that in TIBET the
 API for adding event handlers adds methods. Controller types and their
