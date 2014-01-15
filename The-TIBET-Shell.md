@@ -276,9 +276,8 @@ TIBET's client-side tools integrate a [TIBET Console](The-TIBET-Console)
 which gives you full TSH access.
 
 Using the standalone Console or the embedded console provided by the
-[TIBET IDE](The-TIBET-Immersive-Development-Environment-(IDE\)) you can
-enter any valid TSH command and see the results immediately rendered in
-the client.
+[Sherpa&trade;](The-TIBET-Sherpa) you can enter any valid TSH command
+and see the results immediately rendered in the client.
 
 These two client-side tools are central to developing in TIBET and in
 getting the most out of the TIBET Shell.

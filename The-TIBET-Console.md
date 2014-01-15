@@ -42,11 +42,11 @@ To get the most out of this document you should be familiar with the
 # TDC Overview
 
 The TIBET Console can be launched either as a standalone tool or via the
-[TIBET IDE](The-TIBET-Immersive-Development-Environment-(IDE\)). In both
-cases you can access the console by ensuring you've launched your
-application in development mode and then activating the tool using
-either the developer tool hot key (Control-Up by default) or the tool
-icon presented in the developer tool footer.
+[Sherpa&trade;](The-TIBET-Sherpa). In both cases you can access the
+console by ensuring you've launched your application in development mode
+and then activating the tool using either the developer tool hot key
+(Control-Up by default) or the tool icon presented in the developer tool
+footer.
 
 ```
 TODO: Figure 1-1 Screenshot of developer tool footer.
