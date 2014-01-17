@@ -2,13 +2,8 @@ With any application development process there are inevitable
 administrative tasks to perform. You need to create your application,
 you need to reconfigure its components, you need to test it.
 
-When TIBET installs it creates two commands, `tsh` and `tibet`, which
-give you access to a [TIBET Shell](The-TIBET-Shell) embedded in a simple
-Node.js-based REPL interface.
-
-As with all TSH processing, input to the CLI's TSH instance is mapped to tags
-which are then executed. The tag set loaded on the server differs from that of
-the client in that it has commands which are appropriate for the server only.
+The `tibet` command provides you with an interface to perform some or
+all of these actions by invoking extensible commands.
 
 What commands? 
 
@@ -16,14 +11,12 @@ What commands?
 - Commands to manage an optional TIBET Server instance.
 - Commands to support interactive server-side scripting.
 
-### CLI Components
+It's important to note that the `tibet` command is not a part of the
+runtime system of your application. You can run any server in any
+language you wish, or run without a server. The `tibet` command simply
+gives you the tools necessary to manage the TIBET-specific portions of
+your application.
 
-The CLI is a simple wrapper on a TIBET [Kernel](The-TIBET-Kernel) and
-[Shell](The-TIBET-Shell) bundle:
-
-```
-TODO: Figure 1 - CLI Components
-```
 
 # Application Development
 
