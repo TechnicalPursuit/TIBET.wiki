@@ -3,19 +3,19 @@ administrative tasks to perform. You need to create your application,
 you need to reconfigure its components, you need to test it.
 
 The `tibet` command provides you with an interface to perform some or
-all of these actions by invoking extensible commands.
-
-What commands? 
+all of these actions by invoking an extensible set of commands
+including:
 
 - Commands to create, extend, test, and deploy your application, and
 - Commands to manage an optional TIBET Server instance.
 - Commands to support interactive server-side scripting.
 
 It's important to note that the `tibet` command is not a part of the
-runtime system of your application. You can run any server in any
-language you wish, or run without a server. The `tibet` command simply
-gives you the tools necessary to manage the TIBET-specific portions of
-your application.
+runtime system of your application.
+
+You can run any server in any language you wish, or run without a
+server. The `tibet` command simply gives you the tools necessary to
+manage the TIBET-specific portions of your application.
 
 
 # Application Development
