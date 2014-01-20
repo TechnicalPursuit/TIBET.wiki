@@ -1,0 +1,663 @@
+# Templating
+
+## Introduction
+
+!!! TODO !!!
+
+## Simple substitution expressions
+
+TIBET supports simple substitutions such as 'character replacement', number formatting and keyed formatting. Let's take a look at example of each one of these:
+
+#### Character replacement substitutions
+
+To perform a simple character replacement substitution, provide a String format delimited by '@{' and '}' and which uses the '@' character as the 'replacement' character to the `format` call:
+
+```
+'4582022'.format('My phone number is: @{@@@-@@@@}');
+```
+
+which produces:
+
+```
+My phone number is: 458-2022
+```
+
+#### Numeric replacement substitutions
+
+To perform a numeric replacement substitution, provide a String format delimited by '#{' and '}' and which uses either the '#' character, the '0' character or the '?' character as the 'replacement' character to the `format` call. The character you choose will depend on the behavior you want the format to take:
+
+The '#' character:
+
+If the pattern has exactly the same number of '#' characters as the source number has digits, the number is formatted appropriately: 
+
+```
+(123.45).format('#{###.##}'); -> 123.45
+```
+
+If the pattern has fewer '#' characters to the right of the decimal point than the source number has digits, the source number is rounded to fit the pattern:
+
+```
+(123.456).format('#{###.##}'); -> 123.46
+```
+
+If the pattern has fewer '#' characters to the left of the decimal point than the source number has digits, the extra digits from the source number are placed anyway:
+```
+(9123.45).format('#{###.##}'); -> 9123.45
+```
+
+If the pattern has '#' characters to the right of the decimal and the source number has no digits to the right of the decimal, the decimal point is still displayed:
+```
+(123).format('#{###.##}'); -> 123.
+```
+
+If the pattern has '#' characters to the right of the decimal and the source number has a decimal point or a decimal point followed by a zero, only the decimal point is still displayed:
+
+```
+(123).format('#{###.##}');   -> 123.
+(123.0).format('#{###.##}'); -> 123.
+```
+
+If the pattern has '#' characters to the left of the decimal and the source number has no digits to the left of the decimal other than '0', no digits are displayed to the right of decimal:
+
+```
+(.45).format('#{###.##}');  -> .45
+(0.45).format('#{###.##}'); -> .45
+```
+
+If the pattern has no '#' characters to the right of the decimal and the source number has digits to the right of the decimal and the first digit is 5 or greater, the number to the left of the decimal will be rounded up by 1:
+
+```
+(123.55).format('#{###}');  -> 124
+```
+
+The '0' character:
+
+This character follows the same rules as the '#' character in some cases:
+
+```
+(123.45).format('#{000.00}');  -> 123.45
+(123.456).format('#{000.00}'); -> 123.46
+(9123.45).format('#{000.00}'); -> 9123.45
+```
+
+except that if the source number has fewer digits than the pattern (either to the right or the left of the decimal place), then a '0' is placed in that spot:
+
+```
+(123).format('#{000.00}');   -> 123.00
+(123.4).format('#{000.00}'); -> 123.40
+(.45).format('#{000.00}');   -> 000.45
+(0.45).format('#{000.00}');  -> 000.45
+(12.34).format('#{000.00}'); -> 012.34
+```
+
+The '?' character:
+
+This character follows the same rules as the '0' character, except that a space will be placed instead of a '0' when the source number has fewer digits than the pattern (either to the right or the left of the decimal place) (here, a space is denoted by an underscore '_'):
+
+```
+(123).format('#{???.??}');   -> 123.__
+(123.4).format('#{???.??}'); -> 123.4_
+(.45).format('#{???.??}');   -> ___.45
+(0.45).format('#{???.??}');  -> ___.45
+(12.34).format('#{???.??}'); -> _12.34
+```
+
+Note that using this character in patterns can sometimes produce a result that cannot be converted back into a number:
+
+```
+(123).format('#{???.?0}'); -> 123._0
+
+```
+
+The ',' character:
+
+This character is unique in that it acts as a 'toggle' to switch on thousands grouping'. Therefore, the mere presence of this character anywhere in the format 'switches on' thousands grouping. Note that the actual character used for the thousands separator and the grouping sizes are determined by the Number type, which uses locale information if it is loaded:
+
+```
+(9123.45).format('#{#,###.##}'); -> 9,123.45
+(9123.45).format('#{###,#.##}'); -> 9,123.45
+```
+
+Here is one last example that shows a commonly used format and that is for U.S. currency:
+```
+(89123.4).format('$#{#,###.00}'); -> $89,123.40
+```
+
+#### Keyed replacement substitutions
+
+To perform a keyed replacement substitution, provide a String format delimited by '%{' and '}' and which uses the '%' character followed by the name as a 'key' into the supplied key source to the `format` call.
+
+Keyed replacement substitutions are a bit different in that their 'data source' is only used if a Function is supplied (where it is used as a data source by the Function). Otherwise, it is ignored. It is easier to explain by example:
+
+```
+//  Simple keyed substitution - a blank object is used as the receiver. It is
+//  completely ignored.
+TP.oc().format('My age is: %{aKey}', TP.hc('aKey', 32));
+```
+which produces:
+
+```
+My age is: 32
+```
+
+```
+//  More complex keyed substitution - a Date object is used as the receiver and
+//  the supplied keys are keys into a hash of Function objects:
+'Bill'.format('What\'s your name? %{aKey}', TP.hc('aKey', function (item) {return 'My name is: ' + item;}));
+```
+
+which produces:
+
+```
+What's your name? My name is: Bill
+```
+
+TIBET has sets of built-in hashes of Function objects to do various kinds of formatting. A popular one is the set accessed on `Date.LOCALTIME_TOKENS`:
+
+```
+//  Another keyed substitution - a Date object is used as the receiver and
+//  the supplied keys are keys into a hash of Function objects (in this
+//  case, a set of Function that can produce various parts of a Date object in
+//  different formats):
+TP.dc().format('The day of the month is: %{d}', Date.LOCALTIME_TOKENS);
+```
+
+which produces:
+
+```
+The day of the month is: 19 <- This should be the day of the month
+```
+
+
+## Full templating expressions
+
+For more complex templating, TIBET's `format()` call supports a much more complex formatting syntax than simple substitutions.
+
+### Template expressions
+
+Template expressions in TIBET are delimited by `{{` and `}}`, just like [Handlebars] (Handlebars):
+
+```
+TP.hc('firstName', 'Bill').format('Hi there {{firstName}}';
+```
+
+which produces:
+
+```
+Hi there Bill
+```
+
+Note that it is not necessary for us to use a plain JS object (or, in this case, a TP.lang.Hash) as the data source for a template. Here is an example of a 'locally' programmed object that supplies data to a template:
+
+```
+newObj = TP.lang.Object.construct();
+newObj.addLocalAttribute('firstName');
+newObj.set('firstName', 'Scott');
+
+newObj.format('Hi there {{firstName}}');
+```
+
+There are a number of differences in templating between TIBET and Handlebars, but one of the most distinct is the notion of invoking additional formatting on a value before it is inserted into its place in the template. This is done with a double-colon (`'::'`) syntax:
+
+```
+TP.hc('foo', '<bar/>').format('hi: {{foo :: escapedHTML}}');
+```
+
+which produces:
+
+```
+hi: &lt;bar/&gt;
+```
+
+So, we can say that we have a 'template value' on the left-hand side of the double-colon (`'::'`) and a 'template format' on the right-hand side.
+
+As an aside, while template formats can use a variety of forms, the one being used here is an 'as()' method on the template value (which is obtained via `get()` from the data source). Therefore, the equivalent form in TIBET code would be:
+
+```
+'hi: ' + TP.hc('foo', '<bar/>').get('foo').as('escapedHTML');
+```
+
+See below for a much more detailed discussion of template formats.
+
+#### Template values
+
+Template values occur to the left of any double-colon (`'::'`) in the template expression. They represent a reference to the data being templated. They can be 'simple' or 'complex', because the standard TIBET `get()` call can not only take in simple names, but complex path constructs to access data.
+
+##### Simple template values
+
+A simple template value in TIBET is simply the name of the 'aspect' that the data can be found under in the supplied object. So:
+
+```
+'Hi there'.format('Bill says: {{value}}');
+```
+
+produces:
+
+```
+Bill says: Hi there
+```
+
+The templating engine substitutes the value 'Hi there' into the template (the standard aspect name for the 'whole value' in TIBET is 'value' - messaging an object with `".get('value')"` typically returns the object itself).
+
+#### 'Access path' template values
+
+Like Handlebars, TIBET also supports 'object traversal' within its templates:
+
+Assume this data object:
+
+```
+dataObj = TP.hc('data', TP.hc('firstName', 'Bill', 'lastName', 'Edney', 'age', 47));
+```
+
+Templating expressions such as this can be written:
+
+```
+dataObj.format('Hi there {{data.firstName}} {{data.lastName}}. You are {{data.age}} years old');
+```
+
+Note that TIBET does *not* use standard JavaScript object traversal when retrieving data here. This is a point worth repeating: although dots (`.`) are used in this syntax, TIBET is *not* performing standard JavaScript object traversal. Instead, it is using TIBET's `get()` call, which computes an 'access path' to the data. Sophisticated forms of access paths (discussed below) can help with retrieving template values that are deeply nested in data structures.
+
+In this case, since the data is JavaScript, this call:
+
+```
+.get('data.firstName');
+```
+
+translates into:
+
+```
+.get('data').get('firstName');
+```
+
+Why is it important to know this?
+
+As you might know from having read other TIBET documentation, TIBET's `get()` (and `set()`) call uses a mechanism whereby it will look for `get<Property>()` *before* accessing the `<property>` slot on the object. Therefore, if the object produced by the `get('data')` call implements a `getFirstName()` method, that method will be called instead of retrieving the value at the `firstName` slot on that object:
+
+```
+TP.lang.Object.addSubtype('MyType');
+
+MyType.addInstAttribute('foo');
+
+//  Not strictly required, since we provide a custom 'get' accessor below
+MyType.addInstAttribute('bar');
+
+//  Custom 'get' accessor for 'bar'
+MyType.addInstMethod('getBar',
+function() {
+    alert('hi');
+});
+
+//  Allocate and initialize one
+var myObj = MyType.construct();
+
+// No special 'get' accessor - just return the value of the slot
+myObj.get('foo');
+
+//  Special 'get' accessor provided - this will cause 'getBar' above to be called
+myObj.get('bar');
+```
+
+This provides for unlimited customization 'under the covers' whereby custom `get()` and `set()` accessors can be provided on object types that are then vended to templates (or other places in the system) that don't have to know that that custom accessor has been implemented. This can even occur after other code or template authors start using these objects.
+
+To further demonstrate, let's use the 'local programming' technique we saw above to provide an object that has both a value for a particular `<property>` slot and a custom `get()` accessor:
+
+```
+newObj = TP.lang.Object.construct();
+newObj.addLocalAttribute('firstName');
+
+//  This value won't matter - a custom get accessor is provided: getFirstName
+newObj.set('firstName', 'Scott');
+
+//  A custom 'get' accessor - this is what the 'get('firstName') will return.
+newObj.addLocalMethod('getFirstName',
+                      function ()
+                      {
+                          return 'Rob';
+                      });
+
+newObj.format('Hi there {{firstName}}');
+```
+
+the result of this will be:
+
+```
+Hi there Rob
+```
+
+Now that we know the power of `get()`, it is useful to know that there are a whole host of powerful syntax expressions we can use. In TIBET speak, these are known as 'access paths' and a variety of syntaxes can be used, some for JavaScript-based data and some for markup-based data:
+
+- Used for JavaScript-based data (i.e. objects produced from JSON, etc.)
+    - Simple JavaScript accessor notation ('.' separated paths)
+    - Extended slicing and dicing JavaScript accessor notation.
+
+- Used for markup-based data
+    - XPath expressions
+    - CSS selector expressions.
+
+While we will show a few examples of these below, to see the full range of expressions that can be used, see !!!TODO!!!
+
+##### More complex template values
+
+Using these more complex access path notations, we can extract data in very sophisticated ways in templates:
+
+```
+//  Note how we create a *TP.core.ElementNode* wrapper around the native Element
+//  here. This ensures that we can send 'get()' to this data source.
+dataElem = TP.tpelem('<foo><baz bar="moo"/></foo>');
+
+//  Note the embedded XPath expression here (which retrieves the element under
+//  the supplied element that has a 'bar' attribute):
+dataElem.format('The element with a bar attribute is: {{./*[@bar]}}');
+```
+
+This produces:
+
+```
+The element with a bar attribute is: <baz bar="moo"/>
+```
+
+Here's one that uses TIBET's 'extended slicing and dicing' notation:
+
+Assume this data object:
+
+```
+dataObj = TP.hc('data', TP.ac('first', 'second', 'third'));
+```
+
+Templating expressions such as this can be written:
+
+```
+dataObj.format('The second item is: {{data.1}} and the other two are: {{data.[0,2]}}');
+```
+
+which produces:
+
+```
+The second item is: second and the other two are: first, third
+```
+
+### Template formats
+
+Just as there are a variety of ways to access data in template values, there are a variety of ways to format the resultant value before it is placed into the template. These are written to the 'right hand' side of a double colon expression (a `'::'` or `'::*'` - we'll discuss the difference below).
+
+#### Using substitution expressions.
+
+Substitution expressions can be used inside of a templating expression to format a value:
+
+```
+dataObj = TP.hc('data', TP.hc('firstName', 'Bill', 'lastName', 'Edney', 'age', 47, 'phone', '4582002', 'salary', 100000));
+dataObj.format('Hi there {{data.firstName}} {{data.lastName}}. Your phone number is {{data.phone :: @{@@@-@@@@}}}.');
+```
+
+which produces:
+
+```
+Hi there Bill Edney. Your phone number is 458-2002.
+```
+
+Here's another (assuming the dataObj above):
+
+```
+dataObj.format('Hi there {{data.firstName}} {{data.lastName}}. Your salary is {{data.salary :: $#{#,###.00}}}.');
+```
+
+which produces:
+
+```
+Hi there Bill Edney. Your salary is  $100,000.00.
+```
+
+### Using '`as()`'
+
+Many objects in TIBET can respond to what TIBET calls 'as' methods. There are three ways these methods get resolved:
+
+* First, the system will try to look up a method matching that name on the receiving object. So, `'bill'.as('startUpper');` will try to invoke `.asStartUpper()` on the String `'bill'`.
+
+* Second, the system will try to resolve that name to a type somewhere in the system. So, `(42).as('String');` will try to invoke '`.asString()` on the Number `42`, not because the Number type necessarily has an `.asString()` method, but because 'String' is a valid system type, so the type conversion will occur.
+
+* Third, if a 'format method' cannot be found, then the expression will be 'turned around' so that the system will try to find a `transform<TypeOfReceivingObject>()` method on String type. The system leverages this capability to provide numerous capabilities, including type-specific formatting (such as Dates providing their formats - see below) and 'callable named templates' - which is one way to provide 'nested templates' (or 'partials') within TIBET.
+
+
+#### Using named '`as()` methods'
+
+There are a host of built-in `as()` methods in TIBET that can provide a variety of formatting. We saw one of these earlier (`asEscapedHTML()`). Here are some more:
+
+```
+//  Strings respond to as('startUpper');
+'bill'.format('Your name title cased: {{value :: startUpper}}');
+```
+
+producing:
+
+```
+Your name title cased: Bill
+```
+
+```
+//  All sorts of objects respond to as('JSONSource');
+//  Other kinds of 'representations' that all objects respond to include:
+//      as('String');
+//      as('Source');
+//      as('DumpString');
+//      as('HTMLString');
+//      as('PrettyString');
+//      as('Source');
+//      as('String');
+//      as('XMLString');
+
+TP.ac(1,2,TP.ac(4,5,6)).format('The array as JSON: {{value :: JSONSource}}');
+```
+
+producing:
+
+```
+The array as JSON: [1,2,[4,5,6]]
+```
+
+As stated before, if an `as...()` method cannot be found on the receiving object's type, the system will look for `transform<TypeOfReceivingObject>()` method on the String type.
+
+The String type overrides `transformDate()` to format dates by using the FORMAT strings found as a constant on the Date type. This allows for `as()` formatting expressions like:
+
+```
+TP.dc().as('YYYY'); // -> 2014
+```
+
+which, in templating, can be used like this:
+
+```
+TP.dc().format('The year is: {{value::YYYY}}');
+```
+
+producing:
+
+```
+The year is: 2014
+```
+
+#### Using named '`as()` types'
+
+The second way an 'as' method can get resolved (if a method cannot be found on the type of the receiving object and the supplied method is a TIBET type), is for the system to try to convert the receiving object to an object of that type.
+
+This simplest of these is `as('String')`:
+
+```
+(27).as('String'); // -> '27'
+```
+
+Converting a Number to a String is easy as well:
+
+```
+'56.23'.as('Number'); //  -> 56.23
+```
+
+So these can be used in template as you would use a `as()` method:
+
+```
+(47).format('Your age was: {{value::String}}');
+```
+
+Note also that there are a number of TIBET types that can be used to convert data. One is `TP.core.XMLRPCNode`:
+
+```
+TP.ac(1, 2 ,TP.hc('foo', 'bar')).as('TP.core.XMLRPCNode');
+```
+
+which produces:
+
+```
+//  NB: Note that the output type here is an XML Element, stringified to show in
+//  the console.
+<array><data><value><double>1</double></value><value><double>2</double></value><value><struct><member><name>foo</name><value><string>bar</string></value></member></struct></value></data></array>
+```
+
+Using this in a template:
+
+```
+TP.ac(1, 2 ,TP.hc('foo', 'bar')).format('The content as XML-RPC is: {{value::TP.core.XMLRPCNode}}');
+```
+
+which produces:
+
+```
+The content as XML-RPC is: <array><data><value><double>1</double></value><value><double>2</double></value><value><struct><member><name>foo</name><value><string>bar</string></value></member></struct></value></data></array>
+```
+
+#### Using iteration
+
+Note that any TIBET type can be the target of a conversion. Many of the 'html' tag types supplied with TIBET can respond to the `as()` method:
+
+```
+TP.ac(1, 2, 'that\'s cool').as('html:ul', TP.hc('repeat', true));
+```
+
+which produces:
+
+```
+The list is <html:ul><html:li>1</html:li><html:li>2</html:li><html:li>that's cool</html:li></html:ul>
+```
+
+Note here how we've provided an extra parameter to the `as()` call - a hash of 'formatting control parameters'. This hash contains a single parameter, 'repeat', with a value of 'true'. This tells the receiving type to iterate over each item given. Without it, the entire content of the Array would be placed inside of a single 'html:li' entry (which is probably not the desired effect).
+
+When templating, the same effect can be achieved by using the 'double-colon splat' syntax (`::*`):
+
+```
+TP.ac(1, 2, 'that\'s cool').format('The list is {{value::*html:ul}}');
+```
+
+#### Using named inline templates
+
+As stated before, if an `as...()` method cannot be found on the receiving object's type, the system will look for `transform<TypeOfReceivingObject>()` method on the String type.
+
+While we saw earlier that the String type implements `.transformDate()` to provide Date formatting, it will, by default, try to find a template registered under that name. It is possible to register pre-compiled templates under a particular 'name' using the `.compile()` method of String:
+
+```
+'This is a row value: {{value}}\n'.compile('rowTemp', true);
+```
+
+We can then invoke the template:
+
+```
+TP.ac('first', 'second', 'third').at(1).as('rowTemp');
+```
+
+which produces:
+
+```
+This is a row value: second
+```
+
+Of course, we probably want to invoke the 'rowTemp' template as a 'partial' from
+another template. Given prior examples, this works how you might expect - just
+invoke it with our double-colon syntax. Because we're formatting the whole
+Array, we need to iterate over each entry to format it, so we use
+double-colon-splat:
+
+```
+TP.ac('first', 'second', 'third').format('Here is some row data:\n{{value::*rowTemp}}');
+```
+
+which produces:
+
+```
+Here is some row data:
+This is a row value: first
+This is a row value: second
+This is a row value: third
+```
+
+#### Using nested inline templates
+
+!!! TODO !!!
+
+### Template helpers
+
+Authors can invoke 'helpers' inside of templates to assist in managing data, looping, etc. These helpers are custom pieces of logic that are invoked by the templating engine. Authors who write JavaScript can also author their own custom helpers for use in templates.
+
+#### with
+
+Let's take a look at a simple example of a helper: `:with`.
+
+Many times you are dealing with nested data and you would rather not repeat the 'entire path' in each template expression. Here is our example earlier:
+
+```
+dataObj = TP.hc('data', TP.hc('firstName', 'Bill', 'lastName', 'Edney', 'age', 47));
+dataObj.format('Hi there {{data.firstName}} {{data.lastName}}. You are {{data.age}} years old');
+```
+
+It would be much nicer to not have to repeat the 'data.' in each expression. This is where the `:with` helper can help:
+
+```
+dataObj.format('Hi there {{:with data}} {{firstName}} {{lastName}} {{/with}}. You are {{data.age}} years old');
+```
+
+Note how both expressions inside of the `:with` do not have to qualify their access to the data object with 'data.', but the last one does because it is outside of the `{{:with}}...{{/with}}` block (the `{{/with}}` ends the 'block' of statements covered under that `{{:with}}`).
+
+Another way helpers are used are as control structures.
+
+#### for
+
+To loop over data provided, template authors can use the `{{:for}}...{{/for}}`
+helper. Just like the `{{:with}}` helper, the `{{:for}}` helper sets a 'context'
+for the data enclosed by it to resolve against. Here's an example:
+
+```
+dataObj = TP.hc('firstName', 'Bill', 'zipCodes', TP.ac('60031', '87544', '95014', '63139', '63109'));
+dataObj.format('Hi {{firstName}}. {{:for zipCodes}} You've lived in: {{value}} {{/for}}');
+```
+
+Note how we use the word 'value' inside of the `{{:for}}` block to refer to each individual value. As stated earlier, this refers to the 'whole value' of the value being provided (in this case, the item at that spot in the array).
+#### if...else
+
+!!! TODO !!!
+
+#### unless
+
+!!! TODO !!!
+
+#### log
+
+Note that it is possible for JavaScript authors to write their own helpers. An example of this might be a helper that outputs to the TIBET logs, useful for debugging a template:
+
+```
+dataObj.format('{{:log(INFO) "Got here in the template"}}. You are {{data.age}} years old');
+```
+
+Note here how the `{{:log}}` helper is utilizing the capability for helpers to be invoked with arguments in between parenthese (`'(' and ')'`). In this case, the `{{:log}}` helper uses it's argument to determine the logging level to use to output the logging message.
+
+### Escaping templating characters
+
+Sometimes it is desirable to use bracket characters (`'{' and '}'`) as literal characters in the output of a template. It is easy enough to do this: simply use the backslash to escape the bracket, as you would in standard JavaScript:
+
+```
+TP.dc().format('The year is: \{{{value::YYYY}}\}');
+```
+
+which produces:
+
+```
+The year is: {2014}
+```
+
+### Template expressions in tag contexts
+
+!!! TODO !!!
