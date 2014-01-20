@@ -143,12 +143,12 @@ var myFunction = function (paramA, paramB) {
 };
 ```
 
-##### Use test functions for null and undefined.
+##### Use test functions for null, undefined, and isNan.
 
 JavaScript's automatic type conversions can cause problems when tests are done
 with non-Boolean values which may take on numeric 0, or an empty string value
 and resolve to `false`. As a result tests for null/undefined values often go
-astray.
+astray. Constructors often return true for isNaN.
 
 To assure conceptual clarity while avoiding bugs relating to automatic type
 conversions you should use TIBET's `isNull()`, `notNull()`, `isDefined()`,
@@ -394,6 +394,100 @@ var something = "<a href=\"#\">Noop</a>";
 
 var theString = "Hi there.";
 ```
+
+### TIBET Specifics
+
+##### Using get('foo') and set('foo')
+
+Best practice in TIBET development is to access object attributes by
+calling get() or set() rather than doing a direct slot access.
+
+This:
+
+```
+var lname = employee.get('lastname');
+```
+
+Not this:
+
+```
+var lname = employee.lastname;
+```
+
+Likewise, if you're setting a value on an object you should invoke
+set():
+
+This:
+
+```
+employee.set('lastname', 'Smith');
+```
+
+Not this:
+
+```
+employee.lastname = 'Smith';
+```
+
+In the former case TIBET's get() call will optimize access to the
+attribute while offering some level of encapsulation.
+
+In the later case TIBET will ensure that the value is actually changing
+and if so will automatically signal a Change to any observers.
+
+##### Using get() vs. $get()
+
+TIBET's get() and set() calls both take a first step of looking for a
+matching method which provides encapsulated access to the property in
+question.
+
+In other words, if you call `get('lastname')` TIBET will check for a
+`getLastname` function and call it if it's found. If the method isn't
+found the get() routine will invoke $get(), a primitive slot access
+routine.
+
+If you're implementing the `getLastname` routine itself you don't want
+to call `get('lastname')` or you'll create a recursion so getters you
+implement should always use the $get() call.
+
+This:
+
+```
+Employee.addInstMethod('getLastname', function() {
+  return this.$get('lastname');
+});
+```
+
+Not this:
+```
+Employee.addInstMethod('getLastname', function() {
+  // NO!! THIS WILL RECURSE!!!
+  return this.get('lastname');
+});
+```
+
+The same approach should be used for setters. Within a setter call
+$set() to perform the actual slot update.
+
+##### Using get('lastname') vs. getLastname()
+
+From a best-practice perspective TIBET coding standards suggest that you
+only call a fully-formed accessor method from within the type itself.
+This allows the type to leverage the accessor without imposing an API
+dependency.
+
+Outside of a class you should always call get() so the type author can
+choose to adjust the implementation and add/remove accessor functions
+without concern from breaking other types they may have no control over.
+If you're working within a self-contained module you can expand this to
+cover all code within the module. The TIBET Kernel is an example of code
+which will make direct calls to get\* rather than get() when working
+with types within the kernel itself.
+
+If you're concerned about performance don't be. Firstly, function calls
+of this type are exceptionally fast. Secondly, a simple pass through
+some tooling can easily expand get('foo') calls into getFoo if necessary.
+
 
 # (X)HTML
 

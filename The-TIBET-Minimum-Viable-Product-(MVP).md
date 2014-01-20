@@ -23,7 +23,7 @@ In simple ASCII-art form, our goal state looks something like the following:
 <pre>
 
    + ------------------------------------------------- +    + - - - - - - - - +
-   |         Immersive Development Environment         | == |  Tag Store(tm)  |
+   |                   Sherpa(tm) - IDE                | == |  Tag Store(tm)  |
    + ------------------------------------------------- +    + - - - - - - - - +
                  ||                      ||                         ^^
                  ||                      ||                         ||
@@ -83,10 +83,9 @@ architecture and properly coupled. At the same time, several of the
 block internals in the MVP version are significantly simplified versions
 of their final goal-state counterparts.
 
-### Wiki/Content Editor vs. Immersive Development Environment
+### Wiki/Content Editor vs. IDE
 
-The Wiki/Content Editor (WCE) is the minimum Immersive Development
-Environment (IDE).
+The Wiki/Content Editor (WCE) is the minimum IDE implementation.
 
 The WCE is still an interactive environment, one in which you edit
 content directly and see the changes mirrored in your application

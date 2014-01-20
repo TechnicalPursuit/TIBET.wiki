@@ -118,8 +118,8 @@ application and server management.
 target="_blank">The Console</a> - A fully-interactive client-side TIBET
 Shell (TSH) terminal.
 - <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Immersive-Development-Environment-(IDE)"
-target="_blank">The IDE</a> - A fully-immersive Smalltalk-inspired
+  href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Sherpa"
+target="_blank">The Sherpa&trade;</a> - A fully-immersive Smalltalk-inspired
 development environment.
 <a name="tags" href="#"></a>
 
