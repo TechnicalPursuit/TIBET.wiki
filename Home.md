@@ -80,9 +80,14 @@ types via MVC and tags.
   href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Signaling"
 target="_blank">Signaling</a> - Responding to native and semantic events
 and signals.
-- <a href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Routing"
+- <a
+  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Routing"
   target="_blank">Routing</a> - Responding to URLRequests and URL
 hash/history changes.
+- <a
+  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Templating"
+target="_blank">Templating</a> - Producing output by mixing static content and
+live data.
 - <a
   href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Data-Binding"
 target="_blank">Data Binding</a> - Simplifying MVC authoring using data

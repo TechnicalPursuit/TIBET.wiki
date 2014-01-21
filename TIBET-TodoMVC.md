@@ -15,6 +15,7 @@ read:
 - [The TIBET Grid](The-TIBET-Grid)
 - [TIBET Signaling](TIBET-Signaling)
 - [TIBET Routing](TIBET-Routing)
+- [TIBET Templating](TIBET-Templating)
 - [TIBET Data Binding](TIBET-Data-Binding)
 
 ##### Document Formatting
