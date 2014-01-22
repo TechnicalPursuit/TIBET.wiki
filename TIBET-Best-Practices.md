@@ -1,7 +1,7 @@
 Based on the assumption we’d all like to produce high-quality code, this
 document describes what we believe are best practices for TIBET development,
-ways of working in the browser that help ensure higher quality output over
-time.
+ways of working in a JavaScript environment that help ensure higher quality
+output over time.
 
 We're firmly convinced the more of these recommendations you follow the less
 time you’ll lose over the life of your project struggling with HTML, CSS, or
@@ -17,7 +17,7 @@ habits that will help you avoid a number of common JavaScript coding traps.
 JavaScript may look like C/C++ a bit, and it may share the 'Java' prefix with
 another popular language, but it is a unique language with its own unique
 requirements. Write JavaScript like it was some other language and you’ll pay
-the price.
+a price.
 
 ##### Write fully-bracketed code.
 
@@ -41,7 +41,7 @@ if (foo.equalTo(bar))
   alert(‘Foo does indeed equal bar’);
 ```
 
-##### Terminate every line with a semi-colon;
+##### Terminate every line with a semi-colon
 
 JavaScript’s automatic semicolon insertion feature can cause hard-to-find bugs.
 Modern compression and obfuscation tools strip whitespace, including newlines,
@@ -52,7 +52,7 @@ if (foo.equalTo(bar)) {
   alert(‘Foo does indeed equal bar’);  // <= Semicolon here.
 }  // <= Not here (on blocks) if you're using modern JS linters.
 
-var NewType = function () {
+var myFunc = function () {
   ...
 }; // <= Here since this is an assignment statement. 
 ```
@@ -78,7 +78,7 @@ count = 1;
 ```
 
 Your goal should be to have zero global variables (other than perhaps a single
-top-level 'namespace' object.
+top-level 'namespace' object).
 
 ##### Place 'var' statements at the top of each function.
 
@@ -89,7 +89,7 @@ code does not do what most programmers from block-scoped languages expect:
 ```
 var index = 1;
 
-function myFunc() {
+function myFunc() {
   alert('index: ' + index);   // undefined!
   for (var index = 0; index < myStuff.length; index++) {
     alert('blah blah #' + index);
@@ -114,13 +114,13 @@ function myFunc() {
 }
 ```
 
-Our recommendation is write the code the way the interpreter will run it.
+Our recommendation is write the code the way the JavaScript engine will run it.
 
 ##### Don't use parameters as LVALUEs:
 
-Internet Explorer can exhibit serious problems when a non-null parameter value
-is an LVALUE. You should always create a separate `var` for any parameter whose
-value you may want to alter during function execution.
+Older browsers can exhibit serious problems when a non-null parameter value is an
+LVALUE. You should always create a separate `var` for any parameter whose value
+you may want to alter during function execution.
 
 This:
 
@@ -136,6 +136,7 @@ var myFunction = function (paramA, paramB) {
 Not this:
 
 ```
+// DON'T DO THIS
 var myFunction = function (paramA, paramB) {
   if (paramA != "foo") {
     paramA = "foo";     // Throws an exception in some versions of IE.
@@ -143,22 +144,23 @@ var myFunction = function (paramA, paramB) {
 };
 ```
 
-##### Use test functions for null, undefined, and isNan.
+##### Use test functions for null, undefined, and isNaN.
 
 JavaScript's automatic type conversions can cause problems when tests are done
-with non-Boolean values which may take on numeric 0, or an empty string value
-and resolve to `false`. As a result tests for null/undefined values often go
-astray. Constructors often return true for isNaN.
+with non-Boolean values which may take on numeric `0`, or an empty string value
+and resolve to `false`. As a result tests for `null` and `undefined` values
+often go astray. Constructors often return true for the built-in `isNaN()` global
+function.
 
 To assure conceptual clarity while avoiding bugs relating to automatic type
-conversions you should use TIBET's `isNull()`, `notNull()`, `isDefined()`,
-`notDefined()`, `isValid()`, `notValid()`, and similar encapsulation
-functions.
+conversions you should use TIBET's `TP.isNull()`, `TP.notNull()`,
+`TP.isDefined()`, `TP.notDefined()`, `TP.isValid()`, `TP.notValid()`,
+`TP.isNaN()` and similar encapsulation functions.
 
 This:
 
 ```
-if (isValid(param)) {
+if (TP.isValid(param)) {
   ...
 }
 ```
@@ -252,8 +254,8 @@ if (array1 == array2) {
 }
 ```
 
-While `TP.identical()` is a lot easier to argue against when working with
-instances of your custom types it does offer the opportunity for injecting
+While using `TP.identical()` can be cumbersome (compared to `===`) when working
+with instances of your custom types it does offer the opportunity for managing
 proxy objects which we've found to be invaluable in certain designs.
 
 ##### Never trust the browser; encapsulate.
@@ -267,17 +269,17 @@ outright bugs or limitations that become problematic faster than you think.
 
 For example:
 
-- getElementById doesn’t work consistently across browsers regarding XML and
-  HTML DOMs.
-- getElementsByTagName can’t handle XML namespaces consistently,
-- getAttribute returns different values on different browsers – and even within
-  the same browser – depending on whether the attribute exists, isEmpty(), or
-  isValid(),
-- `typeof` incorrectly misses certain function objects on IE.
+- `.getElementById()` doesn’t work consistently across browsers regarding XML and
+HTML DOMs.
+- `.getElementsByTagName()` can’t handle XML namespaces consistently,
+- `.getAttribute()` returns different values on different browsers – and even
+within the same browser – depending on whether the attribute exists, is empty, or
+is valid,
+- `typeof` incorrectly misses certain function objects on older versions of IE.
 - properties that work one day on one browser throw an exception if you try to
   access them in some other browser.
 
-Bottom line? Never trust the browser.
+Bottom line? *Never* trust the browser.
 
 Encapsulate everything. A function call is the cheapest insurance policy you
 can buy to protect your code's future.
@@ -286,17 +288,19 @@ can buy to protect your code's future.
 
 Catching a missing var declaration, or a property assignment to a keyword you
 overlooked, or a window method (status is a common one), etc. can save you a
-lot of pain and suffering later. 
+lot of pain and suffering later. Common JavaScript linting tools, such as JSLint
+or JSHint can save a lot of time. TIBET's tools also have built-in linting
+tools.
 
 ### Style & Formatting Standards
 
 ##### Pick a standard and enforce it.
 
-We can argue both sides of the tabs-vs-spaces or k&r-vs-aligned arguments.
-They're not particularly useful. What _is_ useful is picking a single strategy
-and _enforcing it_ via automated tools your team can't avoid using.
+Programmers can argue about whitespace and code formatting all day long. These
+arguments are not particularly useful. What _is_ useful is picking a single
+strategy and _enforcing it_ via automated tools your team can't avoid using.
 
-If you have a team member who refuses to follow the standard _fire them_.
+We highly recommend that coding standards be enforced 'organizationally' :-).
 
 ##### Write comments. Seriously.
 
@@ -331,7 +335,7 @@ TP.BAR
 
 ###### Types
 
-Types should be named using CamelCaseNames with an intial capital letter.
+Types should be named using CamelCaseNames with an initial capital letter.
 
 ###### Constants
 
@@ -339,11 +343,11 @@ Constants should be named using ALL\_UPPERCASE names with underscores.
 
 ###### Attributes
 
-If a property is private prefix it with a single dollar sign ($). Private means
+If a property is private prefix it with a single dollar sign (`$`). Private means
 only the object/type in question should really be using that property or method.
 Subtypes should not access private variables.
 
-If a property is protected prefix it with a single underscore (\_). In TIBET,
+If a property is protected prefix it with a single underscore (`_`). In TIBET,
 as with languages like Smalltalk, Ruby, or Objective-C, a protected variable is
 a variable that’s private outside of a type and its subtypes/descendants.
 
@@ -351,8 +355,8 @@ If a property is public no special character is used. This indicates that any
 consumer can access that property without concern for violating encapsulation
 rules.
 
-TIBET further reserves a double dollar-sign ($$) prefix for internal variables.
-Use these at your own risk, they're never guaranteed between releases.
+TIBET further reserves a double dollar-sign (`$$`) prefix for internal variables.
+Use these at your own risk - they're never guaranteed between releases.
 
 ###### Methods/Functions
 
@@ -399,8 +403,8 @@ var theString = "Hi there.";
 
 ##### Using get('foo') and set('foo')
 
-Best practice in TIBET development is to access object attributes by
-calling get() or set() rather than doing a direct slot access.
+Best practice in TIBET development is to access object attributes by calling
+`get()` or `set()` rather than doing a direct slot access.
 
 This:
 
@@ -414,8 +418,7 @@ Not this:
 var lname = employee.lastname;
 ```
 
-Likewise, if you're setting a value on an object you should invoke
-set():
+Likewise, if you're setting a value on an object you should invoke `set()`:
 
 This:
 
@@ -429,26 +432,24 @@ Not this:
 employee.lastname = 'Smith';
 ```
 
-In the former case TIBET's get() call will optimize access to the
-attribute while offering some level of encapsulation.
+In the former case TIBET's `get()` call will optimize access to the attribute
+while offering some level of encapsulation.
 
-In the later case TIBET will ensure that the value is actually changing
-and if so will automatically signal a Change to any observers.
+In the later case TIBET will ensure that the value is actually changing and if s
+will automatically signal a Change to any observers.
 
-##### Using get() vs. $get()
+##### Using `get()` vs. `$get()`
 
-TIBET's get() and set() calls both take a first step of looking for a
-matching method which provides encapsulated access to the property in
-question.
+TIBET's `get()` and `set()` calls both take a first step of looking for a
+matching method which provides encapsulated access to the property in question.
 
 In other words, if you call `get('lastname')` TIBET will check for a
-`getLastname` function and call it if it's found. If the method isn't
-found the get() routine will invoke $get(), a primitive slot access
-routine.
+`getLastname` function and call it if it's found. If the method isn't found the
+`get()` routine will invoke `$get()`, a primitive slot access routine.
 
-If you're implementing the `getLastname` routine itself you don't want
-to call `get('lastname')` or you'll create a recursion so getters you
-implement should always use the $get() call.
+If you're implementing the `getLastname` routine itself you don't want to call
+`get('lastname')` or you'll create a recursion. Therefore getters you implement
+should always use the `$get()` call.
 
 This:
 
@@ -466,27 +467,25 @@ Employee.addInstMethod('getLastname', function() {
 });
 ```
 
-The same approach should be used for setters. Within a setter call
-$set() to perform the actual slot update.
+The same approach should be used for setters. Within a setter call `$set()` to
+perform the actual slot update.
 
 ##### Using get('lastname') vs. getLastname()
 
-From a best-practice perspective TIBET coding standards suggest that you
-only call a fully-formed accessor method from within the type itself.
-This allows the type to leverage the accessor without imposing an API
-dependency.
+From a best-practice perspective TIBET coding standards suggest that you only
+call a fully-formed accessor method from within the type itself. This allows the
+type to leverage the accessor without imposing an API dependency.
 
-Outside of a class you should always call get() so the type author can
-choose to adjust the implementation and add/remove accessor functions
-without concern from breaking other types they may have no control over.
-If you're working within a self-contained module you can expand this to
-cover all code within the module. The TIBET Kernel is an example of code
-which will make direct calls to get\* rather than get() when working
-with types within the kernel itself.
+Outside of a class you should always call `get()` so the type author can choose
+to adjust the implementation and add/remove accessor functions without concern
+from breaking other types they may have no control over. If you're working within
+a self-contained module you can expand this to cover all code within the module.
+The TIBET Kernel is an example of code which will make direct calls to `get*`
+rather than `get()` when working with types within the kernel itself.
 
-If you're concerned about performance don't be. Firstly, function calls
-of this type are exceptionally fast. Secondly, a simple pass through
-some tooling can easily expand get('foo') calls into getFoo if necessary.
+If you're concerned about performance don't be. Firstly, function calls of this
+type are exceptionally fast. Secondly, a simple pass through some tooling can
+easily expand `get('foo')` calls into `getFoo()` if necessary.
 
 
 # (X)HTML
@@ -494,15 +493,18 @@ some tooling can easily expand get('foo') calls into getFoo if necessary.
 ### XHTML Standards
 
 For most of the web’s short life people have authored HTML rather than XHTML,
-relying on browsers to handle the resulting mess. This approach won’t work if
-you want to create enterprise web applications to stand the test of time.
+relying on browsers to handle the resulting mess. This approach won’t work if you
+want to create enterprise web applications to stand the test of time.
 
 The markup standards provided here should help you keep your markup-related
 issues to a minimum and your applications running faster and more efficiently.
 
 ##### Use an HTML5 DOCTYPE.
 
-All HTML files should include a DOCTYPE which identifies their content accurately to the browser and ensures that you’re not running in "quirks mode". You should use HTML Strict DOCTYPE entries, unless you’re working around a bug that requires you to use the Transitional entry:
+All HTML files should include a DOCTYPE which identifies their content accurately
+to the browser and ensures that you’re not running in "quirks mode". You should
+use HTML Strict DOCTYPE entries, unless you’re working around a bug that requires
+you to use the Transitional entry:
 
 ```
 <!DOCTYPE html>
@@ -523,13 +525,13 @@ In short:
 
 ##### Target Section 508 and other accessibility standards.
 
-Craft your markup to be as accessible as possible – even if you’re not
-currently working toward compliance with a particular accessibility standard.
+Craft your markup to be as accessible as possible – even if you’re not currently
+working toward compliance with a particular accessibility standard.
 
 ##### Use semantic markup.
 
-There are almost 100 unique element types in the XHTML specification. Use the
-one that most closely matches the intended use. For example, use H1 thru H6 for
+There are almost 100 unique element types in the XHTML specification. Use the one
+that most closely matches the intended use. For example, use H1 thru H6 for
 heading-like content whenever possible, styling with CSS as needed.
 
 ##### Use markup with the right display mode.
@@ -540,19 +542,19 @@ when you need block-level and SPAN when you need inline rendering.
 
 ##### Use markup with the right data structure.
 
-If you have tabular data by all means use a `table`.<br/>
-If you have a list of values use a list of some form, either `ul` or `ol`.<br/>
-If you have key/value pairs use `dl`, `dt`, `dd` or a semantic alternative.<br/>
+* If you have tabular data by all means use a `<table>`.<br/>
+* If you have a list of values use a list of some form, either `<ul>` or `<ol>`.<br/>
+* If you have key/value pairs use `<dl>`, `<dt>`, `<dd>` or a semantic alternative.<br/>
 
 Match the data structure of your model to markup suited to that structure.
 
 ##### Use a background `<div>`.
 
-Experience shows it’s a valuable technique to put all of your page content in
-an enclosing `<div>` element rather than having multiple children on the
-`<body>` element. The extra control you get seems to far outweight the cost.
+Experience shows it’s a valuable technique to put all of your page content in an
+enclosing `<div>` element rather than having multiple children on the `<body>`
+element. The extra control you get seems to far outweight the cost.
 
-##### Use a `<tbody>` in your `<table>` elements:
+##### Use a `<tbody>` in your `<table>` elements.
 
 Certain browsers exhibit subtle CSS bugs when you leave out the `<tbody>` in
 XHTML. If you’re going to use a `<table>` then use at least one `<tbody>` to
@@ -572,7 +574,7 @@ If you’re going to extend the markup with additional elements or attributes be
 a good XML citizen and use a proper namespace declaration and qualifiers:
 
 ```
-<html xmlns:mycorp=http://www.mycorp.com>
+<html xmlns:mycorp="http://www.mycorp.com">
   ...
   <mycorp:customtag attr="a" />
   <span mycorp:customattr="a"/>
@@ -594,26 +596,20 @@ of debugging.
 ##### Don’t assume a node is an element:
 
 Perhaps the biggest source of bugs in DOM-related code comes from assuming that
-all nodes in the childNode list for an element are themselves elements. This is
-a dangerous assumption. 
+all nodes in the `.childNode` list for an element are themselves Elements. This
+is a dangerous assumption. As part of the HTML5 specification, the new
+`.children` Array containing only Element-type children. Use it or, better,
+TIBET-supplied methods like `TP.nodeGetChildElements()`.
 
-Different browsers will treat certain forms of whitespace differently,
-resulting in text nodes (#text) rather than the element node you expected. As a
-result you’ll end up with intermittent bugs across browsers.
+Different browsers will treat certain forms of whitespace differently, resulting
+in text nodes (`#text`) rather than the element node you expected. As a result
+you’ll end up with intermittent bugs across browsers.
 
-Always check using a node’s nodeType to ensure it's type 1 (Node.ELEMENT\_NODE).
-
-##### Don’t assume an attribute exists:
-
-Mozilla and IE return different values when you query a non-existent attribute.
-And in fact, IE returns different values based on whether that attribute is
-declared in the XHTML DTD or is an "expando" attribute.
-
-Use a TIBET wrapper or a similar encapsulation function to avoid these issues.
+Always check using a node’s `.nodeType` to ensure it's type 1 (`Node.ELEMENT_NODE`).
 
 ##### Don’t assume namespace handling is correct:
 
-At the time of this writing namespace support in the various browsers was
+At the time of this writing XML namespace support in the various browsers was
 spotty and error prone. Moreover it is inconsistent between the major browsers.
 
 While we recommend being a "good XML citizen" and using namespaces for your
@@ -622,18 +618,20 @@ functions to help ensure namespaces are properly dealt with.
 
 ##### Don’t manipulate the DOM while iterating over childNodes:
 
-The childNodes nodelist for an element is mutable and can cause problems if you
-alter an element’s structure while iterating. The best approach is to either
-make a copy of the list or use traversal tied to a query such as nextSibling.
+Certain DOM collections (for instance, the `.childNodes` nodelist for an element
+is mutable and can cause problems if you alter an element’s structure while
+iterating. The best approach is to either make a copy of the list or use
+traversal tied to a query such as `.nextSibling`.
 
 ##### Build UI structures in a non-windowed document and append once:
 
 Performance is significantly higher when avoiding UI reflow due to constant
-appendChild calls. When using the DOM to construct UI elements, build them
+`.appendChild` calls. When using the DOM to construct UI elements, build them
 offscreen in a document fragment created for that purpose and append once.
 
-NOTE that in some cases it’s even faster to use innerHTML, although that’s not
-a DOM call.
+NOTE that in some cases it’s even faster to use `.innerHTML`, although that’s not
+officially a standardized DOM call. It is supported in most major browser
+platforms now, though.
 
 ##### Leverage XSLT:
 
@@ -668,41 +666,33 @@ The first thing to do to help ensure you’re future-proofed in your CSS
 development is to stop using "hacks" relying on parser bugs or other issues in
 current browsers. Most of these hacks will break in modern browsers.
 
-To give you control without relying on CSS parser bugs use a common
-CSS-compliant style sheet as your starting point, developing that sheet as you
-work in Mozilla, then load extra sheets as needed to deal with issues specific
-to other browsers.
+To give you control without relying on CSS parser bugs use a common CSS-compliant
+style sheet as your starting point, developing that sheet as you work in Mozilla,
+then load extra sheets as needed to deal with issues specific to other browsers.
 
-The lines below can be placed in any HTML file and will ensure that IE and
-Mozilla share a common sheet, and load their own "overrides" as needed.
+The lines below can be placed in any HTML file and will ensure that all browsers
+share a common sheet, and then load their own "overrides" as needed.
 
 ```
 <!--    the following three link entries give us a "future-proof" way
     of dealing with browser-specific style sheets -->
 
 <!--    the shared sheet for all browsers comes first -->
-<link id="std_css" rel="stylesheet"
-        href="../css/std.css" type="text/css"/>
+<link id="std_css" rel="stylesheet" href="../css/std.css" type="text/css"/>
 
 <!--    sheet for mozilla-specific tweaks, IE will ignore this because
         it will observe the disabled="true" setting here -->
-<link id="moz_css" rel="stylesheet"
-        href="../css/moz.css" type="text/css"
-        disabled="true"/>
+<link id="moz_css" rel="stylesheet" href="../css/moz.css" type="text/css" disabled="true"/>
 
-<!--    sheet for IE6-specific tweaks, Mozilla doesn't process
-        conditional comments -->
-<!--[if lt IE 7]>
-<link id="ie6_css" rel="stylesheet"
-         href="../css/ie6.css" type="text/css"/>
-<![endif]-->
+<link id="ie10_css" rel="stylesheet" href="../css/ie6.css" type="text/css"/>
 ```
 
 ##### Do not use inline style attributes:
 
-As mentioned in the HTML standards section you should leverage class and id
-attributes. Don’t use the style attribute -- it’s being seriously considered
-for elimination from future versions of the HTML standard.
+As mentioned in the HTML standards section you should leverage `class` and `id`
+attributes. Don’t use the `style` attribute -- it’s bad form to inline style
+declarations. If you need something specific to an element, use an `id` selector
+(`'#myElement'`) and put an `id` on the element.
 
 AJAX techniques can be managed and maintained far more effectively by
 leveraging either attribute selectors (in supporting browsers) or by managing
@@ -724,11 +714,11 @@ Not this:
 width: 10;
 ```
 
-##### Use cellspacing="0" on `<table>` and CSS for the rest:
+##### Use `cellspacing="0"` on `<table>` and CSS for the rest:
 
-Use CSS to style your tables, but retain the cellspacing attribute to turn off
-extra spacing of cells. Don’t place width, border, cellpadding, or other
-attributes on your table elements, use their CSS equivalents.
+Use CSS to style your tables, but retain the `cellspacing` attribute to turn off
+extra spacing of cells. Don’t place `width`, `border`, `cellpadding`, or other
+attributes on your table elements - use their CSS equivalents.
 
 ##### Read "CSS Mastery" by Andy Budd and “Bulletproof Web Design" by Dan Cederholm:
 
