@@ -555,22 +555,22 @@ Other kinds of 'representations' that all objects respond to include:
 
 ```
 //      .as('String')
-TP.ac(1,2,TP.ac(4,5,6)).format('The array as JSON: {{value :: String}}');
+TP.ac(1,2,TP.ac(4,5,6)).format('The array as a String: {{value :: String}}');
 
 //      .as('Source')
-TP.ac(1,2,TP.ac(4,5,6)).format('The array as JSON: {{value :: Source}}');
+TP.ac(1,2,TP.ac(4,5,6)).format('The array as JS source: {{value :: Source}}');
 
 //      .as('DumpString')
-TP.ac(1,2,TP.ac(4,5,6)).format('The array as JSON: {{value :: DumpString}}');
+TP.ac(1,2,TP.ac(4,5,6)).format('The array as a dump String: {{value :: DumpString}}');
 
 //      .as('HTMLString')
-TP.ac(1,2,TP.ac(4,5,6)).format('The array as JSON: {{value :: HTMLString}}');
+TP.ac(1,2,TP.ac(4,5,6)).format('The array as an HTML String: {{value :: HTMLString}}');
 
 //      .as('PrettyString')
-TP.ac(1,2,TP.ac(4,5,6)).format('The array as JSON: {{value :: PrettyString}}');
+TP.ac(1,2,TP.ac(4,5,6)).format('The array as a pretty String: {{value :: PrettyString}}');
 
 //      .as('XMLString')
-TP.ac(1,2,TP.ac(4,5,6)).format('The array as JSON: {{value :: XMLString}}');
+TP.ac(1,2,TP.ac(4,5,6)).format('The array as an XML String: {{value :: XMLString}}');
 ```
 
 As stated before, if an `as...()` method cannot be found on the receiving
