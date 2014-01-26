@@ -20,7 +20,8 @@ on those capabilities.
 ## Simple substitution expressions
 
 TIBET supports simple substitutions such as 'character replacement', number
-formatting and keyed formatting. Let's take a look at example of each one of these:
+formatting and keyed formatting. Let's take a look at example of each one of
+these:
 
 #### Character replacement substitutions
 
@@ -41,9 +42,10 @@ My phone number is: 458-2022
 #### Numeric replacement substitutions
 
 To perform a numeric replacement substitution, provide a String format delimited
-by `'#{'` and `'}'` and which uses either the `'#'` character, the `'0'` character
-or the `'?'` character as the 'replacement' character to the `format` call. The
-character you choose will depend on the behavior you want the format to take:
+by `'#{'` and `'}'` and which uses either the `'#'` character, the `'0'`
+character or the `'?'` character as the 'replacement' character to the `format`
+call. The character you choose will depend on the behavior you want the format to
+take:
 
 The `'#'` character:
 
@@ -76,8 +78,8 @@ displayed:
 ```
 
 If the pattern has `'#'` characters to the right of the decimal and the source
-number has a decimal point or a decimal point followed by a zero, only the decimal
-point is still displayed:
+number has a decimal point or a decimal point followed by a zero, only the
+decimal point is still displayed:
 
 ```
 (123).format('#{###.##}');   // -> 123.
@@ -94,8 +96,8 @@ displayed to the right of decimal:
 ```
 
 If the pattern has no `'#'` characters to the right of the decimal and the source
-number has digits to the right of the decimal and the first digit is 5 or greater,
-the number to the left of the decimal will be rounded up by 1:
+number has digits to the right of the decimal and the first digit is 5 or
+greater, the number to the left of the decimal will be rounded up by 1:
 
 ```
 (123.55).format('#{###}');  // -> 124
@@ -111,7 +113,8 @@ This character follows the same rules as the `'#'` character in some cases:
 (9123.45).format('#{000.00}'); // -> 9123.45
 ```
 
-except that if the source number has fewer digits than the pattern (either to the right or the left of the decimal place), then a '0' is placed in that spot:
+except that if the source number has fewer digits than the pattern (either to the
+right or the left of the decimal place), then a '0' is placed in that spot:
 
 ```
 (123).format('#{000.00}');   // -> 123.00
@@ -136,8 +139,8 @@ denoted by an underscore '_'):
 (12.34).format('#{???.??}'); // -> _12.34
 ```
 
-Note that using this character in patterns can sometimes produce a result that can
-not be converted back into a number:
+Note that using this character in patterns can sometimes produce a result that
+can not be converted back into a number:
 
 ```
 (123).format('#{???.?0}'); // -> 123._0
@@ -166,8 +169,8 @@ currency:
 #### Keyed replacement substitutions
 
 To perform a keyed replacement substitution, provide a String format delimited
-by `'%{'` and `'}'` and the content of the expression as a 'key' into the supplied
-key source to the `format` call.
+by `'%{'` and `'}'` and the content of the expression as a 'key' into the
+supplied key source to the `format` call.
 
 Keyed replacement substitutions are a bit different in that the object being
 formatted is only used if a Function is supplied (where it is used as a data
@@ -262,11 +265,13 @@ which produces:
 hi: &lt;bar/&gt;
 ```
 
-So, we can say that we have a 'template value' on the left-hand side of the double-colon (`'::'`) and a 'template format' on the right-hand side.
+So, we can say that we have a 'template value' on the left-hand side of the
+double-colon (`'::'`) and a 'template format' on the right-hand side.
 
-As an aside, while template formats can use a variety of forms, the one being used
-here is an `as()` method on the template value (which is obtained via `get()` from
-the data source). Therefore, the equivalent form in TIBET code would be:
+As an aside, while template formats can use a variety of forms, the one being
+used here is an `as()` method on the template value (which is obtained via
+`get()` from the data source). Therefore, the equivalent form in TIBET code
+would be:
 
 ```
 'hi: ' + TP.hc('foo', '<bar/>').get('foo').as('escapedHTML');
@@ -284,7 +289,7 @@ paths').
 
 ##### Simple template values
 
-A simple template value in TIBET is simply the name of the 'aspect' that the data 
+A simple template value in TIBET is simply the name of the 'aspect' that the data
 can be found under in the supplied object. So:
 
 ```
@@ -342,8 +347,8 @@ As you might know from having read other TIBET documentation, TIBET's `get()`
 (and `set()`) call uses a mechanism whereby it will look for `get<Property>()`
 *before* accessing the `<property>` slot on the object. Therefore, if the object
 produced by the `get('data')` call implements a `getFirstName()` method, that
-method will be called (and it's return value used) instead of retrieving the value
-at the `firstName` slot on that object:
+method will be called (and it's return value used) instead of retrieving the
+value at the `firstName` slot on that object:
 
 ```
 TP.lang.Object.addSubtype('MyType');
@@ -382,7 +387,7 @@ that custom accessor has been implemented. This can even occur after other code
 or template authors start using these objects.
 
 To further demonstrate, let's use the 'local programming' technique we saw above
-to provide an object that has both a value for a particular `<property>` slot and 
+to provide an object that has both a value for a particular `<property>` slot and
 a custom `get()` accessor:
 
 ```
@@ -472,9 +477,13 @@ a variety of ways to format the resultant value before it is placed into the
 template. These are written to the 'right hand' side of a double colon
 expression (a `'::'` or `'::*'` - we'll discuss the difference below).
 
+One thing to note is that omitting the template value in a template will cause
+the template engine to default that value to 'value'.
+
 #### Using substitution expressions.
 
-Substitution expressions can be used inside of a templating expression to format a value:
+Substitution expressions can be used inside of a templating expression to format 
+a value:
 
 ```
 dataObj = TP.hc('data', TP.hc('firstName', 'Bill', 'lastName', 'Edney', 'age', 47, 'phone', '4582002', 'salary', 100000));
@@ -519,13 +528,14 @@ around' so that the system will try to find a
 `transform<TypeOfReceivingObject>()` method on String type. The system leverages
 this capability to provide numerous capabilities, including type-specific
 formatting (such as Dates providing their formats - see below) and 'callable
-named templates' - which is one way to provide 'nested templates' (or
-'partials') within TIBET.
-
+named templates' - which is one way to provide 'nested templates' (or 'partials')
+within TIBET.
 
 #### Using named '`as()` methods'
 
-There are a host of built-in `as()` methods in TIBET that can provide a variety of formatting. We saw one of these earlier (`asEscapedHTML()`). Here are some more:
+There are a host of built-in `as()` methods in TIBET that can provide a variety
+of formatting. We saw one of these earlier (`asEscapedHTML()`). Here are some
+more:
 
 ```
 //  Strings respond to as('startUpper');
@@ -542,7 +552,8 @@ All sorts of objects respond to `.as('JSONSource')`:
 
 ```
 //  Therefore, we can do:
-TP.ac(1,2,TP.ac(4,5,6)).format('The array as JSON: {{value :: JSONSource}}');
+//  Note that omitting the template value here defaults it to 'value'.
+TP.ac(1,2,TP.ac(4,5,6)).format('The array as JSON: {{:: JSONSource}}');
 ```
 
 producing:
@@ -600,9 +611,8 @@ The year is: 2014
 #### Using named '`as()` types'
 
 The second way an 'as' method can get resolved (if a method cannot be found on
-the type of the receiving object and the supplied method is a TIBET type), is
-for the system to try to convert the receiving object to an object of that
-type.
+the type of the receiving object and the supplied method is a TIBET type), is for
+the system to try to convert the receiving object to an object of that type.
 
 This simplest of these is `as('String')`:
 
@@ -622,7 +632,8 @@ So these can be used in template as you would use a `as()` method:
 (47).format('Your age was: {{value :: String}}');
 ```
 
-Note also that there are a number of TIBET types that can be used to convert data. One is `TP.core.XMLRPCNode`:
+Note also that there are a number of TIBET types that can be used to convert
+data. One is `TP.core.XMLRPCNode`:
 
 ```
 TP.ac(1, 2 ,TP.hc('foo', 'bar')).as('TP.core.XMLRPCNode');
@@ -650,8 +661,8 @@ The content as XML-RPC is: <array><data><value><double>1</double></value><value>
 
 #### Using iteration
 
-Note that any TIBET type can be the target of a conversion. Many of the 'html' tag
-types supplied with TIBET can respond to the `as()` method:
+Note that any TIBET type can be the target of a conversion. Many of the 'html'
+tag types supplied with TIBET can respond to the `as()` method:
 
 ```
 TP.ac(1, 2, 'that\'s cool').as('html:ul', TP.hc('repeat', true));
@@ -669,7 +680,8 @@ Note here how we've provided an extra parameter to the `as()` call - a hash of
 over each item given. Without it, the entire content of the Array would be placed
 inside of a single 'html:li' entry (which is probably not the desired effect).
 
-When templating, the same effect can be achieved by using the 'double-colon splat' syntax (`::*`):
+When templating, the same effect can be achieved by using the 'double-colon
+splat' syntax (`::*`):
 
 ```
 TP.ac(1, 2, 'that\'s cool').format('The list is {{value ::* html:ul}}');
@@ -706,9 +718,8 @@ This is a row value: second
 
 Of course, we probably want to invoke the 'rowTemp' template as a 'partial' from
 another template. Given prior examples, this works how you might expect - just
-invoke it with our double-colon syntax. Because we're formatting the whole
-Array, we need to iterate over each entry to format it, so we use
-'double-colon-splat':
+invoke it with our double-colon syntax. Because we're formatting the whole Array,
+we need to iterate over each entry to format it, so we use 'double-colon-splat':
 
 ```
 TP.ac('first', 'second', 'third').format('Here is some row data:\n{{value ::* rowTemp}}');
@@ -725,9 +736,9 @@ This is a row value: third
 
 #### Using inline sub templates
 
-In addition to having 'named' sub templates, it is also possible to have
-'inline' sub templates - templates that occur directly in the template format
-part of the template expression. Here's an example:
+In addition to having 'named' sub templates, it is also possible to have 'inline'
+sub templates - templates that occur directly in the template format part of the
+template expression. Here's an example:
 
 ```
 dataElem = TP.tpelem('<foo><baz bar="moo"/></foo>');
@@ -756,7 +767,8 @@ helpers for use in templates.
 
 Let's take a look at a simple example of a helper: `{{:with}}`.
 
-Many times you are dealing with nested data and you would rather not repeat the 'entire path' in each template expression. Here is our example earlier:
+Many times you are dealing with nested data and you would rather not repeat the
+'entire path' in each template expression. Here is our example earlier:
 
 ```
 dataObj = TP.hc('data', TP.hc('firstName', 'Bill', 'lastName', 'Edney', 'age', 47));
@@ -828,9 +840,9 @@ dataObj.format('{{:log(INFO) "Got here in the template"}}. You are {{data.age}} 
 ```
 
 Note here how the `{{:log}}` helper is utilizing the capability for helpers to
-be invoked with arguments in between parentheses (`'('` and `')'`). In this
-case, the `{{:log}}` helper uses it's argument to determine the logging level to
-use to output the logging message.
+be invoked with arguments in between parentheses (`'('` and `')'`). In this case,
+the `{{:log}}` helper uses it's argument to determine the logging level to use to
+output the logging message.
 
 ### Escaping templating characters
 
