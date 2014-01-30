@@ -1,9 +1,8 @@
 # Welcome!!
 
-Thank you for your decision to spend a bit of time with TIBET! We hope it is as
-rewarding for you building apps with it as it has been for us to build it.
+Thank you for your decision to spend a bit of time with TIBET!
 
-TIBET is quite a different animal than most of the JavaScript technologies out
+TIBET is a different animal from most of the JavaScript technologies out
 there in terms of scope, architecture and authoring model. We encourage you to
 check out the following 2 white papers. They explain TIBET at a 30,000 ft. level.
 
@@ -22,15 +21,15 @@ the way they were.
 # No Server Necessary!
 
 It is **absolutely critical** to note that while this guide will show you how to get
-started by using some NodeJS commands to clone a project and to get bootstrapped,
+started by using some NodeJS commands to clone a project and get bootstrapped,
 the core TIBET library itself requires **no server**. In fact, the vast majority of
-the functionality in TIBET was written by us reloading from the file system (i.e.
+the functionality in TIBET was written while developing from the file system (i.e.
 `'file:///'` URLs) with nary an HTTP server in sight. We did this to achieve two
 specific goals:
 
-1. This acted as a forcing function to keep us from relying on any functionality
-from any server technology. Therefore, everything written in TIBET can run in the
-client and you use the server technology that you're most comfortable with.
+1. This acted as a forcing function to keep us from relying on any specific server 
+functionality. Everything written in TIBET can run in the client. You use the server
+ technology that you're most comfortable with.
 
 2. TIBET is already 'offline ready'. There is no concept of "but then it needs
 to talk to the server to do X and so", because there is no TIBET server
@@ -63,9 +62,9 @@ npm install -g tibet
 
 >Yes, TIBET installs 'globally' into your system. The reason for this is twofold:
 
->1. TIBET has a command line component. Installing globally allows you access from
+>1. TIBET has a command line component. Installing globally allows you access the command line from
 >everywhere.
->2. TIBET has a library component. By installing this globally and `npm link`ing
+>2. TIBET has a library component. By installing TIBET globally and `npm link`ing
 >  to it, you can share a single copy for development. For production purposes,
 >  the TIBET CLI provides a command to 'freeze' a copy of the library into your
 >  application before deployment.
@@ -139,7 +138,7 @@ handle all of that for you :-).
 cd mytest
 ```
 
-##### 4. Start the NodeJS server.
+##### 4. Start the bootstrap NodeJS server.
 
 ```
 tibet start
@@ -154,7 +153,7 @@ start` command will do that now.
 open http://localhost:1407/index.html
 ```
 
-Because you cloned the default template, you should be seeing 'Hello World!'
+You'll see TIBET run through a standard boot sequence, after which you'll see 'Hello World!' rendered by your application's root tag. From that point forward you develop by creating, connecting and configuring tags.
 
 ## Modifying your project
 
