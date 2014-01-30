@@ -62,6 +62,10 @@ Authoring in TIBET centers on being efficient and effective with:
 ##### Core OO, APIs, and Tags
 
 - <a
+  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Getting-Started"
+target="_blank">Getting Started With TIBET</a> - Installing and writing your
+first TIBET application.
+- <a
   href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-OO"
 target="_blank">OO In TIBET</a> - Organizing JavaScript
 functionality via classical OO types.
@@ -92,6 +96,9 @@ live data.
   href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Data-Binding"
 target="_blank">Data Binding</a> - Simplifying MVC authoring using data
 binding sugars.
+- <a
+  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Forms"
+target="_blank">Forms</a> - Making sophisticated forms user interfaces.
 
 ##### Core Development Processes
 
