@@ -583,6 +583,7 @@ Variable        Non-Iterating Context           Iterating Context
 $INPUT          The current input data          The current collection
 $_              Alias for $INPUT                The input data at $INDEX
 $INDEX          N/A                             The current numeric index
+$ITEM           N/A                             The current item at numeric index
 $#              N/A                             Alias for $INDEX
 $FOCUS          The currently focused item      The currently focused item
 $@              Alias for $FOCUS                Alias for $FOCUS
