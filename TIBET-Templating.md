@@ -226,7 +226,7 @@ powerful formatting syntax than simple substitutions.
 ### Template expressions
 
 Template expressions in TIBET are delimited by `{{` and `}}`, just like the
-popular [Handlebars] (Handlebars) templating engine:
+popular [Handlebars] (http://handlebarsjs.com) templating engine:
 
 ```
 TP.hc('firstName', 'Bill').format('Hi there {{firstName}}';
@@ -243,20 +243,33 @@ a TP.lang.Hash) as the data source for a template. Here is an example of a
 'locally' programmed object that supplies data to a template:
 
 ```
+//  Create a blank object
 newObj = TP.lang.Object.construct();
+//  OR
+newObj = TP.oc();
+
+//  'Locally' program it
 newObj.addLocalAttribute('firstName');
 newObj.set('firstName', 'Scott');
 
+//  Print the value of 'firstName'
+newObj.format('Hi there {{firstName}}');
+
+//  Set 'firstName' to a different value
+newObj.set('firstName', 'Bill');
+
+//  Print it again
 newObj.format('Hi there {{firstName}}');
 ```
 
 There are a number of differences in templating between TIBET and Handlebars, but
 one of the most distinct is the notion of invoking additional formatting on a
 value before it is inserted into its place in the template. This is done with a
-double-colon (`'::'`) syntax:
+double-percent (`'%%'`) syntax:
 
 ```
-TP.hc('foo', '<bar/>').format('hi: {{foo :: escapedHTML}}');
+//  Note that the whitespace around the '%%' is *not* significant
+TP.hc('foo', '<bar/>').format('hi: {{foo %% escapedHTML}}');
 ```
 
 which produces:
@@ -266,7 +279,7 @@ hi: &lt;bar/&gt;
 ```
 
 So, we can say that we have a 'template value' on the left-hand side of the
-double-colon (`'::'`) and a 'template format' on the right-hand side.
+double-percent (`'%%'`) and a 'template format' on the right-hand side.
 
 As an aside, while template formats can use a variety of forms, the one being
 used here is an `as()` method on the template value (which is obtained via
@@ -281,7 +294,7 @@ See below for a much more detailed discussion of template formats.
 
 #### Template values
 
-Template values occur to the left of any double-colon (`'::'`) in the template
+Template values occur to the left of any double-percent (`'%%'`) in the template
 expression. They represent a reference to the data being templated. They can be
 'simple' or 'complex', because the standard TIBET `get()` call can not only take
 in simple names, but complex path constructs to access data (so called 'access
@@ -474,11 +487,17 @@ The second item is: second and the other two are: first, third
 
 Just as there are a variety of ways to access data in template values, there are
 a variety of ways to format the resultant value before it is placed into the
-template. These are written to the 'right hand' side of a double colon
-expression (a `'::'` or `'::*'` - we'll discuss the difference below).
+template. These are written to the 'right hand' side of a double percent
+expression (a `'%%'` or `'%%*'` - we'll discuss the difference below).
 
 One thing to note is that omitting the template value in a template will cause
 the template engine to default that value to 'value'.
+
+```
+//  This defaults the access path to an aspect of 'value' - most objects respond
+//  to get('value') with a reference to themselves.
+'<bar/>'.format('hi: {{%% escapedHTML}}');
+```
 
 #### Using substitution expressions.
 
@@ -487,7 +506,7 @@ a value:
 
 ```
 dataObj = TP.hc('data', TP.hc('firstName', 'Bill', 'lastName', 'Edney', 'age', 47, 'phone', '4582002', 'salary', 100000));
-dataObj.format('Hi there {{data.firstName}} {{data.lastName}}. Your phone number is {{data.phone :: @{@@@-@@@@}}}.');
+dataObj.format('Hi there {{data.firstName}} {{data.lastName}}. Your phone number is {{data.phone %% @{@@@-@@@@}}}.');
 ```
 
 which produces:
@@ -499,7 +518,7 @@ Hi there Bill Edney. Your phone number is 458-2002.
 Here's another (assuming the dataObj above):
 
 ```
-dataObj.format('Hi there {{data.firstName}} {{data.lastName}}. Your salary is {{data.salary :: $#{#,###.00}}}.');
+dataObj.format('Hi there {{data.firstName}} {{data.lastName}}. Your salary is {{data.salary %% $#{#,###.00}}}.');
 ```
 
 which produces:
@@ -539,7 +558,7 @@ more:
 
 ```
 //  Strings respond to as('startUpper');
-'bill'.format('Your name title cased: {{value :: startUpper}}');
+'bill'.format('Your name title cased: {{value %% startUpper}}');
 ```
 
 producing:
@@ -553,7 +572,7 @@ All sorts of objects respond to `.as('JSONSource')`:
 ```
 //  Therefore, we can do:
 //  Note that omitting the template value here defaults it to 'value'.
-TP.ac(1,2,TP.ac(4,5,6)).format('The array as JSON: {{:: JSONSource}}');
+TP.ac(1,2,TP.ac(4,5,6)).format('The array as JSON: {{%% JSONSource}}');
 ```
 
 producing:
@@ -566,22 +585,22 @@ Other kinds of 'representations' that all objects respond to include:
 
 ```
 //      .as('String')
-TP.ac(1,2,TP.ac(4,5,6)).format('The array as a String: {{value :: String}}');
+TP.ac(1,2,TP.ac(4,5,6)).format('The array as a String: {{value %: String}}');
 
 //      .as('Source')
-TP.ac(1,2,TP.ac(4,5,6)).format('The array as JS source: {{value :: Source}}');
+TP.ac(1,2,TP.ac(4,5,6)).format('The array as JS source: {{value %% Source}}');
 
 //      .as('DumpString')
-TP.ac(1,2,TP.ac(4,5,6)).format('The array as a dump String: {{value :: DumpString}}');
+TP.ac(1,2,TP.ac(4,5,6)).format('The array as a dump String: {{value %% DumpString}}');
 
 //      .as('HTMLString')
-TP.ac(1,2,TP.ac(4,5,6)).format('The array as an HTML String: {{value :: HTMLString}}');
+TP.ac(1,2,TP.ac(4,5,6)).format('The array as an HTML String: {{value %% HTMLString}}');
 
 //      .as('PrettyString')
-TP.ac(1,2,TP.ac(4,5,6)).format('The array as a pretty String: {{value :: PrettyString}}');
+TP.ac(1,2,TP.ac(4,5,6)).format('The array as a pretty String: {{value %% PrettyString}}');
 
 //      .as('XMLString')
-TP.ac(1,2,TP.ac(4,5,6)).format('The array as an XML String: {{value :: XMLString}}');
+TP.ac(1,2,TP.ac(4,5,6)).format('The array as an XML String: {{value %% XMLString}}');
 ```
 
 As stated before, if an `as...()` method cannot be found on the receiving
@@ -599,7 +618,7 @@ TP.dc().as('YYYY'); // -> 2014
 which, in templating, can be used like this:
 
 ```
-TP.dc().format('The year is: {{value :: YYYY}}');
+TP.dc().format('The year is: {{value %% YYYY}}');
 ```
 
 producing:
@@ -629,7 +648,7 @@ Converting a Number to a String is easy as well:
 So these can be used in template as you would use a `as()` method:
 
 ```
-(47).format('Your age was: {{value :: String}}');
+(47).format('Your age was: {{value %% String}}');
 ```
 
 Note also that there are a number of TIBET types that can be used to convert
@@ -650,7 +669,7 @@ which produces:
 Using this in a template:
 
 ```
-TP.ac(1, 2 ,TP.hc('foo', 'bar')).format('The content as XML-RPC is: {{value :: TP.core.XMLRPCNode}}');
+TP.ac(1, 2 ,TP.hc('foo', 'bar')).format('The content as XML-RPC is: {{value %% TP.core.XMLRPCNode}}');
 ```
 
 which produces:
@@ -680,11 +699,11 @@ Note here how we've provided an extra parameter to the `as()` call - a hash of
 over each item given. Without it, the entire content of the Array would be placed
 inside of a single 'html:li' entry (which is probably not the desired effect).
 
-When templating, the same effect can be achieved by using the 'double-colon
-splat' syntax (`::*`):
+When templating, the same effect can be achieved by using the 'double-percent
+splat' syntax (`%%*`):
 
 ```
-TP.ac(1, 2, 'that\'s cool').format('The list is {{value ::* html:ul}}');
+TP.ac(1, 2, 'that\'s cool').format('The list is {{value %%* html:ul}}');
 ```
 
 #### Using named sub templates
@@ -718,11 +737,11 @@ This is a row value: second
 
 Of course, we probably want to invoke the 'rowTemp' template as a 'partial' from
 another template. Given prior examples, this works how you might expect - just
-invoke it with our double-colon syntax. Because we're formatting the whole Array,
-we need to iterate over each entry to format it, so we use 'double-colon-splat':
+invoke it with our double-percent syntax. Because we're formatting the whole Array,
+we need to iterate over each entry to format it, so we use 'double-percent-splat':
 
 ```
-TP.ac('first', 'second', 'third').format('Here is some row data:\n{{value ::* rowTemp}}');
+TP.ac('first', 'second', 'third').format('Here is some row data:\n{{value %%* rowTemp}}');
 ```
 
 which produces:
@@ -743,7 +762,7 @@ template expression. Here's an example:
 ```
 dataElem = TP.tpelem('<foo><baz bar="moo"/></foo>');
 
-dataElem.format('The name of the element with a bar attribute is: {{./*[@bar] :: "It really is: {{localName::startUpper}}"}}')
+dataElem.format('The name of the element with a bar attribute is: {{./*[@bar] %% "It really is: {{localName%%startUpper}}"}}')
 ```
 
 which produces:
@@ -851,7 +870,7 @@ characters in the output of a template. It is easy enough to do this: simply use
 the backslash to escape the bracket, as you would in standard JavaScript:
 
 ```
-TP.dc().format('The year is: \{{{value::YYYY}}\}');
+TP.dc().format('The year is: \{{{value%%YYYY}}\}');
 ```
 
 which produces:
