@@ -180,6 +180,8 @@ example:
 ```
 //  Simple keyed substitution - a blank object is used as the receiver. It is
 //  completely ignored.
+//  TP.oc() is a shortcut for TP.lang.Object.construct() - the topmost supertype
+//  in TIBET.
 TP.oc().format('My age is: %{aKey}', TP.hc('aKey', 32));
 ```
 which produces:
@@ -208,6 +210,7 @@ formatting. A popular one is the set accessed on `Date.LOCALTIME_TOKENS`:
 //  the supplied keys are keys into a hash of Function objects (in this
 //  case, a set of Function that can produce various parts of a Date object in
 //  different formats):
+//  TP.dc() is a shortcut for Date.construct() (or new Date()) if you prefer)
 TP.dc().format('The day of the month is: %{d}', Date.LOCALTIME_TOKENS);
 ```
 
@@ -229,6 +232,9 @@ Template expressions in TIBET are delimited by `{{` and `}}`, just like the
 popular [Handlebars] (http://handlebarsjs.com) templating engine:
 
 ```
+//  TP.hc() creates a hash in TIBET - much better than trying to use a regular
+//  Object as a hash (or dictionary) - and is a shortcut for
+//  TP.lang.Hash.construct()
 TP.hc('firstName', 'Bill').format('Hi there {{firstName}}';
 ```
 
@@ -303,7 +309,8 @@ paths').
 ##### Simple template values
 
 A simple template value in TIBET is simply the name of the 'aspect' that the data
-can be found under in the supplied object. So:
+can be found under in the supplied object. So, here we supply the String 'Hi
+there' to a format and get this output:
 
 ```
 'Hi there'.format('Bill says: {{value}}');
@@ -318,6 +325,30 @@ Bill says: Hi there
 The templating engine substitutes the value 'Hi there' into the template (the
 standard aspect name for the 'whole value' in TIBET is 'value' - messaging an
 object with `".get('value')"` typically returns the object itself).
+
+Earlier, we saw an example of using values from a TP.lang.Hash:
+
+```
+TP.hc('firstName', 'Bill').format('Hi there {{firstName}}';
+```
+which produces:
+
+```
+Hi there Bill
+```
+
+And here's one from using values from an Array:
+
+```
+TP.ac(1, 2, 3).format('The value at: 1 is: {{1}}');
+```
+which produces:
+
+```
+This is a value: 1 is: 2
+```
+
+Note the use of the completely numeric 'aspect' - which works for Arrays.
 
 #### 'Access path' template values
 
@@ -468,6 +499,8 @@ Here's one that uses TIBET's 'extended slicing and dicing' notation:
 Assume this data object:
 
 ```
+//  Just like TP.hc() creates a hash, TP.ac() creates a standard JavaScript
+//  Array - like 'new Array()' would, but we recommend using TP.ac()
 dataObj = TP.hc('data', TP.ac('first', 'second', 'third'));
 ```
 
@@ -490,8 +523,10 @@ a variety of ways to format the resultant value before it is placed into the
 template. These are written to the 'right hand' side of a double percent
 expression (a `'%%'` or `'%%*'` - we'll discuss the difference below).
 
-One thing to note is that omitting the template value in a template will cause
-the template engine to default that value to 'value'.
+One thing to note is that omitting the template value (the 'left hand' side of a
+double percent expression) in a template will cause the template engine to default
+the aspect it is trying to retrieve to 'value'. All objects in TIBET can respond
+to get('value').
 
 ```
 //  This defaults the access path to an aspect of 'value' - most objects respond
@@ -572,7 +607,7 @@ All sorts of objects respond to `.as('JSONSource')`:
 ```
 //  Therefore, we can do:
 //  Note that omitting the template value here defaults it to 'value'.
-TP.ac(1,2,TP.ac(4,5,6)).format('The array as JSON: {{%% JSONSource}}');
+TP.ac(1, 2, TP.ac(4, 5, 6)).format('The array as JSON: {{%% JSONSource}}');
 ```
 
 producing:
@@ -584,23 +619,23 @@ The array as JSON: [1,2,[4,5,6]]
 Other kinds of 'representations' that all objects respond to include:
 
 ```
-//      .as('String')
-TP.ac(1,2,TP.ac(4,5,6)).format('The array as a String: {{value %: String}}');
+//      <obj>.as('String')
+TP.ac(1, 2, TP.ac(4, 5, 6)).format('The array as a String: {{value %: String}}');
 
-//      .as('Source')
-TP.ac(1,2,TP.ac(4,5,6)).format('The array as JS source: {{value %% Source}}');
+//      <obj>.as('Source')
+TP.ac(1, 2, TP.ac(4, 5, 6)).format('The array as JS source: {{value %% Source}}');
 
-//      .as('DumpString')
-TP.ac(1,2,TP.ac(4,5,6)).format('The array as a dump String: {{value %% DumpString}}');
+//      <obj>.as('DumpString')
+TP.ac(1, 2,TP.ac(4, 5, 6)).format('The array as a dump String: {{value %% DumpString}}');
 
-//      .as('HTMLString')
-TP.ac(1,2,TP.ac(4,5,6)).format('The array as an HTML String: {{value %% HTMLString}}');
+//      <obj>.as('HTMLString')
+TP.ac(1, 2,TP.ac(4, 5, 6)).format('The array as an HTML String: {{value %% HTMLString}}');
 
-//      .as('PrettyString')
-TP.ac(1,2,TP.ac(4,5,6)).format('The array as a pretty String: {{value %% PrettyString}}');
+//      <obj>.as('PrettyString')
+TP.ac(1, 2,TP.ac(4, 5, 6)).format('The array as a pretty String: {{value %% PrettyString}}');
 
-//      .as('XMLString')
-TP.ac(1,2,TP.ac(4,5,6)).format('The array as an XML String: {{value %% XMLString}}');
+//      <obj>.as('XMLString')
+TP.ac(1, 2,TP.ac(4, 5, 6)).format('The array as an XML String: {{value %% XMLString}}');
 ```
 
 As stated before, if an `as...()` method cannot be found on the receiving
@@ -655,7 +690,7 @@ Note also that there are a number of TIBET types that can be used to convert
 data. One is `TP.core.XMLRPCNode`:
 
 ```
-TP.ac(1, 2 ,TP.hc('foo', 'bar')).as('TP.core.XMLRPCNode');
+TP.ac(1, 2 , TP.hc('foo', 'bar')).as('TP.core.XMLRPCNode');
 ```
 
 which produces:
@@ -669,7 +704,7 @@ which produces:
 Using this in a template:
 
 ```
-TP.ac(1, 2 ,TP.hc('foo', 'bar')).format('The content as XML-RPC is: {{value %% TP.core.XMLRPCNode}}');
+TP.ac(1, 2 , TP.hc('foo', 'bar')).format('The content as XML-RPC is: {{value %% TP.core.XMLRPCNode}}');
 ```
 
 which produces:
@@ -706,6 +741,9 @@ splat' syntax (`%%*`):
 TP.ac(1, 2, 'that\'s cool').format('The list is {{value %%* html:ul}}');
 ```
 
+That `%%*` serves the same purpose as supplying a value of 'true' for the
+'repeat' formatting control parameter.
+
 #### Using named sub templates
 
 As stated before, if an `as...()` method cannot be found on the receiving
@@ -737,7 +775,8 @@ This is a row value: second
 
 Of course, we probably want to invoke the 'rowTemp' template as a 'partial' from
 another template. Given prior examples, this works how you might expect - just
-invoke it with our double-percent syntax. Because we're formatting the whole Array,
+invoke it with our double-percent syntax using the name that we registered the
+template under as the expression format. Because we're formatting the whole Array,
 we need to iterate over each entry to format it, so we use 'double-percent-splat':
 
 ```
@@ -757,7 +796,8 @@ This is a row value: third
 
 In addition to having 'named' sub templates, it is also possible to have 'inline'
 sub templates - templates that occur directly in the template format part of the
-template expression. Here's an example:
+template expression. Here's an example using an XML data source and an XPath
+access path to get the data and a sub template to format it with:
 
 ```
 dataElem = TP.tpelem('<foo><baz bar="moo"/></foo>');
@@ -806,6 +846,12 @@ access to the data object with 'data.', but the last one does because it is
 outside of the `{{:with}}...{{/with}}` block (the `{{/:with}}` ends the 'block'
 of statements covered under that `{{:with}}`).
 
+Also note that the `{{:with}}` itself can contain a sophisticated data path:
+
+```
+dataObj.format('Hi there {{:with foo.bar.baz}} {{stuff}} {{morestuff}} {{/:with}}.');
+```
+
 Another way helpers are used are as control structures.
 
 #### for
@@ -822,6 +868,37 @@ dataObj.format('Hi {{firstName}}. {{:for zipCodes}}You\'ve lived in zip: {{value
 Note how we use the word 'value' inside of the `{{:for}}` block to refer to each
 individual value. As stated earlier, this refers to the 'whole value' of the
 value being provided (in this case, the item at that spot in the array).
+
+Just like with the `{{:with}}` statement, the `{{:for}}` itself can contain a
+sophisticated data path:
+
+```
+dataObj.format('Hi there {{:for foo.bar.baz}} {{stuff}} {{morestuff}} {{/:for}}.');
+```
+
+##### `{{:for}}` special variables and block parameters
+
+Note that expressions inside of `{{:for}}` constructs in TIBET templates can use
+two special variables to access the item being processed and it's index in it's
+overall collection. These two variables are named `item` and `index`
+respectively.
+
+```
+dataObj = TP.hc('world', 'Earth', 'words', TP.ac('Where', 'will', 'we', 'go?'));
+dataObj.format('Hello {{world}}. {{:for words}}{{item}} is at: {{index}} {{/:for}}');
+```
+
+Note that using `item` is the same as using `value` as we've demonstrated
+previously (to access the 'whole value').
+
+Also, if you prefer, you can define two parameters to the `{{:for}}` block that
+will be set to the 'item' and 'index' values, so that you can use alternate
+names:
+
+```
+dataObj = TP.hc('world', 'Earth', 'words', TP.ac('Where', 'will', 'we', 'go?'));
+dataObj.format('Hello {{world}}. {{:for (thing, position) words}}{{thing}} is at: {{position}} {{/:for}}');
+```
 
 #### if...else
 
@@ -870,7 +947,8 @@ characters in the output of a template. It is easy enough to do this: simply use
 the backslash to escape the bracket, as you would in standard JavaScript:
 
 ```
-TP.dc().format('The year is: \{{{value%%YYYY}}\}');
+//  Note the double-backslash here because we're in Javascript ;-)
+TP.dc().format('The year is: \\{{{value%%YYYY}}\\}');
 ```
 
 which produces:
