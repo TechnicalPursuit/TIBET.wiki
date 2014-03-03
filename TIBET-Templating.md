@@ -345,7 +345,7 @@ TP.ac(1, 2, 3).format('The value at: 1 is: {{1}}');
 which produces:
 
 ```js
-This is a value: 1 is: 2
+The value at: 1 is: 2
 ```
 
 Note the use of the completely numeric 'aspect' - which works for Arrays.
@@ -961,16 +961,18 @@ The year is: {2014}
 
 It is possible to use URIs as template formats when templating data. This is
 another way of doing a 'partial' template in TIBET. To do this, a JavaScript or
-X(HT)ML template must be set as the resource content of a URI. Although this
-content will usually be referenced by a URL that is retrieved remotely, it is
-possible to register template content using a regular JavaScript String or
-markup element as the content of a URN:
+X(HT)ML template must be set as the resource content of a URI. That URI can then
+be referenced directly in the template as the template format and will be
+invoked to transform the data when the template is executed.
+
+Although this template URI will usually be a remote URL of some sort, in TIBET
+it is possible to register template content (a regular JavaScript String or
+markup element) as the content of a URN, which is useful for our demonstration
+here:
 
 ```js
 TP.uc('urn:tibet:rowTemplate').setResource('This is a row value: {{value}}\n');
 ```
-
-This will be perfect for exposition purposes for this demonstration.
 
 While it is possible to invoke this using the `transform()` method on the
 TP.core.URI type:
@@ -979,10 +981,11 @@ TP.core.URI type:
 TP.uc('urn:tibet:rowTemplate').transform(TP.ac('first', 'second', 'third'));
 ```
 
-it is more likely that you'll want to invoke it inline in a template:
+it is more likely that you'll want to reference and invoke it directly inline in
+a template:
 
 ```js
-'{{value %% urn:tibet:rowTemplate}}'.transform(TP.ac('first', 'second', 'third'));
+'The data is: {{value %% urn:tibet:rowTemplate}}'.transform(TP.ac('first', 'second', 'third'));
 ```
 
 #### Partial templates
@@ -993,6 +996,7 @@ is necessary to `TP.wrap()` the native XHTML node returned by `TP.xhtmlnode()`
 into a TIBET type to use as the template):
 
 ```js
+//  Define a template with 2 elements in it.
 templateElem = TP.wrap(TP.xhtmlnode('<span><span id="header">The header is: {{value}}</span><span id="body">The body is: {{value}}</span></span>'));
 TP.uc('urn:tibet:tableTemplate').setResource(templateElem);
 ```
@@ -1000,13 +1004,16 @@ TP.uc('urn:tibet:tableTemplate').setResource(templateElem);
 and then use it (note the use of an XPointer 'barename' here):
 
 ```js
+//  Invoke the template, but refer only to the 'body' element
 '{{value %% urn:tibet:tableTemplate#body}}'.transform('Hi there'));
 ```
 
 ### Out-of-band data in templating expressions
 
-It is possible to include 'out-of-band' data within a templating expression. To
-do this, we can reference data in a URL as the data source.
+As a counterpart to using data referenced by a URI as the template format in a
+templating expression, it is possible to use data referenced by a URI as the
+template value. In this way, we can include 'out-of-band' data within a
+templating expression.
 
 To demonstrate, let's register a template like we did before:
 
@@ -1014,7 +1021,8 @@ To demonstrate, let's register a template like we did before:
 TP.uc('urn:tibet:rowTemplate').setResource('This is a row value: {{value}}\n');
 ```
 
-And then let's register a JavaScript Array with another URN:
+And then let's register a JavaScript Array with another URN. We'll use this as
+the data source:
 
 ```js
 TP.uc('urn:tibet:rowData').setResource(TP.ac('first', 'second', 'third'));
@@ -1022,14 +1030,15 @@ TP.uc('urn:tibet:rowData').setResource(TP.ac('first', 'second', 'third'));
 
 Now we can use a transformation in this way. Note that no data source is being
 supplied to the transform call in this case, since the data is coming from the
-`rowData` URN:
+`urn:tibet:rowData` URN:
 
 ```js
 'The row data is: {{urn:tibet:rowData %% urn:tibet:rowTemplate}}'.transform();
 ```
 
 If there was other data that was also being templated that didn't come from
-`rowData`, that data would need to be supplied to the transform() call:
+`urn:tibet:rowData`, that data would need to be supplied to the `transform()`
+call:
 
 ```js
 'The row data is: {{urn:tibet:rowData %% urn:tibet:rowTemplate}}, but the other data is: {{otherData}}'.transform(TP.hc('otherData', 'Some other data'));
