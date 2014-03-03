@@ -1182,10 +1182,10 @@ handle to that URN and set its content:
 ```js
 // Shorthand version of TP.URI.construct() to acquire our URN (note that we are
 // *NOT* acquiring the object - the URN's resource).
-var ce = TP.uc('currentEmployee');
+var currentEmp = TP.uc('currentEmployee');
 
 // Update content to be the latest emp record from the master table.
-ce.setContent(emp);
+currentEmp.setContent(emp);
 ```
 
 URI's `setContent()` method works just like `set()`, and signals `ContentChange`
