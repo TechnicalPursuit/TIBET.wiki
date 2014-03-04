@@ -1,3 +1,7 @@
+# Testing
+
+## Introduction
+
 TIBET is different from most other JavaScript frameworks. Not only are
 there numerous syntactic differences there are clear functional
 differences. The result is we felt we'd be limiting TIBET, and limiting
@@ -16,18 +20,15 @@ Our goals for TIBET's test framework included:
 Before we go any further let's review some terminology. Our base terminology
 mirrors xUnit terminology surrounding testing:
 
-Test Runner: The component responsible for executing tests.
-
-Test Case: A single test, aka a 'Test' or 'Test Function'.
-
-Test Suite: A collection of zero or more tests. Often shares fixtures.
-
-Test Fixture: An object or other component which supports running a test.
+- Test Runner: The component responsible for executing tests.
+- Test Case: A single test, aka a 'Test' or 'Test Function'.
+- Test Suite: A collection of zero or more tests. Often shares fixtures.
+- Test Fixture: An object or other component which supports running a test.
 
 With that out of the way let's examine each of our goals for TIBET testing in a
 bit more detail.
 
-### Testing OO-bjects
+## Testing OO-bjects
 
 The fundamental guarantee of object-oriented languages is that
 instances of a type should behave consistently with instances of
