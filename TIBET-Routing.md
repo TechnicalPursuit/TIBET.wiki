@@ -1,3 +1,5 @@
+## Introduction
+
 Routing maps an incoming URL request to an appropriate handler. This
 functionality is a central feature of how web servers function and it's
 a powerful way to help manage your client-side logic as well.

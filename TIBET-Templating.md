@@ -1,5 +1,3 @@
-# Templating
-
 ## Introduction
 
 Templating is one of the core capabilities on most JavaScript frameworks and

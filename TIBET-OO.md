@@ -1,3 +1,5 @@
+## Introduction
+
 Back in 1997 we built a 50,000 line JavaScript application that ran entirely in
 the browser using nothing but JSON on the wire to communicate with an Oracle
 database. To organize the code via types we used a `.clone()` method similar to

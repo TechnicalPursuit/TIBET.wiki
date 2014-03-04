@@ -1,5 +1,3 @@
-# Signaling
-
 ## Introduction
 
 Signaling is central to how everything in TIBET operates, from event handling to

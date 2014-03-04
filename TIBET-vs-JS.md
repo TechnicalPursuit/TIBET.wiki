@@ -1,3 +1,5 @@
+## Introduction
+
 TIBET isn't JavaScript, it's just written in it. That sounds extreme but in
 some sense it's better to start with this extreme standpoint and work our way
 back to reality.

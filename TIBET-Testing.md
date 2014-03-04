@@ -1,5 +1,3 @@
-# Testing
-
 ## Introduction
 
 TIBET is different from most other JavaScript frameworks. Not only are

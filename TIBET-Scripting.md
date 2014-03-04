@@ -1,3 +1,5 @@
+## Introduction
+
 The [TIBET Shell](The-TIBET-Shell) and [Tag Library](The-TIBET-Tag-Library) give
 you a lot of raw material for scripting your applications via markup. In this
 document we'll explore some common scenarios which should help you get more out
