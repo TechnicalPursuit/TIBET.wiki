@@ -1014,7 +1014,7 @@ would be.
 So, to set up a change notification from the markup represented by this GUI:
 
 ```xhtml
-<input type="text" id="lname"/>
+<input type="text" id="lname" on:change="LnameChange"/>
 ```
 
 down into the model, we simply add this handler to our subtype of Application
