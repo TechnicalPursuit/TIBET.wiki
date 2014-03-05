@@ -1,3 +1,5 @@
+## Introduction
+
 Data binding is the common term used to describe mapping fields in a model to
 various aspects of a user interface.
 
@@ -7,17 +9,17 @@ model. If you're not familiar with Change notification as described in [TIBET
 Signaling](TIBET-Signaling) you should take a few minutes to read over that
 document before proceeding.
 
-Everything you can do via binding syntax can be done using signaling however,
+Everything you can do via binding syntax can be done using signaling. However,
 TIBET's binding sugars:
 
-- eliminate boilerplate Change notification handlers,
-- support one-way and two-way observation and update, and
-- integrate with TIBET Shell for formatting and validation.
+- eliminate boilerplate Change notification handlers
+- support one-way and two-way observation and update
+- integrate with TIBET Shell for formatting and validation
 
 Before we dive into data binding proper, let's quickly review how you can use
 TIBET's signaling infrastructure to provide MVC behavior via automatic binding.
 
-# Auto-binding
+## Auto-binding
 
 As TIBET's signaling discussion outlines, changes to the UI are automatically
 conveyed to responder chain objects including tags, URI controllers, and
@@ -33,18 +35,20 @@ handler logic on any of the controllers which are in force to update your views.
 
 Here's a simple example of observing a change notification from an input field
 and updating a currentEmployee model object with the new value from the field.
-We use the on:change attribute to trigger LnameChange when the field value
-changes:
+We use the `on:change` attribute to trigger the `LnameChange` signal when the
+field value changes:
 
-```
+```xhtml
 <input type="text" id="lname" on:change="LnameChange"/>
 ```
 
-We implement onLnameChange in our Application controller to handle the signal:
+We implement `onLnameChange` in our Application controller to handle the signal:
 
-```
-Application.addHandler('onLnameChange', function(s) {
-    var value = s.getNewValue();
+```js
+//  This assumes that 'APP.TestApp' has been created as a subtype of
+//  'TP.core.Application'
+APP.TestApp.addHandler('onLnameChange', function(signal) {
+    var value = signal.getValue();
     var model = TP.uc('urn:tibet:currentEmployee');
     model.set('lname', value);
 });
@@ -57,13 +61,15 @@ handler for, but that's all. The connection itself is completely automatic.
 ### Auto-Binding (Model to Controller)
 
 Assuming we have a model with an ID of CurrentEmployee, if we change the model
-using any mutator such as set(), setSalary(), etc. a Change signal will be
-triggered. Since the Application and URI controllers are in every signal
+using any mutator such as `set('salary')`, `setSalary()`, etc. a `Change` signal 
+will be triggered. Since the Application and URI controllers are in every signal
 responder chain we can implement a handler to reflect these changes in the UI:
 
-```
-Application.addHandler('onLnameChangeOfCurrentEmployee', function(s) {
-    var value = s.getNewValue();
+```js
+//  This assumes that 'APP.TestApp' has been created as a subtype of
+//  'TP.core.Application'
+APP.TestApp.addHandler('onLnameChangeOfCurrentEmployee', function(signal) {
+    var value = signal.getValue();
     //  TP.sys.uidoc() gives us the document of the current UI 'canvas' and
     //  this call returns a TIBET 'wrapper' around the element
     var field = TP.sys.uidoc().getElementById('lname');
@@ -73,17 +79,20 @@ Application.addHandler('onLnameChangeOfCurrentEmployee', function(s) {
 
 For this example we didn't need to edit the UI or do anything special to the
 model object. We just implement the proper handler and the connection is made
-automatically by the signaling infrastructure when the model signals Change.
+automatically by the signaling infrastructure when the model signals `Change`.
 
 ### Auto-binding (Bi-Directional)
 
-Our first example used a handler name of 'onLnameChange'. It turns out that
+Our first example used a handler name of `onLnameChange`. It turns out that
 depending on configuration that handler could be called from both the UI and the
-model. Both signal LnameChange so our first handler could be bi-directional:
+model. Both signal `LnameChange` so our first handler could be bi-directional,
+eliminating the need for the second handler:
 
-```
-Application.addHandler('onLnameChange', function(s) {
-    var value = s.getNewValue();
+```js
+//  This assumes that 'APP.TestApp' has been created as a subtype of
+//  'TP.core.Application'
+APP.TestApp.addHandler('onLnameChange', function(signal) {
+    var value = signal.getValue();
     //  TP.sys.uidoc() gives us the document of the current UI 'canvas' and
     //  this call returns a TIBET 'wrapper' around the element
     var field = TP.sys.uidoc().getElementById('lname');
@@ -96,19 +105,19 @@ Application.addHandler('onLnameChange', function(s) {
 ```
 
 Here we've implemented a handler which automatically updates both the model and
-the UI any time a change to lname occurs, regardless of its source.
+the UI any time a change to `lname` occurs, regardless of its source.
 
 TIBET's change notification machinery won't signal unless a true change takes
 place so we don't have to worry about recursive notification. Even so, we
 can keep things more efficient by passing false to the `set()` calls to skip
 notification checks.
 
-# Simple Binding 
+## Simple Binding 
 
 If you look at the code in the previous examples you start to see a common
 pattern of getting a value, getting an object, and setting one of the object's
 properties to that value. This pattern is so common that it's more maintainable
-in many cases to use data binding syntax as sugar to replace all that
+in many cases to use data binding syntax as sugar to replace all of that
 boilerplate code.
 
 In TIBET the characters used to signal an expression to be processed is a
@@ -119,16 +128,16 @@ and `'}}}'`.
 
 Expressions processed by the binding subsystem are [TIBET Shell]
 (The-TIBET-Shell) expressions, which means you have a fair amount of flexibility
-in specifying your data sources. One common approach is to refer to a URN
-holding the data:
+in specifying your data sources. One common approach is to use TIBET URIs to
+refer to your data. Here is an example URN that holds a piece of TIBET data:
 
-```
+```xhtml
 <input type="text" value="{{{urn:tibet:currentEmployee#tibet(lname)}}}"/>
 ```
 
 You can also place the binding syntax outside of an element as in:
 
-```
+```xhtml
 <span>{{{urn:tibet:currentEmployee#tibet(lname)}}}</span>
 ```
 
@@ -146,17 +155,74 @@ TIBET's built-in tag types will automatically process their data sources in the
 appropriate fashion without the need for special repeat syntax, provided you
 bind them to the right source data type.
 
-# Binding Scopes
+### Access Paths and XPointers
+
+You may be unfamiliar with the URI syntax above, so a short explanation is in
+order. To reference data in URIs, TIBET uses the W3C standard 'XPointer' syntax.
+This allows for a simple and extensible syntax to refer to data ***within*** a
+resource at the end of a URI.
+
+If you've done HTML development in the past, you are probably familiar with a
+link to an anchor being formed like this:
+
+```xhtml
+http://www.foo.com/index.html#bar
+```
+
+This will link to an anchor element within the `index.html` document with an
+`id` of `bar`:
+
+```xhtml
+<!-- This is the content of http://www.foo.com/index.html -->
+<a href="..." id="bar"/>
+```
+
+XPointer syntax is an enhancement to this. In addition to supporting this
+syntax (what XPointer calls a 'barename' - although in XPointer, barenames can
+point to any element with that `id`, not just an anchor element), it also allows
+you to put queries at the end of a URL, inside of what XPointer calls a 'scheme'.
+Here's an XPointer URL that queries the URI's resource - an XML document - for
+all of its elements.
+
+```xhtml
+//  An alternative scheme for 'xpath1' here would be 'xpointer'
+http://www.foo.com/data.xml#xpath1(//*)
+```
+
+In the example above, you see usage of TIBET's `#tibet(...)` XPointer scheme.
+This is a TIBET-supported scheme that allows you to query JavaScript data using
+an extended form of the commonly used 'dot-separated' notation. We'll see more
+examples of this below.
+
+By supporting XPointer syntax TIBET allows clean, durable and
+standards-compliant access to either local or remote data across the system.
+
+For more information on access paths, see [TIBET Access Paths](TIBET-Access-Paths).
+
+#### URN shorthand
+
+Because 'TIBET URNs' (i.e. URNs formed by `urn:tibet:`) are so common, TIBET
+allows a shorthand form to be used - `urn::`. This means that the
+`urn:tibet:currentEmployee` syntax that you see above can be shortened to
+`urn::currentEmployee`. The remaining examples in this document will use this
+shortened form.
+
+For more information on URIs, including URNs and 'virtual' URIs, see [TIBET URIs](TIBET-URIs).
+
+## Binding Scopes
 
 A binding scope is a resolution context for relative binding expressions on an
-element or its descendants.
+element or its descendants. That resolution context can be determined either by
+using a URI or by using a TIBET type. Let's look at both forms.
+
+#### Via TIBET URIs
 
 In the form below we use TIBET's `bind:scope` attribute to reference our
-previous currentEmployee URN. Within the form we can then use simple property
+previous `currentEmployee` URN. Within the form we can then use simple property
 names to access individual fields:
 
-```
-<form bind:scope="urn:tibet:currentEmployee#tibet($_)">
+```xhtml
+<form bind:scope="urn::currentEmployee">
     <input type="text" value="{{{fname}}}"/>
     <input type="text" value="{{{lname}}}"/>
     <input type="text" value="{{{phone}}}"/>
@@ -166,13 +232,58 @@ names to access individual fields:
 ```
 
 You can nest scopes to any degree, the only caveat is that each relative path
-segment must make sense as input to a series of get() calls. In the previous
-example the 'fname' bind is equivalent to
-`TP.uc('urn:tibet:currentEmployee').get('fname')`. 
+segment must make sense as input to a series of `get()` calls. In the previous
+example the `fname` bind is equivalent to
+`TP.uc('urn::currentEmployee').get('fname')` (the `TP.uc()` call creates and
+uniques instances of TIBET URIs).
+
+Note here that, unlike the previous simple example, there is no `#tibet(...)`
+scheme indicator anywhere to be found. This is because it is simply not needed.
+The URI has already been formed in the outer scope and, as long as the `get()`
+chain can be computed by traversal, the scheme isn't relevant.
 
 Let's look at a more complex example involving nested scopes:
 
+```xhtml
+<body bind:scope="urn::currentData">
+    <span bind:scope="employee">
+        <header>
+            <h1>{{{fname}}} {{{lname}}}</h1>
+        </header>
+
+        <form>
+            <input type="text" value="{{{fname}}}"/>
+            <input type="text" value="{{{lname}}}"/>
+            <input type="text" value="{{{phone}}}"/>
+            <input type="text" value="{{{dob}}}"/>
+            <input type="text" value="{{{salary}}}"/>
+        </form>
+    </span>
+
+    <footer>...</footer>
+
+</body>
 ```
+
+Note that if you were to 'flatten' one of these expressions (say, the one
+referring to the first name) into a standalone URL, you would see the following:
+
+```
+urn::currentData#tibet(employee.fname)
+```
+
+#### Via TIBET types
+
+In addition to their role in signal responder chains your Application and URI
+controllers also serve as implicit binding scopes. In other words binds can
+automatically rely on these controllers to provide their data. If you're
+unfamiliar with TIBET responder chains, read more about them:
+[TIBET-Signaling](TIBET-Signaling).
+
+Let's repeat our last scoping example, this time using a TIBET
+`TP.core.URIController` subtype to determine the data source object:
+
+```xhtml
 <body bind:scope="EmployeeController">
     <span bind:scope="currentEmployee">
         <header>
@@ -193,37 +304,31 @@ Let's look at a more complex example involving nested scopes:
 </body>
 ```
 
-Here we've replaced our absolute URN with a reference to an EmployeeController
-type (on a `bind:scope` attribute on the `<body>`) and a currentEmployee aspect
-(on a `<span>` element containing a `bind:scope` attribute) to create a nested
-bind structure.
+Here we've replaced our absolute URN with a reference to an `EmployeeController`
+type (on a `bind:scope` attribute on the `<body>` element) and a
+`currentEmployee` aspect (on a `<span>` element containing a `bind:scope`
+attribute) to create a nested bind structure.
 
-The following code implements what's needed to support the updated markup:
+The following code implements what is needed to support the updated markup:
 
-```
-Controller.addSubtype('EmployeeController');
-
-EmployeeController.addTypeAttribute('currentEmployee', 
-    TP.uc('urn:tibet:currentEmployee'));
-
-EmployeeController.addTypeMethod('getCurrentEmployee', function() {
-    return this.$get('currentEmployee');
+```js
+//  This assumes that 'APP.EmployeeController' has been created as a subtype of
+//  'TP.core.Controller'
+APP.EmployeeController.addTypeMethod('getCurrentEmployee', function() {
+    TP.uc('urn::currentEmployee'));
 });
 ```
 
-Implementing `getCurrentEmployee` allows our binding expression,
-`EmployeeController.get('currentEmployee')`, to be successful. The object
-returned can then be accessed via `get()` to acquire individual field data.
+Implementing `getCurrentEmployee` allows a binding expression of
+`EmployeeController.get('currentEmployee')` to succeed. The object
+returned can then be accessed via `get()` to acquire individual field data as
+part of a `get()` chain.
 
-### Automatic Scopes
+#### Automatic Scoping by binding with Types
 
-In addition to their role in signal responder chains your Application and URI
-controllers also serve as implicit binding scopes. In other words binds can
-automatically rely on these controllers to provide their data.
+We could have implemented our previous page without an `EmployeeController`:
 
-We could have implemented our previous page without an EmployeeController:
-
-```
+```xhtml
 <body>
     <span bind:scope="currentEmployee">
         <header>
@@ -246,11 +351,15 @@ We could have implemented our previous page without an EmployeeController:
 
 As long as we implement the following code our binds work as expected:
 
-```
-Application.addTypeAttribute('currentEmployee', 
-    TP.uc('urn:tibet:currentEmployee'));
+```js
+//  This assumes that 'APP.TestApp' has been created as a subtype of
+//  'TP.core.Application'
+APP.TestApp.addTypeAttribute('currentEmployee', 
+    TP.uc('urn::currentEmployee'));
 
-Application.addHandler('getCurrentEmployee', function(s) {
+APP.TestApp.addHandler('getCurrentEmployee', function(signal) {
+    //  Note how we use $get() here to avoid recursion - get('currentEmployee')
+    //  will call us back
     return this.$get('currentEmployee');
 });
 ```
@@ -261,9 +370,36 @@ check Application and URI-routed controllers to resolve binding expressions.
 
 Keep in mind that automatic scopes are only leveraged when the binding
 expression is a relative expression. When the binding expression refers to an
-absolute object (such as a URN) the top-level scope is implicit in the path.
+absolute object (such as a URN) the top-level scope is specified in the path and
+the scoping chain is ignored for that expression:
 
-# Repeating Binds
+```xhtml
+<body>
+    <span bind:scope="currentEmployee">
+        <header>
+            <!-- These pay attention to the bind scope -->
+            <h1>{{{fname}}} {{{lname}}}</h1>
+        </header>
+
+        <form>
+            <!-- This does NOT pay attention to the bind scope - it's an absolute reference-->
+            <span>There are: {{{urn:tibet:employeecount}}} employees.</span>
+
+            <!-- These pay attention to the bind scope -->
+            <input type="text" value="{{{fname}}}"/>
+            <input type="text" value="{{{lname}}}"/>
+            <input type="text" value="{{{phone}}}"/>
+            <input type="text" value="{{{dob}}}"/>
+            <input type="text" value="{{{salary}}}"/>
+        </form>
+    </span>
+
+    <footer>...</footer>
+
+</body>
+```
+
+## Repeating Binds
 
 Our discussion so far has focused on detail fields in a master/detail scenario.
 What about the master portion? How do we go about generating a set of repeating
@@ -273,7 +409,7 @@ Below we've got a simple table with default header values and a single `<tr>`
 which contains a set of `<td>` elements, one per column. The row element also
 includes a `bind:repeat` attribute referencing 'employees' as a model object.
 
-```
+```xhtml
 <table>
     <thead>
         <tr>
@@ -287,29 +423,45 @@ includes a `bind:repeat` attribute referencing 'employees' as a model object.
 
     <tbody>
         <tr bind:repeat="employees">
+            <td><input type="text" value="{{{fname}}}"/></td>
+            <td><input type="text" value="{{{lname}}}"/></td>
+            <td><input type="text" value="{{{phone}}}"/></td>
+            <td><input type="text" value="{{{dob}}}"/></td>
+            <td><input type="text" value="{{{salary}}}"/></td>
+        </tr>
+    </tbody>
+</table>
+```
+
+In this example TIBET will locate the `employees` object and iterate across it.
+For each iteration the entire row and its descendent elements will be cloned to
+produce a new row for each item in the employee collection.
+
+Remember how we said earlier that TIBET binding expressions are really just
+TIBET Shell expressions? Well, you can think of the repeating portion of the
+above markup rewritten as:
+
+```xhtml
+        <tr bind:repeat="employees">
             <td><input type="text" value="{{{$_.fname}}}"/></td>
             <td><input type="text" value="{{{$_.lname}}}"/></td>
             <td><input type="text" value="{{{$_.phone}}}"/></td>
             <td><input type="text" value="{{{$_.dob}}}"/></td>
             <td><input type="text" value="{{{$_.salary}}}"/></td>
         </tr>
-    </tbody>
-</table>
 ```
-
-In this example TIBET will locate the 'employees' object and iterate across it.
-For each iteration the entire row and its descendent elements will be cloned to
-produce a new row for each item in the employee collection.
 
 As TIBET iterates in response to the `bind:repeat` attribute value it places the
 current item from the model into the TIBET shell variable `$_`. We reference
 this variable to access the individual slots we need for each `<td>` element.
+This can be omitted in simple `bind:repeat`s like this, but officially this is
+what is happening.
 
 You can use `bind:repeat` to perform simplified range iteration using TIBET's
 access path range/slice syntax. Let's say we only want the first ten employee
 records:
 
-```
+```xhtml
 <tr bind:repeat="employees.[1:10]">
   ...
 </tr>
@@ -328,13 +480,14 @@ needed. Here we're iterating across odd indices from 1 through 10
 </tr>
 ```
 
-When using `bind:repeat` the `$SCOPE` for your templated content will be taken
-from whatever `bind:scope` in context.
+Again, because we are using the TIBET Shell for these expressions, note that
+when using `bind:repeat` the shell variable `$SCOPE` for your templated content
+will be taken from whatever `bind:scope` is in context.
 
 For more information on TIBET's access path capabilities, including range/slice
 syntax, see [TIBET Access Paths](TIBET-Access-Paths).
 
-# Nested Binds
+## Nested Binds
 
 Binds can be nested. In the example below we have a table displaying address
 information nested within a larger table displaying employee records. (All
@@ -342,7 +495,7 @@ discussions of whether lists or other HTML would be more semantic aside). In the
 nested table we reference `$_.<address>` as a bind scope and subsequently access
 each field from that scope to display the nested table information.
 
-```
+```xhtml
 <table>
 
     <thead>
@@ -358,10 +511,10 @@ each field from that scope to display the nested table information.
     <tbody>
         <tr bind:repeat="employees">
 
-            <td><input type="text" value="{{{$_.fname}}}"/></td>
-            <td><input type="text" value="{{{$_.lname}}}"/></td>
-            <td><input type="text" value="{{{$_.phone}}}"/></td>
-            <td><input type="text" value="{{{$_.dob}}}"/></td>
+            <td><input type="text" value="{{{fname}}}"/></td>
+            <td><input type="text" value="{{{lname}}}"/></td>
+            <td><input type="text" value="{{{phone}}}"/></td>
+            <td><input type="text" value="{{{dob}}}"/></td>
             <td>
                 <table>
                     <thead>
@@ -374,7 +527,7 @@ each field from that scope to display the nested table information.
                     </thead>
 
                     <tbody>
-                        <tr bind:scope="$_.address">
+                        <tr bind:scope="address">
                             <td><input type="text" value="{{{street}}}"/></td>
                             <td><input type="text" value="{{{city}}}"/></td>
                             <td><input type="text" value="{{{state}}}"/></td>
@@ -390,18 +543,18 @@ each field from that scope to display the nested table information.
 </table>
 ```
 
-When you're working with nested repeats TIBET will automatically update `$_` and
-other binding variables within each nested scope to ensure that the appropriate
-variable resolution occurs for each iteration context.
+Note that you're working with nested repeats TIBET will automatically update the
+`$_`, `$CONTEXT` and other shell variables within each nested scope to ensure
+that the appropriate variable resolution occurs for each iteration context.
 
-# CRUD Support
+## CRUD Support
 
 When dealing with the master portion of a master/detail application one of the
 central questions is how to support the various CRUD methods (Create, Retrieve,
 Update, Delete) which allow modifying the collection?
 
 TIBET expects a certain set of signals specific to item manipulation within a
-collection. By ensuring that you trigger these signals and target them at the
+collection. By ensuring that you trigger these signals and targeting them at the
 proper model containers you can easily process CRUD updates for your model
 objects.
 
@@ -413,10 +566,10 @@ so many alternatives for the UI control which might trigger it.
 
 Whether it's an input field triggering Create on Change, an empty table row that
 triggers Create on Focus, or an Add button which triggers Create on Activate,
-our task is the same: bind activation of a control to the CreateItem operation
-of a model.
+our task is the same: bind activation of a control to the 'create item'
+operation of a model.
 
-```
+```xhtml
 <input type="text" on:change="CreateItem" bind:scope="employees"/>
 ```
 
@@ -448,8 +601,8 @@ values.
 ### Retrieve (aka Read)
 
 Retrieve operations are what most binds do by default. In our examples thus far
-we've identified a model and the resulting record(s) are read and processed
-by whatever logic our tags and attributes imply. 
+we've identified a model and the resulting record(s) are read and processed by
+whatever logic our tags and attributes imply. 
 
 Retrieve expressions are processed by TIBET as access paths, paths which
 essentially define a sequence of `get()` calls. The `get()` calls are rooted at
@@ -459,7 +612,7 @@ binding scope.
 While they're usually triggered implicitly, retrieve operations can also be
 triggered using a `RetrieveItem` signal containing the record identifier being
 requested (or an access path). If you want an entire collection you can use a
-record identifier of '*'.
+record identifier of `*`.
 
 ### Update
 
@@ -471,7 +624,7 @@ In a repeating context TIBET uses `$SELECTION` to determine the record
 identifiers to be updated. Since model data is dynamic and the various elements 
 may be reordered these ID computations are typically done on the fly.
 
-```
+```xhtml
 <tr bind:repeat="employees">
     <td><input type="text" value="{{{$_.fname}}}"/></td>
     <td><input type="text" value="{{{$_.lname}}}"/></td>
@@ -484,7 +637,7 @@ may be reordered these ID computations are typically done on the fly.
 In a non-repeating context the current item's bind implicitly defines the
 target:
 
-```
+```xhtml
 <form bind:scope="currentEmployee">
     <input type="text" value="{{{fname}}}"/>
     <input type="text" value="{{{lname}}}"/>
@@ -496,7 +649,7 @@ target:
 
 As with Retrieve, you can directly trigger an item update on a model using an
 `UpdateItem` signal. If you provide a set of record IDs then the update values
-are applied to all the records identified. Use '*' to update all records.
+are applied to all the records identified. Use `*` to update all records.
 
 ### Delete
 
@@ -504,13 +657,13 @@ Delete is similar to update in that an existing record identifier is required,
 however no payload is necessary since no data is being altered. A `DeleteItem`
 signal is all that's needed.
 
-```
+```xhtml
 <button on:activate="DeleteItem" bind:scope="employees">Delete Item</button>
 ```
 
 This example shows a Delete button which will remove the current `$SELECTION` (a
 list of selected items) from our model. Note that the `$SELECTION` variable
-reference is implicit. When a DeleteItem signal is triggered the record
+reference is implicit. When a `DeleteItem` signal is triggered the record
 specifier defaults to `$SELECTION`. You can target individual items using any
 value which specifies the records to delete. Use `'*'` to delete all records.
 
@@ -519,7 +672,7 @@ value which specifies the records to delete. Use `'*'` to delete all records.
 To support CRUD signal processing it's important that your model objects
 implement one or more of:
 
-```
+```js
 onCreateItem
 onRetrieveItem
 onUpdateItem
@@ -527,8 +680,8 @@ onDeleteItem
 ```
 
 TIBET includes Content types which can wrap JSON and/or XML data to provide
-support for the various \*Item signals used for CRUD operations. This allows you
-to quickly wrap raw JSON or XML and use it to drive your UI.
+support for the various `*Item` signals used for CRUD operations. This allows
+you to quickly wrap raw JSON or XML and use it to drive your UI.
 
 The Content hierarchy not only includes support for CRUD methods but support for
 associating a schema (either XML Schema or JSON Schema) with the content being
@@ -544,29 +697,29 @@ To target a specific model we need to ensure that we tell TIBET it belongs in
 the responder chain. The simplest way to do that is by adding a `bind:scope`
 attribute to the element in question:
 
-```
+```xhtml
 <input type="text" on:change="CreateItem" bind:scope="employees"/>
 ```
 
 Here we've added the `bind:scope` attribute to our new item input field. Now
-when the CreateItem signal is fired TIBET will include whatever object is
+when the `CreateItem` signal is fired TIBET will include whatever object is
 returned by `$SCOPE.get('employees')` on the front of the responder chain.
 
 Why does `bind:scope` affect your responder chain? In this case the answer is
-because we're talking about CRUD \*Item signals. Recall that TIBET uses both the
-signal origin and signal type to determine responder and dispatch policies. The
-CRUD signals point to a responder policy which relies on binding scopes rather
-than other objects to define its responder chain.
+because we're talking about CRUD `*Item` signals. Recall that TIBET uses both
+the signal ***origin*** and signal ***type*** to determine responder and
+dispatch policies. The CRUD signals point to a responder policy which relies on
+binding scopes rather than other objects to define its responder chain.
 
 ### Scoped Variables
 
-The `$_` variable unique in that the data it points to shifts slightly depending
-on whether we're iterating or not. In non-iterating context (which is, most of
-the time) `$_` is an alias for `$INPUT`, a TIBET Shell variable which is always
-set to the current input data. However, any time the shell is iterating,
-`$INDEX` (`$#`) holds the current index of the iteration, `$_` redirects to
-`$ITEM` (the current value of `$INPUT[$INDEX]`) and `$INPUT` refers to the
-overall collection.
+The `$_` variable is unique in that the data it points to shifts slightly
+depending on whether we're iterating or not. In a non-iterating context (which
+is, most of the time) `$_` is an alias for `$INPUT`, a TIBET Shell variable
+which is always set to the current input data. However, any time the shell is
+iterating, `$INDEX` (`$#`) holds the current index of the iteration, `$_`
+redirects to `$ITEM` (the current value of `$INPUT[$INDEX]`) and `$INPUT`
+refers to the overall collection.
 
 TIBET also maintains variables for `$FOCUS` (`$@`), and `$SELECTION` (`$*`)
 which allow you to access the currently focused item(s), and the currently
@@ -595,26 +748,25 @@ $*              Alias for $SELECTION            Alias for $SELECTION
 The [TIBET Shell](The-TIBET-Shell) documentation contains more information on
 shell variables and syntax.
 
-
-# Binds Impact The Responder Chain
+## Binds Impact The Responder Chain
 
 As implied by our discussion of the `bind:scope` attribute, binding attributes
 can alter the responder chain. 
 
 In the absence of binding attributes only your Application and URI controller
-objects are in the responder chain for Change or \*Item signals. If you think
-about it that makes sense since a Change signal from an object outside the DOM
+objects are in the responder chain for `Change` or `*Item` signals. If you think
+about it that makes sense since a `Change` signal from an object outside the DOM
 can't easily be mapped to any particular UI control. As a result TIBET defaults
 the responder chain to the objects it's sure of, Application and URI.
 
 By adding binding attributes you're telling TIBET which parts of the UI need to
-be in the responder chain for Change signals.
+be in the responder chain for `Change` signals.
 
-When a Change signal happens any elements with binding references which are
+When a `Change` signal happens any elements with binding references which are
 currently visible will be pushed into the responder chain. As a result the
-Change signal is ultimately delivered to the types in question for handling. The
-mix of types includes each tag type for any elements in the chain as well as any
-controller types which may be referenced in `bind:scope` declarations.
+`Change` signal is ultimately delivered to the types in question for handling.
+The mix of types includes each tag type for any elements in the chain as well as
+any controller types which may be referenced in `bind:scope` declarations.
 
 The nice thing about dispatching the Change signal to the various tag types is
 that, regardless of how complex a particular widget might be, the tag type is
@@ -624,8 +776,7 @@ There's a lot to consider when updating a UI control or a model that goes beyond
 simply setting or getting a value property. TIBET's tags-are-types approach lets
 each tag manage its requirements in a comprehensive yet encapsulated fashion.
 
-
-# Binding Variations
+## Binding Variations
 
 In our examples so far we've leveraged two variations of binding syntax without
 really defining what your options are. It turns out binds can be expressed in
@@ -641,16 +792,24 @@ A large number of binds relate to the `'value'` property of an element or tag.
 When that's the case you can use simple attributes in the `bind:` namespace to
 define how you want the element's value to be bound.
 
-All elements in TIBET will respond appropriately to `.set('value', ...)` and
-`.get('value', ...)` (including `<select>`) so you don't have to worry about the
-details. For example, `.set('value', ...)` on an `<span>` will set the
-`<span>`'s content while `.set('value', ...)` on an `<select>` will select the
-appropriate matching option.
+All types in TIBET that represent DOM Nodes will respond appropriately to
+`.set('value', ...)` and `.get('value', ...)`. For some Node types, such as Text
+and Comment nodes, the text value of the Node will be set. For Attribute nodes,
+the value of the Attribute will be set.
 
-To set the content of an `<select>`, you should use `set('content', ...)`. On
-most elements, like a `<span>`, `set('value', ...)` is 'aliased' to
-`set('content', ...)`, but this is overridden for most form elements (like
-`<input/>` fields and `<select/>` elements) to set their `'value'` property.
+For Element nodes, you can think of the `value` property as being aliased to the
+`content` property of the Element. Therefore, calling `.set('value', ...)` on
+the Element will set its `content`.
+
+Note that this behavior is overridden for many HTML form elements, such as
+`<input/>` fields, `<textarea/>` and `<select/>` elements. Calling
+`.set('value', ...)` on them will cause them to set their `'value'` property.
+
+For these form elements, a good example to see the difference between `value`
+and `content` is to consider the HTML `<select>` element. Calling
+`.set('value', ...)` on an `<select>` will select the appropriate matching
+option out of the possible `<option>` elements of the `<select>`. Therefore, to
+set the content of a `<select>`, you need to use `set('content', ...)`.
 
 In any case, if you bind to the `'value'` property most elements will simply do
 the right thing (i.e. the thing you would expect).
@@ -661,9 +820,9 @@ There are three forms of value binding attribute, one for each type of bind.
 
 A two-way bind to the element's value uses the `bind:io` attribute:
 
-```
+```xhtml
 <!-- Two-way binding using 'bind:io' -->
-<input type="text" bind:io="urn:tibet:currentEmployee#tibet(lname)"/>
+<input type="text" bind:io="urn::currentEmployee#tibet(lname)"/>
 ```
 
 With this syntax you can quickly do common binds for form elements where the
@@ -674,9 +833,9 @@ primary goal is to manipulate their value or content in and out of the model.
 A read-only bind, i.e. a bind which reads but does not update the model, can be
 accomplished using the `bind:in` attribute:
 
-```
+```xhtml
 <!-- One-way binding - read only using 'bind:in' -->
-<span bind:in="urn:tibet:currentEmployee#tibet(lname)"/>
+<span bind:in="urn::currentEmployee#tibet(lname)"/>
 ```
 
 Here we've set up a read-only binding which ensures that if the
@@ -690,9 +849,9 @@ You might wonder what a write-only bind would be good for. It turns out they're
 useful for controls which need to trigger activity on the model without setting 
 a value. Examples include add or delete buttons related to CRUD operations:
 
-```
+```xhtml
 <!-- One-way binding - write only using 'bind:out' -->
-<button id="add-item" bind:out="urn:tibet:employees">Add Item</button>
+<button id="add-item" bind:out="urn::employees">Add Item</button>
 ```
 
 The `bind:out` attribute defines a target for the bind but doesn't set up any
@@ -714,7 +873,7 @@ attribute in question.
 For example, if we want to update the class attribute of an element using a
 bind we'd need to use something like this:
 
-```
+```xhtml
 <!-- One-way bindings up into both the span's 'class' and it's 'value' (i.e. content) -->
 <span class="{{{bind:in=messageClass}}}">{{{bind:in=message}}}</span>
 ```
@@ -725,12 +884,12 @@ an error, or a status message. The content of the message is bound to the
 aspect of `$SCOPE`.
 
 The `bind:in=` prefix in our example tells TIBET these are read-only bindings so
-it's not necessary to wire up any change handlers from the UI.
+it's not necessary to wire up any change handlers from the UI back to the model.
 
 Depending on the tag and the attribute being bound, `bind:in` and `bind:io` can
 often be inferred and left off:
 
-```
+```xhtml
 <!-- On many occasions, 'bind:in' can be omitted -->
 <span class="{{{messageClass}}}">{{{message}}}</span>
 
@@ -748,19 +907,19 @@ attribute whose value you want to affect.
 Another alternate way to specify a bind is to use a separate `<bind:info/>`
 element linked to the target element through a `bind:id` attribute:
 
-```
+```xhtml
 <!-- Another way to bind to 'messageClass' and use it to set the value of the
 'class' attributes of the linked elements -->
 
 <bind:info id="message-bind" in="messageClass" value="@class"/>
-
+...
 <span bind:id="message-bind">{{{message}}}</span>
 <button bind:id="message-bind">Dismiss</button>
 ```
 
 Above we've recast our message example to use an external bind element to handle
 setting the class attribute of our `<span>`. We've also reused the bind to
-update a Dismiss button. Using a shared `<bind:info/>` element ensures the two
+update a `Dismiss` button. Using a shared `<bind:info/>` element ensures the two
 controls use synchronized CSS.
 
 Note how the content of the span is still bound separately to the `message`
@@ -776,9 +935,9 @@ shown so far.
 
 HTML and HTML5 include some attributes whose mere existence affects your UI.
 Examples are `checked`, `disabled`, `readonly`, and `required`. For these
-attributes existence alone causes them to have a value of `true` regardless of
-their actual content. For example, setting `disabled="false"` still results in
-the browser treating disabled as true.
+attributes their mere existence causes them to have a value of `true` regardless
+of their actual content. For example, setting `disabled="false"` still results
+in the browser treating disabled as 'true'.
 
 There are a couple of ways of dealing with these attributes, all of which
 require that you externalize the binding specification since you can't use the
@@ -790,19 +949,19 @@ The simplest way to manage existence attributes is to use their `exist:`
 variants. The `exist:` namespace provides attributes which map to the existence
 attributes. So we can update a checkbox's checked state as follows:
 
-```
+```xhtml
 <input type="checkbox" exist:checked="{{{binding_expression}}}" />
 ```
 
 In the example above we've used the `exist:checked` attribute to create a
-bind-driven checked attribute for our checkbox. You can do the same for all the
-existence attributes.
+bind-driven `checked` attribute for our checkbox. You can do the same for all
+the existence attributes.
 
 External binding elements also offer a solution for existence attributes:
 
-```
+```xhtml
 <bind:info id="ssn-bind" in="ssnRequired" exist="@required"/>
-
+...
 <input type="text" bind:id="ssn-bind" id="ssn-field"/>
 ```
 
@@ -811,7 +970,7 @@ want to manage based on the value of a bind expression. Using the `exist`
 attribute rather than the `value` attribute we control whether the `required`
 attribute exists, not its value.
 
-# Formatters
+## Formatters
 
 All our uses of binding syntax so far have been simple model references relative
 to some base URN or controller. That's somewhat by design since our feeling is
@@ -850,34 +1009,37 @@ This process is entirely independent of whether the control is bound to a model.
 
 If you visualize user-to-control data flow in UNIX pipe form you'd have:
 
-```
+```bash
 User | InputFormatter > Control
 
 ```
 
 Translating into the shell's contextual variables gives us this form:
 
-```
+```bash
 $INPUT | InputFormatter > $FOCUS
 ```
 
 In concrete terms an example might be an input formatter which formats according
 to a simple character substitution:
 
-```
+```xhtml
+<!-- The ui:format attribute here is a shortened form of: ui:format="{{%%@{@@@-@@@-@@@@}}}" -->
 <input type="phone" id="phone-field" ui:format="@{@@@-@@@-@@@@}" value="{{{phone}}}"/>
 ```
 
 or a simple number format:
 
-```
+```xhtml
+<!-- The ui:format attribute here is a shortened form of: ui:format="{{%%#{00.00}}}" -->
 <input type="text" id="total-field" ui:format="#{00.00}" value="{{{total}}}"/>
 ```
 
 You can mix plain text into a format as well (here it's the leading '$' literal
 character):
 
-```
+```xhtml
+<!-- The ui:format attribute here is a shortened form of: ui:format="${{%%#{#,###.00}}}" -->
 <input type="text" id="salary-field" ui:format="$#{#,###.00}" value="{{{salary}}}"/>
 ```
 
@@ -886,17 +1048,17 @@ that some templating expressions - for instance those that produce markup or
 iterate - will have unpredictable results in this context). Here is an example
 that makes any content have its first character be uppercase:
 
-```
-<input type="text" id="fname-field" ui:format="{{::startUpper}}" value="{{{fName}}}"/>
+```xhtml
+<input type="text" id="fname-field" ui:format="{{%%startUpper}}" value="{{{fName}}}"/>
 ```
 
-For more information about TIBET Templating, see
+For more information about TIBET format expressions and TIBET Templating, see
 [TIBET Templating](TIBET-Templating).
 
 You can also invoke certain TSH expressions in the `ui:format` attribute. This
 one trims whitespace and then makes its first character be uppercase:
 
-```
+```xhtml
 <input type="text" ui:format="trim | asStartUpper" />
 ```
 
@@ -909,29 +1071,29 @@ to any binding logic. From the point of view of the binding it appears as if the
 user actually entered what the input formatter outputs.
 
 Note that input formatting does not take effect on the contents of the control
-until the control loses focus, _unless `ui:incremental` is set to "control"_.
+until the control loses focus, _unless_ `ui:incremental` _is set to "control"_.
 
-```
+```xhtml
 <input type="text" ui:format="trim | asStartUpper" ui:incremental="control" />
 ```
 
-A related point is that changes to the value of a control do not trigger Change
-through a bind into the model until the control loses focus _unless
-`ui:incremental` is set to "model"_.
+A related point is that changes to the value of a control do not trigger
+`Change` notifications through a bind into the model until the control loses
+focus _unless_ `ui:incremental` _is set to "model"_.
 
-```
+```xhtml
 <input type="text" ui:format="trim | asStartUpper" ui:incremental="model" />
 ```
 
 With `ui:incremental` set to `model` as soon as the input formatter completes
 and a new field value is produced, any associated binding is activated to
-update the model. If the formatter doesn't end up changing the UI value no
+update the model. If the formatter doesn't end up changing the UI value, no
 update is triggered.
 
 In summary, with `ui:incremental` set to `control`, a formatter on a text field
 will reformat the value in the control as the user types. If `ui:incremental` is
-set to 'model', a formatter on the text field will *not* reformat the value in
-the control as the user types, but the control will send a Change notification
+set to `model`, a formatter on the text field will *not* reformat the value in
+the control as the user types, but the control will send a `Change` notification
 to the model with each keystroke. To have both behaviors take effect, set
 `ui:incremental` to `both`.
 
@@ -941,7 +1103,7 @@ When something goes wrong in a formatter its nice to have a controllable way to
 manage those errors. Error formatters are essentially "stderr" for any formatter
 pipes you've configured for a control.
 
-```
+```bash
 $INPUT | ErrorFormatter
 ```
 
@@ -949,7 +1111,7 @@ Note that error formatters, like input formatters, don't rely on `$BIND*`
 variables since they are independent of binds. Essentially an error formatter is
 an optional TSH expression defining what to do in case of UI-related errors.
 
-```
+```xhtml
 <input type="text" ui:error="> #message-bar" />
 ```
 
@@ -966,13 +1128,13 @@ the needs of a UI control without using a view model, adapter, or custom tag.
 
 If you visualize model-to-control data flow in UNIX pipe form you'd have:
 
-```
+```bash
 Model | DisplayFormatter > Control
 ```
 
 Translating into the shell's contextual variables gives us this form:
 
-```
+```bash
 $BINDIN | DisplayFormatter > $BINDOUT
 ```
 
@@ -984,7 +1146,7 @@ TIBET.
 In concrete terms our pipe might translate into a formatter which takes salary
 data in numerical form and adds currency and thousands/decimal separators:
 
-```
+```xhtml
 <input type="text" id="salary-field" value="{{{bind:in=salary | SalaryDisplay}}}"/>
 ```
 
@@ -996,7 +1158,7 @@ Display formatters are by far the most common type so TIBET sugars for those a
 little more, allowing you to leave off the `bind:in=` prefix provided there is
 no storage formatter present.
  
-```
+```xhtml
 <input type="text" id="salary-field" value="{{{salary | SalaryDisplay}}}"/>
 ```
 
@@ -1008,7 +1170,7 @@ control _after_ any input formatter processing has occurred.
 
 As before, you can visualize the data flow in UNIX pipe form as:
 
-```
+```bash
 Control | StorageFormatter > Model
 ```
 
@@ -1020,11 +1182,11 @@ the control and `$BINDOUT` is the model:
 $BINDIN | StorageFormatter > $BINDOUT
 ```
 
-Construction of the pipe is driven by the origin of the Change signal which
+Construction of the pipe is driven by the origin of the `Change` signal which
 triggers the bind to update. The origin of the bind is set to `$BINDIN`, the
 target of the bind is set to `$BINDOUT`.
     
-```
+```xhtml
 <input type="text" id="salary-field" value="{{{bind:in=salary | SalaryDisplay; bind:out=Salary | salary}}}"/>
 ```
 
@@ -1035,7 +1197,7 @@ formatting such as currency or thousands-separators before targeting the model.
 In cases where you have a bidirectional model binding you can leave off the
 `bind:` prefixing and TIBET will default to a `bind:io` setting:
 
-```
+```xhtml
 <input type="text" id="salary-field" value="{{{salary}}}"/>
 ```
 
@@ -1048,7 +1210,7 @@ Formatters can be simple or complex, but in all cases they are specified as one
 or more types in a pipeline configuration. For example, taking a look at our
 earlier input formatter example:
 
-```
+```xhtml
 <input type="text" ui:format="trim | asStartUpper"/>
 ```
 
@@ -1057,7 +1219,7 @@ individual `trim` and `asStartUpper` steps are applied to that data. The same
 approach can be used for any of the various formatter types.
 
 
-# Validators
+## Validators
 
 Unlike formatters, validators simply check a data value and return a boolean
 result signifying whether the value conforms to some type specification.
@@ -1083,11 +1245,11 @@ To expand on an example which was used at the top of this document, assume that
 we have this TIBET type. Note how we define a custom setter for the `'lname'`
 aspect:
 
-```
+```js
 TP.lang.Object.addSubtype('MyCorp.Employee');
-TP.MyCorp.Employee.addInstAttribute('lname');
+MyCorp.Employee.addInstAttribute('lname');
 
-TP.MyCorp.Employee.addInstMethod('setLname',
+MyCorp.Employee.addInstMethod('setLname',
 function(val) {
     //  At MyCorp, we only allow employees with a last name of 'Smith'
     if (val !== 'Smith') {
@@ -1102,20 +1264,20 @@ function(val) {
 
 And we create an instance and register it as the resource of a URN:
 
-```
-var newEmp = TP.MyCorp.Employee.construct();
-TP.uc('urn:tibet:currentEmployee').setResource(newEmp);
+```js
+var newEmp = MyCorp.Employee.construct();
+TP.uc('urn::currentEmployee').setResource(newEmp);
 ```
 
 And we bind to it this way (this is showing a very simple inline binding
 directly to an object which is the resource of a URN):
 
-```
-<input type="text" value="{{{urn:tibet:currentEmployee#tibet(lname)}}}"/>
+```xhtml
+<input type="text" value="{{{urn::currentEmployee#tibet(lname)}}}"/>
 ```
 
 Then, simply by binding to the `'lname'` aspect of the object registered at
-`'urn:tibet:currentEmployee'` and providing a custom setter for `'lname'` on the
+`urn::currentEmployee` and providing a custom setter for `'lname'` on the
 type of that object, we have a simple way to do validation.
 
 
@@ -1133,9 +1295,9 @@ How do you use this? First, define a custom type.
 If you're using a TIBET type, simply define a type and implement a type-level
 `'validate'` method:
 
-```
+```js
 //  A *very* simplistic US phone data type
-TP.lang.Object.addSubtype('core:USPhone');
+TP.lang.Object.addSubtype('core.USPhone');
 
 TP.core.USPhone.addTypeMethod('validate',
 function(aValue) {
@@ -1153,7 +1315,7 @@ function(aValue) {
 
 Then use it in your markup like this:
 
-```
+```xhtml
 <input type="phone" bind:type="TP.core.USPhone" id="phone-field" value="{{{phone}}}"/>
 ```
 
@@ -1165,7 +1327,7 @@ an explicit type-check on the real value no matter how the data got entered.
 If you're using an XML Schema type, you can reference a built-in XML Schema data
 type:
 
-```
+```xhtml
 <!-- Set the 'xsi' namespace on the body -->
 <body xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
 ...
@@ -1175,7 +1337,7 @@ type:
 
 Or define a custom data type in the `<head>` of your page:
 
-```
+```xhtml
 <!-- Set the 'xs' namespace on the head -->
 <head xmlns:xs="http://www.w3.org/2001/XMLSchema">
 ...
@@ -1202,7 +1364,7 @@ via XInclude (in this case, we have some predefined ones for TIBET in the
 `'tibet:'` namespace at the end of the `'~lib_xs/tibet_common_types.xsd'`
 virtual URI):
 
-```
+```xhtml
 <!-- Set the 'xs' namespace on the head -->
 <head xmlns:xs="http://www.w3.org/2001/XMLSchema">
 ...
@@ -1249,10 +1411,10 @@ individual constraints in the markup itself. This topic is quite a large one,
 with many possible use cases, and has therefore been broken out into its own
 document, [TIBET Forms](TIBET-Forms).
 
-# Binding Expressions Revisited
+## Binding Expressions Revisited
 
 As stated earlier, binding expressions are TIBET Shell expressions. When you
-specify `urn:tibet:currentEmployee#tibet(lname)` that expression is evaluated
+specify `urn::currentEmployee#tibet(lname)` that expression is evaluated
 by the shell and the result is returned. That means you can expand your
 binding expressions to include pipes and other TSH-isms. The one exception is
 raw JavaScript is not allowed for security reasons (i.e. you can't use the
@@ -1268,7 +1430,7 @@ For `bind:*` namespaced attributes or external `<bind:info>` elements there's no
 extra syntactic overhead since you can easily use separate attributes to define
 each of the pipe segments independently:
 
-```
+```xhtml
 <input type="text" bind:in="salary | SalaryDisplay" bind:out="`$_ | SalaryStorage`"/>
 ```
 
@@ -1286,7 +1448,7 @@ then sends that value on through the binding for data validation and storage.
 Replacing the element-based bind attributes with an external bind:info element
 is straightforward:
 
-```
+```xhtml
 <input type="text" bind:id="salary-bind"/>
 
 <bind:info id="salary-bind" in="salary | SalaryDisplay" out="`$_ | SalaryStorage`"/>
@@ -1300,7 +1462,7 @@ fields.
 As shown earlier, you can also embed `bind:*` attributes within a binding
 expression as in:
 
-```
+```xhtml
 <input type="text" id="salary-field" value="{{{bind:in=salary | SalaryDisplay; bind:out=$_ | SalaryStorage}}}"/>
 ```
 
