@@ -75,7 +75,7 @@ The most misunderstood element of OO has to be <a
 href="http://en.wikipedia.org/wiki/Polymorphism_(computer_science"
 target="_blank">polymorphism</a>. For our purposes the definition is simple:
 
-```
+```js
 The provision of a single interface to entities of different types.
 ```
 
@@ -148,13 +148,13 @@ summarize the TIBET API here.
 
 ##### Define A Subtype: 
 
-```
+```js
 Supertype.addSubtype('NewSubtype');
 ```
 
 ##### Define A Namespaced Subtype: 
 
-```
+```js
 // Use this for JavaScript namespace.
 Supertype.addSubtype('NamespaceName.Subtype');
 
@@ -166,7 +166,7 @@ Supertype.addSubtype('NamespaceName:Subtype');
 
 ##### Define A Delegate (non-invasive multiple inheritance):
 
-```
+```js
 NewSubtype.addGuardian(GuardianType);
 ```
 
@@ -174,25 +174,25 @@ NewSubtype.addGuardian(GuardianType);
 
 ##### Define A Type Method (inherited by subtypes): 
 
-```
+```js
 NewSubtype.addTypeMethod('aTypeMethod', function() {
-  // type method functionality
+    // type method functionality
 });
 ```
 
 ##### Define An Instance Method (inherited by subtype instances): 
 
-```
+```js
 NewSubtype.addInstMethod('anInstMethod', function() {
-  // inst method functionality
+    // inst method functionality
 });
 ```
 
 ##### Define A Local Method (not inherited):
 
-```
+```js
 anyObject.addLocalMethod('aLocalMethod', function() {
-  // method functionality only this object will have.
+    // method functionality only this object will have.
 });
 ```
 
@@ -205,19 +205,19 @@ definition.
 
 ##### Define A Type Attribute (inherited by subtypes):
 
-```
+```js
 NewSubtype.addTypeAttribute('attributeName', defaultValue);
 ```
 
 ##### Define An Instance Attribute (inherited by subtype instances):
 
-```
+```js
 NewSubtype.addInstAttribute('attributeName', defaultValue);
 ```
 
 ##### Define A Local Attribute (not inherited):
 
-```
+```js
 anInstanceOrType.addLocalAttribute('attributeName', attributeValue);
 ```
 
@@ -229,7 +229,7 @@ the instance's value for reference type variables in the type's init method
 
 ##### Define A Shared Type Attribute (inherited by subtypes but shared value):
 
-```
+```js
 NewSubtype.setTypeAttribute('attributeName', sharedValue);
 ```
 
@@ -245,43 +245,43 @@ In TIBET you can initialize both instances and types. In both cases the object
 being initialized is initialized only once.
 
 For types initialization happens after all types have been loaded but before
-TP.core.AppStart is signaled.
+`TP.core.AppStart` is signaled.
 
 For instances it happens after allocation but before the instance is returned
 for use.
 
 All instance initializers should invoke `.callNextMethod()` to ensure top-down
-initializtion occurs properly. Type initializers _must not_ call their supertype
-initializer. TIBET will do that automatically.
+initialization occurs properly. Type initializers _must not_ call their
+supertype initializer. TIBET will do that automatically.
 
 ##### Define A Type Initializer:
 
 You can define a one-time initializer for a type by defining an `initialize`
 type method:
 
-```
+```js
 NewSubtype.addTypeMethod('initialize', function() { 
-  // DO NOT CALL callNextMethod here!
+    // DO NOT CALL callNextMethod here!
 
-  // Perform one-time type configuration...
-  ...
+    // Perform one-time type configuration...
+    ...
 });
 ```
 
 ##### Define An Instance Initializer:
 
-You can control instance initialization by creating an 'init' instance method for
+You can control instance initialization by creating an `init` instance method for
 the type:
 
-```
+```js
 NewSubtype.addInstMethod('init', function() {
-  // Do this first, or right after inbound parameter cleanup.
-  this.callNextMethod();
+    // Do this first, or right after inbound parameter cleanup.
+    this.callNextMethod();
 
-  // Custom initialization work here...
-  ...
+    // Custom initialization work here...
+    ...
 
-  // Return an alternative object if you need to here.
+    // Return an alternative object if you need to here.
 });
 ```
 
@@ -295,26 +295,26 @@ as needed in your new implementation.
 
 The first step to overriding is simply to define the method in a subtype:
 
-```
+```js
 NewSubtype.addInstMethod('doX', function() {
-  // Do this to invoke the supertype verion...
-  this.callNextMethod();
+    // Do this to invoke the supertype verion...
+    this.callNextMethod();
 
-  // Add your custom stuff here...
+    // Add your custom stuff here...
 });
 ```
 
 If you need to change the parameters being passed to the supertype call
 use this variant:
 
-```
+```js
 NewSubtype.addInstMethod('doX', function() {
-  // Adjust parameters as needed...
- 
-  // Call super with explicit parameters. 
-  this.callNextMethod(a, b, c, ...);
+    // Adjust parameters as needed...
 
-  // More custom stuff here...
+    // Call super with explicit parameters. 
+    this.callNextMethod(a, b, c, ...);
+
+    // More custom stuff here...
 });
 ```
 ##### Override A Type Constructor (advanced):
@@ -330,25 +330,25 @@ singleton, or count instance creations, etc.
 In those cases you can override `construct()`, which effectively puts you ahead
 of the invocation of `new` which typically happens in the allocator.
 
-```
-NewSubtype.addTypeMethod(‘construct’, function() {
-  // Manage object creation here. usually via a 
-  // callNextMethod(), but possibly this.$alloc()
-  var inst = ....
+```js
+NewSubtype.addTypeMethod('construct', function() {
+    // Manage object creation here. usually via a 
+    // callNextMethod(), but possibly this.$alloc()
+    var inst = ....
 
-  // Be sure to invoke 'init'....
-  return inst.init(); 
+    // Be sure to invoke 'init'....
+    return inst.init(); 
 });
 ```
 
 #### The callNextMethod() method
 
-The `callNextMethod` name is specifically _not_  `callSuper*` because JavaScript,
+The `callNextMethod` name is specifically _not_ `callSuper*` because JavaScript,
 and hence TIBET, can also have local methods.
 
-If you message an object that object might have a local method which can respond.
-If not it looks at its type's prototype. From there it moves on to the prototype
-(aka supertype) chain.
+If you message an object that object might have a local method which can
+respond. If not it looks at its type's prototype. From there it moves on to the
+prototype (aka supertype) chain.
 
 Note that the first step in that process does not go to the supertype of the
 object. It goes from the object to the object's type. In some sense it goes to
@@ -397,7 +397,7 @@ The result is a TIBET implementation of something similar to Smalltalk's
 As a trivial example let's say you have a String and you'd like to round the
 value. You want to say:
 
-```
+```js
 '123.45'.round(); 
 ```
 
@@ -442,7 +442,7 @@ the limitations of native setter/getter functions.
 
 Let's say we want to access the lastname of a new instance of Person:
 
-```
+```js
 inst = Person.construct();
 lname = inst.get('lastname');
 ```
@@ -490,4 +490,5 @@ classical OO and added a few innovative twists to help them keep code size small
 This latter consideration is key for code deploying via HTTP.
 
 Finally, having control over type definition gives TIBET a huge store of metadata
-which helps drive both the runtime system and our [development tools](Home#wiki-tools).
+which helps drive both the runtime system and our
+[development tools](Home#wiki-tools).

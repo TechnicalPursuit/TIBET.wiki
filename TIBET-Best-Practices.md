@@ -492,7 +492,7 @@ type are exceptionally fast. Secondly, a simple pass through some tooling can
 easily expand `get('foo')` calls into `getFoo()` if necessary.
 
 For more information about a variety of differences between regular JS and
-TIBET, see [TIBET-vs-JS](TIBET-vs-JS).
+TIBET, see [TIBET vs. Javascript](TIBET-vs-JS).
 
 # (X)HTML
 
