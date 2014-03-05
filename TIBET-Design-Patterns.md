@@ -1,3 +1,5 @@
+## Introduction
+
 If you can leverage industry-wide patterns in your development process it often
 makes your code more accessible to other developers and easier to maintain.
 
@@ -14,7 +16,7 @@ without specifying their concrete classes.
 
 ##### TIBET Examples:
 
-Any class where Type.isAbstract(true);
+Any class where `Type.isAbstract(true);`
 
 ### Builder
 
@@ -34,8 +36,11 @@ subclasses.
 
 ##### TIBET Examples:
 
+```js
 Type.$alloc()
-Type.create()
+Type.construct()
+Type.constructViaSubtype()
+```
 
 ### Prototype
 
@@ -44,7 +49,7 @@ create new objects by copying this prototype.
 
 ##### TIBET Examples:
 
-XMPP classes, RSS classes, etc. which cloneNode to create their nodes.
+XMPP classes, RSS classes, etc. which `cloneNode` to create their nodes.
 
 ### Singleton
 
@@ -67,9 +72,9 @@ interfaces.
 
 ##### TIBET Examples:
 
-The TPAdaptor hierarchy.
+The `TP.core.Adaptor` hierarchy.
 
-TPObject addAspect() calls and get()/set() machinery.
+`TP.lang.Object` `addAspect()` calls and `get()`/`set()` machinery.
 
 ### Bridge
 
@@ -79,9 +84,9 @@ independently.
 ##### TIBET Examples:
 
 Interfaces in TIBET are dynamic and can consist of 1-N methods defined on the
-fly. Objects which return true to 'conformsTo' provide the implementations.
-Examples are TPOrderedPair and other pure APIs and the methods found on various
-objects which implement those interfaces.
+fly. Objects which return true to `conformsTo` provide the implementations.
+Examples are `TP.core.OrderedPair` and other pure APIs and the methods found on
+various objects which implement those interfaces.
 
 ### Composite
 
@@ -109,7 +114,7 @@ Test decorators in the TPUnit infrastructure.
 
 ### Facade
 
-Provide a unified interface to a set of interfaces in a subsystem. Façade
+Provide a unified interface to a set of interfaces in a subsystem. Facade
 defines a higher-level interface that makes the subsystem easier to use.
 
 ##### TIBET Examples:
@@ -124,9 +129,9 @@ Use sharing to support large numbers of fine-grained objects efficiently.
 
 ##### TIBET Examples:
 
-Signal and Array recycling.
+`TP.core.Signal` and `Array` recycling.
 
-Signal type spoofing via a singleton Signal instance.
+Signal type spoofing via a singleton `TP.core.Signal` instance.
 
 ### Proxy
 
@@ -134,8 +139,8 @@ Provide a surrogate or placeholder for another object to control access to it.
 
 ##### TIBET Examples:
 
-TPNodes serve as a limited form of proxy for their native element.
-TPServiceProxy acts as a client-side proxy to a server-side component.
+`TP.core.Node` serves as a limited form of proxy for its native element.
+`TP.core.Service`acts as a client-side proxy to a server-side component.
 
 # Behavioral Patterns
 
@@ -147,12 +152,12 @@ request along the chain until an object handles it.
 
 ##### TIBET Examples:
 
-Subclasses of an abstract class and the canCreate() method follow this pattern
-but don't have a fixed order at the moment.
+Subclasses of an abstract class and the `canConstruct() `method follow this
+pattern but don't have a fixed order at the moment.
 
-Formatters and Validators can be chained via as(), from(), is(), validate() to
-create chains, as well as the input and output formatting support in TIBET UI
-elements.
+Formatters and Validators can be chained via `as()`, `from()`, `isa()`,
+`validate()` to create chains, as well as the input and output formatting
+support in TIBET UI elements.
 
 ### Command
 
@@ -162,8 +167,7 @@ operations.
 
 ##### TIBET Examples:
 
-TPRequest
-TPCommand
+`TP.core.Request`
 
 ### Interpreter
 
@@ -173,7 +177,7 @@ language.
 
 ##### TIBET Examples:
 
-TPShell and subtypes
+`TP.core.Shell` and subtypes
 
 ### Iterator
 
@@ -182,8 +186,8 @@ without exposing its underlying representation.
 
 ##### TIBET Examples:
 
-collect, select, detect, injectInto, perform, reject, etc.
-TPIterator and subtypes
+`collect`, `select`, `detect`, `injectInto`, `perform`, `reject`, etc.
+`TP.core.Iterator` and subtypes
 
 ### Mediator
 
@@ -193,7 +197,7 @@ explicitly, and it lets you vary their interaction independently.
 
 ##### TIBET Examples:
 
-TPSignalMap and the signaling system provide core infrastructure for this
+The SignalMap and the signaling system provide core infrastructure for this
 pattern.
 
 ### Memento
@@ -203,8 +207,9 @@ state so that the object can be restored to this state later.
 
 ##### TIBET Examples:
 
-asSource(), asXMLSource()
-as/from
+`asSource()`, `asXMLSource()`, etc.
+
+`as`/`from`
 
 ### Observer
 
@@ -213,9 +218,9 @@ state, all its dependents are notified and updated automatically.
 
 ##### TIBET Examples:
 
-this.changed()
-this.observe()
-this.ignore()
+`this.changed()`
+`this.observe()`
+`this.ignore()`
 
 ### State
 
@@ -226,9 +231,9 @@ are specific to a particular state of the caller.
 
 ##### TIBET Examples:
 
-None. We don’t currently simulate “changing class” as in the older “become()”
-concept from Smalltalk although TPXMPPConnection and other objects that can be
-in different states such as open/closed or logged in/logged out might benefit
+None. We don’t currently simulate "changing class" as in the older `become()`
+concept from Smalltalk although `TP.xmpp.Connection` and other objects that can
+be in different states such as open/closed or logged in/logged out might benefit
 from this pattern.
 
 ### Strategy
@@ -250,7 +255,7 @@ algorithm without changing the algoritm's structure.
 
 ##### TIBET Examples:
 
-TPResource.process() method
+`TP.core.Resource.process()` method
 
 ### Visitor
 
