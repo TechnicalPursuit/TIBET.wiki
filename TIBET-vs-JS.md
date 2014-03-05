@@ -27,7 +27,7 @@ The extreme summary of these changes is:
 That's the extreme version. Reality is a bit softer, but not much. We have our
 reasons. Read on.
 
-# Type Operations
+## Type Operations
 
 How you define your types and their attributes and methods has a huge impact on
 your results. Because it's such a critical part of the coding process and has
@@ -37,18 +37,18 @@ such a dramatic impact on functionality TIBET takes control of this process.
 
 Typical JavaScript development creates new types as function instances:
 
-```
-// DON'T DO THIS IN TIBET
+```js
+//  DON'T DO THIS IN TIBET
 function NewSubtype() { ... }
 
-// DON'T DO THIS EITHER
+//  DON'T DO THIS EITHER
 var NewType = function() { ... };
 ```
 
-In TIBET you use the `addSubtype()` call. Just pick the desired supertype and
-message it. You know, like it was an object with behavior and stuff ;).
+In TIBET you use the `addSubtype()` call. Just pick the desired supertype object
+and message it. You know, like it was an object with behavior and stuff ;).
 
-```
+```js
 Supertype.addSubtype('NewSubtype');
 ```
 
@@ -56,15 +56,16 @@ The top-level object typically used in TIBET is `TP.lang.Object`, a special
 root object which provides significantly more API than the default Object in
 JavaScript. To create a simple subtype we'd use:
 
-```
+```js
 TP.lang.Object.addSubtype('NewType');
 ```
 
 By default the `addSubtype()` call puts your new subtype on the namespace of the
-supertype. You can change this by simply adding a namespace:
+supertype. You can change this by simply adding a namespace (separated from the
+type name by a dot - `.`):
 
 ```
-TP.lang.Object.addSubtype('example.NewType');
+TP.lang.Object.addSubtype('NewNamespace.NewType');
 ```
 
 ### Use init() not the function body.
@@ -72,32 +73,32 @@ TP.lang.Object.addSubtype('example.NewType');
 If you're used to using functions as constructors you're probably used to putting
 constructor logic in the function body:
 
-```
-// NOT IN TIBET!
+```js
+//  NOT IN TIBET!
 var NewType = function(a, b) {
-  this.x = a;
-  this.y = b;
+    this.x = a;
+    this.y = b;
 };
 ```
 
 In TIBET you override `init` instead:
 
-```
+```js
 TP.example.NewType.addTypeMethod('init', function(a, b) {
-  this.callNextMethod();
-  this.set('x', a);
-  this.set('y', b);
+    this.callNextMethod();
+    this.set('x', a);
+    this.set('y', b);
 });
 ```
 
 If you want to return a completely different object for use as the new instance
 simply return it:
 
-```
+```js
 TP.example.NewType.addTypeMethod('init', function(a, b) {
-  this.callNextMethod();
-  // Ugly example...
-  return { x: a, y: b };
+    this.callNextMethod();
+    //  Ugly example...
+    return { x: a, y: b };
 });
 ```
 
@@ -106,32 +107,32 @@ TP.example.NewType.addTypeMethod('init', function(a, b) {
 To add attributes to instances most native JavaScript approaches rely on
 function syntax:
 
-```
-// NOT IN TIBET!
+```js
+//  NOT IN TIBET!
 var NewType = function() {
-  this.x = 1;
-  this.y = false;
+    this.x = 1;
+    this.y = false;
 }
 ```
 
-As with type construction you don't do that in TIBET. Instead
-you again simply message the type you're constructing.
+As with type construction you don't do that in TIBET. Instead you again simply
+message the type you're constructing.
 
 To add a type attribute which this type and all subtypes can leverage use:
 
-```
+```js
 NewSubtype.addTypeAttribute('x');
 ```
 
 To add an instance attribute which all instances will receive use:
 
-```
+```js
 NewType.addInstAttribute('z');
 ```
 
 If you want to provide default values make them the second parameter:
 
-```
+```js
 NewType.addInstAttribute('z', false);
 ```
 
@@ -150,19 +151,19 @@ Crockford calls "method methods".
 
 Type method (inherited by subtypes):
 
-```
+```js
 NewType.addTypeMethod('getFoo', function() { return this.$get('foo') });
 ```
 
 Instance method (inherited by subtype instances):
 
-```
+```js
 NewType.addInstMethod('getBar', function() { return this.$get('bar') });
 ```
 
 Local method (not inherited):
 
-```
+```js
 NewType.addLocalMethod('getBaz', function() { return 'baz' });
 ```
 
@@ -172,17 +173,17 @@ One of the more powerful aspects of TIBET is the support for overriding and
 invoking supertype methods. In TIBET this process is trivial, and doesn't
 result in hardcoded references to base classes.
 
-```
-// DON'T DO THIS
+```js
+//  DON'T DO THIS
 NewInst.prototype.doX = function () {
-  // Maintenance headache ahead....
-  Supertype.prototype.doX.call(this, arguments);
+    //  Maintenance headache ahead....
+    Supertype.prototype.doX.call(this, arguments);
 }
 ```
 
 Assume we create two types one of which inherits from the other:
 
-```
+```js
 TP.lang.Object.addSubtype('example.Foo');
 TP.example.Foo.addSubtype('Bar');
 ```
@@ -190,34 +191,32 @@ TP.example.Foo.addSubtype('Bar');
 We've created Foo and Bar, where Bar inherits from Foo. Now we add a little
 logic:
 
-```
+```js
 TP.example.Foo.addTypeMethod('doX', function() { console.log('X') });
 
 TP.example.Bar.addTypeMethod('doX', function() {
-  this.callNextMethod();
-  console.log('Y');
+    this.callNextMethod();
+    console.log('Y');
 });
 ```
 
 When we invoke Bar.doX() we'll see:
 
-```
+```js
 X
 Y
 ```
 
 There are several pretty cool things to note here.
 
-* First, those are _type_ methods. And Bar is inheriting the behavior of its
-supertype Foo. This is powerful stuff which provides the foundation for much of
-how TIBET operates.
-
-* Second, we don't specify Foo anywhere in Bar's implementation of doX. We don't
-have to. It just works. Adding parameters to the call also "just works".
-
-* Third, if we need to refactor with a type between Foo and Bar we change
-one line of code, the `addSubtype()` call which created Bar. We don't have to
-look in Bar's methods for hard-coded references to Foo. There won't be any.
+* First, those are _type_ methods. And `Bar` is inheriting the behavior of its
+supertype `Foo`. This is powerful stuff which provides the foundation for much
+of how TIBET operates.
+* Second, we don't specify `Foo` anywhere in `Bar`'s implementation of doX. We
+don't have to. It just works. Adding parameters to the call also "just works".
+* Third, if we need to refactor with a type between `Foo` and `Bar` we change
+one line of code, the `addSubtype()` call which created `Bar`. We don't have to
+look in `Bar`'s methods for hard-coded references to `Foo`. There won't be any.
 
 Not bad for just asking you to not use Functions as types :-D.
 
@@ -229,8 +228,8 @@ combine `typeof` with a name check to see if the function's name starts with an
 uppercase letter there's effectively _no way_ in JavaScript to be sure a function
 instance is a type per se.
 
-```
-// DON'T WASTE YOUR TIME
+```js
+//  DON'T WASTE YOUR TIME
 if (typeof(NewType) === 'function') {
   // Test the name for Titlecase...if it has one...useless.
 }
@@ -238,7 +237,7 @@ if (typeof(NewType) === 'function') {
 
 In TIBET you should always use the `TP.isType()` call:
 
-```
+```js
 TP.isType(obj);
 ```
 
@@ -252,7 +251,7 @@ with TIBET's multi-track inheritance system only makes things worse. As you'll
 discover, TIBET provides methods for virtually every operation you'll need and
 they give you the right answers.
 
-# Instance Operations
+## Instance Operations
 
 We've already seen some of the implications of not using functions for types as
 they relate to the type objects themselves. When it comes to instances there are
@@ -265,15 +264,15 @@ type. You have to message the type using `construct()` to create new instances.
 
 Do this:
 
-```
+```js
 //  CORRECT
 var newInst = NewType.construct();
 ```
 
 NOT this:
 
-```
-// INCORRECT
+```js
+//  INCORRECT
 var newInst = new NewType();
 ```
 
@@ -282,7 +281,7 @@ In fact, if you try the latter approach with TIBET you'll get an error message.
 As discussed earlier regarding `init()` if you need to pass parameters simply
 put them in your `construct()` call:
 
-```
+```js
 var newInst = NewType.construct(3, false);
 ```
 
@@ -304,20 +303,21 @@ TIBET's `get()` function has key features including method lookup and access
 path traversal which make it much more powerful and useful than direct property
 access or even the newly-emerged setter/getter syntax in ECMAScript edition 5.
 
-```
-// DO THIS
+```js
+//  DO THIS
 var foo = newInst.get('foo');
 
-// NOT THIS!
+//  NOT THIS!
 var foo = newInst.foo;
 ```
 
 The `get` call first checks the path for various characters. You might have said
-foo.bar, or foo[1,3], or any number of things which signify an "access path" to
-TIBET. Access paths give you a way to limit boilerplate accessor creation.
+`get('foo.bar')`, or `get('foo[1,3]')`, or any number of things which signify an
+"access path" to TIBET. Access paths give you a way to limit boilerplate
+accessor creation.
 
 Assuming you're just looking for a simple path TIBET uses reflection to see if a
-getter exists. If so it forwards to it. Using our previous 'foo' slot as an
+getter exists. If so it forwards to it. Using our previous `foo` slot as an
 example, as soon as we implement `getFoo()` TIBET's `get()` call will begin using
 it.
 
@@ -334,12 +334,12 @@ native getters.
 
 ### Use set() not "this.x = y".
 
-```
-// DO THIS:
+```js
+//  DO THIS:
 newInst.set('foo', 2);
 
-// NOT THIS:
-newInst.foo = 2;    // Change notification?
+//  NOT THIS:
+newInst.foo = 2;    //  Change notification?
 ```
 
 As with TIBET's `get()` call you can see how this is very similar on the
@@ -362,12 +362,14 @@ when you're done with them all. You need control. You need a flag. Which means
 you can't use a native setter since you can't pass anything but a value to one
 of them. Having a real method is better.
 
-```
-// THIS:
+```js
+//  THIS:
+//  It gives us a way to have a flag to tell Change notification not to fire -
+//  the 'false' third parameter.
 newInst.set('foo', 2, false);
 
-// NOT THIS:
-newInst.foo = 2;  // Where does the other parameter go?
+//  NOT THIS:
+newInst.foo = 2;  //    Where does the other parameter go?
 ```
 
 ### Use TP.isKindOf(), not instanceof.
@@ -376,17 +378,21 @@ The implications of TIBET's type system extend beyond not using `new`. The
 `instanceof` operator won't work either. That's ok though. A simple method call
 works just fine:
 
-```
-// DON'T TRY THIS
+```js
+//  DON'T TRY THIS
 if (obj instanceof NewType) { ... }; // Won't work.
 ```
 
 TIBET's `TP.isKindOf()` call is used for full ancestor-chain checking. The object
 can be anywhere below the type:
 
-```
+```js
 TP.isKindOf(obj, TypeOrTypeName);
 ```
+
+Note that you can use `TP.isKindOf()` on native objects too and TIBET works hard
+to use the constructor/prototype chains to determine 'inheritance' (as much as
+native JS actually has inheritance).
 
 ### Use TP.isMemberOf(), not constructor checks.
 
@@ -394,19 +400,22 @@ Just like `instanceof` checks, constructor checks won't work since the
 constructor chain for TIBET isn't build in standard fashion. If you know TIBET
 internals you might make it work -- until we change them.
 
-```
-// NEVER DO THIS!!!
-if (obj.constructor === NewType) { ... }; // Won't work.
+```js
+//  NEVER DO THIS!!!
+if (obj.constructor === NewType) { ... }; //    Won't work.
 ```
 
 Use the isMemberOf() check instead. TIBET's `isMemberOf()` is a 'direct instance'
 check.
 
-```
+```js
 TP.isMemberOf(obj, TypeOrTypeName);
 ```
 
-### Use .getTypeName(), not typeof.
+Just like `TP.isKindOf()`, you can use `TP.isMemberOf()` on native JS objects
+and TIBET will try to 'do the right thing'.
+
+### Use TP.tname(), not typeof.
 
 The native JavaScript `typeof` function doesn't do what you want if what you
 want is to know what type of object you have in OO terms. Instead it tells you
@@ -416,45 +425,48 @@ or function.
 That's not what we want 95% of the time and the other 5% of cases are
 questionable practice.
 
-If you must know the name of the current type you can ask via `getTypeName()`.
+If you must know the name of the current type you can ask via `TP.tname()`.
 
 Use:
 
-```
+```js
 //  CORRECT
-newInst.getTypeName();
+TP.tname(newInst);
 ```
 
 NOT:
 
-```
+```js
 //  INCORRECT
-typeof(newInst);    // => 'object' => useless.
+typeof(newInst);    //   => 'object' => useless.
 ```
 
-Note that if you use `.getTypeName()` on a type itself you'll get back an answer
-that might initially surprise you.
+Note that if you use `TP.tname()` on a TIBET type itself you'll get back an
+answer that might initially surprise you.
 
 TIBET types are instances of a special set of objects called metatypes. These
 metatype objects are arranged in a parallel hierarchy to the standard type
 hierarchy and found under the `TP.meta` namespace.
 
-If we use `.getTypeName()` on a type (a TIBET type anyway) we'll get back the
-name of the metatype:
+If we use `TP.tname()` on a type (a TIBET type anyway) we'll get back the name
+of the metatype:
 
-```
-TP.example.NewType.getTypeName(); // => TP.meta.example.NewType
+```js
+TP.tname(TP.example.NewType); //     => TP.meta.example.NewType
 ```
 
 All of this may seem strange/wrong until you remember that if you ask a native
-type what its type is it will tell you 'function' which is a similar way of
+type what its type is it will tell you 'Function' which is a similar way of
 pointing out that types aren't instances of themselves.
 
-If you want to know the name of the current type just use `getName()` instead:
+If you want to know the name of the current type just use `TP.name()` instead:
 
+```js
+TP.name(TP.example.NewType); //  => TP.example.NewType
 ```
-TP.example.NewType.getName(); // => TP.example.NewType
-```
+
+Just like `TP.isKindOf()` and `TP.isMemberOf()`, you can use `TP.tname()` on
+native JS objects and TIBET will try to 'do the right thing'.
 
 # Collections
 
@@ -468,25 +480,26 @@ but it severely limits you and creates a lot of landmines to dodge at scale.
 
 ### Use TP.hc(), not {}.
 
-The TP.hc() function creates an instance of TP.lang.Hash, a true dictionary type 
-whose keys are not mixed with those of Object.prototype. With a TP.lang.Hash
-you don't need to use `hasOwnProperty` to be sure of your key/value pairs.
+The `TP.hc()` function creates an instance of `TP.lang.Hash`, a true dictionary
+type whose keys are not mixed with those of `Object.prototype`. With a
+`TP.lang.Hash` you don't need to use `hasOwnProperty` to be sure of your
+key/value pairs.
 
 This:
 
-```
-// DO THIS IN TIBET
+```js
+//  DO THIS IN TIBET
 var dict = TP.hc('a', 1, 'b', 2);
 ```
 
 NOT:
 
-```
-// NOT IN TIBET!
+```js
+//  NOT IN TIBET!
 var dict = { a: 1, b: 2 };
 ```
 
-By using TP.hc() you can message a true Hash type via a number of other useful
+By using `TP.hc()` you can message a true Hash type via a number of other useful
 methods to get keys, values, pairs, counts, etc.
 
 ### Parameter Lists
@@ -495,37 +508,37 @@ A common practice in JavaScript is to pass raw objects as parameter lists.
 Unfortunately, while most JS developers have learned that you need to use
 `hasOwnProperty()` when iterating, they almost _never_ use it with parameters.
 
-```
-// Assume somewhere this happened...
+```js
+//  Assume somewhere this happened...
 Object.prototype.remove = function() { ... };
 ```
 
 OUCH:
 
-```
-// DON'T DO THIS!
+```js
+//  DON'T DO THIS!
 var bar = function(params) {
-  if (params.remove) {
-    // Delete stuff...
-  }
+    if (params.remove) {
+        //  Delete stuff...
+    }
 };
 
 bar({x: 1});
 ...stuff deletes thanks to 'remove' being a real slot...
 ```
 
-You might argue extending Object.prototype is a horrible idea. Whether you're
+You might argue extending `Object.prototype` is a horrible idea. Whether you're
 right or not the fact remains some frameworks do it (TIBET is one) and your code 
 should be written defensively. For our part we'd argue the language was
 _specifically designed_ to support expanding the "meta-object protocol" via
 Object.prototype. Hence `hasOwnProperty()`.
 
-```
-// BETTER!
+```js
+//  BETTER!
 var bar = function(params) {
-  if (params.at('remove')) {
-    // Delete stuff...
-  }
+    if (params.at('remove')) {
+        //  Delete stuff...
+    }
 };
 
 bar(TP.hc('x', 1));
@@ -546,19 +559,19 @@ Encapsulation rocks, whether it's at the property or API level.
 The `for/in` construct is a great way to iterate over an object, provided you
 verify all the keys are local keys:
 
-```
+```js
 var obj = {};
 
-// NO!!!
+//  NO!!!
 for (i in obj) {
-  // do stuff with i
+    //  do stuff with i
 }
 
-// BETTER, BUT STILL NO!
+//  BETTER, BUT STILL NO!
 for (i in obj) {
-  if (obj.hasOwnProperty(i)) {
-    // do stuff with i
-  }
+    if (obj.hasOwnProperty(i)) {
+        //  do stuff with i
+    }
 }
 ```
 
@@ -569,31 +582,31 @@ Since you're not going to be using `{}` for your dictionaries, and TIBET extends
 Array to provide a common collection API, you can use TIBET's iteration methods
 or an Iterator.
 
-```
+```js
 obj.perform(function(item, index) {
-  // Do something with item and/or index...
-  
-  // Return TP.BREAK for an early exit.
+    //  Do something with item and/or index...
+
+    //  Return TP.BREAK for an early exit.
 });
 ```
 
-TIBET's `perform()` method and its cousins are implemented on Number, String,
-Array, TP.lang.Hash, and other collections. When run on Number it works like a
-for-loop, treating the number as a form of Range.
+TIBET's `perform()` method and its cousins are implemented on `Number`,
+`String`, `Array`, `TP.lang.Hash`, and other collections. When run on `Number`
+it works like a for-loop, treating the number as a form of Range.
 
 ### Use remove\*(), not delete.
 
 The `delete` operator shouldn't be used with TIBET collections. And you're not
 going to be using raw objects as hashes, right? ;) Since TIBET's collections manage their data independently the `delete` operation will fail.
 
-```
+```js
 //  CORRECT
 dict.removeKey('age');
 ```
 
 Rather than:
 
-```
+```js
 //  INCORRECT
 delete(dict['age']);
 ```
@@ -616,15 +629,15 @@ specialize the comparison across types.
 
 Do this:
 
-```
-// CORRECT
+```js
+//  CORRECT
 if (TP.equal(a, b)) { ... };
 ```
 
 NOT this:
 
-```
-// INCORRECT
+```js
+//  INCORRECT
 if (a == b) { ... };
 ```
 
@@ -640,15 +653,15 @@ using `TP.identical()` instead.
 
 Do this:
 
-```
-// CORRECT
+```js
+//  CORRECT
 if (TP.identical(a, b)) { ... };
 ```
 
 NOT this:
 
-```
-// INCORRECT
+```js
+//  INCORRECT
 if (a === b) { ... };
 ```
 
@@ -663,17 +676,17 @@ expression required to make sure a value you can message exists.
 
 Do this:
 
-```
-// YES!
+```js
+//  YES!
 if (TP.isValid(params)) {
-  // Use params...
+    //  Use params...
 }
 ```
 
 Not this:
 
 ```
-// NO!
+//  NO!
 if (params) {
 }
 ```
@@ -681,19 +694,19 @@ if (params) {
 Or this:
 
 ```
-// NO!
+//  NO!
 if (params != null) {
 }
 ```
 
 ### Use TP.isNull(), not == null or === null.
 
-If you want to be sure something's `null` you can do that with === or by using
+If you want to be sure something's `null` you can do that with `===` or by using
 TIBET's `TP.isNull()` call.
 
 ### Use TP.notDefined(), not === undefined.
 
-If you want to be sure something's `undefined` you can do that with === or by
+If you want to be sure something's `undefined` you can do that with `===` or by
 using TIBET's `TP.notDefined()` call.
 
 # Summary
@@ -708,7 +721,7 @@ fall in the 'good riddance' category. Heck, they _lied_ sometimes.
 
 There are times when yes, it'd be nice to have sugar for hash as nice as `{}`.
 
-Unfortuntely overloading poor Object with both root-of-hierarchy and "hash"
+Unfortunately overloading poor Object with both root-of-hierarchy and "hash"
 responsibilities turned out to be a stellar way to end up having it perform
 both jobs poorly.
 
@@ -719,7 +732,7 @@ If you extend the platform via Object.prototype you make writing code using
 `{}` painful and error-prone.
 
 Since our priority is on the overall platform and not sugar for a single type
-we went with extending Object.prototype and providing a real Hash type. We
+we went with extending `Object.prototype` and providing a real Hash type. We
 think the loss of sugar in a few places is worth it given what we get in
 return.
 
