@@ -1,3 +1,5 @@
+## Introduction
+
 Based on the assumption we’d all like to produce high-quality code, this
 document describes what we believe are best practices for TIBET development,
 ways of working in a JavaScript environment that help ensure higher quality
@@ -27,18 +29,18 @@ Always use fully bracketed code, even if there is only a single statement:
 
 Do this:
 
-```
+```js
 if (foo.equalTo(bar)) {
-  alert(‘Foo does indeed equal bar’);
+    alert(‘Foo does indeed equal bar’);
 }
 ```
 
 Not this:
 
-```
-// DON'T DO THIS
+```js
+//  DON'T DO THIS
 if (foo.equalTo(bar))
-  alert(‘Foo does indeed equal bar’);
+    alert(‘Foo does indeed equal bar’);
 ```
 
 ##### Terminate every line with a semi-colon
@@ -47,14 +49,14 @@ JavaScript’s automatic semicolon insertion feature can cause hard-to-find bugs
 Modern compression and obfuscation tools strip whitespace, including newlines,
 so a semicolon preserves code integrity.
 
-```
+```js
 if (foo.equalTo(bar)) {
-  alert(‘Foo does indeed equal bar’);  // <= Semicolon here.
+    alert(‘Foo does indeed equal bar’);  // <= Semicolon here.
 }  // <= Not here (on blocks) if you're using modern JS linters.
 
 var myFunc = function () {
   ...
-}; // <= Here since this is an assignment statement. 
+};  // <= Here since this is an assignment statement. 
 ```
 
 ##### Declare local variables explicitly.
@@ -66,14 +68,14 @@ assignments create globals. Make sure your variables have function scope. Use
 
 This:
 
-```
+```js
 var count = 1;
 ```
 
 Not this:
 
-```
-// CREATES A GLOBAL!
+```js
+//  CREATES A GLOBAL!
 count = 1;
 ```
 
@@ -86,31 +88,31 @@ One of the common misconceptions about JavaScript is that, because its syntax
 is very C-like, its behavior is as well. This is not the case. The following
 code does not do what most programmers from block-scoped languages expect:
 
-```
+```js
 var index = 1;
 
 function myFunc() {
-  alert('index: ' + index);   // undefined!
-  for (var index = 0; index < myStuff.length; index++) {
-    alert('blah blah #' + index);
-  }
+    alert('index: ' + index);   // undefined!
+    for (var index = 0; index < myStuff.length; index++) {
+        alert('blah blah #' + index);
+    }
 }
 ```
 
 JavaScript has no concept of block scope, just function scope. Therefore, the
 declaration of index in the for-loop is hoisted and occurs as if you'd declared
-it prior to the first alert() call.
+it prior to the first `alert()` call.
 
 Your code actually runs as if you'd written:
 
-```
+```js
 var index = 1;
 
 function myFunc() {
-  var index;
-  for (index = 0; index < myStuff.length; index++) {
-    alert('blah blah #' + index);
-  }
+    var index;
+    for (index = 0; index < myStuff.length; index++) {
+        alert('blah blah #' + index);
+    }
 }
 ```
 
@@ -124,23 +126,23 @@ you may want to alter during function execution.
 
 This:
 
-```
+```js
 var myFunction = function (paramA, paramB) {
-  var pA = paramA;    // Add this.
-  if (pA != "foo") {
-    pA = "foo" 
-  }
+    var pA = paramA;    //  do this.
+    if (pA != "foo") {
+        pA = "foo" 
+    }
 };
 ```
 
 Not this:
 
-```
-// DON'T DO THIS
+```js
+//  DON'T DO THIS
 var myFunction = function (paramA, paramB) {
-  if (paramA != "foo") {
-    paramA = "foo";     // Throws an exception in some versions of IE.
-  }
+    if (paramA != "foo") {
+        paramA = "foo";     //  Throws an exception in some versions of IE.
+    }
 };
 ```
 
@@ -159,18 +161,18 @@ conversions you should use TIBET's `TP.isNull()`, `TP.notNull()`,
 
 This:
 
-```
+```js
 if (TP.isValid(param)) {
-  ...
+    ...
 }
 ```
 
 Not this:
 
-```
+```js
 // NO!
 if (param) {
-  // You can end up here if param is 0, "", or a number of other values.
+    //  You can end up here if param is 0, "", or a number of other 'falsey' values.
 }
 ```
 
@@ -181,7 +183,7 @@ are often unexpected. Use `===` whenever possible.
 
 This:
 
-```
+```js
 if (x === 0) {
 }
 
@@ -203,7 +205,7 @@ if (x === y) {
 
 Not this:
 
-```
+```js
 if (x == 0) {
 }
 
@@ -225,7 +227,7 @@ if (x == y) {
 
 ##### Use test functions for equality checks.
 
-JavaScript's == and === operators don't always operate as you might expect.
+JavaScript's `==` and `===` operators don't always operate as you might expect.
 
 In most OO languages an equality test works against an object's content. If two
 objects have the same value they are considered equal.
@@ -240,7 +242,7 @@ test for objects which are equal or identical based on your specific types.
 
 This:
 
-```
+```js
 if (TP.equal(array1, array2)) {
   ...
 }
@@ -248,7 +250,7 @@ if (TP.equal(array1, array2)) {
 
 Not this:
 
-```
+```js
 if (array1 == array2) {
   ... // This will _never_ be invoked.
 }
@@ -258,11 +260,11 @@ While using `TP.identical()` can be cumbersome (compared to `===`) when working
 with instances of your custom types it does offer the opportunity for managing
 proxy objects which we've found to be invaluable in certain designs.
 
-##### Never trust the browser; encapsulate.
+##### Never trust the browser: encapsulate.
 
 We wish we could say calling native browser functions or accessing native
 properties directly was a solid, robust approach to client-side
-development...one that would stand the test of time. Just the opposite.
+development... one that would stand the test of time. Just the opposite.
 
 Many of the properties and functions you know and love turn out to have either
 outright bugs or limitations that become problematic faster than you think.
@@ -319,7 +321,7 @@ Namespaces should be lowercase and descend from the top-level 'TP' global.
 
 This:
 
-```
+```js
 TP.lang
 TP.sys
 TP.meta
@@ -328,7 +330,7 @@ TP.{ns}
 
 Not this:
 
-```
+```js
 TP.Foo
 TP.BAR
 ```
@@ -363,16 +365,18 @@ Use these at your own risk - they're never guaranteed between releases.
 Assume the function had a Smalltalk or Objective-C syntax where each parameter
 is named as in:
 
-```
+```st
 myObject at: someIndex put: someValue.   "Smalltalk"
+```
 
+```objc
 [myObject at: someIndex put: someValue]; // Objective-C
 ```
 
 Separate the parameter names and values, preserving the order. Titlecase all
 parameter names other than the first and concatenate them, resulting in:
 
-```
+```js
 myObject.atPut(someIndex, someValue);   // TIBET
 ```
 
@@ -385,7 +389,7 @@ strings.
 
 This:
 
-```
+```js
 var something = '<a href="#">Noop</a>';
 
 var theString = 'Hi there.'
@@ -393,7 +397,7 @@ var theString = 'Hi there.'
 
 Not this:
 
-```
+```js
 var something = "<a href=\"#\">Noop</a>";
 
 var theString = "Hi there.";
@@ -408,13 +412,13 @@ Best practice in TIBET development is to access object attributes by calling
 
 This:
 
-```
+```js
 var lname = employee.get('lastname');
 ```
 
 Not this:
 
-```
+```js
 var lname = employee.lastname;
 ```
 
@@ -422,13 +426,13 @@ Likewise, if you're setting a value on an object you should invoke `set()`:
 
 This:
 
-```
+```js
 employee.set('lastname', 'Smith');
 ```
 
 Not this:
 
-```
+```js
 employee.lastname = 'Smith';
 ```
 
@@ -453,14 +457,14 @@ should always use the `$get()` call.
 
 This:
 
-```
+```js
 Employee.addInstMethod('getLastname', function() {
   return this.$get('lastname');
 });
 ```
 
 Not this:
-```
+```js
 Employee.addInstMethod('getLastname', function() {
   // NO!! THIS WILL RECURSE!!!
   return this.get('lastname');
@@ -487,6 +491,8 @@ If you're concerned about performance don't be. Firstly, function calls of this
 type are exceptionally fast. Secondly, a simple pass through some tooling can
 easily expand `get('foo')` calls into `getFoo()` if necessary.
 
+For more information about a variety of differences between regular JS and
+TIBET, see [TIBET-vs-JS](TIBET-vs-JS).
 
 # (X)HTML
 
@@ -506,7 +512,7 @@ to the browser and ensures that you’re not running in "quirks mode". You shoul
 use HTML Strict DOCTYPE entries, unless you’re working around a bug that requires
 you to use the Transitional entry:
 
-```
+```xhtml
 <!DOCTYPE html>
 ```
 
@@ -573,7 +579,7 @@ semantically clear; it’s a great first-cut accessibility test.
 If you’re going to extend the markup with additional elements or attributes be
 a good XML citizen and use a proper namespace declaration and qualifiers:
 
-```
+```xhtml
 <html xmlns:mycorp="http://www.mycorp.com">
   ...
   <mycorp:customtag attr="a" />
@@ -605,7 +611,8 @@ Different browsers will treat certain forms of whitespace differently, resulting
 in text nodes (`#text`) rather than the element node you expected. As a result
 you’ll end up with intermittent bugs across browsers.
 
-Always check using a node’s `.nodeType` to ensure it's type 1 (`Node.ELEMENT_NODE`).
+Always check using a node’s `.nodeType` to ensure it's type 1
+(`Node.ELEMENT_NODE`).
 
 ##### Don’t assume namespace handling is correct:
 
@@ -660,7 +667,7 @@ For a number of reasons you should always include a CSS 'reset' which ensures
 that the values set by each user-agent stylesheet are normalized for your
 applications.
 
-##### Don’t rely on traditional CSS "hacks" and “filters" based on bugs:
+##### Don’t rely on traditional CSS "hacks" and "filters" based on bugs:
 
 The first thing to do to help ensure you’re future-proofed in your CSS
 development is to stop using "hacks" relying on parser bugs or other issues in
@@ -673,7 +680,7 @@ then load extra sheets as needed to deal with issues specific to other browsers.
 The lines below can be placed in any HTML file and will ensure that all browsers
 share a common sheet, and then load their own "overrides" as needed.
 
-```
+```xhtml
 <!--    the following three link entries give us a "future-proof" way
     of dealing with browser-specific style sheets -->
 
@@ -704,13 +711,13 @@ If you are going to use specific unit designations always specify the unit.
 
 This:
 
-```
+```css
 width: 10px;
 ```
 
 Not this:
 
-```
+```css
 width: 10;
 ```
 
