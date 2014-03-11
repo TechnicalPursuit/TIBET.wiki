@@ -198,7 +198,7 @@ vice versa) TIBET defaults to essentially ignoring the path[?params] portion and
 expects a client-specific variant of path[?params] in the fragment.
 
 A simple transformation in which the path?params portion is replaced by the
-#fragment\_path?parameters portion results in a client-side URL format whose
+\#fragment\_path?parameters portion results in a client-side URL format whose
 only identifying difference is the leading '#' on the 'path'.
 
 ```
