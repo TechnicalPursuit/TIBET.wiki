@@ -649,7 +649,6 @@ APP.Dog.Type.defineMethod('computeBreed', function() {
 APP.Dog.defineSubtype('MuttDog');
 
 APP.MuttDog.Type.defineMethod('computeBreed', function() {
-    
     //  Call up to APP.Dog's 'computeBreed' *type* method
     this.callNextMethod();
 
