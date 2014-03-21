@@ -15,7 +15,7 @@ TIBET requires you to make some changes to your programming approach but we
 believe asking you to make these changes requires you to give up very little in
 return for a significant increase in power, control, and maintainability.
 
-The extreme summary of these changes is:
+The quick summary of these changes is:
 
 - Never use functions as types.
 - Never use `typeof` or `instanceof`.
@@ -33,7 +33,7 @@ How you define your types and their attributes and methods has a huge impact on
 your results. Because it's such a critical part of the coding process and has
 such a dramatic impact on functionality TIBET takes control of this process.
 
-### Use addSubtype(), not Function.
+### Use defineSubtype(), not Function.
 
 Typical JavaScript development creates new types as function instances:
 
@@ -45,11 +45,11 @@ function NewSubtype() { ... }
 var NewType = function() { ... };
 ```
 
-In TIBET you use the `addSubtype()` call. Just pick the desired supertype object
+In TIBET you use the `defineSubtype()` call. Just pick the desired supertype object
 and message it. You know, like it was an object with behavior and stuff ;).
 
 ```js
-Supertype.addSubtype('NewSubtype');
+Supertype.defineSubtype('NewSubtype');
 ```
 
 The top-level object typically used in TIBET is `TP.lang.Object`, a special
@@ -57,15 +57,15 @@ root object which provides significantly more API than the default Object in
 JavaScript. To create a simple subtype we'd use:
 
 ```js
-TP.lang.Object.addSubtype('NewType');
+TP.lang.Object.defineSubtype('NewType');
 ```
 
-By default the `addSubtype()` call puts your new subtype on the namespace of the
+By default the `defineSubtype()` call puts your new subtype on the namespace of the
 supertype. You can change this by simply adding a namespace (separated from the
 type name by a dot - `.`):
 
 ```
-TP.lang.Object.addSubtype('NewNamespace.NewType');
+TP.lang.Object.defineSubtype('NewNamespace.NewType');
 ```
 
 ### Use init() not the function body.
@@ -85,7 +85,9 @@ In TIBET you override `init` instead:
 
 ```js
 TP.example.NewType.addTypeMethod('init', function(a, b) {
+    //  Make sure to 'up' to our supertype
     this.callNextMethod();
+
     this.set('x', a);
     this.set('y', b);
 });
@@ -96,13 +98,15 @@ simply return it:
 
 ```js
 TP.example.NewType.addTypeMethod('init', function(a, b) {
+    //  Make sure to 'up' to our supertype
     this.callNextMethod();
+
     //  Ugly example...
     return { x: a, y: b };
 });
 ```
 
-### Use add\*Attribute(), not this.x = something.
+### Use defineAttr(), not 'this.x = something' in a constructor.
 
 To add attributes to instances most native JavaScript approaches rely on
 function syntax:
@@ -121,28 +125,28 @@ message the type you're constructing.
 To add a type attribute which this type and all subtypes can leverage use:
 
 ```js
-NewSubtype.addTypeAttribute('x');
+NewSubtype.Type.defineAttr('x');
 ```
 
 To add an instance attribute which all instances will receive use:
 
 ```js
-NewType.addInstAttribute('z');
+NewType.Inst.defineAttr('z');
 ```
 
 If you want to provide default values make them the second parameter:
 
 ```js
-NewType.addInstAttribute('z', false);
+NewType.Inst.defineAttr('z', false);
 ```
 
-Note that TIBET will automatically set any variable you've defined to be 'null'
-rather than undefined. This allows the system to quickly tell the difference
+Note that TIBET will automatically set any variable you've defined to be `null`
+rather than `undefined`. This allows the system to quickly tell the difference
 between defined attribute names and slot names which are not valid attributes.
 
-You can also add visibility and other constraints. See the `add*Attribute` call
-API documentation for more. While some constraints are enforced more by
-convention than by strict syntax TIBET's tooling helps enforce them.
+You can also add visibility and other constraints. See the `defineAttr` call
+API documentation for more information. While some constraints are enforced more
+by convention than by strict syntax, TIBET's tooling helps enforce them.
 
 ### Use add\*Method(), not this.y = function() {...}.
 
@@ -152,22 +156,22 @@ Crockford calls "method methods".
 Type method (inherited by subtypes):
 
 ```js
-NewType.addTypeMethod('getFoo', function() { return this.$get('foo') });
+NewType.Type.defineMethod('getFoo', function() { return this.$get('foo') });
 ```
 
 Instance method (inherited by subtype instances):
 
 ```js
-NewType.addInstMethod('getBar', function() { return this.$get('bar') });
+NewType.Inst.defineMethod('getBar', function() { return this.$get('bar') });
 ```
 
 Local method (not inherited):
 
 ```js
-NewType.addLocalMethod('getBaz', function() { return 'baz' });
+anInstance.defineMethod('getBaz', function() { return 'baz' });
 ```
 
-### Use callNextMethod(), not HardCodedSupertype.method.call().
+### Use callNextMethod(), not \<HardCodedSupertype>.method.call().
 
 One of the more powerful aspects of TIBET is the support for overriding and
 invoking supertype methods. In TIBET this process is trivial, and doesn't
@@ -184,17 +188,17 @@ NewInst.prototype.doX = function () {
 Assume we create two types one of which inherits from the other:
 
 ```js
-TP.lang.Object.addSubtype('example.Foo');
-TP.example.Foo.addSubtype('Bar');
+TP.lang.Object.defineSubtype('example.Foo');
+TP.example.Foo.defineSubtype('Bar');
 ```
 
 We've created Foo and Bar, where Bar inherits from Foo. Now we add a little
 logic:
 
 ```js
-TP.example.Foo.addTypeMethod('doX', function() { console.log('X') });
+TP.example.Foo.Type.defineMethod('doX', function() { console.log('X') });
 
-TP.example.Bar.addTypeMethod('doX', function() {
+TP.example.Bar.Type.defineMethod('doX', function() {
     this.callNextMethod();
     console.log('Y');
 });
@@ -215,7 +219,7 @@ of how TIBET operates.
 * Second, we don't specify `Foo` anywhere in `Bar`'s implementation of doX. We
 don't have to. It just works. Adding parameters to the call also "just works".
 * Third, if we need to refactor with a type between `Foo` and `Bar` we change
-one line of code, the `addSubtype()` call which created `Bar`. We don't have to
+one line of code, the `defineSubtype()` call which created `Bar`. We don't have to
 look in `Bar`'s methods for hard-coded references to `Foo`. There won't be any.
 
 Not bad for just asking you to not use Functions as types :-D.
@@ -372,6 +376,25 @@ newInst.set('foo', 2, false);
 newInst.foo = 2;  //    Where does the other parameter go?
 ```
 
+If you need to set a lot of values in sequence and don't want to have to pass
+'false' for the third parameter each time, you can temporarily switch off change
+notification from just that object by using the `.shouldSignalChange()` method
+that all objects inherit:
+
+```js
+//  Turn it off
+newInst.shouldSignalChange(false);
+
+//  Do a lot of 'set's
+newInst.set('foo', 2, false);
+...
+...
+...
+//  Turn it back on
+newInst.shouldSignalChange(true);
+```
+
+
 ### Use TP.isKindOf(), not instanceof.
 
 The implications of TIBET's type system extend beyond not using `new`. The
@@ -417,10 +440,10 @@ and TIBET will try to 'do the right thing'.
 
 ### Use TP.tname(), not typeof.
 
-The native JavaScript `typeof` function doesn't do what you want if what you
+The native JavaScript `typeof` operator doesn't do what you want if what you
 want is to know what type of object you have in OO terms. Instead it tells you
-what the primitive JavaScript type is: object, number, string, boolean,
-or function.
+what the primitive JavaScript type is: 'object', 'number', 'string', 'boolean',
+or 'function'.
 
 That's not what we want 95% of the time and the other 5% of cases are
 questionable practice.
@@ -458,6 +481,10 @@ TP.tname(TP.example.NewType); //     => TP.meta.example.NewType
 All of this may seem strange/wrong until you remember that if you ask a native
 type what its type is it will tell you 'Function' which is a similar way of
 pointing out that types aren't instances of themselves.
+
+```js
+TP.tname(Array); //     => Function
+```
 
 If you want to know the name of the current type just use `TP.name()` instead:
 
@@ -500,7 +527,9 @@ var dict = { a: 1, b: 2 };
 ```
 
 By using `TP.hc()` you can message a true Hash type via a number of other useful
-methods to get keys, values, pairs, counts, etc.
+methods to get keys, values, pairs, counts, etc. Note that `TP.hc()` is just a
+shorthand for `TP.lang.Hash.construct()`... you didn't want to do all that
+typing anyway, right? ;-)
 
 ### Parameter Lists
 
@@ -528,10 +557,8 @@ bar({x: 1});
 ```
 
 You might argue extending `Object.prototype` is a horrible idea. Whether you're
-right or not the fact remains some frameworks do it (TIBET is one) and your code 
-should be written defensively. For our part we'd argue the language was
-_specifically designed_ to support expanding the "meta-object protocol" via
-Object.prototype. Hence `hasOwnProperty()`.
+right or not the fact remains some frameworks do it (TIBET does not) and your code 
+should be written defensively.
 
 ```js
 //  BETTER!
@@ -719,21 +746,14 @@ We don't miss the keywords/operators a bit. They weren't particularly useful in
 most cases and what we got in return is so much more powerful. We think they
 fall in the 'good riddance' category. Heck, they _lied_ sometimes.
 
-There are times when yes, it'd be nice to have sugar for hash as nice as `{}`.
+There are times when, yes, it'd be nice to have sugar for hash as nice as `{}`.
 
 Unfortunately overloading poor Object with both root-of-hierarchy and "hash"
 responsibilities turned out to be a stellar way to end up having it perform
 both jobs poorly.
 
-If you use `{}` as a hash you effectively eliminate Object.prototype as a
-viable means of extending the platform. 
-
-If you extend the platform via Object.prototype you make writing code using
-`{}` painful and error-prone.
-
 Since our priority is on the overall platform and not sugar for a single type
-we went with extending `Object.prototype` and providing a real Hash type. We
-think the loss of sugar in a few places is worth it given what we get in
-return.
+we went with providing a real Hash type. We think the loss of sugar in a few
+places is worth it given what we get in return.
 
 We believe you'll find the same thing is true once you start using TIBET.
