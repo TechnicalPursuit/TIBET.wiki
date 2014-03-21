@@ -123,7 +123,7 @@ messaging support is outside of TIBET's scope, it's a natural feature of the
 underlying platform.
 
 Unfortunately the JavaScript language doesn't use messaging for some of it's most
-critical functionality. Instead JavaScript has taken a `keyword` approach which
+critical functionality. Instead JavaScript has taken a "keyword" approach which
 robs it of significant power. 
 
 TIBET changes that, replacing most keywords with methods, putting control back
@@ -621,10 +621,41 @@ So the way that `.callNextMethod()` works is that when you message an object
 that object might have a local method which can respond. If not, it looks at its
 type's prototype. From there it moves on to the prototype (aka supertype) chain.
 
+```js
+APP.Dog.Inst.defineMethod('makeNoise', function() {
+    this.soundOut('arf! arf!');
+});
+
+APP.Dog.defineSubtype('SmallDog');
+
+APP.SmallDog.Inst.defineMethod('makeNoise', function() {
+    this.increaseVolume();
+    //  Call up to APP.Dog's 'makeNoise' instance method
+    this.callNextMethod();
+});
+```
+
 From a TIBETan perspective, since you can also message type objects themselves,
 this chaining works for them as well. The type is checked for a local method
 and, if one is found, it is executed. Otherwise, the 'type prototype' chain is
 consulted and the method is dispatched along that chain.
+
+```js
+APP.Dog.Type.defineMethod('computeBreed', function() {
+    this.set('breed', 'Plain');
+    //  Do other stuff...
+});
+
+APP.Dog.defineSubtype('MuttDog');
+
+APP.MuttDog.Type.defineMethod('computeBreed', function() {
+    
+    //  Call up to APP.Dog's 'computeBreed' *type* method
+    this.callNextMethod();
+
+    this.set('breed', this.get('breeds').join(' ');
+});
+```
 
 TIBET takes all of this into account when computing the right methods to call.
 
