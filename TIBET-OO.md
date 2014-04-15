@@ -580,8 +580,8 @@ APP.MyType.Inst.set('instanceStuff', 'This is some shared instance stuff');
 
 One thing to note with regards to default instance values is that JavaScript's
 copy-on-write semantics don't hold true for reference types (Array and Object in
-particular) so you typically won't assign an Array or Dictionary in an
-`.addInstAttribute()` method. You'll set up the instance's value for reference
+particular) so you typically won't assign an Array or Dictionary in a
+`.defineAttribute()` method. You'll set up the instance's value for reference
 type variables in the type's `init()` method (discussed a bit later).
 
 ##### Define A Local Attribute (not inherited):
@@ -753,7 +753,7 @@ of the invocation of the underlying `new` invocation which typically happens in
 the allocator.
 
 ```js
-<TypeRef>.addTypeMethod('construct', function() {
+<TypeRef>.Type.defineMethod('construct', function() {
     //  Manage object creation here. usually via a 
     //  callNextMethod(), but possibly this.$alloc()
     var inst = ....

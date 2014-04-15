@@ -3455,7 +3455,7 @@ if (TIBET.$offline == null) {
 ##### Type Construction
 
 ```
-// should TIBET enforce type uniqueness during addSubtype operation. the
+// should TIBET enforce type uniqueness during defineSubtype operation. the
 // default is true, but this can be flipped to allow reloading during
 // development.
 if (TIBET.$uniqueTypes == null) {

@@ -650,7 +650,7 @@ That approach violates recommended best practice for nested resources though.
 In the end the most logical handler seems to be:
 
 ```js
-AuthorsController.addHandler('onRetrieveSlot', function(s) {
+AuthorsController.defineHandler('onRetrieveSlot', function(s) {
     var id = s.getParameter('authId');
     var slot = s.getParameter('slot');
     var data = this.getInstanceById(id).get(slot);

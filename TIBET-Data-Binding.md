@@ -47,7 +47,7 @@ We implement `onLnameChange` in our Application controller to handle the signal:
 ```js
 //  This assumes that 'APP.TestApp' has been created as a subtype of
 //  'TP.core.Application'
-APP.TestApp.addHandler('onLnameChange', function(signal) {
+APP.TestApp.defineHandler('onLnameChange', function(signal) {
     var value = signal.getValue();
     var model = TP.uc('urn:tibet:currentEmployee');
     model.set('lname', value);
@@ -68,7 +68,7 @@ responder chain we can implement a handler to reflect these changes in the UI:
 ```js
 //  This assumes that 'APP.TestApp' has been created as a subtype of
 //  'TP.core.Application'
-APP.TestApp.addHandler('onLnameChangeOfCurrentEmployee', function(signal) {
+APP.TestApp.defineHandler('onLnameChangeOfCurrentEmployee', function(signal) {
     var value = signal.getValue();
     //  TP.sys.uidoc() gives us the document of the current UI 'canvas' and
     //  this call returns a TIBET 'wrapper' around the element
@@ -91,7 +91,7 @@ eliminating the need for the second handler:
 ```js
 //  This assumes that 'APP.TestApp' has been created as a subtype of
 //  'TP.core.Application'
-APP.TestApp.addHandler('onLnameChange', function(signal) {
+APP.TestApp.defineHandler('onLnameChange', function(signal) {
     var value = signal.getValue();
     //  TP.sys.uidoc() gives us the document of the current UI 'canvas' and
     //  this call returns a TIBET 'wrapper' around the element
@@ -314,7 +314,7 @@ The following code implements what is needed to support the updated markup:
 ```js
 //  This assumes that 'APP.EmployeeController' has been created as a subtype of
 //  'TP.core.Controller'
-APP.EmployeeController.addTypeMethod('getCurrentEmployee', function() {
+APP.EmployeeController.Type.defineMethod('getCurrentEmployee', function() {
     TP.uc('urn::currentEmployee'));
 });
 ```
@@ -354,10 +354,10 @@ As long as we implement the following code our binds work as expected:
 ```js
 //  This assumes that 'APP.TestApp' has been created as a subtype of
 //  'TP.core.Application'
-APP.TestApp.addTypeAttribute('currentEmployee', 
+APP.TestApp.Type.defineAttribute('currentEmployee', 
     TP.uc('urn::currentEmployee'));
 
-APP.TestApp.addHandler('getCurrentEmployee', function(signal) {
+APP.TestApp.defineHandler('getCurrentEmployee', function(signal) {
     //  Note how we use $get() here to avoid recursion - get('currentEmployee')
     //  will call us back
     return this.$get('currentEmployee');
@@ -1246,10 +1246,10 @@ we have this TIBET type. Note how we define a custom setter for the `'lname'`
 aspect:
 
 ```js
-TP.lang.Object.addSubtype('MyCorp.Employee');
-MyCorp.Employee.addInstAttribute('lname');
+TP.lang.Object.defineSubtype('MyCorp.Employee');
+MyCorp.Employee.Inst.defineAttribute('lname');
 
-MyCorp.Employee.addInstMethod('setLname',
+MyCorp.Employee.Inst.defineMethod('setLname',
 function(val) {
     //  At MyCorp, we only allow employees with a last name of 'Smith'
     if (val !== 'Smith') {
@@ -1297,9 +1297,9 @@ If you're using a TIBET type, simply define a type and implement a type-level
 
 ```js
 //  A *very* simplistic US phone data type
-TP.lang.Object.addSubtype('core.USPhone');
+TP.lang.Object.defineSubtype('core.USPhone');
 
-TP.core.USPhone.addTypeMethod('validate',
+TP.core.USPhone.Type.defineMethod('validate',
 function(aValue) {
 
     var theValue;

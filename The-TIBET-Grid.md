@@ -279,7 +279,7 @@ matches TIBET's handler naming convention OR the combination of application and
 handler state indicates it should be ignored for this invocation cycle.
 
 Reflection provides the means to view either the entire set of interests
-or any subset of interests which might be relevant. The `addHandler` and
+or any subset of interests which might be relevant. The `defineHandler` and
 `removeHandler` methods effectively maintain TIBET's event interest map.
 
 <a id="policies" href="#"></a>

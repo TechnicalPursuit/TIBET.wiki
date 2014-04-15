@@ -90,7 +90,7 @@ consider where to put the logic to respond to this URL request.
 In the end the most logical handler is likely to be:
 
 ```
-AuthorsController.addHandler('onRetrieveSlot', function(s) {
+AuthorsController.defineHandler('onRetrieveSlot', function(s) {
   var id = s.getParameter('authId');
   var slot = s.getParameter('slot');
   var data = this.getInstanceById(id).get(slot);
@@ -141,7 +141,7 @@ always in the responder chain. Since we're using a controller that's not
 named 'Hello' or a variant we have to put 'Hello' in the action:
 
 ```
-Application.addHandler('onRetrieveHello', function(req) {
+Application.defineHandler('onRetrieveHello', function(req) {
     request.setResponse('Hello World!'); 
     request.complete();
 });
@@ -155,9 +155,9 @@ that a delegate which handles the request. Since our controller now has
 the 'Hello' portion we no longer need 'Hello' in the action:
 
 ```
-URLController.addSubtype('HelloController');
+URLController.defineSubtype('HelloController');
 
-HelloController.addHandler('onRetrieve', function(req) {
+HelloController.defineHandler('onRetrieve', function(req) {
     request.setResponse('Hello World!'); 
     request.complete();
 });

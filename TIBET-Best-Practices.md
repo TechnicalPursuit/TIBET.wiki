@@ -458,14 +458,14 @@ should always use the `$get()` call.
 This:
 
 ```js
-Employee.addInstMethod('getLastname', function() {
+Employee.Inst.defineMethod('getLastname', function() {
   return this.$get('lastname');
 });
 ```
 
 Not this:
 ```js
-Employee.addInstMethod('getLastname', function() {
+Employee.Inst.defineMethod('getLastname', function() {
   // NO!! THIS WILL RECURSE!!!
   return this.get('lastname');
 });

@@ -393,15 +393,15 @@ method will be called (and it's return value used) instead of retrieving the
 value at the `firstName` slot on that object:
 
 ```js
-TP.lang.Object.addSubtype('MyType');
+TP.lang.Object.defineSubtype('MyType');
 
-MyType.addInstAttribute('foo');
+MyType.Inst.defineAttribute('foo');
 
 //  Not strictly required, since we provide a custom 'get' accessor below
-MyType.addInstAttribute('bar');
+MyType.Inst.defineAttribute('bar');
 
 //  Custom 'get' accessor for 'bar'
-MyType.addInstMethod('getBar',
+MyType.Inst.defineMethod('getBar',
 function() {
     return 'An alternate bar value';
 });

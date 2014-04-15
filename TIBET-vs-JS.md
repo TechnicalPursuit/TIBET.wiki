@@ -84,7 +84,7 @@ var NewType = function(a, b) {
 In TIBET you override `init` instead:
 
 ```js
-TP.example.NewType.addTypeMethod('init', function(a, b) {
+TP.example.NewType.Type.defineMethod('init', function(a, b) {
     //  Make sure to 'up' to our supertype
     this.callNextMethod();
 
@@ -97,7 +97,7 @@ If you want to return a completely different object for use as the new instance
 simply return it:
 
 ```js
-TP.example.NewType.addTypeMethod('init', function(a, b) {
+TP.example.NewType.Type.defineMethod('init', function(a, b) {
     //  Make sure to 'up' to our supertype
     this.callNextMethod();
 

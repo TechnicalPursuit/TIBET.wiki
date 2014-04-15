@@ -258,8 +258,8 @@ and a `TP.example.Bar` subtype of `TP.example.Foo`. We can create those two
 quickly with the following two lines of code:
 
 ```js
-TP.lang.Object.addSubtype('example.Foo');
-TP.example.Foo.addSubtype('Bar');
+TP.lang.Object.defineSubtype('example.Foo');
+TP.example.Foo.defineSubtype('Bar');
 ```
 
 We don't want to write code without writing tests, preferably first, so let's
@@ -583,7 +583,7 @@ is often a sign that you're missing a controller. Still, if you must, use a
 `TP.test.Group` subtype:
 
 ```js
-TP.test.Group.addSubtype('RandomUITests');
+TP.test.Group.defineSubtype('RandomUITests');
     RandomUITests.describe('A random test suite', function(testObj) {
     this.it('should do random testing', function(testObj) {
         ...

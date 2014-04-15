@@ -109,9 +109,9 @@ factor that sequence in a reusable custom tag:
 We can implement this via:
 
 ```
-UIElement.addSubtype('example:header');
+UIElement.defineSubtype('example:header');
 
-'example:header'.addTypeMethod('render', function(node) {
+'example:header'.Type.defineMethod('render', function(node) {
   return '<h1 t:tag="example:header">' +
     node.getAttribute('title') +
     '<hr/></h1>';

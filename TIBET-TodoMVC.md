@@ -1246,7 +1246,7 @@ application so an easy way to tie our controller into place is to
 leverage an onAppStart handler.
 
 ```
-Application.addHandler('onAppStart', function(signal) {
+Application.defineHandler('onAppStart', function(signal) {
   this.addDelegate('todo:app');
 });
 ```
@@ -1291,7 +1291,7 @@ consumers. For example purposes it helps clarify things though.
 // Type Definition
 // ---
 
-TP.JSONContent.addSubtype('todo:model');
+TP.JSONContent.defineSubtype('todo:model');
 
 // Tell the type what key is used to access the item array.
 // TP.JSONContent provides generic support for collection-oriented JSON.
@@ -1311,7 +1311,7 @@ TP.JSONContent.addSubtype('todo:model');
  * JSON Schema to define them. For this demo we'll do it manually.
  * @type {Enum}
  */
-'todo:model'.addTypeConstant('FILTER', {
+'todo:model'.Type.defineConstant('FILTER', {
   ALL: 'all',
   ACTIVE: 'active',
   COMPLETE: 'complete'
@@ -1325,7 +1325,7 @@ TP.JSONContent.addSubtype('todo:model');
  * Clear all todos from the list which have been completed. The
  * todo:clear control ultimately results in this method being called.
  */
-'todo:model'.addInstMethod('clearCompleted', function() {
+'todo:model'.Inst.defineMethod('clearCompleted', function() {
   this.$get('content').compact(function(todo) {
     return todo.get('completed'); 
   });
@@ -1337,7 +1337,7 @@ TP.JSONContent.addSubtype('todo:model');
  * makes use of this information.
  * @return {Number}
  */
-'todo:model'.addInstMethod('getActiveCount', function() {
+'todo:model'.Inst.defineMethod('getActiveCount', function() {
   return this.$get('content').select(function(todo) {
     return !todo.get('completed');
   }).getSize();
@@ -1348,7 +1348,7 @@ TP.JSONContent.addSubtype('todo:model');
  * control displays this number for reference.
  * @return {Number}
  */
-'todo:model'.addInstMethod('getCompleteCount', function() {
+'todo:model'.Inst.defineMethod('getCompleteCount', function() {
   return this.$get('content').select(function(todo) {
     return todo.get('completed');
   }).getSize();
@@ -1359,7 +1359,7 @@ TP.JSONContent.addSubtype('todo:model');
  * filter state. The todo:list control displays only those items which
  * match the current filter state. This provides that list.
  */
-'todo:model'.addInstMethod('getTodos', function() {
+'todo:model'.Inst.defineMethod('getTodos', function() {
   var type = this.get('type');
   var filter = this.get('filter');
 
@@ -1384,7 +1384,7 @@ TP.JSONContent.addSubtype('todo:model');
  * items are complete then the toggle is checked.
  * @return {Boolean}
  */
-'todo:model'.addInstMethod('isComplete', function() {
+'todo:model'.Inst.defineMethod('isComplete', function() {
   return this.getActiveCount() === 0;
 });
 
@@ -1394,7 +1394,7 @@ TP.JSONContent.addSubtype('todo:model');
  * items to reflect whatever state the toggle has.
  * @param {Boolean} flag The new completed state to be set.
  */
-'todo:model'.addInstMethod('setComplete', function(flag) {
+'todo:model'.Inst.defineMethod('setComplete', function(flag) {
   var todos = this.get('content');
   todos.perform(function(todo) {
     todo.set('completed', flag, false);   // turn off signaling w/'false'
@@ -1407,7 +1407,7 @@ TP.JSONContent.addSubtype('todo:model');
  * todo:filters control ultimately directs the value here.
  * @param {String} filter A filter string from the FILTER constants.
  */
-'todo:model'.addInstMethod('setFilter', function(filter) {
+'todo:model'.Inst.defineMethod('setFilter', function(filter) {
   var filters = this.getType().FILTER;
   if (!filters.hasKey(filter)) {
     this.raise('InvalidFilter', filter);
@@ -1448,7 +1448,7 @@ model, thereby tying that model to the embedded controls, and to provide
 a common backstop for the events triggered by those embedded controls.
 
 ```
-'html:section'.addSubtype('todo:app');
+'html:section'.defineSubtype('todo:app');
 
 // ---
 // CRUD Handlers
@@ -1458,7 +1458,7 @@ a common backstop for the events triggered by those embedded controls.
  * Respond to notifications of new item content in the todo:input cell.
  * @param {Signal} signal The CreateItem signal being handled.
  */
-'todo:app'.addHandler('onCreateItem', function(signal) {
+'todo:app'.defineHandler('onCreateItem', function(signal) {
   this.getModel().createItem(signal.getPayload());
 });
 
@@ -1466,7 +1466,7 @@ a common backstop for the events triggered by those embedded controls.
  * Respond to notifications from the todo:item's delete button.
  * @param {Signal} signal The DeleteItem signal being handled.
  */ 
-'todo:app'.addHandler('onDeleteItem', function(signal) {
+'todo:app'.defineHandler('onDeleteItem', function(signal) {
   this.getModel().deleteItem(signal.getPayload());
 });
 
@@ -1474,7 +1474,7 @@ a common backstop for the events triggered by those embedded controls.
  * Respond to notifications that a todo:item input cell has changed value.
  * @param {Signal} signal The UpdateItem signal being handled.
  */
-'todo:app'.addHandler('onUpdateItem', function(signal) {
+'todo:app'.defineHandler('onUpdateItem', function(signal) {
   this.getModel().updateItem(signal.getPayload());
 });
 
@@ -1486,7 +1486,7 @@ a common backstop for the events triggered by those embedded controls.
  * Respond to notifications of activation of the todo:clear control.
  * @param {Signal} signal The ClearCompleted signal being handled.
  */
-'todo:app'.addHandler('onClearCompleted', function(signal) {
+'todo:app'.defineHandler('onClearCompleted', function(signal) {
   this.getModel().clearCompleted();
 });
 
@@ -1494,7 +1494,7 @@ a common backstop for the events triggered by those embedded controls.
  * Respond to notifications from the todo:filters control of filter change.
  * @param {Signal} signal The SetFilter signal being handled.
  */
-'todo:app'.addHandler('onSetFilter', function(signal) {
+'todo:app'.defineHandler('onSetFilter', function(signal) {
   this.getModel().setFilter(signal.getPayload('value'));
 });
 
@@ -1502,7 +1502,7 @@ a common backstop for the events triggered by those embedded controls.
  * Respond to notifications of activation of the todo:toggle control.
  * @param {Signal} signal The ToggleAll signal being handled.
  */
-'todo:app'.addHandler('onToggleAll', function(signal) {
+'todo:app'.defineHandler('onToggleAll', function(signal) {
   this.getModel().setComplete(signal.getPayload('value'));
 });
 
@@ -1511,17 +1511,17 @@ a common backstop for the events triggered by those embedded controls.
 // ---
 
 // Routes of the form '/'
-'todo:app'.addHandler('onRetrieve', function(signal) {
+'todo:app'.defineHandler('onRetrieve', function(signal) {
   this.getModel().set('filter', this.getModel().getType().FILTER.ALL);
 });
 
 // Routes of the form '/active'
-'todo:app'.addHandler('onRetrieveActive', function(signal) {
+'todo:app'.defineHandler('onRetrieveActive', function(signal) {
   this.getModel().set('filter', this.getModel().getType().FILTER.ACTIVE);
 });
 
 // Routes of the form '/completed'
-'todo:app'.addHandler('onRetrieveCompleted', function(signal) {
+'todo:app'.defineHandler('onRetrieveCompleted', function(signal) {
   this.getModel().set('filter', this.getModel().getType().FILTER.COMPLETE);
 });
 ```
@@ -1541,7 +1541,7 @@ forward to the receiver's model instance.
 With that change our todo:app controller is reduced to:
 
 ```
-'html:section'.addSubtype('todo:app');
+'html:section'.defineSubtype('todo:app');
 
 // Add default model CRUD support.
 'todo:app'.addMixin('t:crud');
@@ -1550,7 +1550,7 @@ With that change our todo:app controller is reduced to:
  * Respond to notifications of activation of the todo:clear control.
  * @param {Signal} signal The ClearCompleted signal being handled.
  */
-'todo:app'.addHandler('onClearCompleted', function(signal) {
+'todo:app'.defineHandler('onClearCompleted', function(signal) {
   this.getModel().clearCompleted();
 });
 
@@ -1558,7 +1558,7 @@ With that change our todo:app controller is reduced to:
  * Respond to notifications from the todo:filters control of filter change.
  * @param {Signal} signal The SetFilter signal being handled.
  */
-'todo:app'.addHandler('onSetFilter', function(signal) {
+'todo:app'.defineHandler('onSetFilter', function(signal) {
   this.getModel().setFilter(signal.getPayload('value'));
 });
 
@@ -1566,7 +1566,7 @@ With that change our todo:app controller is reduced to:
  * Respond to notifications of activation of the todo:toggle control.
  * @param {Signal} signal The ToggleAll signal being handled.
  */
-'todo:app'.addHandler('onToggleAll', function(signal) {
+'todo:app'.defineHandler('onToggleAll', function(signal) {
   this.getModel().setComplete(signal.getPayload('value'));
 });
 
@@ -1575,17 +1575,17 @@ With that change our todo:app controller is reduced to:
 // ---
 
 // Routes of the form '/'
-'todo:app'.addHandler('onRetrieve', function(signal) {
+'todo:app'.defineHandler('onRetrieve', function(signal) {
   this.getModel().set('filter', this.getModel().getType().FILTER.ALL);
 });
 
 // Routes of the form '/active'
-'todo:app'.addHandler('onRetrieveActive', function(signal) {
+'todo:app'.defineHandler('onRetrieveActive', function(signal) {
   this.getModel().set('filter', this.getModel().getType().FILTER.ACTIVE);
 });
 
 // Routes of the form '/completed'
-'todo:app'.addHandler('onRetrieveCompleted', function(signal) {
+'todo:app'.defineHandler('onRetrieveCompleted', function(signal) {
   this.getModel().set('filter', this.getModel().getType().FILTER.COMPLETE);
 });
 ```
@@ -1606,14 +1606,14 @@ The input tag contains the former #new-todo input cell. The container
 itself was an html:header so we subtype from that.
 
 ```
-'html:header'.addSubtype('todo:input');
+'html:header'.defineSubtype('todo:input');
 
 /**
  * Respond to notifications of new todo input.
  * @param {CreateItem} signal The signal instance containing our
  *     input cell and data.
  */
-'todo:input'.addHandler('onCreateItem', function(signal) {
+'todo:input'.defineHandler('onCreateItem', function(signal) {
   var elem = signal.getOrigin();
   var value = elem.getValue();
 
@@ -1642,13 +1642,13 @@ The tag itself outputs a 'div' element to encapsulate the input and label
 elements which made up the former toggle.
 
 ```
-'html:div'.addSubtype('todo:toggle');
+'html:div'.defineSubtype('todo:toggle');
 
 /**
  * Respond to notifications of activation of the todo:toggle checkbox.
  * @param {Signal} signal The ToggleAll signal being handled.
  */
-'todo:app'.addHandler('onToggleAll', function(signal) {
+'todo:app'.defineHandler('onToggleAll', function(signal) {
   var elem = signal.getOrigin();
   var value = elem.isChecked();
 
@@ -1665,7 +1665,7 @@ on components which have embedded it.
 ##### todo\_list.js
 
 ```
-'html:ul'.addSubtype('todo:list');
+'html:ul'.defineSubtype('todo:list');
 ```
 
 There's no functionality specific to the list itself which isn't default
@@ -1675,13 +1675,13 @@ want custom items in the form of todo:item tags.
 ##### todo\_item.js
 
 ```
-'html:li'.addSubtype('todo:item');
+'html:li'.defineSubtype('todo:item');
 
 /**
  * Respond to notification that the delete button has been pressed.
  * @param {Signal} signal The DeleteItem signal being handled.
  */
-'todo:item'.addHandler('onDeleteItem', function(signal) {
+'todo:item'.defineHandler('onDeleteItem', function(signal) {
   var elem = signal.getOrigin();
   var index = elem.getIndex();
 
@@ -1692,7 +1692,7 @@ want custom items in the form of todo:item tags.
  * Respond to requests to edit a todo item's title.
  * @param {Signal} signal The EditItem signal being handled.
  */
-'todo:item'.addHandler('onEditItem', function(signal) {
+'todo:item'.defineHandler('onEditItem', function(signal) {
   // Set editing input text to current title.
   var inputs = this.getComponents('input');
   inputs.last().setValue(inputs.first().getValue());
@@ -1710,7 +1710,7 @@ want custom items in the form of todo:item tags.
  * Respond to notification that the Escape key has been pressed.
  * @param {Signal} signal The EscapePress signal being handled.
  */
-'todo:item'.addHandler('onEscapePress', function(signal) {
+'todo:item'.defineHandler('onEscapePress', function(signal) {
   elem.removeClass('edit');
   this.getComponents('input').last().clear();
 });
@@ -1719,7 +1719,7 @@ want custom items in the form of todo:item tags.
  * Respond to notifications that an editing sequence has finished.
  * @param {Signal} signal The ItemEdited signal being handled.
  */
-'todo:item'.addHandler('onItemEdited', function(signal) {
+'todo:item'.defineHandler('onItemEdited', function(signal) {
   var elem = signal.getOrigin(); 
   var index = elem.getIndex();
   var value = input.getValue().trim();
@@ -1744,7 +1744,7 @@ want custom items in the form of todo:item tags.
  * Respond to notifications from the completion checkbox.
  * @param {Signal} signal The ToggleComplete signal being handled.
  */
-'todo:item'.addHandler('onToggleComplete', function(signal) {
+'todo:item'.defineHandler('onToggleComplete', function(signal) {
   var elem = signal.getOrigin();
   var index = elem.getIndex();
   var value = elem.isChecked();
@@ -1766,7 +1766,7 @@ connects the controls.
 ##### todo\_status.js
 
 ```
-'html:footer'.addSubtype('todo:status');
+'html:footer'.defineSubtype('todo:status');
 ```
 
 That's it for the status bar. There's no specific functionality, just a
@@ -1775,13 +1775,13 @@ simple tag type with a custom template.
 ##### todo\_count.js
 
 ```
-'html:span'.addSubtype('todo:count');
+'html:span'.defineSubtype('todo:count');
 
 /**
  * Pluralize (0 items, 1 item, 2 items)
  * @param {Number} count The item count to determine the text for.
  */
-'todo:count'.addTypeMethod('pluralize', function(count) {
+'todo:count'.Type.defineMethod('pluralize', function(count) {
     if (count === 1) {
       return 'item';
     } else {
@@ -1803,13 +1803,13 @@ generic and powerful.
 ##### todo\_filters.js
 
 ```
-'html:ul'.addSubtype('todo:filters');
+'html:ul'.defineSubtype('todo:filters');
 
 /**
  * Respond to notification of a click on one of the filters.
  * @param {Signal} signal The SetFilter signal being handled.
  */
-'todo:filters'.addHandler('onSetFilter', function(signal) {
+'todo:filters'.defineHandler('onSetFilter', function(signal) {
   var elem = signal.getOrigin();
 
   // Find the appropriate link element. To be explicit we should be sure
@@ -1830,7 +1830,7 @@ generic and powerful.
  * handles cases where the filter value changes outside of this
  * particular widget.
  */
-'todo:filters'.addInstMethod('render', function(node) {
+'todo:filters'.Inst.defineMethod('render', function(node) {
   // TIBET'an for "callSuper", but smart enough to handle JS quirks.
   this.callNextMethod('render', node);
 
@@ -1840,7 +1840,7 @@ generic and powerful.
 /**
  * Set the proper link to selected based on the current filter.
  */
-'todo:filters'.addInstMethod('refreshSelected', function() {
+'todo:filters'.Inst.defineMethod('refreshSelected', function() {
   var filter = this.getAttribute('data-filter');
   this.getComponents('a').perform(function(link) {
     if (link.getAttribute('title') === filter) {
@@ -1865,7 +1865,7 @@ hard-coded dependencies on supertypes.
 ##### todo\_clear.js
 
 ```
-'html:button'.addSubtype('todo:clear');
+'html:button'.defineSubtype('todo:clear');
 ```
 
 The bindings on our todo:clear element handle all the behavior we care
@@ -1879,7 +1879,7 @@ look at it without all the comments and commentary.
 ```
 // todo_model.js
 
-TP.JSONContent.addSubtype('todo:model');
+TP.JSONContent.defineSubtype('todo:model');
 
 'todo:model'.setItemKey('todos');
 'todo:model'.setItemTemplate({
@@ -1887,32 +1887,32 @@ TP.JSONContent.addSubtype('todo:model');
   completed: false
 }); 
 
-'todo:model'.addTypeConstant('FILTER', {
+'todo:model'.Type.defineConstant('FILTER', {
   ALL: 'all',
   ACTIVE: 'active',
   COMPLETE: 'complete'
 });
 
-'todo:model'.addInstMethod('clearCompleted', function() {
+'todo:model'.Inst.defineMethod('clearCompleted', function() {
   this.$get('content').compact(function(todo) {
     return todo.get('completed'); 
   });
   this.changed();
 });
 
-'todo:model'.addInstMethod('getActiveCount', function() {
+'todo:model'.Inst.defineMethod('getActiveCount', function() {
   return this.$get('content').select(function(todo) {
     return !todo.get('completed');
   }).getSize();
 })
 
-'todo:model'.addInstMethod('getCompleteCount', function() {
+'todo:model'.Inst.defineMethod('getCompleteCount', function() {
   return this.$get('content').select(function(todo) {
     return todo.get('completed');
   }).getSize();
 });
 
-'todo:model'.addInstMethod('getTodos', function() {
+'todo:model'.Inst.defineMethod('getTodos', function() {
   var type = this.get('type');
   var filter = this.get('filter');
 
@@ -1931,11 +1931,11 @@ TP.JSONContent.addSubtype('todo:model');
   }
 });
 
-'todo:model'.addInstMethod('isComplete', function() {
+'todo:model'.Inst.defineMethod('isComplete', function() {
   return this.getActiveCount() === 0;
 });
 
-'todo:model'.addInstMethod('setComplete', function(flag) {
+'todo:model'.Inst.defineMethod('setComplete', function(flag) {
   var todos = this.get('content');
   todos.perform(function(todo) {
     todo.set('completed', flag, false);
@@ -1943,7 +1943,7 @@ TP.JSONContent.addSubtype('todo:model');
   this.changed(todos);
 });
 
-'todo:model'.addInstMethod('setFilter', function(filter) {
+'todo:model'.Inst.defineMethod('setFilter', function(filter) {
   var filters = this.getType().FILTER;
   if (!filters.hasKey(filter)) {
     this.raise('InvalidFilter', filter);
@@ -1953,39 +1953,39 @@ TP.JSONContent.addSubtype('todo:model');
 
 // todo_app.js
 
-'html:section'.addSubtype('todo:app');
+'html:section'.defineSubtype('todo:app');
 
 'todo:app'.addMixin('t:crud');
 
-'todo:app'.addHandler('onClearCompleted', function(signal) {
+'todo:app'.defineHandler('onClearCompleted', function(signal) {
   this.getModel().clearCompleted();
 });
 
-'todo:app'.addHandler('onSetFilter', function(signal) {
+'todo:app'.defineHandler('onSetFilter', function(signal) {
   this.getModel().setFilter(signal.getPayload('value'));
 });
 
-'todo:app'.addHandler('onToggleAll', function(signal) {
+'todo:app'.defineHandler('onToggleAll', function(signal) {
   this.getModel().setComplete(signal.getPayload('value'));
 });
 
-'todo:app'.addHandler('onRetrieve', function(signal) {
+'todo:app'.defineHandler('onRetrieve', function(signal) {
   this.getModel().set('filter', this.getModel().getType().FILTER.ALL);
 });
 
-'todo:app'.addHandler('onRetrieveActive', function(signal) {
+'todo:app'.defineHandler('onRetrieveActive', function(signal) {
   this.getModel().set('filter', this.getModel().getType().FILTER.ACTIVE);
 });
 
-'todo:app'.addHandler('onRetrieveCompleted', function(signal) {
+'todo:app'.defineHandler('onRetrieveCompleted', function(signal) {
   this.getModel().set('filter', this.getModel().getType().FILTER.COMPLETE);
 });
 
 // todo_input.js
 
-'html:header'.addSubtype('todo:input');
+'html:header'.defineSubtype('todo:input');
 
-'todo:input'.addHandler('onCreateItem', function(signal) {
+'todo:input'.defineHandler('onCreateItem', function(signal) {
   var elem = signal.getOrigin();
   var value = elem.getValue();
 
@@ -1999,9 +1999,9 @@ TP.JSONContent.addSubtype('todo:model');
 
 // todo_toggle.js
 
-'html:div'.addSubtype('todo:toggle');
+'html:div'.defineSubtype('todo:toggle');
 
-'todo:app'.addHandler('onToggleAll', function(signal) {
+'todo:app'.defineHandler('onToggleAll', function(signal) {
   var elem = signal.getOrigin();
   var value = elem.isChecked();
 
@@ -2010,20 +2010,20 @@ TP.JSONContent.addSubtype('todo:model');
 
 // todo_list.js
 
-'html:ul'.addSubtype('todo:list');
+'html:ul'.defineSubtype('todo:list');
 
 // todo_item.js
 
-'html:li'.addSubtype('todo:item');
+'html:li'.defineSubtype('todo:item');
 
-'todo:item'.addHandler('onDeleteItem', function(signal) {
+'todo:item'.defineHandler('onDeleteItem', function(signal) {
   var elem = signal.getOrigin();
   var index = elem.getIndex();
 
   this.signal('DeleteItem', {index: index});
 });
 
-'todo:item'.addHandler('onEditItem', function(signal) {
+'todo:item'.defineHandler('onEditItem', function(signal) {
   var inputs = this.getComponents('input');
   inputs.last().setValue(inputs.first().getValue());
   this.addClass('edit');
@@ -2032,12 +2032,12 @@ TP.JSONContent.addSubtype('todo:model');
   }.bind(this), 0);
 });
 
-'todo:item'.addHandler('onEscapePress', function(signal) {
+'todo:item'.defineHandler('onEscapePress', function(signal) {
   elem.removeClass('edit');
   this.getComponents('input').last().clear();
 });
 
-'todo:item'.addHandler('onItemEdited', function(signal) {
+'todo:item'.defineHandler('onItemEdited', function(signal) {
   var elem = signal.getOrigin(); 
   var index = elem.getIndex();
   var value = input.getValue().trim();
@@ -2053,7 +2053,7 @@ TP.JSONContent.addSubtype('todo:model');
   elem.removeClass('edit');
 });
 
-'todo:item'.addHandler('onToggleComplete', function(signal) {
+'todo:item'.defineHandler('onToggleComplete', function(signal) {
   var elem = signal.getOrigin();
   var index = elem.getIndex();
   var value = elem.isChecked();
@@ -2063,13 +2063,13 @@ TP.JSONContent.addSubtype('todo:model');
 
 // todo_status.js
 
-'html:footer'.addSubtype('todo:status');
+'html:footer'.defineSubtype('todo:status');
 
 // todo_count.js
 
-'html:span'.addSubtype('todo:count');
+'html:span'.defineSubtype('todo:count');
 
-'todo:count'.addTypeMethod('pluralize', function(count) {
+'todo:count'.Type.defineMethod('pluralize', function(count) {
     if (count === 1) {
       return 'item';
     } else {
@@ -2079,9 +2079,9 @@ TP.JSONContent.addSubtype('todo:model');
 
 // todo_filters.js
 
-'html:ul'.addSubtype('todo:filters');
+'html:ul'.defineSubtype('todo:filters');
 
-'todo:filters'.addHandler('onSetFilter', function(signal) {
+'todo:filters'.defineHandler('onSetFilter', function(signal) {
   var elem = signal.getOrigin();
 
   if (elem.getTagType() === 'html:a') {
@@ -2093,12 +2093,12 @@ TP.JSONContent.addSubtype('todo:model');
   this.signal('SetFilter', {value: link.getAttribute('data-filter')});
 });
 
-'todo:filters'.addInstMethod('render', function(node) {
+'todo:filters'.Inst.defineMethod('render', function(node) {
   this.callNextMethod('render', node);
   this.refreshSelected();
 });
 
-'todo:filters'.addInstMethod('refreshSelected', function() {
+'todo:filters'.Inst.defineMethod('refreshSelected', function() {
   var filter = this.getAttribute('data-filter');
   this.getComponents('a').perform(function(link) {
     if (link.getAttribute('title') === filter) {
@@ -2111,7 +2111,7 @@ TP.JSONContent.addSubtype('todo:model');
 
 // todo_clear.js
 
-'html:button'.addSubtype('todo:clear');
+'html:button'.defineSubtype('todo:clear');
 ```
 
 ### Summary

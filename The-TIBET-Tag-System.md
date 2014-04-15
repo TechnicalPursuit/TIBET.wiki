@@ -106,9 +106,9 @@ such a tag's rendering handler would write out some native HTML of the form:
 
 ##### Tag Creation
 
-To create this tag in TIBET we'd use the following addSubtype() call:
+To create this tag in TIBET we'd use the following defineSubtype() call:
 
-    UIElement.addSubtype('example:hello');
+    UIElement.defineSubtype('example:hello');
 
 Here we've inherited from UIElement, a typical root for UI-centric tags.
 The type name we've provided contains both the prefix and localname of
@@ -146,12 +146,12 @@ example:hello the system will default to `h1` rather than
 If we have more complex rendering logic than we'd typically be able to
 manage in a template we can override the 'render' method instead:
 
-    'example:hello'.addTypeMethod('render', function(node) {
+    'example:hello'.Type.defineMethod('render', function(node) {
       return '<h1 t:tag="example:hello">Hello World!</h1>';
     });
 
 Notice here how we simply quote the type name turning it into a String
-before we send it the addTypeMethod message. String instances in TIBET
+before we send it the Type.defineMethod message. String instances in TIBET
 have been enhanced to think of themselves as type names for a number of
 methods. The result is that you can keep code readable and maintainable
 even when the type name you want wouldn't be legal normally.
@@ -162,7 +162,7 @@ Let's say we want our hello tag to respond to click events with an alert(). We
 can implement the handler easily by following TIBET's naming convention
 for event handlers as outlined in the [Grid](The-TIBET-Grid):
 
-    'example:hello'.addHandler('onClick', function(node) {
+    'example:hello'.defineHandler('onClick', function(node) {
         alert('Hello World!');
     });
 
@@ -192,9 +192,9 @@ A simple example of an action tag might be:
 
 To implement this tag fully we'd use the following code:
 
-    ActionElement.addSubtype('example:alert');
+    ActionElement.defineSubtype('example:alert');
 
-    'example:alert'.addTypeMethod('execute', function(node) {
+    'example:alert'.Type.defineMethod('execute', function(node) {
         alert(node.getAttribute('text'));
     });
 
@@ -286,7 +286,7 @@ active development. Tags can be found by convention rather than configuration.
 
 The JavaScript file for a tag must, at a minimum, include a line of the form:
 
-    {supertype}.addSubtype('{prefix}:{localname}');
+    {supertype}.defineSubtype('{prefix}:{localname}');
 
 This line declares the new tag type as being a subtype of 'supertype' so TIBET
 knows how to construct the new type and what functionality it will inherit.

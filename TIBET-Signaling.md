@@ -61,7 +61,7 @@ chain will be invoked.
 ```js
 //  This assumes that APP.TestApp has been created as a subtype of
 //  TP.core.Application.
-APP.TestApp.addHandler('onFoo', function(signal) {
+APP.TestApp.defineHandler('onFoo', function(signal) {
     console.log('Got a Foo signal: ' + TP.dump(signal));
 });
 ```
@@ -71,10 +71,10 @@ the generic Signal type's `signalName` property to spoof their type. Such
 signals are extremely useful since they keep subtype creation to a minimum.
 
 If your signal will have custom behavior, or needs to inherit from a specific
-Signal supertype, you can use `addSubtype()`:
+Signal supertype, you can use `defineSubtype()`:
 
 ```js
-HelpSignal.addSubtype('HintRequest');
+HelpSignal.defineSubtype('HintRequest');
 HintRequest.fire();
 ```
 
@@ -125,7 +125,7 @@ We can then provide a handler for that on the Application object, for instance:
 ```js
 //  This assumes that APP.TestApp has been created as a subtype of
 //  TP.core.Application.
-APP.TestApp.addHandler('onClickEvent', function(signal) {
+APP.TestApp.defineHandler('onClickEvent', function(signal) {
     console.log('Got a click event: ' + TP.dump(signal.getEvent()));
 });
 ```
@@ -156,7 +156,7 @@ invokes `preventDefault()` the exception is considered handled, otherwise a
 ```js
 //  This assumes that APP.TestApp has been created as a subtype of
 //  TP.core.Application.
-APP.TestApp.addHandler('onFileAccessException', function(signal) {
+APP.TestApp.defineHandler('onFileAccessException', function(signal) {
     var exception = signal.getException();
 
     console.log(signal.getSignalName() + ': ' + TP.dump(exception));
@@ -409,14 +409,14 @@ for what the responder chain would actually look like in this case).
 Imagine that, for our sample application, we have created a subtype of
 `TP.core.Application` called `APP.TestApp`:
 ```js
-TP.core.Application.addSubtype('APP.TestApp');
+TP.core.Application.defineSubtype('APP.TestApp');
 ```
 
 This simple application (which has very little complexity) could have an signal
 handler for our Help button click registered like this:
 
 ```js
-APP.TestApp.addHandler('onClickOfHelpButton', function(signal) {...});
+APP.TestApp.defineHandler('onClickOfHelpButton', function(signal) {...});
 ```
 
 (See the discussion on handler naming below for more information on how this
@@ -500,7 +500,7 @@ With this in mind, and assuming our action controller for a Help action is the
 belongs:
 
 ```js
-APP.HelpController.addHandler('onClickOfHelpButton', function(signal) {...});
+APP.HelpController.defineHandler('onClickOfHelpButton', function(signal) {...});
 ```
 
 This would give us a 'final type chain' of:
@@ -553,13 +553,13 @@ controller before assuming it can't handle a particular event:
 
 ```js
 //  Make a subtype of TP.core.Application
-TP.core.Application.addSubtype('APP.TestApp');
+TP.core.Application.defineSubtype('APP.TestApp');
 
 // Define the controller subtype for Help and a signal handler.
-TP.core.Controller.addSubtype('APP.HelpDelegate');
+TP.core.Controller.defineSubtype('APP.HelpDelegate');
 
 //  Add the handler
-APP.HelpDelegate.addHandler('onClickOfHelpButton', function(signal) {...});
+APP.HelpDelegate.defineHandler('onClickOfHelpButton', function(signal) {...});
 
 //  Make the controller a responder delegate for the application.
 APP.TestApp.addResponder(APP.HelpDelegate);
@@ -595,10 +595,10 @@ applications.
 
 So, we want a button - but a special one.
 
-In TIBET you can subtype `html:button` using the `addSubtype()` call: 
+In TIBET you can subtype `html:button` using the `defineSubtype()` call: 
 
 ```js
-'html:button'.addSubtype('help:button');
+'html:button'.defineSubtype('help:button');
 ```
 
 That one declaration means you can now replace `html:button` elements with
@@ -623,7 +623,7 @@ help|button {
 We can create a reusable click handler for our `help:button` tag using:
 
 ```js
-'help:button'.addHandler('onClick', function(signal) {
+'help:button'.defineHandler('onClick', function(signal) {
     signal.stopPropagation();
     console.log('Help button clicked!');
 });
@@ -759,7 +759,7 @@ values can be embedded regular expressions. For example you can observe all
 events which reach a help:button responder by using:
 
 ```js
-'help:button'.addHandler('on*', function(signal) {
+'help:button'.defineHandler('on*', function(signal) {
     console.log('help:button signal name: ' + signal.getSignalName());
 });
 ```
@@ -772,7 +772,7 @@ You can also filter by more restrictive names such as:
 
 ```js
 // Observe all key events: keyup, keydown, keypress.
-'help:button'.addHandler('onKey*', function(signal) {
+'help:button'.defineHandler('onKey*', function(signal) {
     console.log('Got a key event!');
 });
 ```
@@ -781,7 +781,7 @@ or perhaps simple alternatives for the signal via:
 
 ```js
 // If the user Hovers or Focuses run this handler.
-'help:button'.addHandler('on(Hover|Focus)', function(signal) {
+'help:button'.defineHandler('on(Hover|Focus)', function(signal) {
     console.log('Got a hover or focus event!');
 });
 ```
@@ -819,7 +819,7 @@ a couple minor changes:
 ```js
 //  This assumes that 'APP.TestApp' is a subtype of 'TP.core.Application' as
 //  created above
-APP.TestApp.addHandler('onClickOf*', function(signal) {
+APP.TestApp.defineHandler('onClickOf*', function(signal) {
     console.log('click event at: ' + signal.getOrigin());
 }, true);
 ```
@@ -837,7 +837,7 @@ As with signal name, you can filter using more descriptive regular expressions:
 ```js
 //  This assumes that 'APP.TestApp' is a subtype of 'TP.core.Application' as
 //  created above
-APP.TestApp.addHandler('onClickOfHelp*', function(signal) {
+APP.TestApp.defineHandler('onClickOfHelp*', function(signal) {
     console.log('Got a click on a help-related control!');
 }, true);
 ```
@@ -851,7 +851,7 @@ a hypothetical Help or Blame state with:
 ```js
 //  This assumes that 'APP.TestApp' is a subtype of 'TP.core.Application' as
 //  created above
-APP.TestApp.addHandler('onClickIn(Help|Blame)', function(signal) {
+APP.TestApp.defineHandler('onClickIn(Help|Blame)', function(signal) {
     TP.todo('Show help/blame for the control as: ' + signal.getOrigin());
     return;
 }, true);
@@ -874,15 +874,15 @@ Here we assign the same handler function to clicks in the Help and Blame states:
 //  This assumes that 'APP.TestApp' is a subtype of 'TP.core.Application' as
 //  created above
 var handler = function(signal) {...};
-APP.TestApp.addHandler('onClickInHelp', handler);
-APP.TestApp.addHandler('onClickInBlame', handler);
+APP.TestApp.defineHandler('onClickInHelp', handler);
+APP.TestApp.defineHandler('onClickInBlame', handler);
 ```
 
 If you don't have access to the initial function handle you can look it up:
 
 ```js
 var handler = MyApplication.getHandler('onClickInHelp');
-APP.TestApp.addHandler('onClickInBlame', handler);
+APP.TestApp.defineHandler('onClickInBlame', handler);
 ```
 
 In this latter case we add the handler returned via `getHandler()`, effectively
@@ -934,7 +934,7 @@ and maintainable.
 Going back to our previous example of a click on a Help button we could use:
 
 ```js
-Application.addHandler('onActivateOfHelpButton', function(signal) {...});
+Application.defineHandler('onActivateOfHelpButton', function(signal) {...});
 ```
 
 This is a far more accessible handler since it's not tied to how the control
@@ -1024,7 +1024,7 @@ down into the model, we simply add this handler to our subtype of Application
 //  NB: This method could have also been named 'onChangeOfLNameInput' - see
 //  below as to why naming it this (more generic) version is desirable in this
 //  case
-APP.TestApp.addHandler('onLNameChange', function(signal) {
+APP.TestApp.defineHandler('onLNameChange', function(signal) {
     var value;
     //  This gets the new value from the signal
     value = signal.get('value');
@@ -1039,7 +1039,7 @@ model data right on the Application object for our trivial app):
 ```js
 //  Note that this works because 'lname' is an attribute on the object - in this
 //  case the Application object - itself.
-APP.TestApp.addHandler('onLNameChange', function(signal) {
+APP.TestApp.defineHandler('onLNameChange', function(signal) {
     var value, field;
     //  This gets the new value from the signal
     value = signal.get('value');
@@ -1058,7 +1058,7 @@ shortened form of two-way binding by consolidating these handlers:
 ```js
 //  This assumes that 'APP.TestApp' is a subtype of 'TP.core.Application' as
 //  created above
-APP.TestApp.addHandler('onLNameChange', function(signal) {
+APP.TestApp.defineHandler('onLNameChange', function(signal) {
     var value, field;
     //  This gets the new value from the signal
     value = signal.get('value');
@@ -1195,7 +1195,7 @@ the user clicks a new row and we can update our detail references accordingly:
 ```js
 //  This assumes that 'APP.TestApp' is a subtype of 'TP.core.Application' as
 //  created above
-APP.TestApp.addHandler('onContentChangeOfCurrentEmployee', function(signal) {
+APP.TestApp.defineHandler('onContentChangeOfCurrentEmployee', function(signal) {
   // Update the detail form with data from signal.getPayload().
 });
 ```
