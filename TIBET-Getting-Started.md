@@ -84,7 +84,7 @@ package ready!
 
 ```
 # Clone the repo into a directory named 'tibet3'
-git clone https://github.com/bedney/TIBET.git tibet3
+git clone https://github.com/TechnicalPursuit/TIBET3.git tibet3
 # `cd` into 'tibet3'
 cd tibet3
 # Check out the develop branch!!!
