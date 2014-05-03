@@ -693,11 +693,11 @@ There are three keys for any signal handler name:
 
 These three keys define the axes along which handler lookup/filtering is done.
 
-Each of our keys is assigned a prefix (`on`, `Of`, and `In` respectively) so
+Each of our keys is assigned a prefix (`on`, `Of`, and `When` respectively) so
 the verbose form of every handler method name is:
 
 ```js
-on{signal}[Of{origin}][In{state}]
+on{signal}[Of{origin}][When{state}]
 ```
 
 That might be a bit hard to process so let's look at a few concrete examples:
@@ -705,13 +705,13 @@ That might be a bit hard to process so let's look at a few concrete examples:
 ```js
 onClick                     => Any click which finds this responder.
 onClickOfHelpButton         => Any click of id HelpButton for responder.
-onClickInHelp               => Any click in Help state for responder.
-onClickOfHelpButtonInHelp   => Clicks in Help state of HelpButton....
+onClickWhenHelp             => Any click in Help state for responder.
+onClickOfHelpButtonWhenHelp => Clicks in Help state of HelpButton....
 ```
 
 The 'on' prefix is required for all handlers. Both the origin and state portions
 are optional but they should follow the order given when they are both present
-(Of before In). The keys themselves are always title-cased as needed.
+(Of before When). The keys themselves are always title-cased as needed.
 
 As you might imagine, depending on your signal names, origin names, and state
 names TIBET's naming convention can lead to some long handler names. One might
@@ -737,13 +737,13 @@ the application has a current state. The result is that for every inbound signal
 TIBET can manufacture a synthetic handler name using our general form:
 
 ```js
-on{signal}[Of{origin}][In{state}]
+on{signal}[Of{origin}][When{state}]
 ```
 
 For our help button click, assuming we're in the Help state, that would be:
 
 ```js
-onClickOfHelpButtonInHelp
+onClickOfHelpButtonWhenHelp
 ```
 
 This handler name represents the most specific name possible for a handler
@@ -754,9 +754,9 @@ advanced handler naming and matching.
 
 ### Handling Multiple Events
 
-Handler names require use of the filter prefixes (on, Of, In) but the individual
-values can be embedded regular expressions. For example you can observe all
-events which reach a help:button responder by using:
+Handler names require use of the filter prefixes (on, Of, When) but the
+individual values can be embedded regular expressions. For example you can
+observe all events which reach a help:button responder by using:
 
 ```js
 'help:button'.defineHandler('on*', function(signal) {
@@ -795,11 +795,12 @@ What does that mean exactly?
 
 During registration TIBET takes each handler name and fully expands it. In other
 words, TIBET breaks it apart by filter prefix, and fills in wildcards for any
-missing pieces. So an 'onClick' handler is registered as 'onClickOf*In*'.
+missing pieces. So an 'onClick' handler is registered as 'onClickOf*When*'.
 
 TIBET uses the fully-expanded handler names (which are regular expressions) and
-runs them against the synthetic handler name (onClickOfHelpButtonInHelp). If the
-handler name regex matches then the handler is potentially valid for the event.
+runs them against the synthetic handler name (onClickOfHelpButtonWhenHelp). If
+the handler name regex matches then the handler is potentially valid for the
+event.
 
 The fact that TIBET handler names are ultimately regular expressions means that
 TIBET has a list of all patterns which it can run against the current event's
@@ -851,7 +852,7 @@ a hypothetical Help or Blame state with:
 ```js
 //  This assumes that 'APP.TestApp' is a subtype of 'TP.core.Application' as
 //  created above
-APP.TestApp.defineHandler('onClickIn(Help|Blame)', function(signal) {
+APP.TestApp.defineHandler('onClickWhen(Help|Blame)', function(signal) {
     TP.todo('Show help/blame for the control as: ' + signal.getOrigin());
     return;
 }, true);
@@ -859,7 +860,7 @@ APP.TestApp.defineHandler('onClickIn(Help|Blame)', function(signal) {
 
 As with all handler matching just be aware of the necessity to create a valid
 regular expression as the overall handler name, one which can properly escape
-any overlap with the 'Of', and 'In' prefixes used by TIBET.
+any overlap with the 'Of', and 'When' prefixes used by TIBET.
 
 ### Reusing Handlers
 
@@ -874,15 +875,15 @@ Here we assign the same handler function to clicks in the Help and Blame states:
 //  This assumes that 'APP.TestApp' is a subtype of 'TP.core.Application' as
 //  created above
 var handler = function(signal) {...};
-APP.TestApp.defineHandler('onClickInHelp', handler);
-APP.TestApp.defineHandler('onClickInBlame', handler);
+APP.TestApp.defineHandler('onClickWhenHelp', handler);
+APP.TestApp.defineHandler('onClickWhenBlame', handler);
 ```
 
 If you don't have access to the initial function handle you can look it up:
 
 ```js
-var handler = MyApplication.getHandler('onClickInHelp');
-APP.TestApp.defineHandler('onClickInBlame', handler);
+var handler = MyApplication.getHandler('onClickWhenHelp');
+APP.TestApp.defineHandler('onClickWhenBlame', handler);
 ```
 
 In this latter case we add the handler returned via `getHandler()`, effectively
@@ -895,7 +896,7 @@ Here are the key points to keep in mind relative to handlers:
 
 1. Handlers are functions which respond to events in the form of Signal
    instances.
-2. Handler names use 'on', 'Of', and 'In' for type, origin, and state.
+2. Handler names use 'on', 'Of', and 'When' for type, origin, and state.
 3. Handler names are regular expressions used to match the current event.
 4. Handlers can be mapped to one or more unique names for reusability.
 5. Handlers must reside on a responder or delegate in the responder chain.
