@@ -612,9 +612,10 @@ respectively.
 
 ### TP.test and Sinon
 
-TIBET maps the excellent [Sinon](http://sinonjs.org) library API onto the
-`TP.test` object for use in adding spies, stubs and mocks to your tests. The
-`TP.test` object provides access to the entire API of the `sinon` object.
+TIBET maps the excellent <a href="http://sinonjs.org" target="_blank">Sinon</a>
+library API onto the `TP.test` object for use in adding spies, stubs and mocks
+to your tests. The `TP.test` object provides access to the entire API of the
+`sinon` object.
 
 Here's a partial list of the API you can access via TP.test:
 
