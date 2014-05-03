@@ -71,7 +71,7 @@ TP.example.Foo.describe('a type test suite', function(testObj) {
 });
 
 // Test the Foo type's instances
-TP.example.Foo.inst.describe('an instance test suite', function(testObj) {
+TP.example.Foo.Inst.describe('an instance test suite', function(testObj) {
     this.it('has a double method', function(testObj) {
     ...
     });
@@ -92,7 +92,7 @@ TP.example.Foo.getMethod('construct').describe('a construct test suite', functio
 });
 
 // Test the Foo instance's double method
-TP.example.Foo.inst.getMethod('double').describe('a double test suite', function(testObj) {
+TP.example.Foo.Inst.getMethod('double').describe('a double test suite', function(testObj) {
     this.it('should double its input', function(testObj) {
     ...
     });
@@ -267,7 +267,7 @@ add a simple test suite for the `TP.example.Foo` type. Since this is a type one
 focal point for testing is confirming whether it implements a specific API:
 
 ```js
-TP.example.Foo.inst.describe('Test Foo Instance API', function (testObj) {
+TP.example.Foo.Inst.describe('Test Foo Instance API', function (testObj) {
     // The testObj param is always set to the object messaged via describe().
 
     // The 'it' method is always sent to the current test.Suite instance.
@@ -291,7 +291,7 @@ Our test will fail since we haven't defined a `double` instance method on this
 type. Let's fix that:
 
 ```js
-TP.example.Foo.inst.addMethod('double', function () {
+TP.example.Foo.Inst.addMethod('double', function () {
     // We'll add a method body later.
 });
 ```
@@ -319,7 +319,7 @@ inst.double
 Looks like we have no tests for our `double` method. Let's fix that next.
 
 ```js
-TP.example.Foo.inst.getMethod('double').describe('Test double operation', function(testObj) {
+TP.example.Foo.Inst.getMethod('double').describe('Test double operation', function(testObj) {
     this.it('should double input', function() {
         var inst = testObj.construct();
         this.expect(inst.double(2)).to.equal(4);
@@ -330,7 +330,7 @@ TP.example.Foo.inst.getMethod('double').describe('Test double operation', functi
 Let's run our new method-level test:
 
 ```js
-TP.example.Foo.inst.getMethod('double').runTests();
+TP.example.Foo.Inst.getMethod('double').runTests();
 ...
 Fail
 ```
@@ -338,7 +338,7 @@ Fail
 That should fail since `double` has no method body, just a stub. Let's fix that.
 
 ```js
-TP.example.Foo.inst.addMethod('double', function (in) {
+TP.example.Foo.Inst.addMethod('double', function (in) {
     return in * 2; 
 });
 ```
@@ -346,7 +346,7 @@ TP.example.Foo.inst.addMethod('double', function (in) {
 Let's re-run our method-level test:
 
 ```js
-TP.example.Foo.inst.getMethod('double').runTests();
+TP.example.Foo.Inst.getMethod('double').runTests();
 ...
 Pass
 ```
@@ -612,9 +612,9 @@ respectively.
 
 ### TP.test and Sinon
 
-TIBET maps the excellent [Sinon](sinonjs.org) library API onto the `TP.test`
-object for use in adding spies, stubs and mocks to your tests. The `TP.test`
-object provides access to the entire API of the `sinon` object.
+TIBET maps the excellent [Sinon](http://sinonjs.org) library API onto the
+`TP.test` object for use in adding spies, stubs and mocks to your tests. The
+`TP.test` object provides access to the entire API of the `sinon` object.
 
 Here's a partial list of the API you can access via TP.test:
 
@@ -687,7 +687,7 @@ Instance method spies can be installed via `addSpy`. This avoids the
 need to get a handle to the method itself.
 
 ```js
-var spy = TP.example.Foo.inst.addSpy('double');
+var spy = TP.example.Foo.Inst.addSpy('double');
 ```
 
 ##### Spying On A Local Method
@@ -743,7 +743,7 @@ Instance method spies can be installed via `addStub`. This avoids the
 need to get a handle to the method itself.
 
 ```
-var stub = TP.example.Foo.inst.addStub('double');
+var stub = TP.example.Foo.Inst.addStub('double');
 ```
 
 ##### Stubbing A Local Method
@@ -775,7 +775,7 @@ var stub = TP.test.stub(function() {...}, logger);
 var stub = TP.test.stub(func, logger);
 
 var stub = TP.example.Foo.addStub('getBar', logger);
-var stub = TP.example.Foo.inst.addStub('double', logger);
+var stub = TP.example.Foo.Inst.addStub('double', logger);
 
 var inst = TP.example.Foo.construct();
 inst.addStub('double', logger);
@@ -802,7 +802,7 @@ There are also `restore` variants for type, instance, and local methods:
 ```js
 TP.example.Foo.restoreMethod('getBar');
 
-var spy = TP.example.Foo.inst.restoreMethod('double');
+var spy = TP.example.Foo.Inst.restoreMethod('double');
 
 inst.restoreMethod('double');
 ```
@@ -874,7 +874,7 @@ You can test the API of an instance of the `Foo` type using identical test synta
 but targeted at Foo's `inst` reference:
 
 ```js
-TP.example.Foo.inst.describe("Test Foo's Instance API", function(testObj) {
+TP.example.Foo.Inst.describe("Test Foo's Instance API", function(testObj) {
 
     this.it('should implement double', function(testObj) {
         this.expect(testObj.double).to.be.a('Method');
@@ -944,7 +944,7 @@ TP.example.Foo.describe('Test Foo Type Properties', function(testObj) {
 ##### Verifying Instance Properties
 
 ```js
-TP.example.Foo.inst.describe('Test Foo Instance Properties', function(testObj) {
+TP.example.Foo.Inst.describe('Test Foo Instance Properties', function(testObj) {
     this.it('should publish a sample slot', function(testObj) {
         this.expect(testObj.get('sample')).to.be.defined();
     });
@@ -982,7 +982,7 @@ TP.example.Foo.describe('Test Foo Type Constants', function(testObj) {
 For targeting an instance we just add the `inst` reference to our type:
 
 ```js
-TP.example.Foo.inst.describe('Test Foo Instance Constants', function(testObj) {
+TP.example.Foo.Inst.describe('Test Foo Instance Constants', function(testObj) {
     this.it('should export a TIBET constant', function(testObj)
         this.expect(testObj.TIBET).to.be.defined();
     });
@@ -1063,7 +1063,7 @@ Testing instance methods just requires that we add the `inst` getter to our
 path:
 
 ```js
-TP.example.Foo.inst.getMethod('sample').describe('Test sample instance method', function(testObj) {
+TP.example.Foo.Inst.getMethod('sample').describe('Test sample instance method', function(testObj) {
     this.it('should return a number', function(testObj) {
         this.expect(testObj.ownerApply()).to.be.a('Number');
     });
@@ -1278,10 +1278,10 @@ TP.example.runTests();
 TP.example.Foo.getMethod('sample').runTests();
 
 // Run all instance tests.
-TP.example.Foo.inst.runTests();
+TP.example.Foo.Inst.runTests();
 
 // Run all 'double' instance method tests.
-TP.example.Foo.inst.getMethod('double').runTests();
+TP.example.Foo.Inst.getMethod('double').runTests();
 ```
 
 ### Testing parameters
