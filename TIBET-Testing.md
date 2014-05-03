@@ -63,35 +63,35 @@ variation on `describe`/`it`.
 In TIBET you define tests using messages targeting the object you're testing:
 
 ```js
-// Test the Foo type
+//  Test the Foo type
 TP.example.Foo.describe('a type test suite', function(testObj) {
     this.it('has a construct method', function(testObj) {
     ...
     });
 });
 
-// Test the Foo type's instances
+//  Test the Foo type's instances
 TP.example.Foo.Inst.describe('an instance test suite', function(testObj) {
     this.it('has a double method', function(testObj) {
     ...
     });
 });
 
-// Test the example namespace.
+//  Test the example namespace.
 TP.test.describe('a namespace test suite', function(testObj) {
     this.it('has a Foo type', function(testObj) {
     ...
     });
 });
 
-// Test the Foo type's construct method
-TP.example.Foo.getMethod('construct').describe('a construct test suite', function(testObj) {
+//  Test the Foo type's construct method
+TP.example.Foo.Type.getMethod('construct').describe('a construct test suite', function(testObj) {
     this.it('requires a parameter', function(testObj) {
     ...
     });
 });
 
-// Test the Foo instance's double method
+//  Test the Foo instance's double method
 TP.example.Foo.Inst.getMethod('double').describe('a double test suite', function(testObj) {
     this.it('should double its input', function(testObj) {
     ...
@@ -125,8 +125,8 @@ parameters. The first of these is always the "object under test". This object is
 determined by the target you chose for `describe`.
 
 If you send `describe` to a type then the type will be your `testObj`. If you
-message the type's `inst` reference then `testObj` will be a canonical instance of
-the type. Message a namespace and `testObj` will be the namespace.
+message the type's `inst` reference then `testObj` will be a canonical instance
+of the type. Message a namespace and `testObj` will be the namespace.
 
 Understanding what's in scope via `this` and what object will be provided as
 your `testObj` is key to writing successful tests.
@@ -189,8 +189,9 @@ TP.example.Foo.describe('Test Foo Type', function (testObj) {
 
 ### Interactive vs. Automated Execution
 
-Interactive testing in TIBET is accomplished via the [TIBET CLI](The-TIBET-Command-Line (CLI))
-which is available both in the client and on the server. 
+Interactive testing in TIBET is accomplished via the
+[TIBET CLI](The-TIBET-Command-Line (CLI)) which is available both in the client
+and on the server. 
 
 When you're running on the server you can invoke the `tibet test` command:
 
@@ -279,7 +280,7 @@ TP.example.Foo.Inst.describe('Test Foo Instance API', function (testObj) {
 });
 ```
 
-Let's run our new type-level test:
+Let's run our new test:
 
 ```
 TP.example.Foo.runTests();
