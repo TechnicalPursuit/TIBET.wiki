@@ -184,8 +184,14 @@ questions and TIBET solutions.
   target="_blank">TIBET TodoMVC</a> - A in-depth walkthrough of
 authoring <a href="http://todomvc.com/" target="_blank">TodoMVC</a> in TIBET.
 
+### Assistance for developers using other libraries
 
+- <a
+  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-For-Knockout"
+  target="_blank">TIBET For Knockout Developers</a> - A look at how common
+  Knockout patterns map to similar TIBET concepts.
 <a name="whitepapers" href="#"></a>
+
 ### White Papers
 
 - <a href="http://technicalpursuit.com/docs/TheZenOfTIBET.pdf"
