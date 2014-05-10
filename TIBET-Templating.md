@@ -618,7 +618,7 @@ Other kinds of 'representations' that all objects respond to include:
 
 ```js
 //      <obj>.as('String')
-TP.ac(1, 2, TP.ac(4, 5, 6)).format('The array as a String: {{value %: String}}');
+TP.ac(1, 2, TP.ac(4, 5, 6)).format('The array as a String: {{value %% String}}');
 
 //      <obj>.as('Source')
 TP.ac(1, 2, TP.ac(4, 5, 6)).format('The array as JS source: {{value %% Source}}');
@@ -844,7 +844,7 @@ access to the data object with 'data.', but the last one does because it is
 outside of the `{{:with}}...{{/with}}` block (the `{{/:with}}` ends the 'block'
 of statements covered under that `{{:with}}`).
 
-Also note that the `{{:with}}` itself can contain a sophisticated data path:
+Also note that the `{{:with}}` itself can contain a sophisticated access path:
 
 ```js
 dataObj.format('Hi there {{:with foo.bar.baz}} {{stuff}} {{morestuff}} {{/:with}}.');
@@ -868,7 +868,7 @@ individual value. As stated earlier, this refers to the 'whole value' of the
 value being provided (in this case, the item at that spot in the array).
 
 Just like with the `{{:with}}` statement, the `{{:for}}` itself can contain a
-sophisticated data path:
+sophisticated access path:
 
 ```js
 dataObj.format('Hi there {{:for foo.bar.baz}} {{stuff}} {{morestuff}} {{/:for}}.');
@@ -922,21 +922,6 @@ also shows that we can supply expressions to the `{{:if}}` helper:
 dataObj = TP.hc('data', TP.hc('firstName', 'Bill', 'lastName', 'Edney', 'age', 47));
 dataObj.format('Hi there {{data.firstName}}.{{:if data.age > 37}} You are old.{{:else}} You are not so old.{{/:if}}');
 ```
-
-#### log
-
-Note that it is possible for JavaScript authors to write their own helpers. An
-example of this might be a helper that outputs to the TIBET logs, useful for
-debugging a template:
-
-```js
-dataObj.format('{{:log(INFO) "Got here in the template"}}. You are {{data.age}} years old');
-```
-
-Note here how the `{{:log}}` helper is utilizing the capability for helpers to
-be invoked with arguments in between parentheses (`'('` and `')'`). In this case,
-the `{{:log}}` helper uses it's argument to determine the logging level to use to
-output the logging message.
 
 ### Escaping templating characters
 
@@ -1006,50 +991,3 @@ and then use it (note the use of an XPointer 'barename' here):
 '{{value %% urn:tibet:tableTemplate#body}}'.transform('Hi there'));
 ```
 
-### Out-of-band data in templating expressions
-
-As a counterpart to using data referenced by a URI as the template format in a
-templating expression, it is possible to use data referenced by a URI as the
-template value. In this way, we can include 'out-of-band' data within a
-templating expression.
-
-To demonstrate, let's register a template like we did before:
-
-```js
-TP.uc('urn:tibet:rowTemplate').setResource('This is a row value: {{value}}\n');
-```
-
-And then let's register a JavaScript Array with another URN. We'll use this as
-the data source:
-
-```js
-TP.uc('urn:tibet:rowData').setResource(TP.ac('first', 'second', 'third'));
-```
-
-Now we can use a transformation in this way. Note that no data source is being
-supplied to the transform call in this case, since the data is coming from the
-`urn:tibet:rowData` URN:
-
-```js
-'The row data is: {{urn:tibet:rowData %% urn:tibet:rowTemplate}}'.transform();
-```
-
-If there was other data that was also being templated that didn't come from
-`urn:tibet:rowData`, that data would need to be supplied to the `transform()`
-call:
-
-```js
-'The row data is: {{urn:tibet:rowData %% urn:tibet:rowTemplate}}, but the other data is: {{otherData}}'.transform(TP.hc('otherData', 'Some other data'));
-```
-
-Note that either the data URI or the format URI could have been of any type,
-HTTP URLs, etc. But be aware that they will both be fetched ***synchronously***.
-This is very important since synchronous fetching of URL content is usually not a
-best practice and some URL types (i.e. `jsonp://` URLs) cannot be fetched
-synchronously. In this case, the URI content will be blank and the template will
-probably not function. Finally, note that all `urn:tibet:*` urns are considered
-to be 'synchronous' URIs.
-
-## Template expressions in tag contexts
-
-!!! TODO !!!
