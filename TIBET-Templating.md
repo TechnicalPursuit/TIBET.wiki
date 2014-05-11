@@ -253,7 +253,7 @@ newObj = TP.lang.Object.construct();
 newObj = TP.oc();
 
 //  'Locally' program it
-newObj.addLocalAttribute('firstName');
+newObj.defineAttribute('firstName');
 newObj.set('firstName', 'Scott');
 
 //  Print the value of 'firstName'
@@ -434,13 +434,13 @@ a custom `get()` accessor:
 
 ```js
 newObj = TP.lang.Object.construct();
-newObj.addLocalAttribute('firstName');
+newObj.defineAttribute('firstName');
 
 //  This value won't matter - a custom get accessor is provided: getFirstName
 newObj.set('firstName', 'Scott');
 
 //  A custom 'get' accessor - this is what the 'get('firstName') will return.
-newObj.addLocalMethod('getFirstName',
+newObj.defineMethod('getFirstName',
                       function ()
                       {
                           return 'Rob';
@@ -488,7 +488,7 @@ dataElem.format('The element with a bar attribute is: {{./*[@bar]}}');
 
 This produces:
 
-```js
+```xml
 The element with a bar attribute is: <baz bar="moo"/>
 ```
 
@@ -505,7 +505,7 @@ dataObj = TP.hc('data', TP.ac('first', 'second', 'third'));
 Templating expressions such as this can be written:
 
 ```js
-dataObj.format('The second item is: {{data.1}} and the other two are: {{data.[0,2]}}');
+dataObj.format('The second item is: {{data.1}} and the other two are: {{data[0,2]}}');
 ```
 
 which produces:
@@ -603,8 +603,7 @@ Your name title cased: Bill
 All sorts of objects respond to `.as('JSONSource')`:
 
 ```js
-//  Therefore, we can do:
-//  Note that omitting the template value here defaults it to 'value'.
+//  Therefore, we can do this (note that omitting the template value here defaults it to 'value'):
 TP.ac(1, 2, TP.ac(4, 5, 6)).format('The array as JSON: {{%% JSONSource}}');
 ```
 
@@ -730,7 +729,7 @@ Note here how we've provided an extra parameter to the `as()` call - a hash of
 'formatting control parameters'. This hash contains a single parameter,
 `'repeat'`, with a value of `'true'`. This tells the receiving type to iterate
 over each item given. Without it, the entire content of the Array would be placed
-inside of a single 'html:li' entry (which is probably not the desired effect).
+inside of a single `html:li` entry (which is probably not the desired effect).
 
 When templating, the same effect can be achieved by using the 'double-percent
 splat' syntax (`%%*`):
