@@ -999,7 +999,7 @@ other object for `Change`.
 Much like how signal dispatch uses responder chains to determine which objects
 to query for handlers, TIBET's change notification mechanism uses responder
 chains for a feature called 'auto-binding' (one of a number of ways to bind data
-from GUI to model objects). While the [Data Binding](TIBET-Data-Binding)
+from GUI to model objects). While the [TIBET Data Binding](TIBET-Data-Binding)
 documentation has much more discussion on this feature, let's take a quick peek
 at how it works here.
 
