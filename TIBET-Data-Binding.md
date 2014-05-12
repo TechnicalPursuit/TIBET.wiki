@@ -396,8 +396,8 @@ is ignored for that expression:
         </header>
 
         <form>
-            <!-- This does NOT pay attention to the bind scope - it's a top-level reference -->
-            <span>There are: {{{..employeecount}}} employees.</span>
+            <!-- This does NOT pay attention to the bind scope - '$' denotes a top-level reference in JSONPath -->
+            <span>There are: {{{$employeecount}}} employees.</span>
 
             <!-- These pay attention to the bind scope -->
             <input type="text" value="{{{fname}}}"/>
@@ -1033,7 +1033,7 @@ want to manage based on the value of a bind expression. Using the `exist`
 attribute rather than the `value` attribute we control whether the `required`
 attribute exists, not its value.
 
-## Accessing tag values
+## Accessing tag values and methods
 
 Sometimes you want to access data on the tag itself. We've seen how the binding
 syntax allows various attributes to be bound to values in the data model. What
@@ -1043,6 +1043,8 @@ expressions?
 To do this in TIBET's data binding system, we use `&` expressions. We can use
 these expression in either TIBET-enhanced JSONPath or XPath data expressions.
 You can think of the '&' character as a reference to the tag itself.
+
+#### Tag aspects
 
 Let's look at an example. You have the following markup and you're interested in
 having the element's current `height` placed into an attribute named
@@ -1079,27 +1081,54 @@ but you can also use CSS Paths). Here are some more examples:
 {{{&body@foo}}}
 ```
 
+#### Tag helper methods
+
+We can also access methods on the tag by using this syntax and adding a simple
+`()` behind it. Here is an example where we're calling the `.show()` instance
+method of the tag itself:
+
+```xhtml
+<span>{{{&show()}}}</span>
+```
+
+We can also pass arguments to the helper method call. Here is an example where
+we're calling the `.pluralize()` instance method of the tag itself:
+
+```xhtml
+<span>We have: {{{&pluralize(activeCount)}}} actives.</span>
+```
+
+Note that the 'activeCount' parameter here is coming *from the currently bound
+data source*, **not** from the tag itself. If we want to use data from the tag
+as the parameter to the helper method call, we can do so by using the same `&`
+leading character on the parameter name, like this:
+
+```xhtml
+<span>The content of a child element with our same tag name is: {{{&getChildTextContent(&tagName)}}}<span>Hi there!</span></span>
+```
+
+#### String table lookup
+
 It is also possible to look up Strings from a string table using the `&`
 operator. String tables are used in applications to factor out commonly used
 Strings. They are such a common occurrence in applications that TIBET provides a
 special syntax just for them.
 
-Assume that you had a string table defined as such (this example is from TIBET's
-version of the TodoMVC application):
+Assume that you had a string table defined as such (this is a simplified version
+of a string table taken from TIBET's version of the TodoMVC application):
 
 ```xml
-<!-- There is nothing special about the colons (':') in these keys -- they're just part of the key -->
 <t:strings id="todo-strings"><![CDATA[{
-  "todo:app:author": "Team TIBET",
-  "todo:app:instructions": "Double-click to edit a todo",
-  "todo:app:url": "http://www.technicalpursuit.com",
-  "todo:clear:label": "Clear completed",
-  "todo:filter:active": "Active",
-  "todo:filter:all": "All",
-  "todo:filter:completed": "Completed",
-  "todo:input:title": "todos",
-  "todo:input:placeholder": "What needs to be done?",
-  "todo:toggle:label": "Mark all as complete"
+  "author": "Team TIBET",
+  "instructions": "Double-click to edit a todo",
+  "url": "http://www.technicalpursuit.com",
+  "label": "Clear completed",
+  "active": "Active",
+  "all": "All",
+  "completed": "Completed",
+  "title": "todos",
+  "placeholder": "What needs to be done?",
+  "label": "Mark all as complete"
 }]]></t:strings>
 ```
 
@@ -1108,7 +1137,7 @@ hierarchy from the element we want to use it with. To access a value in it, we
 use the `&%%` special syntax, like this:
 
 ```xhtml
-<input type="text" placeholder="{{{&%%todo:input:placeholder}}}"/>
+<input type="text" placeholder="{{{&%%placeholder}}}"/>
 ```
 
 ## Formatters
