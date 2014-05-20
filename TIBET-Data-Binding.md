@@ -49,7 +49,7 @@ We implement `onLnameChange` in our Application controller to handle the signal:
 //  'TP.core.Application'
 APP.TestApp.defineHandler('onLnameChange', function(signal) {
     var value = signal.getValue();
-    var model = TP.uc('urn::currentEmployee');
+    var model = TP.uc('urn:tibet:currentEmployee');
     model.set('lname', value);
 });
 ```
@@ -159,7 +159,7 @@ bind them to the right source data type.
 ### Access Paths and XPointers
 
 It should be noted that the data in the example above is accessible via the
-XPath/XPointer expression: `urn::currentEmployee#jpath(lname)`
+XPath/XPointer expression: `urn:tibet:currentEmployee#jpath(lname)`
 
 You may be unfamiliar with this syntax, so a short explanation is in order. To
 reference data in URIs, TIBET uses the W3C standard 'XPointer' syntax. This
