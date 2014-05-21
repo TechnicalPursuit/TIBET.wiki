@@ -12,18 +12,18 @@ Templating in TIBET takes advantage of sophisticated 'access path' accessors and
 polymorphic behavior woven throughout the framework. We'll talk more about this
 below.
 
-First, though, let's see some simple 'substitution' expressions that don't rely
-on those capabilities.
+First, though, let's see some simple 'format' expressions that don't rely on
+those capabilities.
 
-## Simple substitution expressions
+## Simple format expressions
 
-TIBET supports simple substitutions such as 'character replacement', number
+TIBET supports simple formatting such as 'character replacement', number
 formatting and keyed formatting. Let's take a look at example of each one of
 these:
 
-#### Character replacement substitutions
+#### Character replacement formatting
 
-To perform a simple character replacement substitution, provide a String format
+To perform a simple character replacement formatting, provide a String format
 delimited by `'@{'` and `'}'` and which uses the `'@'` character as the
 'replacement' character to the `format` call:
 
@@ -37,13 +37,13 @@ which produces:
 My phone number is: 458-2022
 ```
 
-#### Numeric replacement substitutions
+#### Numeric replacement formatting
 
-To perform a numeric replacement substitution, provide a String format delimited
+To perform a numeric replacement formatting, provide a String format delimited
 by `'#{'` and `'}'` and which uses either the `'#'` character, the `'0'`
 character or the `'?'` character as the 'replacement' character to the `format`
-call. The character you choose will depend on the behavior you want the format to
-take:
+call. The character you choose will depend on the behavior you want the format
+to take:
 
 The `'#'` character:
 
@@ -93,8 +93,8 @@ displayed to the right of decimal:
 (0.45).format('#{###.##}'); // -> .45
 ```
 
-If the pattern has no `'#'` characters to the right of the decimal and the source
-number has digits to the right of the decimal and the first digit is 5 or
+If the pattern has no `'#'` characters to the right of the decimal and the
+source number has digits to the right of the decimal and the first digit is 5 or
 greater, the number to the left of the decimal will be rounded up by 1:
 
 ```js
@@ -111,8 +111,8 @@ This character follows the same rules as the `'#'` character in some cases:
 (9123.45).format('#{000.00}'); // -> 9123.45
 ```
 
-except that if the source number has fewer digits than the pattern (either to the
-right or the left of the decimal place), then a '0' is placed in that spot:
+except that if the source number has fewer digits than the pattern (either to
+the right or the left of the decimal place), then a '0' is placed in that spot:
 
 ```js
 (123).format('#{000.00}');   // -> 123.00
@@ -124,10 +124,10 @@ right or the left of the decimal place), then a '0' is placed in that spot:
 
 The `'?'` character:
 
-This character follows the same rules as the `'0'` character, except that a space
-will be placed instead of a '0' when the source number has fewer digits than the
-pattern (either to the right or the left of the decimal place) (here, a space is
-denoted by an underscore '_'):
+This character follows the same rules as the `'0'` character, except that a
+space will be placed instead of a '0' when the source number has fewer digits
+than the pattern (either to the right or the left of the decimal place) (here, a
+space is denoted by an underscore '_'):
 
 ```js
 (123).format('#{???.??}');   // -> 123.__
@@ -164,19 +164,19 @@ currency:
 (89123.4).format('$#{#,###.00}'); // -> $89,123.40
 ```
 
-#### Keyed replacement substitutions
+#### Keyed replacement formatting
 
-To perform a keyed replacement substitution, provide a String format delimited
-by `'%{'` and `'}'` and the content of the expression as a 'key' into the
-supplied key source to the `format` call.
+To perform a keyed replacement formatting, provide a String format delimited by
+`'%{'` and `'}'` and the content of the expression as a 'key' into the supplied
+key source to the `format` call.
 
-Keyed replacement substitutions are a bit different in that the object being
+Keyed replacement formatting is a bit different in that the object being
 formatted is only used if a Function is supplied (where it is used as a data
 source by the Function). Otherwise, it is ignored. It is easier to explain by
 example:
 
 ```js
-//  Simple keyed substitution - a blank object is used as the receiver. It is
+//  Simple keyed formatting - a blank object is used as the receiver. It is
 //  completely ignored.
 //  TP.oc() is a shortcut for TP.lang.Object.construct() - the topmost supertype
 //  in TIBET.
@@ -189,7 +189,7 @@ My age is: 32
 ```
 
 ```js
-//  More complex keyed substitution - a Date object is used as the receiver and
+//  More complex keyed formatting - a Date object is used as the receiver and
 //  the supplied keys are keys into a hash of Function objects:
 'Bill'.format('What\'s your name? %{aKey}', TP.hc('aKey', function (item) {return 'My name is: ' + item;}));
 ```
@@ -204,7 +204,7 @@ TIBET has sets of built-in hashes of Function objects to do various kinds of
 formatting. A popular one is the set accessed on `Date.LOCALTIME_TOKENS`:
 
 ```js
-//  Another keyed substitution - a Date object is used as the receiver and
+//  Another keyed formatting - a Date object is used as the receiver and
 //  the supplied keys are keys into a hash of Function objects (in this
 //  case, a set of Function that can produce various parts of a Date object in
 //  different formats):
@@ -218,11 +218,10 @@ which produces:
 The day of the month is: 19 <- This should be the day of the month
 ```
 
-
 ## Full templating expressions
 
-For more complex templating, TIBET's `format()` call supports a much more
-powerful formatting syntax than simple substitutions.
+For more complex templating, TIBET's `format()` call also supports a much more
+powerful formatting syntax than simple formatting.
 
 ### Template expressions
 
@@ -266,14 +265,14 @@ newObj.set('firstName', 'Bill');
 newObj.format('Hi there {{firstName}}');
 ```
 
-There are a number of differences in templating between TIBET and Handlebars, but
-one of the most distinct is the notion of invoking additional formatting on a
-value before it is inserted into its place in the template. This is done with a
-double-percent (`'%%'`) syntax:
+There are a number of differences in templating between TIBET and Handlebars,
+but one of the most distinct is the notion of invoking additional formatting on
+a value before it is inserted into its place in the template. This is done with
+a dot-percent (`'.%'`) syntax:
 
 ```js
-//  Note that the whitespace around the '%%' is *not* significant
-TP.hc('foo', '<bar/>').format('hi: {{foo %% escapedHTML}}');
+//  Note that the whitespace around the '.%' is *not* significant
+TP.hc('foo', '<bar/>').format('hi: {{foo .% escapedHTML}}');
 ```
 
 which produces:
@@ -283,7 +282,7 @@ hi: &lt;bar/&gt;
 ```
 
 So, we can say that we have a 'template value' on the left-hand side of the
-double-percent (`'%%'`) and a 'template format' on the right-hand side.
+dot-percent (`'.%'`) and a 'template format' on the right-hand side.
 
 As an aside, while template formats can use a variety of forms, the one being
 used here is an `as()` method on the template value (which is obtained via
@@ -298,7 +297,7 @@ See below for a much more detailed discussion of template formats.
 
 #### Template values
 
-Template values occur to the left of any double-percent (`'%%'`) in the template
+Template values occur to the left of any dot-percent (`'.%'`) in the template
 expression. They represent a reference to the data being templated. They can be
 'simple' or 'complex', because the standard TIBET `get()` call can not only take
 in simple names, but complex path constructs to access data (so called 'access
@@ -306,9 +305,9 @@ paths').
 
 ##### Simple template values
 
-A simple template value in TIBET is simply the name of the 'aspect' that the data
-can be found under in the supplied object. So, here we supply the String 'Hi
-there' to a format and get this output:
+A simple template value in TIBET is simply the name of the 'aspect' that the
+data can be found under in the supplied object. So, here we supply the String
+'Hi there' to a format and get this output:
 
 ```js
 'Hi there'.format('Bill says: {{value}}');
@@ -418,7 +417,7 @@ myObj.set('bar', 'A bar value');
 // No special 'get' accessor - just return the value of the slot
 myObj.get('foo');   //  -> 'A foo value'
 
-//  Special 'get' accessor provided - this will cause 'getBar' above to be called
+//  Special 'get' accessor provided - this causes 'getBar' above to be called
 myObj.get('bar');   //  -> 'An alternate bar value'
 ```
 
@@ -429,8 +428,8 @@ that custom accessor has been implemented. This can even occur after other code
 or template authors start using these objects.
 
 To further demonstrate, let's use the 'local programming' technique we saw above
-to provide an object that has both a value for a particular `<property>` slot and
-a custom `get()` accessor:
+to provide an object that has both a value for a particular `<property>` slot
+and a custom `get()` accessor:
 
 ```js
 newObj = TP.lang.Object.construct();
@@ -518,28 +517,28 @@ The second item is: second and the other two are: first, third
 
 Just as there are a variety of ways to access data in template values, there are
 a variety of ways to format the resultant value before it is placed into the
-template. These are written to the 'right hand' side of a double percent
-expression (a `'%%'` or `'%%*'` - we'll discuss the difference below).
+template. These are written to the 'right hand' side of a 'dot percent'
+expression (a `'.%'` or `'.%*'` - we'll discuss the difference below).
 
 One thing to note is that omitting the template value (the 'left hand' side of a
-double percent expression) in a template will cause the template engine to default
-the aspect it is trying to retrieve to 'value'. All objects in TIBET can respond
-to get('value').
+'dot percent' expression) in a template will cause the template engine to
+default the aspect it is trying to retrieve to 'value'. All objects in TIBET
+can respond to get('value').
 
 ```js
 //  This defaults the access path to an aspect of 'value' - most objects respond
 //  to get('value') with a reference to themselves.
-'<bar/>'.format('hi: {{%% escapedHTML}}');
+'<bar/>'.format('hi: {{.% escapedHTML}}');
 ```
 
-#### Using substitution expressions.
+#### Using simple formatting expressions.
 
-Substitution expressions can be used inside of a templating expression to format 
-a value:
+Simple formatting expressions can be used inside of a templating expression to
+format a value:
 
 ```js
 dataObj = TP.hc('data', TP.hc('firstName', 'Bill', 'lastName', 'Edney', 'age', 47, 'phone', '4582002', 'salary', 100000));
-dataObj.format('Hi there {{data.firstName}} {{data.lastName}}. Your phone number is {{data.phone %% @{@@@-@@@@}}}.');
+dataObj.format('Hi there {{data.firstName}} {{data.lastName}}. Your phone number is {{data.phone .% @{@@@-@@@@}}}.');
 ```
 
 which produces:
@@ -551,7 +550,7 @@ Hi there Bill Edney. Your phone number is 458-2002.
 Here's another (assuming the dataObj above):
 
 ```js
-dataObj.format('Hi there {{data.firstName}} {{data.lastName}}. Your salary is {{data.salary %% $#{#,###.00}}}.');
+dataObj.format('Hi there {{data.firstName}} {{data.lastName}}. Your salary is {{data.salary .% $#{#,###.00}}}.');
 ```
 
 which produces:
@@ -580,8 +579,8 @@ around' so that the system will try to find a
 `transform<TypeOfReceivingObject>()` method on String type. The system leverages
 this capability to provide numerous capabilities, including type-specific
 formatting (such as Dates providing their formats - see below) and 'callable
-named templates' - which is one way to provide 'nested templates' (or 'partials')
-within TIBET.
+named templates' - which is one way to provide 'nested templates' (or
+'partials') within TIBET.
 
 #### Using named '`as()` methods'
 
@@ -591,7 +590,7 @@ more:
 
 ```js
 //  Strings respond to as('startUpper');
-'bill'.format('Your name title cased: {{value %% startUpper}}');
+'bill'.format('Your name title cased: {{value .% startUpper}}');
 ```
 
 producing:
@@ -604,7 +603,7 @@ All sorts of objects respond to `.as('JSONSource')`:
 
 ```js
 //  Therefore, we can do this (note that omitting the template value here defaults it to 'value'):
-TP.ac(1, 2, TP.ac(4, 5, 6)).format('The array as JSON: {{%% JSONSource}}');
+TP.ac(1, 2, TP.ac(4, 5, 6)).format('The array as JSON: {{.% JSONSource}}');
 ```
 
 producing:
@@ -617,22 +616,22 @@ Other kinds of 'representations' that all objects respond to include:
 
 ```js
 //      <obj>.as('String')
-TP.ac(1, 2, TP.ac(4, 5, 6)).format('The array as a String: {{value %% String}}');
+TP.ac(1, 2, TP.ac(4, 5, 6)).format('The array as a String: {{value .% String}}');
 
 //      <obj>.as('Source')
-TP.ac(1, 2, TP.ac(4, 5, 6)).format('The array as JS source: {{value %% Source}}');
+TP.ac(1, 2, TP.ac(4, 5, 6)).format('The array as JS source: {{value .% Source}}');
 
 //      <obj>.as('DumpString')
-TP.ac(1, 2,TP.ac(4, 5, 6)).format('The array as a dump String: {{value %% DumpString}}');
+TP.ac(1, 2,TP.ac(4, 5, 6)).format('The array as a dump String: {{value .% DumpString}}');
 
 //      <obj>.as('HTMLString')
-TP.ac(1, 2,TP.ac(4, 5, 6)).format('The array as an HTML String: {{value %% HTMLString}}');
+TP.ac(1, 2,TP.ac(4, 5, 6)).format('The array as an HTML String: {{value .% HTMLString}}');
 
 //      <obj>.as('PrettyString')
-TP.ac(1, 2,TP.ac(4, 5, 6)).format('The array as a pretty String: {{value %% PrettyString}}');
+TP.ac(1, 2,TP.ac(4, 5, 6)).format('The array as a pretty String: {{value .% PrettyString}}');
 
 //      <obj>.as('XMLString')
-TP.ac(1, 2,TP.ac(4, 5, 6)).format('The array as an XML String: {{value %% XMLString}}');
+TP.ac(1, 2,TP.ac(4, 5, 6)).format('The array as an XML String: {{value .% XMLString}}');
 ```
 
 As stated before, if an `as...()` method cannot be found on the receiving
@@ -650,7 +649,7 @@ TP.dc().as('YYYY'); // -> 2014
 which, in templating, can be used like this:
 
 ```js
-TP.dc().format('The year is: {{value %% YYYY}}');
+TP.dc().format('The year is: {{value .% YYYY}}');
 ```
 
 producing:
@@ -662,8 +661,8 @@ The year is: 2014
 #### Using named '`as()` types'
 
 The second way an 'as' method can get resolved (if a method cannot be found on
-the type of the receiving object and the supplied method is a TIBET type), is for
-the system to try to convert the receiving object to an object of that type.
+the type of the receiving object and the supplied method is a TIBET type), is
+for the system to try to convert the receiving object to an object of that type.
 
 This simplest of these is `as('String')`:
 
@@ -680,7 +679,7 @@ Converting a Number to a String is easy as well:
 So these can be used in template as you would use a `as()` method:
 
 ```js
-(47).format('Your age was: {{value %% String}}');
+(47).format('Your age was: {{value .% String}}');
 ```
 
 Note also that there are a number of TIBET types that can be used to convert
@@ -701,7 +700,7 @@ which produces:
 Using this in a template:
 
 ```js
-TP.ac(1, 2 , TP.hc('foo', 'bar')).format('The content as XML-RPC is: {{value %% TP.core.XMLRPCNode}}');
+TP.ac(1, 2 , TP.hc('foo', 'bar')).format('The content as XML-RPC is: {{value .% TP.core.XMLRPCNode}}');
 ```
 
 which produces:
@@ -728,17 +727,18 @@ The list is <html:ul><html:li>1</html:li><html:li>2</html:li><html:li>that's coo
 Note here how we've provided an extra parameter to the `as()` call - a hash of
 'formatting control parameters'. This hash contains a single parameter,
 `'repeat'`, with a value of `'true'`. This tells the receiving type to iterate
-over each item given. Without it, the entire content of the Array would be placed
-inside of a single `html:li` entry (which is probably not the desired effect).
+over each item given. Without it, the entire content of the Array would be
+placed inside of a single `html:li` entry (which is probably not the desired
+effect).
 
-When templating, the same effect can be achieved by using the 'double-percent
-splat' syntax (`%%*`):
+When templating, the same effect can be achieved by using the 'dot-percent splat'
+syntax (`.%*`):
 
 ```js
-TP.ac(1, 2, 'that\'s cool').format('The list is {{value %%* html:ul}}');
+TP.ac(1, 2, 'that\'s cool').format('The list is {{value .%* html:ul}}');
 ```
 
-That `%%*` serves the same purpose as supplying a value of 'true' for the
+That `.%*` serves the same purpose as supplying a value of 'true' for the
 'repeat' formatting control parameter.
 
 #### Using named sub templates
@@ -770,14 +770,15 @@ which produces:
 This is a row value: second
 ```
 
-Of course, we probably want to invoke the 'rowTemplate' template as a 'partial' from
-another template. Given prior examples, this works how you might expect - just
-invoke it with our double-percent syntax using the name that we registered the
-template under as the expression format. Because we're formatting the whole Array,
-we need to iterate over each entry to format it, so we use 'double-percent-splat':
+Of course, we probably want to invoke the 'rowTemplate' template as a 'partial' 
+from another template. Given prior examples, this works how you might expect -
+just invoke it with our 'dot-percent' syntax using the name that we registered 
+the template under as the expression format. Because we're formatting the whole 
+Array, we need to iterate over each entry to format it, so we use
+'dot-percent-splat':
 
 ```js
-TP.ac('first', 'second', 'third').format('Here is some row data:\n{{value %%* rowTemplate}}');
+TP.ac('first', 'second', 'third').format('Here is some row data:\n{{value .%* rowTemplate}}');
 ```
 
 which produces:
@@ -791,15 +792,15 @@ This is a row value: third
 
 #### Using inline sub templates
 
-In addition to having 'named' sub templates, it is also possible to have 'inline'
-sub templates - templates that occur directly in the template format part of the
-template expression. Here's an example using an XML data source and an XPath
-access path to get the data and a sub template to format it with:
+In addition to having 'named' sub templates, it is also possible to have
+'inline' sub templates - templates that occur directly in the template format
+part of the template expression. Here's an example using an XML data source and
+an XPath access path to get the data and a sub template to format it with:
 
 ```js
 dataElem = TP.tpelem('<foo><baz bar="moo"/></foo>');
 
-dataElem.format('The name of the element with a bar attribute is: {{./*[@bar] %% "It really is: {{localName%%startUpper}}"}}')
+dataElem.format('The name of the element with a bar attribute is: {{./*[@bar] .% "It really is: {{localName .% startUpper}}"}}')
 ```
 
 which produces:
@@ -930,7 +931,7 @@ the backslash to escape the bracket, as you would in standard JavaScript:
 
 ```js
 //  Note the double-backslash here because we're in Javascript ;-)
-TP.dc().format('The year is: \\{{{value%%YYYY}}\\}');
+TP.dc().format('The year is: \\{{{value .% YYYY}}\\}');
 ```
 
 which produces:
@@ -967,7 +968,7 @@ it is more likely that you'll want to reference and invoke it directly inline in
 a template:
 
 ```js
-'The data is: {{value %% urn:tibet:rowTemplate}}'.transform(TP.ac('first', 'second', 'third'));
+'The data is: {{value .% urn:tibet:rowTemplate}}'.transform(TP.ac('first', 'second', 'third'));
 ```
 
 #### Partial templates
@@ -987,6 +988,6 @@ and then use it (note the use of an XPointer 'barename' here):
 
 ```js
 //  Invoke the template, but refer only to the 'body' element
-'{{value %% urn:tibet:tableTemplate#body}}'.transform('Hi there'));
+'{{value .% urn:tibet:tableTemplate#body}}'.transform('Hi there'));
 ```
 
