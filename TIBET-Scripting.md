@@ -11,26 +11,27 @@ To get the most out of this document you should be familiar with the
 recommend you do that before working through the examples presented here.
 
 This document is presented in an expanded cookbook format and focuses on TSH. If
-you'd like help with general TIBET recipes see the [TIBET
-Cookbook](The-TIBET-Cookbook).
+you'd like help with general TIBET recipes see the
+[TIBET Cookbook](The-TIBET-Cookbook).
 
-# Variables
+### Variables
 
 !!! TODO !!!
 
-### Setting a variable:
+#### Setting a variable:
 
-In TSH there are two different kinds of variables, regular JS variables and 'shell variables'.
+In TSH there are two different kinds of variables, regular JS variables and
+'shell variables'.
 
 Setting a regular JS variable works like how you might think:
 
-```
+```js
 x = 1;
 ```
 
 Setting a shell variable works by using the TSH's built-in ':set' command:
 
-```
+```bash
 :set y 100
 ```
 
@@ -38,45 +39,46 @@ It is important to note that the TSH will 'normalize' shell variables into a
 uppercase word prefixed by a dollar sign (`$`). So the statement above will
 produce a variable named `$Y`. It can be echoed to the console by:
 
-```
+```bash
 $Y
 ```
 
-# Tags As Commands
+### Tags As Commands
 
 !!! TODO !!!
 
-```
+```xml
 //  Draw a red circle
 <svg:svg width="100" height="100"><svg:circle cx="50" cy="50" r="25" fill="red"/></svg:svg>
 ```
 
-```
+```xml
 //  Draw a blue rect:
 <svg:svg width="100" height="100"><svg:rect x="25" y="25" width="50" height="50" fill="blue"/></svg:svg>
 ```
 
-```
+```xml
 //  Invoke a rich text editor:
 <xctrls:richtext/>
 ```
 
-```
+```xml
 //  Invoke a Google Map:
 <xctrls:map type="google"/>
 ```
 
 It is also possible to use a JavaScript variable as a value to an argument of a
 tag. This tag can either be a custom tag or a platform-supported tag, as it is
-here with an XHTML <img> tag:
-```
+here with an XHTML `<img>` tag:
+
+```js
 //  Compute the MD5 hash of an email address
 myID = TP.hash("bedney@technicalpursuit.com", TP.HASH_MD5);
 //  Use it in the <img> tag to get a gravatar image
 <html:img src="http://www.gravatar.com/avatar/${myID}"/>
 ```
 
-# Formatting Output
+### Formatting Output
 
 TSH is an object shell. By design the internal machinery of TSH does no
 formatting of output, but leaves that to whatever type the system has configured
@@ -86,190 +88,200 @@ output.
 TSH does allow you to control the output formatting of data - by using pipes
 (`.|`) (i.e. the 'transformational' pipe syntax).
 
+For more information about TIBET format expressions and TIBET Templating, see
+[TIBET Templating](TIBET-Templating).
 
-### Formatting using String templates
+#### Formatting using String templates
 
 There are a variety of ways to format output in TSH - the simplest is to use a
 String as a template, using TIBET's templating syntax:
 
-#### Numbers
+##### Numbers
 
-```
-//  Simply reflect the value into a template String with no formatting of the
-//  value itself
-1 .| 'The number is: ${value}'
-```
-```
-//  Format the numeric value to always have two places after the decimal.
-137.3 .| 'The number is: ${value.|#{##.00}}'
+```bash
+#   Simply reflect the value into a template String with no formatting of the value itself
+1 .| 'The number is: {{value}}'
 ```
 
-#### Strings
-
-```
-'4582022' .| 'Phone: @{@@@-@@@@}'
-```
-
-#### Dates
-
-```
-TP.dc() .| 'Today is: %{dddd}'
+```bash
+#   Format the numeric value to always have two places after the decimal.
+137.3 .| 'The number is: {{value .| #{##.00}}}'
 ```
 
-#### Arrays
+##### Strings
 
-```
-TP.ac(1, 2, 3) .| 'The numbers are: ${value}'
-//  OR (using the 'tsh:as' command):
-TP.ac(1, 2, 3) .|* :as format="The numbers are: \${value}"
+```bash
+'4582022' .| 'Phone: {{value .| @{@@@-@@@@}}}'
 ```
 
-```
-TP.ac(1, 2, 3) .| 'The first number is: ${value.0}'
-//  OR (using the 'tsh:as' command):
-TP.ac(1, 2, 3) .|* :as format="The first number is: \${value.0}"
+##### Dates
+
+```bash
+TP.dc() .| 'Today is: {{value .| %{dddd}}}'
 ```
 
-#### TP.lang.Hash
+##### Arrays
 
-```
-TP.hc('lastName', 'Edney', 'firstName', 'Bill') .| 'Hi ${value.foo}'
-```
-```
-TP.hc('firstName', 'Bill', 'phone', '458200') .| 'Hi there ${firstName}. Your number is: ${phone.|@{@@@-@@@@}}'
-```
-
-#### TP.core.ElementNode
-
-```
-TP.tpelem('<foo><baz bar="moo"/></foo>') .| 'The element with a bar attribute is: ${./*[@bar].|String}'
-```
-```
-TP.tpelem('<foo><baz bar="moo"/></foo>') .| 'The name of the element with a bar attribute is: ${./*[@bar].|${localName}}'
+```bash
+TP.ac(1, 2, 3) .| 'The numbers are: {{value}}'
+#   OR (using the 'tsh:as' command):
+TP.ac(1, 2, 3) .|* :as format="The numbers are: {{value}}"
 ```
 
-### Formatting using TIBET types
+```bash
+TP.ac(1, 2, 3) .| 'The first number is: {{value.0}}'
+#   OR (using the 'tsh:as' command):
+TP.ac(1, 2, 3) .|* :as format="The first number is: {{value.0}}"
+```
+
+##### TP.lang.Hash
+
+```bash
+TP.hc('lastName', 'Edney', 'firstName', 'Bill') .| 'Hi {{value.foo}}'
+TP.hc('firstName', 'Bill', 'phone', '458200') .| 'Hi there {{firstName}}. Your number is: {{phone .| @{@@@-@@@@}}}'
+```
+
+##### TP.core.ElementNode
+
+```bash
+TP.tpelem('<foo><baz bar="moo"/></foo>') .| 'The element with a bar attribute
+is: {{./*[@bar] .| String}}'
+TP.tpelem('<foo><baz bar="moo"/></foo>') .| 'The name of the element with a bar attribute is: {{./*[@bar] .| {{localName}}}}'
+```
+
+#### Formatting using TIBET types
 
 !!! TODO !!!
 
-#### Numbers
+##### Numbers
 
-#### Strings
+##### Strings
 
-#### Dates
+##### Dates
 
-#### Arrays
+##### Arrays
 
 
 Treat the entire collection as the item to format:
-```
-TP.ac(1, 2, "that's cool") .| '${value.|html:ul}'
-//  OR (using the 'tsh:as' command):
+
+```bash
+TP.ac(1, 2, "that's cool") .| '{{value .| html:ul}}'
+#   OR (using the 'tsh:as' command):
 TP.ac(1, 2, "that's cool") .| :as format=html:ul
 ```
 
 Combining with literal text:
-```
-TP.ac(1, 2, "that's cool") .| 'Items are: ${value.|html:ul}'
-//  OR (using the 'tsh:as' command):
-TP.ac(1, 2, "that's cool") .| :as format="Items are: ${value.|html:ul}" [BUGGY]
+
+```bash
+TP.ac(1, 2, "that's cool") .| 'Items are: {{value .| html:ul}}'
+#   OR (using the 'tsh:as' command):
+TP.ac(1, 2, "that's cool") .| :as format="Items are: {{value .| html:ul}}" [BUGGY]
 ```
 
-Treat each item in the collection as the item to format and produce a single String as the output (by embedding the auto-iterate in the format itself):
-```
-//  Note the embedded 'splat pipe' syntax in the formatting expression to
-//  trigger auto-iterate
-TP.ac(1, 2, "that's cool") .| '${value.|*html:ul}'
-//  OR (using the 'tsh:as' command - note the 'repeat' flag parameter to trigger
-//  auto-iterate):
+Treat each item in the collection as the item to format and produce a single
+String as the output (by embedding the auto-iterate in the format itself):
+
+```bash
+#   Note the embedded 'splat pipe' syntax in the formatting expression to trigger auto-iterate
+TP.ac(1, 2, "that's cool") .| '{{value .|* html:ul}}'
+#   OR (using the 'tsh:as' command - note the 'repeat' flag parameter to trigger auto-iterate):
 TP.ac(1, 2, "that's cool") .| :as format=html:ul -repeat
 ```
 
 Combining with literal text:
-```
-TP.ac(1, 2, "that's cool") .| 'Individual items are: ${value.|*html:ul}'
-//  OR (using the 'tsh:as' command):
-TP.ac(1, 2, "that's cool") .| :as format="Individual items are: ${value.|*html:ul}"
+
+```bash
+TP.ac(1, 2, "that's cool") .| 'Individual items are: {{value .|* html:ul}}'
+#   OR (using the 'tsh:as' command):
+TP.ac(1, 2, "that's cool") .| :as format="Individual items are: {{value .|* html:ul}}"
 ```
 
-Treat each item in the collection as the item to format and produce an Array as the output (by using the 'splat pipe' (`.|*`) in the shell itself and causing each item to be run through the formatter separately).
-```
-//  Note the embedded 'splat pipe' syntax in the piping expression to
-//  auto-iterate
-TP.ac(1, 2, "that's cool") .|* '${value.|html:ul}'
-//  OR (using the 'tsh:as' command - no 'repeat' flag parameter needed here to
-auto-iterate):
+Treat each item in the collection as the item to format and produce an Array as
+the output (by using the 'splat pipe' (`.|*`) in the shell itself and causing
+each item to be run through the formatter separately):
+
+```bash
+#   Note the embedded 'splat pipe' syntax in the piping expression to auto-iterate
+TP.ac(1, 2, "that's cool") .|* '{{value .| html:ul}}'
+#   OR (using the 'tsh:as' command - no 'repeat' flag parameter needed here to auto-iterate):
 TP.ac(1, 2, "that's cool") .|* :as format=html:ul
 ```
 
 Combining with literal text:
-```
-TP.ac(1, 2, "that's cool") .|* 'Item at: ${$index} is: ${value.|html:ul}'
-//  OR (using the 'tsh:as' command):
-TP.ac(1, 2, "that's cool") .|* :as format="Item at: ${$index} is: ${value.|html:ul}" [BUGGY]
+
+```bash
+TP.ac(1, 2, "that's cool") .|* 'Item at: {{$INDEX}} is: {{value .| html:ul}}'
+#   OR (using the 'tsh:as' command):
+TP.ac(1, 2, "that's cool") .|* :as format="Item at: {{$INDEX}} is: {{value .| html:ul}}" [BUGGY]
 ```
 
 #### TP.lang.Hash
 
 Treat the entire collection as the item to format:
-```
-TP.hc('lastName', 'Edney', 'firstName', 'Bill') .| '${value.|html:ul}'
-//  OR (using the 'tsh:as' command):
+
+```bash
+TP.hc('lastName', 'Edney', 'firstName', 'Bill') .| '{{value .| html:ul}}'
+#   OR (using the 'tsh:as' command):
 TP.hc('lastName', 'Edney', 'firstName', 'Bill') .| :as format=html:ul
 ```
 
 Combining with literal text:
-```
-TP.hc('lastName', 'Edney', 'firstName', 'Bill') .| 'Items are: ${value.|html:ul}'
-//  OR (using the 'tsh:as' command):
-TP.hc('lastName', 'Edney', 'firstName', 'Bill') .| :as format="Items are: ${value.|html:ul}" [BUGGY]
+
+```bash
+TP.hc('lastName', 'Edney', 'firstName', 'Bill') .| 'Items are: {{value .| html:ul}}'
+#   OR (using the 'tsh:as' command):
+TP.hc('lastName', 'Edney', 'firstName', 'Bill') .| :as format="Items are: {{value .| html:ul}}" [BUGGY]
 ```
 
-Treat each item in the collection as the item to format and produce a single String as the output (by embedding the auto-iterate in the format itself):
-```
-//  Note the embedded 'splat pipe' syntax in the formatting expression to
-//  trigger auto-iterate
-TP.hc('lastName', 'Edney', 'firstName', 'Bill') .| '${value.|*html:ul}'
-//  OR (using the 'tsh:as' command - note the 'repeat' flag parameter to trigger
-//  auto-iterate):
+Treat each item in the collection as the item to format and produce a single
+String as the output (by embedding the auto-iterate in the format itself):
+
+```bash
+#   Note the embedded 'splat pipe' syntax in the formatting expression to trigger auto-iterate
+TP.hc('lastName', 'Edney', 'firstName', 'Bill') .| '{{value .|* html:ul}}'
+#   OR (using the 'tsh:as' command - note the 'repeat' flag parameter to trigger auto-iterate):
 TP.hc('lastName', 'Edney', 'firstName', 'Bill') .| :as format=html:ul -repeat
 ```
 
 Combining with literal text:
-```
-TP.hc('lastName', 'Edney', 'firstName', 'Bill') .| 'Individual items are: ${value.|*html:ul}'
-//  OR (using the 'tsh:as' command):
-TP.hc('lastName', 'Edney', 'firstName', 'Bill') .| :as format="Individual items are: ${value.|*html:ul}" [BUGGY]
+
+```bash
+TP.hc('lastName', 'Edney', 'firstName', 'Bill') .| 'Individual items are: {{value.|*html:ul}}'
+#   OR (using the 'tsh:as' command):
+TP.hc('lastName', 'Edney', 'firstName', 'Bill') .| :as format="Individual items are: {{value .|* html:ul}}" [BUGGY]
 ```
 
-Treat each item in the collection as the item to format and produce an Array as the output (by using the 'splat pipe' (`.|*`) in the shell itself and causing each item to be run through the formatter separately).
-```
-//  Note the embedded 'splat pipe' syntax in the piping expression to
-//  auto-iterate
-TP.hc('lastName', 'Edney', 'firstName', 'Bill') .|* '${value.|html:ul}'
-//  OR (using the 'tsh:as' command - no 'repeat' flag parameter needed here to
-auto-iterate):
+Treat each item in the collection as the item to format and produce an Array as 
+the output (by using the 'splat pipe' (`.|*`) in the shell itself and causing
+each item to be run through the formatter separately):
+
+```bash
+#   Note the embedded 'splat pipe' syntax in the piping expression to auto-iterate
+TP.hc('lastName', 'Edney', 'firstName', 'Bill') .|* '{{value .| html:ul}}'
+#   OR (using the 'tsh:as' command - no 'repeat' flag parameter needed here to auto-iterate):
 TP.hc('lastName', 'Edney', 'firstName', 'Bill') .|* :as format=html:ul
 ```
 
 Combining with literal text:
-```
-TP.hc('lastName', 'Edney', 'firstName', 'Bill') .|* 'Item at: ${$index} is: ${value.|html:ul}'
-//  OR (using the 'tsh:as' command):
-TP.hc('lastName', 'Edney', 'firstName', 'Bill') .|* :as format="Item at: ${$index} is: ${value.|html:ul}" [BUGGY]
-```
 
-
-### Formatting using 'as' methods
-
-```
-'hi: ${foo.|escapedHTML}'.transform(TP.hc('foo', '<bar/>'))
-'hi: ${foo.|escapedXML}'.transform(TP.hc('foo', '<bar/>'))
+```bash
+TP.hc('lastName', 'Edney', 'firstName', 'Bill') .|* 'Item at: {{$INDEX}} is: {{value .| html:ul}}'
+#   OR (using the 'tsh:as' command):
+TP.hc('lastName', 'Edney', 'firstName', 'Bill') .|* :as format="Item at: {{$INDEX}} is: {{value .| html:ul}}" [BUGGY]
 ```
 
-### Formatting using embedded markup templates
+#### Formatting using 'as' methods
 
+```js
+'hi: {{foo .| escapedHTML}}'.transform(TP.hc('foo', '<bar/>'))
+'hi: {{foo .| escapedXML}}'.transform(TP.hc('foo', '<bar/>'))
 ```
+
+#### Formatting using embedded markup templates
+
+##### JSON templates
+
+```xml
 jsonp://ajax.googleapis.com/ajax/services/search/web?v=1.0&q=football&start=10 .> gStuff
 
 gStuff
@@ -282,7 +294,7 @@ gStuff
         <span class="googleResults" xmlns="http://www.w3.org/1999/xhtml">
             <span class="estimatedResultCount">\${data.responseData.cursor.estimatedResultCount}</span>
             <table>
-            \${data.responseData.results.|*resultRow}
+            \{{data.responseData.results .|* resultRow}}
             </table>
         </span>
         ]]>
@@ -290,9 +302,9 @@ gStuff
     <tsh:template tsh:type="text/javascript" tsh:name="resultRow">
         <![CDATA[
         <tr class="googleResultRow" xmlns="http://www.w3.org/1999/xhtml">
-            <td>\${unescapedUrl}</td>
-            <td>\${title}</td>
-            <td>\${content}</td>
+            <td>\{{unescapedUrl}}</td>
+            <td>\{{title}}</td>
+            <td>\{{content}}</td>
         </tr>
         ]]>
     </tsh:template>
@@ -301,10 +313,11 @@ gStuff
 .|
 
 tibet://uicanvas/#myDiv
+```
 
+##### XML templates
 
--- XML templates --
-
+```xml
 TP.hc('firstName', 'Bill', 'lastName', 'Edney')
 
 .|
@@ -332,8 +345,8 @@ TP.hc('firstName', 'Bill', 'lastName', 'Edney')
     <tsh:template tsh:type="text/javascript" tsh:name="main" tsh:root="true">
         <![CDATA[
         <span xmlns="http://www.w3.org/1999/xhtml">
-            <h1>First Name: \${firstName}</h1><br/>
-            <h1>Last Name: \${lastName}</h1><br/>
+            <h1>First Name: \{{firstName}}</h1><br/>
+            <h1>Last Name: \{{lastName}}</h1><br/>
         </span>
         ]]>
     </tsh:template>
@@ -344,18 +357,21 @@ OR
 TP.hc('firstName', 'Bill', 'lastName', 'Edney') .| .~app_tsh/js_test.tsh
 ```
 
-### -asis flag
+#### -asis flag
 
-Sometimes you want to see markup rendered in the output instead of what it looks like 'under the covers'. You can do this by specified the `-asis` flag to some commands, most notably the `:as` command:
+Sometimes you want to see markup rendered in the output instead of what it looks
+like 'under the covers'. You can do this by specified the `-asis` flag to some
+commands, most notably the `:as` command:
 
-```
+```bash
 TP.ac(1, 2, "that's cool") .|* :as format=html:ul -asis
 ```
 
-Sometimes you want to see rendered markup without further formatting. It is possible to use the `-asis` flag without the `format` attribute:
+Sometimes you want to see rendered markup without further formatting. It is
+possible to use the `-asis` flag without the `format` attribute:
 
-```
-TP.ac(1, 2, "that's cool") .|* '${value.|html:ul}' .| :as -asis
+```bash
+TP.ac(1, 2, "that's cool") .|* '{{value .| html:ul}}' .| :as -asis
 ```
 
 ### Helpers:
@@ -363,9 +379,9 @@ TP.ac(1, 2, "that's cool") .|* '${value.|html:ul}' .| :as -asis
 !!! TODO !!!
 
 ```
-TP.hc('foo', TP.hc('bar', TP.hc('goo', 'googoo', 'moo', 'moomoo'))) .| '<ul>${#if foo.bar}<li>${goo}</li><li>${moo}</li>${/if foo.bar}</ul> and then there\'s: ${foo.bar.moo}'
+TP.hc('foo', TP.hc('bar', TP.hc('goo', 'googoo', 'moo', 'moomoo'))) .| '<ul>{{:if foo.bar}}<li>{{goo}}</li><li>{{moo}}</li>{{/:if foo.bar}}</ul> and then there\'s: {{foo.bar.moo}}'
 
-TP.hc('foo', TP.ac(TP.hc('goo', 'googoo1', 'moo', 'moomoo1'), TP.hc('goo', 'googoo2', 'moo', 'moomoo2'))) .| '<ul>${#each foo}<li><span>${goo}</span><span>${moo}</span></li>${/each}</ul>'
+TP.hc('foo', TP.ac(TP.hc('goo', 'googoo1', 'moo', 'moomoo1'), TP.hc('goo', 'googoo2', 'moo', 'moomoo2'))) .| '<ul>{{:for foo}}<li><span>{{goo}}</span><span>{{moo}}</span></li>{{/:for}}</ul>'
 
 ```
 
