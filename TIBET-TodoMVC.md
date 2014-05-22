@@ -223,7 +223,7 @@ All TIBET template files must be well-formed XHTML. We've used the extension
   <body>
     <tibet:content id="todos" href="localdb://todos-tibet"
       type="todo:model"
-      save="snapshot"/>
+      save-when="change"/>
 
     <tibet:strings id="todo-strings"><![CDATA[{
       "todo:app:author": "Team TIBET",
@@ -271,14 +271,14 @@ todo:app
 
 Each of these tag templates is outlined in the sections below.
 
-##### todo\_app.xhtml
+##### todo_app.xhtml
 
 The top-level `<todo:app>` tag's template is perhaps the most important one.
 This is where the overall structure of the application is defined, and where
 many of the most important bindings are declared.
 
 ```xhtml
-<section tibet:sourcetag="{{&typeName}}">
+<section tibet:sourcetag="[[typeName]]">
     <todo:input/>
     <section exist:irrelevant="{{{empty}}}">
         <todo:toggle exist:checked="{{{isComplete}}}"/>
@@ -287,8 +287,8 @@ many of the most important bindings are declared.
     <todo:status exist:irrelevant="{{{empty}}}"/>
 </section>
 <footer>
-    <p>{{&%%instructions}}</p>
-    <p>Created by <a href="{{&%%url}}">{{&%%author}}</a></p>
+    <p>[[%%instructions]]</p>
+    <p>Created by <a href="[[%%url]]">[[%%author]]</a></p>
     <p>Part of <a href="http://todomvc.com">TodoMVC</a></p>
 </footer>
 ```
@@ -298,24 +298,27 @@ Since this is our first template file let's take it line-by-line.
 ###### Line 1
 
 ```xhtml
-<section tibet:sourcetag="{{&typeName}}">
+<section tibet:sourcetag="[[typeName]]">
 ```
 
 This is the `<section>` element formerly known as `<todo:app>`. The
 `tibet:sourcetag` attribute is a TIBET attribute which allows the transformed
 element to retain a back-reference to the original semantic tag type.
 
-TIBET uses Handlebars syntax, doubled-curly-braces - `{{` and `}}` - to
-delineate where one-time substitutions should be made. See below for more
-information on one-time substitutions.
+Normally, TIBET uses Handlebars syntax, doubled-curly-braces - `{{` and `}}` -
+to delineate where one-time substitutions should be made (see below for more
+information on one-time substitutions). In this case, though, we actually want
+to query the tag itself for the data (rather than a bound data value).
+Therefore, we use the `[[...]]` syntax. This is also known as the 'helper
+method' syntax. There is more discussion on 'helper methods' below.
 
-The `&typeName` reference in our `tibet:sourcetag` attribute is TIBET syntax for
-using the `.get(...)` method on the current tag type whose result is the value,
-in this case, of `this.getTypeName()` or, if that doesn't exist,
+The `[[typeName]]` reference in our `tibet:sourcetag` attribute is TIBET syntax 
+for using the `.get(...)` method on the current tag type whose result is the
+value, in this case, of `this.getTypeName()` or, if that doesn't exist,
 `this.get('typeName')`. For more information, see [Data
 Binding](TIBET-Data-Binding).
 
-The resulting `tibet:sourcetag="{{&typeName}}"` syntax is an idiom you'll see
+The resulting `tibet:sourcetag="[[typename]]"` syntax is an idiom you'll see
 throughout TIBET templates.
 
 ##### Copied attributes
@@ -333,7 +336,7 @@ Although you don't see them on the template we authored the tag as:
 As a result of how it was authored our outer tag really is:
 
 ```xhtml
-<section tibet:sourcetag="{{&typeName}}" bind:scope="#todos" tibet:strings="#todo-strings"/>
+<section tibet:sourcetag="[[typename]]" bind:scope="#todos" tibet:strings="#todo-strings"/>
 ```
 
 The `bind:scope` attribute is part of TIBET's [Data Binding](TIBET-Data-Binding)
@@ -358,9 +361,9 @@ such as `http:`, `https:`, and `webdav:` as well as a few non-standard ones like
 
 Our `localdb://todos-tibet` URL will be handled by a type which is aware of
 what's needed to load and save data to and from localStorage. That type also
-understands we may want to snapshot data whenever it changes, or allow it to be
-dirty, or support undo, etc. In our case we want snapshotting and we want to use
-the `todo:model` type to serve as our content interface.
+understands we may want to save data whenever it changes, or allow it to be
+dirty, or support undo, etc. In our case we want 'save on change' and we want
+to use the `todo:model` type to serve as our content interface.
 
 ###### Line 2
 
@@ -478,10 +481,10 @@ Factoring into a tag didn't make a lot of sense for this demonstration.
 ###### Line 10
 
 ```xhtml
-<p>{{&%%instructions}}</p>
+<p>[[%%instructions]]</p>
 ```
 
-What is this `&%%` syntax? This is a string-table lookup. This is a TIBET
+What is this `[[%%...]]` syntax? This is a string-table lookup. This is a TIBET
 convention which allows you to reference localizable string table keys from
 directly within your templates.
 
@@ -502,7 +505,7 @@ from all string constructors and templates.
 ###### Lines 11-14
 
 ```xhtml
-<p>Created by <a href="{{&%%%url}}">{{&%%%author}}</a></p>
+<p>Created by <a href="[[%%url]]">[[%%author]]</a></p>
 <p>Part of <a href="http://todomvc.com">TodoMVC</a></p>
 </footer>
 ```
@@ -512,19 +515,19 @@ lookups for author and url.
 
 That's it for the `todo:app` tag template. Let's move on.
 
-##### todo\_input.xhtml
+##### todo_input.xhtml
 
 ```xhtml
-<header tibet:sourcetag="{{&typeName}}"/>
-    <h1>{{&%%title}}</h1>
-    <input placeholder="{{&%%placeholder}}" autofocus on:change="CreateItem" ui:format="$INPUT .| trim"/>
+<header tibet:sourcetag="[[typename]]"/>
+    <h1>[[%%title]]</h1>
+    <input placeholder="[[%%placeholder]]" autofocus on:change="CreateItem" ui:format="fmt:trim"/>
 </header>
 ```
 
 ###### Line 1
 
 ```xhtml
-<header tibet:sourcetag="{{&typeName}}"/>
+<header tibet:sourcetag="[[typename]]"/>
 ```
 
 Our standard `tibet:sourcetag` idiom, applied to the header element our
@@ -535,7 +538,7 @@ template choice. In a more reusable widget we'd be unlikely to make
 ###### Line 2
 
 ```xhtml
-<h1>{{&%%title}}</h1>
+<h1>[[%%title]]</h1>
 ```
 
 The original template's `h1` element with a string-table lookup. Recall the key
@@ -544,11 +547,11 @@ is really `todo:input:title`.
 ###### Line 3
 
 ```xhtml
-<input placeholder="{{&%%placeholder}}" autofocus on:change="CreateItem" ui:format="$INPUT .| trim"/>
+<input placeholder="[[%%placeholder]]" autofocus on:change="CreateItem" ui:format="fmt:trim"/>
 ```
 
-Here we're using `&%%` to access a placeholder string. That's nothing new at
-this point but we have introduced two new things: `on:change` and `ui:format`
+Here we're using `%%` to access a placeholder string. That's nothing new at this
+point but we have introduced two new things: `on:change` and `ui:format`
 attributes.
 
 ##### on:* (on:star) events
@@ -610,36 +613,37 @@ we could reuse it in any application.
 That's the point of TIBET's approach. Don't code what you can't reuse. Not just
 DRY - arid!
 
-##### todo\_toggle.xhtml
+##### todo_toggle.xhtml
 
 For the templates which follow we'll skip the line-by-line description and
 provide summary discussions since we've covered most of the unique aspects and
 attributes at this point.
 
 ```xhtml
-<div tibet:sourcetag="{{&typeName}}">
-    <input id="{{&OID}}-toggle" type="checkbox" exist:checked="@">
-    <label for="{{&OID}}-toggle">Mark all as complete</label>
+<div tibet:sourcetag="[[typename]]">
+    <input id="[[OID]]-toggle" type="checkbox" exist:checked="@">
+    <label for="[[OID]]-toggle">Mark all as complete</label>
 </div>
 ```
 
-By now the `tibet:sourcetag="{{&typeName}}"` idiom should be apparent. This
+By now the `tibet:sourcetag="[[typename]]"` idiom should be apparent. This
 small snippet is used on virtually every custom tag template to ensure that the
 original tag type is preserved on the HTML5 actually being rendered.
 
-In this template we introduce the `&OID` aspect. As mentioned earlier the `&`
-prefix defines an aspect of the tag itself that should be accessed use the TIBET
-`.get(...)` mechanism. TIBET automatically looks for a method on the current tag
-type named `getOID()`, and failing that will try to invoke `get('OID')`. In this
-case that results in a `get('OID')` call which returns the current instance's
-OID value. This gives your templates a way to leverage a common root UUID.
+In this template we introduce the `OID` aspect. As mentioned earlier the
+`[[...]]` prefix defines an aspect of the tag itself that should be accessed use
+the TIBET `.get(...)` mechanism. TIBET automatically looks for a method on the
+current tag type named `getOID()`, and failing that will try to invoke
+`get('OID')`. In this case that results in a `get('OID')` call which returns the
+current instance's OID value. This gives your templates a way to leverage a
+common root UUID.
 
 ###### Attribute copy-down
 
 Perhaps the most interesting part here is the `exist:checked="@"` reference. The
 `exist:checked` attribute is one we've seen before. What does `@` mean? The
 standalone `@` is shorthand in TIBET for the current attribute name. So
-`exist:checked="@"` expands to `exist:checked="{{{&@exist:checked}}}"`. The
+`exist:checked="@"` expands to `exist:checked="[[[@exist:checked]]]"`. The
 result is that this ultimately copies the attribute from the enclosing context
 down onto the current tag. This shorthand makes it easy to use outer tag
 attributes as parameters for internal tags.
@@ -649,10 +653,10 @@ outer tag are automatically copied onto the template's outer tag. So regardless
 of which attributes we use on the original `todo:toggle` they'll automatically
 be on our `div` in this case.
 
-##### todo\_list.xhtml
+##### todo_list.xhtml
 
 ```xhtml
-<ul tibet:sourcetag="{{&typeName}}">
+<ul tibet:sourcetag="[[typename]]">
     <todo:item bind:repeat="true"/>
 </ul>
 ```
@@ -684,10 +688,10 @@ The `while` condition is whatever expression is found in `bind:repeat`. In our
 example that expression is set to 'true' which is equivalent to saying
 `while(true)` or, iterate across "all the things".
 
-##### todo\_item.xhtml
+##### todo_item.xhtml
 
 ```xhtml
-<li tibet:sourcetag="{{&typeName}}">
+<li tibet:sourcetag="[[typename]]">
     <input type="checkbox" exist:checked="{{{completed}}}" on:activate="ToggleComplete"/>
     <label on:dblclick="EditItem">{{{title}}}</label>
     <input type="text" on:change="ItemEdited">
@@ -718,10 +722,10 @@ controller can then access the current item's index and request that the model
 remove the item at that index. Change notification from the model will trigger
 rendering updates.
 
-##### todo\_status.xhtml
+##### todo_status.xhtml
 
 ```xhtml
-<footer tibet:sourcetag="{{&typeName}}">
+<footer tibet:sourcetag="[[typename]]">
     <todo:count/>
     <todo:filters/>
     <todo:clear/>
@@ -732,10 +736,10 @@ The `todo:status` tag is a simple wrapper around our `todo:counter`,
 `todo:filter`, and `todo:clear` completed controls. It doesn't require anything 
 special itself.
 
-##### todo\_count.xhtml
+##### todo_count.xhtml
 
 ```xhtml
-<span tibet:sourcetag="{{&typeName}}"><strong>{{{activeCount}}}</strong>{{{&pluralize(activeCount)}}} left</span>
+<span tibet:sourcetag="[[typename]]"><strong>{{{activeCount}}}</strong>[[[pluralize(activeCount)]]] left</span>
 ```
 
 Most of what you see here should feel pretty familiar by now. We've got a simple
@@ -750,33 +754,34 @@ nested substitutions of this form... which it does :-).
 
 ##### Helper Methods
 
-We've mentioned helper methods briefly already as operations prefixed by '&'.
-The examples in the TodoMVC application here are pretty simple, but you can make
-things more complex by adding a Type in front of the helper function name. 
+We've mentioned helper methods briefly already as operations using the
+`[[[...]]]` syntax. The examples in the TodoMVC application here are pretty
+simple, but you can make things more complex by adding a Type in front of the
+helper function name. 
 
 For example, we could move our pluralize method onto the String type so it's
 more accessible to all applications and tags. In that case we might invoke it
 via something like:
 
 ```js
-&String.pluralize(activeCount, 'item')
+[[[String.pluralize(activeCount, 'item')]]]
 ```
 
 Being able to access helpers from other types is a fairly simple extension but
 one that lets you factor your code more effectively.
 
-##### todo\_filters.xhtml
+##### todo_filters.xhtml
 
 ```xhtml
-<ul tibet:sourcetag="{{&typeName}}" on:click="SetFilter" data-filter="{{{filter}}}">
+<ul tibet:sourcetag="[[typename]]" on:click="SetFilter" data-filter="{{{filter}}}">
     <li>
-        <a href="#/" data-filter="all">{{&%%all}}</a>
+        <a href="#/" data-filter="all">[[%%all]]</a>
     </li>
     <li>
-        <a href="#/active" data-filter="active">{{&%%active}}</a>
+        <a href="#/active" data-filter="active">[[%%active]]</a>
     </li>
     <li>
-        <a href="#/completed" data-filter="complete">{{&%%completed}}</a>
+        <a href="#/completed" data-filter="complete">[[%%completed]]</a>
     </li>
 </ul>
 ```
@@ -809,7 +814,7 @@ model (it's what's in `$SCOPE` after all) and then
 encoding for the constant in question:
 
 ```xhtml
-<a href="#/active" data-filter="{{type.FILTER.ACTIVE}}">{{&%%active}}</a>
+<a href="#/active" data-filter="{{type.FILTER.ACTIVE}}">[[%%active]]</a>
 ```
 
 If you look closely at the above example you'll see that we've used doubled
@@ -819,10 +824,10 @@ here since we want to access data through a bind but we're accessing a constant.
 Having TIBET maintain binding overhead after the initial values are set isn't
 worthwhile.
 
-##### todo\_clear.xhtml
+##### todo_clear.xhtml
 
 ```xhtml
-<button tibet:sourcetag="{{&typeName}}" exist:irrelevant="{{{!completeCount?}}}" on:activate="ClearCompleted">{{&%%label}} (`completeCount`)</button> 
+<button tibet:sourcetag="[[typename]]" exist:irrelevant="{{{!completeCount?}}}" on:activate="ClearCompleted">[[%%label]] (`completeCount`)</button> 
 ```
 
 There's not much to our `<todo:clear>` control which we haven't already
@@ -850,13 +855,13 @@ If you fully expand all our templates into a single top-level `index.xhtml`
 ```xhtml
 <section tibet:sourcetag="todo:app" bind:scope="#todos">
     <header tibet:sourcetag="todo:input"/>
-        <h1>{{&%%title}}</h1>
-        <input type="text" placeholder="{{&%%placeholder}}" autofocus on:change="CreateItem" ui:format="$INPUT .| trim"/>
+        <h1>[[%%title]]</h1>
+        <input type="text" placeholder="[[%%placeholder]]" autofocus on:change="CreateItem" ui:format="ftm:trim"/>
     </header>
     <section exist:irrelevant="{{{empty}}}">
         <div tibet:sourcetag="todo:complete" exist:checked="{{{isComplete}}}">
-            <input id="{{&OID}}-toggle" type="checkbox" exist:checked="@">
-            <label for="{{&OID}}-toggle">Mark all as complete</label>
+            <input id="[[OID]]-toggle" type="checkbox" exist:checked="@">
+            <label for="[[OID]]-toggle">Mark all as complete</label>
         </div>
       <ul tibet:sourcetag="todo:list" bind:in="{{{todos}}}">
           <li tibet:sourcetag="todo:item" bind:repeat="true">
@@ -868,24 +873,24 @@ If you fully expand all our templates into a single top-level `index.xhtml`
       </ul>
     </section>
     <footer tibet:sourcetag="todo:status" exist:irrelevant="{{{empty}}}">
-        <span tibet:sourcetag="todo:count"><strong>{{{activeCount}}}</strong>{{{&pluralize(activeCount)}}}} left</span>
+        <span tibet:sourcetag="todo:count"><strong>{{{activeCount}}}</strong>[[[pluralize(activeCount)]]] left</span>
         <ul tibet:sourcetag="todo:filters" on:click="SetFilter" data-filter="{{{filter}}}">
             <li>
-                <a href="#/" data-filter="all">{{&%%all}}</a>
+                <a href="#/" data-filter="all">[[%%all]]</a>
             </li>
             <li>
-                <a href="#/active" data-filter="active">{{&%%active}}</a>
+                <a href="#/active" data-filter="active">[[%%active]]</a>
             </li>
             <li>
-                <a href="#/completed" data-filter="completed">{{&%%completed}}</a>
+                <a href="#/completed" data-filter="completed">[[%%completed]]</a>
             </li>
         </ul>
-        <button tibet:sourcetag="todo:clear" exist:irrelevant="{{{!completeCount?}}}" on:activate="ClearCompleted">{{&%%label}} ({{{completeCount}}})</button> 
+        <button tibet:sourcetag="todo:clear" exist:irrelevant="{{{!completeCount?}}}" on:activate="ClearCompleted">[[%%label]] ({{{completeCount}}})</button> 
     </footer>
 </section>
 <footer>
-    <p>{{&%%instructions}}</p>
-    <p>Created by <a href="{{&%%url}}">{{&%%author}}</a></p>
+    <p>[[%%instructions]]</p>
+    <p>Created by <a href="[[%%url]]">[[%%author]]</a></p>
     <p>Part of <a href="http://todomvc.com">TodoMVC</a></p>
 </footer>
 ```
@@ -949,7 +954,7 @@ automatically includes a common CSS reset file which sets a baseline for common
 elements like html, body, lists, etc. to ensure that the style sheets set by
 different user agents don't create an inconsistent foundation.
 
-##### todo\_app.css
+##### todo_app.css
 
 Top-level `#todoapp`, `#main`, and `#info` rules go here, but they get converted
 from their current ID-driven model to tag-driven versions. The `#todoapp h1`
@@ -992,7 +997,7 @@ todo|app *[pclass|irrelevant] {
     display: none;
 }
 ```
-##### todo\_input.css
+##### todo_input.css
 
 Existing `#todoapp h1`, and `#header` rules migrate to the `<todo:input>` tag.
 
@@ -1012,7 +1017,7 @@ todo|input input {
 }
 ```
 
-##### todo\_toggle.css
+##### todo_toggle.css
 
 Existing `#toggle-all` variants and `label[for="toggle-all"]` rules go here. The
 original toggle-all element was the pure input cell. In our case we've created a
@@ -1029,7 +1034,7 @@ todo|toggle > label {
 }
 ```
 
-##### todo\_list.css
+##### todo_list.css
 
 All `#todo-list li` variants go elsewhere since they're actually styles for the
 items in the list, not the list itself. Variants of `#todo-list li` are more
@@ -1057,7 +1062,7 @@ todo|list#urgent-todos todo|item {
 }
 ```
 
-##### todo\_item.css
+##### todo_item.css
 
 The bulk of the template CSS rules are `#todo-list li` rules which we organize
 as `todo|item` rules. We don't list them all here but assume they all migrate to
@@ -1107,7 +1112,7 @@ We could further qualify the button or other sub-component elements in the
 previous rules but we don't really need to. The selectors provided here are
 sufficient for the current markup and are easiest to maintain.
 
-##### todo\_status.css
+##### todo_status.css
 
 Rules for the former `#footer` go here. 
 
@@ -1119,7 +1124,7 @@ todo|status {
 ...snipped...
 ```
 
-##### todo\_count.css
+##### todo_count.css
 
 The original `#todo-count` rules go here.
 
@@ -1128,7 +1133,7 @@ todo|count {
 }
 ```
 
-##### todo\_filters.css
+##### todo_filters.css
 
 Anything formerly qualified via `#filters` goes here. Other than swapping a
 less-maintainable ID selector for an element selector the rules for `#filters`
@@ -1143,7 +1148,7 @@ todo|filters {
 ...snipped...
 ```
 
-##### todo\_clear.css
+##### todo_clear.css
 
 Previous rules for `#clear-completed` go here.
 
@@ -1164,12 +1169,12 @@ namespace-wide CSS file would exist in the form of `@import` rules referencing
 each element in the namespace. This file can be pre-processed into a single
 contatenated and compressed file which is loaded for the namespace if desired.
 
-##### todo\_.css
+##### todo_.css
 
 Yeah, that's the name. Think of it as `todo:` converted to something you can
 store on a file system (most filesystems don't like special characters like `:`
 in file names). All common CSS for the `todo:` namespace can be found in
-`todo\_.css`.
+`todo_.css`.
 
 ```css
 @namespace todo url("http://www.technicalpursuit.com/2014/todomvc");
@@ -1220,7 +1225,7 @@ Application.defineHandler('onAppStart', function(signal) {
 });
 ```
 
-##### todo\_model.js
+##### todo_model.js
 
 Since we have a specific data model which includes a number of behavioral rules
 the best approach is to create a 'content' type which lets us leverage built-in
@@ -1398,7 +1403,7 @@ any particular UI. We can build any TODO UI we'd like using this model.
 
 On to the primary controller.
 
-##### todo\_app.js
+##### todo_app.js
 
 The `todo:app` tag is an example of what we'd call a "controller tag" in that
 its responsibilities focus on managing the events across a set of subcomponents
@@ -1565,7 +1570,7 @@ dependencies in this controller on any particular control elements or APIs. The
 entire interface is defined in terms of signals and their payloads. That's
 about as loosely-coupled as you can get.
 
-##### todo\_input.js
+##### todo_input.js
 
 The input tag contains the former `#new-todo` input cell. The container itself
 was an `html:header` so we subtype from that.
@@ -1599,7 +1604,7 @@ As you'll notice, this control has no direct dependency on a model or any other
 component. It operates independently and encapsulates the specific nature of the
 elements it contains. Signaling provides the connection.
 
-##### todo\_toggle.js
+##### todo_toggle.js
 
 The former `#toggle-all` checkbox is now part of the `<todo:toggle>` tag. The
 tag itself outputs a 'div' element to encapsulate the input and label elements
@@ -1626,7 +1631,7 @@ of signals other components can respond to. This approach allows each control to
 completely alter its internals without any impact on components which have
 embedded it.
 
-##### todo\_list.js
+##### todo_list.js
 
 ```js
 TP.html.ul.defineSubtype('todo:list');
@@ -1636,7 +1641,7 @@ There's no functionality specific to the list itself which isn't default
 behavior for lists in general. We only use a custom subtype because we
 want custom items in the form of `<todo:item>` tags.
 
-##### todo\_item.js
+##### todo_item.js
 
 ```js
 TP.html.li.defineSubtype('todo:item');
@@ -1725,7 +1730,7 @@ Changes that need to be reflected in the model are signaled using either a
 `DeleteItem` or `UpdateItem` signal containing the item index and any additional
 data necessary. This represents the "model API" which connects the controls.
 
-##### todo\_status.js
+##### todo_status.js
 
 ```js
 TP.html.footer.defineSubtype('todo:status');
@@ -1734,7 +1739,7 @@ TP.html.footer.defineSubtype('todo:status');
 That's it for the status bar. There's no specific functionality, just a simple
 tag type with a custom template.
 
-##### todo\_count.js
+##### todo_count.js
 
 ```js
 TP.html.span.defineSubtype('todo:count');
@@ -1758,10 +1763,10 @@ the form of `pluralize()` which can return the proper form of 'item' or 'items'.
 
 In a more reusable implementation we'd probably move the pluralize function to
 the String class via an extension and update the binding to use
-`{{&String.pluralize()}}. Over time we'd be able to make pluralize more generic
+`[[String.pluralize()]]`. Over time we'd be able to make pluralize more generic
 and powerful.
 
-##### todo\_filters.js
+##### todo_filters.js
 
 ```js
 TP.html.ul.defineSubtype('todo:filters');
@@ -1822,7 +1827,7 @@ TIBET's way of doing a 'call super' but it's smart enough to handle cases where
 the object has its own "local" method and to avoid hard-coded dependencies on
 supertypes.
 
-##### todo\_clear.js
+##### todo_clear.js
 
 ```js
 TP.html.button.defineSubtype('todo:clear');
