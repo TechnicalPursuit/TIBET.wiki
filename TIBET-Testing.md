@@ -78,7 +78,7 @@ TP.example.Foo.Inst.describe('an instance test suite', function(testObj) {
 });
 
 //  Test the example namespace.
-TP.test.describe('a namespace test suite', function(testObj) {
+TP.example.describe('a namespace test suite', function(testObj) {
     this.it('has a Foo type', function(testObj) {
     ...
     });
