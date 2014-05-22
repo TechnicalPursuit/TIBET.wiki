@@ -126,11 +126,11 @@ variation on TIBET's templating syntax. In templates, double braces (`'{{'` and
 content. In data binding, we simply use triple braces on each side - `'{{{'`
 and `'}}}'`.
 
-Expressions processed by the binding subsystem are [TIBET Shell]
-(The-TIBET-Shell) expressions, which means you have a fair amount of flexibility
-in specifying your data sources. One common approach is to use TIBET URIs inside
-of a `bind:scope` attribute to refer to the data to be processed by your
-expressions. Here is an example URN that holds a piece of TIBET data:
+Expressions processed by the binding subsystem ultimately resolve to TIBET URIs,
+which means you have a fair amount of flexibility in specifying your data
+sources. One common approach is to use TIBET URIs inside of a `bind:scope`
+attribute to refer to the data to be processed by your expressions. Here is an
+example URN that holds a piece of TIBET data:
 
 ```xhtml
 <input type="text" bind:scope="urn:tibet:currentEmployee" value="{{{lname}}}"/>
@@ -184,8 +184,8 @@ XPointer syntax is an enhancement to this. In addition to supporting this
 syntax (what XPointer calls a 'barename' - although in XPointer, barenames can
 point to any element with that `id`, not just an anchor element), it also allows
 you to put queries at the end of a URL, inside of what XPointer calls a
-'scheme'. Here's an XPointer URL that queries the URI's resource - an XML
-document - for all of its elements.
+'scheme'. Here's an XPointer URL that uses XPath to query the URI's resource -
+an XML document - for all of its elements.
 
 ```xhtml
 //  An alternative scheme for 'xpath1' here would be 'xpointer'
@@ -199,9 +199,9 @@ http://www.foo.com/rest/endpoint#jpath(data.results)
 ```
 
 Here you see usage of TIBET's `#jpath(...)` XPointer scheme. This is a
-TIBET-supported scheme that allows you to query JavaScript data using the
-popular 'JSONPath' JSON querying language. We'll see more examples of this
-below.
+TIBET-supported scheme that allows you to query JavaScript data using a more
+powerful variation of the popular 'JSONPath' JSON querying language. We'll see
+more examples of this below.
 
 By supporting XPointer syntax TIBET allows clean, durable and
 standards-compliant access to either local or remote data across the system.
@@ -383,9 +383,9 @@ check Application and URI-routed controllers to resolve binding expressions.
 
 Keep in mind that automatic scopes are only leveraged when the binding
 expression is a relative expression. When the binding expression refers to the
-'top-level' object (i.e. *start*ing an expression with '//' for XPath or '..'
-for JSONPath) the top-level scope is specified in the path and the scoping chain
-is ignored for that expression:
+'top-level' object (i.e. *start*ing an expression with a 'data object root' -
+`//` for XPath or `^` for TIBET's flavor of JSONPath) the top-level scope is
+specified in the path and the scoping chain is ignored for that expression:
 
 ```xhtml
 <body>
@@ -396,8 +396,8 @@ is ignored for that expression:
         </header>
 
         <form>
-            <!-- This does NOT pay attention to the bind scope - '$' denotes a top-level reference in JSONPath -->
-            <span>There are: {{{$employeecount}}} employees.</span>
+            <!-- This does NOT pay attention to the bind scope - '^' denotes a top-level reference in JSONPath -->
+            <span>There are: {{{^employeecount}}} employees.</span>
 
             <!-- These pay attention to the bind scope -->
             <input type="text" value="{{{fname}}}"/>
@@ -451,27 +451,6 @@ In this example TIBET will locate the `employees` object and iterate across it.
 For each iteration the entire row and its descendent elements will be cloned to
 produce a new row for each item in the employee collection.
 
-Remember how we said earlier that TIBET binding expressions are really just
-TIBET Shell expressions? Well, you can think of the repeating portion of the
-above markup rewritten as:
-
-```xhtml
-        <tr bind:repeat="employees">
-            <!-- Note that we could have used '$INPUT' here instead of '$_' -->
-            <td><input type="text" value="{{{$_.fname}}}"/></td>
-            <td><input type="text" value="{{{$_.lname}}}"/></td>
-            <td><input type="text" value="{{{$_.phone}}}"/></td>
-            <td><input type="text" value="{{{$_.dob}}}"/></td>
-            <td><input type="text" value="{{{$_.salary}}}"/></td>
-        </tr>
-```
-
-As TIBET iterates in response to the `bind:repeat` attribute value it places the
-current item from the model into the TIBET shell variable `$_`. We reference
-this variable to access the individual slots we need for each `<td>` element.
-This can be omitted in simple `bind:repeat`s like this, but officially this is
-what is happening.
-
 You can use `bind:repeat` to perform simplified range iteration using TIBET's
 JSONPath range/slice syntax for JSON (a similar syntax is available in XPath for
 XML data). Let's say we only want the first ten employee records:
@@ -483,8 +462,8 @@ XML data). Let's say we only want the first ten employee records:
 </tr>
 ```
 
-When you have a fixed range for your iteration you can use this [n:m] syntax to
-avoid an extra bind.
+When you have a fixed range for your iteration you can use this `[n:m]` syntax
+to avoid an extra bind.
 
 TIBET's access path range/slice syntax also allows you to iterate in steps as
 needed. Here we're iterating across odd indices from 1 through 10
@@ -497,10 +476,6 @@ needed. Here we're iterating across odd indices from 1 through 10
 </tr>
 ```
 
-Again, because we are using the TIBET Shell for these expressions, note that
-when using `bind:repeat` the shell variable `$SCOPE` for your templated content
-will be taken from whatever `bind:scope` is in context.
-
 For more information on TIBET's access path capabilities, including range/slice
 syntax, see [TIBET Access Paths](TIBET-Access-Paths).
 
@@ -509,9 +484,8 @@ syntax, see [TIBET Access Paths](TIBET-Access-Paths).
 Binds can be nested. In the example below we have a table displaying address
 information nested within a larger table displaying employee records. (All
 discussions of whether lists or other HTML would be more semantic aside). In the
-nested table we reference `address` (or `$_.address` if you prefer) as a bind
-scope and subsequently access each field from that scope to display the nested
-table information.
+nested table we reference `address` as a bind scope and subsequently access
+each field from that scope to display the nested table information.
 
 ```xhtml
 <table>
@@ -561,9 +535,10 @@ table information.
 </table>
 ```
 
-Note that you're working with nested repeats TIBET will automatically update the
-`$_`, `$INDEX` and other shell variables within each nested scope to ensure
-that the appropriate variable resolution occurs for each iteration context.
+Note that you're working with nested repeats TIBET will automatically update
+certain variables for use by your template. These include `$ITEM`, `$INDEX` and
+other variables. These are updated within each nested scope to ensure that the
+appropriate variable resolution occurs for each iteration context.
 
 ## Conditional Binds
 
@@ -770,37 +745,37 @@ binding scopes rather than other objects to define its responder chain.
 
 The `$_` variable is unique in that the data it points to shifts slightly
 depending on whether we're iterating or not. In a non-iterating context (which
-is, most of the time) `$_` is an alias for `$INPUT`, a TIBET Shell variable
-which is always set to the current input data. However, any time the shell is
-iterating, `$INDEX` (`$#`) holds the current index of the iteration, `$_`
-redirects to `$ITEM` (the current value of `$INPUT[$INDEX]`) and `$INPUT`
-refers to the overall collection.
+is, most of the time) `$_` is an alias for `$INPUT`, a TIBET variable which is
+always set to the current input data. However, any time the system is iterating,
+`$INDEX` (`$#`) holds the current index of the iteration, `$_` redirects to
+`$ITEM` (the current value of `$INPUT[$INDEX]`) and `$INPUT` refers to the
+overall collection.
 
 TIBET also maintains variables for `$FOCUS` (`$@`), and `$SELECTION` (`$*`)
 which allow you to access the currently focused item(s), and the currently
 selected item(s) respectively.
 
-A special variable, `$SCOPE`, is maintained by the shell which contains the
-current binding scope for variable resolution.
+A special variable, `$SCOPE`, is maintained by TIBET which contains the current
+binding scope for variable resolution.
 
 So:
 
-```
+```bash
 Variable        Non-Iterating Context           Iterating Context
 
 $INPUT          The current input data          The current collection
 $_              Alias for $INPUT                Alias for $ITEM
 $INDEX          N/A                             The current numeric index
 $#              N/A                             Alias for $INDEX
-$ITEM           N/A                             The current item at numeric index
+$ITEM           N/A                             The current item at numeric
+                                                index
 $FOCUS          The currently focused item      The currently focused item
+                in the current UI canvas.       in the current UI canvas.
 $@              Alias for $FOCUS                Alias for $FOCUS
 $SELECTION      The currently selected item     The currently selected item
+                in the current UI canvas.       in the current UI canvas.
 $*              Alias for $SELECTION            Alias for $SELECTION
 ```
-
-The [TIBET Shell](The-TIBET-Shell) documentation contains more information on
-shell variables and syntax.
 
 ## Binds Impact The Responder Chain
 
@@ -1033,6 +1008,14 @@ want to manage based on the value of a bind expression. Using the `exist`
 attribute rather than the `value` attribute we control whether the `required`
 attribute exists, not its value.
 
+**Note**: If the attribute you're binding for existence is itself a namespaced
+attribute, you must use a dash (`-`) to separate your namespace, like this:
+
+```xhtml
+<!-- Here we are binding the existence of 'myns:myattr' to aProperty -->
+<input type="checkbox" exist:myns-myattribute="{{{aProperty}}}"/>
+```
+
 ## Accessing tag values and methods
 
 Sometimes you want to access data on the tag itself. We've seen how the binding
@@ -1040,45 +1023,77 @@ syntax allows various attributes to be bound to values in the data model. What
 about if we would like to access the tag itself and use it's data in our data
 expressions?
 
-To do this in TIBET's data binding system, we use `&` expressions. We can use
-these expression in either TIBET-enhanced JSONPath or XPath data expressions.
-You can think of the '&' character as a reference to the tag itself.
+Let's say you're interesting in having a copy of an `<input>` tag's `type`
+attribute placed in an attribute of your own, `myns:mytype`. To do this in
+TIBET's data binding system, we can certainly use a URI reference to the tag
+itself - if the element you're on has an `id` attribute, TIBET can use the
+power of '`tibet://` URLs' to find the element:
+
+```xhtml
+<input id="isUSCitizen" type="checkbox" myns:mytype="{{{tibet://uicanvas#isUSCitizen@type}}}"/>
+```
+
+This would produce an end result of:
+
+```xhtml
+<input id="isUSCitizen" type="checkbox" myns:mytype="checkbox"/>
+```
+
+Unfortunately, this syntax has a number of limitations:
+
+- It is verbose
+- It requires the target element to have an id (or to be findable via another
+  type of XPointer scheme)
+- It uses the `@type` attribute access syntax at the end of the expression, which
+  is actually a non-standard TIBET extension to XPointer.
+
+That's not to say that 'tibet://' URLs aren't incredibly powerful and useful in
+a variety of contexts. You can read more about them in [TIBET URIs](TIBET-URIs).
+
+For this common case, fortunately, TIBET provides a 'sugar'ed syntax that
+doesn't require the element to have an `id` or to use complex syntax. Instead of
+using triple curly braces (`{{{` and `}}}`), we use triple square brackets
+(`[[[` and `]]]`):
+
+```xhtml
+<input type="checkbox" myns:mytype="[[[@type]]]"/>
+```
+
+This is basically telling TIBET \'don't use the normal scoping chain to resolve
+`@type`... use the element as the scope to resolve the expression'.
+
+Note that you can use any kind of TIBET-enhanced JSONPath or XPath data
+expressions here, just like if you were using the regular data binding scope
+chain.
 
 #### Tag aspects
+
+We've already seen how to access the value of an 'attribute' on an element -
+just use a '`@` path'. But it's also possible to access regular aspects of an
+element - those that the TIBET type is managing for the particular element.
 
 Let's look at an example. You have the following markup and you're interested in
 having the element's current `height` placed into an attribute named
 `myns:currentHeight`. Since `get('height')` is a method inherited by all visible
-tag types in TIBET, you can use the `&` 'getter' syntax to obtain the value
-inside of a data expression:
+tag types in TIBET and XHTML `div` tags are represented by the `TP.html.div` type
+in TIBET, you can use the `[[[...]]]` syntax to obtain the value inside of a data
+expression:
 
 ```xhtml
-<div myns:currentHeight="{{{&height}}}"/>
+<div myns:currentHeight="[[[height]]]"/>
 ```
 
-To access data on element, simply use the same data path syntax you can use when
-using the `.get(...)` method. Let's say you're interesting in having a copy of
-an `<input>` tag's `type` attribute placed in an attribute of your own,
-`myns:mytype`. This is easily accomplished:
-
-```xhtml
-<input type="checkbox" myns:mytype="{{{&@type}}}"/>
-```
-
-Now, the `myns:mytype` attribute will have the same value as the `type`
-attribute.
-
-Note that you can use any data path expression with the `&` operator (usually,
-because we're dealing with markup, XPath is the data access path type used here,
-but you can also use CSS Paths). Here are some more examples:
+Note that you can use any data path expression with the `[[[...]]]` syntax
+(usually, because we're dealing with markup, XPath is the data access path
+type used here, but you can also use CSS Paths). Here are some more examples:
 
 ```js
 //  Access parent element's version of 'type' (XPath):
-{{{&../@type}}}
+[[[../@type]]]
 //  Access the body element's 'foo' attribute (XPath):
-{{{&/html/body@foo}}}
+[[[/html/body@foo]]]
 //  Access the body element's 'foo' attribute (CSSPath):
-{{{&body@foo}}}
+[[[body@foo]]]
 ```
 
 #### Tag helper methods
@@ -1088,37 +1103,37 @@ We can also access methods on the tag by using this syntax and adding a simple
 method of the tag itself:
 
 ```xhtml
-<span>{{{&show()}}}</span>
+<span>[[[show()]]]</span>
 ```
 
 We can also pass arguments to the helper method call. Here is an example where
 we're calling the `.pluralize()` instance method of the tag itself:
 
 ```xhtml
-<span>We have: {{{&pluralize(activeCount)}}} actives.</span>
+<span>We have: [[[pluralize(activeCount)]]] actives.</span>
 ```
 
 Note that the 'activeCount' parameter here is coming *from the currently bound
 data source*, **not** from the tag itself. If we want to use data from the tag
-as the parameter to the helper method call, we can do so by using the same `&`
-leading character on the parameter name, like this:
+as the parameter to the helper method call, we can do so by using the same
+`[[[...]]]` syntax for the parameter name, like this:
 
 ```xhtml
-<span>The content of a child element with our same tag name is: {{{&getChildTextContent(&tagName)}}}<span>Hi there!</span></span>
+<span>The content of a child element with our same tag name is: [[[getChildTextContent([[[tagName]]])]]]<span>Hi there!</span></span>
 ```
 
 #### String table lookup
 
-It is also possible to look up Strings from a string table using the `&`
-operator. String tables are used in applications to factor out commonly used
-Strings. They are such a common occurrence in applications that TIBET provides a
-special syntax just for them.
+It is possible to look up Strings from a string table within our markup. String
+tables are used in applications to factor out commonly used Strings. They are
+such a common occurrence in applications that TIBET provides a special syntax
+just for them.
 
 Assume that you had a string table defined as such (this is a simplified version
 of a string table taken from TIBET's version of the TodoMVC application):
 
 ```xml
-<t:strings id="todo-strings"><![CDATA[{
+<tibet:strings id="todo-strings"><![CDATA[{
   "author": "Team TIBET",
   "instructions": "Double-click to edit a todo",
   "url": "http://www.technicalpursuit.com",
@@ -1129,15 +1144,15 @@ of a string table taken from TIBET's version of the TodoMVC application):
   "title": "todos",
   "placeholder": "What needs to be done?",
   "label": "Mark all as complete"
-}]]></t:strings>
+}]]></tibet:strings>
 ```
 
 Assume that this string table had been defined 'further up' in the element
 hierarchy from the element we want to use it with. To access a value in it, we
-use the `&%%` special syntax, like this:
+use the `[[[%%...]]]` special syntax, like this:
 
 ```xhtml
-<input type="text" placeholder="{{{&%%placeholder}}}"/>
+<input type="text" placeholder="[[[%%placeholder]]]"/>
 ```
 
 ## Formatters
@@ -1177,24 +1192,17 @@ Input formatters transform user input into UI content. As a user enters data it
 is processed by any input formatter present and the result is placed in the UI.
 This process is entirely independent of whether the control is bound to a model.
 
-If you visualize user-to-control data flow in UNIX pipe form you'd have:
-
-```bash
-User | InputFormatter > Control
-```
-
-Translating into the TIBET shell and using the shell's contextual variables
-gives us this form:
-
-```bash
-$INPUT .| InputFormatter .> $FOCUS
-```
+Input formatters use the same formatting capabilities that are available to the
+templating system. Additionally, the `ui:format` attribute allows a further
+sugar in that if there is no specific aspect that is being formatted (i.e. it is
+the default `value` aspect), the formatting expression bracing syntax can be
+dropped entirely. Let's see some examples of this.
 
 In concrete terms an example might be an input formatter which formats according
 to a simple character substitution:
 
 ```xhtml
-<!-- The ui:format attribute here is a shortened form of: ui:format="{{%%@{@@@-@@@-@@@@}}}". -->
+<!-- The ui:format attribute here is a shortened form of: ui:format="{{ .% @{@@@-@@@-@@@@} }}". -->
 <!-- This also assumes an element with a 'bind:scope' or some other scoping attribute that can resolve 'phone'. -->
 <input type="phone" id="phone-field" ui:format="@{@@@-@@@-@@@@}" value="{{{phone}}}"/>
 ```
@@ -1202,16 +1210,16 @@ to a simple character substitution:
 or a simple number format:
 
 ```xhtml
-<!-- The ui:format attribute here is a shortened form of: ui:format="{{%%#{00.00}}}" -->
+<!-- The ui:format attribute here is a shortened form of: ui:format="{{ .% #{00.00} }}" -->
 <!-- This also assumes an element with a 'bind:scope' or some other scoping attribute that can resolve 'total'. -->
 <input type="text" id="total-field" ui:format="#{00.00}" value="{{{total}}}"/>
 ```
 
-You can mix plain text into a format as well (here it's the leading '$' literal
+You can mix plain text into a format as well (here it's the leading `$` literal
 character):
 
 ```xhtml
-<!-- The ui:format attribute here is a shortened form of: ui:format="${{%%#{#,###.00}}}" -->
+<!-- The ui:format attribute here is a shortened form of: ui:format="${{ .% #{#,###.00} }}" -->
 <!-- This also assumes an element with a 'bind:scope' or some other scoping attribute that can resolve 'salary'. -->
 <input type="text" id="salary-field" ui:format="$#{#,###.00}" value="{{{salary}}}"/>
 ```
@@ -1222,35 +1230,35 @@ iterate - will have unpredictable results in this context). Here is an example
 that makes any content have its first character be uppercase:
 
 ```xhtml
+<!-- The ui:format attribute here is a shortened form of: ui:format="{{ .% startUpper}}" -->
 <!-- This also assumes an element with a 'bind:scope' or some other scoping attribute that can resolve 'fName'. -->
-<input type="text" id="fname-field" ui:format="{{%%startUpper}}" value="{{{fName}}}"/>
+<input type="text" id="fname-field" ui:format="startUpper" value="{{{fName}}}"/>
 ```
 
 For more information about TIBET format expressions and TIBET Templating, see
 [TIBET Templating](TIBET-Templating).
 
 You can also invoke certain TSH expressions in the `ui:format` attribute. This
-one trims whitespace and then makes its first character be uppercase:
+one uses the `fmt:trim` type to trim whitespace and then makes its first
+character be uppercase via the `fmt:asStartUpper` type:
 
 ```xhtml
-<!-- Note that we could have used '$_' here instead of '$INPUT' -->
-<input type="text" ui:format="$INPUT .| trim .| asStartUpper"/>
+<input type="text" ui:format="fmt:trim .| fmt:asStartUpper"/>
 ```
 
 Note that since input formatting is independent of whether a bind exists, input
 formatters don't use binding syntax, instead they make use of TIBET's built-in
 `ui:` namespace which is used for general purpose UI customizations.
 
-When a control does have a binding any input formatter logic is processed prior
-to any binding logic. From the point of view of the binding it appears as if the
-user actually entered what the input formatter outputs.
+**Important**: When a control does have a binding any input formatter logic is
+processed prior to any binding logic. From the point of view of the binding it
+appears as if the user actually entered what the input formatter outputs.
 
 Note that input formatting does not take effect on the contents of the control
 until the control loses focus, _unless_ `ui:incremental` _is set to "control"_.
 
 ```xhtml
-<!-- Note that we could have used '$_' here instead of '$INPUT' -->
-<input type="text" ui:format="$INPUT .| trim .| asStartUpper" ui:incremental="control"/>
+<input type="text" ui:format="fmt:trim .| fmt:asStartUpper" ui:incremental="control"/>
 ```
 
 A related point is that changes to the value of a control do not trigger
@@ -1258,8 +1266,7 @@ A related point is that changes to the value of a control do not trigger
 focus _unless_ `ui:incremental` _is set to "model"_.
 
 ```xhtml
-<!-- Note that we could have used '$_' here instead of '$INPUT' -->
-<input type="text" ui:format="$INPUT .| trim .| asStartUpper" ui:incremental="model"/>
+<input type="text" ui:format="fmt:trim .| fmt:asStartUpper" ui:incremental="model"/>
 ```
 
 With `ui:incremental` set to `model` as soon as the input formatter completes
@@ -1277,19 +1284,14 @@ to the model with each keystroke. To have both behaviors take effect, set
 ### Error Formatters
 
 When something goes wrong in a formatter its nice to have a controllable way to
-manage those errors. Error formatters are essentially "stderr" for any formatter
-pipes you've configured for a control.
-
-```bash
-$INPUT .| ErrorFormatter
-```
+manage those errors.
 
 Note that error formatters, like input formatters, don't rely on `$BIND*`
 variables since they are independent of binds. Essentially an error formatter is
 an optional TSH expression defining what to do in case of UI-related errors.
 
 ```xhtml
-<!-- An ID reference like this in TSH causes the element with that ID in the current UI canvas to be referenced. -->
+<!-- An ID reference like this in TSH causes the element with that ID in the current UI canvas to be referenced. It is a shortened version of tibet://uicanvas#message-bar. -->
 <input type="text" ui:error="#message-bar"/>
 ```
 
@@ -1304,44 +1306,27 @@ Display formatters transform data flowing from the model to the control. A
 display formatter allows you to perform lightweight adaptation of model data to
 the needs of a UI control without using a view model, adapter, or custom tag.
 
-If you visualize model-to-control data flow in UNIX pipe form you'd have:
+While input formatters share the same `ui:` namespace with other UI-based
+functionality, display formatters get their own namespace: `display:`. To use a
+display formatter place an attribute on the element using the `display:`
+namespace and the name of the attribute as the attribute's 'local name':
 
-```bash
-Model | DisplayFormatter > Control
+```xhtml
+<!-- The ui:format attribute here is a shortened form of: ui:format="{{ .% @{@@@-@@-@@@@} }}". -->
+<input type="text" id="ssn-field" display:value="@{@@@-@@-@@@@}" value="{{{SSN}}}"/>
 ```
 
-Translating into the TIBET shell and using the shell's contextual variables
-gives us this form:
-
-```bash
-$BINDIN .| DisplayFormatter .> $BINDOUT
-```
-
-NOTE that unlike an input formatter the variables here are binding variables,
-`$BINDIN` and `$BINDOUT` in particular. These variables are bind-specific
-variants of `$STDIN` and `$STDOUT` which provide stdio support for binds in
-TIBET.
-
-In concrete terms our pipe might translate into a formatter which takes salary
-data in numerical form and adds currency and thousands/decimal separators:
+Let's take another look at a formatter which takes salary data in numerical form 
+and adds currency and thousands/decimal separators:
 
 ```xhtml
 <!-- This also assumes an element with a 'bind:scope' or some other scoping attribute that can resolve 'salary'. -->
-<input type="text" id="salary-field" bind:in="value: salary .| SalaryDisplay"/>
+<input type="text" id="salary-field" value="{{{salary}}" display:value="SalaryDisplay"/>
 ```
 
-Display formatters are independent of `$FOCUS` since the change events which
-trigger a display formatter originate with the model and can occur at any time,
-regardless of the current `$FOCUS`.
-
-Display formatters are by far the most common type so TIBET sugars for those a
-little more, allowing you to leave off the `bind:in=` prefix provided there is
-no storage formatter present.
- 
-```xhtml
-<!-- This also assumes an element with a 'bind:scope' or some other scoping attribute that can resolve 'salary'. -->
-<input type="text" id="salary-field" value="{{{salary .| SalaryDisplay}}}"/>
-```
+Note that display formatters are independent of `$FOCUS` since the change events 
+which trigger a display formatter originate with the model and can occur at any
+time, regardless of the current `$FOCUS`.
 
 ### Storage Formatters
 
@@ -1349,61 +1334,25 @@ Storage formatters transform control values into something a model can accept.
 In this context by 'control values' we mean the value or values stored in a UI
 control _after_ any input formatter processing has occurred.
 
-As before, you can visualize the data flow in UNIX pipe form as:
+Just like display formatters, storage formattings get their own namespace:
+`storage:`.
 
-```bash
-Control | StorageFormatter > Model
-```
-
-Translating into the TIBET shell and using the shell's contextual variables
-results in the same shell expression as a display formatter, however in the case
-of a storage formatter chain `$BINDIN` is the control and `$BINDOUT` is the
-model:
-
-```
-$BINDIN .| StorageFormatter .> $BINDOUT
-```
-
-Construction of the pipe is driven by the origin of the `Change` signal which
-triggers the bind to update. The origin of the bind is set to `$BINDIN`, the
-target of the bind is set to `$BINDOUT`.
-    
 ```xhtml
 <!-- This also assumes an element with a 'bind:scope' or some other scoping attribute that can resolve 'salary'. -->
-<input type="text" id="salary-field" bind:in="value: salary .| SalaryDisplay"
-bind:out="value: Salary .| salary"/>
+<input type="text" id="salary-field" value="{{{salary}}}" display:value="SalaryDisplay" storage:value="SalaryStorage"/>
+
 ```
 
 In the example above we've added an storage formatter to our salary field which
-runs the value in the control through the `Salary` type, presumably removing any
-formatting such as currency or thousands-separators before targeting the model.
+runs the value in the control through the `SalaryStorage` type, presumably
+removing any formatting such as currency or thousands-separators before targeting
+the model.
 
-In cases where you have a bidirectional model binding you can leave off the
-`bind:` prefixing and TIBET will default to a `bind:io` setting:
+### No display or storage formatter
 
-```xhtml
-<!-- This also assumes an element with a 'bind:scope' or some other scoping attribute that can resolve 'salary'. -->
-<input type="text" id="salary-field" value="{{{salary}}}"/>
-```
-
-In cases like this the model itself is presumably performing any display or
-storage formatting work rather than relying on formatters for adaptation.
-
-### Formatter Syntax
-
-Formatters can be simple or complex, but in all cases they are specified as one
-or more types in a pipeline configuration. For example, taking a look at our
-earlier input formatter example:
-
-```xhtml
-<!-- Note that we could have used '$INPUT' here instead of '$_' -->
-<input type="text" ui:format="$_ .| trim .| asStartUpper"/>
-```
-
-In this case `$_` is the input data (as it is in all TIBET shell processes) and
-the individual `trim` and `asStartUpper` steps are applied to that data. The
-same approach can be used for any of the various formatter types.
-
+In cases where you don't specify a display or storage formatter the model itself 
+is presumably performing any display or storage formatting work rather than
+relying on formatters for adaptation.
 
 ## Validators
 
@@ -1599,57 +1548,7 @@ individual constraints in the markup itself. This topic is quite a large one,
 with many possible use cases, and has therefore been broken out into its own
 document, [TIBET Forms](TIBET-Forms).
 
-## Binding Expressions Revisited
-
-As stated earlier, binding expressions are TIBET Shell expressions. When you
-specify `urn::currentEmployee#jpath(lname)` that expression is evaluated
-by the shell and the result is returned. That means you can expand your
-binding expressions to include pipes and other TSH-isms. The one exception is
-raw JavaScript is not allowed for security reasons (i.e. you can't use the
-`<tsh:cmd>` tag.)
-
-When using more complex TSH syntax in your binding expressions you typically
-have to specify separate expressions for the `bind:in` and `bind:out`
-attributes. A simple `bind:io` rarely works as you'd expect since pipes and
-redirects aren't symmetrical operations. Still, being able to use TSH pipes to
-refine your binding operations gives you a lot of power.
-
-For `bind:*` namespaced attributes or external `<bind:info>` elements there's no
-extra syntactic overhead since you can easily use separate attributes to define
-each of the pipe segments independently:
-
-```xhtml
-<!-- Note that we could have used '$INPUT' here instead of '$_' -->
-<input type="text" bind:in="value: salary .| SalaryDisplay" bind:out="value: $_ .| SalaryStorage"/>
-```
-
-In this example we've defined our input binding as a pipe where we take the
-`salary` aspect of the current `$SCOPE` and pipe it through a `SalaryDisplay`
-type. Presumably this will produce a localized string displaying the salary
-value. It then sends that value on to the text field control for display.
-
-Our output binding takes the current value (always found in `$_`) and pipes it
-through a `SalaryStorage` type. In this case we can assume the `SalaryStorage`
-type removes any currency symbols, thousands separators, etc. and checks whether
-the remaining input is a valid value for a salary (non-negative Number etc). It
-then sends that value on through the binding for data validation and storage.
-
-Replacing the element-based bind attributes with an external bind:info element
-is straightforward:
-
-```xhtml
-<input type="text" bind:id="salary-bind"/>
-
-<!-- Note that we could have used '$INPUT' here instead of '$_' -->
-<bind:info id="salary-bind" in="value: salary .| SalaryDisplay" out="value: $_ .| SalaryStorage"/>
-```
-
-In this example we've leveraged a `bind:info` element to externalize the binding
-metadata. We then reference that binding specification from our input field via
-the `bind:id` attribute. This approach lets you share common binding data across
-fields.
-
-### Binding Attributes
+## Binding Attributes
 
 Binding elements have a number of attributes which can be used to describe
 different types of binds. We've already seen some of these in use as standalone
@@ -1675,7 +1574,6 @@ bind:value      Expression resolving to `$BIND`, the bind's value target.
 
 For a full breakdown of the bind:info element and bind attributes see
 documentation on TIBET's bind namespace.
-
 
 # TIBET TodoMVC
 
