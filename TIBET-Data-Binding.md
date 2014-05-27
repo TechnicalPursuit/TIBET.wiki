@@ -1013,7 +1013,7 @@ attribute, you must use a dash (`-`) to separate your namespace, like this:
 
 ```xhtml
 <!-- Here we are binding the existence of 'myns:myattr' to aProperty -->
-<input type="checkbox" exist:myns-myattribute="{{{aProperty}}}"/>
+<input type="checkbox" exist:myns-myattr="{{{aProperty}}}"/>
 ```
 
 ## Accessing tag values and methods
