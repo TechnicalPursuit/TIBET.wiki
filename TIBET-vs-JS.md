@@ -106,7 +106,7 @@ TP.example.NewType.Type.defineMethod('init', function(a, b) {
 });
 ```
 
-### Use defineAttr(), not 'this.x = something' in a constructor.
+### Use defineAttribute(), not 'this.x = something' in a constructor.
 
 To add attributes to instances most native JavaScript approaches rely on
 function syntax:
@@ -125,28 +125,29 @@ message the type you're constructing.
 To add a type attribute which this type and all subtypes can leverage use:
 
 ```js
-NewSubtype.Type.defineAttr('x');
+NewSubtype.Type.defineAttribute('x');
 ```
 
 To add an instance attribute which all instances will receive use:
 
 ```js
-NewType.Inst.defineAttr('z');
+NewType.Inst.defineAttribute('z');
 ```
 
 If you want to provide default values make them the second parameter:
 
 ```js
-NewType.Inst.defineAttr('z', false);
+NewType.Inst.defineAttribute('z', false);
 ```
 
 Note that TIBET will automatically set any variable you've defined to be `null`
 rather than `undefined`. This allows the system to quickly tell the difference
 between defined attribute names and slot names which are not valid attributes.
 
-You can also add visibility and other constraints. See the `defineAttr` call
-API documentation for more information. While some constraints are enforced more
-by convention than by strict syntax, TIBET's tooling helps enforce them.
+You can also add visibility and other constraints. See the `defineAttribute`
+call API documentation for more information. While some constraints are
+enforced more by convention than by strict syntax, TIBET's tooling helps enforce
+them.
 
 ### Use add\*Method(), not this.y = function() {...}.
 

@@ -424,28 +424,28 @@ necessarily imply a particular value.
 
 The best way to describe this behavior is to see examples of defining attributes
 for both types and instances of a type. Note that all of these examples show how
-the `.defineAttr()` method can actually take a defaultValue. If the receiver of
-the `.defineAttr()` call is the special `.Type` property, that value will be
-shared by the type as well as all of its subtypes. Similarly, if the receiver of
-the `.defineAttr()` call is the special `.Inst` property, that value will be
-shared by all instances of the type.
+the `.defineAttribute()` method can actually take a defaultValue. If the
+receiver of the `.defineAttribute()` call is the special `.Type` property, that
+value will be shared by the type as well as all of its subtypes. Similarly, if
+the receiver of the `.defineAttribute()` call is the special `.Inst` property,
+that value will be shared by all instances of the type.
 
-Note that you can supply a default value to the `.defineAttr()` call. Depending
-on the object messaged (see below) this is the default value that the attribute
-will have for all objects 'shared down the hiearchy'.
+Note that you can supply a default value to the `.defineAttribute()` call.
+Depending on the object messaged (see below) this is the default value that the
+attribute will have for all objects 'shared down the hiearchy'.
 
 ##### Define A Type Attribute (inherited by subtypes):
 
 This is the general form of defining a type attribute on a TIBET type:
 
 ```js
-<TypeRef>.defineAttr('<attributeName>', defaultValue);
+<TypeRef>.defineAttribute('<attributeName>', defaultValue);
 ```
 
 Let's create a type attribute on `APP.MyType`:
 
 ```js
-APP.MyType.Type.defineAttr('typeStuff');
+APP.MyType.Type.defineAttribute('typeStuff');
 ```
 
 Just like a type method created in this way, by messaging the special `.Type`
@@ -485,11 +485,11 @@ APP.MySubType.get('typeStuff'); // This returns 'This is some stuff'
 ```
 
 An alternate way to provide a 'shared down the hierarchy' value for type
-attributes is to supply the value as the default value to the `.defineAttr()`
-call:
+attributes is to supply the value as the default value to the
+`.defineAttribute()` call:
 
 ```js
-APP.MyType.Type.defineAttr('typeStuff', 'This is some stuff');
+APP.MyType.Type.defineAttribute('typeStuff', 'This is some stuff');
 ```
 
 This value can, of course, be changed from it's default during the course of the
@@ -541,7 +541,7 @@ APP.MySubSubType.get('typeStuff'); // This returns 'This is actually nothing'
 This is the general form of defining an instance attribute on a TIBET type:
 
 ```js
-<TypeRef>.Inst.defineAttr('<attributeName>', defaultValue);
+<TypeRef>.Inst.defineAttribute('<attributeName>', defaultValue);
 ```
 
 Since instance attributes are, by their very nature, not shared with other
@@ -551,7 +551,7 @@ attributes.
 Let's create an instance attribute on `APP.MyType`:
 
 ```js
-APP.MyType.Inst.defineAttr('instanceStuff');
+APP.MyType.Inst.defineAttribute('instanceStuff');
 ```
 
 Just like a instance method created in this way, by messaging the special
@@ -573,7 +573,7 @@ or by messaging the special `.Inst` object with a `.set()` call:
 
 ```js
 //  This sets a shared value for all instances of APP.MyType
-APP.MyType.Inst.defineAttr('instanceStuff', 'This is some shared instance stuff');
+APP.MyType.Inst.defineAttribute('instanceStuff', 'This is some shared instance stuff');
 //  So does this
 APP.MyType.Inst.set('instanceStuff', 'This is some shared instance stuff');
 ```
@@ -591,7 +591,7 @@ This is the general form of defining a local attribute on any TIBET object (or
 JavaScript objects are meta programmed in TIBET).
 
 ```js
-<aRef>.defineAttr('<attributeName>', defaultValue);
+<aRef>.defineAttribute('<attributeName>', defaultValue);
 ```
 
 Local attributes affect **only the instance they're defined on** and they can be
@@ -601,7 +601,7 @@ used with (almost) any object in a running TIBET system:
 //  'localStuff' doesn't exist as an instance attribute on APP.MyType
 var newInst = APP.MyType.construct();
 //  So we define it right on the instance
-newInst.defineAttr('localStuff');
+newInst.defineAttribute('localStuff');
 newInst.set('localStuff', 'This is some local stuff');
 ```
 
