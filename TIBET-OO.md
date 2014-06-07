@@ -434,24 +434,42 @@ Note that you can supply a default value to the `.defineAttribute()` call.
 Depending on the object messaged (see below) this is the default value that the
 attribute will have for all objects 'shared down the hiearchy'.
 
-##### Define A Type Attribute (inherited by subtypes):
+##### Define A Type Attribute
 
 This is the general form of defining a type attribute on a TIBET type:
 
 ```js
-<TypeRef>.defineAttribute('<attributeName>', defaultValue);
+<TypeRef>.Type.defineAttribute('<attributeName>', defaultValue);
 ```
 
-Let's create a type attribute on `APP.MyType`:
+Let's create a type attribute on `APP.MyType`. Just like a type method created
+in this way, by messaging the special `.Type` property of the type, we're able
+to create an Attribute **definition** that is inherited by subtypes of
+`APP.MyType`.
 
 ```js
 APP.MyType.Type.defineAttribute('typeStuff');
 ```
 
-Just like a type method created in this way, by messaging the special `.Type`
-property of the type, we're able to create an Attribute **definition** that is
-inherited by subtypes of `APP.MyType`. Note, though, that the **value** very
-well might **not** be shared by subtypes of the type:
+##### Setting A Type Attribute - sharing the value
+
+Setting the value by messaging the `.Type` property causes the value of that
+attribute to be shared by all of the subtypes of the type:
+
+```js
+APP.MyType.Type.set('sharedStuff', 'This is some shared stuff');
+
+//  This works
+APP.MyType.get('sharedStuff'); // This returns 'This is some shared stuff'
+//  And so does this
+APP.MySubType.get('sharedStuff'); // This returns 'This is some shared stuff'
+```
+
+##### Setting a Type Attribute - not sharing the value
+
+It is possible to set a value on a type to **not** be shared to all of its
+subtypes. To do this, just message the type directly, **not** the special
+`.Type` property.
 
 ```js
 APP.MyType.set('typeStuff', 'This is some stuff');
@@ -470,19 +488,7 @@ has to do with the object that we messaged to `.set()` the value. In the above
 case, we're treating the type object as a regular JavaScript object. Therefore
 we are setting 'local' state on that object.
 
-So is it possible to set 'shared down the hierarchy' data on a type? The answer
-is emphatically yes! To so do, you message the special `.Type` object with your
-`.set()` operation:
-
-```js
-//  Messaging the special '.Type' object here
-APP.MyType.Type.set('typeStuff', 'This is some stuff');
-
-//  This works
-APP.MyType.get('typeStuff'); // This returns 'This is some stuff'
-//  And so does this!
-APP.MySubType.get('typeStuff'); // This returns 'This is some stuff'
-```
+##### Setting A Type Attribute - sharing the value (alternate way)
 
 An alternate way to provide a 'shared down the hierarchy' value for type
 attributes is to supply the value as the default value to the
