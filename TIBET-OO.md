@@ -480,9 +480,6 @@ APP.MyType.get('typeStuff'); // This returns 'This is some stuff'
 APP.MySubType.get('typeStuff'); // This returns undefined
 ```
 
-This means that each 'level' of the type hierarchy will have a different value
-for an Attribute of the same definition.
-
 Why is this so? It really has nothing to do with the attribute definition - it
 has to do with the object that we messaged to `.set()` the value. In the above
 case, we're treating the type object as a regular JavaScript object. Therefore
@@ -524,7 +521,7 @@ Note that, for the 'shared down the hierarchy' value, the standard JavaScript
 'copy on write' semantics are in effect here. If we overwrite this shared value
 at the `APP.MySubType` level using a `.set()` message to the special `.Type`
 object, it will change it for `APP.MySubType` and any subtypes of it, but it
-will not change the value for `APP.MyType`:
+will not change the value for it's supertype, `APP.MyType`:
 
 ```js
 //  Set the value at the APP.MySubType level to a different value
