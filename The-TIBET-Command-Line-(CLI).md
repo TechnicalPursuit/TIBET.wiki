@@ -21,14 +21,14 @@ The `tibet` command is installed automatically when you install TIBET. If you
 haven't installed TIBET yet first make sure you've installed Node.js 0.10 or
 higher. With Node.js installed can use `npm install -g` to install TIBET:
 
-```
+```bash
 npm install -g tibet
 ```
 
 Once the installation completes you can verify everything by typing `tibet
 help`:
 
-```
+```bash
 $ tibet help
 
 Usage: tibet <command> <options>
@@ -69,7 +69,7 @@ lifecycle events all applications require including:
 To create a new application you use `tibet clone`. Let's take a look at the help
 for that command:
 
-```
+```bash
 $ tibet help clone
 
 Usage: tibet clone <appname> [--dna <template>]
@@ -77,13 +77,12 @@ Usage: tibet clone <appname> [--dna <template>]
 Clones a TIBET application template from a TIBET 'dna' directory.
 <appname> is required and must be a valid directory name to create.
 The optional --dna parameter lets you clone any valid template in
-TIBET's `dna` directory or a directory of your choosing. This latter
+TIBET's 'dna' directory or a directory of your choosing. This latter
 option lets you create your own reusable custom application templates.
 
 --dna <template>       Provides for cloning any directory or template.
 
-```
-
+```bash
 The `tibet clone` command builds a new application named {appname} by cloning a
 template directory and running its files through a templating engine to replace
 any content templates. The default template is a directory named `default` in
@@ -91,24 +90,25 @@ TIBET's `dna` directory but you can use any template you like.
 
 Currently supported templates include:
 
-* default - A simple `connect` server configuration for basic development.
-* couchdb - Creates a "direct-to-database" TIBET+CouchDB web application.
-* noserver - Uses a "NoServer" configuration for standalone applications.
+* `default` - A simple `connect` server configuration for basic development.
+* `ghpages` - Creates a TIBET web application that can be hosted on GitHub Pages.
+* `couchdb` - Creates a "direct-to-database" TIBET+CouchDB web application.
+* `noserver` - Uses a "NoServer" configuration for standalone applications.
 
 ##### Default
 
 The default template uses a simple Node.js `connect` server instance. You can
 use this as a starting point by typing:
 
-```
+```bash
+# Clone the template to create a new project
 tibet clone <appname>
+
+# cd into the project and initialize it for TIBET
 cd <appname>
 tibet init
-```
 
-Run your new application using:
-
-```
+# start the simple server and open your new app in your default browser
 tibet start
 open http://127.0.0.1:1407/index.html
 ```
@@ -118,43 +118,47 @@ open http://127.0.0.1:1407/index.html
 TIBET can leverage CouchDB as a server and run your application as a
 CouchApp. To use CouchDB:
 
-- Make sure your CouchDB server is running,
-- Note the URL of your CouchDB server,
-- Install a new app into CouchDB via:
+- Make sure your CouchDB server is running
+- Note the URL of your CouchDB server
 
-```
-tibet clone <appname> --dna couch
+```bash
+# Clone the template to create a new project, specifying the 'couchapp' dna
+tibet clone <appname> --dna couchapp
+
+# cd into the project and initialize it for TIBET
 cd <appname>
-tibet init-couch <couchurl>
-```
+tibet init
 
-Run your new application using:
+# 'freeze' a copy of TIBET into your project, ready for pushing into CouchDB
+tibet freeze
 
-```
-open <couch-url>/<path>
+# create a Couch database
+tibet createdb
+
+# push TIBET and your app over into it
+tibet pushdb
+
+# open your new app in your default browser
+open http://0.0.0.0:5984/<appname>/_design/app/index.html
 ```
 
 ##### NoServer
 
-TIBET's micro-kernel (tibet.js) supports launching applications directly
-from the file system without a server of any kind. To create a TIBET
-application of this form use:
+TIBET supports launching applications directly from the file system without a
+server of any kind. To create a TIBET application of this form use:
 
-```
+```bash
+# Clone the template to create a new project, specifying the 'noserver' dna
 tibet clone <appname> --dna noserver
+
+# cd into the project and initialize it for TIBET
 cd <appname>
 tibet init
-```
 
-Run your no-server application using:
-
-```
+# Open your new no-server application in your default browser
 open index.html
-```
 
-OR, in a browser:
-
-```
+# OR, in a browser:
 file://<path-to-appname-dir>/index.html
 ```
 
@@ -169,15 +173,56 @@ browser storage where it can then run offline.
 
 Firefox requires the following to allow file-system launching:
 
-- enter 'about:config' in the URL bar
-- set the 'security.fileuri.strict\_origin\_policy' to 'false'.
+- enter `about:config` in the URL bar
+- set the `security.fileuri.strict_origin_policy` preference to `false`.
 
 Chrome requires the following to allow file-system launching:
 
-- Execute Chrome from the command line with the following flag:
-    ```
-    --allow-file-access-from-files
-    ```
+- Execute Chrome from the command line with the `--allow-file-access-from-files`
+  flag.
+
+At the time of this writing, Safari and Internet Explorer do not require any
+special configuration to execute TIBET from the file system.
+
+##### GitHub Pages
+
+TIBET supports launching applications from GitHub Pages - an environment that
+supports only plain web pages and has no application server capability. To use
+GitHub Pages as a TIBET deployment environment, first follow the instructions
+here:
+
+<a href="https://pages.github.com" target="_blank">GitHub Pages</a>
+
+Then, after you've cloned the repository and pushed the initial index page,
+follow these steps:
+
+```bash
+# Remove the initial index.html to make way for the TIBET index.html
+rm index.html
+
+# Clone the template to create a new project, specifying the 'ghpages' dna
+tibet clone . --name <appname> --dna ghpages
+
+# Initialize the project for TIBET
+tibet init
+
+# 'freeze' a copy of TIBET into your project, ready for pushing into GitHub
+# pages
+tibet freeze
+
+# Verify that your app works locally off of the file system before pushing it to
+# GitHub Pages
+tibet start
+
+# Commit and push TIBET and your app into GitHub pages
+git commit -am "Initial TIBET baseline"
+git push origin master
+```
+
+Note that, as stated on the GitHub Pages web site, you may have to wait a few
+minutes after the first time you push to a new GitHub Pages site for your site
+to be accessible. This is due to how GitHub Pages works and is not
+TIBET related.
 
 ##### Apache et. al.
 
@@ -188,13 +233,13 @@ boot using the URL it was loaded from to find application resources.
 
 Link TIBET into your server's directory tree using:
 
-```
+```bash
 npm link tibet
 ```
 
 ### `tibet make`
 
-```
+```js
 /**
  * TIBET platform makefile. Key targets here focus on packaging the various
  * portions of the platform for inclusion in TIBET applications.
