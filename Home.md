@@ -180,8 +180,8 @@ authoring <a href="http://todomvc.com/" target="_blank">TodoMVC</a> in TIBET.
 
 - <a
   href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-For-Knockout"
-  target="_blank">TIBET For Knockout Developers</a> - A look at how common
-  Knockout patterns map to similar TIBET concepts.
+  target="_blank">TIBET For Knockout Developers</a> - Mapping Knockout patterns
+to similar TIBET concepts.
 <a name="whitepapers" href="#"></a>
 
 ### White Papers
@@ -191,10 +191,10 @@ authoring <a href="http://todomvc.com/" target="_blank">TodoMVC</a> in TIBET.
 priorities driving TIBET's design.
 - <a
   href="http://technicalpursuit.com/docs/TheKeysToTIBET.pdf"
-target="_blank">The Keys To TIBET</a> - Architecture and authoring model
-are the real keys to TIBET's efficiency.
+target="_blank">The Keys To TIBET</a> - Architecture and authoring
+are the real keys to efficiency.
 - <a
   href="http://technicalpursuit.com/docs/TheOriginsOfTIBET.pdf"
-target="_blank">The Origins Of TIBET</a> - Making web users and
-developers more efficient led us to build TIBET.
+target="_blank">The Origins Of TIBET</a> - Making users and
+developers more efficient led to TIBET.
 
