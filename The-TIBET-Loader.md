@@ -339,22 +339,16 @@ module foo {
 (function() {
 
   var T = {};
-
   T.module = function(localName, manifestName) {
-
     // Note that 'this' points to 'T' object here.
-
   };
 
   T.module('sys', moduleRef);
-
-
 
   loadAllTheThings: function() {
     
   });
 ...
-
   loadAllTheThings(list);
 
   // Export T.

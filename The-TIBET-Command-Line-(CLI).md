@@ -1,21 +1,56 @@
 With any application development process there are inevitable
 administrative tasks to perform. You need to create your application,
-you need to reconfigure its components, you need to test it.
+you need to reconfigure its components, you need to test it, you need to deploy
+it into production.
 
 The `tibet` command provides you with an interface to perform some or
-all of these actions by invoking an extensible set of commands
-including:
+all of these actions by invoking an extensible set of commands which
+includes:
 
-- Commands to create, extend, test, and deploy your application, and
-- Commands to manage an optional TIBET Server instance.
-- Commands to support interactive server-side scripting.
+- Commands to create, test, and deploy your application,
+- Commands to manage an optional TIBET Server instance,
+- Commands you create yourself to perform custom tasks.
 
-It's important to note that the `tibet` command is not a part of the
-runtime system of your application.
+Note that the `tibet` command is not a part of the runtime system of your
+application. You can run any server you wish or run entirely without a server.
+The `tibet` command simply helps you manage your development process.
 
-You can run any server in any language you wish, or run without a
-server. The `tibet` command simply gives you the tools necessary to
-manage the TIBET-specific portions of your application.
+### Getting Started
+
+The `tibet` command is installed automatically when you install TIBET. If you
+haven't installed TIBET yet first make sure you've installed Node.js 0.10 or
+higher. With Node.js installed can use `npm install -g` to install TIBET:
+
+```
+npm install -g tibet
+```
+
+Once the installation completes you can verify everything by typing `tibet
+help`:
+
+```
+$ tibet help
+
+Usage: tibet <command> <options>
+
+TIBET <command> choices include:
+
+	clone config echo help init lint make package
+	rollup start version
+
+Common <options> include:
+
+	--help         display command help text
+	--usage        display command usage summary
+	--color        colorize the log output [true]
+	--verbose      work with verbose output [false]
+	--debug        turn on debugging output [false]
+	--stack        display stack with error [false]
+
+Configure default parameters via tibet.json
+
+tibet@5.0.0 /Users/ss/.nvm/v0.10.24/lib/node_modules/tibet
+```
 
 
 # Application Development
@@ -24,89 +59,124 @@ In the context of the CLI, application development refers to the
 lifecycle events all applications require including:
 
 - application creation
-- application extension
+- application execution
 - application testing
 - application packaging
 - application deployment
 
 ### Application Creation
 
-To create a new application which will use a new set of server-side
-components you use `tibet clone`:
+To create a new application you use `tibet clone`. Let's take a look at the help
+for that command:
 
-    tibet> clone {template} {target} {options}
+```
+$ tibet help clone
 
-The clone command builds a new application named {target} by cloning a template
-referenced by {template} and putting the newly cloned application code in the 
-location specified by {target}.
+Usage: tibet clone <appname> [--dna <template>]
 
-You can clone any existing application (or any template) using this
-command. The template and target specifiers are expected to be URIs,
-typically file:// uris or TIBET virtual uris. Absolute and relative path
-references also work.
+Clones a TIBET application template from a TIBET 'dna' directory.
+<appname> is required and must be a valid directory name to create.
+The optional --dna parameter lets you clone any valid template in
+TIBET's `dna` directory or a directory of your choosing. This latter
+option lets you create your own reusable custom application templates.
 
-Templates are stored in the TIBET platform's `dna` directory. Currently
-supported templates include:
+--dna <template>       Provides for cloning any directory or template.
 
-* tibet - Uses the optional [TIBET Server](The-TIBET-Server).
-* connect - Uses Node.js + 'connect'.
-* rails3 - Uses a Rails 3.x server. (Requires Ruby/Rails to be installed.)
-* couch - Uses CouchDB as the server. (Requires CouchDB to be installed.)
-* zero - Uses a "Zero Server" configuration to create standalone applications.
+```
 
-##### TIBET 
+The `tibet clone` command builds a new application named {appname} by cloning a
+template directory and running its files through a templating engine to replace
+any content templates. The default template is a directory named `default` in
+TIBET's `dna` directory but you can use any template you like.
 
-Create a full-stack client/server TIBET application using:
+Currently supported templates include:
 
-    tibet clone tibet {path}
+* default - A simple `connect` server configuration for basic development.
+* couchdb - Creates a "direct-to-database" TIBET+CouchDB web application.
+* noserver - Uses a "NoServer" configuration for standalone applications.
 
-This command clones a TIBET client/server template you can run from
-within your new application {path} via: 
+##### Default
 
-    cd {path}
-    npm start
+The default template uses a simple Node.js `connect` server instance. You can
+use this as a starting point by typing:
 
-    open http://127.0.0.1:3000/index.html
-
-##### Node.js + Connect
-
-To use a generic Node.js server based on Connect use:
-
-    tibet clone connect {path}
-
-This command will create a simple node.js application based on Connect to get
-you started. You can run your new application using:
-
-    cd {path}
-    npm start
-
-    open http://127.0.0.1:3000/index.html
-
-##### Ruby-On-Rails 
-
-TIBET also includes a Rails 3.x REST-driven application template. To use
-this option invoke:
-
-    tibet clone rails3 {path}
+```
+tibet clone <appname>
+cd <appname>
+tibet init
+```
 
 Run your new application using:
 
-    cd {path}
-    ./script/server
+```
+tibet start
+open http://127.0.0.1:1407/index.html
+```
 
-    open http://127.0.0.1:3000/index.html
-
-##### CouchDB 
+##### CouchDB
 
 TIBET can leverage CouchDB as a server and run your application as a
 CouchApp. To use CouchDB:
 
-1. Make sure your CouchDB server is running,
-2. Note the URL of your CouchDB server,
-3. Install a new app into CouchDB via:
+- Make sure your CouchDB server is running,
+- Note the URL of your CouchDB server,
+- Install a new app into CouchDB via:
+
+```
+tibet clone <appname> --dna couch
+cd <appname>
+tibet init-couch <couchurl>
+```
+
+Run your new application using:
+
+```
+open <couch-url>/<path>
+```
+
+##### NoServer
+
+TIBET's micro-kernel (tibet.js) supports launching applications directly
+from the file system without a server of any kind. To create a TIBET
+application of this form use:
+
+```
+tibet clone <appname> --dna noserver
+cd <appname>
+tibet init
+```
+
+Run your no-server application using:
+
+```
+open index.html
+```
+
+OR, in a browser:
+
+```
+file://<path-to-appname-dir>/index.html
+```
+
+###### File-based Security
+
+NOTE that some browsers have security constraints which may interfere
+with launching from the file system. Depending on your deployment
+requirements you can choose to configure your browser to allow
+file-system launching, install your application as a browser extension,
+or use a temporary HTTP server to bootstrap your application into
+browser storage where it can then run offline.
+
+Firefox requires the following to allow file-system launching:
+
+- enter 'about:config' in the URL bar
+- set the 'security.fileuri.strict\_origin\_policy' to 'false'.
+
+Chrome requires the following to allow file-system launching:
+
+- Execute Chrome from the command line with the following flag:
     ```
-    tibet clone couch {couch-url} {path}
-    open {couch-url}/{path}
+    --allow-file-access-from-files
     ```
 
 ##### Apache et. al.
@@ -118,157 +188,217 @@ boot using the URL it was loaded from to find application resources.
 
 Link TIBET into your server's directory tree using:
 
-    tibet link {path}
+```
+npm link tibet
+```
 
-##### Zero Server
+### `tibet make`
 
-TIBET's micro-kernel (tibet.js) supports launching applications directly
-from the file system without a server of any kind. To create a TIBET
-application of this form use:
+```
+/**
+ * TIBET platform makefile. Key targets here focus on packaging the various
+ * portions of the platform for inclusion in TIBET applications.
+ */
 
-    tibet clone zero {path}
+(function() {
 
-TIBET will create a new directory containing a simple application whose
-entry point is the index.html file at the top of the directory tree. You
-can open this file from the command line or by navigating to it from a
-modern web browser to launch your application. (See File-based Security
-for additional details).
+'use strict';
 
-    open index.html 
-
-OR, in a browser:
-
-    file://{path}/index.html
-
-###### File-based Security 
-
-NOTE that some browsers have security constraints which may interfere
-with launching from the file system. Depending on your deployment
-requirements you can choose to configure your browser to allow
-file-system launching, install your application as a browser extension,
-or use a temporary HTTP server to bootstrap your application into
-browser storage where it can then run offline.
-
-Firefox requires the following to allow file-system launching:
-
-1. enter 'about:config' in the URL bar
-2. set the 'security.fileuri.strict_origin_policy' to 'false'.
-
-Chrome requires the following to allow file-system launching:
-
-1. Execute Chrome from the command line with the following flag:
-
-    --allow-file-access-from-files
-
-Safari requires no special configuation to allow file-system launching.
-
-###### Http-based Bootstrap
-
-If you're uncomfortable launching directly from the file system you can
-still build applications that are pure client, you just need to launch
-the initial index.html file from a web server, let TIBET load itself
-into your browser once, and from that point on you can run your
-application as if you're offline. TIBET is fully capable of running
-without communicating with a server to launch.
+var sh = require('shelljs');
 
 
-### Application Extension
+/**
+ * Canonical `targets` object for exporting the various target functions.
+ */
+var targets = {};
 
-Throughout the design process you may find you want to install additional
-components in an already-existing application. You can do this with npm when the
-dependencies are appropriately managed in that fashion. You can alternatively
-use the `install` command to ensure TIBET is aware of the new component(s). 
 
-    tibet> install {component}
+/**
+ */
+targets.all = function(make) {
+    targets.test(make);
+};
 
-Installs a TIBET component, typically a tag or namespace, in the appropriate
-location(s). Use `uninstall` to remove the component.
+
+/**
+ */
+targets.clean = function(make) {
+    make.log('removing build artifacts...');
+
+    if (sh.test('-d', './build')) {
+        sh.rm('-rf', './build/*');
+    }
+
+    targets.clean.resolve();
+};
+
+
+/**
+ */
+targets.changes = function(make) {
+  make.log('building CHANGES file...');
+  targets.changes.resolve();
+};
+
+
+/**
+ */
+targets.docs = function(make) {
+  make.log('generating docs...');
+  throw new Error('finish me');
+};
+
+
+/**
+ */
+targets.lib = function(make) {
+    make.log('assembling library components...');
+
+    targets.clean(make);
+
+    // init target is boot, cfg, hook code for index.html pages.
+    make.log('rolling up init');
+    sh.exec('tibet rollup --no-headers --package \'~lib_cfg/TIBET.xml\' --config init',
+        {silent: true},
+        function(code, output) {
+            if (code !== 0) {
+            } else {
+                output.to('./build/tibet_init.min.js');
+            }
+        });
+
+    // hook target is just hook code for TIBET-enabled pages.
+    make.log('rolling up hook');
+    sh.exec('tibet rollup --no-headers --package \'~lib_cfg/TIBET.xml\' --config hook',
+        {silent: true},
+        function(code, output) {
+            if (code !== 0) {
+            } else {
+                output.to('./build/tibet_hook.min.js');
+            }
+        });
+
+    // base target is the smaller kernel+workflow package.
+    make.log('rolling up base');
+    sh.exec('tibet rollup --package \'~lib_cfg/TIBET.xml\' --config base',
+        {silent: true},
+        function(code, output) {
+            if (code !== 0) {
+            } else {
+                output.to('./build/tibet_base.min.js');
+            }
+        });
+
+    // full target is the classical 'whole enchilada' build
+    make.log('rolling up full');
+    sh.exec('tibet rollup --package \'~lib_cfg/TIBET.xml\' --config full',
+        {silent: true},
+        function(code, output) {
+            if (code !== 0) {
+            } else {
+                output.to('./build/tibet_full.min.js');
+            }
+        });
+};
+
+
+/**
+ */
+targets.test = function(make) {
+  make.log('testing...');
+};
+
+
+/**
+ */
+targets.a = function(make) {
+  make.info('task a entry...');
+
+  var func = function() {
+    make.info('task a resolve...');
+    targets.a.resolve();
+    //targets.a.reject('a');
+  };
+
+  setTimeout(func, 3000);
+};
+
+
+/**
+ */
+targets.b = function(make) {
+  make.info('task b entry...');
+
+  targets.a(make).then(
+    function() {
+        make.info('task b (a then b) resolve');
+        make.log(JSON.stringify(make.argv));
+        targets.b.resolve();
+    },
+    function() {
+        make.info('task b (a then b) reject');
+        targets.b.reject('b');
+    });
+};
+
+targets.circular1 = function(make) {
+    targets.circular2(make).then(
+    function() {
+        make.debug('then circular1 resolve');
+        targets.circular1.resolve();
+    },
+    function() {
+        make.debug('then circular1 reject');
+        targets.circular1.reject();
+    }
+    );
+};
+
+targets.circular2 = function(make) {
+    targets.circular1(make).then(
+    function() {
+        make.debug('then circular2 resolve');
+        targets.circular2.resolve();
+    },
+    function() {
+        make.debug('then circular2 reject');
+        targets.circular2.reject();
+    }
+    );
+};
+
+targets.testErr = function(make) {
+    targets.testErr.reject(new Error('foo'));
+}
+
+targets.testErrStr = function(make) {
+    targets.testErrStr.reject('FAILURE!!!');
+}
+
+
+targets.testObj = function(make) {
+    targets.testObj.resolve({foo: 1, bar: 2});
+}
+
+targets.testObjStr = function(make) {
+    targets.testObjStr.resolve('SUCCESS!!!');
+}
+
+//  ---
+//  export
+//  ---
+
+module.exports = targets;
+
+}());
+```
+
+### Application Execution
 
 ### Application Testing
 
-TIBET includes a test harness which allows you to build and run tests of any
-scale. To invoke the test machinery use the `test` command.
-
-    tibet> test {target}
-
-Loads the {target} and invokes its test() method. TIBET's testing model differs
-from most frameworks in that TIBET defaults to using reflection to find tests,
-not directory or file scanning.
-
-The {target} is expected to be a URI, typically a file:// uri, TIBET virtual
-uri, or an object identity URN. 
-
-For a full discussion of how to test your TIBET application see [TIBET
-Testing](TIBET-Testing).
-
-### Freezing a TIBET version
-
-All TIBET's clone operations create a link from the globally-installed
-TIBET platform into your application directory. This is a good option
-during development, but for production deployment, or to use a different
-version of TIBET with different applications, you may want to 'freeze' a
-version of TIBET in your application's directory.
-
-    tibet> freeze [@version]
-
-By default the freeze command will install the currently referenced
-version of TIBET in the current application's directory structure.
-
 ### Application Packaging
-
-During minification/compilation assets can be inlined, concatenated, etc. to
-to optimize performance. TIBET's manifest structure provides metadata sufficient
-to do a properly optimized build. Use the `pack` command to produce an optimized
-deployment package.
-
-    tibet> pack {target}
-
-The pack command can package any target by leveraging methods on the target
-object. Like much of TIBET, the pack command works with the targeted object's
-Type to invoke methods specifically optimized for that target's assets.
-
-Assets in this context usually means CSS, images, JS files etc. and this can
-be at the scope of a tag, a namespace (tag set), or an application.
 
 ### Application Deployment
 
-Once you have an application ready to deploy you can use the `deploy` command
-along with source and target specifiers to send your application package to the
-desired deployment destination.
-
-    tibet> deploy {source} {target} 
-
-Deploys an application or component to a target. As with other commands this
-command expects the {source} and {target} to be URIs of one form or another.
-
-In this case the target is resolved first, and then asked to process a deploy()
-operation with the source as input. So a target which resolves to Heroku
-might do a Heroku-specific deployment sequence.
-
-# Server Administration
-
-Common commands for TIBET Server administration include:
-
-- server start - start a new server root node.
-- server stop - stop a running server node.
-- server restart - restart a running node.
-- server getcfg - read server configuration
-- server setcfg - alter server configuration
-- server load - load a module into a node.
-
-For a full list of Server commands see the documentation on the [TIBET
-Server](The-TIBET-Server).
-
-# Interactive Scripting
-
-Interactive scripting sounds like a special case but in reality it's more
-of the same. The TSH instance driven by the 'tibet' command responds to all
-input in the same fashion, by looking up tags and invoking their methods.
-
-To support interactive scripting TIBET comes with standard tags that
-allow you to have loops, if/then/else checks, and other logical
-constructs within your tag-based (but heavily-sugared) input. 
-
-See TIBET's [taglib](The-TIBET-Tag-Library) for more detail and a
-partial list of common tags.
 
