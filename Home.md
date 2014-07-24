@@ -50,14 +50,29 @@ via semantic tags.
 
 Authoring in TIBET centers on being efficient and effective with:
 
+##### Core Structures
+
+- <a
+  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Packages"
+target="_blank">Packages</a> - Managing the runtime configuration of your
+application.
+- <a
+  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-OO"
+target="_blank">Classes</a> - Organizing functionality using TIBET's
+powerful OO support.
+- <a
+  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Namespaces"
+target="_blank">Namespaces</a> - Grouping related code using common root
+objects.
+
 ##### Core APIs
 
 - <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Primitives"
+  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Primitives"
 target="_blank">Core Primitives</a> - Accessing core functionality via
 cross-browser "primitives".
 - <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Standard-Library"
+  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Core-Types"
 target="_blank">Core Types</a> - Leveraging URI, Node, and other common
 TIBET types.
 - <a
@@ -68,9 +83,13 @@ in markup.
 ##### Core Subsystems
 
 - <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-OO"
-target="_blank">OO In TIBET</a> - Organizing functionality using TIBET's
-powerful OO support.
+  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Configuration"
+target="_blank">Configuration</a> - Managing the runtime settings of your
+application.
+- <a
+  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Logging"
+target="_blank">Logging</a> - Logging from your application and accessing the
+TIBET logs.
 - <a
   href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Signaling"
 target="_blank">Signaling</a> - Responding to native and semantic events
@@ -87,10 +106,6 @@ live data.
   href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Data-Binding"
 target="_blank">Data Binding</a> - Simplifying MVC authoring using data
 binding sugars.
-- <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Forms"
-target="_blank">UI Properties</a> - Making sophisticated forms-based user
-interfaces.
 
 ##### Core Processes
 
@@ -153,6 +168,10 @@ and tools.
 target="_blank">Getting Started With TIBET</a> - Installing and writing your
 first TIBET application.
 - <a
+  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Forms"
+target="_blank">TIBET Forms</a> - Making sophisticated forms-based user
+interfaces.
+- <a
   href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-vs-JS"
   target="_blank">TIBET vs. JavaScript</a> - Coverage of the
 authoring changes TIBET requires for success.
@@ -176,7 +195,7 @@ questions and TIBET solutions.
   target="_blank">TIBET TodoMVC</a> - A in-depth walkthrough of
 authoring <a href="http://todomvc.com/" target="_blank">TodoMVC</a> in TIBET.
 
-### Assistance for developers using other libraries
+### TIBET For \_\_\_\_\_ Programmers
 
 - <a
   href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-For-Knockout"
