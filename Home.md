@@ -50,6 +50,11 @@ via semantic tags.
 
 Authoring in TIBET centers on being efficient and effective with:
 
+- <a
+  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Best-Practices"
+  target="_blank">TIBET Best Practices</a> - A set of best-practice
+guidelines specific to TIBET development.
+
 ##### Core Structures
 
 - <a
@@ -172,14 +177,6 @@ first TIBET application.
 target="_blank">TIBET Forms</a> - Making sophisticated forms-based user
 interfaces.
 - <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-vs-JS"
-  target="_blank">TIBET vs. JavaScript</a> - Coverage of the
-authoring changes TIBET requires for success.
-- <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Best-Practices"
-  target="_blank">TIBET Best Practices</a> - A set of best-practice
-guidelines specific to TIBET development.
-- <a
   href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Design-Patterns"
   target="_blank">TIBET Design Patterns</a> - A look at common design
 patterns and how to implement them.
@@ -197,6 +194,10 @@ authoring <a href="http://todomvc.com/" target="_blank">TodoMVC</a> in TIBET.
 
 ### TIBET For \_\_\_\_\_ Programmers
 
+- <a
+  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-For-JavaScript"
+  target="_blank">TIBET For JavaScript Developers</a> - Changes you should make
+to be effective with TIBET.
 - <a
   href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-For-Knockout"
   target="_blank">TIBET For Knockout Developers</a> - Mapping Knockout patterns
