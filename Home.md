@@ -53,7 +53,7 @@ Authoring in TIBET centers on being efficient and effective with:
 - <a
   href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Best-Practices"
   target="_blank">TIBET Best Practices</a> - A set of best-practice
-guidelines specific to TIBET development.
+guidelines specific to TIBET.
 
 ##### Core Structures
 
@@ -132,14 +132,24 @@ components for release.
 # Tools
 
 <a name="tools" href="#"></a>
-### TIBET's Tools
+### On The Server
 
-TIBET's tools let you work interactively while your application runs:
+Get up and running fast and manage common development tasks with ease:
 
 - <a
   href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Command-Line-(CLI)"
 target="_blank">The CLI</a> - A node.js-based command line for
 application and server management.
+- <a
+  href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Server"
+target="_blank">The TDS</a> - The TIBET Development Server (TDS) supports
+TIBET's client-side tools.
+
+
+### In The Client
+
+Develop your application interactively, from the top down, while it runs:
+
 - <a
   href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Console"
 target="_blank">The Console</a> - A fully-interactive client-side TIBET
@@ -148,13 +158,11 @@ Shell (TSH) terminal.
   href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Sherpa"
 target="_blank">The Sherpa&trade;</a> - A fully-immersive Smalltalk-inspired
 development environment.
-- <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Server"
-target="_blank">The Server</a> - An optional Express-based server supporting
-the client-side tools.
 
 
-### The Tag Store&trade;
+### In The Cloud
+
+Leverage our CouchDB-based services to optimize your development efforts:
 
 TIBET's <a
 href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Tag-Store"
@@ -173,10 +181,6 @@ and tools.
 target="_blank">Getting Started With TIBET</a> - Installing and writing your
 first TIBET application.
 - <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Forms"
-target="_blank">TIBET Forms</a> - Making sophisticated forms-based user
-interfaces.
-- <a
   href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Design-Patterns"
   target="_blank">TIBET Design Patterns</a> - A look at common design
 patterns and how to implement them.
@@ -184,6 +188,10 @@ patterns and how to implement them.
   href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Cookbook"
   target="_blank">TIBET Cookbook</a> - A collection of common authoring
 questions and TIBET solutions.
+- <a
+  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Forms"
+target="_blank">TIBET Forms</a> - Making sophisticated forms-based user
+interfaces.
 
 <a name="casestudies" href="#"></a>
 ### Case Studies
