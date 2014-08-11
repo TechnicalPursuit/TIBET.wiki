@@ -208,7 +208,7 @@ first TIBET application.
 interactive development and automation.
 - <a href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Testing"
   target="_blank">Testing</a> - Driving development with TIBET's
-OO-based TDD/BDD testing infrastructure.
+OO-based test framework.
 - <a href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Debugging"
   target="_blank">Debugging</a> - Supporting infrastructure for debugging your
 applications more easily.
@@ -226,7 +226,7 @@ guidelines specific to TIBET.
 - <a
   href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Design-Patterns"
   target="_blank">TIBET Design Patterns</a> - A look at common design
-patterns and how to implement them.
+patterns in TIBET.
 - <a
   href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Cookbook"
   target="_blank">TIBET Cookbook</a> - A collection of common authoring
@@ -247,12 +247,12 @@ authoring <a href="http://todomvc.com/" target="_blank">TodoMVC</a> in TIBET.
 
 - <a
   href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-For-JavaScript"
-  target="_blank">TIBET For JavaScript Developers</a> - Changes you should make
-to be effective with TIBET.
+  target="_blank">TIBET For JavaScript Developers</a> - JavaScript: the TIBET
+parts.
 - <a
   href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-For-Knockout"
   target="_blank">TIBET For Knockout Developers</a> - Mapping Knockout patterns
-to similar TIBET concepts.
+to TIBET.
 <a name="whitepapers" href="#"></a>
 
 ### White Papers
