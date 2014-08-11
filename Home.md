@@ -210,7 +210,7 @@ interactive development and automation.
   target="_blank">Testing</a> - Driving development with TIBET's
 OO-based test framework.
 - <a href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Debugging"
-  target="_blank">Debugging</a> - Supporting infrastructure for debugging your
+  target="_blank">Debugging</a> - Supporting infrastructure for debugging
 applications more easily.
 - <a href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Deploying"
   target="_blank">Deploying</a> - Optimizing and packaging your application
@@ -229,8 +229,8 @@ guidelines specific to TIBET.
 patterns in TIBET.
 - <a
   href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Cookbook"
-  target="_blank">TIBET Cookbook</a> - A collection of common authoring
-questions and TIBET solutions.
+  target="_blank">TIBET Cookbook</a> - A collection of common questions and
+TIBET solutions.
 - <a
   href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Forms"
 target="_blank">TIBET Forms</a> - Making sophisticated forms-based user
@@ -259,7 +259,7 @@ to TIBET.
 
 - <a href="http://technicalpursuit.com/docs/TheZenOfTIBET.pdf"
   target="_blank">The Zen Of TIBET</a> - A look at the problems, principles, and
-priorities driving TIBET's design.
+priorities behind TIBET.
 - <a
   href="http://technicalpursuit.com/docs/TheKeysToTIBET.pdf"
 target="_blank">The Keys To TIBET</a> - Architecture and authoring
