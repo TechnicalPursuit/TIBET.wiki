@@ -64,7 +64,7 @@ In TIBET you define tests using messages targeting the object you're testing:
 
 ```js
 //  Test the Foo type
-TP.example.Foo.describe('a type test suite', function(testObj) {
+TP.example.Foo.Type.describe('a type test suite', function(testObj) {
     this.it('has a construct method', function(testObj) {
     ...
     });
@@ -177,7 +177,7 @@ When your test logic is too complex for a simple assert or expect call you can
 fail tests manually by calling `this.fail()`:
 
 ```js
-TP.example.Foo.describe('Test Foo Type', function (testObj) {
+TP.example.Foo.Type.describe('Test Foo Type', function (testObj) {
     this.it('should do X', function () {
         ...
         if (some_nasty_condition) {
@@ -404,7 +404,7 @@ either the test suite or test case level. This can be done using either the
 ###### test.Suite before()
 
 ```js
-TP.example.Foo.describe('Test Foo Type', function (testObj) {
+TP.example.Foo.Type.describe('Test Foo Type', function (testObj) {
 
     // Perform one-time setup which runs _BEFORE THE FIRST_ test case.
     this.before(function () {
@@ -417,7 +417,7 @@ TP.example.Foo.describe('Test Foo Type', function (testObj) {
 ###### test.Suite beforeEach()
 
 ```js
-TP.example.Foo.describe('Test Foo Type', function (testObj) {
+TP.example.Foo.Type.describe('Test Foo Type', function (testObj) {
 
     // Perform setup which runs _BEFORE EACH_ test case.
     this.beforeEach(function () {
@@ -436,7 +436,7 @@ either `after` or `afterEach` methods to accomplish that.
 ###### test.Suite after()
 
 ```js
-TP.example.Foo.describe('Test Foo Type', function (testObj) {
+TP.example.Foo.Type.describe('Test Foo Type', function (testObj) {
 
     // Perform one-time teardown which runs _AFTER THE LAST_ test case.
     this.after(function () {
@@ -449,7 +449,7 @@ TP.example.Foo.describe('Test Foo Type', function (testObj) {
 ###### test.Suite afterEach()
 
 ```js
-TP.example.Foo.describe('Test Foo Type', function (testObj) {
+TP.example.Foo.Type.describe('Test Foo Type', function (testObj) {
 
     // Perform teardown which runs _AFTER EACH_ test case.
     this.afterEach(function () {
@@ -473,7 +473,7 @@ of milliseconds. If the test takes any longer than that it will automatically be
 ###### test.Suite timeout()
 
 ```js
-TP.example.Foo.describe('Test Foo Type', function (testObj) {
+TP.example.Foo.Type.describe('Test Foo Type', function (testObj) {
     // If the suite takes longer than 2 seconds time it out.
     this.timeout(2000);
     ...
@@ -483,7 +483,7 @@ TP.example.Foo.describe('Test Foo Type', function (testObj) {
 ###### test.Case timeout()
 
 ```js
-TP.example.Foo.describe('Test Foo Type', function (testObj) {
+TP.example.Foo.Type.describe('Test Foo Type', function (testObj) {
     ...
     // If this test case takes more than a second to run time it out.
     this.it('should do X', function () {
@@ -514,7 +514,7 @@ deferred and help trigger you to remove the deferral when it not longer applies.
 In the example below we're deferring this entire test suite:
 
 ```js
-TP.example.Foo.describe('Test Foo Type', function (testObj) {
+TP.example.Foo.Type.describe('Test Foo Type', function (testObj) {
     ...
 }).defer('This needs to wait until we do Z');
 ```
@@ -524,7 +524,7 @@ TP.example.Foo.describe('Test Foo Type', function (testObj) {
 In the example below we've deferred the first test case (should do X):
 
 ```js
-TP.example.Foo.describe('Test Foo Type', function (testObj) {
+TP.example.Foo.Type.describe('Test Foo Type', function (testObj) {
     ...
     this.it('should do X', function () {
         ...
@@ -548,7 +548,7 @@ When you've defined multiple test suites for a target but only want to run a
 particular suite you can mark it with `only` as shown below:
 
 ```js
-TP.example.Foo.describe('Test Foo Type', function (testObj) {
+TP.example.Foo.Type.describe('Test Foo Type', function (testObj) {
     ...
 }).only();
 ```
@@ -559,7 +559,7 @@ When you're drilling down to a specific test case you can mark it as the `only`
 one to run by messaging the test.Case returned from the `it` call:
 
 ```js
-TP.example.Foo.describe('Test Foo Type', function (testObj) {
+TP.example.Foo.Type.describe('Test Foo Type', function (testObj) {
     ...
     this.it('should do X', function () {
         ...
@@ -802,7 +802,7 @@ stub.restore();
 There are also `restore` variants for type, instance, and local methods:
 
 ```js
-TP.example.Foo.restoreMethod('getBar');
+TP.example.Foo.Type.restoreMethod('getBar');
 
 var spy = TP.example.Foo.Inst.restoreMethod('double');
 
@@ -854,7 +854,7 @@ For this test we attach our test suite to the `Foo` type we're testing. The
 individual test cases simply ensure that each of the methods in our API exist:
 
 ```js
-TP.example.Foo.describe("Test Foo's Type API", function(testObj) {
+TP.example.Foo.Type.describe("Test Foo's Type API", function(testObj) {
 
     this.it('should implement construct', function(testObj) {
         this.expect(testObj.construct).to.be.a('Method');
@@ -936,7 +936,7 @@ access them via code.
 ##### Verifying Type Properties
 
 ```js
-TP.example.Foo.describe('Test Foo Type Properties', function(testObj) {
+TP.example.Foo.Type.describe('Test Foo Type Properties', function(testObj) {
     this.it('should publish a test slot', function(testObj) {
         this.expect(testObj.get('test')).to.be.defined();
     });
@@ -972,7 +972,7 @@ constants are used within source code.
 Here's a test to ensure our Foo type exports an important constant:
 
 ```js
-TP.example.Foo.describe('Test Foo Type Constants', function(testObj) {
+TP.example.Foo.Type.describe('Test Foo Type Constants', function(testObj) {
     this.it('should export a TIBET constant', function(testObj)
         this.expect(testObj.TIBET).to.be.defined();
     });
