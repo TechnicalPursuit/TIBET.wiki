@@ -191,7 +191,7 @@ TP.example.Foo.Type.describe('Test Foo Type', function (testObj) {
 
 Interactive testing in TIBET is accomplished via the
 [TIBET CLI](The-TIBET-Command-Line (CLI)) which is available both in the client
-and on the server. 
+and on the server.
 
 When you're running on the server you can invoke the `tibet test` command:
 
@@ -254,7 +254,7 @@ Test-Driven Development (TDD) is an excellent way to approach your development
 process and it's an approach TIBET supports very naturally. We walk through a
 sample sequence here to give you a quick introduction to TDD in TIBET.
 
-Let's assume that we need a subtype of `TP.lang.Object` named `TP.example.Foo` 
+Let's assume that we need a subtype of `TP.lang.Object` named `TP.example.Foo`
 and a `TP.example.Bar` subtype of `TP.example.Foo`. We can create those two
 quickly with the following two lines of code:
 
@@ -324,7 +324,7 @@ TP.example.Foo.Inst.getMethod('double').describe('Test double operation', functi
     this.it('should double input', function() {
         var inst = testObj.construct();
         this.expect(inst.double(2)).to.equal(4);
-    }); 
+    });
 });
 ```
 
@@ -340,7 +340,7 @@ That should fail since `double` has no method body, just a stub. Let's fix that.
 
 ```js
 TP.example.Foo.Inst.addMethod('double', function (in) {
-    return in * 2; 
+    return in * 2;
 });
 ```
 
@@ -1016,7 +1016,7 @@ How do we get a handle to a method? Via the `getMethod()` reflection API.
 
 Type methods are public slots on their type object so you might think you could
 just use something like `Foo.addY()` in the example below. Unfortunately that
-won't work. 
+won't work.
 
 Methods need to be bound for them to execute properly...at least any method
 that has an internal `this` reference. The problem with getting a handle to your
@@ -1131,7 +1131,7 @@ since they're using the prototype chain.
 
 To create a test that is truly local to a specific instance you need to have a
 unique instance. With that object handle you can then use describe() and the
-resulting test will be unique and local to your target instance. 
+resulting test will be unique and local to your target instance.
 
 As you might imagine, the tests you describe() using the above approach have
 their lifespan tied to that of the instance so this approach is used largely for
@@ -1165,7 +1165,7 @@ test).
 
 !!! TODO !!!
 
-### Testing CSS Rules/Declarations 
+### Testing CSS Rules/Declarations
 
 !!! TODO !!!
 
@@ -1234,7 +1234,7 @@ tibet test 'TP.example'
 tibet test
 ```
 
-or 
+or
 
 ```bash
 npm test
