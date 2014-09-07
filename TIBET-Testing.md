@@ -134,7 +134,7 @@ your `testObj` is key to writing successful tests.
 ### Verifying Expectations
 
 TIBET currently supports two ways of verifying expectations in your tests, a
-classic 'assert' API , and an 'expect' API.
+classic TDD 'assert' API , and a BDD 'expect' API.
 
 ##### Assert
 
@@ -159,17 +159,110 @@ inside a test case.
 
 ##### Expect
 
-Expect is similar to assert in that you invoke a method rather than calling a
+'Expect' is similar to 'assert' in that you invoke a method rather than calling a
 global function:
 
 ```js
-this.expect(testObj.getMethod('double')).to.be.a('Method');
-this.expect(testObj.getMethod('single')).not.to.be.a('Method');
+this.expect(testObj.getMethod('double')).to.be.a(Function);
+this.expect(testObj.getMethod('single')).not.to.be.a(Function);
 ```
 
 As with `assert`, there are a wide variety of operations you can use with the
 `expect` interface. The full set of options is provided with the `TP.test.Case`
 API documentation.
+
+Note that TIBET's `expect` API is based on that of the <a href="http://chaijs.com"
+target="_blank">ChaiJS</a> library. There are a few differences, however:
+
+- TIBET does not support the `.and()` chain call (or any 'mid-chain' 'calls' for
+that matter - all parts of the chain must be 'properties' until the last
+segment):
+```js
+//  ChaiJS:
+expect([]).to.be.an('array').and.not.be.arguments;
+//  TIBET:
+var testObj = TP.ac();
+this.expect(testObj).to.be.an('Array') && this.expect(testObj).to.not.be.args();
+```
+
+- TIBET requires that the end of the chain be a real call:
+```js
+//  ChaiJS:
+expect(null).to.be.null;
+//  TIBET:
+this.expect(null).to.be.null();
+```
+
+- TIBET omits or renames a number of ChaiJS methods:
+```js
+'and'           omitted (see above)
+'exist'         added 'valid' alias
+'arguments'     renamed to 'args'
+'eql'           renamed to 'identical'
+'instanceOf'    omitted (use 'a' or 'an' with a TIBET type or native constructor instead)
+'length'        omitted and added 'size' alias
+```
+
+The full set of TIBET expectation 'words' is as follows. Note that the ones marked
+'chain-only' are those which are only used for chaining. They don't have a real
+implementation:
+
+```js
+'a'            //  real implementation
+'above'        //  real implementation
+'an'           //  real implementation
+'args'         //  real implementation
+'at'           //  chain-only
+'be'           //  chain-only
+'been'         //  chain-only
+'below'        //  real implementation
+'closeTo'      //  real implementation
+'contain'      //  real implementation
+'deep'         //  real implementation
+'empty'        //  real implementation
+'equal'        //  real implementation
+'equals'       //  real implementation
+'eq'           //  real implementation
+'exist'        //  real implementation
+'false'        //  real implementation
+'greaterThan'  //  real implementation
+'gt'           //  real implementation
+'identical'    //  real implementation
+'include'      //  real implementation
+'itself'       //  real implementation
+'is'           //  chain-only
+'has'          //  chain-only
+'have'         //  chain-only
+'key'          //  real implementation
+'keys'         //  real implementation
+'least'        //  real implementation
+'lengthOf'     //  real implementation
+'lessThan'     //  real implementation
+'lt'           //  real implementation
+'match'        //  real implementation
+'members'      //  real implementation
+'most'         //  real implementation
+'not'          //  real implementation
+'null'         //  real implementation
+'ok'           //  real implementation
+'of'           //  chain-only
+'ownProperty'  //  real implementation
+'property'     //  real implementation
+'respondTo'    //  real implementation
+'same'         //  chain-only
+'satisfy'      //  real implementation
+'size'         //  real implementation
+'string'       //  real implementation
+'that'         //  chain-only
+'throw'        //  real implementation
+'throws'       //  real implementation
+'to'           //  chain-only
+'true'         //  real implementation
+'undefined'    //  real implementation
+'valid'        //  real implementation
+'with'         //  chain-only
+'within'       //  real implementation
+```
 
 ##### Fail
 
@@ -585,7 +678,7 @@ is often a sign that you're missing a controller. Still, if you must, use a
 
 ```js
 TP.test.Group.defineSubtype('RandomUITests');
-    RandomUITests.describe('A random test suite', function(testObj) {
+RandomUITests.describe('A random test suite', function(testObj) {
     this.it('should do random testing', function(testObj) {
         ...
     });
@@ -630,11 +723,13 @@ var clock = TP.test.useFakeTimers();
 var xhr = TP.test.useFakeXMLHttpRequest();
 
 var server = TP.test.fakeServer.create();
+
+var sandbox = TP.test.sandbox();
 ```
 
 ### Sinon/TIBET Method Sugars
 
-While all of Sinon is available to you via the TP.test namespace there are
+While all of Sinon is available to you via the `TP.test` namespace there are
 aspects of TIBET's OO system which make using unsugared Sinon API cumbersome.
 
 In TIBET if you want to stub a method you have to get access to the function,
@@ -664,8 +759,6 @@ var spy = TP.test.spy();
 
 ##### Spying On A Function
 
-Every function can return itself in spy form in response to asSpy:
-
 ```js
 var spy = TP.test.spy(function() {...});
 
@@ -674,38 +767,67 @@ var spy = TP.test.spy(function() {...});
 var spy = TP.test.spy(func);
 ```
 
-##### Spying On A Type Method
-
-There's shorthand for wrapping type methods which is similar to adding the
-method to begin with:
+In TIBET, every function can return also itself in spy form in response to
+`asSpy`:
 
 ```js
-var spy = TP.example.Foo.addSpy('getBar');
+var spy = func.asSpy();
+```
+
+##### Spying On A Type Method
+
+There's shorthand for wrapping type methods which is similar to defining the
+method to begin with, `spyOn`:
+
+```js
+var spy = TP.example.Foo.Type.spyOn('getBar');
+```
+
+You can alternatively use `asSpy` on a reference to the type method itself:
+
+```
+var spy = TP.example.Foo.Type.getBar.asSpy();
 ```
 
 ##### Spying On An Instance Method
 
-Instance method spies can be installed via `addSpy`. This avoids the
-need to get a handle to the method itself.
+Instance method spies can also be installed via `spyOn`:
 
 ```js
-var spy = TP.example.Foo.Inst.addSpy('double');
+var spy = TP.example.Foo.Inst.spyOn('double');
+```
+
+You can alternatively use `asSpy` on a reference to the instance method itself:
+
+```
+var spy = TP.example.Foo.Inst.double.asSpy();
 ```
 
 ##### Spying On A Local Method
 
 If you only want the spy to be installed on a single instance, not all
-instances, use addSpy:
+instances, use `spyOn` just on that object:
 
 ```js
 var inst = TP.example.Foo.construct();
-inst.addSpy('double');
+var spy = inst.spyOn('double');
 ```
+
+You can alternatively use `asSpy` on a reference to the local method itself:
+
+```
+var inst = TP.example.Foo.construct();
+var spy = inst.double.asSpy();
+```
+
+When a spy is obtained in this way from TIBET, the full Sinon API for 'spies
+installed on existing methods' is available to you. See the Sinon documentation
+for more information.
 
 ### Stubs
 
 Stubs are spies with the special behavior that they never invoke their wrapped
-function. 
+function.
 
 Like spies, you can have anonymous stubs or stubs which wrap a function. Unlike
 spies, with a stub you can optionally provide an alternative implementation for
@@ -722,50 +844,60 @@ var stub = TP.test.stub();
 
 ##### Stubbing A Function
 
-```js
-var stub = TP.test.stub(function() {...});
-
-// OR, if you have a function (func in this example):
-
-var stub = TP.test.stub(func);
-```
+You can't really stub a Function outside of a method context with Sinon, so
+TIBET doesn't support stubbing a non-bound Function either.
 
 ##### Stubbing A Type Method
 
-There's shorthand for wrapping type methods which is similar to adding the
-method to begin with:
+There's shorthand for wrapping type methods which is similar to defining the
+method to begin with, `stubOn`:
 
 ```js
-var stub = TP.example.Foo.addStub('getBar');
+var stub = TP.example.Foo.Type.stubOn('getBar');
+```
+
+You can alternatively use `asStub` on a reference to the type method itself:
+
+```
+var stub = TP.example.Foo.Type.getBar.asStub();
 ```
 
 ##### Stubbing An Instance Method
 
-Instance method spies can be installed via `addStub`. This avoids the
+Instance method spies can be installed via `stubOn`. This avoids the
 need to get a handle to the method itself.
 
 ```
-var stub = TP.example.Foo.Inst.addStub('double');
+var stub = TP.example.Foo.Inst.stubOn('double');
+```
+
+You can alternatively use `asStub` on a reference to the instance method itself:
+
+```
+var stub = TP.example.Foo.Inst.double.asStub();
 ```
 
 ##### Stubbing A Local Method
 
 If you only want the stub to be installed on a single instance, not all
-instances, use `addStub()` and target it properly:
+instances, use `stubOn` just on that object:
 
 ```js
-TP.example.Foo.local.addStub('construct', function(...) {...});
-
-// OR, on a single instance you don't need the .local portion:
-
 var inst = TP.example.Foo.construct();
-inst.addStub('double');
+var stub = inst.stubOn('double');
+```
+
+You can alternatively use `asStub` on a reference to the local method itself:
+
+```
+var inst = TP.example.Foo.construct();
+var stub = inst.double.asStub();
 ```
 
 ##### Providing Alternative Behavior
 
 What makes stubs interesting relative to spies is they provide alternative
-behavior. If you stub an existing method calls to that method no longer perform
+behavior. If you stub an existing method, calls to that method no longer perform
 any activity. To provide alternative functionality add a function to your stub
 call variant:
 
@@ -776,11 +908,11 @@ var stub = TP.test.stub(logger);
 var stub = TP.test.stub(function() {...}, logger);
 var stub = TP.test.stub(func, logger);
 
-var stub = TP.example.Foo.addStub('getBar', logger);
-var stub = TP.example.Foo.Inst.addStub('double', logger);
+var stub = TP.example.Foo.stubOn('getBar', logger);
+var stub = TP.example.Foo.Inst.stubOn('double', logger);
 
 var inst = TP.example.Foo.construct();
-inst.addStub('double', logger);
+inst.stubOn('double', logger);
 ```
 
 In each of the variants above we've added a reference to a `logger` function
@@ -804,7 +936,7 @@ There are also `restore` variants for type, instance, and local methods:
 ```js
 TP.example.Foo.Type.restoreMethod('getBar');
 
-var spy = TP.example.Foo.Inst.restoreMethod('double');
+TP.example.Foo.Inst.restoreMethod('double');
 
 inst.restoreMethod('double');
 ```
@@ -819,11 +951,14 @@ behavior (like stubs) as well as pre-programmed expectations.
 ```
 
 Using mocks in TIBET is identical to using them in Sinon, with the one exception
-being that you access the initial Mock constructor via TP.test:
+being that you access the initial Mock constructor via `TP.test`:
 
 ```js
 var mock = TP.test.mock(anObj);
 ```
+
+***!!!NOTE!!! SINON.JS MOCKS SUPPORT A BDD 'EXPECT'-STYLE API THAT DIFFERS FROM
+TIBET'S. TIBET'S INTERFACE IS MODELED ON THAT OF CHAI.JS.***
 
 Once you have the mock reference the rest is standard Sinon API:
 
@@ -857,11 +992,11 @@ individual test cases simply ensure that each of the methods in our API exist:
 TP.example.Foo.Type.describe("Test Foo's Type API", function(testObj) {
 
     this.it('should implement construct', function(testObj) {
-        this.expect(testObj.construct).to.be.a('Method');
+        this.expect(testObj.construct).to.be.a(Function);
     });
 
     this.it('should implement sample', function(testObj) {
-        this.expect(testObj.sample).to.be.a('Method');
+        this.expect(testObj.sample).to.be.a(Function);
     });
 });
 ```
@@ -879,11 +1014,11 @@ but targeted at Foo's `inst` reference:
 TP.example.Foo.Inst.describe("Test Foo's Instance API", function(testObj) {
 
     this.it('should implement double', function(testObj) {
-        this.expect(testObj.double).to.be.a('Method');
+        this.expect(testObj.double).to.be.a(Function);
     });
 
     this.it('should implement triple', function(testObj) {
-        this.expect(testObj.triple).to.be.a('Method');
+        this.expect(testObj.triple).to.be.a(Function);
     });
 });
 ```
@@ -906,15 +1041,15 @@ methods we expect it to publish:
 TP.test.describe('Test the Test API', function(testObj) {
 
     this.it('should implement spy', function(testObj) {
-        this.expect(testObj.spy).to.be.a('Method');
+        this.expect(testObj.spy).to.be.a(Function);
     });
 
     this.it('should implement stub', function(testObj) {
-        this.expect(testObj.stub).to.be.a('Method');
+        this.expect(testObj.stub).to.be.a(Function);
     });
 
     this.it('should implement mock', function(testObj) {
-        this.expect(testObj.mock).to.be.a('Method');
+        this.expect(testObj.mock).to.be.a(Function);
     });
 });
 ```
@@ -938,7 +1073,7 @@ access them via code.
 ```js
 TP.example.Foo.Type.describe('Test Foo Type Properties', function(testObj) {
     this.it('should publish a test slot', function(testObj) {
-        this.expect(testObj.get('test')).to.be.defined();
+        this.expect(testObj.get('test')).to.be.valid();
     });
 });
 ```
@@ -948,7 +1083,7 @@ TP.example.Foo.Type.describe('Test Foo Type Properties', function(testObj) {
 ```js
 TP.example.Foo.Inst.describe('Test Foo Instance Properties', function(testObj) {
     this.it('should publish a sample slot', function(testObj) {
-        this.expect(testObj.get('sample')).to.be.defined();
+        this.expect(testObj.get('sample')).to.be.valid();
     });
 });
 ```
@@ -958,7 +1093,7 @@ TP.example.Foo.Inst.describe('Test Foo Instance Properties', function(testObj) {
 ```js
 TP.test.describe('Test the Test properties', function(testObj) {
     this.it('should publish a config slot', function(testObj) {
-        this.expect(testObj.get('config')).to.be.defined();
+        this.expect(testObj.get('config')).to.be.valid();
     });
 });
 ```
@@ -974,7 +1109,7 @@ Here's a test to ensure our Foo type exports an important constant:
 ```js
 TP.example.Foo.Type.describe('Test Foo Type Constants', function(testObj) {
     this.it('should export a TIBET constant', function(testObj)
-        this.expect(testObj.TIBET).to.be.defined();
+        this.expect(testObj.TIBET).to.be.valid();
     });
 });
 ```
@@ -986,7 +1121,7 @@ For targeting an instance we just add the `inst` reference to our type:
 ```js
 TP.example.Foo.Inst.describe('Test Foo Instance Constants', function(testObj) {
     this.it('should export a TIBET constant', function(testObj)
-        this.expect(testObj.TIBET).to.be.defined();
+        this.expect(testObj.TIBET).to.be.valid();
     });
 });
 ```
@@ -998,7 +1133,7 @@ When you test a namespace you just target the namespace object itself:
 ```js
 TP.test.describe('Test "test" namespace Constants', function(testObj) {
     this.it('should export a TIBET constant', function(testObj)
-        this.expect(testObj.TIBET).to.be.defined();
+        this.expect(testObj.TIBET).to.be.valid();
     });
 });
 ```
@@ -1045,7 +1180,7 @@ code.
 ```js
 TP.example.Foo.getMethod('$get').describe('Test the $get method', function(testObj) {
     this.it('should return addY', function(testObj) {
-        this.expect(testObj.$get('addY')).to.be(testObj.addY);
+        this.expect(testObj.$get('addY')).to.be.identical(testObj.addY);
     });
 });
 ```
@@ -1081,7 +1216,7 @@ we won't get the right `testObj` in our test functions:
 ```js
 TP.test.getMethod('spy').describe('Test the spy function', function(testObj) {
     this.it('should create a new spy when invoked', function(testObj) {
-        this.expect(testObj()).to.be.defined();
+        this.expect(testObj()).to.be.valid();
     });
 });
 ```
@@ -1113,10 +1248,11 @@ default).
 ##### Local Type Tests
 
 When you want to ensure that a Type-level test is not inherited for use by
-subtypes you must make it a local test.
+subtypes you must make it a local test (i.e. omit the `Type` reference before
+the `.describe` statement).
 
 ```js
-TP.example.Foo.local.describe('Test Only Foo', function(testObj) {
+TP.example.Foo.describe('Test Only Foo', function(testObj) {
     this.it('does not publish this test', function() {
         ...
     });
@@ -1125,7 +1261,7 @@ TP.example.Foo.local.describe('Test Only Foo', function(testObj) {
 
 ##### Local Instance Tests
 
-When you `describe()` a test by messaging the `inst` reference of a type the
+When you `describe()` a test by messaging the `Inst` reference of a type the
 resulting test is placed on the type's "instance prototype". Those tests inherit
 since they're using the prototype chain.
 
