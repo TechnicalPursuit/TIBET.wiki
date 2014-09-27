@@ -189,7 +189,7 @@ target="_blank">The Tag Store&trade;</a> is a clearinghouse for TIBET tags
 and tools.
 - <a
 href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Summit"
-target="_blank">The Summit</a> is our upcoming hosted TIBET+CouchDB solution.
+target="_blank">TIBET Summit&trade;</a> is our upcoming hosted TIBET+CouchDB solution.
 
 
 <a name="elements" href="#"></a>
