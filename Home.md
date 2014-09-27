@@ -188,7 +188,7 @@ href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Tag-Store"
 target="_blank">The Tag Store&trade;</a> is a clearinghouse for TIBET tags
 and tools.
 - <a
-href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Summit"
+href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Summit"
 target="_blank">TIBET Summit&trade;</a> is our upcoming hosted TIBET+CouchDB solution.
 
 
