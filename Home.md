@@ -1,3 +1,12 @@
+<style>
+#wiki-rightbar {
+    display: none;
+}
+#wiki-body {
+    right-margin: 0;
+}
+</style>
+
 ### Welcome to the TIBET development wiki!
 
 Content here is focused on conceptual and design documentation for TIBET.
