@@ -9,6 +9,9 @@ Content here is focused on conceptual and design documentation for TIBET.
 For information on TIBET products and services visit <a
 href="http://technicalpursuit.com" target="_blank">technicalpursuit.com</a>.
 
+##### Read the <a href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-FAQ"
+target="_blank">TIBET FAQ</a> for answers to the most common questions.
+
 
 <a name="elements" href="#"></a>
 # The Elements Of TIBET
