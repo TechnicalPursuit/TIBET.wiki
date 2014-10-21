@@ -186,6 +186,9 @@ development tool.
 ### In The Cloud
 
 - <a
+href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-CouchDB"
+target="_blank">TIBET+CouchDB</a> provides a hyper-scalable pure-cloud platform.
+- <a
 href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Tag-Store"
 target="_blank">The Tag Store&trade;</a> is a clearinghouse for TIBET tags
 and tools.
