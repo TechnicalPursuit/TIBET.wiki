@@ -243,17 +243,21 @@ TIBET solutions.
 target="_blank">TIBET Forms</a> - Making sophisticated forms-based user
 interfaces.
 
-<a name="casestudies" href="#"></a>
-### Case Studies
+
+<a name="tutorials" href="#"></a>
+### Tutorials
 
 - <a href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-TodoMVC"
   target="_blank">TIBET TodoMVC</a> - A in-depth walkthrough of
 building <a href="http://todomvc.com/" target="_blank">TodoMVC</a> in TIBET.
 
+
 <a name="screencasts" href="#"></a>
 ### Screencasts
 
-Coming soon...
+- <a
+  href="https://github.com/TechnicalPursuit/TIBET/wiki/videos/TIBET-Init"
+  target="_blank">tibet init</a>  - tibet clone, init, start.
 
 <a name="porting" href="#"></a>
 ### TIBET For {xyz} Programmers
