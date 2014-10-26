@@ -256,7 +256,7 @@ building <a href="http://todomvc.com/" target="_blank">TodoMVC</a> in TIBET.
 ### Screencasts
 
 - <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/videos/TIBET-Init"
+  href="https://github.com/TechnicalPursuit/TIBET/wiki/videos/TIBET-Init.mp4"
   target="_blank">tibet init</a>  - tibet clone, init, start.
 
 <a name="porting" href="#"></a>
