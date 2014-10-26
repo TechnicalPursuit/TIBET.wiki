@@ -1,5 +1,5 @@
 From our earliest days building <a
-href="http://technicalpursuit.com/docs/TheOriginsOfTIBET.pdf"
+href="http://www.technicalpursuit.com/docs/TheOriginsOfTIBET.pdf"
 target="_blank">Enterprise-scale web applications</a> we realized
 eliminating HTTP overhead was central to creating high-performance,
 scalable, web applications. Coupled with that was the realization that
@@ -30,7 +30,7 @@ actually three layered modules:
 - [The MicroKernel](#microkernel) - Container-abstraction primitives and
   interfaces.
 - [The CS Kernel](#cskernel) - Language extension APIs for large applications.
-- [The UI Kernel](#uikernel) - UI primitives, types, templates, and styles. 
+- [The UI Kernel](#uikernel) - UI primitives, types, templates, and styles.
 
 The MicroKernel is the only layer of the kernel which must be loaded for
 all execution contexts and configurations.
@@ -61,7 +61,7 @@ file.
 
 One of the differences between TIBET and many other JavaScript frameworks is
 that TIBET is designed to load and stay resident, loading your application
-logic once per application activation, not repeatedly with every page. 
+logic once per application activation, not repeatedly with every page.
 
 For optimal single-page performance TIBET employes a unique multi-iframe design.
 
@@ -168,7 +168,7 @@ purpose however due to performance considerations.
 
 ##### XML API
 XML capabilities, particularly SAX parsing. Foundational for reading
-configuration data and processing low-level TIBET Shell scripts. 
+configuration data and processing low-level TIBET Shell scripts.
 The jsdom and jssax modules provide good source components here.
 
 ##### Config
@@ -190,9 +190,9 @@ portion of TIBET's signaling subsystem.
 
 ##### MoreIO
 IO routines to round out IO isolation layer. Additional IO primitives
-for CLI support. See ncurses etc. for examples of server-side support 
+for CLI support. See ncurses etc. for examples of server-side support
 for an interactive command line UI.
-  
+
 ##### Terminal IO
 Simple routines to normalize I/O specific to terminal or command line
 use. Provides a UI via alert, confirm, prompt, etc. for the CLI. Based
@@ -208,7 +208,7 @@ etc. but based on a fundamentally different approach based on manifests.
 One thing to be aware of, particularly with respect to the TMK, is that
 functionality in the TMK can be overwritten by subsequent layers of the
 kernel. Bootstrap-level functions can be replaced by more powerful ones
-as the kernel loads. 
+as the kernel loads.
 
 Our desire to support overlays within the kernel and as a means by which
 you can patch your applications has implications for how we structure
@@ -232,7 +232,7 @@ Kernel rather than the MicroKernel.
 # The Client/Server Kernel (TCK)
 
 The TIBET Client/Server (CS) Kernel provides language extensions to both
-client and server-side JavaScript containers. The primary focus of these 
+client and server-side JavaScript containers. The primary focus of these
 extensions is the construction of large-scale applications in JavaScript.
 
 Our experience tells us JavaScript has several weaknesses with respect
@@ -311,7 +311,7 @@ abstractions that are suitable on both client and server.
 # The UI Kernel (TUK)
 
 The TIBET UI Kernel (TUK) contains code which is only appropriate for
-delivery to devices with a standard web UI layer (aka containers which 
+delivery to devices with a standard web UI layer (aka containers which
 include a native Window object). As such, the UI kernel adds support for
 working with CSS, UI events, and other technologies which are not useful
 or appropriate in a typical server context.
@@ -350,7 +350,7 @@ LESS can be plugged in here. (LESS is supported by default).
 DOM support, specifically UI-hosted DOM operations. This differs from
 TIBET's lower-level XML support where the document object is not in a UI
 window, hence the DHTML moniker. We distinguish DOM from DHTML to the
-degree that DHTML is concerned with DOM manipulations which occur 
+degree that DHTML is concerned with DOM manipulations which occur
 within a Window context.
 
 ##### Graphics API
@@ -377,7 +377,7 @@ third to one half of the code. What's in the rest? The
 [Tag Library](The-TIBET-Tag-Library).
 
 This kernel+shell+tags approach is a central organizing model for TIBET.
-Every application loads the kernel, then loads whatever unique subset of tags 
+Every application loads the kernel, then loads whatever unique subset of tags
 and helper types is appropriate to the specific needs of that
 application. The shell serves as the execution engine for those tags,
 relying on the functionality of the kernel to provide a solid
