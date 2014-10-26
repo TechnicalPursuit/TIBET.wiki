@@ -158,9 +158,10 @@ target="_blank">Core Tags</a> - Using TIBET's built-in tags for fast authoring
 in markup.
 
 
+<a name="tools" href="#"></a>
 # Tools
 
-<a name="tools" href="#"></a>
+<a name="ontheserver" href="#"></a>
 ### On The Server
 
 - <a
@@ -171,6 +172,7 @@ target="_blank">The CLI</a> - A Node.js-based tool for application and server ma
 target="_blank">The TDS</a> - An optional Node.js development server for use with TIBET.
 
 
+<a name="intheclient" href="#"></a>
 ### In The Client
 
 - <a
@@ -183,6 +185,7 @@ target="_blank">The Sherpa&trade;</a> - An immersive, reflection-driven
 development tool.
 
 
+<a name="inthecloud" href="#"></a>
 ### In The Cloud
 
 - <a
@@ -197,9 +200,10 @@ href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Summit"
 target="_blank">TIBET Summit&trade;</a> is our upcoming hosted TIBET+CouchDB solution.
 
 
-<a name="elements" href="#"></a>
+<a name="additional" href="#"></a>
 # Additional Reading
 
+<a name="process" href="#"></a>
 ### Development Process
 
 - <a
@@ -246,7 +250,13 @@ interfaces.
   target="_blank">TIBET TodoMVC</a> - A in-depth walkthrough of
 building <a href="http://todomvc.com/" target="_blank">TodoMVC</a> in TIBET.
 
-### TIBET For \_\_\_\_\_ Programmers
+<a name="screencasts" href="#"></a>
+### Screencasts
+
+Coming soon...
+
+<a name="porting" href="#"></a>
+### TIBET For {xyz} Programmers
 
 - <a
   href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-For-JavaScript"
@@ -256,8 +266,8 @@ parts.
   href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-For-Knockout"
   target="_blank">TIBET For Knockout Developers</a> - Mapping Knockout patterns
 to TIBET.
-<a name="whitepapers" href="#"></a>
 
+<a name="whitepapers" href="#"></a>
 ### White Papers
 
 - <a href="http://technicalpursuit.com/docs/TheZenOfTIBET.pdf"
