@@ -2,6 +2,10 @@
 
 ##### Review the <a href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-FAQ" target="_blank">TIBET FAQ</a> for answers to the most common questions.
 
+##### Check out our <a href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Roadmap" target="_blank">TIBET Roadmap</a> for a look at our near-term targets.
+
+
+
 Content here is focused on conceptual and design documentation for TIBET.
 
 ##### NOTE some documents are forward-looking (Specification-by-Example).
@@ -285,4 +289,3 @@ are our focus.
   href="http://www.technicalpursuit.com/docs/TheOriginsOfTIBET.pdf"
 target="_blank">The Origins Of TIBET</a> - The evolution of TIBET from 1997 to
 the present.
-
