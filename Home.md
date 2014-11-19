@@ -8,7 +8,7 @@
 
 
 
-## Content here is focused on conceptual and design documentation for TIBET.
+### Content here is focused on conceptual and design documentation, some of which is _forward looking_.
 
 ##### NOTE some documents are forward-looking (Specification-by-Example).
 
