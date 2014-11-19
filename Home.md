@@ -4,7 +4,7 @@
 
 ##### Review the <a href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-FAQ" target="_blank">TIBET FAQ</a> for answers to the most common questions.
 
-##### Check out our <a href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Roadmap" target="_blank">TIBET Roadmap</a> for a look at our near-term targets.
+##### Check out the <a href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Roadmap" target="_blank">TIBET Roadmap</a> for a look at our near-term targets.
 
 
 
