@@ -97,15 +97,16 @@ TP.example.NewType.Type.defineMethod('init', function(a, b) {
 ```
 
 If you want to return a completely different object for use as the new instance
-simply return it:
+simply return it (this should be used sparingly and is not recommended):
 
 ```js
 TP.example.NewType.Type.defineMethod('init', function(a, b) {
     //  Make sure to 'up' to our supertype
     this.callNextMethod();
 
-    //  Ugly example...
-    return { x: a, y: b };
+    //  Ugly example... this returns a TP.lang.Hash when the author making the
+    //  `.construct()` call is expecting an instance of `TP.example.NewType`.
+    return TP.hc('lastName', 'Smith', 'firstName', 'Joe');
 });
 ```
 
