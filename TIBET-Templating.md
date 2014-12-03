@@ -48,7 +48,7 @@ to take:
 The `'#'` character:
 
 If the pattern has exactly the same number of `'#'` characters as the source
-number has digits, the number is formatted appropriately: 
+number has digits, the number is formatted appropriately:
 
 ```js
 (123.45).format('#{###.##}'); // -> 123.45
@@ -770,10 +770,10 @@ which produces:
 This is a row value: second
 ```
 
-Of course, we probably want to invoke the 'rowTemplate' template as a 'partial' 
+Of course, we probably want to invoke the 'rowTemplate' template as a 'partial'
 from another template. Given prior examples, this works how you might expect -
-just invoke it with our 'dot-percent' syntax using the name that we registered 
-the template under as the expression format. Because we're formatting the whole 
+just invoke it with our 'dot-percent' syntax using the name that we registered
+the template under as the expression format. Because we're formatting the whole
 Array, we need to iterate over each entry to format it, so we use
 'dot-percent-splat':
 
@@ -984,7 +984,8 @@ templateElem = TP.wrap(TP.xhtmlnode('<span><span id="header">The header is: {{va
 TP.uc('urn:tibet:tableTemplate').setResource(templateElem);
 ```
 
-and then use it (note the use of an XPointer 'barename' here):
+and then use it (note the use of an XPointer 'barename' - an ID reference -
+here):
 
 ```js
 //  Invoke the template, but refer only to the 'body' element
