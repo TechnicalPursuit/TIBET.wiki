@@ -282,8 +282,8 @@ to TIBET.
   target="_blank">The Zen Of TIBET</a> - The problems, principles, and
 priorities behind TIBET.
 - <a
-  href="http://www.technicalpursuit.com/docs/TheKeysToTIBET.pdf"
-target="_blank">The Keys To TIBET</a> - Architecture and authoring model
+  href="http://www.technicalpursuit.com/docs/TheAxesOfTIBET.pdf"
+target="_blank">The Axes Of TIBET</a> - Architecture and authoring model
 are our focus.
 - <a
   href="http://www.technicalpursuit.com/docs/TheOriginsOfTIBET.pdf"
