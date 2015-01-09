@@ -33,7 +33,7 @@ For example, TIBET uses a `.construct()` method rather than the `new` keyword to
 create new instances. Likewise, TIBET uses `.set()` and `.get()` methods rather
 than direct property access for all attribute manipulations.
 
-Our [TIBET vs. JavaScript](TIBET-vs-JS) document gives you the full list
+Our [TIBET For JavaScript](TIBET-For-JavaScript) document gives you the full list
 of differences when writing TIBET rather than native JavaScript. It's
 not a huge list, but some of the changes aren't optional if you want
 your TIBET applications to function properly.
@@ -123,8 +123,8 @@ messaging support is outside of TIBET's scope, it's a natural feature of the
 underlying platform.
 
 Unfortunately the JavaScript language doesn't use messaging for some of it's most
-critical functionality. Instead JavaScript has taken a "keyword" approach which
-robs it of significant power. 
+critical functionality. Instead JavaScript has taken a 'keyword' approach which
+robs it of significant power.
 
 TIBET changes that, replacing most keywords with methods, putting control back
 in your hands.
@@ -138,9 +138,9 @@ While inheritance is a bit orthoganal to pure OO we consider it a first-class
 citizen in TIBET because it has such a direct impact on how types, their
 attributes, and their methods are defined.
 
-There's a good discussion in [TIBET vs. JavaScript](TIBET-vs-JS) about the shift
-from keywords to methods as they relate to type construction. We'll simply
-summarize the TIBET API here.
+There's a good discussion in [TIBET For JavaScript](TIBET-For-JavaScript) about
+the shift from keywords to methods as they relate to type construction. We'll
+simply summarize the TIBET API here.
 
 #### Inheritance Structure
 
@@ -150,7 +150,7 @@ JavaScript 'under the covers', the API they present imposes a 'classical
 inheritance' approach for ease-of-use. That being said, the dynamic nature of
 JavaScript allows quite a bit of flexibility here.
 
-##### Define A Subtype: 
+##### Define A Subtype:
 
 This is the general form of defining a subtype of an existing type:
 
@@ -175,10 +175,10 @@ anInstanceOfMyType = MyType.construct();
 
 Note the use of a message to a type object to construct instances here. This is
 in contrast to JavaScript's `new` keyword. See the
-[TIBET vs. JavaScript](TIBET-vs-JS) document about why `new` cannot be used in
-conjunction with TIBET's type system.
+[TIBET For JavaScript](TIBET-For-JavaScript) document about why `new` cannot be
+used in conjunction with TIBET's type system.
 
-##### Define A Namespaced Subtype: 
+##### Define A Namespaced Subtype:
 
 This is the general form of defining a namespaced subtype of an existing type:
 
@@ -208,10 +208,22 @@ application:
 TP.lang.Object.defineSubtype('APP.MyType');
 ```
 
-Note that, because in TIBET 'custom elements' are modeled via types, subtypes of
-the TIBET-defined `TP.core.ElementNode` type can also be defined using a colon
-(`:`) separator for readability. TIBET normalizes this to a `.` for when
-referring to this type in the rest of the system:
+One convenience that TIBET provides is that subtypes of a type are automatically
+placed into the same namespace as the type they're inheriting from. So these two
+statements are equivalent:
+
+```js
+APP.MyType.defineSubtype('MySubType');
+//  IS THE SAME AS
+APP.MyType.defineSubtype('APP.MySubType');
+```
+
+###### Custom TIBET tags are just TIBET types:
+
+Note that, because in TIBET 'custom tags' are modeled via types, subtypes of the
+TIBET-defined `TP.core.ElementNode` type can also be defined using a colon (`:`)
+separator for readability. TIBET normalizes this to a `.` for when referring to
+this type in the rest of the system:
 
 ```js
 TP.core.Element.defineSubtype('mycorp:header');
@@ -223,11 +235,21 @@ This can be now referred to in this way:
 var newHeadInst = mycorp.header.construct();
 ```
 
-Note that custom tag types are very seldom used in this way (instances are
+Note that custom tag types are very seldom constructed this way (instances are
 created for you when you `TP.wrap()` an element reference or use a call which
-returns a wrapped element). As an aside, when using custom tags in your page,
-you should also be defining an XML namespace that matches (in this case)
-`'mycorp'`: `xmlns:mycorp="http://www.mycorp.com"`.
+returns a wrapped element).
+
+As an aside, when using custom tags in your page, you should also be defining an
+XML namespace that matches (in this case) and registering it with the following
+call:
+
+```js
+TP.w3.Xmlns.registerNSInfo('http://www.mycorp.com', TP.hc('prefix', 'mycorp'));
+```
+
+Note that TIBET's application template does this for you for a single 'starter'
+namespace corresponding to your app when you perform a `tibet clone` operation,
+but you will need to do it for additional namespaces you wish to define.
 
 #### Behavior Definition
 
@@ -235,7 +257,7 @@ TIBET has a very structured way of adding behavior to types. This provides a
 robust way of managing the inevitable complexity that comes with managing
 'type', 'instance' and 'local' level behavior.
 
-##### Define A Type Method (inherited by subtypes): 
+##### Define A Type Method (inherited by subtypes):
 
 This is the general form of defining a type method on a TIBET type:
 
@@ -266,8 +288,8 @@ We can use this method by messaging the type directly:
 var stuff = APP.MyType.getStuff();
 ```
 
-Note that instances of this type will ***not*** respond to `doStuff` since it is
-a 'type method':
+Note that instances of this type will ***not*** respond to `getStuff` since it
+is a 'type method':
 
 ```js
 //  NO!!! This will not work - getStuff is a type method!
@@ -286,7 +308,7 @@ APP.MyType.defineSubtype('APP.MySubType');
 var stuff = APP.MySubType.getStuff();
 ```
 
-##### Define An Instance Method (inherited by subtype instances): 
+##### Define An Instance Method (inherited by subtype instances):
 
 This is the general form of defining an instance method on a TIBET type:
 
@@ -678,7 +700,7 @@ You can define a one-time initializer for a type by defining an `initialize`
 type method:
 
 ```js
-<TypeRef>.Type.defineMethod('initialize', function() { 
+<TypeRef>.Type.defineMethod('initialize', function() {
     // DO NOT CALL callNextMethod here!
 
     // Perform one-time type configuration...
@@ -735,7 +757,7 @@ variant:
 <TypeRef>.Inst.defineMethod('doX', function() {
     // Adjust parameters as needed...
 
-    // Call super with explicit parameters. 
+    // Call super with explicit parameters.
     this.callNextMethod(a, b, c, ...);
 
     // More custom stuff here...
@@ -749,7 +771,7 @@ get an instance, then invokes the `init()` method of that instance.
 
 Normally you can simply override `init()` and you're all set. But what if you
 want your type to manage allocation differently? Perhaps you want to manage a
-singleton, or count instance creations, etc. 
+singleton, or count instance creations, etc.
 
 In those cases you can override `construct()`, which effectively puts you ahead
 of the invocation of the underlying `new` invocation which typically happens in
@@ -757,12 +779,12 @@ the allocator.
 
 ```js
 <TypeRef>.Type.defineMethod('construct', function() {
-    //  Manage object creation here. usually via a 
+    //  Manage object creation here. usually via a
     //  callNextMethod(), but possibly this.$alloc()
     var inst = ....
 
     //  Be sure to invoke 'init' and return it's value.
-    return inst.init(); 
+    return inst.init();
 });
 ```
 
@@ -783,7 +805,7 @@ When the `get()` method is invoked, TIBET first looks for a method of the name
 `getBlah` where `Blah` is the title case version of whatever you've queried for.
 So in our example, TIBET would attempt to find a `getLastname()` method to
 invoke. If found, that method is run. If not, the `get()` call resorts to
-calling a lower-level routine (`$get()`) to access the data. 
+calling a lower-level routine (`$get()`) to access the data.
 
 The `set()` call operates in precisely the inverse fashion, with the additional
 feature that `set()` will signal a state change notification if the new value
@@ -795,7 +817,7 @@ The nice thing about this approach is:
 - you don't have to write hundreds of `setBlah`/`getBlah` methods, and
 - consumers of types can use a late-bound and specializable API.
 
-The best part of the TIBET approach is the impact on maintainability. 
+The best part of the TIBET approach is the impact on maintainability.
 
 As you need to implement smarter setters and getters in your application they
 automatically get used, without you having to go back and update the code that
@@ -803,7 +825,7 @@ calls them.
 
 If all this sounds similar to the behavior of the setter and getter
 functionality which has found its way into modern browsers via ECMAScript
-Edition 5, it should. Even still, we believe even in modern environments having 
+Edition 5, it should. Even still, we believe even in modern environments having
 complete control over the API via methods you can override and extend with
 additional parameters is worth it.
 
@@ -812,73 +834,25 @@ additional parameters is worth it.
 As defined, polymorphism just means that different objects of random types can
 respond to a message.
 
-In TIBET you can provide the implementations which back those messages in a
+In TIBET you can provide the implementations which 'back' those messages in a
 number of ways:
 
 - Inheritance - Types across the system can inherit their method
-  implementations.
+  implementations. We discussed inheritance above.
 - Traits - Traits are a mechanism used to provide a form of multiple
   inheritance. They avoid many of the problems with multiple inheritance by
   providing mechanisms for explict conflict resolution of same-named methods.
-- Inference - Objects can perform automatic type conversion to an implementing
-  type.
 
 Of these three, two are particularly interesting since they diverge from how
 many other systems work.
 
 ##### Traits
 
+Oh yes... TIBET has multiple inheritance. TIBET's multiple inheritance system is
+inspired by a 'Traits'-based model - an implementation of which can be found in
+the `traits.js` open source library.
+
 !!! TODO !!!
-
-##### Inferencing
-
-When methods are defined in TIBET the system keeps track of which objects
-implement each method signature as part of the system's metadata. The system
-also creates a default implementation as a method backstop. 
-
-The result is a TIBET implementation of something similar to Smalltalk's
-`doesNotUnderstand:` (DNU), Objective-C's `forwardInvocation:`, or Ruby's
-`method_missing()`. TIBET's handling of a DNU is where things get interesting.
-
-As a trivial example let's say you have a String and you'd like to round the
-value. You want to say:
-
-```js
-'123.45'.round(); 
-```
-
-By default Strings don't respond to `.round()`. But Numbers do and Strings know
-how to transform themselves into Numbers. Thanks to its metadata TIBET knows
-this and can use it to resolve that unimplemented method for us.
-
-Moreover, TIBET is smart about the transformation and performs this process by
-creating a `.round()` method for Strings and storing it on the object/type in
-question so the next time you invoke `.round()` there’s no overhead:
-
-Here's a sample of TIBET's log output for that operation: 
-
-```js
-1005162316358 INFER: String 123.45 triggered DNU round()
-1005162316361 INFER: Checking Guardians for round()
-1005162316364 INFER: Checking Guardians for round() failed to produce results.
-1005162316366 INFER: Inferring this.asNumber().round()
-1005162316369 INFER: Invoking 123.45.asNumber().round();
-1005162316372 INFER: Generating method:
-var obj, res;
-obj = this.asNumber();
-res = obj.round.apply(obj, arguments);
-return res;
-```
-
-In the case of TIBET, running the system actually makes it both faster and
-_smarter_. Inferred functionality can be saved for future use. In a sense, you
-can write your application more quickly because TIBET is literally writing some
-of it for you.
-
-Of course, the implication for polymorphism should also be clear. Objects that
-don't respond directly to certain methods can often be treated polymorphically
-by TIBET. The inferencer will do the work of writing all those wrapper functions
-for you.
 
 # Summary
 

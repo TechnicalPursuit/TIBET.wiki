@@ -61,7 +61,7 @@ handler for, but that's all. The connection itself is completely automatic.
 ### Auto-Binding (Model to Controller)
 
 Assuming we have a model with an ID of CurrentEmployee, if we change the model
-using any mutator such as `set('salary')`, `setSalary()`, etc. a `Change` signal 
+using any mutator such as `set('salary')`, `setSalary()`, etc. a `Change` signal
 will be triggered. Since the Application and URI controllers are in every signal
 responder chain we can implement a handler to reflect these changes in the UI:
 
@@ -73,7 +73,7 @@ APP.TestApp.defineHandler('onLnameChangeOfCurrentEmployee', function(signal) {
     //  TP.sys.uidoc() gives us the document of the current UI 'canvas' and
     //  this call returns a TIBET 'wrapper' around the element
     var field = TP.sys.uidoc().getElementById('lname');
-    field.set('value', value); 
+    field.set('value', value);
 });
 ```
 
@@ -97,10 +97,10 @@ APP.TestApp.defineHandler('onLnameChange', function(signal) {
     //  this call returns a TIBET 'wrapper' around the element
     var field = TP.sys.uidoc().getElementById('lname');
     var model = TP.uc('currentEmployee');
-    
+
     // Pass false as the final parameter, turning off notifications.
     model.set('lname', value, false);
-    field.set('value', value, false); 
+    field.set('value', value, false);
 });
 ```
 
@@ -112,7 +112,7 @@ place so we don't have to worry about recursive notification. Even so, we
 can keep things more efficient by passing false to the `set()` calls to skip
 notification checks.
 
-## Simple Binding 
+## Simple Binding
 
 If you look at the code in the previous examples you start to see a common
 pattern of getting a value, getting an object, and setting one of the object's
@@ -123,8 +123,8 @@ boilerplate code.
 In TIBET the characters used to signal an expression to be processed is a
 variation on TIBET's templating syntax. In templates, double braces (`'{{'` and
 `'}}'`) are used to denote a place for live data in the surrounding static
-content. In data binding, we simply use triple braces on each side - `'{{{'`
-and `'}}}'`.
+content. In data binding, we simply use double square brackets on each side -
+`'[['` and `']]'`.
 
 Expressions processed by the binding subsystem ultimately resolve to TIBET URIs,
 which means you have a fair amount of flexibility in specifying your data
@@ -133,14 +133,14 @@ attribute to refer to the data to be processed by your expressions. Here is an
 example URN that holds a piece of TIBET data:
 
 ```xhtml
-<input type="text" bind:scope="urn:tibet:currentEmployee" value="{{{lname}}}"/>
+<input type="text" bind:scope="urn:tibet:currentEmployee" value="[[lname]]"/>
 ```
 
 You can also place the data path syntax for a binding outside of an element to
 set the text content of the element:
 
 ```xhtml
-<span bind:scope="urn:tibet:currentEmployee">{{{lname}}}</span>
+<span bind:scope="urn:tibet:currentEmployee">[[lname]]</span>
 ```
 
 In this latter case we've effectively created a read-only bind since there's no
@@ -159,7 +159,7 @@ bind them to the right source data type.
 ### Access Paths and XPointers
 
 It should be noted that the data in the example above is accessible via the
-XPath/XPointer expression: `urn:tibet:currentEmployee#jpath(lname)`
+XPath/XPointer expression: `urn:tibet:currentEmployee#tibet(lname)`
 
 You may be unfamiliar with this syntax, so a short explanation is in order. To
 reference data in URIs, TIBET uses the W3C standard 'XPointer' syntax. This
@@ -195,13 +195,13 @@ http://www.foo.com/data.xml#xpath1(//*)
 An alternative to this to reference JSON data would be:
 
 ```xhtml
-http://www.foo.com/rest/endpoint#jpath(data.results)
+http://www.foo.com/rest/endpoint#tibet(data.results)
 ```
 
-Here you see usage of TIBET's `#jpath(...)` XPointer scheme. This is a
-TIBET-supported scheme that allows you to query JavaScript data using a more
-powerful variation of the popular 'JSONPath' JSON querying language. We'll see
-more examples of this below.
+Here you see usage of TIBET's `#tibet(...)` XPointer scheme. This is a
+TIBET-supported scheme that allows you to query JavaScript data using a TIBET
+variation of the popular 'JSONPath' JSON querying language. We'll see more
+examples of this below.
 
 By supporting XPointer syntax TIBET allows clean, durable and
 standards-compliant access to either local or remote data across the system.
@@ -214,11 +214,12 @@ For more information on access paths, see
 Because 'TIBET URNs' (i.e. URNs formed by `urn:tibet:`) are so common, TIBET
 allows a shorthand form to be used - `urn::`. This means that the
 `urn:tibet:currentEmployee` syntax that you see above can be shortened to
-`urn::currentEmployee`. The remaining examples in this document will use this
-shortened form.
+`urn:tibet:currentEmployee`.
 
 For more information on URIs, including URNs and 'virtual' URIs, see
 [TIBET URIs](TIBET-URIs).
+
+> Note: URN shorthand syntax is not currently supported in this release
 
 ## Binding Scopes
 
@@ -235,22 +236,22 @@ attribute on each one (see below for more information on `bind:io` and attendant
 attributes):
 
 ```xhtml
-<form bind:scope="urn::currentEmployee">
-    <input type="text" value="{{{fname}}}"/>
-    <input type="text" value="{{{lname}}}"/>
-    <input type="text" value="{{{phone}}}"/>
-    <input type="text" value="{{{dob}}}"/>
-    <input type="text" value="{{{salary}}}"/>
+<form bind:scope="urn:tibet:currentEmployee">
+    <input type="text" value="[[fname]]"/>
+    <input type="text" value="[[lname]]"/>
+    <input type="text" value="[[phone]]"/>
+    <input type="text" value="[[dob]]"/>
+    <input type="text" value="[[salary]]"/>
 </form>
 ```
 
 You can nest scopes to any degree, the only caveat is that each relative path
 segment must make sense as input to a series of `.get()` calls. In the previous
 example the `fname` bind is equivalent to
-`TP.uc('urn::currentEmployee').get('fname')` (the `TP.uc()` call creates and
+`TP.uc('urn:tibet:currentEmployee').get('fname')` (the `TP.uc()` call creates and
 uniques instances of TIBET URIs).
 
-Note here that, unlike the previous simple example, there is no `#jpath(...)`
+Note here that, unlike the previous simple example, there is no `#tibet(...)`
 scheme indicator anywhere to be found. This is because it is simply not needed.
 The URI has already been formed in the outer scope and, as long as the `get()`
 chain can be computed by traversal, the scheme isn't relevant.
@@ -258,18 +259,18 @@ chain can be computed by traversal, the scheme isn't relevant.
 Let's look at a more complex example involving nested scopes:
 
 ```xhtml
-<body bind:scope="urn::currentData">
+<body bind:scope="urn:tibet:currentData">
     <span bind:scope="employee">
         <header>
-            <h1>{{{fname}}} {{{lname}}}</h1>
+            <h1>[[fname]] [[lname]]</h1>
         </header>
 
         <form>
-            <input type="text" value="{{{fname}}}"/>
-            <input type="text" value="{{{lname}}}"/>
-            <input type="text" value="{{{phone}}}"/>
-            <input type="text" value="{{{dob}}}"/>
-            <input type="text" value="{{{salary}}}"/>
+            <input type="text" value="[[fname]]"/>
+            <input type="text" value="[[lname]]"/>
+            <input type="text" value="[[phone]]"/>
+            <input type="text" value="[[dob]]"/>
+            <input type="text" value="[[salary]]"/>
         </form>
     </span>
 
@@ -282,7 +283,7 @@ Note that if you were to 'flatten' one of these expressions (say, the one
 referring to the first name) into a standalone URL, you would see the following:
 
 ```
-urn::currentData#jpath(employee.fname)
+urn:tibet:currentData#tibet(employee.fname)
 ```
 
 #### Via TIBET types
@@ -300,15 +301,15 @@ Let's repeat our last scoping example, this time using a TIBET
 <body bind:scope="EmployeeController">
     <span bind:scope="currentEmployee">
         <header>
-            <h1>{{{fname}}} {{{lname}}}</h1>
+            <h1>[[fname]] [[lname]]</h1>
         </header>
 
         <form>
-            <input type="text" value="{{{fname}}}"/>
-            <input type="text" value="{{{lname}}}"/>
-            <input type="text" value="{{{phone}}}"/>
-            <input type="text" value="{{{dob}}}"/>
-            <input type="text" value="{{{salary}}}"/>
+            <input type="text" value="[[fname]]"/>
+            <input type="text" value="[[lname]]"/>
+            <input type="text" value="[[phone]]"/>
+            <input type="text" value="[[dob]]"/>
+            <input type="text" value="[[salary]]"/>
         </form>
     </span>
 
@@ -328,7 +329,7 @@ The following code implements what is needed to support the updated markup:
 //  This assumes that 'APP.EmployeeController' has been created as a subtype of
 //  'TP.core.Controller'
 APP.EmployeeController.Type.defineMethod('getCurrentEmployee', function() {
-    TP.uc('urn::currentEmployee'));
+    TP.uc('urn:tibet:currentEmployee'));
 });
 ```
 
@@ -345,15 +346,15 @@ We could have implemented our previous page without an `EmployeeController`:
 <body>
     <span bind:scope="currentEmployee">
         <header>
-            <h1>{{{fname}}} {{{lname}}}</h1>
+            <h1>[[fname]] [[lname]]</h1>
         </header>
 
         <form>
-            <input type="text" value="{{{fname}}}"/>
-            <input type="text" value="{{{lname}}}"/>
-            <input type="text" value="{{{phone}}}"/>
-            <input type="text" value="{{{dob}}}"/>
-            <input type="text" value="{{{salary}}}"/>
+            <input type="text" value="[[fname]]"/>
+            <input type="text" value="[[lname]]"/>
+            <input type="text" value="[[phone]]"/>
+            <input type="text" value="[[dob]]"/>
+            <input type="text" value="[[salary]]"/>
         </form>
     </span>
 
@@ -367,8 +368,8 @@ As long as we implement the following code our binds work as expected:
 ```js
 //  This assumes that 'APP.TestApp' has been created as a subtype of
 //  'TP.core.Application'
-APP.TestApp.Type.defineAttribute('currentEmployee', 
-    TP.uc('urn::currentEmployee'));
+APP.TestApp.Type.defineAttribute('currentEmployee',
+    TP.uc('urn:tibet:currentEmployee'));
 
 APP.TestApp.defineHandler('getCurrentEmployee', function(signal) {
     //  Note how we use $get() here to avoid recursion - get('currentEmployee')
@@ -392,19 +393,19 @@ specified in the path and the scoping chain is ignored for that expression:
     <span bind:scope="currentEmployee">
         <header>
             <!-- These pay attention to the bind scope as established by the 'bind:scope' attribute -->
-            <h1>{{{fname}}} {{{lname}}}</h1>
+            <h1>[[fname]] [[lname]]</h1>
         </header>
 
         <form>
             <!-- This does NOT pay attention to the bind scope - '^' denotes a top-level reference in JSONPath -->
-            <span>There are: {{{^employeecount}}} employees.</span>
+            <span>There are: [[^employeecount]] employees.</span>
 
             <!-- These pay attention to the bind scope -->
-            <input type="text" value="{{{fname}}}"/>
-            <input type="text" value="{{{lname}}}"/>
-            <input type="text" value="{{{phone}}}"/>
-            <input type="text" value="{{{dob}}}"/>
-            <input type="text" value="{{{salary}}}"/>
+            <input type="text" value="[[fname]]"/>
+            <input type="text" value="[[lname]]"/>
+            <input type="text" value="[[phone]]"/>
+            <input type="text" value="[[dob]]"/>
+            <input type="text" value="[[salary]]"/>
         </form>
     </span>
 
@@ -412,6 +413,8 @@ specified in the path and the scoping chain is ignored for that expression:
 
 </body>
 ```
+
+> Note: Type-level bind scoping is not currently supported in this release
 
 ## Repeating Binds
 
@@ -437,11 +440,11 @@ includes a `bind:repeat` attribute referencing `employees` as a model object.
 
     <tbody>
         <tr bind:repeat="employees">
-            <td><input type="text" value="{{{fname}}}"/></td>
-            <td><input type="text" value="{{{lname}}}"/></td>
-            <td><input type="text" value="{{{phone}}}"/></td>
-            <td><input type="text" value="{{{dob}}}"/></td>
-            <td><input type="text" value="{{{salary}}}"/></td>
+            <td><input type="text" value="[[fname]]"/></td>
+            <td><input type="text" value="[[lname]]"/></td>
+            <td><input type="text" value="[[phone]]"/></td>
+            <td><input type="text" value="[[dob]]"/></td>
+            <td><input type="text" value="[[salary]]"/></td>
         </tr>
     </tbody>
 </table>
@@ -503,10 +506,10 @@ each field from that scope to display the nested table information.
     <tbody>
         <tr bind:repeat="employees">
 
-            <td><input type="text" value="{{{fname}}}"/></td>
-            <td><input type="text" value="{{{lname}}}"/></td>
-            <td><input type="text" value="{{{phone}}}"/></td>
-            <td><input type="text" value="{{{dob}}}"/></td>
+            <td><input type="text" value="[[fname]]"/></td>
+            <td><input type="text" value="[[lname]]"/></td>
+            <td><input type="text" value="[[phone]]"/></td>
+            <td><input type="text" value="[[dob]]"/></td>
             <td>
                 <table>
                     <thead>
@@ -520,10 +523,10 @@ each field from that scope to display the nested table information.
 
                     <tbody>
                         <tr bind:scope="address">
-                            <td><input type="text" value="{{{street}}}"/></td>
-                            <td><input type="text" value="{{{city}}}"/></td>
-                            <td><input type="text" value="{{{state}}}"/></td>
-                            <td><input type="text" value="{{{zip}}}"/></td>
+                            <td><input type="text" value="[[street]]"/></td>
+                            <td><input type="text" value="[[city]]"/></td>
+                            <td><input type="text" value="[[state]]"/></td>
+                            <td><input type="text" value="[[zip]]"/></td>
                         </tr>
                     </tbody>
                 </table>
@@ -535,10 +538,13 @@ each field from that scope to display the nested table information.
 </table>
 ```
 
-Note that you're working with nested repeats TIBET will automatically update
-certain variables for use by your template. These include `$ITEM`, `$INDEX` and
-other variables. These are updated within each nested scope to ensure that the
-appropriate variable resolution occurs for each iteration context.
+Note that when you're working with nested repeats TIBET will automatically
+update certain variables for use by your template. These include `$ITEM`,
+`$INDEX` and other variables. These are updated within each nested scope to
+ensure that the appropriate variable resolution occurs for each iteration
+context.
+
+> Note: Binding variables are not currently supported in this release
 
 ## Conditional Binds
 
@@ -553,19 +559,21 @@ value to change.
 ```xhtml
     <span bind:scope="currentEmployee">
         <form>
-            <input type="text" value="{{{fname}}}"/>
-            <input type="text" value="{{{lname}}}"/>
-            <input type="text" value="{{{phone}}}"/>
-            <input type="text" value="{{{dob}}}"/>
-            <input type="text" value="{{{salary}}}"/>
+            <input type="text" value="[[fname]]"/>
+            <input type="text" value="[[lname]]"/>
+            <input type="text" value="[[phone]]"/>
+            <input type="text" value="[[dob]]"/>
+            <input type="text" value="[[salary]]"/>
             <!-- Read below about the 'exist:' namespace -->
-            <input type="checkbox" exist:checked="{{{isUSCitizen}}}"/>
-            <span bind:if="{{{isUSCitizen}}}">
-                <input type="text" value="{{{SSNNumber}}}"/>
+            <input type="checkbox" exist:checked="[[isUSCitizen]]"/>
+            <span bind:if="[[isUSCitizen]]">
+                <input type="text" value="[[SSNNumber]]"/>
             </span>
         </form>
     </span>
 ```
+
+> Note: Conditional binding is not currently supported in this release
 
 ## CRUD Support
 
@@ -624,7 +632,7 @@ values.
 
 Retrieve operations are what most binds do by default. In our examples thus far
 we've identified a model and the resulting record(s) are read and processed by
-whatever logic our tags and attributes imply. 
+whatever logic our tags and attributes imply.
 
 Retrieve expressions are processed by TIBET as access paths, paths which
 essentially define a sequence of `get()` calls. The `get()` calls are rooted at
@@ -651,11 +659,11 @@ the fly.
 
 ```xhtml
 <tr bind:repeat="employees">
-    <td><input type="text" value="{{{$_.fname}}}"/></td>
-    <td><input type="text" value="{{{$_.lname}}}"/></td>
-    <td><input type="text" value="{{{$_.phone}}}"/></td>
-    <td><input type="text" value="{{{$_.dob}}}"/></td>
-    <td><input type="text" value="{{{$_.salary}}}"/></td>
+    <td><input type="text" value="[[$_.fname]]"/></td>
+    <td><input type="text" value="[[$_.lname]]"/></td>
+    <td><input type="text" value="[[$_.phone]]"/></td>
+    <td><input type="text" value="[[$_.dob]]"/></td>
+    <td><input type="text" value="[[$_.salary]]"/></td>
 </tr>
 ```
 
@@ -664,11 +672,11 @@ target:
 
 ```xhtml
 <form bind:scope="currentEmployee">
-    <input type="text" value="{{{fname}}}"/>
-    <input type="text" value="{{{lname}}}"/>
-    <input type="text" value="{{{phone}}}"/>
-    <input type="text" value="{{{dob}}}"/>
-    <input type="text" value="{{{salary}}}"/>
+    <input type="text" value="[[fname]]"/>
+    <input type="text" value="[[lname]]"/>
+    <input type="text" value="[[phone]]"/>
+    <input type="text" value="[[dob]]"/>
+    <input type="text" value="[[salary]]"/>
 </form>
 ```
 
@@ -716,6 +724,8 @@ The Content hierarchy not only includes support for CRUD methods but support for
 associating a schema (either XML Schema or JSON Schema) with the content being
 managed. This allows you to create smart data with a minimum of code. See the
 [Defining a content object with a schema] section for more information.
+
+> Note: CRUD signaling and handling is not currently supported in this release
 
 ### Model Targeting
 
@@ -777,10 +787,12 @@ $SELECTION      The currently selected item     The currently selected item
 $*              Alias for $SELECTION            Alias for $SELECTION
 ```
 
+> Note: Binding variables are not currently supported in this release
+
 ## Binds Impact The Responder Chain
 
 As implied by our discussion of the `bind:scope` attribute, binding attributes
-can alter the responder chain. 
+can alter the responder chain.
 
 In the absence of binding attributes only your Application and URI controller
 objects are in the responder chain for `Change` or `*Item` signals. If you think
@@ -852,7 +864,7 @@ A two-way bind to the element's value uses the `bind:io` attribute:
 ```xhtml
 <!-- Two-way binding using 'bind:io' -->
 <!-- This assumes we're binding the 'value' property of the element, as per the discussion above -->
-<input type="text" bind:io="urn::currentEmployee#jpath(lname)"/>
+<input type="text" bind:io="urn:tibet:currentEmployee#tibet(lname)"/>
 ```
 
 With this syntax you can quickly do common binds for form elements where the
@@ -866,7 +878,7 @@ accomplished using the `bind:in` attribute:
 ```xhtml
 <!-- One-way binding - read only using 'bind:in' -->
 <!-- This assumes we're binding the 'value' property of the element, as per the discussion above -->
-<span bind:in="urn::currentEmployee#jpath(lname)"/>
+<span bind:in="urn:tibet:currentEmployee#tibet(lname)"/>
 ```
 
 Here we've set up a read-only binding which ensures that if the
@@ -877,12 +889,12 @@ observations/handlers is configured.
 ##### Write-Only Binds
 
 You might wonder what a write-only bind would be good for. It turns out they're
-useful for controls which need to trigger activity on the model without setting 
+useful for controls which need to trigger activity on the model without setting
 a value. Examples include add or delete buttons related to CRUD operations:
 
 ```xhtml
 <!-- One-way binding - write only using 'bind:out' -->
-<button id="add-item" bind:out="urn::employees">Add Item</button>
+<button id="add-item" bind:out="urn:tibet:employees">Add Item</button>
 ```
 
 The `bind:out` attribute defines a target for the bind but doesn't set up any
@@ -927,10 +939,10 @@ often be inferred and left off:
 
 <!-- On many occasions, 'bind:in' can be omitted and the expression placed
 directly on the attribute or inline -->
-<span class="{{{messageClass}}}">{{{message}}}</span>
+<span class="[[messageClass]]">[[message]]</span>
 
 <!-- As can 'bind:io' -->
-<input type="text" value="{{{message}}}"/>
+<input type="text" value="[[message]]"/>
 ```
 
 This is the simplified syntax we've seen before.
@@ -949,7 +961,7 @@ element linked to the target element through a `bind:id` attribute:
 <!-- Another way to bind to 'messageClass' and use it to set the value of the 'class' attributes of the linked elements. Note the usage of 'value="@class" here - we're binding the 'value' of 'message' to the 'class' attribute of the target element. -->
 <bind:info id="message-bind" in="messageClass" value="@class"/>
 ...
-<span bind:id="message-bind">{{{message}}}</span>
+<span bind:id="message-bind">[[message]]</span>
 <button bind:id="message-bind">Dismiss</button>
 ```
 
@@ -963,58 +975,6 @@ aspect of `$SCOPE` via an embedded bind. This shows could multiple binds can
 drive different aspects of a single piece of UI.
 
 For a full discussion of `bind:info` elements see the tag type documentation.
-
-### Existence Binds
-
-There's one special case that can't easily be handled using the syntax we've
-shown so far.
-
-HTML and HTML5 include some attributes whose mere existence affects your UI.
-Examples are `checked`, `disabled`, `readonly`, and `required`. For these
-attributes their mere existence causes them to have a value of `true` regardless
-of their actual content. For example, setting `disabled="false"` still results
-in the browser treating disabled as 'true'.
-
-There are a couple of ways of dealing with these attributes, all of which
-require that you externalize the binding specification since you can't use the
-attribute itself.
-
-##### exist: attributes
-
-The simplest way to manage existence attributes is to use their `exist:`
-variants. The `exist:` namespace provides attributes which map to the existence
-attributes. So we can update a checkbox's checked state as follows:
-
-```xhtml
-<!-- This assumes an element with a 'bind:scope' or some other scoping attribute above use that can resolve 'isUSCitizen' -->
-<input type="checkbox" exist:checked="{{{isUSCitizen}}}"/>
-```
-
-In the example above we've used the `exist:checked` attribute to create a
-bind-driven `checked` attribute for our checkbox. You can do the same for all
-the existence attributes.
-
-External binding elements also offer a solution for existence attributes:
-
-```xhtml
-<!-- This assumes an element with a 'bind:scope' or some other scoping attribute above use that can resolve 'ssnRequired' -->
-<bind:info id="ssn-bind" in="ssnRequired" exist="@required"/>
-...
-<input type="text" bind:id="ssn-bind" id="ssn-field"/>
-```
-
-In this case we've externalized the binding data for an existence attribute we
-want to manage based on the value of a bind expression. Using the `exist`
-attribute rather than the `value` attribute we control whether the `required`
-attribute exists, not its value.
-
-**Note**: If the attribute you're binding for existence is itself a namespaced
-attribute, you must use a dash (`-`) to separate your namespace, like this:
-
-```xhtml
-<!-- Here we are binding the existence of 'myns:myattr' to aProperty -->
-<input type="checkbox" exist:myns-myattr="{{{aProperty}}}"/>
-```
 
 ## Accessing tag values and methods
 
@@ -1030,7 +990,7 @@ itself - if the element you're on has an `id` attribute, TIBET can use the
 power of '`tibet://` URLs' to find the element:
 
 ```xhtml
-<input id="isUSCitizen" type="checkbox" myns:mytype="{{{tibet://uicanvas#isUSCitizen@type}}}"/>
+<input id="isUSCitizen" type="checkbox" myns:mytype="[[tibet://uicanvas#isUSCitizen@type]]"/>
 ```
 
 This would produce an end result of:
@@ -1052,7 +1012,7 @@ a variety of contexts. You can read more about them in [TIBET URIs](TIBET-URIs).
 
 For this common case, fortunately, TIBET provides a 'sugar'ed syntax that
 doesn't require the element to have an `id` or to use complex syntax. Instead of
-using triple curly braces (`{{{` and `}}}`), we use triple square brackets
+using triple curly braces (`[[` and `]]`), we use triple square brackets
 (`[[[` and `]]]`):
 
 ```xhtml
@@ -1065,6 +1025,9 @@ This is basically telling TIBET \'don't use the normal scoping chain to resolve
 Note that you can use any kind of TIBET-enhanced JSONPath or XPath data
 expressions here, just like if you were using the regular data binding scope
 chain.
+
+> Note: Access to tag values and methods are not currently supported in this
+release
 
 #### Tag aspects
 
@@ -1096,6 +1059,8 @@ type used here, but you can also use CSS Paths). Here are some more examples:
 [[[body@foo]]]
 ```
 
+> Note: Access to tag aspects are not currently supported in this release
+
 #### Tag helper methods
 
 We can also access methods on the tag by using this syntax and adding a simple
@@ -1121,6 +1086,8 @@ as the parameter to the helper method call, we can do so by using the same
 ```xhtml
 <span>The content of a child element with our same tag name is: [[[getChildTextContent([[[tagName]]])]]]<span>Hi there!</span></span>
 ```
+
+> Note: Tag helper methods are not currently supported in this release
 
 #### String table lookup
 
@@ -1154,6 +1121,8 @@ use the `[[[%%...]]]` special syntax, like this:
 ```xhtml
 <input type="text" placeholder="[[[%%placeholder]]]"/>
 ```
+
+> Note: String tables are not currently supported in this release
 
 ## Formatters
 
@@ -1204,7 +1173,7 @@ to a simple character substitution:
 ```xhtml
 <!-- The ui:format attribute here is a shortened form of: ui:format="{{ .% @{@@@-@@@-@@@@} }}". -->
 <!-- This also assumes an element with a 'bind:scope' or some other scoping attribute that can resolve 'phone'. -->
-<input type="phone" id="phone-field" ui:format="@{@@@-@@@-@@@@}" value="{{{phone}}}"/>
+<input type="phone" id="phone-field" ui:format="@{@@@-@@@-@@@@}" value="[[phone]]"/>
 ```
 
 or a simple number format:
@@ -1212,7 +1181,7 @@ or a simple number format:
 ```xhtml
 <!-- The ui:format attribute here is a shortened form of: ui:format="{{ .% #{00.00} }}" -->
 <!-- This also assumes an element with a 'bind:scope' or some other scoping attribute that can resolve 'total'. -->
-<input type="text" id="total-field" ui:format="#{00.00}" value="{{{total}}}"/>
+<input type="text" id="total-field" ui:format="#{00.00}" value="[[total]]"/>
 ```
 
 You can mix plain text into a format as well (here it's the leading `$` literal
@@ -1221,7 +1190,7 @@ character):
 ```xhtml
 <!-- The ui:format attribute here is a shortened form of: ui:format="${{ .% #{#,###.00} }}" -->
 <!-- This also assumes an element with a 'bind:scope' or some other scoping attribute that can resolve 'salary'. -->
-<input type="text" id="salary-field" ui:format="$#{#,###.00}" value="{{{salary}}}"/>
+<input type="text" id="salary-field" ui:format="$#{#,###.00}" value="[[salary]]"/>
 ```
 
 You can use any TIBET templating expression in the `ui:format` attribute (note
@@ -1232,7 +1201,7 @@ that makes any content have its first character be uppercase:
 ```xhtml
 <!-- The ui:format attribute here is a shortened form of: ui:format="{{ .% startUpper}}" -->
 <!-- This also assumes an element with a 'bind:scope' or some other scoping attribute that can resolve 'fName'. -->
-<input type="text" id="fname-field" ui:format="startUpper" value="{{{fName}}}"/>
+<input type="text" id="fname-field" ui:format="startUpper" value="[[fName]]"/>
 ```
 
 For more information about TIBET format expressions and TIBET Templating, see
@@ -1281,6 +1250,8 @@ the control as the user types, but the control will send a `Change` notification
 to the model with each keystroke. To have both behaviors take effect, set
 `ui:incremental` to `both`.
 
+> Note: UI formatters are not currently supported in this release
+
 ### Error Formatters
 
 When something goes wrong in a formatter its nice to have a controllable way to
@@ -1313,20 +1284,22 @@ namespace and the name of the attribute as the attribute's 'local name':
 
 ```xhtml
 <!-- The ui:format attribute here is a shortened form of: ui:format="{{ .% @{@@@-@@-@@@@} }}". -->
-<input type="text" id="ssn-field" display:value="@{@@@-@@-@@@@}" value="{{{SSN}}}"/>
+<input type="text" id="ssn-field" display:value="@{@@@-@@-@@@@}" value="[[SSN]]"/>
 ```
 
-Let's take another look at a formatter which takes salary data in numerical form 
+Let's take another look at a formatter which takes salary data in numerical form
 and adds currency and thousands/decimal separators:
 
 ```xhtml
 <!-- This also assumes an element with a 'bind:scope' or some other scoping attribute that can resolve 'salary'. -->
-<input type="text" id="salary-field" value="{{{salary}}" display:value="SalaryDisplay"/>
+<input type="text" id="salary-field" value="[[salary}}" display:value="SalaryDisplay"/>
 ```
 
-Note that display formatters are independent of `$FOCUS` since the change events 
+Note that display formatters are independent of `$FOCUS` since the change events
 which trigger a display formatter originate with the model and can occur at any
 time, regardless of the current `$FOCUS`.
+
+> Note: Error formatters are not currently supported in this release
 
 ### Storage Formatters
 
@@ -1339,7 +1312,7 @@ Just like display formatters, storage formattings get their own namespace:
 
 ```xhtml
 <!-- This also assumes an element with a 'bind:scope' or some other scoping attribute that can resolve 'salary'. -->
-<input type="text" id="salary-field" value="{{{salary}}}" display:value="SalaryDisplay" storage:value="SalaryStorage"/>
+<input type="text" id="salary-field" value="[[salary]]" display:value="SalaryDisplay" storage:value="SalaryStorage"/>
 
 ```
 
@@ -1348,9 +1321,11 @@ runs the value in the control through the `SalaryStorage` type, presumably
 removing any formatting such as currency or thousands-separators before targeting
 the model.
 
+> Note: Storage formatters are not currently supported in this release
+
 ### No display or storage formatter
 
-In cases where you don't specify a display or storage formatter the model itself 
+In cases where you don't specify a display or storage formatter the model itself
 is presumably performing any display or storage formatting work rather than
 relying on formatters for adaptation.
 
@@ -1371,6 +1346,8 @@ attributes.
 * Use individual constraints defined in the GUI.
 
 !!! TODO !!! Need an example here
+
+> Note: Validation via markup is not currently supported in this release
 
 ### Using a custom TIBET type and binding to it's aspects.
 
@@ -1403,185 +1380,17 @@ And we create an instance and register it as the resource of a URN:
 
 ```js
 var newEmp = MyCorp.Employee.construct();
-TP.uc('urn::currentEmployee').setResource(newEmp);
+TP.uc('urn:tibet:currentEmployee').setResource(newEmp);
 ```
 
 And we bind to it this way (this is showing a very simple inline binding
 directly to an object which is the resource of a URN):
 
 ```xhtml
-<input type="text" value="{{{urn::currentEmployee#jpath(lname)}}}"/>
+<input type="text" value="[[urn:tibet:currentEmployee#tibet(lname)]]"/>
 ```
 
 Then, simply by binding to the `'lname'` aspect of the object registered at
-`urn::currentEmployee` and providing a custom setter for `'lname'` on the
+`urn:tibet:currentEmployee` and providing a custom setter for `'lname'` on the
 type of that object, we have a simple way to do validation.
-
-
-### Defining a custom data type and using it.
-
-For standard HTML5, validation is supported through either the long-standing
-HTML `type` attribute or via a new HTML5 `pattern` attribute.
-
-TIBET also allows you to use the standard `xsi:type` attribute to map a field to
-an XML Schema datatype, or the TIBET `bind:type` attribute to map to either a
-TIBET type or an XML Schema type.
-
-How do you use this? First, define a custom type.
-
-If you're using a TIBET type, simply define a type and implement a type-level
-`'validate'` method:
-
-```js
-//  A *very* simplistic US phone data type
-TP.lang.Object.defineSubtype('core.USPhone');
-
-TP.core.USPhone.Type.defineMethod('validate',
-function(aValue) {
-
-    var theValue;
-
-    //  First, strip it of any non-numeric characters
-    theValue = aValue.strip(/[^\d+]/g);
-
-    //  Then return a Boolean as to whether its 10 characters long.
-    return theValue.length === 10;
-});
-
-```
-
-Then use it in your markup like this:
-
-```xhtml
-<input type="phone" bind:type="TP.core.USPhone" id="phone-field" value="{{{phone}}}"/>
-```
-
-In this way we've added type-checking to a phone number field. Note that the
-HTML5 `type="phone"` attribute ensures we get a phone-number input control (on
-platforms that support it), but we use `bind:type="TP.core.USPhone"` to ensure
-an explicit type-check on the real value no matter how the data got entered.
-
-If you're using an XML Schema type, you can reference a built-in XML Schema data
-type:
-
-```xhtml
-<!-- Set the 'xsi' namespace on the body -->
-<body xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-...
-...
-<input type="type" xsi:type="xs:decimal" id="age-field" value="{{{age}}}"/>
-```
-
-Or define a custom data type in the `<head>` of your page:
-
-```xhtml
-<!-- Set the 'xs' namespace on the head -->
-<head xmlns:xs="http://www.w3.org/2001/XMLSchema">
-...
-    <xs:schema tibet:redefine="true">
-        <xs:simpleType name="CVV">
-            <xs:restriction base="xs:integer">
-                <xs:pattern value="\d{3}"/>
-            </xs:restriction>
-        </xs:simpleType>
-    </xs:schema>
-...
-</head>
-
-<!-- Set the 'xsi' namespace on the body -->
-<body xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-...
-...
-<!-- Note no prefix for the data type typename here, since it was defined above with none - just 'CVV' -->
-<input type="type" xsi:type="CVV" id="cvv-field" value="{{{cvv}}}"/>
-```
-
-You can also define XML Schema data types outside of your UI and bring them in
-via XInclude (in this case, we have some predefined ones for TIBET in the
-`'tibet:'` namespace at the end of the `'~lib_xs/tibet_common_types.xsd'`
-virtual URI):
-
-```xhtml
-<!-- Set the 'xs' namespace on the head -->
-<head xmlns:xs="http://www.w3.org/2001/XMLSchema">
-...
-    <xs:schema tibet:redefine="true" xmlns:xi="http://www.w3.org/2001/XInclude">
-        <!-- Note the use of the virtual URI and the xpointer to suck out all of the elements defining the types -->
-        <xi:include href="~lib_xs/tibet_common_types.xsd" xpointer="xpointer(./*)"/>
-    </xs:schema>
-...
-</head>
-
-<!-- Set the 'xsi' namespace on the body -->
-<body xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-...
-...
-<!-- Note the 'tibet:' prefix for the data type typename here, since it was defined in the file using that namespace -->
-<input type="type" xsi:type="tibet:ipv4address" id="ip-addr-field" value="{{{ip-addr}}}"/>
-```
-
-One final note: As with input formatters, type checks imposed by `xsi:type` or
-`bind:type` attributes operate on the data value prior to any bind processing.
-
-### Defining a content object with a schema
-
-Another way to perform validation which is particularly effective when you're
-dealing with XML or JSON data that has inter-object dependent checks is to
-express your validation constraints in a schema of some sort (using XML Schema
-or JSON schema). Then, package your data into a 'content' object and associate
-the schema with that. By using this custom content subtype you ensure that your
-model conforms to its data integrity requirements at the appropriate points in
-time (prior to storage for example).
-
-To do this, create a custom subtype of either TP.core.JSONContent or
-TP.core.XMLContent. These types provide a 'validate' method that will execute
-their schema against the content and ensure that it passes the schema's
-validation checks.
-
-!!! TODO - Discuss subtyping the proper Content type, association of a schema
-with that and validating with that object !!!
-
-### Using individual constraints defined in the GUI.
-
-One last mechanism for doing data validation in the TIBET GUI is to express
-individual constraints in the markup itself. This topic is quite a large one,
-with many possible use cases, and has therefore been broken out into its own
-document, [TIBET Forms](TIBET-Forms).
-
-## Binding Attributes
-
-Binding elements have a number of attributes which can be used to describe
-different types of binds. We've already seen some of these in use as standalone
-attributes such as `bind:in`, `bind:out`, `bind:scope`, etc. Here's the full
-list:
-
-```
-Attribute       Description
-
-bind:id         ID value for a bind:info element.
-
-bind:scope      Binding scope expression defining `$SCOPE`.
-bind:repeat     Repeating template `$INPUT` specifier.
-bind:if         Conditional template `$INPUT` specifier.
-
-bind:in         Inbound binding expression (model -> control).
-bind:out        Outbound binding expression (control -> model).
-bind:io         Bi-directional binding expression.
-bind:err        Binding error expression (stderr -> expression).
-
-bind:value      Expression resolving to `$BIND`, the bind's value target.
-```
-
-For a full breakdown of the bind:info element and bind attributes see
-documentation on TIBET's bind namespace.
-
-# TIBET TodoMVC
-
-TIBET's data binding, in conjunction with signaling and routing, provide you
-with the infrastructure you need to create complex web applications with a
-minimum of time, effort, and maintenance overhead.
-
-To help demonstrate how you might leverage TIBET in your development we've
-documented [TIBET TodoMVC](TIBET-TodoMVC) in the form of a concrete design
-blueprint describing how you can implement the TodoMVC application with TIBET.
 

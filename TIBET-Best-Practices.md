@@ -56,7 +56,7 @@ if (foo.equalTo(bar)) {
 
 var myFunc = function () {
   ...
-};  // <= Here since this is an assignment statement. 
+};  // <= Here since this is an assignment statement.
 ```
 
 ##### Declare local variables explicitly.
@@ -130,7 +130,7 @@ This:
 var myFunction = function (paramA, paramB) {
     var pA = paramA;    //  do this.
     if (pA != "foo") {
-        pA = "foo" 
+        pA = "foo"
     }
 };
 ```
@@ -290,9 +290,9 @@ can buy to protect your code's future.
 
 Catching a missing var declaration, or a property assignment to a keyword you
 overlooked, or a window method (status is a common one), etc. can save you a
-lot of pain and suffering later. Common JavaScript linting tools, such as JSLint
-or JSHint can save a lot of time. TIBET's tools also have built-in linting
-tools.
+lot of pain and suffering later. Common JavaScript linting tools, such as
+eslint, JSLint or JSHint can save a lot of time. TIBET's tools also have
+built-in linting tools, courtesy of eslint.
 
 ### Style & Formatting Standards
 
@@ -383,7 +383,7 @@ myObject.atPut(someIndex, someValue);   // TIBET
 ##### Use single quotes for JavaScript strings:
 
 HTML and XHTML use double quotes for attribute values. Since markup generation
-is a common task you should make it easier by using single quotes for 
+is a common task you should make it easier by using single quotes for
 JavaScript strings, reserving double quotes for embedded markup in those
 strings.
 
@@ -492,7 +492,7 @@ type are exceptionally fast. Secondly, a simple pass through some tooling can
 easily expand `get('foo')` calls into `getFoo()` if necessary.
 
 For more information about a variety of differences between regular JS and
-TIBET, see [TIBET vs. Javascript](TIBET-vs-JS).
+TIBET, see [TIBET For Javascript](TIBET-For-JavaScript).
 
 # (X)HTML
 
@@ -526,8 +526,8 @@ In short:
 
 - element and attribute names should be lowercase,
 - attribute values should always be quoted,
-- non-empty elements require end tags: <foo>stuff</foo>,
-- empty elements also require end tags: <foo/> or <foo></foo>.
+- non-empty elements require end tags: `<foo>stuff</foo>`,
+- empty elements also require end tags: `<foo/>` or `<foo></foo>`.
 
 ##### Target Section 508 and other accessibility standards.
 
@@ -542,9 +542,10 @@ heading-like content whenever possible, styling with CSS as needed.
 
 ##### Use markup with the right display mode.
 
-If you are going to use a more generic element, such as a DIV or SPAN, use the
-one with the display mode closest to your requirements. In other word, use DIV
-when you need block-level and SPAN when you need inline rendering.
+If you are going to use a more generic element, such as a `<div>` or `<span>`,
+use the one with the display mode closest to your requirements. In other word,
+use `<div>` when you need block-level and `<span>` when you need inline
+rendering.
 
 ##### Use markup with the right data structure.
 
@@ -581,10 +582,10 @@ a good XML citizen and use a proper namespace declaration and qualifiers:
 
 ```xhtml
 <html xmlns:mycorp="http://www.mycorp.com">
-  ...
-  <mycorp:customtag attr="a" />
-  <span mycorp:customattr="a"/>
-  ...
+    ...
+    <mycorp:customtag attr="a" />
+    <span mycorp:customattr="a"/>
+    ...
 ```
 
 ##### Use a well-formed checker.
@@ -625,9 +626,9 @@ functions to help ensure namespaces are properly dealt with.
 
 ##### Don’t manipulate the DOM while iterating over childNodes:
 
-Certain DOM collections (for instance, the `.childNodes` nodelist for an element
-is mutable and can cause problems if you alter an element’s structure while
-iterating. The best approach is to either make a copy of the list or use
+Certain DOM collections (for instance, the `.childNodes` nodelist for an
+element) is mutable and can cause problems if you alter an element’s structure
+while iterating. The best approach is to either make a copy of the list or use
 traversal tied to a query such as `.nextSibling`.
 
 ##### Build UI structures in a non-windowed document and append once:
@@ -650,7 +651,7 @@ particularly for larger data sets.
 
 As mentioned in the section on JavaScript standards, experience has shown that
 encapsulation is your friend. This is particularly true around the W3C DOM APIs
-in modern browsers. 
+in modern browsers.
 
 
 # CSS
@@ -727,7 +728,8 @@ Use CSS to style your tables, but retain the `cellspacing` attribute to turn off
 extra spacing of cells. Don’t place `width`, `border`, `cellpadding`, or other
 attributes on your table elements - use their CSS equivalents.
 
-##### Read "CSS Mastery" by Andy Budd and “Bulletproof Web Design" by Dan Cederholm:
+##### Read "CSS Mastery" by Andy Budd and “Bulletproof Web Design" by Dan
+Cederholm:
 
 There are too many specific CSS tricks, traps, and workarounds to cover in this
 document, but reading these two books while keeping the previous rules in mind
