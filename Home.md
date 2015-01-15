@@ -17,14 +17,15 @@
 
 - <a
   href="https://www.youtube.com/watch?v=T-5XbHQFgZU"
-  target="_blank">Welcome To TIBET</a> - Getting your first TIBET app up and running.
+  target="_blank">TIBET Quickstart</a> - Getting your first TIBET app up and running.
 - <a
   href="https://www.youtube.com/watch?v=T-5XbHQFgZU"
-  target="_blank">Authoring Essentials</a> - The essential elements of TIBET
-authoring.
+  target="_blank">The TIBET Stack</a> - A tour of the full TIBET framework
+stack.
 - <a
   href="https://www.youtube.com/watch?v=T-5XbHQFgZU"
-  target="_blank">The TIBET Toolchest</a> - An overview of TIBET's tools.
+  target="_blank">TIBET Workflow</a> - An overview of TIBET's tools and
+workflow.
 
 
 
@@ -77,8 +78,7 @@ target="_blank">The Origins Of TIBET</a> - The evolution of TIBET from 1997 to
 the present.
 - <a
   href="http://www.technicalpursuit.com/docs/TheAxesOfTIBET.pdf"
-target="_blank">The Axes Of TIBET</a> - Architecture and authoring model
-are our focus.
+target="_blank">The Axes Of TIBET</a> - TIBET optimizes architecture and authoring model.
 - <a href="http://www.technicalpursuit.com/docs/TheZenOfTIBET.pdf"
   target="_blank">The Zen Of TIBET</a> - The problems, principles, and
 priorities behind TIBET.
