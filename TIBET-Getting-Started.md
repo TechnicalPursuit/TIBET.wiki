@@ -250,7 +250,7 @@ progress is displayed in a progress bar at the bottom:
 ---
 <img alt="TIBET import screen" src="./images/hello_import.png"/>
 ---
-<div width="100%" align="center">TIBET Launch</div></br>
+<div width="100%" align="center">TIBET Launch</div><br/>
 
 Don't worry if you don't care for this display, it's easy to remove or
 reconfigure as your application requirements dictate. During development we find
@@ -265,7 +265,7 @@ default home page content rendered in the window:
 ---
 <img alt="TIBET default home page" src="./images/hello_startup.png"/>
 ---
-<center>TIBET Home Page</center><br/>
+<div width="100%" align="center">TIBET Home Page</div><br/>
 
 Congratulations! You're running your first TIBET application. TIBET's equivalent
 of "Hello World" as it were.
@@ -311,7 +311,7 @@ Go ahead and use Alt-UpArrow now. You should see the screen shift to:
 ---
 <img alt="TIBET boot log" src="./images/hello_bootlog.png"/>
 ---
-<center>TIBET Boot Log</center><br/>
+<div width="100%" align="center">TIBET Boot Log</div><br/>
 
 What we're looking at here is TIBET's boot log, a log of the activity TIBET
 performed while starting up and loading your application. In this content you
@@ -361,7 +361,7 @@ function init() {
 
 </body>
 ```
-<center>index.html</center><br/>
+<div width="100%" align="center">index.html</div><br/>
 
 Here we can see the UIROOT and UIBOOT iframe elements along with the TIBET
 initialization script tibet\_init.min.js. This latter file contains the logic
@@ -387,7 +387,7 @@ difference:
         <tibet:root/>
     </body>
 </pre>
-<center>UIROOT.xhtml</center><br/>
+<div width="100%" align="center">UIROOT.xhtml</div><br/>
 
 Not much there is there? Just a single custom tag: \<tibet:root/\>, but as we'll
 see there's a lot of power in that tag, and in the TIBET Tag System underneath
@@ -422,7 +422,7 @@ tag", a custom tag which represents your new 'hello' application in markup.
         <hello:app xmlns:hello="urn:app:hello"/>
     </body>
 </pre>
-<center>home.xhtml</center><br/>
+<div width="100%" align="center">home.xhtml</div><br/>
 
 When we cloned our dna during the first step of building our project TIBET
 updated several template files to create a default implementation for our
@@ -436,8 +436,7 @@ If we look at the content of that directory we see the following:
     APP.hello.app.xhtml
     ...
 </pre>
-<center>~app\_src/tags/\*</center><br/>
-
+<br/>
 There's our application tag type and its associated xhtml template. If we were
 to open that template file in an editor we'd see our current home page content.
 
