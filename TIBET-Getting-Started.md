@@ -3,9 +3,11 @@ First, thank you for your decision to spend a bit of time trying TIBET!
 We know there are innumerable choices in the market for web development tools so
 we're grateful you're taking a little time to explore TIBET at ground level.
 
-If you choose to use TIBET for your project that's awesome. If not, we'd ask you
-to spend a tiny bit of time and <a href="mailto:tibet@technicalpursuit.com?subject=TIBET&amp;body=Hi%2C%0A%0AI%20think%20TIBET%20needs%20...%0A%0A%0AThanks!%0A%0A">tell us what we could do to improve it</a>
-so you might be able to use it on a future project.
+After working through this guide, if you choose to use TIBET for your project
+that's awesome. If not, we'd ask you to spend a tiny bit of time and <a
+href="mailto:tibet@technicalpursuit.com?subject=TIBET&amp;body=Hi%2C%0A%0AI%20think%20TIBET%20needs%20...%0A%0A%0AThanks!%0A%0A">tell
+us what we could do to improve it</a> so you might be able to use it on a future
+project.
 
 ##### TIBET Is A Framework, Not A Library
 
@@ -14,8 +16,9 @@ framework. In fact, TIBET is a true framework in that TIBET code calls you, not
 the other way around as you may expect if you've used most JavaScript libraries.
 
 Like Rails, TIBET offers a convention-over-configuration approach to building
-web front ends. These conventions help structure your work, help keep code
-organized, and assist TIBET's tools in providing more intelligent assistance.
+web front ends and applications. These conventions help structure your work,
+help keep code organized, and help TIBET's tools to provide more intelligent
+assistance.
 
 Designed specifically for large-scale Enterprise and Government-class web
 application development, TIBET is more like Smalltalk than Scheme, bringing
@@ -40,9 +43,10 @@ applications, include TIBET, are evolving.
 TIBET's design priorities and philosophy. If you're a developer and you're only
 going to read one whitepaper make it this one.
 
-With all that introductory stuff out of the way let's get started.
-
 # First Steps
+
+You read at least one whitepaper right? Good. On with the show.
+
 
 ### Installation
 
@@ -181,7 +185,7 @@ we're moving to a tmp directory under our current user's home directory:
     $ cd ~/tmp
 </pre>
 <br/>
-Create your new project:
+Create your new project using `tibet clone hello`:
 
 <pre>
     $ tibet clone hello
@@ -215,19 +219,19 @@ The 'default' dna we cloned includes code for running the TIBET Development
 Server or TDS. The TDS is a Node.js Express-based server used for simple
 projects and to provide server-side tooling support for TIBET's Sherpa IDE.
 
-TIBET does NOT require you to run the TDS. You can run TIBET with any
+_TIBET does NOT require you to run the TDS_. You can run TIBET with any
 HTTP-accessible server, or directly from the file system if you desire. We
 provide the TDS for convenience and as a starting point for creating
 Node.js applications.
 
-To start the server use `tibet start`
+To start the server use `tibet start`:
 <pre>
     $ tibet start
     Starting server at http://0.0.0.0:1407/index.html
 </pre>
 <br/>
 By default the TDS uses port 1407 so you should see a message that the server
-has started on that port.
+has started on that port. Use --port to change the value as needed.
 
 ##### Booting 'hello'
 
@@ -235,16 +239,213 @@ The final step in our project startup is to open our project's index.html file
 from a supported browser (TIBET supports most modern HTML5 browsers).
 
 Enter the url http://127.0.0.1:1407 in a supported browser and hit return. You
-should see TIBET begin its startup sequence and, if all goes well, you'll be
-rewarded with the following output in your browser:
+should see TIBET begin its startup sequence. TIBET is designed to load once per
+application so you'll only see this screen once during application startup.
 
-<img src="./images/hello_startup.png"/>
-<br/>
+TIBET loads in phases which include checking the browser, loading configuration
+data, importing the library, importing your code, and so on. The current phase
+is reflected in an icon/status update at the top of the screen. Current boot
+progress is displayed in a progress bar at the bottom:
+
+---
+<img alt="TIBET import screen" src="./images/hello_import.png"/>
+---
+<p style="text-align:center">TIBET Startup</p>
+
+Don't worry if you don't care for this display, it's easy to remove or
+reconfigure as your application requirements dictate. During development we find
+it useful since it gives us immediate feedback on load progress, or lack
+thereof.
+
+##### Boot Complete
+
+Once your application has booted successfully you should see your application's
+default home page content rendered in the window:
+
+---
+<img alt="TIBET default home page" src="./images/hello_startup.png"/>
+---
+<p style="text-align:center">TIBET Home Page</p>
+
 Congratulations! You're running your first TIBET application. TIBET's equivalent
-of "hello world" as it were. In the sections which follow we'll walk through how
-to customize your new application by authoring your first TIBET code.
+of "Hello World" as it were.
+
+### Quickstart Recap
+
+Let's take a moment and review where we are. Here's what we did:
+
+<pre>
+    $ tibet clone hello
+    $ cd hello
+    $ tibet init
+    $ tibet start
+</pre>
+<br/>
+Three simple `tibet` commands and we've got a running application, one
+with a simple Node.js server and TIBET's client-side framework loaded.
+
+Next we'll take a little closer look at what makes up our application.
+
+# TIBET Basics
+
+We'll get to updating our application home page content shortly, but before we
+do it's important to understand a bit more about how TIBET really works. We've
+said TIBET is different. Now we'll start to see just how different.
+
+### Booting
+
+One of the first things which distinguishes TIBET from other libraries is that
+TIBET literally "boots" into your browser. By that we mean that TIBET loads into
+the `top` window and stays there throughout your application's lifecycle.
+
+TIBET is an emphatically "single-page application" framework in the sense that
+the library and your application code load once regardless of how many times you
+may choose to refresh your application user interface or screens.
+
+If you look back at the bottom of our 'hello' home page you'll see text similar
+to 'Hint: You can use Alt-UpArrow to toggle TIBET's boot log or IDE for
+display.'
+
+Go ahead and use Alt-UpArrow now. You should see the screen shift to:
+
+---
+<img alt="TIBET boot log" src="./images/hello_bootlog.png"/>
+---
+<p style="text-align:center">TIBET Boot Log</p>
+
+What we're looking at here is TIBET's boot log, a log of the activity TIBET
+performed while starting up and loading your application. In this content you
+see the primary phases, their execution times, and a summary line.
+
+Press Alt-UpArrow again and your should see the UI switch back to your
+application's home page, right where we left it, without reloading.
+
+What is Alt-UpArrow doing? In this case it's toggling the display of two IFRAME
+elements common to every TIBET application: UIROOT and UIBOOT. UIROOT is where
+application UI renders while UIBOOT renders during startup.
+
+Keep in mind, _neither of these iframe elements contain your application code_.
+All library and application code resides in `top`, keeping it isolated from any
+iframe UI reloads, yet shareable across them as our Alt-UpArrow handling
+shows.
+
+Collectively these iframes form a key part of what we call TIBET's "framing".
+
+### Framing
+
+Like every web application TIBET applications start out with index.html. The
+TIBET difference is that you almost never edit this file since it provides
+framing to isolate code for single-page applications. This framing is TIBET
+difference #2.
+
+Here's the core of the default index.html file:
+
+<pre>
+
+    <body onload="init()">
+
+    <iframe id="UIROOT" frameborder="0"
+        src="./node_modules/tibet/lib/xhtml/tp_blank.xhtml"></iframe>
+
+    <iframe id="UIBOOT" frameborder="0" src="./html/UIBOOT.xhtml"></iframe>
+
+    <script src="./node_modules/tibet/lib/src/tibet_init.min.js"
+        type="text/javascript"></script>
+
+    <script type="text/javascript">
+    //<![CDATA[
+    function init() {
+        TP.boot.launch();
+    }
+    //]]>
+    </script>
+
+    </body>
+</pre>
+<p style="text-align:center">index.html</p>
+
+Here we can see the UIROOT and UIBOOT iframe elements along with the TIBET
+initialization script tibet\_init.min.js. This latter file contains the logic
+which drives TIBET's baseline configuration and boot sequence via
+TP.boot.launch().
+
+You may notice that there are no references to 'hello' or any other
+application-specific home page this framing. That's correct. Your
+application home page is determined based on configuration data not hard-coded
+references.
+
+In rendering our default application home page TIBET leverages the values of two
+configuration variables: project.rootpage and project.homepage.
+
+The first configuration setting, project.rootpage, defines the URL to load into
+UIROOT after booting. This value defaults to 'UIROOT.xhtml', a file
+whose content is simple, but indicative of perhaps TIBET's most striking
+difference:
+
+<pre>
+
+    <body>
+        <tibet:root/>
+    </body>
+</pre>
+<p style="text-align:center">UIROOT.xhtml</p>
+
+Not much there is there? Just a single custom tag: \<tibet:root/\>, but as we'll
+see there's a lot of power in that tag, and in the TIBET Tag System underneath
+it.
+
+
+### Tags \< = \> Types
+
+We often say TIBET is "tags all the way down". We're not kidding. From the
+moment your application starts running you're running a system whose primary
+focus is on processing tags whose implementations are found in TIBET types.
+
+Tags and their underlying types provide a consistent, reusable, structured way
+to assemble your applications and to reuse their components across projects.
+
+In the previous section we mentioned there were two configuration variables
+whose default values were central to rendering your project's home page.
+The second of those values, project.homepage, is used by \<tibet:root/\>.
+
+The \<tibet:root/\> tag's role is to decide which home page URL to load and
+whether to load it with or without TIBET's browser-based IDE, the Sherpa&#8482;.
+
+By default the project.homepage value defaults to 'home.xhtml'.
+
+At this point you might suspect the default home.xhtml file contains custom
+tags. And you'd be right. The default version contains what we call the "app
+tag", a custom tag which represents your new 'hello' application in markup.
+
+<pre>
+
+    <body>
+        <hello:app xmlns:hello="urn:app:hello"/>
+    </body>
+</pre>
+<p style="text-align:center">home.xhtml</p>
+
+When we cloned our dna during the first step of building our project TIBET
+updated several template files to create a default implementation for our
+application tag and placed it in our application's tag source directory.
+
+If we look at the content of that directory we see the following:
+
+<pre>
+    $ ls -C1 src/tags
+    APP.hello.app.js
+    APP.hello.app.xhtml
+    ...
+</pre>
+<p style="text-align:center">~app\_src/tags/\*</p>
+
+There's our application tag type and its associated xhtml template. If we were
+to open that template file in an editor we'd see our current home page content.
+
+With that knowledge we can move on to actually changing our application.
 
 # Authoring Basics
+
 
 
 # More...
