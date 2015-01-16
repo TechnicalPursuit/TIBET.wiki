@@ -116,10 +116,11 @@ to clone, initialize, and start your first TIBET application.
 <pre>
     $ tibet quickstart
 
-    Welcome to TIBET! This quickstart content is intended to get you up and running
-    with a minimum of overhead so we'll be working with a limited set of commands
-    and using their default options. Once you're done, check out the development wiki
-    at https://github.com/TechnicalPursuit/TIBET/wiki to dive deeper into TIBET.
+    Welcome to TIBET! This quickstart content is intended to get you up and
+    running with a minimum of overhead so we'll be working with a limited set of
+    commands and using their default options. Once you're done, check out the
+    development wiki at https://github.com/TechnicalPursuit/TIBET/wiki to dive
+    deeper into TIBET.
 
     CREATE A NEW PROJECT
 
@@ -228,7 +229,7 @@ To start the server use `tibet start`
 By default the TDS uses port 1407 so you should see a message that the server
 has started on that port.
 
-##### http://127.0.0.1:1407
+##### Booting 'hello'
 
 The final step in our project startup is to open our project's index.html file
 from a supported browser (TIBET supports most modern HTML5 browsers).
