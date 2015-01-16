@@ -1,207 +1,260 @@
-# Welcome!!
+First, thank you for your decision to spend a bit of time trying TIBET!
 
-Thank you for your decision to spend a bit of time with TIBET!
+We know there are innumerable choices in the market for web development tools so
+we're grateful you're taking a little time to explore TIBET at ground level.
 
-TIBET is a different animal from most of the JavaScript technologies out
-there in terms of scope, architecture and authoring model. We encourage you to
-check out the following 2 white papers. They explain TIBET at a 30,000 ft.
-level.
+If you choose to use TIBET for your project that's awesome. If not, we'd ask you
+to spend a tiny bit of time and <a href="mailto:tibet@technicalpursuit.com?subject=TIBET&amp;body=Hi%2C%0A%0AI%20think%20TIBET%20needs%20...%0A%0A%0AThanks!%0A%0A">tell us what we could do to improve it</a>
+so you might be able to use it on a future project.
 
-[The Origins Of TIBET](www.technicalpursuit.com/docs/TheOriginsOfTIBET.pdf)
-explains how TIBET came about and, more importantly, the problems that TIBET is
-trying to solve.
+##### TIBET Is A Framework, Not A Library
 
-[The Zen Of TIBET](www.technicalpursuit.com/docs/TheZenOfTIBET.pdf) explains how
-TIBET solves the problems that it was intended for.
+Before we dig in you should know that TIBET is a different kind of JavaScript
+framework. In fact, TIBET is a true framework in that TIBET code calls you, not
+the other way around as you may expect if you've used most JavaScript libraries.
 
-We **highly** recommend that you read these white papers (yes, even if you're
-not a manager - maybe especially if you're not a manager) as you will understand
-much more why TIBET is built the way it is and why the design choices were made
-the way they were.
+Like Rails, TIBET offers a convention-over-configuration approach to building
+web front ends. These conventions help structure your work, help keep code
+organized, and assist TIBET's tools in providing more intelligent assistance.
 
-# No Server Necessary!
-
-It is **absolutely critical** to note that while this guide will show you how to
-get started by using some NodeJS commands to clone a project and get
-bootstrapped, the core TIBET library itself requires **no server**. In fact, the
-vast majority of the functionality in TIBET was written while developing from
-the file system (i.e.  `'file://'` URLs) with nary an HTTP server in sight. We
-did this to achieve two specific goals:
-
-1. This acted as a forcing function to keep us from relying on any specific
-server functionality. Everything written in TIBET can run in the client. You use
-the server technology that you're most comfortable with or have already made an
-investment in.
-
-2. TIBET is already 'offline ready'. There is no concept of "but then it needs
-to talk to the server to do X and so", because there is no TIBET server
-requirement.
-
-# Getting Started
-
-## Installation
-
-Having said that, TIBET does use a few small NodeJS commands to assist with
-creating a new project and starting a initial HTTP server (NodeJS running the
-'Express' library) to get up and running quickly.
-
-To get started with TIBET is very easy.
-
-There are two ways to install TIBET:
-
-1. Via `npm install`
-2. Installing from the core TIBET GitHub repository for 'bleeding edge'
-releases.
+Designed specifically for large-scale Enterprise and Government-class web
+application development, TIBET is more like Smalltalk than Scheme, bringing
+advanced OO support and immersive development tooling to JavaScript.
 
 
-### Installing via `npm`
+##### A Little Context Goes A Long Way
 
-##### 1. Make sure you are running NodeJS 0.10.15 or higher. The latest releases can be found [here](http://nodejs.org)
+You're welcome to skip right to coding your way through this guide but to get
+the most out of your time we highly recommend reading through our whitepapers.
+These documents provide invaluable context for the content that follows.
 
-##### 2. Install tibet as a \*\*global\*\* npm package from https://npmjs.org:
+- [The Origins Of TIBET](www.technicalpursuit.com/docs/TheOriginsOfTIBET.pdf) -
+  The technical and organizational challenges that have driven TIBET's design
+over the years. Not all problems are technical.
 
-```
-npm install -g tibet
-```
+- [The Axes Of TIBET](www.technicalpursuit.com/docs/TheAxesOfTIBET.pdf) -
+A discussion of architecture and authoring model and their impact on how web
+applications, include TIBET, are evolving.
 
-Yes, TIBET installs 'globally' into your system. The reason for this is twofold:
+- [The Zen Of TIBET](www.technicalpursuit.com/docs/TheZenOfTIBET.pdf) -
+TIBET's design priorities and philosophy. If you're a developer and you're only
+going to read one whitepaper make it this one.
 
-- TIBET has a command line component. Installing globally allows you access the
-command line from everywhere.
-- TIBET has a library component. By installing TIBET globally and `npm link`ing
-to it, you can share a single copy for development. For production purposes,
-the TIBET CLI provides a command to 'freeze' a copy of the library into your
-application before deployment.
+With all that introductory stuff out of the way let's get started.
+
+# First Steps
+
+### Installation
+
+You can install TIBET via either `npm` or `git` depending on your needs.
+
+If you're installing via `npm` it's simple:
+<pre>
+    npm install -g tibet
+</pre>
+
+If you're installing via `git` see the instructions in <a target="_blank"
+href="http://github.com/TechnicalPursuit/TIBET#installation">the TIBET
+README</a>.
+
+Once you have TIBET installed the `tibet` command gives you access to a wide
+range of tools to help streamline your development workflow. We'll look at
+perhaps the most important of those commands next.
+
+### Getting Help
+
+You can get help on the `tibet` command and its options via `tibet help`:
+
+<pre>
+    $ tibet help
+
+    Usage: tibet <command> <options>
+
+    The tibet command can invoke TIBET built-ins, custom commands,
+    tibet makefile.js targets, grunt targets, or gulp targets based
+    on your project configuration and your specific customizations.
+
+    <command> built-ins include:
+
+        cache clone config context echo freeze help init lint
+        make package quickstart reflect rollup start test thaw
+        tsh version
+
+    Project <commands> include:
+
+        sample
+
+    makefile.js targets include:
+
+        build checkup clean rollup
+
+    <options> always include:
+
+        --help         display command help text
+        --usage        display command usage summary
+        --color        colorize the log output [true]
+        --verbose      work with verbose output [false]
+        --debug        turn on debugging output [false]
+        --stack        display stack with error [false]
+
+    Configure default parameters via 'tibet config'.
+
+    tibet@v5.0.0-dev.7 /Users/ss/.nvm/v0.10.28/bin/tibet
+</pre>
+<br/>
+The `tibet help` command lists usage information as well as all the built-in
+commands, custom commands, and `tibet make` targets it can find. This list will
+vary from project to project depending on that project's specific command addons
+and makefile.js targets. In this case we're viewing the default list.
 
 
-### Installing via GitHub
+### Quickstart
 
-##### 1.  Clone the repo into a directory named 'tibet5'
+The `tibet quickstart` command outputs version-specific instructions on how
+to clone, initialize, and start your first TIBET application.
 
-```
-$ git clone https://github.com/TechnicalPursuit/TIBET.git tibet5
-```
+<pre>
+    $ tibet quickstart
 
-##### 2. `cd` into 'tibet5'
-```
-cd tibet5
-```
+    Welcome to TIBET! This quickstart content is intended to get you up and running
+    with a minimum of overhead so we'll be working with a limited set of commands
+    and using their default options. Once you're done, check out the development wiki
+    at https://github.com/TechnicalPursuit/TIBET/wiki to dive deeper into TIBET.
 
-##### 3. You will already be on the master branch - stay there
+    CREATE A NEW PROJECT
 
-##### 4. npm link this into your global npm install
-```
-npm link .
-```
+    The 'tibet clone' command is your first step in creating a TIBET project.
 
-## !!!Important facts to know about TIBET!!!
+    Before using clone navigate to a directory to hold your new project content
+    and select a name for your new project. The name will be used as a directory
+    name so it should be a valid directory name on your platform.
 
-While it is tempting to just jump right in and fire up a quick test project, it
-is highly recommended to take the 2 minutes required to read this section. TIBET
-handles some things quite differently than many JavaScript frameworks. It really
-is best to know these things before you proceed.
+    Type 'tibet clone {appname}', replacing {appname} with your project name:
 
-##### 1. There is no 'tibet.js' (repeat after me: "there is no tibet.js, there is no tibet.js").
-For newcomers to TIBET, this is one of the most important facts to know. Early
-testers of TIBET have gone in search of the ever-elusive `tibet.js` file -
-we'll save you the trouble: there isn't one.
+        $ tibet clone test
+        TIBET dna 'default' cloned to test as app 'test'.
 
-Oh yes, there is a file that gets loaded into the `index.html` page when you
-first start (obviously). It is the initialization code that configures the
-environment and then launches the TIBET 'booter'... which then begins the whole
-boot process. And, for bundled applications, there are 1 (or more, depending on
-how you configure your app), 'bundled packages' that contain TIBET. But these
-are only a part of the story.
+    INITIALIZE THE PROJECT
 
-Why? Well, that leads to point #2:
+    With your new project in place you need to initialize it to install any code
+    dependencies specific to the template you cloned (we used the default here).
+    Navigate to your project and then type 'tibet init' to initialize it:
 
-##### 2. TIBET is a framework, not a library.
+        $ cd test
+        $ tibet init
+        Initializing new default project...
+        installing project dependencies via `npm install`.
+        Project initialized successfully.
 
-While the word 'framework' has, like many terms in the IT world, become
-corrupted with use, we like the traditional definition of the term:
+    START THE DEMO SERVER
 
-**A framework is software that calls your application software when it is ready to do something on your behalf, whereas a library is software that you call to perform an action on your behalf.**
+    The 'default' template used by clone includes a simple Node.js-based HTTP
+    server we call the TIBET Development Server or TDS. By default the TDS will
+    use port 1407 so assuming that port isn't busy on your system you can start
+    the server using 'tibet start' without any parameters:
 
-TIBET is a framework - it already has quite a bit of pre-built code to manage
-most of the 'grunge' work of building an offline-ready, client-side Web
-application. It provides APIs that you implement in objects that you provide.
-Those objects will be called upon by TIBET when required to 'get stuff done'.
+        $ tibet start
+        Starting server at http://0.0.0.0:1407/index.html
 
-## Creating your first project
+    Congratulations! Your new TIBET project is running. Open the web address
+    for your project in an HTML5 browser and you should see text directing you
+    on how to take the next step in your TIBET journey.
 
-Ok, so now that we've talked about TIBET and architecture (and, hopefully you've
-read the PDFs linked above which talk about the *why* of TIBET architecture,
-etc.), let's do a quick first project.
+    For more info visit http://github.com/TechnicalPursuit/TIBET/wiki.
+</pre>
+<br/>
 
-As a first project, let's clone the default TIBET template project and use it to
-build a very simple TIBET application:
+We're going to follow those steps next to get our first project started.
 
-##### 1. `cd` into the directory where you want your project directory to reside. For this example, we've selected the `/tmp` directory:
+##### tibet clone
 
-```
-cd /tmp
-```
+The `tibet clone` command creates a new TIBET project by cloning a template
+directory, what we call 'dna', into a target directory. Normally you provide a
+directory name as the target and this becomes your new project's name.
 
-##### 2. Clone the default TIBET application template into a project with the name of the project:
+Before issuing the `tibet clone` command you should move to a location where the
+creation of your new project directory will take place. In the example below
+we're moving to a tmp directory under our current user's home directory:
 
-```
-tibet clone mytest
-```
+<pre>
+    $ cd ~/tmp
+</pre>
+<br/>
+Create your new project:
 
-It is *not* necessary to install any npm packages or do any `npm link` ing to
-the TIBET libraries from your application directory. The `tibet init` command
-will handle all of that for you :-).
+<pre>
+    $ tibet clone hello
+    TIBET dna 'default' cloned to hello as app 'hello'.
+</pre>
+<br/>
+In this example TIBET has cloned the dna template named 'default' and created a
+new 'hello' directory containing the files for our 'hello' project.
 
-##### 3. `cd` into your project directory
+##### tibet init
 
-```
-cd mytest
-```
+The next step is to initialize our new project. The `tibet init` command ensures
+that all dependencies in the project's package.json file are loaded and ready.
 
-##### 4. Initialize your TIBET project.
+NOTE: if you installed TIBET via `git` you MUST use `tibet init --link`.
 
-This is necessary to link TIBET into your project directory because, during
-development, your project code has to know where to find TIBET. It also
-installs a few `npm` modules that the TIBET Development Server (a small,
-Node-based, convenience server provided for developers) uses.
+<pre>
+    $ cd hello
+    $ tibet init
+    Initializing new default project...
+    installing project dependencies via 'npm install'.
+    Project initialized successfully.
+</pre>
+<br/>
+If all goes well you'll see output saying your project has successfully
+initialized. With our project initialized we're almost there...
 
-Depending on how you installed TIBET (see above), you will use one of two
-different forms of the `tibet init` command here:
+##### tibet start
 
-If you installed TIBET via `npm`, you will simply use:
+The 'default' dna we cloned includes code for running the TIBET Development
+Server or TDS. The TDS is a Node.js Express-based server used for simple
+projects and to provide server-side tooling support for TIBET's Sherpa IDE.
 
-```
-tibet init
-```
+TIBET does NOT require you to run the TDS. You can run TIBET with any
+HTTP-accessible server, or directly from the file system if you desire. We
+provide the TDS for convenience and as a starting point for creating
+Node.js applications.
 
-If you installed TIBET via the GitHub repository, you will use a form that will
-take care of linking TIBET in for you:
+To start the server use `tibet start`
+<pre>
+    $ tibet start
+    Starting server at http://0.0.0.0:1407/index.html
+</pre>
+<br/>
+By default the TDS uses port 1407 so you should see a message that the server
+has started on that port.
 
-```
-tibet init --link
-```
+##### http://127.0.0.1:1407
 
-##### 5. Start the TIBET Development Server (TDS)
+The final step in our project startup is to open our project's index.html file
+from a supported browser (TIBET supports most modern HTML5 browsers).
 
-For our simple test project here, we will be using the TDS. This is because it
-provides several facilities which helps TIBET development. We'll see these
-later.
+Enter the url http://127.0.0.1:1407 in a supported browser and hit return. You
+should see TIBET begin its startup sequence and, if all goes well, you'll be
+rewarded with the following output in your browser:
 
-```
-tibet start
-```
+<img src="./images/hello_startup.png"/>
+<br/>
+Congratulations! You're running your first TIBET application. TIBET's equivalent
+of "hello world" as it were. In the sections which follow we'll walk through how
+to customize your new application by authoring your first TIBET code.
 
-##### 6. Open your app in the browser.
+# Authoring Basics
 
-```
-open http://localhost:1407/index.html
-```
 
-You'll see TIBET run through a standard boot 'full debug mode' load sequence,
-after which you'll see an introductory message rendered by your application's
-root tag. From that point forward you develop by creating, connecting and
-configuring tags.
+# More...
 
-## Modifying your project
+The <a href="https://github.com/TechnicalPursuit/TIBET/wiki"
+target="_blank">TIBET Wiki</a> provides extensive tutorials, screencasts,
+whitepapers, and other conceptual and design documentation for TIBET.
 
-!!! TODO: Content about using TIBET to build custom tags and eventually a whole app !!!
+API documentation is generated from within TIBET itself via `tibet reflect` at
+the command line and via `:reflect` from within the TIBET shell/Sherpa.
+
+For information on TIBET-related services see <a href="http://www.technicalpursuit.com" target="_blank">www.technicalpursuit.com</a>.
+
+
