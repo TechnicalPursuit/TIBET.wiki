@@ -381,12 +381,11 @@ UIROOT after booting. This value defaults to 'UIROOT.xhtml', a file
 whose content is simple, but indicative of perhaps TIBET's most striking
 difference:
 
-<pre>
-
-    <body>
-        <tibet:root/>
-    </body>
-</pre>
+```
+<body>
+    <tibet:root/>
+</body>
+```
 <div width="100%" align="center">UIROOT.xhtml</div><br/>
 
 Not much there is there? Just a single custom tag: \<tibet:root/\>, but as we'll
@@ -416,12 +415,11 @@ At this point you might suspect the default home.xhtml file contains custom
 tags. And you'd be right. The default version contains what we call the "app
 tag", a custom tag which represents your new 'hello' application in markup.
 
-<pre>
-
-    <body>
-        <hello:app xmlns:hello="urn:app:hello"/>
-    </body>
-</pre>
+```
+<body>
+    <hello:app xmlns:hello="urn:app:hello"/>
+</body>
+```
 <div width="100%" align="center">home.xhtml</div><br/>
 
 When we cloned our dna during the first step of building our project TIBET
@@ -430,12 +428,12 @@ application tag and placed it in our application's tag source directory.
 
 If we look at the content of that directory we see the following:
 
-<pre>
-    $ ls -C1 src/tags
-    APP.hello.app.js
-    APP.hello.app.xhtml
-    ...
-</pre>
+```
+$ ls -C1 src/tags
+APP.hello.app.js
+APP.hello.app.xhtml
+...
+```
 <br/>
 There's our application tag type and its associated xhtml template. If we were
 to open that template file in an editor we'd see our current home page content.
