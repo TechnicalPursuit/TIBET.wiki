@@ -117,18 +117,18 @@ to clone, initialize, and start your first TIBET application.
     $ tibet quickstart
 
     Welcome to TIBET! This quickstart content is intended to get you up and
-    running with a minimum of overhead so we'll be working with a limited set of
-    commands and using their default options. Once you're done, check out the
-    development wiki at https://github.com/TechnicalPursuit/TIBET/wiki to dive
-    deeper into TIBET.
+    running with a minimum of overhead so we'll be working with a limited set
+    of commands and using their default options. Once you're done, check out
+    the development wiki at https://github.com/TechnicalPursuit/TIBET/wiki to
+    dive deeper into TIBET.
 
     CREATE A NEW PROJECT
 
     The 'tibet clone' command is your first step in creating a TIBET project.
 
-    Before using clone navigate to a directory to hold your new project content
-    and select a name for your new project. The name will be used as a directory
-    name so it should be a valid directory name on your platform.
+    Before using clone navigate to a directory to hold your new project
+    content and select a name for your new project. The name will be used as
+    a directory name so it should be a valid directory name on your platform.
 
     Type 'tibet clone {appname}', replacing {appname} with your project name:
 
@@ -137,9 +137,9 @@ to clone, initialize, and start your first TIBET application.
 
     INITIALIZE THE PROJECT
 
-    With your new project in place you need to initialize it to install any code
-    dependencies specific to the template you cloned (we used the default here).
-    Navigate to your project and then type 'tibet init' to initialize it:
+    With your new project in place you need to initialize it to install any
+    code dependencies specific to the template you cloned (we used the default
+    here). Navigate to your project and then type 'tibet init' to initialize:
 
         $ cd test
         $ tibet init
@@ -150,9 +150,9 @@ to clone, initialize, and start your first TIBET application.
     START THE DEMO SERVER
 
     The 'default' template used by clone includes a simple Node.js-based HTTP
-    server we call the TIBET Development Server or TDS. By default the TDS will
-    use port 1407 so assuming that port isn't busy on your system you can start
-    the server using 'tibet start' without any parameters:
+    server we call the TIBET Development Server or TDS. By default the TDS
+    will use port 1407 so assuming that port isn't busy on your system you can
+    start the server using 'tibet start' without any parameters:
 
         $ tibet start
         Starting server at http://0.0.0.0:1407/index.html
