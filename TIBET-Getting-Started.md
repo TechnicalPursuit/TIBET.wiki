@@ -53,10 +53,10 @@ You read at least one whitepaper right? Good. On with the show.
 You can install TIBET via either `npm` or `git` depending on your needs.
 
 If you're installing via `npm` it's simple:
-<pre>
-    npm install -g tibet
-</pre>
-
+```
+npm install -g tibet
+```
+<br/>
 If you're installing via `git` see the instructions in <a target="_blank"
 href="http://github.com/TechnicalPursuit/TIBET#installation">the TIBET
 README</a>.
@@ -69,42 +69,42 @@ perhaps the most important of those commands next.
 
 You can get help on the `tibet` command and its options via `tibet help`:
 
-<pre>
-    $ tibet help
+```
+$ tibet help
 
-    Usage: tibet <command> <options>
+Usage: tibet <command> <options>
 
-    The tibet command can invoke TIBET built-ins, custom commands,
-    tibet makefile.js targets, grunt targets, or gulp targets based
-    on your project configuration and your specific customizations.
+The tibet command can invoke TIBET built-ins, custom commands,
+tibet makefile.js targets, grunt targets, or gulp targets based
+on your project configuration and your specific customizations.
 
-    <command> built-ins include:
+<command> built-ins include:
 
-        cache clone config context echo freeze help init lint
-        make package quickstart reflect rollup start test thaw
-        tsh version
+    cache clone config context echo freeze help init lint
+    make package quickstart reflect rollup start test thaw
+    tsh version
 
-    Project <commands> include:
+Project <commands> include:
 
-        sample
+    sample
 
-    makefile.js targets include:
+makefile.js targets include:
 
-        build checkup clean rollup
+    build checkup clean rollup
 
-    <options> always include:
+<options> always include:
 
-        --help         display command help text
-        --usage        display command usage summary
-        --color        colorize the log output [true]
-        --verbose      work with verbose output [false]
-        --debug        turn on debugging output [false]
-        --stack        display stack with error [false]
+    --help         display command help text
+    --usage        display command usage summary
+    --color        colorize the log output [true]
+    --verbose      work with verbose output [false]
+    --debug        turn on debugging output [false]
+    --stack        display stack with error [false]
 
-    Configure default parameters via 'tibet config'.
+Configure default parameters via 'tibet config'.
 
-    tibet@v5.0.0-dev.7 /Users/ss/.nvm/v0.10.28/bin/tibet
-</pre>
+tibet@v5.0.0-dev.7 /Users/ss/.nvm/v0.10.28/bin/tibet
+```
 <br/>
 The `tibet help` command lists usage information as well as all the built-in
 commands, custom commands, and `tibet make` targets it can find. This list will
@@ -117,56 +117,56 @@ and makefile.js targets. In this case we're viewing the default list.
 The `tibet quickstart` command outputs version-specific instructions on how
 to clone, initialize, and start your first TIBET application.
 
-<pre>
-    $ tibet quickstart
+```
+$ tibet quickstart
 
-    Welcome to TIBET! This quickstart content is intended to get you up and
-    running with a minimum of overhead so we'll be working with a limited set
-    of commands and using their default options. Once you're done, check out
-    the development wiki at https://github.com/TechnicalPursuit/TIBET/wiki to
-    dive deeper into TIBET.
+Welcome to TIBET! This quickstart content is intended to get you up and
+running with a minimum of overhead so we'll be working with a limited set
+of commands and using their default options. Once you're done, check out
+the development wiki at https://github.com/TechnicalPursuit/TIBET/wiki to
+dive deeper into TIBET.
 
-    CREATE A NEW PROJECT
+CREATE A NEW PROJECT
 
-    The 'tibet clone' command is your first step in creating a TIBET project.
+The 'tibet clone' command is your first step in creating a TIBET project.
 
-    Before using clone navigate to a directory to hold your new project
-    content and select a name for your new project. The name will be used as
-    a directory name so it should be a valid directory name on your platform.
+Before using clone navigate to a directory to hold your new project
+content and select a name for your new project. The name will be used as
+a directory name so it should be a valid directory name on your platform.
 
-    Type 'tibet clone {appname}', replacing {appname} with your project name:
+Type 'tibet clone {appname}', replacing {appname} with your project name:
 
-        $ tibet clone test
-        TIBET dna 'default' cloned to test as app 'test'.
+    $ tibet clone test
+    TIBET dna 'default' cloned to test as app 'test'.
 
-    INITIALIZE THE PROJECT
+INITIALIZE THE PROJECT
 
-    With your new project in place you need to initialize it to install any
-    code dependencies specific to the template you cloned (we used the default
-    here). Navigate to your project and then type 'tibet init' to initialize:
+With your new project in place you need to initialize it to install any
+code dependencies specific to the template you cloned (we used the default
+here). Navigate to your project and then type 'tibet init' to initialize:
 
-        $ cd test
-        $ tibet init
-        Initializing new default project...
-        installing project dependencies via `npm install`.
-        Project initialized successfully.
+    $ cd test
+    $ tibet init
+    Initializing new default project...
+    installing project dependencies via `npm install`.
+    Project initialized successfully.
 
-    START THE DEMO SERVER
+START THE DEMO SERVER
 
-    The 'default' template used by clone includes a simple Node.js-based HTTP
-    server we call the TIBET Development Server or TDS. By default the TDS
-    will use port 1407 so assuming that port isn't busy on your system you can
-    start the server using 'tibet start' without any parameters:
+The 'default' template used by clone includes a simple Node.js-based HTTP
+server we call the TIBET Development Server or TDS. By default the TDS
+will use port 1407 so assuming that port isn't busy on your system you can
+start the server using 'tibet start' without any parameters:
 
-        $ tibet start
-        Starting server at http://0.0.0.0:1407/index.html
+    $ tibet start
+    Starting server at http://0.0.0.0:1407/index.html
 
-    Congratulations! Your new TIBET project is running. Open the web address
-    for your project in an HTML5 browser and you should see text directing you
-    on how to take the next step in your TIBET journey.
+Congratulations! Your new TIBET project is running. Open the web address
+for your project in an HTML5 browser and you should see text directing you
+on how to take the next step in your TIBET journey.
 
-    For more info visit http://github.com/TechnicalPursuit/TIBET/wiki.
-</pre>
+For more info visit http://github.com/TechnicalPursuit/TIBET/wiki.
+```
 <br/>
 
 We're going to follow those steps next to get our first project started.
@@ -181,16 +181,16 @@ Before issuing the `tibet clone` command you should move to a location where the
 creation of your new project directory will take place. In the example below
 we're moving to a tmp directory under our current user's home directory:
 
-<pre>
-    $ cd ~/tmp
-</pre>
+```
+$ cd ~/tmp
+```
 <br/>
 Create your new project using `tibet clone hello`:
 
-<pre>
-    $ tibet clone hello
-    TIBET dna 'default' cloned to hello as app 'hello'.
-</pre>
+```
+$ tibet clone hello
+TIBET dna 'default' cloned to hello as app 'hello'.
+```
 <br/>
 In this example TIBET has cloned the dna template named 'default' and created a
 new 'hello' directory containing the files for our 'hello' project.
@@ -202,13 +202,13 @@ that all dependencies in the project's package.json file are loaded and ready.
 
 NOTE: if you installed TIBET via `git` you MUST use `tibet init --link`.
 
-<pre>
-    $ cd hello
-    $ tibet init
-    Initializing new default project...
-    installing project dependencies via 'npm install'.
-    Project initialized successfully.
-</pre>
+```
+$ cd hello
+$ tibet init
+Initializing new default project...
+installing project dependencies via 'npm install'.
+Project initialized successfully.
+```
 <br/>
 If all goes well you'll see output saying your project has successfully
 initialized. With our project initialized we're almost there...
@@ -225,10 +225,10 @@ provide the TDS for convenience and as a starting point for creating
 Node.js applications.
 
 To start the server use `tibet start`:
-<pre>
-    $ tibet start
-    Starting server at http://0.0.0.0:1407/index.html
-</pre>
+```
+$ tibet start
+Starting server at http://0.0.0.0:1407/index.html
+```
 <br/>
 By default the TDS uses port 1407 so you should see a message that the server
 has started on that port. Use --port to change the value as needed.
@@ -250,7 +250,7 @@ progress is displayed in a progress bar at the bottom:
 ---
 <img alt="TIBET import screen" src="./images/hello_import.png"/>
 ---
-<p style="text-align:center">TIBET Startup</p>
+<div style="width:100%;text-align:center">TIBET Startup</div><br/>
 
 Don't worry if you don't care for this display, it's easy to remove or
 reconfigure as your application requirements dictate. During development we find
@@ -265,7 +265,7 @@ default home page content rendered in the window:
 ---
 <img alt="TIBET default home page" src="./images/hello_startup.png"/>
 ---
-<p style="text-align:center">TIBET Home Page</p>
+<div style="width:100%;text-align:center">TIBET Home Page</div><br/>
 
 Congratulations! You're running your first TIBET application. TIBET's equivalent
 of "Hello World" as it were.
@@ -274,12 +274,12 @@ of "Hello World" as it were.
 
 Let's take a moment and review where we are. Here's what we did:
 
-<pre>
-    $ tibet clone hello
-    $ cd hello
-    $ tibet init
-    $ tibet start
-</pre>
+```
+$ tibet clone hello
+$ cd hello
+$ tibet init
+$ tibet start
+```
 <br/>
 Three simple `tibet` commands and we've got a running application, one
 with a simple Node.js server and TIBET's client-side framework loaded.
@@ -311,7 +311,7 @@ Go ahead and use Alt-UpArrow now. You should see the screen shift to:
 ---
 <img alt="TIBET boot log" src="./images/hello_bootlog.png"/>
 ---
-<p style="text-align:center">TIBET Boot Log</p>
+<div style="width:100%;text-align:center">TIBET Boot Log</div><br/>
 
 What we're looking at here is TIBET's boot log, a log of the activity TIBET
 performed while starting up and loading your application. In this content you
@@ -340,29 +340,28 @@ difference #2.
 
 Here's the core of the default index.html file:
 
-<pre>
+```
+<body onload="init()">
 
-    <body onload="init()">
+<iframe id="UIROOT" frameborder="0"
+    src="./node_modules/tibet/lib/xhtml/tp_blank.xhtml"></iframe>
 
-    <iframe id="UIROOT" frameborder="0"
-        src="./node_modules/tibet/lib/xhtml/tp_blank.xhtml"></iframe>
+<iframe id="UIBOOT" frameborder="0" src="./html/UIBOOT.xhtml"></iframe>
 
-    <iframe id="UIBOOT" frameborder="0" src="./html/UIBOOT.xhtml"></iframe>
+<script src="./node_modules/tibet/lib/src/tibet_init.min.js"
+    type="text/javascript"></script>
 
-    <script src="./node_modules/tibet/lib/src/tibet_init.min.js"
-        type="text/javascript"></script>
+<script type="text/javascript">
+//<![CDATA[
+function init() {
+    TP.boot.launch();
+}
+//]]>
+</script>
 
-    <script type="text/javascript">
-    //<![CDATA[
-    function init() {
-        TP.boot.launch();
-    }
-    //]]>
-    </script>
-
-    </body>
-</pre>
-<p style="text-align:center">index.html</p>
+</body>
+```
+<div style="width:100%;text-align:center">index.html</div><br/>
 
 Here we can see the UIROOT and UIBOOT iframe elements along with the TIBET
 initialization script tibet\_init.min.js. This latter file contains the logic
@@ -388,7 +387,7 @@ difference:
         <tibet:root/>
     </body>
 </pre>
-<p style="text-align:center">UIROOT.xhtml</p>
+<div style="width:100%;text-align:center">UIROOT.xhtml</div><br/>
 
 Not much there is there? Just a single custom tag: \<tibet:root/\>, but as we'll
 see there's a lot of power in that tag, and in the TIBET Tag System underneath
@@ -423,7 +422,7 @@ tag", a custom tag which represents your new 'hello' application in markup.
         <hello:app xmlns:hello="urn:app:hello"/>
     </body>
 </pre>
-<p style="text-align:center">home.xhtml</p>
+<div style="width:100%;text-align:center">home.xhtml</div><br/>
 
 When we cloned our dna during the first step of building our project TIBET
 updated several template files to create a default implementation for our
@@ -437,7 +436,7 @@ If we look at the content of that directory we see the following:
     APP.hello.app.xhtml
     ...
 </pre>
-<p style="text-align:center">~app\_src/tags/\*</p>
+<div style="width:100%;text-align:center">~app\_src/tags/\*</div><br/>
 
 There's our application tag type and its associated xhtml template. If we were
 to open that template file in an editor we'd see our current home page content.
