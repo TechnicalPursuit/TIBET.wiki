@@ -250,7 +250,7 @@ progress is displayed in a progress bar at the bottom:
 ---
 <img alt="TIBET import screen" src="./images/hello_import.png"/>
 ---
-<tfoot>TIBET Startup</tfoot><br/>
+<table><tr><td>TIBET Startup</td></tr></table>
 
 Don't worry if you don't care for this display, it's easy to remove or
 reconfigure as your application requirements dictate. During development we find
