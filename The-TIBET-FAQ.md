@@ -70,7 +70,7 @@ No. TIBET is 100% Pure JavaScript.
 
 No. The TDS is provided for convenience, it's not a requirement.
 
-TIBET is entirely server-agnotisic, so much so you can run it without _any_
+TIBET is entirely server-agnostic, so much so you can run it without _any_
 server. If you can get to it via HTTP you can use it with TIBET.
 
 ### Getting Started
@@ -124,7 +124,7 @@ in the Cloud. No other product offers us that level of power and flexibility.
 
 Absolutely!
 
-TIBET is entirely server-agnotisic, so much so you can run it without _any_
+TIBET is entirely server-agnostic, so much so you can run it without _any_
 server. If you can get to it via HTTP you can use it with TIBET.
 
 ##### How do I create a TIBET+CouchDB project?
