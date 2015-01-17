@@ -605,12 +605,12 @@ The final step is to let TIBET know that we need this type to load on startup.
 We do that by updating one of TIBET's package configuration files, in this case
 the file TIBET-INF/cfg/app.xml in your project directory.
 
-Find the \<config/\> element id'd as 'app\_img' and add an entry to it for the
-file we want to load (APP.hello.world.js). In the example below we make that
-entry below the one for our new type's supertype to avoid load issues:
-
 ```
 <config id="app_img">
+    <script src="~app_src/tags/APP.hello.app.js" />
+    <script src="~app_src/tags/APP.hello.compiled.js" />
+    <script src="~app_src/tags/APP.hello.templated.js" />
+    <script src="~app_src/tags/APP.hello.world.js" />
 </config>
 ```
 <div width="100%" align="center">TIBET-INF/cfg/app.xml</div><br/>
