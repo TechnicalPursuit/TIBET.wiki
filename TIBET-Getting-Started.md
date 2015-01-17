@@ -632,7 +632,8 @@ Now we can edit `src/tags/APP.hello.app.xhtml` and tell it to render our new
 custom tag instead of the `<h1/>`. In fact, put in more than one:
 
 <pre>
-WTF?
+    <div>
+    </div>
 </pre>
 
 <div width="100%" align="center">APP.hello.app.xhtml</div><br/>
