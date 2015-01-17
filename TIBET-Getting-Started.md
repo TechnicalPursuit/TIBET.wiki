@@ -631,6 +631,15 @@ application tag to make use of it.
 Now we can edit `src/tags/APP.hello.app.xhtml` and tell it to render our new
 custom tag instead of the `<h1/>`. In fact, let's use more than one:
 
+```
+<div>
+    <hello:world/>
+    <hello:world/>
+    <hello:world/>
+    <hello:world/>
+    <hello:world/>
+</div>
+```
 <div width="100%" align="center">APP.hello.app.xhtml</div><br/>
 
 If you reload your application in the browser you should again see Hello World!,
