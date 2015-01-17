@@ -629,15 +629,16 @@ application tag to make use of it.
 ##### \<hello:app/\>
 
 Now we can edit `src/tags/APP.hello.app.xhtml` and tell it to render our new
-custom tag instead of the `<h1/>`. In fact, let's use more than one:
+custom tag instead of the `<h1/>`. In fact, put in more than one. We'd show you
+all five here...but GitHub can't render it, \<pre\> or not. Sigh...
 
 ```
 <div>
     <hello:world/>
-    <hello:world/>
-    <hello:world/>
-    <hello:world/>
-    <hello:world/>
+    ...
+    ...
+    ...
+    ...
 </div>
 ```
 <div width="100%" align="center">APP.hello.app.xhtml</div><br/>
