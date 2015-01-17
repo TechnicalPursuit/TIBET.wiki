@@ -441,3 +441,126 @@ to open that template file in an editor we'd see our current page content.
 
 With that knowledge we can move on to developing our application.
 
+# Authoring Basics
+
+When our application booted we were presented with default content as rendered
+by our `<hello:app xmlns:hello="urn:app:hello"/>` tag:
+
+---
+<img alt="TIBET default home page" src="./images/hello_startup.png"/>
+---
+<div width="100%" align="center">hello:app content</div><br/>
+
+### The "App Tag"
+
+As the previous screen content states, by default we're looking at the content
+of the file `src/tags/APP.hello.app.xhtml`. Let's edit that file to contain
+something else, something more suitable to a Getting Started Guide:
+
+```
+<h1 tibet:tag="hello:app">Hello World!</h1>
+```
+<div width="100%" align="center">APP.hello.app.xhtml</div><br/>
+
+TIBET is an XHTML5 framework. That means you have all the power of HTML5 at your
+fingertips but you leverage the stricter XML rules with respect to markup. This
+is essential to long-term sharing of tags between projects without conflict.
+
+In the edit above we see an XHTML5 `<h1/>` tag with the addition of a
+prefixed attribute `tibet:tag="hello:app"`. This attribute helps TIBET to map
+back to the originating tag for event handling and other processing.
+
+With our new edits in place we can now reload to see our changes. Switch back to
+your browser and reload. After a second or two you should see:
+
+---
+<img alt="TIBET boot log" src="./images/hello_world.png"/>
+---
+<div width="100%" align="center">Hello World!</div><br/>
+
+Congratulations! You're now a TIBET developer!
+
+Seriously though, that process, the process of editing a tag template to change
+your application, is central to a lot of TIBET development.
+
+We'll dig a lot deeper into our tag template shortly but first let's take a step
+back and answer the question of how TIBET knows to render that template in the
+first place. After all, we never directly mention that template file anywhere.
+
+### The "App Tag", Part Deux
+
+Tag-based development isn't unique to TIBET. Where TIBET differs from most
+other approaches is that in TIBET all tags, even built-in HTML5 tags, have types
+associated with them, types which control how tags render, respond to events,
+and perform other common tasks such as value access and data binding.
+
+When TIBET renders the content of `home.xhtml` it detects the existence of our
+`<hello:app/>` tag and looks for the type associated with it.
+
+As a convention-driven system TIBET uses strict naming conventions to map tags
+to their controlling types. For `<hello:app/>` that convention dictates a
+type name of `APP.hello.app` and a default file name of `APP.hello.app.js`.
+
+```javascript
+/**
+ * @type {APP.hello.app}
+ * @synopsis The root application tag for the application. This type's template
+ *     is responsible for the content you see while its methods are responsible
+ *     for handling events which reach the application controller (this type).
+ */
+
+TP.core.TemplatedApplicationTag.defineSubtype('APP.hello:app');
+
+TP.w3.Xmlns.registerNSInfo('urn:app:hello', TP.hc('prefix', 'hello'));
+
+/*
+ * For information on how to expand the functionality in this type visit:
+ *
+ * https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Getting-Started
+ */
+```
+<div width="100%" align="center">APP.hello.app.js</div><br/>
+
+If we look closely at the source code above we see there are essentially two
+lines of code, one which defines a new subtype and on which registers an XML
+namespace. These two lines are all that's needed for our app tag so far.
+
+##### Line 1
+
+```
+TP.core.TemplatedApplicationTag.defineSubtype('APP.hello:app');
+```
+<br/>
+
+This line creates our application tag type, naming it 'APP.hello:app'. That name
+is synonymous with APP.hello.app but helps reflect that we're defining a tag
+type rather than some other type in the APP.hello namespace.
+
+Note that we're using TIBET's `defineSubtype` method and creating our app
+tag as a subtype of TP.core.TemplatedApplicationTag. As you may have guessed,
+the "Templated" in that supertype name is why we render a template.
+
+##### Line 2
+
+```
+TP.w3.Xmlns.registerNSInfo('urn:app:hello', TP.hc('prefix', 'hello'));
+```
+<br/>
+
+In this second line we're defining an XMLNS prefix of 'hello' to support our new
+application's custom tag set. The first tag in that namespace is our application
+tag itself, `<hello:app/>`.
+
+
+### More...
+
+The rest of <a href="https://github.com/TechnicalPursuit/TIBET/wiki"
+target="_blank">TIBET Wiki</a> provides extensive tutorials, screencasts,
+whitepapers, and other conceptual and design documentation for TIBET.
+
+API documentation is generated from within TIBET itself via `tibet reflect` at
+the command line and via `:reflect` from within the TIBET shell/Sherpa.
+
+For information on TIBET-related services see <a href="http://www.technicalpursuit.com" target="_blank">www.technicalpursuit.com</a>.
+
+
