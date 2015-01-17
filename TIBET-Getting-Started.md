@@ -552,6 +552,76 @@ application's custom tag set. The first tag in that namespace is our application
 tag itself, `<hello:app/>`.
 
 
+### Tag Refactoring
+
+Now that we've seen both a tag template and a tag type let's try to refactor our
+output of Hello World! for reuse in other application contexts.
+
+##### \<hello:world/\>
+
+We're going to create a new custom tag, a `hello:world` tag which will render
+Hello World! anywhere we use it. A simple use case perhaps, but a common pattern
+for development where we factor useful XHTML5 into reusable tags.
+
+###### Template
+
+To create our new tag let's start by copying our current `hello:app` tag
+template to APP.hello.world.xhtml since it renders what we want:
+
+```
+$ cd ~/tmp/hello/src/tags
+$ copy APP.hello.app.xhtml APP.hello.world.xhtml
+```
+<br/>
+
+Now we need to make a minor adjustment to the template content since it
+currently says the tibet:tag is hello:app. We're going to change that to
+hello:world:
+
+```
+<h1 tibet:tag="hello:world">Hello World!</h1>
+```
+<div width="100%" align="center">APP.hello.world.xhtml</div><br/>
+
+###### Type
+
+With our template in place we need to create a type, a templated type in
+particular, that can serve to handle activity for our new tag. TIBET's dna
+provides a nice supertype for this purpose, APP.hello.templated:
+
+```javascript
+/**
+ * @type {APP.hello.world}
+ * @synopsis A custom tag to render 'Hello World!' of course.
+ */
+
+APP.hello.templated.defineSubtype('hello:world');
+```
+<div width="100%" align="center">APP.hello.world.js</div><br/>
+
+
+# Related Reading
+
+We've covered a lot of topics at a general level in this introduction. Here's a
+short list of documents which give you a deeper look at the topics we've
+introduced.
+
+### First Steps
+
+- The TIBET README: Installation instructions.
+- The TIBET CLI: A complete command line overview.
+
+### TIBET Basics
+
+- TIBET Booting:
+- TIBET Framing:
+- The Tag System:
+
+### Authoring Essentials
+
+
+
+
 ### More...
 
 The rest of <a href="https://github.com/TechnicalPursuit/TIBET/wiki"
