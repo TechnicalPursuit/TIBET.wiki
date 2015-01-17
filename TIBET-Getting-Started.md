@@ -626,6 +626,11 @@ update your project configuration to help with this task.
 With our new type defined and added to the load package we can update our
 application tag to make use of it.
 
+##### \<hello:app/\>
+
+Now we can edit `src/tags/APP.hello.app.xhtml` and tell it to render our new
+custom tag instead of the `<h1/>`. In fact, let's use more than one:
+
 <div width="100%" align="center">APP.hello.app.xhtml</div><br/>
 
 If you reload your application in the browser you should again see Hello World!,
