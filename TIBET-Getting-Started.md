@@ -249,8 +249,11 @@ is reflected in an icon/status update at the top of the screen. Current boot
 progress is displayed in a progress bar at the bottom:
 
 ---
+
 <img alt="TIBET import screen" src="./images/hello_import.png"/>
+
 ---
+
 <div width="100%" align="center">TIBET Launch</div><br/>
 
 Don't worry if you don't care for this display, it's easy to remove or
@@ -264,8 +267,11 @@ Once your application has booted successfully you should see your application's
 default home page content rendered in the window:
 
 ---
+
 <img alt="TIBET default home page" src="./images/hello_startup.png"/>
+
 ---
+
 <div width="100%" align="center">TIBET Home Page</div><br/>
 
 Congratulations! You're running your first TIBET application. TIBET's equivalent
@@ -310,8 +316,11 @@ display.'
 Go ahead and use Alt-UpArrow now. You should see the screen shift to:
 
 ---
+
 <img alt="TIBET boot log" src="./images/hello_bootlog.png"/>
+
 ---
+
 <div width="100%" align="center">TIBET Boot Log</div><br/>
 
 What we're looking at here is TIBET's boot log, a log of the activity TIBET
@@ -447,8 +456,11 @@ When our application booted we were presented with default content as rendered
 by our `<hello:app xmlns:hello="urn:app:hello"/>` tag:
 
 ---
+
 <img alt="TIBET default home page" src="./images/hello_startup.png"/>
+
 ---
+
 <div width="100%" align="center">hello:app content</div><br/>
 
 ### The "App Tag"
@@ -474,8 +486,11 @@ With our new edits in place we can now reload to see our changes. Switch back to
 your browser and reload. After a second or two you should see:
 
 ---
+
 <img alt="TIBET boot log" src="./images/hello_world.png"/>
+
 ---
+
 <div width="100%" align="center">Hello World!</div><br/>
 
 Congratulations! You're now a TIBET developer!
@@ -646,8 +661,11 @@ If you reload your application in the browser you should again see Hello World!,
 but this time it's being drawn by a reusable tag several times:
 
 ---
+
 <img alt="TIBET import screen" src="./images/hello_alot.png"/>
+
 ---
+
 <div width="100%" align="center">Hello A Lot</div><br/>
 
 
