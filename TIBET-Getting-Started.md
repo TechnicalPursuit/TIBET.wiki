@@ -699,7 +699,245 @@ but this time it's being drawn by a reusable tag several times:
 ---
 <img alt="TIBET import screen" src="./images/hello_alot.png"/>
 ---
-<div width="100%" align="center">Hello A Lot</div><br/>
+<div width="100%" align="center">Hello World!!!!!</div><br/>
+
+We've successfully factored some functionality out of our top-level app tag and
+put it into a reusable component tag. That's a common pattern for TIBET
+development, working top-down, factoring functionality into reusable tags which
+can be leveraged across screens, across projects, or across enterprises.
+
+
+### Compiled Tags
+
+So far we've been working with what we call "templated tags", tags whose
+rendered output is produced by loading and processing a template file.
+
+What about tags whose rendered output needs to rely on complex logic? For those
+cases TIBET uses what we call "compiled tags".
+
+##### `<hello:now/>`
+
+To create a simple example let's build another custom tag, this time one that
+outputs the current date/time when it renders. We'll call this tag
+`<hello:now/>`.
+
+###### Tag Type
+
+Given that we want a tag named `<hello:now/>` we follow TIBET's naming
+conventions and edit `APP.hello.now.js` in our project's `src/tags` directory,
+giving it the following content to get started:
+
+```javascript
+/**
+ * @type {APP.hello.now}
+ * @synopsis A custom tag to render the current date/time
+ */
+
+TP.core.CompiledTag.defineSubtype('APP.hello:now');
+```
+<div width="100%" align="center">src/tags/APP.hello.now.js</div><br/>
+
+Much as we did with our `<hello:world/>` tag we use one line of code to get
+started by creating a subtype with our desired tag name. This time however we
+use `TP.core.CompiledTag` as our supertype.
+
+###### Package Config
+
+Before we make any other changes to this file let's update our package
+configuration to ensure our new type will be loaded on startup:
+
+```
+<config id="app_img">
+    ...
+    <script src="~app_src/tags/APP.hello.now.js" />
+</config>
+```
+<div width="100%" align="center">TIBET-INF/cfg/app.xml</div><br/>
+
+###### Consuming Tag
+
+To view our results we need to actually use our tag somewhere. To keep things
+simple let's add it to our `<hello:app/>` tag template so we get both
+`<hello:world/>` and `<hello:now/>` output in our home page:
+
+```
+<hello:world/>
+<hello:now/>
+```
+<div width="100%" align="center">src/tags/APP.hello.app.xhtml</div><br/>
+
+Reload your 'hello' application in a browser and you should see the following:
+
+---
+<img alt="TIBET import screen" src="./images/hello_now_0.png"/>
+---
+<div width="100%" align="center">&lt;hello:now/&gt; version 0</div><br/>
+
+What just happened?
+
+We created a new subtype of `TP.core.CompiledTag` and, without doing any
+other work, we get a link in our UI showing the tag name in the location
+where our tag will be rendering.
+
+Click that link and it will tell you to update the tag's `tagCompile` method.
+
+Let's do that...
+
+### tagCompile
+
+We said early on that TIBET was a true framework meaning TIBET 'calls you',
+not the other way around. The `tagCompile` method is a perfect example.
+
+When TIBET processes tags it invokes a number of methods on the types which
+support those tags. The `tagCompile` method is perhaps the most commonly used of
+those since it's the method responsible for providing rendered output.
+
+We'll start our implementation by adding a `tagCompile` stub implementation:
+
+```javascript
+APP.hello.now.Type.defineMethod('tagCompile',
+function(aRequest) {
+    return this.callNextMethod();
+});
+```
+<div width="100%" align="center">Generic tagCompile Stub</div><br/>
+
+Let's take this a line at a time:
+
+##### Line 1
+
+```javascript
+APP.hello.now.Type.defineMethod('tagCompile',
+```
+<br/>
+
+In TIBET you always define methods using the `defineMethod` function. Where the
+method ends up depends on the object you ultimately message.
+
+In this case we want our `tagCompile` method to be a type method so we add
+`.Type` to signify that. If we want an instance method we add `.Inst`. If we
+want a "local" method, a method unique to a single unique object, we leave off
+any qualifier such as Type or Inst and invoke `defineMethod` directly.
+
+##### Line 2
+
+```javascript
+function(aRequest) {
+```
+<br/>
+
+Simple enough. We're defining the method body, the function that will actually
+do the work of compiling the tag.
+
+##### Line 3
+
+```javascript
+    return this.callNextMethod();
+```
+<br/>
+
+Now things get a little interesting.
+
+TIBET is a strongly Object-Oriented framework. As a result we often need to
+invoke the implementation of a supertype version of a method. In this case we're
+asking our stub implementation to do just that, to call "the next method" up the
+inheritance chain. Since we subtyped `TP.core.CompiledTag` we'll call that.
+
+##### Line 3
+
+```javascript
+});
+```
+<br/>
+
+Close method function body, close `defineMethod` parameter list, end statement.
+
+Done.
+
+If we save this and reload our application we'll see the same result as before,
+a link with our tag name which tells us to update the tagCompile method. That's
+expected since our current version simply said to defer to our supertype.
+
+### tagCompile v2
+
+In the version below we've added a nice jsdoc-style comment to our method and
+replaced our `return this.callNextMethod();` logic with a full version.
+
+```javascript
+APP.hello.now.Type.defineMethod('tagCompile',
+function(aRequest) {
+
+    /**
+     * @name tagCompile
+     * @synopsis Convert instances of the tag into their HTML representation.
+     * @param {TP.sig.Request} aRequest A request containing processing
+     *     parameters and other data.
+     */
+
+    var elem,
+        newElem;
+
+    // Get the initiating element.
+    if (!TP.isElement(elem = aRequest.at('node'))) {
+        return;
+    }
+
+    // Create the replacement element.
+    newElem = TP.xhtmlnode(
+        '<span tibet:tag="' + this.getTagName() + '">' +
+            new Date() +
+        '</span>');
+
+    // Perform the replacement.
+    TP.elementReplaceWith(elem, newElem);
+
+    return;
+});
+```
+<div width="100%" align="center">src/tags/APP.hello.now.js</div><br/>
+
+The code shown above follows a common pattern for compiled tags.
+
+The first step is to access the node which triggered the request to render a
+representation of the tag. The node should be `at('node')` in the request.
+We verify we're dealing with an element using `TP.isElement()`:
+
+```javascript
+    // Get the initiating element.
+    if (!TP.isElement(elem = aRequest.at('node'))) {
+        return;
+    }
+```
+<br/>
+
+The next step is to create a new XHTML5 element to use as a replacement for the
+original element in the DOM. We use the TIBET primitive `TP.xhtmlnode()` for
+this step and leverage `this.getTagName()` to fill in `tibet:tag`:
+
+```javascript
+    // Create the replacement element.
+    newElem = TP.xhtmlnode(
+        '<span tibet:tag="' + this.getTagName() + '">' +
+            new Date() +
+        '</span>');
+```
+<br/>
+
+The final step is to replace the old element with the new one. The TIBET
+primitive `TP.elementReplaceWith()` is perfect for this job:
+
+```javascript
+    // Perform the replacement.
+    TP.elementReplaceWith(elem, newElem);
+```
+<br/>
+
+Saving these changes and reloading should result in output similar to:
+
+---
+<img alt="TIBET import screen" src="./images/hello_now_1.png"/>
+---
+<div width="100%" align="center">&lt;hello:now/&gt;</div><br/>
 
 
 
