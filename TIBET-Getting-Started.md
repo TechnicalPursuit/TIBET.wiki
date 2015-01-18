@@ -681,11 +681,13 @@ Once we have our new `<hello:world/>` tag ready we can edit
 of the `<h1/>`. In fact, we can use more than one:
 
 ```
+<div>
 <hello:world/>
 <hello:world/>
 <hello:world/>
 <hello:world/>
 <hello:world/>
+</div>
 ```
 <div width="100%" align="center">APP.hello.app.xhtml</div><br/>
 
