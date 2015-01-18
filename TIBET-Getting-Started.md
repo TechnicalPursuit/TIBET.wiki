@@ -9,7 +9,7 @@ href="mailto:tibet@technicalpursuit.com?subject=TIBET&amp;body=Hi%2C%0A%0AI%20th
 us what we can do to improve</a> so you might be able to use TIBET for a future
 project.
 
-##### TIBET Is A Framework, Not A Library
+##### TIBET Is A Framework...
 
 Before we dig in you should know that TIBET is a different kind of JavaScript
 framework. In fact, TIBET is a true framework in that TIBET code calls you, not
@@ -23,31 +23,18 @@ Designed specifically for large-scale Enterprise and Government-class web
 application development, TIBET is more like Smalltalk than Scheme, bringing
 advanced OO support and immersive development tooling to JavaScript.
 
+##### ...an XHTML5 Framework
 
-##### A Little Context Goes A Long Way
+As you work through this guide keep in mind that TIBET is an XHTML5 framework.
+That means you have all the power of HTML5 at your fingertips while leveraging
+slightly stricter XML rules with respect to markup format.
 
-You're welcome to skip right to coding your way through this guide but to get
-the most out of your time we highly recommend reading through our whitepapers.
-These documents provide invaluable context for the content that follows.
+Focusing on XHTML5 means better tooling support, the ability to integrate with
+any form of XML (not just SVG and MathML), and the ability to share tags more
+effectively across a much broader set of projects world-wide.
 
-- [The Origins Of TIBET](www.technicalpursuit.com/docs/TheOriginsOfTIBET.pdf) -
-  The technical and organizational challenges that have driven TIBET's design;
-challenges like scaling development hiring.
-
-- [The Axes Of TIBET](www.technicalpursuit.com/docs/TheAxesOfTIBET.pdf) -
-A discussion of architecture vs. authoring model and their impact on how web
-frameworks, including TIBET, are evolving.
-
-- [The Zen Of TIBET](www.technicalpursuit.com/docs/TheZenOfTIBET.pdf) -
-TIBET's design priorities and philosophy. If you're a developer and you're only
-going to read one whitepaper make it this one.
-
-Ok, with all that out of the way let's get started with TIBET.
 
 # First Steps
-
-You read at least one whitepaper right? Good. On with the show.
-
 
 ### Installation
 
@@ -283,16 +270,17 @@ $ tibet start
 ```
 <br/>
 Three simple `tibet` commands and we've got a running application, one
-with a simple Node.js server and TIBET's client-side framework loaded. It
-might not seem like much yet, but there's a lot of functionality under the
-hood. Let's take a look.
+with a simple Node.js server and TIBET's client-side framework loaded.
+
+It might not seem like much yet, but there's a lot of power under the hood.
+
+Let's take a peek.
 
 
-# TIBET Basics
+# Infrastructure
 
-We'll jump into code shortly, but before we do it's important to understand a
-bit more about how TIBET really works. We've said TIBET is different. Now we'll
-start to see just how different, and why that's important.
+We've said TIBET is different. Now we'll start to see just how different and
+explore some of the reasons that's important for larger web applications.
 
 ### Booting
 
@@ -317,9 +305,9 @@ Go ahead and use Alt-UpArrow now. You should see the screen shift to:
 ---
 <div width="100%" align="center">TIBET Boot Log</div><br/>
 
-What we're looking at here is TIBET's boot log, a log of the activity TIBET
-performed while starting up and loading your application. In this content you
-see the primary phases, their execution times, and a summary line.
+TIBET includes powerful logging features which are leveraged during application
+startup. What we're looking at here is TIBET's boot log, a log of the activity
+TIBET performed while starting up and loading your application.
 
 Press Alt-UpArrow again and your should see the UI switch back to your
 application's home page, right where we left it, _without reloading_.
@@ -345,6 +333,7 @@ TIBET difference #2.
 Here's the core of the default `index.html` file:
 
 ```
+...
 <body onload="init()">
 
 <iframe id="UIROOT" frameborder="0"
@@ -364,6 +353,7 @@ function init() {
 </script>
 
 </body>
+...
 ```
 <div width="100%" align="center">index.html</div><br/>
 
@@ -377,6 +367,8 @@ application-specific home page in this framing. That's by design. Your
 application home page is determined based on configuration data not hard-coded
 references.
 
+##### The Root Page
+
 In rendering our default application home page TIBET leverages the values of two
 configuration variables: `project.rootpage` and `project.homepage`.
 
@@ -385,9 +377,11 @@ into `UIROOT` after booting. This value defaults to `UIROOT.xhtml`, a file whose
 content is simple, but indicative of perhaps TIBET's most striking difference:
 
 ```
+...
 <body>
     <tibet:root/>
 </body>
+...
 ```
 <div width="100%" align="center">UIROOT.xhtml</div><br/>
 
@@ -405,6 +399,8 @@ focus is on processing tags whose implementations are TIBET types.
 Tags and their underlying types provide a consistent, reusable, structured way
 to assemble your applications and to reuse their components across projects.
 
+##### The Home Page
+
 In the previous section we mentioned there were two configuration variables
 whose default values were central to rendering your project's home page.
 The second of those values, `project.homepage`, is used by `<tibet:root/>`.
@@ -412,20 +408,22 @@ The second of those values, `project.homepage`, is used by `<tibet:root/>`.
 The `<tibet:root/>` tag's role is to decide which home page URL to load and
 whether to load it with or without TIBET's browser-based IDE, the Sherpa&#8482;.
 
-By default the `project.homepage` value defaults to `home.xhtml`.
+By default `project.homepage` resolves to `home.xhtml`, the home page.
 
 At this point you may suspect the default `home.xhtml` file contains custom
 tags and you'd be right. The default version contains what we call the "app
 tag", a custom tag which represents your new 'hello' application in markup.
 
 ```
+...
 <body>
     <hello:app xmlns:hello="urn:app:hello"/>
 </body>
+...
 ```
 <div width="100%" align="center">home.xhtml</div><br/>
 
-When we cloned template dna during the first step in creating our project TIBET
+When we cloned dna during the first step in creating our project TIBET
 updated several template files to create a default implementation for our
 application tag and placed it in our application's tag source directory.
 
@@ -437,14 +435,15 @@ APP.hello.app.js
 APP.hello.app.xhtml
 ...
 ```
-<br/>
+<div width="100%" align="center">src/tags</div><br/>
+
 There's our application tag type and its associated xhtml template. If we were
 to open that template file in an editor we'd see our current page content.
 
 ### Configuration
 
 We mentioned earlier that TIBET makes use of two configuration variables,
-`project.rootpage` and `project.homepage` during its startup sequence. In point
+`project.rootpage` and `project.homepage`, during its startup sequence. In point
 of fact, it makes use of dozens of them during startup and at runtime.
 
 Under the hood of our simple application is a powerful configuration system
@@ -463,8 +462,13 @@ lots.o.stuff
 ```
 <br/>
 You can create your own values and access them at runtime using the built-in
-commands `TP.sys.cfg()` and `TP.sys.setcfg()`. You can also set them from
-the command line via `tibet config`. See `tibet help config` for more.
+functions `TP.sys.cfg()` and `TP.sys.setcfg()`. You can also set them from
+the command line via `tibet config`.
+
+TIBET's configuration data is leveraged not only by the client framework but by
+the TIBET Development Server and TIBET's CLI as well, meaning you have complete,
+and consistent, control over the entire TIBET stack.
+
 
 
 ### Infrastructure Recap
@@ -494,7 +498,7 @@ Let's do that next...
 # Authoring Basics
 
 When our application booted we were presented with default content as rendered
-by our `<hello:app xmlns:hello="urn:app:hello"/>` tag:
+by our app tag `<hello:app xmlns:hello="urn:app:hello"/>`:
 
 ---
 <img alt="TIBET default home page" src="./images/hello_startup.png"/>
@@ -503,7 +507,7 @@ by our `<hello:app xmlns:hello="urn:app:hello"/>` tag:
 
 ### The "App Tag"
 
-As the previous screen content states, by default we're looking at the content
+As the default home page states, we start out looking at the content
 of the file `src/tags/APP.hello.app.xhtml`. Let's edit that file to contain
 something else, something more suitable to a Getting Started Guide:
 
@@ -514,13 +518,9 @@ something else, something more suitable to a Getting Started Guide:
 
 There's our single line of code...or markup actually...to create Hello World!
 
-In the edit above we see an XHTML5 `<h1/>` tag with the addition of a
-prefixed attribute `tibet:tag="hello:app"`. This attribute helps TIBET to map
-back to the originating tag type for event handling and other processing.
-
-TIBET is an XHTML5 framework. That means you have all the power of HTML5 at your
-fingertips while leveraging stricter XML rules with respect to markup. This
-is essential to long-term sharing of tags between projects without conflict.
+In the edit above we see an `<h1/>` tag with the addition of a prefixed
+attribute `tibet:tag="hello:app"`. This attribute helps TIBET to map back to the
+originating tag type for event handling and other processing.
 
 With our new edits in place we can now reload to see our changes. Switch back to
 your browser and reload. After a moment or two you should see:
@@ -532,25 +532,26 @@ your browser and reload. After a moment or two you should see:
 
 Congratulations! You're now a TIBET developer!
 
-Seriously though, that process, the process of editing a tag template to change
+Seriously though, that process, the process of editing a tag to change
 your application, is central to a lot of TIBET development.
 
-We'll dig a lot deeper into our tag template shortly but first let's take a step
-back and answer the question of how TIBET knows to render that template in the
-first place. After all, we never directly mention that template file anywhere.
+So how did TIBET know to render that particular file? After all it doesn't
+appear in `index.html`, `UIROOT.xhtml`, or `home.xhtml`, the pages we've seen so
+far. The answer lies in the "other half" of every tag...the tag's type.
 
 ### The "App Tag", Part Deux
 
 Tag-based development isn't unique to TIBET. Where TIBET differs from most
-other approaches is that in TIBET all tags, even built-in HTML5 tags, have types
-associated with them, types which control how tags render, respond to events,
-and perform other common tasks such as value access and data binding.
+tag-based systems is that in TIBET all tags, even built-in tags, have types
+associated with them; types which control how tags render, respond to events,
+and perform other common tasks such as accessing their value or binding to data.
 
 When TIBET renders the content of `home.xhtml` it detects the existence of our
-`<hello:app/>` tag and looks for the type associated with it.
+`<hello:app/>` tag and looks for the type associated with it to determine how to
+render it. Tag rendering is always managed by a tag type.
 
 As a convention-driven system TIBET uses strict naming conventions to map tags
-to their controlling types. For `<hello:app/>` that convention dictates a
+to their associated types. For `<hello:app/>` that convention dictates a
 type name of `APP.hello.app` and a default file name of `APP.hello.app.js`.
 
 ```javascript
@@ -579,12 +580,12 @@ TP.core.TemplatedApplicationTag.defineSubtype('APP.hello:app');
 <br/>
 
 This line creates our application tag type, naming it `APP.hello:app`. That name
-is synonymous with `APP.hello.app` but helps reflect that we're defining a tag
-type rather than some other type in the `APP.hello` namespace.
+is synonymous with `APP.hello.app` but the colon (:) helps reflect that we're
+defining a tag type.
 
-Note that we're using TIBET's `defineSubtype` method and creating our
+We're also making use of TIBET's `defineSubtype` method and creating our
 tag as a subtype of `TP.core.TemplatedApplicationTag`. As you may have guessed,
-the "Templated" in that supertype name is why we render a template.
+the "Templated" in that name is why we render using a template.
 
 Naming conventions in TIBET dictate that unless we map the template to another
 location the template should be found in `APP.hello.app.xhtml` so editing that
@@ -646,10 +647,10 @@ files to load. These configurations are usually found in a special directory
 in your project named `TIBET-INF` within a `cfg` subdirectory.
 
 Application assets are typically configured in the file `app.xml` whose
-configs can then be referenced by packages tuned for whichever
+configs can then be referenced by other packages tuned for whichever
 environment you want to run: development, test, production, etc.
 
-To add our new tag type to the application load list find the `<config/>`
+To add our new tag type to the asset load list find the `<config/>`
 element id'd as `app_img` and add an entry to it for `APP.hello.world.js`:
 
 ```
@@ -661,13 +662,14 @@ element id'd as `app_img` and add an entry to it for `APP.hello.world.js`:
 ```
 <div width="100%" align="center">TIBET-INF/cfg/app.xml</div><br/>
 
-Any time we add new resources to our project we need to tell TIBET to load them.
-The nice thing about having an external manifest is that TIBET reuses these
-configurations to perform linting, minification, unit testing, and other tasks.
+Any time we add new types to our project we need to tell TIBET to load them.
+The nice thing about having external configuration is that TIBET reuses this
+asset metadata to perform linting, minification, unit testing, and other tasks.
 
-To easy any perceived maintenance burden the TIBET CLI includes commands to help
-you identify missing resources, to update your project configuration, and to
-create optimized packages from any configuration you designate.
+To make this easy TIBET's CLI includes commands to help identify missing
+resources, update project packages, create optimized packages, map resources
+into your HTML5 cache manifest, and more. TIBET's package system is another one
+of those powerful features accessible to every TIBET application.
 
 With our new type defined and added to the load package we can update our
 application tag to make use of it.
@@ -702,6 +704,23 @@ but this time it's being drawn by a reusable tag several times:
 We've covered a lot of topics at a general level in this introduction. Here's a
 short list of documents which give you a deeper look at the topics we've
 introduced.
+
+### A Little Context Goes A Long Way
+
+These documents provide invaluable context for understanding TIBET:
+
+- [The Origins Of TIBET](www.technicalpursuit.com/docs/TheOriginsOfTIBET.pdf) -
+  The technical and organizational challenges that have driven TIBET's design;
+challenges like scaling development hiring.
+
+- [The Axes Of TIBET](www.technicalpursuit.com/docs/TheAxesOfTIBET.pdf) -
+A discussion of architecture vs. authoring model and their impact on how web
+frameworks, including TIBET, are evolving.
+
+- [The Zen Of TIBET](www.technicalpursuit.com/docs/TheZenOfTIBET.pdf) -
+TIBET's design priorities and philosophy. If you're a developer and you're only
+going to read one whitepaper make it this one.
+
 
 ### First Steps
 
