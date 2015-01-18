@@ -495,7 +495,7 @@ And we haven't written a single line of code.
 
 Let's do that next...
 
-# Authoring Basics
+# Tag Authoring
 
 When our application booted we were presented with default content as rendered
 by our app tag `<hello:app xmlns:hello="urn:app:hello"/>`:
@@ -580,7 +580,7 @@ TP.core.TemplatedApplicationTag.defineSubtype('APP.hello:app');
 <br/>
 
 This line creates our application tag type, naming it `APP.hello:app`. That name
-is synonymous with `APP.hello.app` but the colon (:) helps reflect that we're
+is synonymous with `APP.hello.app` but the colon (:) helps reflect we're
 defining a tag type.
 
 We're also making use of TIBET's `defineSubtype` method and creating our
@@ -856,7 +856,7 @@ Done.
 
 If we save this and reload our application we'll see the same result as before,
 a link with our tag name which tells us to update the tagCompile method. That's
-expected since our current version simply said to defer to our supertype.
+our supertype talking. Now it's time to create a real implementation.
 
 ### tagCompile v2
 
@@ -939,6 +939,16 @@ Saving these changes and reloading should result in output similar to:
 ---
 <div width="100%" align="center">&lt;hello:now/&gt;</div><br/>
 
+Congratulations! We've now covered the essentials of tag rendering, both in
+templated and compiled form.
+
+# Event Handlers
+
+...
+
+# Data Binding
+
+...
 
 
 # Related Reading
