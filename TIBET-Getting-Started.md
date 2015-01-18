@@ -3,15 +3,13 @@ First, thank you for your decision to spend a bit of time trying TIBET!
 We know there are innumerable choices in the market for web development tools so
 we're grateful you're taking a little time to explore TIBET at ground level.
 
-If, after working through this guide, you choose TIBET, that's awesome.
-If not, we'd ask you to take a moment and <a
+We hope you choose TIBET for your project(s) but if not, please take a moment and <a
 href="mailto:tibet@technicalpursuit.com?subject=TIBET&amp;body=Hi%2C%0A%0AI%20think%20TIBET%20needs%20...%0A%0A%0AThanks!%0A%0A">tell
-us what we can do to improve</a> so you might be able to use TIBET for a future
-project.
+us what we can do to improve</a> so TIBET is a better fit in the future.
 
 ##### TIBET Is A Framework...
 
-Before we dig in you should know that TIBET is a different kind of JavaScript
+Before digging in you should know that TIBET is a different kind of JavaScript
 framework. In fact, TIBET is a true framework in that TIBET code calls you, not
 the other way around as you may expect if you've used most JavaScript libraries.
 
@@ -26,12 +24,12 @@ advanced OO support and immersive development tooling to JavaScript.
 ##### ...an XHTML5 Framework
 
 As you work through this guide keep in mind that TIBET is an XHTML5 framework.
-That means you have all the power of HTML5 at your fingertips while leveraging
-slightly stricter XML rules with respect to markup format.
+That means you have all the power of HTML5 at your fingertips while authoring
+using slightly stricter XML rules with respect to markup format.
 
-Focusing on XHTML5 means better tooling support, the ability to integrate with
-any form of XML (not just SVG and MathML), and the ability to share tags more
-effectively across a much broader set of projects world-wide.
+Focusing on XHTML5 means TIBET can offer better tooling support, the ability to
+integrate with any form of XML (not just SVG and MathML), and the ability to
+share tags more effectively across a much broader set of projects world-wide.
 
 
 # First Steps
@@ -40,20 +38,21 @@ effectively across a much broader set of projects world-wide.
 
 You can install TIBET via either `npm` or `git` depending on your needs.
 
-If you're installing via `npm` it's simple:
+If you're installing via `npm` and you already have Node.js it's simple:
 ```
 npm install -g tibet
 ```
 <br/>
-If you're installing via `git` see the instructions in <a target="_blank"
+If you're installing via `git` or you don't yet have Node.js installed see the
+full installation instructions in <a target="_blank"
 href="http://github.com/TechnicalPursuit/TIBET#installation">the TIBET
-README</a>. Installing via `git` is more involved but this approach lets you
-work with a version you can keep in sync with our ongoing development branch.
+README</a>.
+
+### The TIBET CLI
 
 Once you've installed TIBET, the `tibet` command gives you access to a wide
-range of tools to help streamline your development workflow.
-
-### Getting Help
+range of tools to help streamline your development workflow. We collectively
+refer to the `tibet` command and its subcommands as "the TIBET CLI".
 
 You can get help on the `tibet` command and its options via `tibet help`:
 
@@ -99,6 +98,8 @@ commands, custom commands, and `tibet make` targets it can find. This list will
 vary from project to project depending on that project's specific command addons
 and `makefile.js` targets. In this case we're viewing the default list.
 
+You'll be using various commands in the TIBET CLI throughout this guide. The
+first of those is designed specifically to help you get up and running quickly.
 
 ### Quickstart
 
@@ -157,13 +158,13 @@ For more info visit http://github.com/TechnicalPursuit/TIBET/wiki.
 ```
 <br/>
 
-We're going to follow those steps next to get our first project started.
+We're going to follow quickstart's steps to get our first project started.
 
 ##### tibet clone
 
 The `tibet clone` command creates a new TIBET project by cloning a template
-directory, what we call 'dna', into a target directory. Your project name is
-essentially the directory name to create so choose accordingly.
+directory, what we call 'dna', into a target directory. The simple form is
+`tibet clone <appname>`. For this guide our appname will be `hello`.
 
 Before issuing the `tibet clone` command you should move to a location where the
 creation of your new project directory will take place. In the example below
@@ -180,36 +181,44 @@ $ tibet clone hello
 TIBET dna 'default' cloned to hello as app 'hello'.
 ```
 <br/>
-In this example TIBET has cloned the dna template named 'default' and created a
-new 'hello' directory containing the files for our 'hello' project.
+Based on this input TIBET will clone the dna template named 'default' and create
+a new 'hello' directory containing the files for our 'hello' project.
 
 ##### tibet init
 
 The next step is to initialize our new project. The `tibet init` command ensures
-that all dependencies in the project's package.json file are loaded and ready.
+that all dependencies in the project's `package.json` file are loaded and ready.
 
-If you installed via `npm` you simply use `tibet init`, however if you installed
-via `git` you must use `tibet init --link` to initialize TIBET properly.
+If you're not familiar with `package.json` it's a file used by `npm` to define a
+project and its dependent source code modules. All TIBET dna includes this file.
+
+If you installed TIBET via `npm` you simply use `tibet init`, however if you
+installed via `git` you must use `tibet init --link` to initialize properly:
 
 ```
 $ cd hello
-$ tibet init
+$ tibet init [--link]
 Initializing new default project...
 installing project dependencies via 'npm install'.
 Project initialized successfully.
 ```
 <br/>
-If all goes well you'll see output saying your project has successfully
-initialized. With our project initialized we're almost there...
+Once you enter `tibet init` you should see output saying your project is
+initializing and after a short time that your project has initialized
+successfully.
+
+Once the project has initialized you have a runnable application. We have two
+options at this point. We can load the application's index.html file from the
+file system or load it via an HTTP server. We'll do the latter for now.
 
 ##### tibet start
 
-The 'default' dna we cloned includes code for running the TIBET Development
+The 'default' dna template includes support for the TIBET Development
 Server or TDS. The TDS is a Node.js Express-based server used for simple
 projects and to provide server-side tooling support for TIBET's Sherpa IDE.
 
 _TIBET does NOT require you to run the TDS_. You can run TIBET with any
-HTTP-accessible server, or directly from the file system if you desire. We
+HTTP-accessible server or directly from the file system if you desire. We
 provide the TDS for convenience and as a starting point for creating
 Node.js applications.
 
@@ -220,21 +229,16 @@ Starting server at http://0.0.0.0:1407/index.html
 ```
 <br/>
 By default the TDS uses port 1407 so you normally see output to that effect.
-Use `tibet start --port <port>` to change the port number as needed.
+(You can use `tibet start --port <port>` to change the port number).
 
 ##### Booting 'hello'
 
-The final step in our project startup is to open our project's `index.html` file
-from a supported browser (TIBET supports most modern HTML5 browsers).
+The final step is to load our project's `index.html` from a modern HTML5
+browser such as a recent verion of Chrome, Firefox, Safari, Opera, or IE11+.
 
 Enter the url `http://127.0.0.1:1407` in a supported browser and hit return. You
 should see TIBET begin its startup sequence. TIBET is designed to load once per
 application so you'll only see this screen once during application startup.
-
-TIBET loads in phases which include checking the browser, loading configuration
-data, importing the library, importing your code, and so on. The default startup
-user interface displays the current phase in an icon/status update at the top of
-the screen. Current boot progress is displayed in a progress bar at the bottom:
 
 ---
 <img alt="TIBET import screen" src="./images/hello_import.png"/>
@@ -260,12 +264,12 @@ Congratulations! You're running your first TIBET application!
 
 ### Quickstart Recap
 
-Let's take a moment and review where we are. Here's what we did:
+Let's take a moment and review our steps so far. Here's what we did:
 
 ```
 $ tibet clone hello
 $ cd hello
-$ tibet init
+$ tibet init [--link]
 $ tibet start
 ```
 <br/>
@@ -289,12 +293,12 @@ libraries is that TIBET literally "boots" into your browser. By that we mean
 TIBET loads into `top` and stays there throughout your application's lifecycle.
 
 TIBET is an emphatically "single-page application" framework in the sense that
-the library and your application code load once regardless of how many times you
-may choose to refresh your application user interface or screens. That means
-you can share logic and data across screens without impacting performance or
-losing context, it means you essentially have client-side session state.
+your code only loads once regardless of how many times you may choose to refresh
+your application user interface or screens. That means you can share logic and
+data across screens without impacting performance or losing context. With TIBET
+you have client-side session state capable of offline operation.
 
-If you look back at the bottom of our 'hello' home page you'll see text similar
+If you look at the bottom of our 'hello' home page you'll see text similar
 to 'Hint: You can use Alt-UpArrow to toggle TIBET's boot log or IDE for
 display.'
 
@@ -316,9 +320,9 @@ What is Alt-UpArrow doing? In this case it's toggling the display of two IFRAME
 elements common to every TIBET application: `UIROOT` and `UIBOOT`. `UIROOT` is
 where your application UI renders while `UIBOOT` renders during startup.
 
-Keep in mind, _neither of these iframe elements contain your application code_.
+Keep in mind, _neither of these elements contain your application code_.
 All library and application code resides in `top`, keeping it isolated from any
-iframe UI reloads, yet shareable across them as our Alt-UpArrow handling
+UI reloads, yet shareable across them as our Alt-UpArrow handling
 shows.
 
 Collectively these iframes form a key part of what we call TIBET's "framing".
@@ -326,9 +330,9 @@ Collectively these iframes form a key part of what we call TIBET's "framing".
 ### Framing
 
 Like every web application TIBET applications start out with `index.html`. The
-TIBET difference is that you rarely edit this file since it provides
-framing to isolate code and data for single-page applications. UI framing is
-TIBET difference #2.
+TIBET difference is that you rarely edit this file since it defines
+framing to isolate code and data for single-page applications and reduces reload
+overhead.
 
 Here's the core of the default `index.html` file:
 
@@ -359,7 +363,7 @@ function init() {
 
 Here we can see the `UIROOT` and `UIBOOT` iframe elements along with the TIBET
 initialization script `tibet_init.min.js`. This latter file contains the logic
-which drives TIBET's baseline configuration and boot sequence via
+which drives TIBET's configuration and boot sequence via
 `TP.boot.launch()`.
 
 You may notice that there are no references to 'hello' or any other
@@ -402,13 +406,15 @@ to assemble your applications and to reuse their components across projects.
 ##### The Home Page
 
 In the previous section we mentioned there were two configuration variables
-whose default values were central to rendering your project's home page.
-The second of those values, `project.homepage`, is used by `<tibet:root/>`.
+whose values were central to rendering your project's home page. The second of
+those values, `project.homepage`, is used by `<tibet:root/>`.
 
-The `<tibet:root/>` tag's role is to decide which home page URL to load and
+The `<tibet:root/>` tag's role is to decide which home page to load and
 whether to load it with or without TIBET's browser-based IDE, the Sherpa&#8482;.
 
-By default `project.homepage` resolves to `home.xhtml`, the home page.
+By default `project.homepage` resolves to `home.xhtml`, a file you can best
+think of as your application's home page. When TIBET processes `<tibet:root/>`
+it defaults to loading the content of `home.xhtml` into UIROOT.
 
 At this point you may suspect the default `home.xhtml` file contains custom
 tags and you'd be right. The default version contains what we call the "app
@@ -423,9 +429,18 @@ tag", a custom tag which represents your new 'hello' application in markup.
 ```
 <div width="100%" align="center">home.xhtml</div><br/>
 
+The implication of how TIBET organizes your application into a single "app tag"
+is that all TIBET applications are inherently reusable and composable.
+
+We can take our `<hello:app/>` tag and use it anywhere, not just as a standalone
+application but as a component in a larger-scale application.
+
+###### src/tags
+
 When we cloned dna during the first step in creating our project TIBET
 updated several template files to create a default implementation for our
-application tag and placed it in our application's tag source directory.
+application tag and placed it in our application's tag source directory,
+`src/tags`.
 
 If we look at the content of that directory we see the following:
 
@@ -438,7 +453,8 @@ APP.hello.app.xhtml
 <div width="100%" align="center">src/tags</div><br/>
 
 There's our application tag type and its associated xhtml template. If we were
-to open that template file in an editor we'd see our current page content.
+to open that xhtml file in an editor we'd see our home page content. We'll do
+just that in an upcoming section but first let's talk configuration.
 
 ### Configuration
 
@@ -449,6 +465,10 @@ of fact, it makes use of dozens of them during startup and at runtime.
 Under the hood of our simple application is a powerful configuration system
 based on default values you can alter via the URL, your project's `tibet.json`
 file, or the `TP.boot.launch()` command in your project's `index.html` file.
+
+You can create your own configuration values and access them at runtime using
+the built-in functions `TP.sys.cfg()` and `TP.sys.setcfg()`. You can also manage
+them from the command line via `tibet config`.
 
 You can view the entire list of configuration values using `tibet config`:
 
@@ -461,14 +481,9 @@ lots.o.stuff
 ...
 ```
 <br/>
-You can create your own values and access them at runtime using the built-in
-functions `TP.sys.cfg()` and `TP.sys.setcfg()`. You can also set them from
-the command line via `tibet config`.
-
 TIBET's configuration data is leveraged not only by the client framework but by
 the TIBET Development Server and TIBET's CLI as well, meaning you have complete,
-and consistent, control over the entire TIBET stack.
-
+consistent, control over the entire TIBET stack's configuration settings.
 
 
 ### Infrastructure Recap
@@ -476,16 +491,18 @@ and consistent, control over the entire TIBET stack.
 Our simple application already provides a significant amount of functionality.
 
 Thanks to the boot system our application can boot from HTTP servers,
-application caches, the file system, even CouchDB, all without code changes of
-any kind. And it can share code and data across screens without losing context.
+application caches, the file system, even CouchDB, all without code changes.
+It can share code and data across screens without losing context. It can run
+offline.
 
 Thanks to the framing our application can leverage browser-based tools that let
 us view system information like the boot log or, as we'll see a bit later on,
-that let us work directly on our application while it runs, without reloads.
+that let us work directly on our application while it runs without the need to
+reload.
 
 By focusing on tags our development process can proceed top-down, helping us
-focus on what we want to see and how we want it to react to the user. By
-mapping those tags to types we retain a crisp organizing principle for our code.
+focus on what we want to see and how we want it to react to the user. Since our
+application is a tag we can integrate it with larger applications immediately.
 
 Underneath it all we've got a powerful configuration system in place to let us
 control how the system boots, logs, responds to events, handles the differences
@@ -579,33 +596,29 @@ TP.core.TemplatedApplicationTag.defineSubtype('APP.hello:app');
 ```
 <br/>
 
-This line creates our application tag type, naming it `APP.hello:app`. That name
-is synonymous with `APP.hello.app` but the colon (:) helps reflect we're
-defining a tag type.
-
-We're also making use of TIBET's `defineSubtype` method and creating our
+This line makes use of TIBET's `defineSubtype` method, creating our
 tag as a subtype of `TP.core.TemplatedApplicationTag`. As you may have guessed,
 the "Templated" in that name is why we render using a template.
 
 Naming conventions in TIBET dictate that unless we map the template to another
-location the template should be found in `APP.hello.app.xhtml` so editing that
+location the content should be found in `APP.hello.app.xhtml` so editing that
 file automatically results in new content being rendered.
 
 ### Tag Refactoring
 
 Now that we've seen both a tag template and a tag type let's try to refactor our
-output of Hello World! for reuse in other application contexts.
+Hello World! `<h1/>` into a more specific tag. A simple example perhaps, but
+a common pattern in TIBET where we factor reusable functionality into tags.
 
 ##### \<hello:world/\>
 
 We're going to create a new custom tag, a `<hello:world/>` tag which will render
-Hello World! anywhere we use it. A simple use case perhaps, but a common pattern
-for development where we factor useful XHTML5 into reusable tags.
+Hello World! anywhere we use it.
 
 ###### Template
 
 To create our new tag let's start by copying our current `<hello:app/>` tag
-template to `APP.hello.world.xhtml` since that file renders what we want:
+template to `APP.hello.world.xhtml`:
 
 ```
 $ cd ~/tmp/hello/src/tags
@@ -644,7 +657,7 @@ The final step is to let TIBET know we need our type to load on startup.
 
 When TIBET boots it uses what we call package configurations to decide what
 files to load. These configurations are usually found in a special directory
-in your project named `TIBET-INF` within a `cfg` subdirectory.
+in your project named `TIBET-INF/cfg`.
 
 Application assets are typically configured in the file `app.xml` whose
 configs can then be referenced by other packages tuned for whichever
@@ -662,26 +675,23 @@ element id'd as `app_img` and add an entry to it for `APP.hello.world.js`:
 ```
 <div width="100%" align="center">TIBET-INF/cfg/app.xml</div><br/>
 
-Any time we add new types to our project we need to tell TIBET to load them.
 The nice thing about having external configuration is that TIBET reuses this
 asset metadata to perform linting, minification, unit testing, and other tasks.
+It also allows us to create customized load packages for different use cases.
 
-To make this easy TIBET's CLI includes commands to help identify missing
-resources, update project packages, create optimized packages, map resources
-into your HTML5 cache manifest, and more. TIBET's package system is another one
-of those powerful features accessible to every TIBET application.
-
-With our new type defined and added to the load package we can update our
-application tag to make use of it.
+To make package management easy TIBET's CLI includes commands to help identify
+missing resources, update project packages, create minified packages, map
+resources into your HTML5 cache manifest, and more. TIBET's package system is
+another one of those powerful features under the hood.
 
 ##### \<hello:app/\>
 
 Once we have our new `<hello:world/>` tag ready we can edit
 `src/tags/APP.hello.app.xhtml` and tell it to render our new custom tag instead
-of the `<h1/>`. In fact, we can use more than one.
+of the `<h1/>`. In fact, we can use more than one, just for fun :).
 
-NOTE: Due to a problem with GitHub's markup rendering the content below does not
-reflect that our five tags must be contained in an enclosing `<div/>` element.
+NOTE: Due to a problem with GitHub's markdown rendering the content below does
+not reflect that our five tags currently require an enclosing `<div/>` element.
 When you edit your app tag template be sure to put a `<div/>` wrapper in:
 
 ```
@@ -738,12 +748,11 @@ TP.core.CompiledTag.defineSubtype('APP.hello:now');
 <div width="100%" align="center">src/tags/APP.hello.now.js</div><br/>
 
 Much as we did with our `<hello:world/>` tag we use one line of code to get
-started by creating a subtype with our desired tag name. This time however we
-use `TP.core.CompiledTag` as our supertype.
+started. This time we use `TP.core.CompiledTag` as our supertype.
 
 ###### Package Config
 
-Before we make any other changes to this file let's update our package
+Before we make any other changes to our tag type let's update our package
 configuration to ensure our new type will be loaded on startup:
 
 ```
@@ -758,7 +767,11 @@ configuration to ensure our new type will be loaded on startup:
 
 To view our results we need to actually use our tag somewhere. To keep things
 simple let's add it to our `<hello:app/>` tag template so we get both
-`<hello:world/>` and `<hello:now/>` output in our home page:
+`<hello:world/>` and `<hello:now/>` output in our home page.
+
+As mentioned earlier, TIBET currently requires a single root element in
+templates, typically a `<div/>`, so be sure to put one around the following
+content:
 
 ```
 <hello:world/>
@@ -777,7 +790,7 @@ What just happened?
 
 We created a new subtype of `TP.core.CompiledTag` and, without doing any
 other work, we get a link in our UI showing the tag name in the location
-where our tag will be rendering.
+where our tag will be rendering. Nice!
 
 Click that link and it will tell you to update the tag's `tagCompile` method.
 
@@ -801,6 +814,8 @@ function(aRequest) {
 });
 ```
 <div width="100%" align="center">Generic tagCompile Stub</div><br/>
+
+It's a little rough, no comment or real body, but it's a start.
 
 Let's take this a line at a time:
 
@@ -827,7 +842,8 @@ function(aRequest) {
 <br/>
 
 Simple enough. We're defining the method body, the function that will actually
-do the work of compiling the tag.
+do the work of compiling the tag. Virtually all tag processing methods take a
+request object as their only parameter so we show that here.
 
 ##### Line 3
 
@@ -838,10 +854,21 @@ do the work of compiling the tag.
 
 Now things get a little interesting.
 
-TIBET is a strongly Object-Oriented framework. As a result we often need to
-invoke the implementation of a supertype version of a method. In this case we're
-asking our stub implementation to do just that, to call "the next method" up the
-inheritance chain. Since we subtyped `TP.core.CompiledTag` we'll call that.
+TIBET is strongly Object-Oriented. As a result we often need to invoke the
+implementation of a supertype version of a method. In this case we're asking our
+stub to do just that, to call "the next method" up the inheritance chain.
+
+Since we subtyped `TP.core.CompiledTag` that type will be checked for an
+implementation of `tagCompile` and the search will continue up through the type
+hierarchy until a version is found.
+
+If you're used to languages or other JavaScript libraries that previous
+statement should give you pause. Types don't usually inherit behavior and we're
+in a type method, not an instance method, and yet inheritance works.
+
+That's another powerful feature of TIBET. In TIBET inheritance works not just
+for instance methods but for type methods and local methods as well. You also
+have access to a powerful traits subsystem for mixing in behavior.
 
 ##### Line 3
 
@@ -850,13 +877,15 @@ inheritance chain. Since we subtyped `TP.core.CompiledTag` we'll call that.
 ```
 <br/>
 
-Close method function body, close `defineMethod` parameter list, end statement.
+Close function body, close `defineMethod` parameter list, end statement.
 
 Done.
 
 If we save this and reload our application we'll see the same result as before,
-a link with our tag name which tells us to update the tagCompile method. That's
-our supertype talking. Now it's time to create a real implementation.
+a link with our tag name which tells us to update the tagCompile method, but now
+it's our supertype talking.
+
+Time to create a real implementation.
 
 ### tagCompile v2
 
@@ -939,8 +968,10 @@ Saving these changes and reloading should result in output similar to:
 ---
 <div width="100%" align="center">&lt;hello:now/&gt;</div><br/>
 
-Congratulations! We've now covered the essentials of tag rendering, both in
-templated and compiled form.
+Success!
+
+We've now covered the essentials of tag rendering, both in templated and
+compiled form. Our next task is to add some behavior to our tags.
 
 # Event Handlers
 
