@@ -678,16 +678,18 @@ application tag to make use of it.
 
 Once we have our new `<hello:world/>` tag ready we can edit
 `src/tags/APP.hello.app.xhtml` and tell it to render our new custom tag instead
-of the `<h1/>`. In fact, we can use more than one:
+of the `<h1/>`. In fact, we can use more than one.
+
+NOTE: Due to a problem with GitHub's markup rendering the content below does not
+reflect that our five tags must be contained in an enclosing `<div/>` element.
+When you edit your app tag template be sure to put a `<div/>` wrapper in:
 
 ```
-<div>
 <hello:world/>
 <hello:world/>
 <hello:world/>
 <hello:world/>
 <hello:world/>
-</div>
 ```
 <div width="100%" align="center">APP.hello.app.xhtml</div><br/>
 
