@@ -1,11 +1,9 @@
+# Introduction
+
 First, thank you for your decision to spend a bit of time trying TIBET!
 
 We know there are innumerable choices in the market for web development tools so
 we're grateful you're taking a little time to explore TIBET at ground level.
-
-We hope you choose TIBET for your project(s) but if not, please take a moment and <a
-href="mailto:tibet@technicalpursuit.com?subject=TIBET&amp;body=Hi%2C%0A%0AI%20think%20TIBET%20needs%20...%0A%0A%0AThanks!%0A%0A">tell
-us what we can do to improve</a> so TIBET is a better fit in the future.
 
 ##### TIBET Is A Framework...
 
@@ -25,7 +23,7 @@ development, advanced OO, and immersive development tools to JavaScript.
 
 As you work through this guide keep in mind that TIBET is an XHTML5 framework.
 That means you have all the power of HTML5 at your fingertips while authoring
-using slightly stricter XML rules with respect to markup format.
+using slightly stricter XML rules with respect to markup.
 
 Focusing on XHTML5 means TIBET can offer better tooling support, the ability to
 integrate with any form of XML (not just SVG and MathML), and the ability to
@@ -36,11 +34,12 @@ share tags more effectively across a much broader set of projects world-wide.
 
 ### Installation
 
-You can install TIBET via either `npm` or `git` depending on your needs.
+You can install TIBET via either `npm` or `git` depending on your needs. The
+`npm` installation is much quicker, particularly if you already have Node.js.
 
-If you're installing via `npm` and you already have Node.js it's simple:
+If you're installing via `npm` it's simple:
 ```
-npm install -g tibet
+$ npm install -g tibet
 ```
 <br/>
 If you're installing via `git` or you don't yet have Node.js installed see the
@@ -53,6 +52,8 @@ README</a>.
 Once you've installed TIBET, the `tibet` command gives you access to a wide
 range of tools to help streamline your development workflow. We collectively
 refer to the `tibet` command and its subcommands as "the TIBET CLI".
+
+##### tibet help
 
 You can get help on the `tibet` command and its options via `tibet help`:
 
@@ -101,7 +102,7 @@ and `makefile.js` targets. In this case we're viewing the default list.
 You'll be using various commands in the TIBET CLI throughout this guide. The
 first of those is designed specifically to help you get up and running quickly.
 
-### Quickstart
+##### tibet quickstart
 
 The `tibet quickstart` command outputs version-specific instructions on how
 to clone, initialize, and start your first TIBET application.
@@ -302,7 +303,7 @@ If you look at the bottom of our 'hello' home page you'll see text similar
 to 'Hint: You can use Alt-UpArrow to toggle TIBET's boot log or IDE for
 display.'
 
-Go ahead and use Alt-UpArrow now. You should see the screen shift to:
+Go ahead and press Alt-UpArrow now. You should see the screen shift to:
 
 ---
 <img alt="TIBET boot log" src="./images/hello_bootlog.png"/>
@@ -416,14 +417,14 @@ By default `project.homepage` resolves to `home.xhtml`, a file you can best
 think of as your application's home page. When TIBET processes `<tibet:root/>`
 it defaults to loading the content of `home.xhtml` into UIROOT.
 
-At this point you may suspect the default `home.xhtml` file contains custom
-tags and you'd be right. The default version contains what we call the "app
+If you're starting to suspect the default `home.xhtml` file contains more
+custom tags you're right. The default version contains what we call the "app
 tag", a custom tag which represents your new 'hello' application in markup.
 
 ```
 ...
 <body>
-    <hello:app xmlns:hello="urn:app:hello"/>
+    <hello:app/>
 </body>
 ...
 ```
@@ -437,15 +438,15 @@ application but as a component in a larger-scale application.
 
 ###### src/tags
 
-When we cloned dna during the first step in creating our project TIBET
-updated several template files to create a default implementation for our
-application tag and placed it in our application's tag source directory,
-`src/tags`.
+When we cloned the 'default' dna during the first step in creating our project,
+TIBET processed those template files to create a default implementation for our
+application tag and placed it in our application's tag directory, `src/tags`.
 
-If we look at the content of that directory we see the following:
+If we look at a listing of that directory we see the following:
 
 ```
 $ ls -C1 src/tags
+...
 APP.hello.app.js
 APP.hello.app.xhtml
 ...
@@ -501,8 +502,9 @@ that let us work directly on our application while it runs without the need to
 reload.
 
 By focusing on tags our development process can proceed top-down, helping us
-focus on what we want to see and how we want it to react to the user. Since our
-application is a tag we can integrate it with larger applications immediately.
+focus on what we want to see and how we want it to react to the user. In essence
+you start from an "executable wireframe" and work your way down. Since our
+application itself is a tag we can use it in larger applications with ease.
 
 Underneath it all we've got a powerful configuration system in place to let us
 control how the system boots, logs, responds to events, handles the differences
@@ -515,7 +517,7 @@ Let's do that next...
 # Tag Authoring
 
 When our application booted we were presented with default content as rendered
-by our app tag `<hello:app xmlns:hello="urn:app:hello"/>`:
+by our app tag `<hello:app/>`:
 
 ---
 <img alt="TIBET default home page" src="./images/hello_startup.png"/>
@@ -668,31 +670,31 @@ element id'd as `app_img` and add an entry to it for `APP.hello.world.js`:
 
 ```
 <config id="app_img">
-    <script src="~app_src/APP.hello.js" />
-    <script src="~app_src/tags/APP.hello.app.js" />
+    ...
     <script src="~app_src/tags/APP.hello.world.js" />
 </config>
 ```
 <div width="100%" align="center">TIBET-INF/cfg/app.xml</div><br/>
 
-The nice thing about having external configuration is that TIBET reuses this
-asset metadata to perform linting, minification, unit testing, and other tasks.
-It also allows us to create customized load packages for different use cases.
+The nice thing about having external configuration metadata is TIBET reuses
+this asset metadata to drive linting, minification, unit testing, and other
+tasks. It also allows us to create customized load packages for different use
+cases.
 
-To make package management easy TIBET's CLI includes commands to help identify
-missing resources, update project packages, create minified packages, map
-resources into your HTML5 cache manifest, and more. TIBET's package system is
-another one of those powerful features under the hood.
+To make configuration management easy TIBET's CLI includes commands to help
+identify missing resources, update project packages, create minified packages,
+map resources into your HTML5 cache manifest, and more. TIBET's package system
+is another one of those powerful features under the hood.
 
 ##### \<hello:app/\>
 
-Once we have our new `<hello:world/>` tag ready we can edit
-`src/tags/APP.hello.app.xhtml` and tell it to render our new custom tag instead
-of the `<h1/>`. In fact, we can use more than one, just for fun :).
+Once we have our `<hello:world/>` tag we can edit our `<hello:app/>`
+template `src/tags/APP.hello.app.xhtml` and tell it to render our new custom tag
+instead of the `<h1/>`. In fact, we can use more than one, just for fun :).
 
 NOTE: Due to a problem with GitHub's markdown rendering the content below does
 not reflect that our five tags currently require an enclosing `<div/>` element.
-When you edit your app tag template be sure to put a `<div/>` wrapper in:
+In your copy be sure to put a `<div/>` around the five tags below:
 
 ```
 <hello:world/>
@@ -712,9 +714,11 @@ but this time it's being drawn by a reusable tag several times:
 <div width="100%" align="center">Hello World!!!!!</div><br/>
 
 We've successfully factored some functionality out of our top-level app tag and
-put it into a reusable component tag. That's a common pattern for TIBET
-development, working top-down, factoring functionality into reusable tags which
-can be leveraged across screens, across projects, or across enterprises.
+put it into a reusable component tag.
+
+The factoring process is central to TIBET development where you typically work
+top-down, factoring functionality into reusable tags which can be leveraged
+across screens, across projects, or across business entities.
 
 
 ### Compiled Tags
@@ -843,7 +847,7 @@ function(aRequest) {
 
 Simple enough. We're defining the method body, the function that will actually
 do the work of compiling the tag. Virtually all tag processing methods take a
-request object as their only parameter so we show that here.
+TIBET `Request` object as their only parameter so we show that here.
 
 ##### Line 3
 
@@ -856,28 +860,28 @@ Now things get a little interesting.
 
 TIBET is strongly Object-Oriented. As a result we often need to invoke the
 implementation of a supertype version of a method. In this case we're asking our
-stub to do just that, to call "the next method" up the inheritance chain.
+stub to do just that, to call "the next method" up the inheritance/lookup chain.
 
 Since we subtyped `TP.core.CompiledTag` that type will be checked for an
 implementation of `tagCompile` and the search will continue up through the type
-hierarchy until a version is found.
+hierarchy until an implementation is found.
 
 If you're used to languages or other JavaScript libraries that previous
 statement should give you pause. Types don't usually inherit behavior and we're
 in a type method, not an instance method, and yet inheritance works.
 
 That's another powerful feature of TIBET. In TIBET inheritance works not just
-for instance methods but for type methods and local methods as well. You also
-have access to a powerful traits subsystem for mixing in behavior.
+for instance methods but for type and local methods as well. You also have
+access to a powerful traits subsystem for mixing in properties and behavior.
 
-##### Line 3
+##### Line 4
 
 ```javascript
 });
 ```
 <br/>
 
-Close function body, close `defineMethod` parameter list, end statement.
+Close method body, close `defineMethod` parameter list, end statement.
 
 Done.
 
@@ -889,8 +893,9 @@ Time to create a real implementation.
 
 ### tagCompile v2
 
-In the version below we've added a nice jsdoc-style comment to our method and
-replaced our `return this.callNextMethod();` logic with a full version.
+In the version below we've added a nice <a target="_blank"
+href="http://usejsdoc.org">JSDoc</a> comment to our method and replaced our
+`return this.callNextMethod();` logic with a full version.
 
 ```javascript
 APP.hello.now.Type.defineMethod('tagCompile',
@@ -927,8 +932,8 @@ function(aRequest) {
 
 The code shown above follows a common pattern for compiled tags.
 
-The first step is to access the node which triggered the request to render a
-representation of the tag. The node should be `at('node')` in the request.
+The first step is to access the node in the document representing our tag.
+The node should be found `.at('node')` in the request object.
 We verify we're dealing with an element using `TP.isElement()`:
 
 ```javascript
@@ -971,16 +976,155 @@ Saving these changes and reloading should result in output similar to:
 Success!
 
 We've now covered the essentials of tag rendering, both in templated and
-compiled form. Our next task is to add some behavior to our tags.
+compiled form. Our next task is to add some style to our tags.
 
-# Event Handlers
+# Tag Styling
+
+So far we've been focusing on the markup side of our tags, in particular what
+markup they should produce when they render. The other half of the visual
+equation for web content is how it is styled via CSS.
+
+### TIBET CSS
+
+As you can imagine TIBET has some built-in style sheets which are attached to
+your application's `UIROOT` frame by default, the common one being TIBET's
+`master.css` sheet which loads a TIBET baseline sheet and `app.css`:
+
+```css
+/**
+ * @overview Top-level css file which loads lib and app root css files.
+ */
+
+@import url("../node_modules/tibet/lib/css/tibet_content.css");
+
+@import url("app.css");
+```
+<div width="100%" align="center">~lib\_css/master.css</div><br/>
+
+The primary role of the `tibet_content.css` sheet is to load `tibet_reset.css`
+which provides a set of CSS rules which normalize rendering across the browsers
+which TIBET supports. It also includes some simple content rules.
+
+If you were to inspect the `UIBOOT` frame content you'd see a slightly
+different set of style sheet entries which include rules for styling TIBET's
+startup screens, boot framing, and other `UIBOOT` content.
+
+### Application CSS
+
+For simple applications you can style your content by adding style rules
+to your project's `app.css` file, typically found in your project's
+`css` subdirectory.
+
+Let's do that now, adding a rule to create a margin that will move our content
+off the far left edge of our 'hello' application window.
+
+```css
+body {
+    margin: 10px;
+}
+```
+<div width="100%" align="center">css/app.css</div><br/>
+
+If you reload your application after saving this rule you should see your
+application content moves off the left edge of the browser. (Note that when you
+use the Sherpa&#8482; manual reloads like this are not required).
+
+---
+<img alt="TIBET import screen" src="./images/hello_margin.png"/>
+---
+<div width="100%" align="center">app.css body margin</div><br/>
+
+
+If we want to center our `<h1/>` tag we can do that as well:
+
+```css
+body {
+    margin: 10px;
+}
+
+h1 {
+    text-align: center;
+}
+```
+<div width="100%" align="center">css/app.css</div><br/>
+
+Of course, for larger applications keeping all the rules in one file isn't
+considered 'best practice'. A better approach would be to keep common rules
+there, but to factor tag-specific markup into separate files for better
+maintenance.
+
+### Tag CSS
+
+As you might guess by now, when authoring with custom tags TIBET provides
+infrastructure to help reduce boilerplate and keep us organized.
+
+As with tag template files, tag style sheets are located and loaded in TIBET by
+interacting with the tag type and leveraging common conventions.
+
+Any time a tag is placed into a visual DOM TIBET checks with the type to make
+sure any necessary resources such as CSS are also attached.
+
+In most cases the result of TIBET's CSS process is that TIBET will end up
+looking for a CSS file in the same location as the tag with an extension of
+`.css` and it will automatically attach this file to any page that uses one or
+more of those tags.
+
+To see this in action let's refactor our `app.css` rule for `<h1/>` tag so we
+place it in a common location for our `<hello:world/>` tag.
+
+```css
+body {
+    margin: 10px;
+}
+```
+<div width="100%" align="center">css/app.css</div><br/>
+
+```css
+h1 {
+    text-align: center;
+}
+```
+<div width="100%" align="center">src/tags/APP.hello.world.css</div><br/>
+
+In this example we've removed the `h1` rule from our `app.css` file and created
+a new CSS file for our custom tag, naming it to match the tag type name and
+placing it in the same directory containing our tag type and tag template.
+
+If you reload your browser now you'll see that your tag is styled correctly
+without any additional work on your part. Take that tag out of the page and the
+style sheet won't be added. This mapping helps reinforce good factoring so that
+the resources and rules which your tag depends upon are split out in separate
+style sheets.
+
+When you're ready there are tools in the TIBET CLI which can help take the
+separate CSS sheets and roll them up for production deployment.
+
+---
+<img alt="TIBET import screen" src="./images/hello_centered.png"/>
+---
+<div width="100%" align="center">Auto-attached CSS</div><br/>
+
+At this point we've worked top down to create custom tags, to define how they
+render their markup, and to define how they should style that markup. In essense
+we've been working at a "wireframing" level but with technology that can ship to
+production rather than remaining in some separate wireframing application.
+
+The next step is to add event handling and functional behavior to our tags.
+
+# Tag Behavior
 
 ...
 
-# Data Binding
+# Tag Data
 
 ...
 
+
+# Feedback
+
+We hope you choose TIBET for your project(s) but if not, please take a moment and <a
+href="mailto:tibet@technicalpursuit.com?subject=TIBET&amp;body=Hi%2C%0A%0AI%20think%20TIBET%20needs%20...%0A%0A%0AThanks!%0A%0A">tell
+us what we can do to improve</a> so TIBET is a better fit in the future.
 
 # Related Reading
 

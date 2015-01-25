@@ -8,7 +8,7 @@
 
 ##### Dive in to the <a href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Getting-Started" target="_blank">Getting Started Guide</a> for a quick development tutorial.
 
-##### Check out the <a href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Roadmap" target="_blank">TIBET Roadmap</a> for a look at our near-term targets.
+##### Check out the <a href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Roadmap" target="_blank">TIBET Roadmap</a> for a look at our planned updates.
 
 
 ---

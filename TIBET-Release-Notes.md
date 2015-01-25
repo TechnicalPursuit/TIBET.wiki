@@ -3,22 +3,40 @@ release including API additions, changes, deprecations, and removals.
 
 ### 0.5.0
 
-The TIBET 5.x baseline release.
+##### New Features
+
+This is the baseline TIBET 5.x release so all features are "new" :).
+
+##### Bug Fixes
+
+N/A for this baseline release.
+
+##### API Deprecations
+
+The following APIs are in the codebase but are deprecated:
+
+- a
+- b
+- c
 
 ##### Pending API Changes
 
-The following APIs are expected to change in potentially non-backward-compatible
+The following APIs are expected to change in non-backward-compatible
 fashion between the current and final release of the 5.x series:
 
 - a
 - b
 - c
 
-##### API Deprecations
+##### Pending Updates
 
-The following APIs remain in the codebase but are deprecated:
+For a look at our large-grained future update plans visit the <a
+href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Roadmap"
+target="_blank">TIBET Roadmap</a>.
 
-- a
-- b
-- c
+###### Performance
 
+- Migrate default configuration XMLs into the initial load package to reduce
+  HTTP calls on startup.
+- Expand on rollup capability to provide more support for css and xhtml template
+  rollups and inlining.
