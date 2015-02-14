@@ -56,11 +56,14 @@ development.
 
 ##### Does TIBET support mobile devices?
 
-We don't _officially_ support TIBET on tablets or smartphones although TIBET has
-booted on most Apple devices in the past. _Results vary widely_.
+We don't _officially_ support the preview release of TIBET on tablets or
+smartphones although TIBET has booted on most Apple devices in the past.
+_Results vary widely_. We do plan to offer support for higher-end tablets as we
+get closer to the final 5.x release.
 
 We do support laptop-class devices such as Chromebooks or other web-centric
 laptops as well as today's ultralight laptops like the MacBook Air.
+
 
 ##### Does TIBET require plugins (Flash etc)?
 
@@ -71,7 +74,7 @@ No. TIBET is 100% Pure JavaScript.
 No. The TDS is provided for convenience, it's not a requirement.
 
 TIBET is entirely server-agnostic, so much so you can run it without _any_
-server. If you can get to it via HTTP you can use it with TIBET.
+server.
 
 ### Getting Started
 
@@ -224,5 +227,5 @@ Rest assured, we're here to stay.
 In 1999, while discussing names for what would become TIBET, Bill Edney,
 TIBET's co-author and evangelist, mentioned that China no longer called Tibet by
 that name. He suggested we call our library TIBET in the hope that if it became
-popular it would continue to bring awareness to the situation in Tibet.
+popular it would continue to bring awareness to the ongoing situation in Tibet.
 
