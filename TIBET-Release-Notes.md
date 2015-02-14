@@ -13,7 +13,9 @@ advantage of modern browser features like XHTML5, Promises, Server-Sent Events,
 and more.
 
 We consider this release "infrastructure complete" in the sense that all core
-authoring and library functionality is in place and the APIs are stable.
+authoring and library functionality is in place and the APIs are stable. Our
+baseline client-side development tools are in place and are augmented with a
+full suite of command-line tools. We've also modernized our documentation.
 
 ##### New Features
 

@@ -614,8 +614,8 @@ a common pattern in TIBET where we factor reusable functionality into tags.
 
 ##### \<hello:world/\>
 
-We're going to create a new custom tag, a `<hello:world/>` tag which will render
-Hello World! anywhere we use it.
+We're going to create a new custom tag, a `<hello:world/>` tag, which will
+render 'Hello World!' anywhere we use it.
 
 ###### Template
 
@@ -918,7 +918,7 @@ function(aRequest) {
 
     // Create the replacement element.
     newElem = TP.xhtmlnode(
-        '<span tibet:tag="' + this.getTagName() + '">' +
+        '<span tibet:tag="' + this.getCanonicalName() + '">' +
             new Date() +
         '</span>');
 
@@ -946,12 +946,12 @@ We verify we're dealing with an element using `TP.isElement()`:
 
 The next step is to create a new XHTML5 element to use as a replacement for the
 original element in the DOM. We use the TIBET primitive `TP.xhtmlnode()` for
-this step and leverage `this.getTagName()` to fill in `tibet:tag`:
+this step and leverage `this.getCanonicalName()` to fill in `tibet:tag`:
 
 ```javascript
     // Create the replacement element.
     newElem = TP.xhtmlnode(
-        '<span tibet:tag="' + this.getTagName() + '">' +
+        '<span tibet:tag="' + this.getCanonicalName() + '">' +
             new Date() +
         '</span>');
 ```

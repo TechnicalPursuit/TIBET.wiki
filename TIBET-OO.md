@@ -33,7 +33,7 @@ For example, TIBET uses a `.construct()` method rather than the `new` keyword to
 create new instances. Likewise, TIBET uses `.set()` and `.get()` methods rather
 than direct property access for all attribute manipulations.
 
-Our [TIBET For JavaScript](TIBET-For-JavaScript) document gives you the full list
+Our [TIBET For JavaScript Programmers](TIBET-For-JavaScript-Programmers) document gives you the full list
 of differences when writing TIBET rather than native JavaScript. It's
 not a huge list, but some of the changes aren't optional if you want
 your TIBET applications to function properly.
@@ -138,7 +138,7 @@ While inheritance is a bit orthoganal to pure OO we consider it a first-class
 citizen in TIBET because it has such a direct impact on how types, their
 attributes, and their methods are defined.
 
-There's a good discussion in [TIBET For JavaScript](TIBET-For-JavaScript) about
+There's a good discussion in [TIBET For JavaScript Programmers](TIBET-For-JavaScript-Programmers) about
 the shift from keywords to methods as they relate to type construction. We'll
 simply summarize the TIBET API here.
 
@@ -175,7 +175,7 @@ anInstanceOfMyType = MyType.construct();
 
 Note the use of a message to a type object to construct instances here. This is
 in contrast to JavaScript's `new` keyword. See the
-[TIBET For JavaScript](TIBET-For-JavaScript) document about why `new` cannot be
+[TIBET For JavaScript Programmers](TIBET-For-JavaScript-Programmers) document about why `new` cannot be
 used in conjunction with TIBET's type system.
 
 ##### Define A Namespaced Subtype:

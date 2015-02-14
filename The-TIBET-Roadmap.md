@@ -2,8 +2,8 @@ We're constantly extending, refining, and tuning TIBET to make sure it offers
 the best features across a broad functional spectrum. For TIBET that means the
 CLI, the framework, the TIBET Development Server, and our client-side tools.
 
-We've also got a few Cloud services planned: the TIBET Tag Store&#8482;, and
-TIBET Summit&#8482;, a hosted TIBET+CouchDB solution slated for late 2015.
+We've also got a few Cloud services planned for 2015: the TIBET Tag
+Store&#8482;, and TIBET Summit&#8482;, a hosted TIBET+CouchDB solution.
 
 ---
 
@@ -15,17 +15,11 @@ Q2 efforts will focus heavily on the TIBET Development Server and Sherpa.
 
 Q3 will focus on bringing the TIBET Tag Store and related tools to life.
 
-Q4 is currently targeted at getting a preview of TIBET Summit running.
+Q4 is currently targeted at getting a preview of TIBET Summit shipped.
 
 ---
 
 ### Command Line
-
-##### apropos
-
-A new command to list --cli, --types, --methods, etc. which are related to a
-term or phrase. This command will augment the `tibet reflect` command to allow a
-broader form of documentation search to help TIBET onboarding.
 
 ##### clone
 
@@ -43,7 +37,6 @@ broader form of documentation search to help TIBET onboarding.
 
 ##### lint
 
-- Add --comments option to verify comment existence, format, etc.
 - Expand support for validating/checking non-JavaScript resource types.
 
 ##### patch
@@ -344,9 +337,9 @@ a combination of CouchDB and CLI development:
 
 ### TIBET Summit&#8482;
 
-TIBET Summit&#8482; is a hosted TIBET+CouchDB service planned for mid-to-late
-2015. Key features of TIBET Summit include container-based deployment and
-full TIBET CLI and Sherpa support.
+TIBET Summit&#8482; is a hosted TIBET+CouchDB service planned for late 2015. Key
+features of TIBET Summit include container-based deployment and full TIBET CLI
+and Sherpa support.
 
 ##### Containers (Docker)
 

@@ -88,7 +88,7 @@ In TIBET you override `init` instead:
 
 ```js
 TP.example.NewType.Type.defineMethod('init', function(a, b) {
-    //  Make sure to 'up' to our supertype
+    //  Make sure to 'call up' to our supertype
     this.callNextMethod();
 
     this.set('x', a);
@@ -101,7 +101,7 @@ simply return it (this should be used sparingly and is not recommended):
 
 ```js
 TP.example.NewType.Type.defineMethod('init', function(a, b) {
-    //  Make sure to 'up' to our supertype
+    //  Make sure to 'call up' to our supertype
     this.callNextMethod();
 
     //  Ugly example... this returns a TP.lang.Hash when the author making the

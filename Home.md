@@ -48,6 +48,10 @@ building <a href="http://todomvc.com/" target="_blank">TodoMVC</a> in TIBET.
 ### Guidelines
 
 - <a
+  -Programmershref="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-For-JavaScript-Programmers"
+  target="_blank">TIBET For JavaScript Programmers</a> - JavaScript: the TIBET
+parts.
+- <a
   href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Best-Practices"
   target="_blank">TIBET Best Practices</a> - A set of best-practice
 guidelines specific to TIBET.
@@ -86,17 +90,6 @@ target="_blank">The Axes Of TIBET</a> - TIBET optimizes architecture and authori
   target="_blank">The Zen Of TIBET</a> - The problems, principles, and
 priorities behind TIBET.
 
-<a name="porting" href="#"></a>
-### TIBET For {{xyz}} Programmers
-
-- <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-For-JavaScript"
-  target="_blank">TIBET For JavaScript Developers</a> - JavaScript: the TIBET
-parts.
-- <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-For-Knockout"
-  target="_blank">TIBET For Knockout Developers</a> - Mapping Knockout patterns
-to TIBET.
 
 -----
 
