@@ -6,7 +6,7 @@
 
 ##### Read the <a href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Release-Notes" target="_blank">Release Notes</a> for updates, changes, API deprecations, etc.
 
-##### Dive in to the <a href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Quickstart-Guid" target="_blank">Quickstart Guide</a> for a quick development tutorial.
+##### Dive in to the <a href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Quickstart-Guide" target="_blank">Quickstart Guide</a> for a quick development tutorial.
 
 ##### Check out the <a href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Roadmap" target="_blank">TIBET Roadmap</a> for a look at our planned updates.
 
