@@ -2,7 +2,7 @@
 
 First, thank you for your decision to spend a bit of time trying TIBET!
 
-We know there are innumerable choices in the market for web development tools so
+We know there are a lot of choices in the market for web development tools so
 we're grateful you're taking a little time to explore TIBET at ground level.
 
 ##### TIBET Is A Framework...
@@ -97,7 +97,7 @@ tibet@v5.0.0-dev.7 /Users/ss/.nvm/v0.10.28/bin/tibet
 The `tibet help` command lists usage information as well as all the built-in
 commands, custom commands, and `tibet make` targets it can find. This list will
 vary from project to project depending on that project's specific command addons
-and `makefile.js` targets. In this case we're viewing the default list.
+and `makefile.js` targets. The content above represents the default list.
 
 You'll be using various commands in the TIBET CLI throughout this guide. The
 first of those is designed specifically to help you get up and running quickly.
@@ -332,7 +332,7 @@ Collectively these iframes form a key part of what we call TIBET's "framing".
 
 Like every web application TIBET applications start out with `index.html`. The
 TIBET difference is that you rarely edit this file since it defines
-framing to isolate code and data for single-page applications and reduces reload
+framing to isolate code and data for single-page applications and reduce reload
 overhead.
 
 Here's the core of the default `index.html` file:
@@ -526,9 +526,9 @@ by our app tag `<hello:app/>`:
 
 ### The "App Tag"
 
-As the default home page states, we start out looking at the content
+As our default page content states, we start out looking at the content
 of the file `src/tags/APP.hello.app.xhtml`. Let's edit that file to contain
-something else, something more suitable to a Getting Started Guide:
+something else, something more suitable to a programming introduction:
 
 ```
 <h1 tibet:tag="hello:app">Hello World!</h1>
@@ -586,7 +586,7 @@ TP.core.TemplatedApplicationTag.defineSubtype('APP.hello:app');
 /*
  * For information on how to expand the functionality in this type visit:
  *
- * https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Getting-Started
+ * https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Quickstart-Guide
  */
 ```
 <div width="100%" align="center">APP.hello.app.js</div><br/>

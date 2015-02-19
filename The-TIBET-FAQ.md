@@ -85,11 +85,13 @@ instructions for both can be found in <a target="_blank" href="http://github.com
 
 ##### Are there tutorials for TIBET?
 
-We've created two tutorials to give you an introduction to TIBET:
+We've created a few tutorials to give you an introduction to TIBET:
 
 - a <a
-target="_blank" href="http://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Getting-Started">Getting Started Guide</a> covering TIBET basics and,<br/>
-- a deeper tutorial based on the
+target="_blank" href="http://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Quickstart-Guide">Quickstart Guide</a> to get you up and running in minutes,<br/>
+- an in-depth walkthrough covering <a
+target="_blank" href="http://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Essentials">TIBET Essentials</a> and,<br/>
+- a focused tutorial based on the
 <a target="_blank" href="http://github.com/TechnicalPursuit/TIBET/wiki/TIBET-TodoMVC">TodoMVC</a> application.
 
 ##### Where are the API docs?

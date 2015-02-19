@@ -6,7 +6,7 @@
 
 ##### Read the <a href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Release-Notes" target="_blank">Release Notes</a> for updates, changes, API deprecations, etc.
 
-##### Dive in to the <a href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Getting-Started" target="_blank">Getting Started Guide</a> for a quick development tutorial.
+##### Dive in to the <a href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Quickstart-Guid" target="_blank">Quickstart Guide</a> for a quick development tutorial.
 
 ##### Check out the <a href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Roadmap" target="_blank">TIBET Roadmap</a> for a look at our planned updates.
 
@@ -36,11 +36,15 @@ workflow.
 ### Tutorials
 
 - <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Getting-Started"
-target="_blank">Getting Started</a> - Installing and writing your
-first TIBET application.
+  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Quickstart-Guide"
+target="_blank">Quickstart Guide</a> - Get your first application running in
+minutes.
+- <a
+  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Essentials"
+target="_blank">TIBET Essentials</a> - An in-depth walkthrough of TIBET
+authoring.
 - <a href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-TodoMVC"
-  target="_blank">TodoMVC</a> - A in-depth walkthrough of
+  target="_blank">TodoMVC</a> - A focused tutorial for
 building <a href="http://todomvc.com/" target="_blank">TodoMVC</a> in TIBET.
 
 
