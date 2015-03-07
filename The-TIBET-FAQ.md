@@ -15,20 +15,25 @@ We'll do everything we can to get you an answer quickly.
 
 TIBET is _seamless_ and _supported_.
 
-A la carte development works but you need higher-skilled developers and
+While a la carte development works, you need higher-skilled developers and
 time to deal with shimming, gluing, and integrating those modules
 into what amounts to a custom framework. And then you have to support it over
 time. That's costly.
 
-TIBET provides everything you need: command-line tools, client framework, and client-side development tools, in a seamless, supported package. With TIBET you leave the shimming, gluing, and integration to us, saving you time and money.
+TIBET provides everything you need: command-line tools, client framework, and
+client-side development tools, in a seamless, supported package. With TIBET you
+leave the shimming, gluing, and integration to us, saving you time and money and
+letting your team focus on application development, not framework development.
 
 ##### How fast does TIBET load?
 
-From application cache TIBET often loads in _less than 1 second_.
+From application cache TIBET often loads in _less than 1 second_. Typical HTTP
+load times are in the 2-3 second range. This is roughly equivalent to the normal
+startup times for enterprise-class web applications like GMail.
 
-TIBET can also load from the file system, from a remote HTTP server, even
-directly from CouchDB. Each of those has a different performance curve depending
-on the specific browser, packaging, network speed, etc.
+There's a lot of room for variation here since load times are dependent on
+whether application caches are being used, the speed of the network, the speed
+of the server, the performance characteristics of each user's web browser etc.
 
 ##### What browsers does TIBET support?
 
@@ -47,7 +52,8 @@ TIBET also boots in PhantomJS 1.9.x in support of the CLI and test harness.
 Yes, but that's normally unnecessary.
 
 TIBET integrates jquery's Sizzle engine and other leading libraries such as
-bluebird, d3, forge, sinon, and syn while maintaining API isolation.
+bluebird, d3, forge, sinon, and syn while maintaining API isolation so we can
+update and evolve without impacting your development.
 
 TIBET also includes hundreds of primitives and hundreds of types which work
 together in a fully-integrated client-side stack, eliminating the need for
@@ -56,13 +62,14 @@ development.
 
 ##### Does TIBET support mobile devices?
 
-We don't _officially_ support the preview release of TIBET on tablets or
-smartphones although TIBET has booted on most Apple devices in the past.
-_Results vary widely_. We do plan to offer support for higher-end tablets as we
-get closer to the final 5.x release.
+During our developer preview phase we don't _officially_ support using TIBET on
+tablets or smartphones. TIBET has booted on most Apple devices in the past and
+we've confirmed it boots on modern high-end tablets. _Results vary widely_. We
+do plan to offer support for higher-end tablets in the final 5.x release.
 
-We do support laptop-class devices such as Chromebooks or other web-centric
-laptops as well as today's ultralight laptops like the MacBook Air.
+TIBET also supports devices such as Chromebooks or other web-centric
+laptops as well as today's high-performance ultralight laptops like the MacBook
+Air.
 
 
 ##### Does TIBET require plugins (Flash etc)?
@@ -125,13 +132,6 @@ CouchDB's replication support means we can leverage CouchDB apis in the client
 via pouchdb, in the TDS via pouchdb-express, or as part of a large-scale cluster
 in the Cloud. No other product offers us that level of power and flexibility.
 
-##### Can I use TIBET with {{xyz}} instead of CouchDB?
-
-Absolutely!
-
-TIBET is entirely server-agnostic, so much so you can run it without _any_
-server. If you can get to it via HTTP you can use it with TIBET.
-
 ##### How do I create a TIBET+CouchDB project?
 
 Type the following, replacing {{appname}} with your desired project name:
@@ -149,6 +149,13 @@ Yes and no. We use CouchDB ourselves both with and without TIBET so we have some
 experience with CouchDB. That said, our support is officially limited to use of
 TIBET, not CouchDB. If you have a support contract we'll obviously do what we
 can to help you be successful with your project.
+
+##### Can I use TIBET with {{xyz}} instead of CouchDB?
+
+Absolutely!
+
+TIBET is entirely server-agnostic, so much so you can run it without _any_
+server. If you can get to it via HTTP you can use it with TIBET.
 
 
 ### Licensing
@@ -177,14 +184,14 @@ purchase a privacy waiver. See <a target="_blank" href="http://www.technicalpurs
 
 We offer work-week support and 24x7 production support.
 
-Work-week support covers 6am-10pm MST and is available in standard or
+Work-week support covers 7am-7pm MST and is available in standard or
 accelerated response formats. Standard response is same-day. Accelerated
 response is 2 hours. In both cases initial ticket notification is done by
 logging an issue with our issue tracker and initial response is via email.
 Accelerated support can escalate to chat as needed, standard support uses email
 exclusively.
 
-Production support is 24x7x52 with a 1 hour time to first response. Initial
+Production support is 24x7x52 with a 2-hour time to first response. Initial
 ticket notification is done by logging an issue and first response is done via
 email but we escalate to chat and/or phone as needed to ensure you get the
 result you need.
