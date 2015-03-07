@@ -188,8 +188,6 @@ Work-week support covers 7am-7pm MST and is available in standard or
 accelerated response formats. Standard response is same-day. Accelerated
 response is 2 hours. In both cases initial ticket notification is done by
 logging an issue with our issue tracker and initial response is via email.
-Accelerated support can escalate to chat as needed, standard support uses email
-exclusively.
 
 Production support is 24x7x52 with a 2-hour time to first response. Initial
 ticket notification is done by logging an issue and first response is done via
