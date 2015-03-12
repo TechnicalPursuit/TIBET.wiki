@@ -23,15 +23,15 @@ build and maintain your own a la carte stack from dozens of components:
 | <a href="TIBET-Templating">Templating</a>, <a href="TIBET-Data-Binding">Data Binding</a> | angular.js
 | <a href="TIBET-Routing">Routing & History</a> | director + history.js
 | <a href="TIBET-State-Management">State Management</a> | javascript-state-machine
-| <a href="TIBET-Localization">Localization</a> | n/a
+| <a href="TIBET-Localization">Localization</a> |  |
 | <a href="TIBET-Nodes">Nodes</a>, <a href="TIBET-Paths">Paths</a> | jquery.js + xpath.js
 | <a href="TIBET-URIs">URLs & URNs</a> | backbone.js
 | <a href="TIBET-Signaling">Signaling</a> | backbone.js
 | <a href="TIBET-OO">TIBET OO</a> | class.js + traits.js
 | <a href="TIBET-Primitives">TP primitives</a> | underscore / lodash
 | <a href="TIBET-Logging">Logging</a> | log4javascript
-| <a href="TIBET-Loading">Loading</a> | require.js
-| <a href="TIBET-Configuration">Configuration</a> | n/a
+| <a href="The-TIBET-Loader">Loading</a> | require.js
+| <a href="TIBET-Configuration">Configuration</a> |  |
 | <a href="TIBET-Testing">Testing</a> | jasmine + sinon + syn
 
 ### Tool Stack
@@ -41,8 +41,10 @@ development tools focused on keeping your development as agile as possible:
 
 | TIBET tools | a la carte
 |:--------------------------|-----------:
-| <a href="The-TIBET-Sherpa">Sherpa&#8482;</a> | n/a
-| <a href="The-TIBET-Shell">TIBET Shell</a> | n/a
+| <a href="TIBET-Summit">TIBET Summit&#8482;</a> |  | coming late 2015
+| <a href="The-TIBET-Tag-Store">Tag Store&#8482;</a> |  | coming late 2015
+| <a href="The-TIBET-Sherpa">Sherpa&#8482;</a> |  |
+| <a href="The-TIBET-Shell">TIBET Shell</a> |  |
 | <a href="The-TIBET-Server">TIBET Server</a> | pouchdb / livereload
 | <a href="The-TIBET-Command-Line">tibet cli</a> | grunt / gulp / shelljs
 
