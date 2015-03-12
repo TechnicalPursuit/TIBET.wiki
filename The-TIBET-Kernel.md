@@ -42,7 +42,7 @@ The layering of the kernel supports the specific needs of the different
 execution contexts we support: the command line (CLI), the server, and
 the client:
 
-- The [TIBET CLI](The-TIBET-Command-Line-(CLI\)) uses just the MicroKernel.
+- The [TIBET CLI](The-TIBET-Command-Line) uses just the MicroKernel.
 - The [TIBET Server](The-TIBET-Server) kernel leverages the MicroKernel
   and CS Kernel modules.
 - The [TIBET Client](The-TIBET-Client) relies on all three kernel
@@ -219,7 +219,7 @@ our code. You can read more about that in the documentation on the
 
 The determination of whether a feature is part of the TMK or not is based
 entirely on whether that feature is necessary for proper operation of the [TIBET
-CLI](The-TIBET-Command-Line-(CLI\)). That might make it sound like
+CLI](The-TIBET-Command-Line). That might make it sound like
 there's not much to the TMK, however since the CLI makes use of both the
 [TIBET Loader](The-TIBET-Loader) and the [TIBET Shell](The-TIBET-Shell)
 there's a lot of core functionality in the TMK layer.

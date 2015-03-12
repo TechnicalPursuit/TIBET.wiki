@@ -26,7 +26,7 @@ The goals of the TSH are to support:
 ### Interactive Development
 
 Interactive use of the TSH is enabled through the
-[TIBET CLI](The-TIBET-Command-Line-(CLI).md) and its client-side counterpart the
+[TIBET CLI](The-TIBET-Command-Line) and its client-side counterpart the
 [TIBET Console](The-TIBET-Console).
 
 The concrete user interface of the CLI and Console differs due to platform
@@ -68,12 +68,12 @@ input. (Note the `:` which appears to be a command prefix is really the `:` used
 to separate a prefix and localname. The default prefix for tags in the shell is
 `tsh`).
 
-Why does the shell insist on XML? 
+Why does the shell insist on XML?
 
 Because it lets you do this...
 
 Put `<tsh:clear/>` in a page and associate it with some trigger such as a button
-and you can clear the command line using nothing but markup. 
+and you can clear the command line using nothing but markup.
 
 Take a moment to think about that. As you interact with the command line you're
 interactively creating sequences of commands, scripts as it were, which are
@@ -126,7 +126,7 @@ since TIBET can automatically associate elements with events.
 ##### Custom CSS
 
 For CSS we can leverage standard 'CSS3 Namespace' syntax for namespaced elements
-via the vertical bar (`|`). Our `example|header` rule will automatically ensure 
+via the vertical bar (`|`). Our `example|header` rule will automatically ensure
 that our header gets the right CSS. We don't have to invent arbitrary CSS
 classes.
 
@@ -174,7 +174,7 @@ Console:
 ```xhtml
 <h1 t:tag="example:header">Hi!<hr/></h1>
 ```
-    
+
 If I want to test the tag I can type:
 
 ```bash
@@ -233,18 +233,18 @@ extensible engine you can leverage using common OO actions such as subtyping,
 inheritance, and method overriding/overloading.
 
 # TSH Usage
- 
+
 Input to the TSH can be provided in any form that ultimately leads to either XML
 or sugared XML: a DOM node, an XML string, or a sugared string. When TIBET can't
 produce a viable XML node it uses recognizers to attempt to discern the type of
 input. If it looks like CSS TIBET will try to wrap it in a `<style
 type="text/css">` tag and process that. If it looks like JavaScript TIBET will
-wrap it in a `\<tsh:cmd\>` tag. The goal is to always find a tag type which can 
+wrap it in a `\<tsh:cmd\>` tag. The goal is to always find a tag type which can
 be used to assist the shell in parsing and processing your input.
 
 ### Command Line Use
 
-The TSH can be run at [the command line](The-TIBET-Command-Line-(CLI)) using
+The TSH can be run at [the command line](The-TIBET-Command-Line) using
 the `tsh` command installed with TIBET.
 
 The trickiest part of command-line TSH is escaping the content you want to run
@@ -435,7 +435,7 @@ is a global replace and `^foo^bar^i` is case-insensitive.
 Used at the start of a line to ask for help on what follows. so `?alias` will
 display help on the alias command. When added to a pipe symbol this signifies
 `filter()` rather than `transform()` as the command to invoke on the object
-which follows. Reserved for URI parameter syntax in other cases. 
+which follows. Reserved for URI parameter syntax in other cases.
 
 ```html
 $ $dollar;
@@ -549,7 +549,7 @@ which follow.
 TSH sugaring is intended to eliminate the need for entering brackets, quotes, or
 other syntax to identify tags and attribute values. That means things like
 `:clear` ultimately become `tsh:clear`, input such as `:source src=~code.js`
-becomes `tsh:source src="~code.js"`, etc. 
+becomes `tsh:source src="~code.js"`, etc.
 
 Typical command-line flag syntax using either a single or double dash prefix
 also sugar into attribute forms. Using `-xyz` becomes `xyz="true"` while `--xyz`
@@ -582,7 +582,7 @@ html:checkbox --checked  =>  <html:checkbox checked="checked"/>
 ```
 
 Positional parameters are placed in an `argv` attribute:
- 
+
 ```xml
 :lint a b c  =>  <tsh:lint argv="a b c"/>
 ```
@@ -595,7 +595,7 @@ rather than strings. A perfect example of this is how the TSH handles URLs.
 Imagine typing the following into a typical JavaScript console:
 
 ```bash
-http://www.google.com 
+http://www.google.com
 ```
 
 It's not a string since there are no quotes and it's clearly not valid,
@@ -633,7 +633,7 @@ alias substitution
 variable substitution
 command substitution
 markup rewriting
-URI rewriting 
+URI rewriting
 ```
 
 ##### Prefix processing
@@ -641,17 +641,17 @@ URI rewriting
 Prefix processing takes care of any leading `@`, `:`, `*` or other prefix
 aliases and updates the command request as needed. If the `*` prefix is found no
 other processing takes place and the command input is passed along for
-evaluation. 
+evaluation.
 
-See :help prefixes for more information. 
+See :help prefixes for more information.
 
 ##### Suffix processing
 
-Suffix processing removes the suffix text from the command and updates flags on 
+Suffix processing removes the suffix text from the command and updates flags on
 the command request which control execution. This includes the fork (`&`) and
 execute (`!`) flags which control how soon a command is evaluated – if at all.
 
-See `:help suffixes` for more information. 
+See `:help suffixes` for more information.
 
 ##### History ^ processing
 
@@ -668,7 +668,7 @@ See `:help history` for more information.
 History events using a `#` prefix are processed next. These may occur at any
 location on the command line and follow the standard rules for UNIX history
 events. History events follow the form `#N:W` where `N` is a history event index
-and `W` is a word index (where word indexing starts with 0). 
+and `W` is a word index (where word indexing starts with 0).
 
 When enclosed in single quotes no substitution is performed. When enclosed in
 double quotes substitution proceeds as normal. When the `#` isn’t followed by a
@@ -683,7 +683,7 @@ checked for an alias definition. Alias definitions can be made recursively so
 exercise care in their definition. The final result of alias translation is
 substituted for the alias within the command line.
 
-See `:help alias` for more information. 
+See `:help alias` for more information.
 
 ##### Variable substitution
 
@@ -697,7 +697,7 @@ like a UNIX shell, in the cases where you would need to disambiguate between a
 refer to the shell variable.
 
 When enclosed in single quotes no substitution is performed. When enclosed in
-double quotes substitution proceeds as normal. 
+double quotes substitution proceeds as normal.
 
 ##### Command substitution
 
@@ -712,7 +712,7 @@ string in context. For example, if you want to set a window location to a file
 using a relative path you might enter:
 
 ```js
-window.location="`uri('~/TIBET-INF/help/TPShell/substitutions.html').getLocation()`"; 
+window.location="`uri('~/TIBET-INF/help/TPShell/substitutions.html').getLocation()`";
 ```
 
 Note that the preceding command would not work properly without the enclosing
@@ -726,7 +726,7 @@ myuri=uri("`this.expandPath('~/TIBET-INF/help/TPShell/alias.html')`")!
 !!! END TODO !!!
 
 When enclosed in single quotes no substitution is performed. When enclosed in
-double quotes substitution proceeds as normal. 
+double quotes substitution proceeds as normal.
 
 ##### Markup rewriting
 
@@ -760,7 +760,7 @@ a .&& b (conditional pipe [if lvalue succeeds])
 ```
 
 TSH only works on objects. When the shell sees a command such as `a .| b` it
-will split the line into `a`, `.|`, and `b`. The line will then be conceptually 
+will split the line into `a`, `.|`, and `b`. The line will then be conceptually
 interpreted as `b.tshTransform(a)`.
 
 ```bash
@@ -799,7 +799,7 @@ foreach(i in a) { b.tshTransform(i) };
 Again, this specific translation is NOT how the shell actually works, but it is
 useful in explaining how different pipe operators function.
 
-### Query (?) Pipes 
+### Query (?) Pipes
 
 In addition to the splatting syntax which drives iteration there is a sugar for
 filtering which allows strings/selectors to be placed inline in the pipe. When
@@ -935,6 +935,6 @@ Hopefully this document has given you a good introduction into the purpose
 behind the Shell, the basic ways in which it can be leveraged, and the core
 syntax.
 
-For examples of how to leverage the Shell in your development see 
+For examples of how to leverage the Shell in your development see
 [TIBET Scripting](TIBET-Scripting).
 

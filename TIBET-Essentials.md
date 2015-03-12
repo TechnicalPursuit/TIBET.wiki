@@ -5,23 +5,23 @@ First, thank you for your decision to spend a bit of time trying TIBET!
 We know there are a lot of choices in the market for web development tools so
 we're grateful you're taking a little time to explore TIBET at ground level.
 
-##### TIBET Is A Framework...
+##### TIBET Is A Framework
 
 Before digging in you should know that TIBET is a different kind of JavaScript
 framework. In fact, TIBET is a true framework in that TIBET code calls you, not
 the other way around as you may expect if you've used most JavaScript libraries.
 
-Like Rails, TIBET offers a convention-over-configuration approach to building
-web front-ends and applications. These conventions help structure your work,
-help keep your code organized, and help TIBET's tools assist you more.
-
 Designed specifically for large-scale Enterprise and Government-class web
 applications, TIBET is more like Smalltalk than Scheme, bringing tag-driven
 development, advanced OO, and immersive development tools to JavaScript.
 
-##### ...an XHTML5 Framework
+Like Rails, TIBET offers a convention-over-configuration approach to building
+web front-ends and applications. These conventions help structure your work,
+help keep your code organized, and help TIBET's tools assist you more.
 
-As you work through this guide keep in mind that TIBET is an XHTML5 framework.
+##### TIBET Is An XHTML5 Framework
+
+As you work through this guide keep in mind TIBET is an XHTML5 framework.
 That means you have all the power of HTML5 at your fingertips while authoring
 using slightly stricter XML rules with respect to markup.
 

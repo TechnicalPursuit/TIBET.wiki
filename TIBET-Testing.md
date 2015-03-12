@@ -283,7 +283,7 @@ TP.example.Foo.Type.describe('Test Foo Type', function (testObj) {
 ### Interactive vs. Automated Execution
 
 Interactive testing in TIBET is accomplished via the
-[TIBET CLI](The-TIBET-Command-Line (CLI)) which is available both in the client
+[TIBET CLI](The-TIBET-Command-Line) which is available both in the client
 and on the server.
 
 When you're running on the server you can invoke the `tibet test` command:

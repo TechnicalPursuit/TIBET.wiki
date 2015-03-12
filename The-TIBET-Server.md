@@ -142,7 +142,7 @@ named 'Hello' or a variant we have to put 'Hello' in the action:
 
 ```
 Application.defineHandler('onRetrieveHello', function(req) {
-    request.setResponse('Hello World!'); 
+    request.setResponse('Hello World!');
     request.complete();
 });
 ```
@@ -158,7 +158,7 @@ the 'Hello' portion we no longer need 'Hello' in the action:
 URLController.defineSubtype('HelloController');
 
 HelloController.defineHandler('onRetrieve', function(req) {
-    request.setResponse('Hello World!'); 
+    request.setResponse('Hello World!');
     request.complete();
 });
 ```
@@ -189,7 +189,7 @@ differs. That's about it.
 # Server Administration
 
 Starting, stopping, and otherwise administering the server is done via the
-[TIBET Command Line](The-TIBET-Command-Line-(CLI\)).
+[TIBET Command Line](The-TIBET-Command-Line).
 
 ### Starting The Server
 
@@ -207,7 +207,7 @@ tibet server start log.level=INFO
 ```
 
 In the example here we've started the Server and set the logging level to INFO
-(which is a _lot_ of data). 
+(which is a _lot_ of data).
 
 ### Stopping The Server
 
@@ -311,7 +311,7 @@ If you use the `--tail` option the log will continue to display in real time.
 ### Viewing A Client Log
 
 If you know the JID (JabberID) of a specific TIBET Client endpoint that you want
-to observe you can view a filtered log using: 
+to observe you can view a filtered log using:
 
 ```
 tibet server log --jid {jid}

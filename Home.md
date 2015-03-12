@@ -2,18 +2,54 @@
 
 ---
 
-##### Review the <a href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-FAQ" target="_blank">TIBET FAQ</a> for answers to the most common questions.
+##### Review the <a href="The-TIBET-FAQ" target="_blank">TIBET FAQ</a> for answers to the most common questions.
 
-##### Read the <a href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Release-Notes" target="_blank">Release Notes</a> for updates, changes, API deprecations, etc.
+##### Read the <a href="TIBET-Release-Notes" target="_blank">Release Notes</a> for updates, changes, API deprecations, etc.
 
-##### Dive in to the <a href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Quickstart-Guide" target="_blank">Quickstart Guide</a> for a quick development tutorial.
+##### Check out the <a href="The-TIBET-Roadmap" target="_blank">TIBET Roadmap</a> for a look at our planned updates.
 
-##### Check out the <a href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Roadmap" target="_blank">TIBET Roadmap</a> for a look at our planned updates.
+---
+
+# TIBET At A Glance
+
+### Client Stack
+
+TIBET is a seamless, fully-integrated client stack that eliminates the need to
+build and maintain your own a la carte stack from dozens of components:
+
+| TIBET component/layer     | a la carte
+|:--------------------------|-----------:
+| <a href="The-TIBET-Tag-System">Custom Tags</a> | angular.js
+| <a href="TIBET-Templating">Templating</a>, <a href="TIBET-Data-Binding">Data Binding</a> | angular.js
+| <a href="TIBET-Routing">Routing & History</a> | director + history.js
+| <a href="TIBET-State-Management">State Management</a> | javascript-state-machine
+| <a href="TIBET-Localization">Localization</a> | n/a
+| <a href="TIBET-Nodes">Nodes</a>, <a href="TIBET-Paths">Paths</a> | jquery.js + xpath.js
+| <a href="TIBET-URIs">URLs & URNs</a> | backbone.js
+| <a href="TIBET-Signaling">Signaling</a> | backbone.js
+| <a href="TIBET-OO">TIBET OO</a> | class.js + traits.js
+| <a href="TIBET-Primitives">TP primitives</a> | underscore / lodash
+| <a href="TIBET-Logging">Logging</a> | log4javascript
+| <a href="TIBET-Loading">Loading</a> | require.js
+| <a href="TIBET-Configuration">Configuration</a> | n/a
+| <a href="TIBET-Testing">Testing</a> | jasmine + sinon + syn
+
+### Tool Stack
+
+In addition to a full client stack, TIBET offers a suite of fully-integrated
+development tools focused on keeping your development as agile as possible:
+
+| TIBET tools | a la carte
+|:--------------------------|-----------:
+| <a href="The-TIBET-Sherpa">Sherpa&#8482;</a> | n/a
+| <a href="The-TIBET-Shell">TIBET Shell</a> | n/a
+| <a href="The-TIBET-Server">TIBET Server</a> | pouchdb / livereload
+| <a href="The-TIBET-Command-Line">tibet cli</a> | grunt / gulp / shelljs
 
 
 ---
 
-# Quick Start
+# Overview
 
 <a name="screencasts" href="#"></a>
 ### Screencasts
@@ -35,15 +71,13 @@ workflow.
 <a name="tutorials" href="#"></a>
 ### Tutorials
 
-- <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Quickstart-Guide"
+- <a href="TIBET-Quickstart-Guide"
 target="_blank">Quickstart Guide</a> - Get your first application running in
 minutes.
-- <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Essentials"
+- <a href="/TIBET-Essentials"
 target="_blank">TIBET Essentials</a> - An in-depth walkthrough of TIBET
 authoring.
-- <a href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-TodoMVC"
+- <a href="TIBET-TodoMVC"
   target="_blank">TodoMVC</a> - A focused tutorial for
 building <a href="http://todomvc.com/" target="_blank">TodoMVC</a> in TIBET.
 
@@ -51,32 +85,31 @@ building <a href="http://todomvc.com/" target="_blank">TodoMVC</a> in TIBET.
 <a name="guidelines" href="#"></a>
 ### Guidelines
 
-- <a
-  -Programmershref="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-For-JavaScript-Programmers"
+- <a href="TIBET-For-JavaScript-Programmers"
   target="_blank">TIBET For JavaScript Programmers</a> - JavaScript: the TIBET
 parts.
-- <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Best-Practices"
+- <a href="TIBET-Conventions"
+  target="_blank">TIBET Conventions</a> - TIBET conventions to keep your code
+organized.
+- <a href="TIBET-Best-Practices"
   target="_blank">TIBET Best Practices</a> - A set of best-practice
-guidelines specific to TIBET.
-- <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Design-Patterns"
+guidelines we recommend.
+- <a href="TIBET-Design-Patterns"
   target="_blank">TIBET Design Patterns</a> - A look at common design
 patterns in TIBET.
 
 <a name="workflows" href="#"></a>
 ### Workflows
 
-- <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Scripting"
+- <a href="TIBET-Scripting"
   target="_blank">Scripting</a> - Using the TSH for interactive development and automation.
-- <a href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Testing"
+- <a href="TIBET-Testing"
   target="_blank">Testing</a> - Driving development with TIBET's
 OO-based test framework.
-- <a href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Debugging"
+- <a href="TIBET-Debugging"
   target="_blank">Debugging</a> - TIBET infrastructure for debugging
 applications more easily.
-- <a href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Deploying"
+- <a href="TIBET-Deploying"
   target="_blank">Deploying</a> - Optimizing and packaging your application
 components.
 
@@ -94,22 +127,10 @@ target="_blank">The Axes Of TIBET</a> - TIBET optimizes architecture and authori
   target="_blank">The Zen Of TIBET</a> - The problems, principles, and
 priorities behind TIBET.
 
-
------
-
-# API Docs
+### API Docs
 
 ##### API documentation is generated by the `tibet reflect` command.
 Use `tibet help reflect` from your command line for more information.
-
------
-
-# Cookbook
-
-- <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Forms"
-target="_blank">TIBET Forms</a> - Making sophisticated forms-based user
-interfaces.
 
 -----
 
@@ -119,13 +140,10 @@ interfaces.
 <a name="ontheserver" href="#"></a>
 ### On The Server
 
-- <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Command-Line-(CLI)"
+- <a href="The-TIBET-Command-Line"
 target="_blank">The CLI</a> - A Node.js-based tool for application and server management.
-- <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Server"
+- <a href="The-TIBET-Server"
 target="_blank">The TDS</a> - An optional Node.js development server for use with TIBET.
-
 
 <a name="intheclient" href="#"></a>
 ### In The Client
@@ -235,6 +253,12 @@ powerful OO support.
 
 ##### Core Authoring
 
+- <a href="TIBET-URIs">URLs & URNs</a> - Working with URLs & URNs, TIBET's
+  data models.
+- <a href="TIBET-Nodes">Nodes</a> - Leveraging intelligent type-specific Node
+  classes.
+- <a href="TIBET-Paths">Paths</a> - Querying everything from JSON to XML via css
+  or xpath.
 - <a
   href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Signaling"
 target="_blank">Signaling</a> - Responding to native and semantic events
@@ -285,21 +309,4 @@ debugging.
   href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Tracking"
 target="_blank">Tracking</a> - Tracking activity through TIBET's signaling
 subsystem.
-
-##### Layered APIs
-
-- <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Primitives"
-target="_blank">Core Primitives</a> - Accessing functionality via
-cross-browser "primitives".
-- <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Core-Types"
-target="_blank">Core Types</a> - Leveraging URI, Node, and other common
-TIBET types.
-- <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Core-Tags"
-target="_blank">Core Tags</a> - Using TIBET's built-in tags for fast authoring
-in markup.
-
-<a name="process" href="#"></a>
 
