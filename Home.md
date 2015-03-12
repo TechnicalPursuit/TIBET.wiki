@@ -151,12 +151,10 @@ target="_blank">The TDS</a> - An optional Node.js development server for use wit
 <a name="intheclient" href="#"></a>
 ### In The Client
 
-- <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Console"
+- <a href="The-TIBET-Console"
 target="_blank">The Console</a> - A fully-interactive TIBET Shell (TSH) command
 line.
-- <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Sherpa"
+- <a href="The-TIBET-Sherpa"
 target="_blank">The Sherpa&trade;</a> - An immersive, reflection-driven
 development tool.
 
@@ -164,15 +162,12 @@ development tool.
 <a name="inthecloud" href="#"></a>
 ### In The Cloud
 
-- <a
-href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-CouchDB"
+- <a href="TIBET-CouchDB"
 target="_blank">TIBET+CouchDB</a> provides a hyper-scalable pure-cloud platform.
-- <a
-href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Tag-Store"
+- <a href="The-TIBET-Tag-Store"
 target="_blank">The Tag Store&trade;</a> is a clearinghouse for TIBET tags
 and tools.
-- <a
-href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Summit"
+- <a href="TIBET-Summit"
 target="_blank">TIBET Summit&trade;</a> is our upcoming hosted TIBET+CouchDB solution.
 
 -----
@@ -180,7 +175,7 @@ target="_blank">TIBET Summit&trade;</a> is our upcoming hosted TIBET+CouchDB sol
 <a name="elements" href="#"></a>
 # The Elements Of TIBET
 
-As discussed <a href="http://www.technicalpursuit.com/docs/TheKeysToTIBET.pdf"
+As discussed <a href="http://www.technicalpursuit.com/docs/TheAxesOfTIBET.pdf"
 target="_blank">elsewhere</a> TIBET focuses on two axes of development:
 
 - Architecture - How application layers are organized and distributed, and
@@ -191,43 +186,35 @@ target="_blank">elsewhere</a> TIBET focuses on two axes of development:
 
 ##### The Foundation
 
-- <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Loader"
+- <a href="The-TIBET-Loader"
 target="_blank">The Loader</a> - TIBET's manifest-driven asset management and
 loading.
-- <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Kernel"
+- <a href="The-TIBET-Kernel"
 target="_blank">The Kernel</a> - A shared library of functionality all TIBET
 apps leverage.
 
 ##### The Framing
 
-- <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Framing"
+- <a href="TIBET-Framing"
 target="_blank">The Frames</a> - TIBET's approach to separating
 code, data, and UI.
-- <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Hook-File"
+- <a href="The-TIBET-Hook-File"
 target="_blank">The Hook File</a> - Connecting your UI to the shared TIBET context.
 
 ##### The Plumbing
 
-- <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Grid"
+- <a href="The-TIBET-Grid"
 target="_blank">The Grid</a> - A unified signaling and event routing subsystem.
-- <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Shell"
+- <a href="The-TIBET-Shell"
 target="_blank">The Shell</a> - A Unix-inspired execution engine for
 semantic markup.
 
 ##### The Fixtures
 
-- <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Tag-System"
+- <a href="The-TIBET-Tag-System"
 target="_blank">The Tags</a> - An object-oriented system for developing
 via semantic tags.
-- <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Tools"
+- <a href="The-TIBET-Tools"
 target="_blank">The Tools</a> - Integrated client-side tooling for efficient
 authoring.
 
@@ -237,16 +224,13 @@ authoring.
 
 ##### Organizing Code
 
-- <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Packages"
+- <a href="TIBET-Packages"
 target="_blank">Packages</a> - Managing the runtime configuration of your
 application.
-- <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Namespaces"
+- <a href="TIBET-Namespaces"
 target="_blank">Namespaces</a> - Grouping related code using common root
 objects.
-- <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-OO"
+- <a href="TIBET-OO"
 target="_blank">Classes</a> - Organizing functionality using TIBET's
 powerful OO support.
 
@@ -258,54 +242,43 @@ powerful OO support.
   classes.
 - <a href="TIBET-Paths">Paths</a> - Querying everything from JSON to XML via css
   or xpath.
-- <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Signaling"
+- <a href="TIBET-Signaling"
 target="_blank">Signaling</a> - Responding to native and semantic events
 and signals.
-- <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Routing"
+- <a href="TIBET-Routing"
   target="_blank">Routing</a> - Responding to URLRequests and URL
 hash/history changes.
-- <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Templating"
+- <a href="TIBET-Templating"
 target="_blank">Templating</a> - Producing output by mixing static content and
 live data.
-- <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Data-Binding"
+- <a href="TIBET-Data-Binding"
 target="_blank">Data Binding</a> - Simplifying MVC authoring using data
 binding sugars.
 
 ##### Managing Context
 
-- <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Configuration"
+- <a href="TIBET-Configuration"
 target="_blank">Configuration</a> - Managing the runtime settings of your
 application.
-- <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Localization"
+- <a href="TIBET-Localization"
 target="_blank">Localization</a> - Localizing resources in your TIBET
 applications.
-- <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-State-Management"
+- <a href="TIBET-State-Management"
 target="_blank">State Management</a> - Using signal-driven state machines for
 better control.
-- <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Roles"
+- <a href="TIBET-Roles"
 target="_blank">Permissions</a> - Creating role-specific user interfaces and
 behaviors.
 
 ##### Monitoring Activity
 
-- <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Logging"
+- <a href="TIBET-Logging"
 target="_blank">Logging</a> - Logging from your application and accessing the
 TIBET logs.
-- <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Tracing"
+- <a href="TIBET-Tracing"
 target="_blank">Tracing</a> - Tracing method calls for finer-grained logging and
 debugging.
-- <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Tracking"
+- <a href="TIBET-Tracking"
 target="_blank">Tracking</a> - Tracking activity through TIBET's signaling
 subsystem.
 
