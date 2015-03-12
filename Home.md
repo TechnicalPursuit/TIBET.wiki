@@ -14,9 +14,7 @@
 
 ### The Sum Of The Parts, Not Some Of The Parts&#8482;
 
-TIBET is a custom stack that's fully integrated from tags to tools. Each layer
-of TIBET is designed to excel and to work seamlessly with the other components
-in the TIBET client stack as well as all of TIBET's tools:
+TIBET is a custom stack that's fully integrated from tags to tools:
 
 | TIBET component(s) | ...or glue together
 |:--------------------------|-----------:
@@ -35,19 +33,19 @@ in the TIBET client stack as well as all of TIBET's tools:
 | <a href="TIBET-Configuration">Configuration</a> |  |
 | <a href="TIBET-Testing">Testing</a> | jasmine + sinon + syn
 
-### Tool Stack
+### Fully-Integrated Tools & Services
 
-In addition to a full client stack, TIBET offers a suite of fully-integrated
-development tools focused on keeping your development as agile as possible:
+In addition to a full client stack, TIBET is designed to support a suite of
+fully-integrated tools and services rolling out over the coming year:
 
-| TIBET tools | a la carte
-|:--------------------------|-----------:
-| <a href="TIBET-Summit">TIBET Summit&#8482;</a> |  | coming late 2015
-| <a href="The-TIBET-Tag-Store">Tag Store&#8482;</a> |  | coming late 2015
-| <a href="The-TIBET-Sherpa">Sherpa&#8482;</a> |  |
-| <a href="The-TIBET-Shell">TIBET Shell</a> |  |
-| <a href="The-TIBET-Server">TIBET Server</a> | pouchdb / livereload
-| <a href="The-TIBET-Command-Line">tibet cli</a> | grunt / gulp / shelljs
+| TIBET tools | a la carte | |
+|:--------------------------|-----------:|--:|
+| <a href="TIBET-Summit">TIBET Summit&#8482;</a> |  | Q4 2015
+| <a href="The-TIBET-Tag-Store">Tag Store&#8482;</a> |  | Q3 2015
+| <a href="The-TIBET-Sherpa">Sherpa&#8482;</a> |  | Q2 2015 |
+| <a href="The-TIBET-Shell">TIBET Shell</a> |  |  |
+| <a href="The-TIBET-Server">TIBET Server</a> | pouchdb / livereload  |  |
+| <a href="The-TIBET-Command-Line">tibet cli</a> | grunt / gulp / shelljs  |  |
 
 
 ---
@@ -187,10 +185,6 @@ target="_blank">elsewhere</a> TIBET focuses on two axes of development:
 
 - Architecture - How application layers are organized and distributed, and
 - Authoring Model - How application components are authored and shared.
-
-```
-TODO: Architecture & Authoring Diagram
-```
 
 <a name="architecture" href="#"></a>
 ### Architectural Elements
