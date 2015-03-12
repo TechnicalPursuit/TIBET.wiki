@@ -12,12 +12,13 @@
 
 # TIBET At A Glance
 
-### Client Stack
+### The Sum Of The Parts, Not Some Of The Parts&#8482;
 
-TIBET is a seamless, fully-integrated client stack that eliminates the need to
-build and maintain your own a la carte stack from dozens of components:
+TIBET is a custom stack that's fully integrated from tags to tools. Each layer
+of TIBET is designed to excel and to work seamlessly with the other components
+in the TIBET client stack as well as all of TIBET's tools:
 
-| TIBET component/layer     | a la carte
+| TIBET component(s) | ...or glue together
 |:--------------------------|-----------:
 | <a href="The-TIBET-Tag-System">Custom Tags</a> | angular.js
 | <a href="TIBET-Templating">Templating</a>, <a href="TIBET-Data-Binding">Data Binding</a> | angular.js
