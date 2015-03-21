@@ -75,7 +75,7 @@ workflow.
 - <a href="TIBET-Quickstart-Guide"
 target="_blank">Quickstart Guide</a> - Get your first application running in
 minutes.
-- <a href="/TIBET-Essentials"
+- <a href="TIBET-Essentials"
 target="_blank">TIBET Essentials</a> - An in-depth walkthrough of TIBET
 authoring.
 - <a href="TIBET-TodoMVC"

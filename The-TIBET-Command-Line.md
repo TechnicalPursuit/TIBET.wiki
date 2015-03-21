@@ -447,3 +447,52 @@ module.exports = targets;
 ### Application Deployment
 
 
+### Integrating Grunt
+
+```
+/**
+ * Sample Gruntfile.js
+ *
+ * TIBET's cli will fall back to Grunt if you add 'grunt-cli' and the grunt task
+ * modules appropriate to your tasks to package.json and npm install them.
+ */
+
+module.exports = function(grunt) {
+    grunt.initConfig({
+        pkg: grunt.file.readJSON('package.json')
+    });
+
+    grunt.registerTask('grunt', 'TIBET fallback task test.', function() {
+        console.log('TIBET grunt fallback active.');
+    });
+
+    grunt.registerTask('default', ['grunt']);
+};
+```
+
+### Integrating Gulp
+
+
+
+```
+/**
+ * Sample gulpfile.js
+ *
+ * TIBET's cli will fall back to Gulp if you add 'gulp' and the gulp task
+ * modules appropriate to your tasks to package.json and npm install them.
+ */
+
+var gulp = require('gulp');
+
+// Canonical default task.
+gulp.task('default', function() {
+  console.log('TIBET gulp fallback active.');
+});
+
+// 'tibet gulp' runs this :)
+gulp.task('gulp', ['default']);
+```
+
+
+
+
