@@ -17,7 +17,7 @@
 
 We like to say TIBET is The Sum Of The Parts, Not Some Of The Parts&#8482;;
 a succinct way of saying TIBET provides an integrated front-end solution that
-replaces the need for dozens of separate a la carte components.
+replaces the need for assembling dozens of separate a la carte components.
 
 The table below summarizes TIBET's core framework. For each core layer we've
 also listed the typical module used in a la carte projects. The a la carte
@@ -45,9 +45,9 @@ framework.
 
 But wait...there's more :)
 
-TIBET also supports JSON Schema, XML Schema, advanced form validation and
-navigation, keyboard mapping and shortcuts, XSLT, XMPP, and more. Documentation
-for these and other features is forthcoming.
+TIBET fully supports JSON Schema, XML Schema, advanced data validation,
+custom keyboard mapping and shortcuts, XSLT, XMPP, and much more.
+Documentation for these and other features is forthcoming.
 
 #### The TIBET Toolchain
 
