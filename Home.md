@@ -25,6 +25,7 @@ modules listed are not used in TIBET, they simply provide context for
 comparison. TIBET's layers are seamlessly integrated to function as a coherent
 framework.
 
+<a name="stack" href="#"></a>
 | TIBET component(s) | a la carte option
 |:--------------------------|-----------:
 | <a href="TIBET-Configuration">Configuration</a> | ?
@@ -45,9 +46,9 @@ framework.
 
 But wait...there's more :)
 
-TIBET fully supports JSON Schema, XML Schema, advanced data validation,
-custom keyboard mapping and shortcuts, XSLT, XMPP, and much more.
-Documentation for these and other features is forthcoming.
+TIBET fully supports JSON Schema, XML Schema, schema-based data validation,
+advanced form navigation, custom keyboard mapping, keyboard shortcuts, and much
+more. Documentation for these and other features is forthcoming.
 
 #### The TIBET Toolchain
 
@@ -56,6 +57,7 @@ to the Sherpa, TIBET's tools are also fully-integrated, leveraging TIBET's
 client-side logic, configuration, and runtime metadata to optimize your
 workflow.
 
+<a name="tools" href="#"></a>
 | TIBET tools | a la carte option |
 |:--------------------------|-----------:
 | <a href="TIBET-Testing">TP.test.*</a> | jasmine + sinon + syn
@@ -77,6 +79,7 @@ two Cloud services planned, the TIBET Tag Store&#8482; and TIBET
 Summit&#8482;, a custom-tag sharing service and a hosted TIBET+CouchDB service
 respectively.
 
+<a name="services" href="#"></a>
 | TIBET Service | Available |
 |:--------------------------|-----------:
 | <a href="The-TIBET-Tag-Store">Tag Store&#8482;</a> | Q3 2015
