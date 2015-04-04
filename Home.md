@@ -26,6 +26,7 @@ comparison. TIBET's layers are seamlessly integrated to function as a coherent
 framework.
 
 <a name="stack" href="#"></a>
+
 | TIBET component(s) | a la carte option
 |:--------------------------|-----------:
 | <a href="TIBET-Configuration">Configuration</a> | ?
@@ -58,6 +59,7 @@ client-side logic, configuration, and runtime metadata to optimize your
 workflow.
 
 <a name="tools" href="#"></a>
+
 | TIBET tools | a la carte option |
 |:--------------------------|-----------:
 | <a href="TIBET-Testing">TP.test.*</a> | jasmine + sinon + syn
@@ -80,6 +82,7 @@ Summit&#8482;, a custom-tag sharing service and a hosted TIBET+CouchDB service
 respectively.
 
 <a name="services" href="#"></a>
+
 | TIBET Service | Available |
 |:--------------------------|-----------:
 | <a href="The-TIBET-Tag-Store">Tag Store&#8482;</a> | Q3 2015
