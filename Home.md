@@ -29,16 +29,16 @@ framework.
 
 | TIBET component(s) | a la carte option
 |:--------------------------|-----------:
-| <a href="TIBET-Configuration">Configuration</a> | ?
+| <a href="TIBET-Configuration">Configuration</a> |  |
 | <a href="The-TIBET-Loader">Loading</a> | require.js
 | <a href="TIBET-Logging">Logging</a> | log4javascript
 | <a href="TIBET-Primitives">Primitives</a> | has.js + underscore.js + jquery.js
 | <a href="TIBET-OO">OO & Traits</a> | class.js + traits.js
-| <a href="TIBET-URIs">URLs & URNs</a> | ?
+| <a href="TIBET-URIs">URLs & URNs</a> |  |
 | <a href="TIBET-Signaling">Signaling</a> | backbone.js
 | <a href="TIBET-Content">Content Objects</a> | jquery.js + backbone.js
-| <a href="TIBET-Paths">Content Paths</a> | xpath.js + ? (json path)
-| <a href="TIBET-Localization">Localization</a> | ?
+| <a href="TIBET-Paths">Content Paths</a> | xpath.js
+| <a href="TIBET-Localization">Localization</a> |  |
 | <a href="TIBET-State-Management">State Management</a> | javascript-state-machine
 | <a href="TIBET-Routing">Routing & History</a> | director + history.js
 | <a href="TIBET-Templating">Templating</a> | angular.js
@@ -65,9 +65,9 @@ workflow.
 | <a href="TIBET-Testing">TP.test.*</a> | jasmine + sinon + syn
 | <a href="The-TIBET-Command-Line">TIBET CLI</a> | grunt / gulp / shelljs
 | <a href="The-TIBET-Server">TIBET Server (TDS)</a> | pouchdb / livereload
-| <a href="The-TIBET-Shell">TIBET Shell (TSH)</a> | ?
-| <a href="The-TIBET-Console">TIBET Console (TDC)</a> | ?
-| <a href="The-TIBET-Sherpa">Sherpa&#8482;</a> | ?
+| <a href="The-TIBET-Shell">TIBET Shell (TSH)</a> |  |
+| <a href="The-TIBET-Console">TIBET Console (TDC)</a> |  |
+| <a href="The-TIBET-Sherpa">Sherpa&#8482;</a> |  |
 
 Other than the CLI and Server (TDS) all of TIBET's tools run entirely
 in the browser and are built with TIBET itself. The CLI and Server are built
