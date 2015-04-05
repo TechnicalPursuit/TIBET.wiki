@@ -17,13 +17,13 @@
 
 We like to say TIBET is The Sum Of The Parts, Not Some Of The Parts&#8482;;
 a succinct way of saying TIBET provides an integrated front-end solution that
-replaces the need for assembling dozens of separate a la carte components.
+replaces the need for assembling and integrating dozens of a la carte components
+yourself.
 
 The table below summarizes TIBET's core framework. For each core layer we've
-also listed the typical module used in a la carte projects. The a la carte
-modules listed are not used in TIBET, they simply provide context for
-comparison. TIBET's layers are seamlessly integrated to function as a coherent
-framework.
+linked to the TIBET documentation and listed the typical module used in a la
+carte projects. The a la carte modules listed are not used in TIBET, they simply
+provide context.
 
 <a name="stack" href="#"></a>
 
@@ -48,15 +48,15 @@ framework.
 But wait...there's more :)
 
 TIBET fully supports JSON Schema, XML Schema, schema-based data validation,
-advanced form navigation, custom keyboard mapping, keyboard shortcuts, and much
-more. Documentation for these and other features is forthcoming.
+advanced form navigation, localized keyboard mapping, keyboard shortcuts, and much
+more. Crypto; XSLT; XMPP; User roles, groups, and keychains. It's all in there.
 
 #### The TIBET Toolchain
 
 TIBET's integration focus doesn't stop with the client-side stack. From the CLI
 to the Sherpa, TIBET's tools are also fully-integrated, leveraging TIBET's
-client-side logic, configuration, and runtime metadata to optimize your
-workflow.
+client-side logic, shared configuration system, and runtime metadata to optimize
+your workflow.
 
 <a name="tools" href="#"></a>
 
@@ -72,14 +72,14 @@ workflow.
 Other than the CLI and Server (TDS) all of TIBET's tools run entirely
 in the browser and are built with TIBET itself. The CLI and Server are built
 using Node.js. NOTE that the TDS is optional. TIBET is server-agnostic and can
-run 100% offline.
+run 100% offline or with any HTTP server.
 
 #### TIBET Cloud Services
 
 To streamline development and deployment of TIBET applications we have
 two Cloud services planned, the TIBET Tag Store&#8482; and TIBET
-Summit&#8482;, a custom-tag sharing service and a hosted TIBET+CouchDB service
-respectively.
+Summit&#8482;, a tag-sharing service and a hosted TIBET+CouchDB service
+respectively. Look for these in late 2015.
 
 <a name="services" href="#"></a>
 
@@ -88,7 +88,6 @@ respectively.
 | <a href="The-TIBET-Tag-Store">Tag Store&#8482;</a> | Q3 2015
 | <a href="TIBET-Summit">TIBET Summit&#8482;</a> | Q4 2015
 
-Watch for future announcements regarding these services later this year.
 
 #### Additional Reading
 
@@ -107,10 +106,6 @@ development.
 - <a href="TIBET-Essentials"
   target="_blank">TIBET Essentials</a> - An in-depth walk through a new TIBET
 project.
-
-<a name="casestudies" href="#"></a>
-##### Case Studies
-
 - <a href="TIBET-TodoMVC"
   target="_blank">TodoMVC</a> - A focused tutorial for
 building <a href="http://todomvc.com/" target="_blank">TodoMVC</a> in TIBET.

@@ -3,19 +3,19 @@ release including API additions, changes, deprecations, and removals.
 
 ### 0.5.0
 
-This is the initial release of the TIBET 5.x codebase, a fully-modernized
-version of TIBET which takes full advantage of HTML5 and Node.js features.
+This is the initial release of the TIBET 5.x codebase, a fully-updated
+version of TIBET which takes advantage of HTML5 and Node.js features.
 
 TIBET's first release was in 2001 and a lot has changed in the web since then.
 Still, TIBET's tooling and APIs have stood the test of time. This 5.x
-release is a complete modernization of those tools and APIs to take
+release is a complete modernization of TIBET's tools and APIs to take
 advantage of modern browser features like XHTML5, Promises, Server-Sent Events,
 and more.
 
 We consider this release "infrastructure complete" in the sense that all core
-authoring and library functionality is in place and the APIs are stable. Our
-baseline client-side development tools are in place and are augmented with a
-full suite of command-line tools. We've also modernized our documentation.
+library functionality is in place and the APIs are stable. Our baseline
+development tools are also in place and are augmented with a full suite of
+Node.js-based command-line tools.
 
 ##### New Features
 
