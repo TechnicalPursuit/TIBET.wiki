@@ -237,6 +237,11 @@ Link TIBET into your server's directory tree using:
 npm link tibet
 ```
 
+
+<a name="customdna" href="#"></a>
+##### Custom DNA
+
+<a name="make" href="#"></a>
 ### `tibet make`
 
 ```js
@@ -443,6 +448,10 @@ module.exports = targets;
 ### Application Testing
 
 ### Application Packaging
+
+<a name="rollup" href="#"></a>
+### `tibet rollup`
+
 
 ### Application Deployment
 
