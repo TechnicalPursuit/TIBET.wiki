@@ -15,41 +15,39 @@
 
 #### The TIBET Framework
 
-We like to say TIBET is The Sum Of The Parts, Not Some Of The Parts&#8482;;
+We like to say TIBET is *The Sum Of The Parts, Not Some Of The Parts&#8482;*;
 a succinct way of saying TIBET provides an integrated front-end solution that
-replaces the need for assembling and integrating dozens of a la carte components
-yourself.
+replaces the need for assembling, integrating, and managing dozens of a la carte
+components yourself.
 
-The table below summarizes TIBET's core framework. For each core layer we've
-linked to the TIBET documentation and listed the typical module used in a la
-carte projects. The a la carte modules listed are not used in TIBET, they simply
-provide context.
+The table below summarizes TIBET's client stack with documentation and a video:
 
 <a name="stack" href="#"></a>
 
-| TIBET component(s) | a la carte option
-|:--------------------------|-----------:
-| <a href="TIBET-Configuration">Configuration</a> |  |
-| <a href="The-TIBET-Loader">Loading</a> | require.js
-| <a href="TIBET-Logging">Logging</a> | log4javascript
-| <a href="TIBET-Primitives">Primitives</a> | has.js + underscore.js + jquery.js
-| <a href="TIBET-OO">OO & Traits</a> | class.js + traits.js
-| <a href="TIBET-URIs">URLs & URNs</a> |  |
-| <a href="TIBET-Signaling">Signaling</a> | backbone.js
-| <a href="TIBET-Content">Content Objects</a> | jquery.js + backbone.js
-| <a href="TIBET-Paths">Content Paths</a> | xpath.js
-| <a href="TIBET-Localization">Localization</a> |  |
-| <a href="TIBET-State-Management">State Management</a> | javascript-state-machine
-| <a href="TIBET-Routing">Routing & History</a> | director + history.js
-| <a href="TIBET-Templating">Templating</a> | angular.js
-| <a href="TIBET-Data-Binding">Data Binding</a> | angular.js
-| <a href="The-TIBET-Tag-System">Custom Tags</a> | angular.js
+| TIBET layer | Video | a la carte
+|:------------|-------|-------------------:
+| <a href="TIBET-Configuration">Configuration</a> |  |  |
+| <a href="The-TIBET-Loader">Loading</a> |  | require.js
+| <a href="TIBET-Logging">Logging</a> |  | log4javascript
+| <a href="TIBET-Primitives">Primitives</a> |  | has.js + underscore.js
+| <a href="TIBET-OO">OO & Traits</a> |  | class.js + traits.js
+| <a href="TIBET-URIs">URLs & URNs</a> |  |  |
+| <a href="TIBET-Signaling">Signaling</a> |  | backbone.js
+| <a href="TIBET-Content">JSON/XML Models</a> |  | jquery.js + backbone.js
+| <a href="TIBET-Paths">Query Paths</a> |  | jsonpath + xpath.js
+| <a href="TIBET-Localization">Localization</a> |  |  |
+| <a href="TIBET-State-Management">State Management</a> |  | javascript-state-machine
+| <a href="TIBET-Routing">Routing & History</a> |  | director + history.js
+| <a href="TIBET-User-Roles">Roles & Permissions</a> |  |  |
+| <a href="TIBET-Templating">Templating</a> |  | angular.js
+| <a href="TIBET-Data-Binding">Data Binding</a> |  | angular.js
+| <a href="The-TIBET-Tag-System">Custom Tags</a> |  | angular.js
 
 But wait...there's more :)
 
-TIBET fully supports JSON Schema, XML Schema, schema-based data validation,
-advanced form navigation, localized keyboard mapping, keyboard shortcuts, and much
-more. Crypto; XSLT; XMPP; User roles, groups, and keychains. It's all in there.
+TIBET supports JSON Schema, XML Schema, XML Events, XSLT, XMPP, advanced form navigation, localized keyboard mapping, keyboard shortcuts, and much much more.
+
+Documentation for these and other features will be added in the coming months.
 
 #### The TIBET Toolchain
 
@@ -60,33 +58,34 @@ your workflow.
 
 <a name="tools" href="#"></a>
 
-| TIBET tools | a la carte option |
-|:--------------------------|-----------:
-| <a href="TIBET-Testing">TP.test.*</a> | jasmine + sinon + syn
-| <a href="The-TIBET-Command-Line">TIBET CLI</a> | grunt / gulp / shelljs
-| <a href="The-TIBET-Server">TIBET Server (TDS)</a> | pouchdb / livereload
-| <a href="The-TIBET-Shell">TIBET Shell (TSH)</a> |  |
-| <a href="The-TIBET-Console">TIBET Console (TDC)</a> |  |
-| <a href="The-TIBET-Sherpa">Sherpa&#8482;</a> |  |
+| TIBET tool | Video | a la carte |
+|:-----------|-------|------------:
+| <a href="TIBET-Testing">TP.test.*</a> |  | jasmine + sinon + syn
+| <a href="The-TIBET-Command-Line">TIBET CLI</a> |  | grunt / gulp / shelljs
+| <a href="The-TIBET-Server">TIBET Server (TDS)</a> |  | pouchdb / livereload
+| <a href="The-TIBET-Shell">TIBET Shell (TSH)</a> |  |  |
+| <a href="The-TIBET-Console">TIBET Console (TDC)</a> |  |  |
+| <a href="The-TIBET-Sherpa">Sherpa&#8482;</a> |  |  |
 
 Other than the CLI and Server (TDS) all of TIBET's tools run entirely
 in the browser and are built with TIBET itself. The CLI and Server are built
-using Node.js. NOTE that the TDS is optional. TIBET is server-agnostic and can
-run 100% offline or with any HTTP server.
+using Node.js.
+
+TIBET is server-agnostic and can run 100% offline or with any HTTP server.
 
 #### TIBET Cloud Services
 
 To streamline development and deployment of TIBET applications we have
 two Cloud services planned, the TIBET Tag Store&#8482; and TIBET
-Summit&#8482;, a tag-sharing service and a hosted TIBET+CouchDB service
-respectively. Look for these in late 2015.
+Summit&#8482;, a tag-sharing service and hosted TIBET+CouchDB service
+respectively. Look for these in late 2015/early 2016.
 
 <a name="services" href="#"></a>
 
 | TIBET Service | Available |
 |:--------------------------|-----------:
-| <a href="The-TIBET-Tag-Store">Tag Store&#8482;</a> | Q3 2015
-| <a href="TIBET-Summit">TIBET Summit&#8482;</a> | Q4 2015
+| <a href="The-TIBET-Tag-Store">Tag Store&#8482;</a> | Q3-Q4 2015
+| <a href="TIBET-Summit">TIBET Summit&#8482;</a> | Q1-Q2 2016
 
 
 #### Additional Reading
