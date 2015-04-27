@@ -16,11 +16,11 @@
 #### The TIBET Framework
 
 We like to say TIBET is *The Sum Of The Parts, Not Some Of The Parts&#8482;*;
-a succinct way of saying TIBET provides an integrated front-end solution that
+our way of saying TIBET provides an integrated front-end solution that
 replaces the need for assembling, integrating, and managing dozens of a la carte
 components yourself.
 
-The table below summarizes TIBET's client stack with documentation and a video:
+The table below summarizes TIBET's core client-side stack:
 
 <a name="stack" href="#"></a>
 
@@ -45,9 +45,6 @@ The table below summarizes TIBET's client stack with documentation and a video:
 
 But wait...there's more :)
 
-TIBET supports JSON Schema, XML Schema, XML Events, XSLT, XMPP, advanced form navigation, localized keyboard mapping, keyboard shortcuts, and much much more.
-
-Documentation for these and other features will be added in the coming months.
 
 #### The TIBET Toolchain
 
@@ -71,7 +68,12 @@ Other than the CLI and Server (TDS) all of TIBET's tools run entirely
 in the browser and are built with TIBET itself. The CLI and Server are built
 using Node.js.
 
-TIBET is server-agnostic and can run 100% offline or with any HTTP server.
+The
+TDS is provided as a convenience, not a requirement. With the TDS you get
+built-in live sourcing of file changes and other development support features
+but keep in mind TIBET is server-agnostic and can run 100% offline or with any
+HTTP server.
+
 
 #### TIBET Cloud Services
 
