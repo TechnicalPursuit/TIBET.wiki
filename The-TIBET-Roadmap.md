@@ -2,20 +2,18 @@ We're constantly extending, refining, and tuning TIBET to make sure it offers
 the best features across a broad functional spectrum. For TIBET that means the
 CLI, the framework, the TIBET Development Server, and our client-side tools.
 
-We've also got a few Cloud services planned for 2015: the TIBET Tag
+We've also got a few Cloud services planned for 2015/2016: the TIBET Tag
 Store&#8482;, and TIBET Summit&#8482;, a hosted TIBET+CouchDB solution.
 
 ---
 
 ### Quarterly Focus
 
-Q1 is focused on the CLI and framework with some Sherpa foundation work.
+Q2 effort is focused on performance tuning and expanding the Sherpa's tools.
 
-Q2 efforts will focus heavily on the TIBET Development Server and Sherpa.
+Q3 will continue to focus primarily on performance tuning and Sherpa tooling.
 
-Q3 will focus on bringing the TIBET Tag Store and related tools to life.
-
-Q4 is currently targeted at getting a preview of TIBET Summit shipped.
+Q4 we hope to start bringing the TIBET Tag Store and related tools to life.
 
 ---
 
@@ -63,7 +61,7 @@ command will give us a controlled way to apply these change set files.
 ##### test
 
 - Save timing and result data from test runs to support testing dashboard.
-- Add support for running just the last failed tests. Useful during iteration.
+- Add support for running just the last failed tests for quicker iteration.
 
 ##### watch
 
@@ -75,10 +73,10 @@ command will give us a controlled way to apply these change set files.
 
 ### The Framework
 
-Our framework focus for Q1 and Q2 centers on workflow, stability, and
-performance refinements as we move from beta to final release status.
+Our framework focus for Q2 and Q3 centers on performance refinements,
+particularly in the tag processing and data binding areas.
 
-We're also refining our service interfaces and our support for TIBET
+We're also refining our service interfaces and support for TIBET
 running directly from CouchDB.
 
 ##### CouchDB
@@ -126,14 +124,9 @@ Administration
 
 - Expand on kernel and test harness instrumentation options for capturing
   additional timing data. You can't tune what you don't measure :).
-- Augment current signaling APIs with those defined in the wiki
-  at <a target="_blank" href="TIBET-Asynchronicity">TIBET Asynchronicity</a>
-  especially as they relate to workflow.
-- Complete the implementation of the new Event Tap, Event Hub, and Responder
-  Chain designs outlined in the Grid and Signaling wiki docs.
-- Complete factoring the kernel as defined in <a target="_blank"
-  href="The-TIBET-Kernel">The TIBET Kernel</a>. This will shrink the
-  "base" kernel for faster boot times and broader device support.
+- Improve binds, particularly around repeat structures. We have a new "v2"
+  design for binding which eliminates observe/ignore overhead completely which
+  we believe should improve performance dramatically for repeats.
 
 ##### Services
 
