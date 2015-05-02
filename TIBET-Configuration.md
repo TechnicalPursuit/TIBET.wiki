@@ -1,7 +1,7 @@
 ## Introduction
 
 Large applications benefit from configurability. From adjusting logging levels
-to enabling or disabling features and modules, being able to control your
+to enabling or disabling features and modules, being able to configure your
 application is a fundamental requirement for managing large-scale development
 and deployment.
 
@@ -68,7 +68,7 @@ $ tibet config demo=true
 true
 ```
 
-To set a value that's nested just use a dot-separated path:
+To set a value that's nested use a dot-separated path:
 
 ```
 $ tibet config test.setting=fluffy
@@ -81,12 +81,12 @@ $ tibet config test.setting="fluffy stuff"
 fluffy stuff
 ```
 
-Boolean and numeric values are automatically converted to their proper values so
-they work correctly. Numeric conversions all use a radix of base 10.
+Boolean and numeric values are automatically converted to their proper form so
+they work correctly. All numeric conversions use a radix of base 10.
 
 #### Reading A Value
 
-Reading values is simple. Just name the value on the command line:
+Reading values is simple, just name the value on the command line:
 
 ```
 $ tibet config test.setting
@@ -96,7 +96,7 @@ fluffy stuff
 #### Reading Multiple Values
 
 You can see all the settings for a particular configuration prefix by using
-the prefix.
+the prefix alone.
 
 For example, you can list all the `tibet`-prefixed values as follows. Note that
 the output in these cases is JSON:
@@ -126,16 +126,15 @@ $ tibet config
 ### Integration
 
 All of TIBET's command line tools use the configuration data managed by the
-`tibet config` command. But TIBET's configuration subsytem doesn't stop there.
-The same configuration data is used by the client-side stack and can be managed
-at both startup and during application execution.
+`tibet config` command. TIBET's configuration subsytem doesn't stop there
+however. The same configuration data is used by the client-side stack and can be
+managed at both startup and during application execution.
 
 
 ### URL Parameters
 
 One of the key features of the TIBET configuration subsystem is the ability to
-alter any parameter via the browser URL on startup. In fact, TIBET will let you
-set any value, there's no "registration" needed to set a property at the URL.
+alter any parameter via the browser URL on startup.
 
 When you launch a TIBET application by default your URL will normally look like:
 
@@ -144,7 +143,8 @@ http://127.0.0.1:1407
 ```
 
 When you use a URL of this form your application will run with whatever settings
-are the defaults based on your [tibet.json](#tibet.json) file or launch call.
+are the defaults based on your [tibet.json](#tibet.json) file or `TP.sys.launch`
+call.
 
 
 #### Setting A Single URL Parameter
@@ -156,43 +156,48 @@ specifier and parameter section to that fragment:
 http://127.0.0.1:1407#?boot.showlog=true
 ```
 
-NOTE the # symbol on that URL above.
+NOTE the `#` symbol on that URL above.
 
 TIBET only uses the "client-specific" portion of the URL, aka the URI fragment,
 processing that as a combination of path and parameter data.
 
 In the example above there is no path data (that's used for routing in the
-client) but there is a parameter section as signified by the ?. TIBET takes that
-segment and processes it just like a server might process normal parameters.
+client) but there is a parameter section as signified by the `?`. TIBET takes
+that segment and processes it just like a server might process normal
+parameters.
 
-Note that you don't need to specify '=true' for flags that are boolean.
+Note that you don't need to specify `=true` to set boolean flags to true, you
+can just mention the flag directly:
+
+```
+http://127.0.0.1:1407#?boot.showlog
+```
 
 #### Setting Multiple URL Parameters
 
-As you might imagine, you use & to add additional parameters to the URL:
+As you might imagine, you use `&` to add additional parameters to the URL:
 
 ```
 http://127.0.0.1:1407#?boot.showlog=true&boot.level=trace
 ```
 
-You can connect as many parameters as the browser will allow, usually at least
-2048 characters.
+The only limit is the size of URL allowed by the user's browser.
 
 
 #### Disabling URL Parsing
 
 For production deployment and other circumstances you may not want TIBET to
 parse the URL for parameters. You can make that a reality by setting
-`boot.nourlargs` to true in your launch parameters as described in the
-discussion below.
+`boot.nourlargs` to true in `tibet.json` file or your launch parameters as
+described in the discussion below.
 
 ### Launch Parameters
 
 Launch parameters are values you set directly in the `TP.boot.launch` command
-which triggers the TIBET Loader to start running.
+which triggers the [TIBET Loader](The-TIBET-Loader) to start running.
 
-By default your project's index.html file will invoke `TP.boot.launch` without
-any options:
+By default your project's `index.html` file will invoke `TP.boot.launch` without
+any options passed as a parameter:
 
 ```
 TP.boot.launch();
@@ -208,7 +213,8 @@ TP.boot.launch({
 ```
 
 As with the rest of TIBET's configuration system there are no restrictions on
-what values you provide as configuration properties.
+what values you provide as configuration properties. TIBET's configuration
+system will happily let you set any value without complaint.
 
 ### Client-Side Configuration
 
@@ -249,7 +255,7 @@ The `TP.sys.setcfg` method lets you set a configuration value at runtime. Values
 set in this fashion are transient, they don't persist in your project's
 `tibet.json` file, but they affect your application during runtime.
 
-For example, you might enable code for an experimental feature with:
+For example, you might temporarily enable code for an experimental feature with:
 ```
 TP.sys.setcfg('featureX', true);
 ```
@@ -265,10 +271,10 @@ you now have a "feature flipper" for that code.
 
 Every TIBET project contains a configuration file, `tibet.json`, which is a JSON
 file containing project-specific configuration data. This file is the target for
-any `tibet config` operations which set new persistent configuration values.
+any `tibet config` operations which set persistent configuration values.
 
 Here's a simple example `tibet.json` file set up to boot the project with a full
-development profile that includes unminified code and live (single-file)
+development profile that includes unminified code and unpackaged (single-file)
 loading.
 
 ```
@@ -280,7 +286,7 @@ loading.
     "boot": {
         "profile": "development#developer",
         "unminified": true,
-        "live": true
+        "unpackaged": true
     }
 }
 ```
@@ -293,21 +299,18 @@ You normally don't need to edit the `tibet.json` file yourself, that's what
 If the `tibet.json` file is so sparsely populated where do the rest of the
 configuration values come from?
 
-The answer is the `tibet_cfg.js` file found in your version of TIBET.
-
-When you launch TIBET a pair of functions is installed which manage
-configuration data for the TIBET runtime, `TP.sys.cfg` and `TP.sys.setcfg`.
-As mentioned earlier, these functions provide the runtime system with access to
-all of TIBET's configuration data.
+The answer is the `tibet_cfg.js` file found in your version of TIBET. This file
+is typically found in the `src/tibet/boot` directory of your TIBET installation.
 
 The `tibet_cfg.js` file is a series of calls to `TP.sys.setcfg` which define all
 the default configuration values for TIBET.
 
 When you run the CLI a `TP.sys.setcfg` method is built so calls in
 `tibet_cfg.js` run properly. This allows both the CLI and client-side
-runtime to share configuration data.
+runtime to share baseline configuration data. Both environments also load your
+`tibet.json` file.
 
-##### NOTE: You should not edit tibet_cfg.js. Edit your project's tibet.json file instead.
+##### NOTE: You should not edit tibet_cfg.js. Edit your tibet.json file instead.
 
 #### Boot Profiles
 
@@ -316,10 +319,11 @@ configuration values to determine which application package to load. These
 values ultimately point to a TIBET package and a specific config within that
 file to load.
 
-One aspect of a package config is that it can contain property tags, tags which
-define key/value pairs used as part of the TIBET configuration for that package.
+One aspect of a package config is that it can contain `<property/>` tags, tags
+which define key/value pairs used as part of the TIBET configuration for that
+package.
 
-For example, here's a segment of the default development.xml file which
+For example, here's a segment of the default `development.xml` file which
 describes the configurations and properties for the development profile.
 
 ``` xml
@@ -344,10 +348,10 @@ describes the configurations and properties for the development profile.
 </package>
 ```
 
-Note the property tags above which turn on the Sherpa, allow the debugger
+Note the `<property/>` tags above which turn on the Sherpa, allow the debugger
 keyword to trigger the debugger, and set logging to the DEBUG level.
 
-Package properties will be used in addition to any in your `tibet.json` file
+Package properties are used in addition to settings in your `tibet.json` file
 whenever you launch that package/config.
 
 
@@ -367,7 +371,7 @@ Here's the processing order. Note that last one to set a particular value wins:
 - `tibet config` (aka the tibet.json file).
 - <property> tags in the application profile.
 - Any TP.boot.launch() method options.
-- Your application's startup URL parameters.
+- Your application's startup URL parameters (if boot.nourlargs !== true)
 
 NOTE that the application's URL parameters are read only after launch()
 parameters and other values so `boot.nourlargs` will turn them off.
@@ -377,7 +381,7 @@ parameters and other values so `boot.nourlargs` will turn them off.
 
 Below is a list of default configuration values at the time of this writing:
 
-```
+``` json
 {
     "~": "/Users/ss/tmp/fluffy",
     "~app": "/Users/ss/tmp/fluffy",
@@ -434,7 +438,8 @@ Below is a list of default configuration values at the time of this writing:
     "boot.uisection": "================================================================================",
     "boot.uisubhead": "BOOT-SUBHEAD",
     "boot.uisubsection": "--------------------------------------------------------------------------------",
-    "boot.unminified": true,
+    "boot.unminified": false,
+    "boot.unpackaged": false,
     "boot.uselogin": false,
     "break.awaken.binds": false,
     "break.awaken.content": false,
@@ -888,3 +893,5 @@ Below is a list of default configuration values at the time of this writing:
 }
 ```
 
+Descriptions for the majority of these are sparse, but usually sufficient. See
+the `tibet_cfg.js` file for more information.

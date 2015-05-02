@@ -14,9 +14,9 @@ environmentally "localized" resources.
 
 As part of the TIBET ecosystem, the Loader's package and configuration files not
 only drive application loading but are also leveraged by the [TIBET
-CLI](The-TIBET-Command-Line) tools including TIBET's `lint`, `package`,
-`rollup`, and `test` commands to determine which resources to process based on
-target profiles from development to test to production.
+CLI](The-TIBET-Command-Line) and TIBET's IDE, the [TIBET
+Sherpa](The-TIBET-Sherpa). All of TIBET's tools can make use of the Loader's
+package metadata.
 
 
 ## Loader Activation
@@ -26,7 +26,7 @@ provided by the `tibet_loader.js` boot script (often in minified form).
 
 For example, here's the relevant portion of the default `index.html` file:
 
-```
+``` xml
 ...
 <body onload="init()">
 ...
@@ -64,7 +64,7 @@ overhead.
 
 Here's the relevant UI framing from the default `index.html` file:
 
-```
+``` xml
 ...
 <body onload="init()">
 ...
@@ -108,18 +108,20 @@ stage where your application class has been triggered and is now running.
 
 Here's the complete list of stages, in order, along with their general role:
 
-```
-prelaunch: 'Verifying environment...'
-configuring: 'Reading configuration...'
-expanding: 'Processing boot manifest...'
-import_phase_one: 'Importing phase-one (static/library) components...'
-import_paused: 'Waiting to start phase-two import...'
-import_phase_two: 'Importing phase-two (dynamic/application) components...'
-paused: 'Proceed when ready.'
-activating: 'Activating application...'
-initializing: 'Initializing loaded components...'
-rendering: 'Rendering application UI...'
-liftoff: 'Application running.'
+``` js
+{
+    prelaunch: 'Verifying environment...',
+    configuring: 'Reading configuration...',
+    expanding: 'Processing boot manifest...',
+    import_phase_one: 'Importing phase-one (static/library) components...',
+    import_paused: 'Waiting to start phase-two import...',
+    import_phase_two: 'Importing phase-two (dynamic/application) components...',
+    paused: 'Proceed when ready.',
+    activating: 'Activating application...',
+    initializing: 'Initializing loaded components...',
+    rendering: 'Rendering application UI...',
+    liftoff: 'Application running.'
+}
 ```
 
 ##### Prelaunch
@@ -159,6 +161,8 @@ TIBET recognizes the value of separating relatively static and potentially large
 framework code from more dynamic and potentially smaller application-specific
 packages and uses `import_phase_one` to load static/shared library code.
 
+While in this phase the configuration parameter `boot.phaseone` is true.
+
 ##### Import (Paused)
 
 Perception is 9/10ths of reality and perceived performance is a key perception
@@ -182,6 +186,8 @@ on.
 For example, as a TIBET customer your application code will be changing daily as
 you develop, but you may only update your TIBET framework weekly, or monthly, to
 get the latest stable release of library code.
+
+While in this phase the configuration parameter `boot.phasetwo` is true.
 
 ##### Paused
 
@@ -223,7 +229,7 @@ into `UIROOT` once all code has loaded. This value defaults to `UIROOT.xhtml`, a
 file whose content is simple, but indicative of perhaps TIBET's most striking
 difference from most libraries:
 
-```
+``` xml
 ...
 <body>
     <tibet:root/>
@@ -232,8 +238,8 @@ difference from most libraries:
 ```
 <div width="100%" align="center">UIROOT.xhtml</div><br/>
 
-Just a single custom tag: `<tibet:root/>`; what we call the "root tag". As we'll
-see there's a lot of power in that tag and in the [TIBET Tag
+Not much there, just a single custom tag: `<tibet:root/>`; what we call the "root tag". As we'll
+see there's a lot of power in that tag and the [TIBET Tag
 System](The-TIBET-Tag-System) that supports it.
 
 ###### The Home Page
@@ -242,17 +248,20 @@ We mentioned there were two configuration variables driving your UI on startup.
 The second of those values, `project.homepage`, is used by `<tibet:root/>`.
 
 The `<tibet:root/>` tag's role is to decide which home page to load and
-whether to load it with or without TIBET's browser-based IDE, [the Sherpa&#8482;](TIBET-Sherpa).
+whether to load it with or without TIBET's browser-based IDE, [the
+Sherpa&#8482;](TIBET-Sherpa).
 
-By default `project.homepage` resolves to `home.xhtml`, a file you can best
-think of as your application's home page. When TIBET processes `<tibet:root/>`
-the typical result is loading the content of `home.xhtml` into `UIROOT`.
+If `tibet.sherpa` is true the Sherpa will load and your home page will be
+rendered by the Sherpa, otherwise your home page loads directly into `UIROOT`.
+
+By default `project.homepage` resolves to a standard file, `home.xhtml`, in your
+application's `TIBET-INF/boot/xhtml` directory.
 
 If you're starting to suspect `home.xhtml` contains more custom tags you're
 right. The default version contains what we call the "app tag", a custom tag
 which represents your application in reusable, easy-to-reference markup.
 
-```
+``` xml
 ...
 <body>
     <demo:app/>
@@ -261,29 +270,40 @@ which represents your application in reusable, easy-to-reference markup.
 ```
 <div width="100%" align="center">home.xhtml</div><br/>
 
-The implication of how TIBET organizes your application into a single "app tag"
+The implication of organizing your application around an "app tag"
 is that all TIBET applications are inherently reusable and composable.
 
 We can take our `<demo:app/>` tag and use it anywhere, not just as a standalone
 application but as a component in a larger-scale application.
+
+Further, having an application tag implies that there's little reason to alter
+`home.xhtml`. That file isn't responsible for your application UI, your
+application tag is.
+
 
 ##### Liftoff
 
 This is the final stage, which performs no processing but is simply a way of
 signifying to other system components that the application has started.
 
+This phase is set by the TIBET framework once the UI has fully loaded and the
+application has finished running its `start()` method. For more on the framework
+startup sequence see the documentation for the `TP.core.Application` type.
+
 ##### Stopped
 
 There's one other stage the loader can find itself in...which hopefully you'll
-skip :)
+avoid :)
 
 ```
 stopped: 'Boot halted.'
 ```
 
-The `stopped` stage is set when a fatal error occurs during booting, such as
-failure to find a key resource or the triggering of an error during
-loading/parsing a script file.
+The `stopped` stage is set when a fatal error occurs during booting.
+
+There are two common ways a fatal error can occur. One is that the error is
+logged at the `FATAL` level, and the other is that `boot.fatalistic` is true and
+an error in a framework phase (activating, initializing, rendering) is logged.
 
 
 ## Loader Profiles
@@ -384,7 +404,9 @@ Here's the default package used by most TIBET applications:
 ```
 <div width="100%" align="center">~app\_cfg/standard.xml</div><br/>
 
-As you can see from this package file the lib vs. app pattern is very clear.
+As you can see from this package file the lib vs. app pattern is very clear. The
+`tibet.xml` packages provide configurations of library code while the `app.xml`
+packages provide configurations of your application code.
 
 #### `<package/>` Tags
 
@@ -401,7 +423,7 @@ Looking back at the `standard.xml` package we just listed the package name is
 `demo` and the default config ID is `base`. The basedir for path
 computation is `~app_cfg`.
 
-As shown in the previous package, `<package/>` tags can also be used within a
+As shown in the `standard` package, `<package/>` tags can also be used within a
 `<config/>` tag to point to an external package. This allows you to create
 nested packages and easily reference external component configurations.
 
@@ -417,14 +439,14 @@ A TIBET `<config/>` tag defines a specific set of resources to load and any
 properties which should be defined during the `configuring` stage of the load
 process.
 
-The Loader always works from the `boot.config` referenced `<config/>` tag,
+The Loader always works from the `boot.config` referenced `<config/>` tag down,
 recursively `expanding` all its contained `<config/>` and `<package/>`
 components until it has a flattened list of load resources, properties, and
 instructions.
 
 Let's look at a few examples pulled from the default `app.xml` package:
 
-```
+``` xml
 ...
 <config id="base" if="boot.phasetwo">
     <config ref="app_img"/>
@@ -453,7 +475,7 @@ it makes it easy to compose large configurations from smaller modules.
 
 The third `<config/>` is identified as `app_img` and contains three `<script/>`
 elements which reference source code residing in the application's source
-directory (referenced here as `~app_src`).
+directory (referenced here as `~app_src`, another path configuration value).
 
 #### `<script/>` Tags
 
@@ -467,7 +489,8 @@ instructions for the Loader with respect to the resource to load.
 
 Most script tag entries point directly to a source file via their `src`
 attribute, but the Loader also supports inline source in a script tag. Note the
-use of a CDATA block here; these are XML files, not HTML files:
+use of a CDATA block here; these are XML files, not HTML files, so CDATA blocks
+avoid problems with embedded entities:
 
 ``` xml
 <script>
@@ -479,10 +502,10 @@ use of a CDATA block here; these are XML files, not HTML files:
 
 You can leverage inline script to handle potentially complex loading scenarios.
 In the following example we put a CommonJS module wrapper around an external
-module used by the TIBET test harness:
+module used by the TIBET test harness to load it properly:
 
 ``` xml
-<config id="gui" depends="">
+<config id="gui">
     <script>
     <![CDATA[
         if (TP.sys.cfg('boot.context') !== 'phantomjs') {
@@ -521,6 +544,16 @@ and which alters several flags useful for development:
 </config>
 ```
 
+The Loader processes property tags as part of the loading process so its best to
+configure them to be run in phase one and as the first part of a larger config:
+
+``` xml
+<config id="base">
+    <config ref="properties"/>
+    <package src="standard.xml" config="base"/>
+</config>
+```
+
 #### `<echo/>` Tags
 
 An `<echo/>` tag gives you a simple way to inject your own messages into the
@@ -532,33 +565,80 @@ log:
 
 You can use the `level` attribute to set a TIBET log level for the message.
 
-#### `<img/>` Tags (Not Yet Implemented)
-
-If your application wants to preload images you can use an `<img/>` tag. Like a
-standard HTML img tag you use the `src` attribute to reference the image file.
-
-#### `<style/>` Tags (Not Yet Implemented)
-
-Stylesheets can be referenced using a `<style/>` tag and either a `src` or
-`href` attribute.
-
-#### `<template/>` Tags (Not Yet Implemented)
-
-Tag-related template files can be referenced using the `<template/>` tag.
-
 #### Package Examples
 
 For more examples of usage see the package files in an application's
 TIBET-INF/cfg directory or in the TIBET library's lib/cfg directory.
 
 
-## Loader Configuration
+## Virtual Paths
 
-As mentioned earlier the Loader installs and leverages the [TIBET
-Configuration](TIBET-Configuration) subsystem. During startup the Loader relies
-heavily on configuration values with a `boot` prefix to control how it operates.
+We've seen/used configuration values beginning with a `~` (tilde) in a few
+places. These references are what TIBET calls "virtual URIs", paths whose
+concrete value is resolved at runtime by looking at the launch root and other
+startup data.
+
+A virtual path of `~app_src` may resolve to `file:/c://some_source_directory` on
+Windows, to `file:///some_src_dir` on Unix, and `https://myhost.com/src` when
+the application launches via https. That's the value of a virtual URI, it gives
+you a way to point to a file without a hard-coded path you may have to update
+later.
+
+To see the actual location referenced by a virtual path replace the `~` with
+`path.` on the `tibet config` command line or in the `TP.sys.cfg()` call. It may
+be necessary to recursively perform this operation to get full resolution:
 
 ```
+$ tibet config path.lib_boot
+{app_directory}/node_modules/tibet/TIBET-INF/boot
+```
+
+## Conditional Loading
+
+For every tag it comes across the Loader checks for `if` and `unless`
+attributes. If the tag has either one, or both, the Loader will check the
+configuration value referenced to determine whether the tag is relevant.
+
+For `if` tags the value must resolve to true for the tag to be used.
+
+For `unless` tags the value must resolve to false for the tag to be used.
+
+Tags containing both conditions must obviously pass both tests.
+
+Value checking for `if` and `unless` considers the results of the `TP.sys.isUA`
+call (for browser checks), the `TP.sys.env` call (for "environment" settings),
+and the `TP.sys.cfg` call (for configuration settings).
+
+A common test is a phase check to ensure a certain config or script is only
+loaded during a particular phase:
+
+``` xml
+<config id="base" if="boot.phasetwo">
+    <config ref="app_img"/>
+</config>
+```
+
+Another common case is checking for boot.unminified to constrain loading:
+
+``` xml
+<script src="~lib_deps/bluebird-tpi.min.js"
+    unless="boot.unminified" no-minify="true" no-lint="true"/>
+```
+
+Note the `no-minify` attribute used by `tibet rollup` and the `no-lint`
+attribute used by the `tibet lint` command here; both are good examples of
+leveraging the Loader's package descriptions for more than loading.
+
+
+## Loader Configuration
+
+The Loader both installs and leverages the [TIBET
+Configuration](TIBET-Configuration) subsystem. During startup the Loader relies
+heavily on configuration values with a `boot` prefix.
+
+Here's a current list of boot-prefixed configuration values:
+
+``` json
 {
     "boot.assets": null,
     "boot.config": null,
@@ -615,25 +695,11 @@ heavily on configuration values with a `boot` prefix to control how it operates.
 
 Documentation for the individual flags is currently sparse, but you can get a
 decent idea of how each flag is used by looking at the content of
-`~lib_cfg/tibet_cfg.js`.
+`~lib_boot/tibet_cfg.js`.
+
+## Loader Coookbook
 
 Below are a few common things you may want to try out:
-
-#### Load Unminified Code
-
-Set `boot.unminified` to true:
-
-```
-http://127.0.0.1:1407#?boot.unminified
-```
-
-#### Load Unpackaged ("live") Code
-
-Set `boot.unpackaged` to true:
-
-```
-http://127.0.0.1:1407#?boot.unpackaged
-```
 
 #### Show The Log View On Launch
 
@@ -732,6 +798,22 @@ function init() {
 ...
 ```
 
+#### Load Unminified Code
+
+Set `boot.unminified` to true:
+
+```
+http://127.0.0.1:1407#?boot.unminified
+```
+
+#### Load Unpackaged ("live") Code
+
+Set `boot.unpackaged` to true:
+
+```
+http://127.0.0.1:1407#?boot.unpackaged
+```
+
 ## Loader Screens
 
 The TIBET Loader doesn't just load code, it also provides a variety of ways to
@@ -804,8 +886,11 @@ is you have complete control over the boot UI.
 ## Loader Integration
 
 One final thing to be aware of is that the package files used by the Loader are
-also used by the [TIBET CLI](The-TIBET-Command-Line). In fact, there's a
-`<config/>` used to build the Loader itself:
+also used by the [TIBET CLI](The-TIBET-Command-Line) and the [TIBET
+Sherpa](The-TIBET-Sherpa).
+
+For example, there's a `<config/>` used to build the Loader itself which is used
+by the `tibet rollup` command we use within the library:
 
 ``` xml
 <config id="loader">
@@ -817,12 +902,26 @@ also used by the [TIBET CLI](The-TIBET-Command-Line). In fact, there's a
 </config>
 ```
 
-Commands which use package file information include `lint`, `doclint`,
-`test`, `package`, and `rollup`. Thanks to our external, manifest-style package
-and config model these commands are able to perform their actions based on a
-`profile#config` pair so they focus on the files specific to that pair.
+Examples of commands which use package file information include `lint`, `test`,
+`package`, and `rollup`. These commands are able to focus on the specific files
+your application uses rather than scanning or relying on ignore patterns.
 
+The `rollup` command makes use of the `no-minify` attribute on the
+`copyright.js` entry to ensure that the copyright comment isn't stripped out of
+the rolled up version(s) of the `tibet_loader.js` script.
 
+By leveraging an external manifest-style package and config format all of TIBET
+can share Loader metadata and augment it as needed.
 
+As another example, the `tibet cache` command uses Loader package data to
+cross-check your package content against your HTML5 application cache manifest.
+Using this data TIBET can tell you which files are missing, which are obsolete,
+and more.
 
+TIBET's runtime client framework can tell you which file loaded every single
+type, method, and attribute in the system thanks to Loader integration. Using
+this information the Sherpa can edit a method, template, or other component in
+context.
 
+These are just a few examples of the value of having consistent, easily managed
+descriptions of your application resources and configurations.
