@@ -11,9 +11,9 @@ Before digging in you should know that TIBET is a different kind of JavaScript
 framework. In fact, TIBET is a true framework in that TIBET code calls you, not
 the other way around as you may expect if you've used most JavaScript libraries.
 
-Designed specifically for large-scale Enterprise and Government-class web
-applications, TIBET is more like Smalltalk than Scheme, bringing tag-driven
-development, advanced OO, and immersive development tools to JavaScript.
+Designed for large-scale web applications, TIBET is more like Smalltalk than
+Scheme, bringing immersive, object-oriented, tag-centered development to
+JavaScript.
 
 Like Rails, TIBET offers a convention-over-configuration approach to building
 web front-ends and applications. These conventions help structure your work,
@@ -342,11 +342,11 @@ Here's the core of the default `index.html` file:
 <body onload="init()">
 
 <iframe id="UIROOT" frameborder="0"
-    src="./node_modules/tibet/lib/xhtml/tp_blank.xhtml"></iframe>
+    src="./TIBET-INF/boot/xhtml/blank.xhtml"></iframe>
+<iframe id="UIBOOT" frameborder="0"
+    src="./TIBET-INF/boot/xhtml/UIBOOT.xhtml"></iframe>
 
-<iframe id="UIBOOT" frameborder="0" src="./html/UIBOOT.xhtml"></iframe>
-
-<script src="./node_modules/tibet/lib/src/tibet_init.min.js"
+<script src="./node_modules/tibet/lib/src/tibet_loader.min.js"
     type="text/javascript"></script>
 
 <script type="text/javascript">
@@ -363,7 +363,7 @@ function init() {
 <div width="100%" align="center">index.html</div><br/>
 
 Here we can see the `UIROOT` and `UIBOOT` iframe elements along with the TIBET
-initialization script `tibet_init.min.js`. This latter file contains the logic
+initialization script `tibet_loader.min.js`. This latter file contains the logic
 which drives TIBET's configuration and boot sequence via
 `TP.boot.launch()`.
 

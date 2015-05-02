@@ -28,16 +28,17 @@ letting your team focus on application development, not framework development.
 ##### How fast does TIBET load?
 
 From application cache TIBET often loads in _less than 1 second_. Typical HTTP
-load times are in the 2-3 second range. This is roughly equivalent to the normal
-startup times for enterprise-class web applications like GMail.
+load times are currently in the 1-3 second range which is roughly equivalent to
+startup times for web-based applications like GMail.
 
 There's a lot of room for variation here since load times are dependent on
 whether application caches are being used, the speed of the network, the speed
-of the server, the performance characteristics of each user's web browser etc.
+of the server, the performance characteristics of each user's hardware, the web
+browser etc.
 
 ##### What browsers does TIBET support?
 
-Most modern HTML5 browsers including:
+We've reengineered TIBET to focus exclusively on modern HTML5 browsers:
 
 - Chrome 39+
 - Firefox 35+
@@ -45,31 +46,27 @@ Most modern HTML5 browsers including:
 - Safari 7+
 - Opera 18+
 
-TIBET also boots in PhantomJS 1.9.x in support of the CLI and test harness.
+TIBET also boots in PhantomJS 2.0.0 in support of the CLI and test harness.
 
 ##### Does TIBET integrate with other libs?
 
 Yes, but that's normally unnecessary.
 
-TIBET integrates jquery's Sizzle engine and other leading libraries such as
-bluebird, d3, forge, sinon, and syn while maintaining API isolation so we can
-update and evolve without impacting your development.
+TIBET already includes jquery's Sizzle engine and several other leading
+libraries such as bluebird, d3, forge, sinon, and syn while maintaining API
+isolation so we can update and evolve without impacting your development.
 
-TIBET also includes hundreds of primitives and hundreds of types which work
-together in a fully-integrated client-side stack, eliminating the need for
-reverting to a costly and time-consuming a la carte approach to your
+TIBET also includes hundreds of function primitives and object-oriented types
+which work together in a fully-integrated client-side stack, eliminating the
+need for reverting to a costly and time-consuming a la carte approach to your
 development.
 
-##### Does TIBET support mobile devices?
+##### Does TIBET run on mobile devices?
 
-During our developer preview phase we don't _officially_ support using TIBET on
-tablets or smartphones. TIBET has booted on most Apple devices in the past and
-we've confirmed it boots on modern high-end tablets. _Results vary widely_. We
-do plan to offer support for higher-end tablets in the final 5.x release.
-
-TIBET also supports devices such as Chromebooks or other web-centric
-laptops as well as today's high-performance ultralight laptops like the MacBook
-Air.
+TIBET is pure JavaScript so the short answer is "yes" provided the device has a
+fully compliant HTML5 browser implementation. That said, TIBET was built
+primarily for enterprise-class applications, not the consumer web. As a result
+our device focus has been on desktops, laptops, and high-end tablets.
 
 
 ##### Does TIBET require plugins (Flash etc)?
@@ -185,8 +182,8 @@ purchase a privacy waiver. See <a target="_blank" href="http://www.technicalpurs
 We offer work-week support and 24x7 production support.
 
 Work-week support covers 7am-7pm MST and is available in standard or
-accelerated response formats. Standard response is same-day. Accelerated
-response is 2 hours. In both cases initial ticket notification is done by
+accelerated response formats. Standard response is 24 hours. Accelerated
+response is 4 hours. In both cases initial ticket notification is done by
 logging an issue with our issue tracker and initial response is via email.
 
 Production support is 24x7x52 with a 2-hour time to first response. Initial
@@ -196,8 +193,10 @@ result you need.
 
 ##### Is there phone support?
 
-Production support contracts escalate to chat and/or phone as needed. All other
-support formats rely primarily on email and our issue tracker.
+Production support escalates to chat and/or phone as needed. All other support
+formats rely primarily on email and our issue tracker although we will escalate
+to chat at our discretion to ensure your issue gets resolved as quickly and
+efficiently as possible.
 
 ##### How do I file a support ticket?
 
@@ -223,7 +222,7 @@ the platform you choose, well, that's good :). We've been backing TIBET since
 We make money in three ways: custom TIBET development, TIBET support contracts,
 and TIBET privacy waivers. As we bring our Cloud-based services, the Tag
 Store&#8482; and TIBET Summit&#8482;, online we also anticipate subscription
-fees.
+fees for those services.
 
 Rest assured, we're here to stay.
 

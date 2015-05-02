@@ -165,6 +165,7 @@ In the example above there is no path data (that's used for routing in the
 client) but there is a parameter section as signified by the ?. TIBET takes that
 segment and processes it just like a server might process normal parameters.
 
+Note that you don't need to specify '=true' for flags that are boolean.
 
 #### Setting Multiple URL Parameters
 

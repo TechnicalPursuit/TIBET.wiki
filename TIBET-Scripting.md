@@ -10,10 +10,6 @@ To get the most out of this document you should be familiar with the
 [Console](The-TIBET-Console). If you haven't reviewed those documents we'd
 recommend you do that before working through the examples presented here.
 
-This document is presented in an expanded cookbook format and focuses on TSH. If
-you'd like help with general TIBET recipes see the
-[TIBET Cookbook](The-TIBET-Cookbook).
-
 ### Variables
 
 !!! TODO !!!
@@ -251,7 +247,7 @@ TP.hc('lastName', 'Edney', 'firstName', 'Bill') .| 'Individual items are: {{valu
 TP.hc('lastName', 'Edney', 'firstName', 'Bill') .| :as format="Individual items are: {{value .|* html:ul}}" [BUGGY]
 ```
 
-Treat each item in the collection as the item to format and produce an Array as 
+Treat each item in the collection as the item to format and produce an Array as
 the output (by using the 'splat pipe' (`.|*`) in the shell itself and causing
 each item to be run through the formatter separately):
 

@@ -1,9 +1,7 @@
 We're constantly extending, refining, and tuning TIBET to make sure it offers
 the best features across a broad functional spectrum. For TIBET that means the
-CLI, the framework, the TIBET Development Server, and our client-side tools.
-
-We've also got a few Cloud services planned for 2015/2016: the TIBET Tag
-Store&#8482;, and TIBET Summit&#8482;, a hosted TIBET+CouchDB solution.
+CLI, the client stack, the TIBET Development Server, and our client-side IDE and
+shell.
 
 ---
 
@@ -13,7 +11,7 @@ Q2 effort is focused on performance tuning and expanding the Sherpa's tools.
 
 Q3 will continue to focus primarily on performance tuning and Sherpa tooling.
 
-Q4 we hope to start bringing the TIBET Tag Store and related tools to life.
+Q4 we plan to start bringing the TIBET Tag Store and related tools to life.
 
 ---
 
@@ -153,8 +151,8 @@ Administration
 ### TIBET Server (TDS)
 
 We have a lot of plans for expanding and improving the TIBET Development Server
-(TDS) throughout the middle of 2015. These updates focus on three key functional
-areas: application support, testing support, and tooling support. Our goal is to
+(TDS) throughout 2015. These updates focus on three key functional areas:
+application support, testing support, and tooling support. Our goal is to
 ultimately make the TDS a fully-functional TIBET application server.
 
 ##### Application Support
@@ -308,7 +306,7 @@ ZUI functionality to the current sherpa:world tag.
 ### The Tag Store&#8482;
 
 The TIBET Tag Store&#8482; is a CouchDB-hosted service for sharing custom TIBET
-tags and components initially slated for Q3-2015.
+tags and components initially slated for late 2015.
 
 Modeled loosely on the npm module system, the Tag Store implementation requires
 a combination of CouchDB and CLI development:
@@ -330,9 +328,9 @@ a combination of CouchDB and CLI development:
 
 ### TIBET Summit&#8482;
 
-TIBET Summit&#8482; is a hosted TIBET+CouchDB service planned for late 2015. Key
-features of TIBET Summit include container-based deployment and full TIBET CLI
-and Sherpa support.
+TIBET Summit&#8482; is a hosted TIBET+CouchDB service planned for early 2016.
+Key features of TIBET Summit include container-based deployment and full TIBET
+CLI and Sherpa support.
 
 ##### Containers (Docker)
 

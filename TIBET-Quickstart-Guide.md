@@ -346,7 +346,7 @@ Here's the core of the default `index.html` file:
 
 <iframe id="UIBOOT" frameborder="0" src="./html/UIBOOT.xhtml"></iframe>
 
-<script src="./node_modules/tibet/lib/src/tibet_init.min.js"
+<script src="./node_modules/tibet/lib/src/tibet_loader.min.js"
     type="text/javascript"></script>
 
 <script type="text/javascript">
@@ -363,7 +363,7 @@ function init() {
 <div width="100%" align="center">index.html</div><br/>
 
 Here we can see the `UIROOT` and `UIBOOT` iframe elements along with the TIBET
-initialization script `tibet_init.min.js`. This latter file contains the logic
+initialization script `tibet_loader.min.js`. This latter file contains the logic
 which drives TIBET's configuration and boot sequence via
 `TP.boot.launch()`.
 

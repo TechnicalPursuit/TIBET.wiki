@@ -313,7 +313,7 @@ targets.lib = function(make) {
         function(code, output) {
             if (code !== 0) {
             } else {
-                output.to('./build/tibet_init.min.js');
+                output.to('./build/tibet_loader.min.js');
             }
         });
 

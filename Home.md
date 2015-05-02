@@ -16,7 +16,7 @@
 #### The TIBET Framework
 
 We like to say TIBET is *The Sum Of The Parts, Not Some Of The Parts&#8482;*;
-our way of saying TIBET provides an integrated front-end solution that
+one way of saying TIBET provides an integrated front-end solution that
 replaces the need for assembling, integrating, and managing dozens of a la carte
 components yourself.
 
@@ -126,26 +126,12 @@ organized.
 - <a href="TIBET-Best-Practices"
   target="_blank">TIBET Best Practices</a> - A set of best-practice
 guidelines we recommend.
-- <a href="TIBET-Design-Patterns"
-  target="_blank">TIBET Design Patterns</a> - A look at common design
-patterns in TIBET.
 
 <a name="workflows" href="#"></a>
 ##### Workflows
 
 - <a href="TIBET-Scripting"
   target="_blank">Scripting</a> - Using the TSH for interactive development and automation.
-- <a href="TIBET-Testing"
-  target="_blank">Testing</a> - Driving development with TIBET's
-OO-based test framework.
-- <a href="TIBET-Debugging"
-  target="_blank">Debugging</a> - TIBET infrastructure for debugging
-applications more easily.
-- <a href="TIBET-Deploying"
-  target="_blank">Deploying</a> - Optimizing and packaging your application
-components.
-- <a href="TIBET-Monitoring"
-  target="_blank">Monitoring</a> - Working with TIBET applications in production.
 
 <a name="whitepapers" href="#"></a>
 ##### White Papers
@@ -156,7 +142,7 @@ target="_blank">The Origins Of TIBET</a> - The evolution of TIBET from 1997 to
 the present.
 - <a
   href="http://www.technicalpursuit.com/docs/TheAxesOfTIBET.pdf"
-target="_blank">The Axes Of TIBET</a> - TIBET optimizes architecture and authoring model.
+target="_blank">The Axes Of TIBET</a> - A look at web architecture and authoring models.
 - <a href="http://www.technicalpursuit.com/docs/TheZenOfTIBET.pdf"
   target="_blank">The Zen Of TIBET</a> - The problems, principles, and
 priorities behind TIBET.

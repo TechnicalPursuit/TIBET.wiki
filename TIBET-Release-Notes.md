@@ -9,8 +9,8 @@ many have stood the test of time and date back to the 0.1.0 release circa 2001.
 Most of the remaining APIs date back to the 0.3.x release presented at the Ajax
 Experience in May of 2006.
 
-Moving forward you can expect TIBET's core APIs to remain stable and any changes
-to focus on improving performance and tooling.
+We began modernizing TIBET for HTML5 and Node.js in late 2013 and completed that
+work at the end of Q1 2015. The TIBET 0.5.0 Developer Preview is the result.
 
 ##### New Features
 
