@@ -326,14 +326,16 @@ If you've read [TIBET Configuration](TIBET-Configuration) you should recognize
 the URL above as one whose fragment (hash) contains URL-based configuration
 parameters read by the Loader.
 
-Loader `boot.profile` values must resolve to a full path but TIBET provides a lot
-of defaulting to keep things simple. As a result most `boot.profile` values are
-simple file names without directory or extension information.
+Loader `boot.profile` values must resolve to a full path but TIBET provides a
+lot of defaulting to keep things simple. As a result most `boot.profile` values
+are simple file names without directory or extension information.
 
 By default TIBET packages are found in a directory defined as `~app_cfg`,
 which defaults to the `TIBET-INF/cfg` directory in your application's
 root directory. Load packages must be XML so we can use a `.xml`
 extension to arrive at `~app_cfg/development.xml`.
+
+This value defaults to `standard` and hence `~app_cfg/standard.xml`.
 
 #### boot.config
 
@@ -359,6 +361,8 @@ http://127.0.0.1:1407/#?boot.profile=development#developer
 
 This latter form is far more common since it's a bit cleaner and easier to use.
 
+The `boot.config` value defaults to the value of the `default` attribute on the
+`boot.profile` document's root `<package/>` element.
 
 ## Loader Packages
 
