@@ -701,11 +701,11 @@ Documentation for the individual flags is currently sparse, but you can get a
 decent idea of how each flag is used by looking at the content of
 `~lib_boot/tibet_cfg.js`.
 
-## Loader Coookbook
+## Loader Cookbook
 
 Below are a few common things you may want to try out:
 
-#### Show The Log View On Launch
+#### Show The Boot Log On Launch
 
 Set `boot.showlog` to true:
 
@@ -718,8 +718,11 @@ http://127.0.0.1:1407#?boot.showlog
 ---
 <div width="100%" align="center">#boot.showlog</div><br/>
 
+By default the boot log will display messages output at the `TP.SYSTEM` level, a
+level reserved for system messages from TIBET.
 
-#### Log At A Detailed Level
+
+#### Log At A Detailed Level During Boot
 
 Set `boot.level` to a specific value from the list:
 
@@ -747,6 +750,10 @@ http://127.0.0.1:1407#?boot.level=trace
 ---
 <div width="100%" align="center">#boot.showlog&boot.level=trace</div><br/>
 
+When logging at `TP.TRACE` level the boot log will show you each file and inline
+script it loads, in order.
+
+
 #### Log To The Browser Console
 
 Set `boot.consolelog` to true, or use it on the URL:
@@ -754,6 +761,15 @@ Set `boot.consolelog` to true, or use it on the URL:
 ```
 http://127.0.0.1:1407#?boot.consolelog
 ```
+
+---
+<img alt="TIBET boot.consolelog=true" src="./images/boot.consolelog_trace.png"/>
+---
+<div width="100%" align="center">#boot.consolelog&boot.level=trace</div><br/>
+
+Console-directed logging can be extremely useful if you've modified the boot
+screens or made other changes to the default TIBET startup infrastructure.
+
 
 #### Pause After Loading/Before Starting
 

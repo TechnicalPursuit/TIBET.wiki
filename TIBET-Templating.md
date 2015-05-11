@@ -468,7 +468,7 @@ JavaScript-based data and some for markup-based data:
     - CSS selector expressions.
 
 While we will show a few examples of these below, to see the full range of
-expressions that can be used, see [TIBET Access Paths](TIBET-Access-Paths)
+expressions that can be used, see [TIBET Access Paths](TIBET-Paths)
 
 ##### More complex template values
 

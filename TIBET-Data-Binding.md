@@ -207,7 +207,7 @@ By supporting XPointer syntax TIBET allows clean, durable and
 standards-compliant access to either local or remote data across the system.
 
 For more information on access paths, see
-[TIBET Access Paths](TIBET-Access-Paths).
+[TIBET Access Paths](TIBET-Paths).
 
 #### URN shorthand
 
@@ -480,7 +480,7 @@ needed. Here we're iterating across odd indices from 1 through 10
 ```
 
 For more information on TIBET's access path capabilities, including range/slice
-syntax, see [TIBET Access Paths](TIBET-Access-Paths).
+syntax, see [TIBET Access Paths](TIBET-Paths).
 
 ## Nested Binds
 

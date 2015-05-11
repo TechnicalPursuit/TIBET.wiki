@@ -31,17 +31,17 @@ The table below summarizes TIBET's core client-side stack:
 | <a href="TIBET-Logging">Logging</a> |  | log4javascript
 | <a href="TIBET-Primitives">Primitives</a> |  | has.js + underscore.js
 | <a href="TIBET-OO">OO & Traits</a> |  | class.js + traits.js
-| <a href="TIBET-URIs">URLs & URNs</a> |  |  |
 | <a href="TIBET-Signaling">Signaling</a> |  | backbone.js
-| <a href="TIBET-Content">JSON/XML Models</a> |  | jquery.js + backbone.js
-| <a href="TIBET-Paths">Query Paths</a> |  | jsonpath + xpath.js
-| <a href="TIBET-Localization">Localization</a> |  |  |
 | <a href="TIBET-State-Management">State Management</a> |  | javascript-state-machine
+| <a href="TIBET-URIs">Data Objects</a> |  | jquery.js + backbone.js
+| <a href="TIBET-Paths">Data Paths</a> |  | jsonpath + xpath.js
+| <a href="TIBET-Localization">Localization/I18N</a> |  |  |
 | <a href="TIBET-Routing">Routing & History</a> |  | director + history.js
 | <a href="TIBET-User-Roles">Roles & Permissions</a> |  |  |
 | <a href="TIBET-Templating">Templating</a> |  | angular.js
 | <a href="TIBET-Data-Binding">Data Binding</a> |  | angular.js
 | <a href="The-TIBET-Tag-System">Custom Tags</a> |  | angular.js
+| <a href="TIBET-XControls">Widgets/Controls</a> |  | bootstrap.js
 
 But wait...there's more :)
 
@@ -68,8 +68,7 @@ Other than the CLI and Server (TDS) all of TIBET's tools run entirely
 in the browser and are built with TIBET itself. The CLI and Server are built
 using Node.js.
 
-The
-TDS is provided as a convenience, not a requirement. With the TDS you get
+The TDS is provided as a convenience, not a requirement. With the TDS you get
 built-in live sourcing of file changes and other development support features
 but keep in mind TIBET is server-agnostic and can run 100% offline or with any
 HTTP server.

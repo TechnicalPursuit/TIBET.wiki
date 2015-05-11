@@ -14,7 +14,7 @@ provides.
 
 At the lowest level are TIBET's "primitives", functions that provide core
 functionality as well as a low-level interface to, and encapsulation of,
-native browser APIs.
+native browser APIs. These functions are all found on TIBET's `TP` root object.
 
 ## The TP Object
 
@@ -42,7 +42,7 @@ Object.keys(TP).filter(function(key) {
 ```
 
 It's always a good idea to check the `TP` object's list of constants before you
-create one of your own. There are roughly 600 of them already defined.
+create one of your own. There are roughly 600 of them defined.
 
 Most `TP` constants are used internally and aren't necessary for authoring. When
 a `TP` constant is needed you'll find it covered in task-specific documentation.
@@ -156,33 +156,6 @@ For API documentation TIBET leverages its runtime system and the `tibet reflect`
 and `tibet apropos` commands. This approach lets you query your version of TIBET
 for the specific documentation for any function in the system.
 
-#### tibet reflect
-
-Here's an example of using `tibet reflect` to learn about `TP.js2json`:
-
-
-```
-$ tibet reflect TP.js2json
-Loading TIBET via PhantomJS 2.0.0 at May 3, 2015 at 10:15:06 MDT
-TIBET loaded in 3851 ms. Starting execution.
-function json(anObject)
-/**
-     * @method js2json
-     * @alias json
-     * @summary Transforms an object into a representation in a JSON string.
-     * @description Since JSON is a limited subset of JavaScript this
-     *     representation may not be a complete copy of the object (in
-     *     particular, since these primitives use the open source JSON
-     *     serializer found at: http://www.json.org, Function objects will not
-     *     be serialized).
-     * @param {Object} anObject The object to transform.
-     * @returns {String} A JavaScript String containing the JSON data.
-     * @exception TP.sig.JSONSerializationException
-     */
-~lib_src/tibet/kernel/TIBETContentPrimitives.js
-Finished in 3903 ms w/TSH exec time of 52 ms.
-```
-
 #### tibet apropos
 
 When you know a word or phrase you're interested in but are unsure about what
@@ -219,6 +192,37 @@ Finished in 6519 ms w/TSH exec time of 2307 ms.
 
 Note that the numbers after each line represent the count of references to the
 search term you used.
+
+#### tibet reflect
+
+When you know the name of a method, perhaps thanks to using `tibet apropos`, you
+can use `tibet reflect` to view documentation and location information.
+
+Here's an example of using `tibet reflect` to learn about `TP.js2json`:
+
+
+```
+$ tibet reflect TP.js2json
+Loading TIBET via PhantomJS 2.0.0 at May 3, 2015 at 10:15:06 MDT
+TIBET loaded in 3851 ms. Starting execution.
+function json(anObject)
+/**
+     * @method js2json
+     * @alias json
+     * @summary Transforms an object into a representation in a JSON string.
+     * @description Since JSON is a limited subset of JavaScript this
+     *     representation may not be a complete copy of the object (in
+     *     particular, since these primitives use the open source JSON
+     *     serializer found at: http://www.json.org, Function objects will not
+     *     be serialized).
+     * @param {Object} anObject The object to transform.
+     * @returns {String} A JavaScript String containing the JSON data.
+     * @exception TP.sig.JSONSerializationException
+     */
+~lib_src/tibet/kernel/TIBETContentPrimitives.js
+Finished in 3903 ms w/TSH exec time of 52 ms.
+```
+
 
 ## Query Primitives
 
