@@ -73,7 +73,7 @@ our device focus has been on desktops, laptops, and high-end tablets.
 
 No. TIBET is 100% Pure JavaScript.
 
-##### Do I have to use the TIBET Development Server (TDS)?
+##### Do I have to use the TIBET Data Server (TDS)?
 
 No. The TDS is provided for convenience, it's not a requirement.
 

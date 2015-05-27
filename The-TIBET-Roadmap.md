@@ -1,6 +1,6 @@
 We're constantly extending, refining, and tuning TIBET to make sure it offers
 the best features across a broad functional spectrum. For TIBET that means the
-CLI, the client stack, the TIBET Development Server, and our client-side IDE and
+CLI, the client stack, the TIBET Data Server, and our client-side IDE and
 shell.
 
 ---
@@ -148,9 +148,9 @@ Administration
 - Refine support on Function instances for editing, patching, replacing code.
 - Reimplement the "change log" functionality to track client-side code changes.
 
-### TIBET Server (TDS)
+### TIBET Data Server (TDS)
 
-We have a lot of plans for expanding and improving the TIBET Development Server
+We have a lot of plans for expanding and improving the TIBET Data Server
 (TDS) throughout 2015. These updates focus on three key functional areas:
 application support, testing support, and tooling support. Our goal is to
 ultimately make the TDS a fully-functional TIBET application server.

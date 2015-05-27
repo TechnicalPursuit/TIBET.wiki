@@ -144,9 +144,9 @@ here). Navigate to your project and then type 'tibet init' to initialize:
 START THE DEMO SERVER
 
 The 'default' template used by clone includes a simple Node.js-based HTTP
-server we call the TIBET Development Server or TDS. By default the TDS
-will use port 1407 so assuming that port isn't busy on your system you can
-start the server using 'tibet start' without any parameters:
+server we call the TIBET Data Server or TDS. By default the TDS will use port
+1407 so assuming that port isn't busy on your system you can start the server
+using 'tibet start' without any parameters:
 
     $ tibet start
     Starting server at http://0.0.0.0:1407/index.html
@@ -483,7 +483,7 @@ lots.o.stuff
 ```
 <br/>
 TIBET's configuration data is leveraged not only by the client framework but by
-the TIBET Development Server and TIBET's CLI as well, meaning you have complete,
+the TIBET Data Server and TIBET's CLI as well, meaning you have complete,
 consistent, control over the entire TIBET stack's configuration settings.
 
 
