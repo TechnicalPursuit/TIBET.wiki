@@ -30,8 +30,8 @@ application lifecycle.
 The following table outlines TIBET's client-side stack working from the bottom
 up. Where possible we've mentioned common a la carte alternatives, even when
 such alternatives fall behind TIBET in scope. For example, class.js and
-traits.js combined don't fully replace the functionality of TIBET's OO layer.
-Cross-layer integration adds even more value.
+traits.js combined don't fully replace TIBET's OO functionality. Cross-layer
+integration adds even more value.
 
 <a name="stack" href="#"></a>
 
