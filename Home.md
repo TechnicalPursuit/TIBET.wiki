@@ -15,16 +15,26 @@
 
 #### The TIBET Framework
 
-We like to say TIBET is *The Sum Of The Parts, Not Some Of The Parts&#8482;*;
-one way of saying TIBET provides an integrated front-end solution that
+We like to say TIBET is **The Sum Of The Parts, Not Some Of The Parts&#8482;**;
+our way of saying TIBET is a seamlessly integrated client-side stack that
 replaces the need for assembling, integrating, and managing dozens of a la carte
-components yourself.
+components over time.
 
-The table below summarizes TIBET's core client-side stack:
+Each of TIBET's component layers works as a part of an engineered whole, sharing
+configuration data, logs, primitives, types, signals, states, and metadata to
+save you time and money getting to your initial release and throughout your
+application lifecycle.
+
+The following table outlines TIBET's client-side stack working from the bottom
+up. Where possible we've mentioned common a la carte alternatives, even when
+such alternatives fall behind TIBET in scope. For example, class.js and
+traits.js combined don't fully replace the functionality of TIBET's OO layer.
+That's true across many of TIBET's layers.
 
 <a name="stack" href="#"></a>
+#### The TIBET Stack
 
-| TIBET layer | Video | a la carte
+| TIBET layer | Video | Alternative
 |:------------|-------|-------------------:
 | <a href="TIBET-Configuration">Configuration</a> |  |  |
 | <a href="The-TIBET-Loader">Loading</a> |  | require.js
@@ -32,19 +42,19 @@ The table below summarizes TIBET's core client-side stack:
 | <a href="TIBET-Primitives">Primitives</a> |  | has.js + underscore.js
 | <a href="TIBET-OO">OO & Traits</a> |  | class.js + traits.js
 | <a href="TIBET-Signaling">Signaling</a> |  | backbone.js
-| <a href="TIBET-State-Management">State Management</a> |  | javascript-state-machine
-| <a href="TIBET-URIs">Data Objects</a> |  | jquery.js + backbone.js
-| <a href="TIBET-Paths">Data Paths</a> |  | jsonpath + xpath.js
+| <a href="TIBET-Services">Services</a> |  |  |
+| <a href="TIBET-URIs">Data Models</a> |  | jquery.js + backbone.js
+| <a href="TIBET-Paths">Query Paths</a> |  | jquery + jsonpath + xpath.js
 | <a href="TIBET-Localization">Localization/I18N</a> |  |  |
 | <a href="TIBET-Routing">Routing & History</a> |  | director + history.js
-| <a href="TIBET-User-Roles">Roles & Permissions</a> |  |  |
+| <a href="TIBET-State-Management">State Management</a> |  | javascript-state-machine
+| <a href="TIBET-User-Roles">User Roles</a> |  |  |
 | <a href="TIBET-Templating">Templating</a> |  | angular.js
 | <a href="TIBET-Data-Binding">Data Binding</a> |  | angular.js
 | <a href="The-TIBET-Tag-System">Custom Tags</a> |  | angular.js
 | <a href="TIBET-XControls">Widgets/Controls</a> |  | bootstrap.js
 
-But wait...there's more :)
-
+But wait, there's more ;)
 
 #### The TIBET Toolchain
 
@@ -55,11 +65,11 @@ your workflow.
 
 <a name="tools" href="#"></a>
 
-| TIBET tool | Video | a la carte |
+| TIBET tool | Video | Alternative |
 |:-----------|-------|------------:
 | <a href="TIBET-Testing">TP.test.*</a> |  | jasmine + sinon + syn
 | <a href="The-TIBET-Command-Line">TIBET CLI</a> |  | grunt / gulp / shelljs
-| <a href="The-TIBET-Server">TIBET Server (TDS)</a> |  | pouchdb / livereload
+| <a href="The-TIBET-Server">TIBET Data Server (TDS)</a> |  | livereload
 | <a href="The-TIBET-Shell">TIBET Shell (TSH)</a> |  |  |
 | <a href="The-TIBET-Console">TIBET Console (TDC)</a> |  |  |
 | <a href="The-TIBET-Sherpa">Sherpa&#8482;</a> |  |  |
