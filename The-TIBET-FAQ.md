@@ -27,7 +27,7 @@ If that sounds like your environment TIBET may be a good fit. On the other
 hand, if you're building a Web 2.0 site with application-like features TIBET may
 be more than your project requires. It's all just JavaScript in the end, so
 TIBET will still work but it might not be your most efficient and effective
-choice. There are solid alternatives for those use cases.
+choice.
 
 ##### Why TIBET? Why not {{xyz}}?
 
@@ -36,8 +36,8 @@ TIBET is _seamless_ and _supported_.
 Assuming your project fits the criteria we outlined in
 <a href="#rightforme">'Is TIBET right for me?'</a>
 you're going to find yourself needing a broad spectrum of functionality
-including configuration, loading, logging, signaling, state management, routing,
-and much more...<a href="https://github.com/TechnicalPursuit/TIBET/wiki#stack">a
+including configuration, logging, signaling, state management, routing,
+and more...<a href="https://github.com/TechnicalPursuit/TIBET/wiki#stack">a
 full client stack</a>.
 
 While building your own a la carte framework can help you achieve "early
