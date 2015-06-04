@@ -11,9 +11,34 @@ We'll do everything we can to get you an answer quickly.
 
 ### Decisions, Decisions
 
+<a href="" name="rightforme"></a>
+##### Is TIBET right for me?
+
+TIBET is built specifically for Enterprise-class web application development.
+
+That means we built for the desktop not the phone, for applications whose users
+often run the application as their primary work task, for applications whose
+users interact with the keyboard so much they may have hidden the mouse, for
+applications that deploy and remain in service for years, for applications with
+dozens or even hundreds of screens, for applications you're porting from VB,
+Delphi, PowerBuilder or an old mainframe.
+
+If that sounds like your environment TIBET may be a good fit. On the other
+hand, if you're building a Web 2.0 site with application-like features TIBET may
+be more than your project requires. It's all just JavaScript in the end, so
+TIBET will still work but it might not be your most efficient and effective
+choice. There are solid alternatives for those use cases.
+
 ##### Why TIBET? Why not {{xyz}}?
 
 TIBET is _seamless_ and _supported_.
+
+Assuming your project fits the criteria we outlined in
+<a href="#rightforme">'Is TIBET right for me?'</a>
+you're going to find yourself needing a broad spectrum of functionality
+including configuration, loading, logging, signaling, state management, routing,
+and much more...<a href="https://github.com/TechnicalPursuit/TIBET/wiki#stack">a
+full client stack</a>.
 
 While building your own a la carte framework can help you achieve "early
 success" it always costs more than you imagine. A few days gluing modules
@@ -21,9 +46,8 @@ together to create a prototype turns into weeks and then months spent updating,
 extending, and gluing to support the full feature requirements of a production
 enterprise application.
 
-With TIBET you're starting with a framework covering <a
-href="https://github.com/TechnicalPursuit/TIBET/wiki#stack">the entire client
-stack</a> from configuration to UI components, a framework that's fully
+With TIBET you're starting with a framework covering the entire client
+stack from configuration to UI components, a framework that's fully
 integrated across layers; a framework with an integrated CLI and client-side IDE, a framework
 we <a target="_blank" href="http://www.technicalpursuit.com/support.xhtml">support</a>.
 
@@ -36,9 +60,10 @@ startup times for web-based applications like GMail and well within the
 timeframe necessary for the kinds of enterprise applications TIBET was designed
 to support.
 
-TIBET also uses a unique two-phase booting approach so you boot the TIBET
-library independently of application-specific code, improving user-perceived
-load times.
+For applications with a login page TIBET uses a unique two-phase booting
+approach so you boot the TIBET library in parallel with the login process and
+independently of application-specific code, improving user-perceived startup
+times dramatically.
 
 ##### What browsers does TIBET support?
 
@@ -58,8 +83,8 @@ Yes, depending on the library, but that's normally unnecessary.
 
 TIBET already integrates jquery's Sizzle engine and several other leading
 libraries such as bluebird, d3, forge, sinon, and syn while maintaining API
-isolation so we can update, evolve, and integrate better internals without
-impacting your development APIs.
+isolation so we can update, evolve, and integrate new internal modules
+without impacting your development APIs.
 
 TIBET also includes hundreds of function primitives and object-oriented types
 which work together in a fully-integrated client-side stack, eliminating the
@@ -81,10 +106,13 @@ No. TIBET is 100% Pure JavaScript.
 
 ##### Do I have to use the TIBET Data Server (TDS)?
 
-No. The TDS is provided for convenience, it's not a requirement.
-
-TIBET is entirely server-agnostic, so much so you can run it without _any_
+No. TIBET is 100% server-agnostic, so much so you can run it without _any_
 server.
+
+The TDS is an option for projects without an existing investment in server
+technology or those looking to migrate to a Node.js-based server. The TDS also
+offers advanced development features for projects taking advantage of the TIBET
+Sherpa, our IDE.
 
 ### Getting Started
 
@@ -98,11 +126,11 @@ instructions for installing TIBET can be found in the <a target="_blank" href="h
 We've created a few tutorials to give you an introduction to TIBET:
 
 - a <a
-target="_blank" href="http://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Quickstart-Guide">Quickstart Guide</a> to get you up and running in minutes,<br/>
+target="_blank" href="http://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Quickstart-Guide">Quickstart Guide</a> to get you up and running in minutes, and<br/>
 - an in-depth walkthrough covering <a
-target="_blank" href="http://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Essentials">TIBET Essentials</a> and,<br/>
-- a focused tutorial based on the
-<a target="_blank" href="http://github.com/TechnicalPursuit/TIBET/wiki/TIBET-TodoMVC">TodoMVC</a> application.
+target="_blank" href="http://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Essentials">TIBET Essentials</a>.<br/>
+
+More tutorial documentation is available from the <a href="http://github.com/TechnicalPursuit/TIBET/wiki#tutorials">TIBET Wiki</a>.
 
 ##### Where are the API docs?
 
@@ -127,7 +155,18 @@ via the `:reflect` command:
 
 ##### Why CouchDB? Why not {{xyz}}?
 
-REST and Replication.
+First, let's point out that TIBET is not limited to use with CouchDB.
+
+You can use TIBET with any HTTP or WebDAV server, and couple that server to any
+database backend you like. If you're using the TDS you have access to an
+integrated <a target="_blank" href="http://pouchdb.com">pouchdb</a> interface
+ which allows you to leverage a number of <a target="_blank"
+href="https://github.com/Level/levelup/wiki/Modules#storage-back-ends">storage
+options</a>.
+
+As to why we _prefer_ CouchDB and optimize for it?
+
+_REST and Replication._
 
 CouchDB has native HTTP support and native JSON data transport. That makes it a
 perfect high-performance REST server, the kind of server optimized for TIBET.
@@ -158,8 +197,13 @@ can to help you be successful with your project.
 
 Absolutely!
 
-TIBET is entirely server-agnostic, so much so you can run it without _any_
-server. If you can get to it via HTTP you can use it with TIBET.
+You can use TIBET with any HTTP or WebDAV server, and couple that server to any
+database backend you like. If you're using the TDS you have access to an
+integrated <a target="_blank" href="http://pouchdb.com">pouchdb</a> interface
+ which allows you to leverage a number of <a target="_blank"
+href="https://github.com/Level/levelup/wiki/Modules#storage-back-ends">storage
+options</a>.
+
 
 
 ### Licensing
@@ -242,7 +286,7 @@ Rest assured, we're here to stay.
 
 ##### Why did you call it TIBET?
 
-In 1999, while discussing names for what would become TIBET, Bill Edney,
+While discussing names for what would eventually become TIBET, Bill Edney,
 TIBET's co-author and evangelist, mentioned that China no longer called Tibet by
 that name. He suggested we call our library TIBET in the hope that if it became
 popular it would continue to bring awareness to the ongoing situation in Tibet.
