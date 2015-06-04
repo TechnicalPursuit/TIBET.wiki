@@ -63,7 +63,7 @@ integration more than offsets any layer-specific advantage in a particular a la
 carte component. If, after considering your long-term requirements, you still
 feel TIBET is missing a key feature please <a target="_blank"
 href="https://github.com/TechnicalPursuit/TIBET/issues/new">file a feature
-request</a>. Our goal is making TIBET your best development option.
+request</a>. Our goal is making TIBET your first choice.
 
 <a name="stack" href="#"></a>
 
@@ -88,8 +88,8 @@ request</a>. Our goal is making TIBET your best development option.
 | <a href="TIBET-XControls">Widgets/Controls</a> |  | bootstrap.js
 
 This is the core client stack, the layers most application developers
-recognize very quickly they'll need in an application-class client stack...but TIBET doesn't
-stop there.
+recognize very quickly they'll need in an application-class client stack. TIBET
+doesn't stop there.
 
 TIBET also provides integrated support for JSON Schema, XML Schema, JSON Path,
 XPath, XSLT, XMPP, vCard, SOAP, TMX, and numerous other standards, standards
