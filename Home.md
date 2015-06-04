@@ -38,7 +38,7 @@ In addition to a <a href="#stack">seamless client-side stack</a>, TIBET
 includes <a href="#tools">intelligent tooling</a> that leverages TIBET's
 configuration data and runtime metadata to optimize your workflow.
 
-TIBET is 100% server-agnostic and can run standalone or with any HTTP server. An
+TIBET is server-agnostic and can run standalone or with any HTTP server. An
 optional TIBET Data Server is provided for projects looking for a full-stack
 JavaScript solution based on Node.js. TIBET is also optimized for use with
 CouchDB.
@@ -135,7 +135,7 @@ using Node.js.*
 
 Before we talk servers let's get one thing out of the way:
 
-**TIBET is 100% server-agnostic and can run standalone or with any HTTP server.**
+**TIBET is server-agnostic and can run standalone or with any HTTP server.**
 
 TIBET is, at its heart, a client-side framework, so much so it can run
 without a server of any kind, launching directly from the file system and
@@ -147,16 +147,21 @@ want a server though :).
 If you already have an HTTP or WebDAV server you can use it with TIBET. The
 client kernel provides native support for the full HTTP and WebDAV verb set.
 
-If you have an XML server you can use it with TIBET without having to add
-overhead converting to JSON and a template, transporting the two to the client,
-and then templating them back together into markup. TIBET lets you send XML
-directly to the client and use it as a data model for binding, XSLT it into
-XHTML, or render it directly as is.
+If you have an XML server TIBET saves you the overhead of converting to
+JSON, transporting the JSON and a template to the client, and templating
+back to markup. TIBET lets you use XML, even namespaced XML, directly as either
+a model or view.
 
-TIBET is heavily-oriented toward REST-based service access so the most efficient
-approach is to focus on creating REST endpoints for your legacy systems rather
-than vending pages to the TIBET client. While the latter approach can work you
-will be sacrificing much of the potential benefit of a TIBET solution.
+With unmatched support for XML in the client, TIBET lets you send XML directly
+to the client and use it as a data model for binding, XSLT it into XHTML, or
+render it as is. From SOAP to XMPP, TMX to XSLT, TIBET's client-side XML support
+is unparalleled.
+
+Whatever your server technology you should keep in mind that TIBET is
+heavily-oriented toward REST-based service access so the most efficient approach
+is to focus on creating REST endpoints rather than vending pages to the TIBET
+client. While the latter approach can work you will be sacrificing much of the
+potential benefit of a TIBET solution.
 
 #### The TIBET Data Server (TDS)
 
