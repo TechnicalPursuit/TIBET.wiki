@@ -17,7 +17,7 @@ We'll do everything we can to get you an answer quickly.
 TIBET is built specifically for Enterprise-class web application development.
 
 That means we built for the desktop not the phone, for applications whose users
-often run the application as their primary work task, for applications whose
+often run that application as their primary work task, for applications whose
 users interact with the keyboard so much they may have hidden the mouse, for
 applications that deploy and remain in service for years, for applications with
 dozens or even hundreds of screens, for applications you're porting from VB,
@@ -25,7 +25,7 @@ Delphi, PowerBuilder or an old mainframe.
 
 If that sounds like your environment TIBET may be a good fit. On the other
 hand, if you're building a Web 2.0 site with application-like features TIBET may
-be more than your project requires. It's all just JavaScript in the end, so
+be more than your project requires. It's all just JavaScript in the end so
 TIBET will still work but it might not be your most efficient and effective
 choice.
 
