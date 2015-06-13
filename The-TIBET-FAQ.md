@@ -2,54 +2,66 @@ If you've got a question about TIBET this is a good place to start.
 
 If you don't see what you need here:
 
-- check out the <a target="_blank"
-href="https://groups.google.com/forum/#!forum/tibetjs">tibetjs group</a> or,<br/>
-- message us at <a target="_blank" href="https://twitter.com/tibetjs">@tibetjs</a>,<br/>
+- visit the Technical Pursuit <a
+  href="http://www.technicalpursuit.com">web site</a>,<br/>
+- scan the TIBET wiki <a
+  href="https://github.com/TechnicalPursuit/TIBET/wiki">home page</a>,<br/>
+- search the <a target="_blank"
+href="https://groups.google.com/forum/#!forum/tibetjs">tibetjs group</a>,<br/>
+- message us <a target="_blank" href="https://twitter.com/tibetjs">@tibetjs</a>,<br/>
 - contact us via <a href="mailto:tibet@technicalpursuit.com?subject=TIBET&amp;body=Hi%2C%0A%0AI%20have%20a%20question%20about%20TIBET...%0A%0A%0AThanks!%0A%0A">email</a>.
 
-We'll do everything we can to get you an answer quickly.
+We'll try to get you an anwser as quickly as possible.
 
 ### Decisions, Decisions
 
 <a href="" name="rightforme"></a>
-##### Is TIBET right for me?
+##### Is TIBET right for my project?
 
-TIBET is built specifically for Enterprise-class web application development.
+TIBET is specifically built for desktop-class web development; development
+focused on mission-critical application suites for Enterprise and Government.
 
-That means we built for the desktop not the phone, for applications whose users
-often run that application as their primary work task, for applications whose
+We built TIBET for the desktop not the phone, for applications whose users
+run the application as their primary work task, for applications whose
 users interact with the keyboard so much they may have hidden the mouse, for
-applications that deploy and remain in service for years, for applications with
-dozens or even hundreds of screens, for applications you're porting from VB,
-Delphi, PowerBuilder or an old mainframe.
+applications that deploy and remain in service for years, for applications
+with dozens, even hundreds, of screens, for applications you're porting from
+VB, Delphi, PowerBuilder or an old mainframe.
 
-If that sounds like your environment TIBET may be a good fit. On the other
+If that sounds like your project TIBET may be a good fit. On the other
 hand, if you're building a Web 2.0 site with application-like features TIBET may
-be more than your project requires. It's all just JavaScript in the end so
-TIBET will still work but it might not be your most efficient and effective
-choice.
+not be optimal.
 
-##### Why TIBET? Why not {{xyz}}?
+Ask yourself how much of the <a
+href="https://github.com/TechnicalPursuit/TIBET/wiki#stack">full client
+stack</a> you're going to need long-term. If you envision needing a significant
+client stack TIBET should be a great fit.
+
+##### Why TIBET? Why not {{some\_other\_framework}}?
 
 TIBET is _seamless_ and _supported_.
 
-Assuming your project fits the criteria we outlined in
+Assuming your project fits the criteria outlined in
 <a href="#rightforme">'Is TIBET right for me?'</a>
 you're going to find yourself needing a broad spectrum of functionality
-including configuration, logging, signaling, state management, routing,
-and more...<a href="https://github.com/TechnicalPursuit/TIBET/wiki#stack">a
-full client stack</a>.
+including configuration, logging, signaling, routing, localization, binding,
+widgets and more...<a
+href="https://github.com/TechnicalPursuit/TIBET/wiki#stack">a full client
+stack</a>.
 
-While building your own a la carte framework can help you achieve "early
-success" it always costs more than you imagine. A few days gluing modules
-together to create a prototype turns into weeks and then months spent updating,
-extending, and gluing to support the full feature requirements of a production
-enterprise application.
+Building your own a la carte framework may provide "early success" but it
+always costs more than you imagine. A few days slapping modules together to
+support a prototype becomes weeks and then months updating, extending, and
+reworking to support the full feature requirements of a production enterprise
+application; and when you're done you have a custom stack only the team that
+built it can truly support long-term.
 
 With TIBET you're starting with a framework covering the entire client
 stack from configuration to UI components, a framework that's fully
-integrated across layers; a framework with an integrated CLI and client-side IDE, a framework
-we <a target="_blank" href="http://www.technicalpursuit.com/support.xhtml">support</a>.
+integrated across layers; a framework with an integrated CLI and client-side
+IDE,
+<a target="_blank" href="http://www.technicalpursuit.com/support.xhtml">a
+framework we support</a>.
 
 ##### How fast does TIBET load?
 
@@ -65,9 +77,12 @@ approach so you boot the TIBET library in parallel with the login process and
 independently of application-specific code, improving user-perceived startup
 times dramatically.
 
+Upcoming improvements to our code condenser and code analysis tools should allow
+us to reduce those times even further as we approach our final 5.0 release.
+
 ##### What browsers does TIBET support?
 
-We've engineered TIBET 5.x to focus exclusively on modern HTML5 browsers:
+We've re-engineered TIBET 5.x to focus exclusively on modern HTML5 browsers:
 
 - Chrome 39+
 - Firefox 35+
@@ -162,18 +177,27 @@ database backend you like. If you're using the TDS you have access to an
 integrated <a target="_blank" href="http://pouchdb.com">pouchdb</a> interface
  which allows you to leverage a number of <a target="_blank"
 href="https://github.com/Level/levelup/wiki/Modules#storage-back-ends">storage
-options</a>.
+backends</a>.
 
-As to why we _prefer_ CouchDB and optimize for it?
+As to why we _prefer_ CouchDB and optimized TIBET for use with CouchDB?
 
-_REST and Replication._
+**REST and Replication.**
 
 CouchDB has native HTTP support and native JSON data transport. That makes it a
 perfect high-performance REST server, the kind of server optimized for TIBET.
 
-CouchDB's replication support means we can leverage CouchDB APIs in the client
-via pouchdb, in the TDS via pouchdb-express, or as part of a large-scale cluster
-in the Cloud. No other product offers us that level of power and flexibility.
+Native HTTP support lets us access CouchDB directly from the client, from the
+TDS, from the TIBET CLI, from curl, or other HTTP-compatible tools without extra
+overhead.
+
+CouchDB's replication protocol lets us easily sync data between the client, the
+TDS, CouchDB instances, and any other component implementing that protocol.
+
+Built-in change notification via the CouchDB changes feed lets us support
+collaborative real-time applications through TIBET's built-in signaling and data
+binding features.
+
+No other storage product offers us that level of power and flexibility.
 
 ##### How do I create a TIBET+CouchDB project?
 
@@ -272,16 +296,16 @@ accordance with the terms of your current support contract.
 ##### What is your business model?
 
 If you're an enterprise and you're worried about the stability and longevity of
-the platform you choose, well, that's good :). We've been backing TIBET since
-1999 and we're still here, still keeping it fresh, current, and powerful.
+the platform and vendor you choose, well, that's good :). We've been backing
+TIBET since 1999 and we're still here, still keeping it fresh, current, and
+powerful.
 
-We make money in three ways: TIBET support contracts, TIBET privacy waivers, and
-custom TIBET development. As we bring our Cloud-based services, the Tag
-Store&#8482; and TIBET Summit&#8482;, online we also anticipate
+We generate revenue in three ways: TIBET support contracts, TIBET privacy
+waivers, and custom TIBET development. As we bring our Cloud-based services, the
+Tag Store&#8482; and TIBET Summit&#8482;, online we also anticipate
 subscription-based revenues.
 
 Rest assured, we're here to stay.
-
 
 
 ##### Why did you call it TIBET?

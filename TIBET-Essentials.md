@@ -11,7 +11,7 @@ Before digging in you should know that TIBET is a different kind of JavaScript
 framework. In fact, TIBET is a true framework in that TIBET code calls you, not
 the other way around as you may expect if you've used most JavaScript libraries.
 
-Designed for large-scale web applications, TIBET is more like Smalltalk than
+Designed for large-scale web development, TIBET is more like Smalltalk than
 Scheme, bringing immersive, object-oriented, tag-centered development to
 JavaScript.
 
