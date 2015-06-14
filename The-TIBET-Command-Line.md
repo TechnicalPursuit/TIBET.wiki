@@ -66,6 +66,7 @@ lifecycle events all applications require including:
 
 ### Application Creation
 
+<a name="clone" href="#"></a>
 To create a new application you use `tibet clone`. Let's take a look at the help
 for that command:
 
@@ -445,7 +446,14 @@ module.exports = targets;
 
 ### Application Execution
 
+
+
 ### Application Testing
+
+<a name="test" href="#"></a>
+### `tibet test`
+
+
 
 ### Application Packaging
 
@@ -454,6 +462,15 @@ module.exports = targets;
 
 
 ### Application Deployment
+
+
+<a name="release" href="#"></a>
+### `tibet release`
+
+
+<a name="deploy" href="#"></a>
+### `tibet deploy`
+
 
 
 ### Integrating Grunt
