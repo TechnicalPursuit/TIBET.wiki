@@ -496,6 +496,32 @@ module.exports = function(grunt) {
 };
 ```
 
+##### Using TIBET package metadata in Grunt
+
+
+```
+module.exports = function(grunt) {
+
+    //  Capture package information and expand it fully for use.
+    var Package = require('tibet/etc/cli/tibet-package');
+    var package = new Package({linting: true});
+
+    package.expandPackage();
+
+    grunt.initConfig({
+
+        pkg: grunt.file.readJSON('package.json'),
+
+        eslint: {
+            target: package.listPackageAssets()
+        },
+
+    grunt.loadNpmTasks('grunt-eslint');
+
+    grunt.registerTask('linty', ['eslint']);
+};
+```
+
 ### Integrating Gulp
 
 
