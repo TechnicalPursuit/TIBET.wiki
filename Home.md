@@ -14,11 +14,11 @@ JavaScript.
 
 ##### Code along with the <a href="TIBET-Quickstart-Guide" target="_blank">Quickstart Guide</a> and <a href="TIBET-Essentials" target="_blank">TIBET Essentials</a>.
 
-##### Read the <a href="TIBET-Release-Notes" target="_blank">Release Notes</a> for updates, changes, API deprecations, etc.
-
 ##### Review the <a href="The-TIBET-FAQ" target="_blank">TIBET FAQ</a> for answers to the most common questions.
 
 ##### Scan the <a href="The-TIBET-Roadmap" target="_blank">TIBET Roadmap</a> for a look at our planned updates.
+
+##### Read the <a href="TIBET-Release-Notes" target="_blank">Release Notes</a> for updates, changes, API deprecations, etc.
 
 ---
 
@@ -29,20 +29,29 @@ our way of saying TIBET is a seamlessly integrated framework that
 replaces the need for assembling, integrating, and managing dozens of a la carte
 components over time.
 
-Each of TIBET's components works as a part of a unified, engineered, whole;
-sharing configuration data, logs, primitives, types, signals, states, and
-metadata to save you valuable time, money, and pain compared to an a la carte
-development approach.
+##### Client
 
 In addition to a <a href="#stack">seamless client-side stack</a>, TIBET
 includes <a href="#tools">intelligent tooling</a> that leverages
 configuration data and runtime metadata to optimize your workflow.
 
+Each of TIBET's components works as a part of a unified, engineered, whole;
+sharing configuration data, logs, primitives, types, signals, states, and
+metadata to save you valuable time, money, and pain compared to an a la carte
+development approach.
+
+##### Server
+
 TIBET is 100% server-agnostic and can run standalone or with any HTTP server.
-The optional <a href="The-TIBET-Server">TIBET Data Server (TDS)</a> is provided
-for projects looking for a full-stack JavaScript solution based on Node.js.
-TIBET is also optimized for use with CouchDB either in conjuction with the TDS
-or as a pure client/server <a href="TIBET-CouchDB">TIBET CouchApp</a>.
+
+The optional <a href="The-TIBET-Server">TIBET Data Server (TDS)</a> supports
+projects looking for a full-stack JavaScript solution. TIBET+TDS gives
+you a fully-supported stack based on Node.js.
+
+TIBET is optimized for use with CouchDB either in conjuction with the TDS
+or as a pure client/server <a href="TIBET-CouchDB">TIBET CouchApp</a>. All three
+components support the CouchDB replication and syncing protocol so you can
+live-sync data across all three components.
 
 ---
 
@@ -51,15 +60,12 @@ or as a pure client/server <a href="TIBET-CouchDB">TIBET CouchApp</a>.
 TIBET is first and foremost a client-side technology but it's not your typical
 web client.
 
-TIBET is specifically built for desktop-class web development; development
-focused on mission-critical application suites for Enterprise and Government.
-
-We built TIBET for the desktop not the phone, for applications whose users
-run the application as their primary work task, for applications whose
-users interact with the keyboard so much they may have hidden the mouse, for
-applications that deploy and remain in service for years, for applications
-with dozens (or hundreds) of screens, for applications you're porting from
-VB, Delphi, PowerBuilder or an old mainframe.
+We built TIBET for the desktop not the phone, for applications users run as
+their primary work task, for applications whose users rock the keyboard and
+disregard the mouse, for applications that deploy and remain in service for
+years, for applications with dozens or hundreds of screens, for applications
+you're porting from VB, Delphi, PowerBuilder or an old mainframe; in other
+words, desktop-class mission-critical applications.
 
 If that sounds like your project read on....
 
@@ -71,21 +77,8 @@ to the requirements imposed by building desktop-style applications in a browser.
 In the table below we've listed each layer of the TIBET client stack along with
 typical a la carte alternatives used in the creation of custom client stacks.
 As the table shows, it can take dozens of modules to support an desktop-class
-enterprise web application.
+enterprise web application:
 
-We've worked hard to make TIBET best of breed at every level. Where we've
-fallen short of that goal for a specific layer we believe TIBET's seamless
-integration offsets any incremental advantage from a particular a la carte
-alternative. Optimizing subsystems often results in sub-optimal systems and our
-goal was a seamless full-stack solution.
-
-If, after considering your long-term requirements, you still
-feel TIBET is missing a key feature please <a target="_blank"
-href="https://github.com/TechnicalPursuit/TIBET/issues/new">file a feature
-request</a>. We want TIBET to be your first choice when building desktop-class
-web applications for the Enterprise.
-
-<br/>
 <a name="stack" href="#"></a>
 
 | TIBET Layer | Video | Alternative
@@ -102,7 +95,7 @@ web applications for the Enterprise.
 | <a href="TIBET-Localization">Localization/I18N</a> |  |  |
 | <a href="TIBET-Routing">Routing & History</a> |  | director + history.js
 | <a href="TIBET-State-Management">State Management</a> |  | javascript-state-machine
-| <a href="TIBET-User-Roles">User Roles</a> |  |  |
+| <a href="TIBET-Permissions">Permissions</a> |  |  |
 | <a href="TIBET-Templating">Templating</a> |  | angular.js
 | <a href="TIBET-Data-Binding">Data Binding</a> |  | angular.js
 | <a href="The-TIBET-Tag-System">Custom Tags</a> |  | angular.js
@@ -110,12 +103,20 @@ web applications for the Enterprise.
 
 The core TIBET stack contains the layers experience tells us all applications
 eventually need. Additional modules cover a variety of enterprise standards you
-may require.
+may require including JSON Schema, XML Schema, JSON Path, XPath,
+XSLT, XMPP, vCard, SOAP, TMX, and more. TIBET truly has unmatched standards
+support, particularly for XML.
 
-TIBET provides integrated support for JSON Schema, XML Schema, JSON Path,
-XPath, XSLT, XMPP, vCard, SOAP, TMX, and numerous other standards, standards
-which greatly increase your ability to interoperate, to integrate with legacy
-systems, to leverage industry-standard tools, and to onboard new developers.
+We've worked hard to make TIBET best of breed at every level. Where we've
+fallen short of that goal for a specific layer we believe TIBET's seamless
+integration offsets any incremental advantages from a particular a la carte
+alternative. Optimizing subsystems often results in sub-optimal systems and our
+goal is a seamless full-stack solution.
+
+If you feel TIBET is missing a key feature please <a target="_blank"
+href="https://github.com/TechnicalPursuit/TIBET/issues">file a feature
+request</a>. We want TIBET to be your first choice when building desktop-class
+web applications.
 
 ---
 
@@ -166,20 +167,25 @@ it can run without a server of any kind, launching directly from the file system
 and supporting standalone desktop applications built in pure JavaScript.
 
 Most of you will use a server though, and the good news is TIBET can work with
-virtually any server provided that server can speak HTTP and/or WebDAV.
+virtually any server provided that server can speak HTTP.
 
 #### Legacy Servers - HTTP, WebDAV, XML
 
 If you already have an HTTP or WebDAV server you can use it with TIBET. The
 TIBET client provides native support for the full HTTP and WebDAV verb set.
 
-If you have XML TIBET saves you the overhead of converting to JSON, transporting
-JSON and a template to the client, then templating the JSON back into markup.
+If you have XML data TIBET saves you the overhead of converting it to JSON,
+transporting JSON and a template to the client, then merging them back into
+markup.
 
 With unmatched support for XML in the client, TIBET lets you send XML directly
 to the client and use it as a model for data binding or treat it as a view and
 either XSLT it into XHTML or render it as is. All TIBET rendering is done in an
 XHTML/XML context.
+
+For example, you can direct TIBET at an ASP.NET aspx endpoint and use the
+resulting XML response directly, without any need for additional server
+processing or rework.
 
 Whatever your server technology you should keep in mind that TIBET is
 heavily-oriented toward REST-based service access so the most efficient approach
@@ -193,12 +199,18 @@ For projects without an existing investment in a server technology or those
 looking to migrate to a Node.js-based solution we provide the <a
 href="The-TIBET-Server">TIBET Data Server (TDS)</a>.
 
+##### REST easy
+
 The TDS is a REST server specifically designed to support both TIBET and the
 TIBET Sherpa, optimizing your production systems and development workflow.
 
 As a REST server the TDS leverages Node.js along with a number of specific data
-handling and data storage extensions which make it easy to work with JSON, XML,
-CSV, or other data formats live or in the form of test mocks.
+handling and data storage features which make it easy to work with JSON, XML,
+CSV, or other data formats. You can also create simple mappings to route data
+to/from existing service endpoints that would otherwise be inaccessible to the
+client.
+
+##### Live Sourcing
 
 The TDS and Sherpa support immersive development with what we call live
 sourcing. Unlike live reload, with live-sourcing nothing actually reloads;
@@ -210,11 +222,17 @@ capabilities you can make changes in the client and then push those changes to
 the TDS in the form of standard diff/patch files which the TDS uses to update
 your code on the server.
 
+##### Live Syncing
+
 Like the TIBET client, the TDS seamlessly integrates pouchdb to provide a common
 API for synchronization via CouchDB's replication protocol. This storage layer
 means you can leverage a number of <a
 href="https://github.com/Level/levelup/wiki/Modules#storage-back-ends">alternative
 storage backends</a> from MongoDB to CouchDB.
+
+With integrated support for change notification you can configure TIBET and the
+TDS to synchronize their state in real-time, forming the basis for live
+collaborative applications.
 
 #### CouchDB / CouchApps
 
@@ -224,8 +242,8 @@ native HTTP and JSON support make it a perfect server for TIBET.
 
 Combining TIBET and CouchDB gives you several powerful architectural options:
 
-- The TEC Stack: TIBET+Express+CouchDB
-- TIBET+CouchDB: TIBET CouchApp
+- The TEC Stack
+- TIBET+CouchDB
 
 Mix in a little nginx and pm2 for proxying, routing, and process management and
 you have an exceptionally powerful and scalable architecture with either
@@ -233,13 +251,12 @@ approach you choose.
 
 ##### The TEC Stack
 
-The TEC Stack is an extremely scalable architecture that leverages TIBET in the
+The TEC Stack is an extremely scalable architecture that leverages the TIBET
 client, the Express-based TIBET Data Server, and CouchDB.
 
 The interesting thing about the TEC stack is the both the TIBET client and the
-TDS integrate <a target="_blank" href="http://pouchdb.com">pouchdb</a> so all
-three components support CouchDB's replication protocol and changes feed support
-for real-time synchronization across components.
+TDS integrate pouchdb so all three components support CouchDB's replication
+protocol and changes feed for real-time synchronization across components.
 
 Depending on your requirements you can create a TDS-in-the-
 middle, CouchDB-in-the-middle, or dual-port configuration where the
@@ -248,22 +265,20 @@ on your needs.
 
 With a CouchDB-in-the-middle approach you boot TIBET directly out of CouchDB. In
 this model you might use CouchDB as both a data store and as a persistent queue
-where document save operations trigger the TDS to execute tasks in response.
+where specific document save operations trigger the TDS to execute tasks in
+response.
 
 With a TDS-in-the-middle approach you boot TIBET from the TDS. In this model
-route handlers in the TDS respond to client requests and changes to the TDS's
-pouchdb store eventually flow to CouchDB via replication or via direct save
-operations.
+route handlers in the TDS respond to client requests. Changes to the TDS's
+pouchdb store can flow to CouchDB automatically via replication or via direct
+save operations.
 
 With a dual-port approach the TIBET client can boot from either the TDS or
 CouchDB with the other server configured for cors access. The client can then
 choose where to send a particular request without the overhead of an
-intermediate process.
+intermediate server-side process.
 
 ##### TIBET+CouchDB
-
-For certain applications there's an even more interesting approach, one that has
-some unique architectural implications thanks to CouchDB's unique design.
 
 If your server-side requirements are compatible you can eliminate the
 TDS (or other server) and rely on CouchDB directly, reducing server
@@ -292,7 +307,8 @@ application work to the client.
 
 Deploying to the Cloud? Your effort is limited to deploying CouchDB and pushing
 the latest TIBET application content to it. Scaling is accomplished thanks to
-CouchDB clustering and replication. Add nginx as a reverse proxy as needed.
+CouchDB clustering and replication. Add nginx as a reverse proxy and you're good
+to go.
 
 #### Server Recap
 
@@ -304,12 +320,13 @@ TIBET offers some compelling pre-built server options but remember:
 
 | Server Option | Video |
 |:--------------|-------|
-| Any HTTP or WebDAV Server | |
+| Any HTTP Server | |
 | <a href="The-TIBET-Server">TIBET Data Server (TDS)</a> |  |
 | <a href="The-TEC-Stack">The TEC Stack</a> |  |
 | <a href="TIBET-CouchDB">TIBET+CouchDB</a> |  |
+| No (Zero) Server | |
 
-Whatever your server, if it speaks HTTP or WebDAV it'll work with TIBET. Or skip
+Whatever your server, if it speaks HTTP it'll work with TIBET. Or skip
 the server and build launch-from-the-desktop applications using TIBET.
 
 ---

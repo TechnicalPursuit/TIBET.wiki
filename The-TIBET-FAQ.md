@@ -18,19 +18,19 @@ We'll try to get you an anwser as quickly as possible.
 <a href="" name="rightforme"></a>
 ##### Is TIBET right for my project?
 
-TIBET is specifically built for desktop-class web development; development
-focused on mission-critical application suites for Enterprise and Government.
+TIBET is first and foremost a client-side technology but it's not your typical
+web client.
 
-We built TIBET for the desktop not the phone, for applications whose users
-run the application as their primary work task, for applications whose
-users interact with the keyboard so much they may have hidden the mouse, for
-applications that deploy and remain in service for years, for applications
-with dozens (or hundreds) of screens, for applications you're porting from
-VB, Delphi, PowerBuilder or an old mainframe.
+We built TIBET for the desktop not the phone, for applications users run as
+their primary work task, for applications whose users rock the keyboard and
+disregard the mouse, for applications that deploy and remain in service for
+years, for applications with dozens or hundreds of screens, for applications
+you're porting from VB, Delphi, PowerBuilder or an old mainframe; in other
+words, desktop-class mission-critical applications.
 
 If that sounds like your project TIBET may be a good fit. On the other
-hand, if you're building a Web 2.0 site with application-like features TIBET may
-not be optimal.
+hand, if you're building a Web 2.0 site with some application-ish features TIBET
+may not be optimal.
 
 Ask yourself how much of the <a
 href="https://github.com/TechnicalPursuit/TIBET/wiki#stack">full client
@@ -94,7 +94,7 @@ TIBET also boots in PhantomJS 2.0.0 in support of the CLI and test harness.
 
 ##### Does TIBET integrate with other libs?
 
-Yes, depending on the library, but that's normally unnecessary.
+Yes, but it's normally unnecessary.
 
 TIBET already integrates jquery's Sizzle engine and several other leading
 libraries such as bluebird, d3, forge, sinon, and syn while maintaining API
@@ -105,6 +105,11 @@ TIBET also includes hundreds of function primitives and object-oriented types
 which work together in a fully-integrated client-side stack, eliminating the
 need for reverting to a costly and time-consuming a la carte approach to your
 development.
+
+If you feel there's a missing feature we'd encourage you to
+<a target="_blank" href="https://github.com/TechnicalPursuit/TIBET/issues">file
+a feature request</a>. That way the entire community can benefit from a
+supported and fully-integrated module.
 
 ##### Does TIBET run on mobile devices?
 
@@ -241,7 +246,7 @@ options</a>.
 TIBET is Open Source under the OSI-approved <a target="_blank" href="http://opensource.org/licenses/RPL-1.5">Reciprocal Public License (RPL)</a>.
 
 You should read the license but, in short, the RPL requires those who deploy
-applications incorporating RPL code to reciprocate by open sourcing their code.
+applications incorporating RPL'd code to reciprocate by open sourcing their code.
 
 Technical Pursuit Inc., the company behind TIBET, offers privacy waivers which
 allow you to keep your source code private while helping to fund further TIBET
