@@ -25,7 +25,7 @@ We built TIBET for the desktop not the phone, for applications whose users
 run the application as their primary work task, for applications whose
 users interact with the keyboard so much they may have hidden the mouse, for
 applications that deploy and remain in service for years, for applications
-with dozens, even hundreds, of screens, for applications you're porting from
+with dozens (or hundreds) of screens, for applications you're porting from
 VB, Delphi, PowerBuilder or an old mainframe.
 
 If that sounds like your project TIBET may be a good fit. On the other
@@ -124,10 +124,14 @@ No. TIBET is 100% Pure JavaScript.
 No. TIBET is 100% server-agnostic, so much so you can run it without _any_
 server.
 
-The TDS is an option for projects without an existing investment in server
-technology or those looking to migrate to a Node.js-based server. The TDS also
-offers advanced development features for projects taking advantage of the TIBET
-Sherpa, our IDE.
+The <a target="_blank"
+href="http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Server">TIBET Data
+Server (TDS)</a> is
+an option for projects without an existing investment in server technology or
+those looking to migrate to Node.js. The TDS also offers advanced
+development features for projects taking advantage of the <a target="_blank"
+href="http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Sherpa">TIBET
+Sherpa</a>, our IDE.
 
 ### Getting Started
 

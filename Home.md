@@ -38,26 +38,27 @@ In addition to a <a href="#stack">seamless client-side stack</a>, TIBET
 includes <a href="#tools">intelligent tooling</a> that leverages
 configuration data and runtime metadata to optimize your workflow.
 
-TIBET is 100% server-agnostic and can run standalone or with any HTTP server. An
-optional TIBET Data Server is provided for projects looking for a full-stack
-JavaScript solution based on Node.js. TIBET is also optimized for use with
-CouchDB either in conjuction with the TDS or as a pure client/server TIBET
-CouchApp.
+TIBET is 100% server-agnostic and can run standalone or with any HTTP server.
+The optional <a href="The-TIBET-Server">TIBET Data Server (TDS)</a> is provided
+for projects looking for a full-stack JavaScript solution based on Node.js.
+TIBET is also optimized for use with CouchDB either in conjuction with the TDS
+or as a pure client/server <a href="TIBET-CouchDB">TIBET CouchApp</a>.
 
 ---
 
 ## The TIBET Client
 
 TIBET is first and foremost a client-side technology but it's not your typical
-web client; TIBET is specifically built for desktop-class web development for
-Enterprise and Government environments focused on mission-critical web
-applications.
+web client.
+
+TIBET is specifically built for desktop-class web development; development
+focused on mission-critical application suites for Enterprise and Government.
 
 We built TIBET for the desktop not the phone, for applications whose users
 run the application as their primary work task, for applications whose
 users interact with the keyboard so much they may have hidden the mouse, for
 applications that deploy and remain in service for years, for applications
-with dozens, even hundreds, of screens, for applications you're porting from
+with dozens (or hundreds) of screens, for applications you're porting from
 VB, Delphi, PowerBuilder or an old mainframe.
 
 If that sounds like your project read on....
@@ -82,7 +83,7 @@ If, after considering your long-term requirements, you still
 feel TIBET is missing a key feature please <a target="_blank"
 href="https://github.com/TechnicalPursuit/TIBET/issues/new">file a feature
 request</a>. We want TIBET to be your first choice when building desktop-class
-web applications.
+web applications for the Enterprise.
 
 <br/>
 <a name="stack" href="#"></a>
@@ -107,7 +108,7 @@ web applications.
 | <a href="The-TIBET-Tag-System">Custom Tags</a> |  | angular.js
 | <a href="TIBET-XControls">Widgets/Controls</a> |  | bootstrap.js
 
-The core TIBET stack contains the layers experience tells us most applications
+The core TIBET stack contains the layers experience tells us all applications
 eventually need. Additional modules cover a variety of enterprise standards you
 may require.
 
@@ -177,8 +178,8 @@ JSON and a template to the client, then templating the JSON back into markup.
 
 With unmatched support for XML in the client, TIBET lets you send XML directly
 to the client and use it as a model for data binding or treat it as a view and
-either XSLT it into XHTML or render it as is. TIBET saves you overhead and
-development time.
+either XSLT it into XHTML or render it as is. All TIBET rendering is done in an
+XHTML/XML context.
 
 Whatever your server technology you should keep in mind that TIBET is
 heavily-oriented toward REST-based service access so the most efficient approach
@@ -199,21 +200,21 @@ As a REST server the TDS leverages Node.js along with a number of specific data
 handling and data storage extensions which make it easy to work with JSON, XML,
 CSV, or other data formats live or in the form of test mocks.
 
-Like the TIBET client, the TDS integrates <a target="_blank"
-href="http://pouchdb.com">pouchdb</a> to provide a
-common API for synchronization via the CouchDB
-replication protocol. With pouchdb integration you can also
-leverage a number of <a
-href="https://github.com/Level/levelup/wiki/Modules#storage-back-ends">alternative
-storage backends</a> based on your requirements.
-
 The TDS and Sherpa support immersive development with what we call live
 sourcing. Unlike live reload, with live-sourcing nothing actually reloads;
 instead TIBET patches your code, CSS, and template changes in-situ preserving
 your client-side context.
 
-The TDS also responds to Sherpa requests during development, allowing you to
-levearge the power of Node.js and the TIBET CLI directly from the client.
+Live sourcing works in both directions with TIBET. Using the Sherpa's live edit
+capabilities you can make changes in the client and then push those changes to
+the TDS in the form of standard diff/patch files which the TDS uses to update
+your code on the server.
+
+Like the TIBET client, the TDS seamlessly integrates pouchdb to provide a common
+API for synchronization via CouchDB's replication protocol. This storage layer
+means you can leverage a number of <a
+href="https://github.com/Level/levelup/wiki/Modules#storage-back-ends">alternative
+storage backends</a> from MongoDB to CouchDB.
 
 #### CouchDB / CouchApps
 
@@ -240,18 +241,19 @@ TDS integrate <a target="_blank" href="http://pouchdb.com">pouchdb</a> so all
 three components support CouchDB's replication protocol and changes feed support
 for real-time synchronization across components.
 
-The TIBET client can run offline via pouchdb and then sync with either
-the TDS or CouchDB. Depending on your requirements you can create a TDS-in-the-
+Depending on your requirements you can create a TDS-in-the-
 middle, CouchDB-in-the-middle, or dual-port configuration where the
-TIBET client connects to the TDS, CouchDB, or both.
+TIBET client syncs directly to the TDS, to CouchDB, or to both servers depending
+on your needs.
 
-For example, with a CouchDB-in-the-middle approach you can boot TIBET directly
-out of CouchDB and use CouchDB as a persistent queue where document save
-operations trigger the TDS to execute tasks in response to change notifications.
+With a CouchDB-in-the-middle approach you boot TIBET directly out of CouchDB. In
+this model you might use CouchDB as both a data store and as a persistent queue
+where document save operations trigger the TDS to execute tasks in response.
 
-With a TDS-in-the-middle approach you boot TIBET from the TDS and route handlers
-in the TDS respond to client requests and changes to the TDS's pouchdb store
-eventually flow to CouchDB via replication or via direct save operations.
+With a TDS-in-the-middle approach you boot TIBET from the TDS. In this model
+route handlers in the TDS respond to client requests and changes to the TDS's
+pouchdb store eventually flow to CouchDB via replication or via direct save
+operations.
 
 With a dual-port approach the TIBET client can boot from either the TDS or
 CouchDB with the other server configured for cors access. The client can then
@@ -261,15 +263,15 @@ intermediate process.
 ##### TIBET+CouchDB
 
 For certain applications there's an even more interesting approach, one that has
-some unique archictural implications thanks to CouchDB's unique design.
+some unique architectural implications thanks to CouchDB's unique design.
 
 If your server-side requirements are compatible you can eliminate the
 TDS (or other server) and rely on CouchDB directly, reducing server
 overhead dramatically.
 
-As a client framework built entirely offline TIBET is uniquely qualified to take
-advantage of the CouchApp approach, so much so that we provide built-in
-support for it.
+As an "offline-first" client framework, TIBET is uniquely qualified to take
+advantage of the CouchApp approach, so much so that we provide built-in support
+for it.
 
 To create a TIBET-based CouchApp, just type:
 
@@ -277,10 +279,11 @@ To create a TIBET-based CouchApp, just type:
 tibet clone {{appname}} --dna couchapp
 ```
 
-TIBET will create a new application complete with `tibet` commands specific to
-creating and updating your CouchDB content. Within a few minutes you'll have
-a TIBET application in which all application resources are served directly out
-of a CouchDB database.
+In response to the above command TIBET will create a new application complete
+with `tibet` commands specific to creating and updating your CouchDB content.
+
+Within a few minutes you'll have a TIBET application in which all application
+resources are served directly out of a CouchDB database.
 
 The interesting thing about this model is that by replicating your CouchDB
 instance you're automatically scaling your application, an application that's
@@ -349,8 +352,9 @@ information.
 
 **Both `tibet reflect` and `tibet apropos` work on your code as well.**
 
-TIBET's runtime data covers both "lib" and "app" so your team can leverage the
-same automatic documentation support for your application code and components.
+TIBET's tools use runtime metadata and their knowledge of your code to produce
+documentation for both the library and your application code. All you need to do
+is use jsdoc3 comment syntax and place your comments inside the method body.
 
 <a name="tutorials" href="#"></a>
 #### Tutorials
