@@ -22,14 +22,13 @@ TIBET is first and foremost a client-side technology but it's not your typical
 web client.
 
 We built TIBET for the desktop not the phone, for applications users run as
-their primary work task, for applications whose users rock the keyboard and
-disregard the mouse, for applications that deploy and remain in service for
-years, for applications with dozens or hundreds of screens, for applications
-you're porting from VB, Delphi, PowerBuilder or an old mainframe; in other
-words, desktop-class mission-critical applications.
+a key task, applications whose users rely on the keyboard and
+disregard the mouse, applications in service for years, applications with dozens
+or hundreds of screens, applications you may be porting from VB, Delphi,
+PowerBuilder or an old mainframe.
 
 If that sounds like your project TIBET may be a good fit. On the other
-hand, if you're building a Web 2.0 site with some application-ish features TIBET
+hand, if you're building a Web 2.0 site with application-like features TIBET
 may not be optimal.
 
 Ask yourself how much of the <a
@@ -74,11 +73,11 @@ to support.
 
 For applications with a login page TIBET uses a unique two-phase booting
 approach so you boot the TIBET library in parallel with the login process and
-independently of application-specific code, improving user-perceived startup
-times dramatically.
+independently of application-specific code for nearly-instant user-perceived
+startup times.
 
 Upcoming improvements to our code condenser and code analysis tools should allow
-us to reduce those times even further as we approach our final 5.0 release.
+us to reduce those times even further over time.
 
 ##### What browsers does TIBET support?
 
@@ -182,9 +181,9 @@ via the `:reflect` command:
 First, let's point out that TIBET is not limited to use with CouchDB.
 
 You can use TIBET with any HTTP or WebDAV server, and couple that server to any
-database backend you like. If you're using the TDS you have access to an
-integrated <a target="_blank" href="http://pouchdb.com">pouchdb</a> interface
- which allows you to leverage a number of <a target="_blank"
+database backend you like. If you're using the TDS you have access to a
+LevelUP-compatible interface which allows you to leverage a number of
+<a target="_blank"
 href="https://github.com/Level/levelup/wiki/Modules#storage-back-ends">storage
 backends</a>.
 
@@ -231,12 +230,7 @@ can to help you be successful with your project.
 Absolutely!
 
 You can use TIBET with any HTTP or WebDAV server, and couple that server to any
-database backend you like. If you're using the TDS you have access to an
-integrated <a target="_blank" href="http://pouchdb.com">pouchdb</a> interface
- which allows you to leverage a number of <a target="_blank"
-href="https://github.com/Level/levelup/wiki/Modules#storage-back-ends">storage
-options</a>.
-
+database backend you like. LevelUP-compatibility is built in.
 
 
 ### Licensing
@@ -256,9 +250,10 @@ href="http://www.technicalpursuit.com/license.xhtml">http://www.technicalpursuit
 ##### Is TIBET Open Source?
 
 Yes. TIBET's license is approved by the <a target="_blank" href="http://opensource.org">
-Open Source Initiative (OSI)</a>.
+Open Source Initiative (OSI)</a>, the organization responsible for maintaining
+the official definition of Open Source.
 
-##### Is TIBET free?
+##### Is TIBET free (as in beer) ?
 
 That depends on you. If you open source your code then TIBET is free of cost. If
 you want to keep source code for a particular application private you can

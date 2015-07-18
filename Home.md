@@ -12,11 +12,11 @@ JavaScript.
 
 ##### Watch TIBET in action on the <a target="_blank" href="https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A">TIBET JavaScript Channel</a>.
 
-##### Code along with the <a href="TIBET-Quickstart-Guide" target="_blank">Quickstart Guide</a> and <a href="TIBET-Essentials" target="_blank">TIBET Essentials</a>.
+##### Code along with the <a href="TIBET-Quickstart-Guide" target="_blank">Quickstart Guide</a> and <a href="TIBET-Essentials" target="_blank">TIBET Essentials</a> docs.
 
 ##### Review the <a href="The-TIBET-FAQ" target="_blank">TIBET FAQ</a> for answers to the most common questions.
 
-##### Scan the <a href="The-TIBET-Roadmap" target="_blank">TIBET Roadmap</a> for a look at our planned updates.
+##### Scan the <a href="The-TIBET-Roadmap" target="_blank">TIBET Roadmap</a> for a look at planned features and services.
 
 ##### Read the <a href="TIBET-Release-Notes" target="_blank">Release Notes</a> for updates, changes, API deprecations, etc.
 
@@ -61,13 +61,18 @@ TIBET is first and foremost a client-side technology but it's not your typical
 web client.
 
 We built TIBET for the desktop not the phone, for applications users run as
-their primary work task, for applications whose users rock the keyboard and
-disregard the mouse, for applications that deploy and remain in service for
-years, for applications with dozens or hundreds of screens, for applications
-you're porting from VB, Delphi, PowerBuilder or an old mainframe; in other
-words, desktop-class mission-critical applications.
+a key task, applications whose users rely on the keyboard and
+disregard the mouse, applications in service for years, applications with dozens
+or hundreds of screens, applications you may be porting from VB, Delphi,
+PowerBuilder or an old mainframe.
 
-If that sounds like your project read on....
+If that sounds like your project TIBET may be a good fit. On the other
+hand, if you're building a Web 2.0 site with application-like features TIBET
+may not be optimal.
+
+Ask yourself how much of the <a href="#stack">full client stack</a> you're going
+to need long-term. If you envision needing a significant client stack TIBET
+should be a great fit.
 
 #### The Client Stack
 
@@ -83,19 +88,19 @@ enterprise web application:
 
 | TIBET Layer | Video | Alternative
 |:------------|-------|-------------------:
-| <a href="TIBET-Configuration">Configuration</a> |  |  |
+| <a href="TIBET-Configuration">Configuration</a> |  | - |
 | <a href="The-TIBET-Loader">Loading</a> |  | require.js
 | <a href="TIBET-Logging">Logging</a> |  | log4javascript
 | <a href="TIBET-Primitives">Primitives</a> |  | has.js + underscore.js
 | <a href="TIBET-OO">OO & Traits</a> |  | class.js + traits.js
 | <a href="TIBET-Signaling">Signaling</a> |  | backbone.js
-| <a href="TIBET-Services">Services</a> |  |  |
+| <a href="TIBET-Services">Services</a> |  | - |
 | <a href="TIBET-URIs">Data Models</a> |  | jquery.js + backbone.js
 | <a href="TIBET-Paths">Query Paths</a> |  | jquery + jsonpath + xpath.js
-| <a href="TIBET-Localization">Localization/I18N</a> |  |  |
+| <a href="TIBET-Localization">Localization/I18N</a> |  | - |
 | <a href="TIBET-Routing">Routing & History</a> |  | director + history.js
 | <a href="TIBET-State-Management">State Management</a> |  | javascript-state-machine
-| <a href="TIBET-Permissions">Permissions</a> |  |  |
+| <a href="TIBET-Permissions">Permissions</a> |  | - |
 | <a href="TIBET-Templating">Templating</a> |  | angular.js
 | <a href="TIBET-Data-Binding">Data Binding</a> |  | angular.js
 | <a href="The-TIBET-Tag-System">Custom Tags</a> |  | angular.js
@@ -104,19 +109,18 @@ enterprise web application:
 The core TIBET stack contains the layers experience tells us all applications
 eventually need. Additional modules cover a variety of enterprise standards you
 may require including JSON Schema, XML Schema, JSON Path, XPath,
-XSLT, XMPP, vCard, SOAP, TMX, and more. TIBET truly has unmatched standards
-support, particularly for XML.
+XSLT, XMPP, vCard, SOAP, TMX, and more. If you're dealing with enterprise XML
+TIBET is unmatched.
 
 We've worked hard to make TIBET best of breed at every level. Where we've
-fallen short of that goal for a specific layer we believe TIBET's seamless
-integration offsets any incremental advantages from a particular a la carte
-alternative. Optimizing subsystems often results in sub-optimal systems and our
-goal is a seamless full-stack solution.
+inevitably fallen short of that goal for a specific layer we believe TIBET's
+seamless integration offsets any incremental advantages from a particular a la
+carte layer.
 
-If you feel TIBET is missing a key feature please <a target="_blank"
-href="https://github.com/TechnicalPursuit/TIBET/issues">file a feature
-request</a>. We want TIBET to be your first choice when building desktop-class
-web applications.
+Optimizing subsystems often results in sub-optimal systems and our
+goal is a full-stack solution supportable for the decade-long
+lifespan of typical enterprise applications; one that solves not just the
+technical but the tooling issues impacting enterprise web apps.
 
 ---
 
@@ -132,27 +136,28 @@ time these tools matured to the point where they became integral to the TIBET
 ecosystem, something we can't imagine working without; we think you'll agree
 once you use them.
 
+We're passionate about browser-based development, particularly fine-grained
+context-sensitive development that lets you stay in the flow and avoid reloads,
+compile cycles, and anything else that lowers productivity. Our tools reflect
+that passion.
+
+
 <a name="tools" href="#"></a>
 
 | TIBET tool | Video | Alternative |
 |:-----------|-------|------------:
 | <a href="TIBET-Testing">TP.test.*</a> |  | jasmine + sinon + syn
-| <a href="The-TIBET-Command-Line">TIBET CLI</a> |  | grunt / gulp / shelljs
-| <a href="The-TIBET-Shell">TIBET Shell (TSH)</a> |  |  |
-| <a href="The-TIBET-Console">TIBET Console (TDC)</a> |  |  |
-| <a href="The-TIBET-Sherpa">TIBET Sherpa&#8482;</a> |  |  |
+| <a href="The-TIBET-Command-Line">TIBET CLI</a> |  | ( grunt \| gulp ) + shelljs
+| <a href="The-TIBET-Shell">TIBET Shell (TSH)</a> |  | - |
+| <a href="The-TIBET-Console">TIBET Console (TDC)</a> |  | - |
+| <a href="The-TIBET-Sherpa">TIBET Sherpa&#8482;</a> |  | - |
 
 
 *Other than the CLI and Server (TDS) all of TIBET's tools run entirely
 in the browser and are built with TIBET itself. The CLI and Server are built
 using Node.js.*
 
-We're passionate about browser-based development, particularly fine-grained
-context-sensitive development that lets you stay in the flow and avoid reloads,
-compile cycles, and anything else that lowers productivity. Our tools reflect
-that passion.
-
-Check them out on the <a target="_blank" href="https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A">TIBET JavaScript Channel</a>.
+Watch TIBET's tools in action on the <a target="_blank" href="https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A">TIBET JavaScript Channel</a>.
 
 ---
 
@@ -169,29 +174,40 @@ and supporting standalone desktop applications built in pure JavaScript.
 Most of you will use a server though, and the good news is TIBET can work with
 virtually any server provided that server can speak HTTP.
 
-#### Legacy Servers - HTTP, WebDAV, XML
+#### Legacy Servers - HTTP, WebDAV, JSON, XML
 
 If you already have an HTTP or WebDAV server you can use it with TIBET. The
 TIBET client provides native support for the full HTTP and WebDAV verb set.
-
-If you have XML data TIBET saves you the overhead of converting it to JSON,
-transporting JSON and a template to the client, then merging them back into
-markup.
-
-With unmatched support for XML in the client, TIBET lets you send XML directly
-to the client and use it as a model for data binding or treat it as a view and
-either XSLT it into XHTML or render it as is. All TIBET rendering is done in an
-XHTML/XML context.
-
-For example, you can direct TIBET at an ASP.NET aspx endpoint and use the
-resulting XML response directly, without any need for additional server
-processing or rework.
 
 Whatever your server technology you should keep in mind that TIBET is
 heavily-oriented toward REST-based service access so the most efficient approach
 is to focus on creating REST endpoints rather than vending pages to the TIBET
 client. While the latter approach can work you will be sacrificing much of the
 potential benefit of a TIBET solution.
+
+##### JSON
+
+JavaScript Object Notation (JSON) is an alternative to XML that's often used
+when building new RESTful APIs. As a pure JavaScript technology TIBET supports
+JSON natively, allowing you to leverage JSON for data transport and storage.
+
+TIBET also includes full support for JSONPath, an XPath-like query language for
+JSON data that TIBET leverages to support direct data-binding to JSON content.
+
+##### XML
+
+If your server vends XML TIBET can save you the overhead of converting to JSON,
+transporting JSON+template to the client, then merging them back into
+markup.
+
+For example, you can direct TIBET at an ASP.NET endpoint and use the
+resulting XML response directly, without any need for additional server
+processing or rework.
+
+TIBET lets you send XML directly to the client and use it as a model for data
+binding or treat it as a "view" and either XSLT it into XHTML or render and
+style it without change.
+
 
 #### The TIBET Data Server (TDS)
 
