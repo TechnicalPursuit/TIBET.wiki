@@ -1,7 +1,7 @@
 ### 0.5.0 Developer Preview
 
 We began modernizing TIBET for HTML5 and Node.js in late 2013 and completed that
-work at the end of Q2 2015. The TIBET 0.5.0 Developer Preview is the result.
+work at the end of Q3 2015. The TIBET 0.5.0 Developer Preview is the result.
 
 With this developer release all core functionality is in place and the APIs are
 stable; in fact, many date back to the 0.1.0 release circa 2001. Most of the

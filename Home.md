@@ -61,7 +61,7 @@ TIBET is first and foremost a client-side technology but it's not your typical
 web client.
 
 We built TIBET for the desktop not the phone, for applications users run as
-a key task, applications whose users rely on the keyboard and
+a primary task, applications whose users rely on the keyboard and often
 disregard the mouse, applications in service for years, applications with dozens
 or hundreds of screens, applications you may be porting from VB, Delphi,
 PowerBuilder or an old mainframe.
@@ -90,21 +90,21 @@ enterprise web application:
 |:------------|-------|-------------------:
 | <a href="TIBET-Configuration">Configuration</a> |  | - |
 | <a href="The-TIBET-Loader">Loading</a> |  | require.js
+| <a href="TIBET-Localization">Localization/I18N</a> |  | - |
 | <a href="TIBET-Logging">Logging</a> |  | log4javascript
 | <a href="TIBET-Primitives">Primitives</a> |  | has.js + underscore.js
 | <a href="TIBET-OO">OO & Traits</a> |  | class.js + traits.js
-| <a href="TIBET-Signaling">Signaling</a> |  | backbone.js
-| <a href="TIBET-Services">Services</a> |  | - |
-| <a href="TIBET-URIs">Data Models</a> |  | jquery.js + backbone.js
-| <a href="TIBET-Paths">Query Paths</a> |  | jquery + jsonpath + xpath.js
-| <a href="TIBET-Localization">Localization/I18N</a> |  | - |
-| <a href="TIBET-Routing">Routing & History</a> |  | director + history.js
 | <a href="TIBET-State-Management">State Management</a> |  | javascript-state-machine
 | <a href="TIBET-Permissions">Permissions</a> |  | - |
-| <a href="TIBET-Templating">Templating</a> |  | angular.js
+| <a href="TIBET-Services">Services</a> |  | - |
+| <a href="TIBET-Signaling">Signaling</a> |  | backbone.js
+| <a href="TIBET-URIs">Data Models</a> |  | backbone.js
+| <a href="TIBET-Paths">Query Paths</a> |  | jquery + jsonpath + xpath.js
+| <a href="TIBET-Routing">Routing & History</a> |  | director + history.js \| angular.js
+| <a href="TIBET-Templating">Templating</a> |  | handlebars \| angular.js
 | <a href="TIBET-Data-Binding">Data Binding</a> |  | angular.js
 | <a href="The-TIBET-Tag-System">Custom Tags</a> |  | angular.js
-| <a href="TIBET-XControls">Widgets/Controls</a> |  | bootstrap.js
+| <a href="TIBET-XControls">Widgets/Controls</a> |  | bootstrap.js \| react
 
 The core TIBET stack contains the layers experience tells us all applications
 eventually need. Additional modules cover a variety of enterprise standards you
@@ -113,14 +113,14 @@ XSLT, XMPP, vCard, SOAP, TMX, and more. If you're dealing with enterprise XML
 TIBET is unmatched.
 
 We've worked hard to make TIBET best of breed at every level. Where we've
-inevitably fallen short of that goal for a specific layer we believe TIBET's
+fallen short of that goal for a specific layer we believe TIBET's
 seamless integration offsets any incremental advantages from a particular a la
 carte layer.
 
-Optimizing subsystems often results in sub-optimal systems and our
-goal is a full-stack solution supportable for the decade-long
-lifespan of typical enterprise applications; one that solves not just the
-technical but the tooling issues impacting enterprise web apps.
+Optimizing subsystems often results in sub-optimal systems. Our
+goal is a full-stack supportable for the decade-long lifespan of typical
+enterprise applications; one that solves not just the technical but the business
+issues impacting enterprise web development.
 
 ---
 
@@ -149,7 +149,7 @@ that passion.
 | <a href="TIBET-Testing">TP.test.*</a> |  | jasmine + sinon + syn
 | <a href="The-TIBET-Command-Line">TIBET CLI</a> |  | ( grunt \| gulp ) + shelljs
 | <a href="The-TIBET-Shell">TIBET Shell (TSH)</a> |  | - |
-| <a href="The-TIBET-Console">TIBET Console (TDC)</a> |  | - |
+| <a href="The-TIBET-Console">TIBET Console (TDC)</a> |  | Chrome DevTools |
 | <a href="The-TIBET-Sherpa">TIBET Sherpa&#8482;</a> |  | - |
 
 
@@ -171,7 +171,7 @@ As mentioned earlier, TIBET is at its heart a client-side framework, so much so
 it can run without a server of any kind, launching directly from the file system
 and supporting standalone desktop applications built in pure JavaScript.
 
-Most of you will use a server though, and the good news is TIBET can work with
+Most of you will use a server though and the good news is TIBET can work with
 virtually any server provided that server can speak HTTP.
 
 #### Legacy Servers - HTTP, WebDAV, JSON, XML
@@ -290,14 +290,14 @@ pouchdb store can flow to CouchDB automatically via replication or via direct
 save operations.
 
 With a dual-port approach the TIBET client can boot from either the TDS or
-CouchDB with the other server configured for cors access. The client can then
+CouchDB with the other server configured for CORS access. The client can then
 choose where to send a particular request without the overhead of an
 intermediate server-side process.
 
 ##### TIBET+CouchDB
 
 If your server-side requirements are compatible you can eliminate the
-TDS (or other server) and rely on CouchDB directly, reducing server
+TDS (or other app server) and rely on CouchDB directly, reducing server
 overhead dramatically.
 
 As an "offline-first" client framework, TIBET is uniquely qualified to take
@@ -307,7 +307,7 @@ for it.
 To create a TIBET-based CouchApp, just type:
 
 ```
-tibet clone {{appname}} --dna couchapp
+tibet clone {{appname}} --dna couch
 ```
 
 In response to the above command TIBET will create a new application complete
@@ -358,8 +358,8 @@ respectively.
 
 | TIBET Service | Available |
 |:--------------------------|-----------:
-| <a href="The-TIBET-Tag-Store">Tag Store&#8482;</a> | 2015
-| <a href="TIBET-Summit">TIBET Summit&#8482;</a> | 2016
+| <a href="The-TIBET-Tag-Store">Tag Store&#8482;</a> | Q1 2016
+| <a href="TIBET-Summit">TIBET Summit&#8482;</a> | Q2 2016
 
 The Tag Store is intended to provide you with an easy way to share custom tags
 across your internal projects and for tag authors to share tags publicly if they
@@ -387,7 +387,9 @@ information.
 
 TIBET's tools use runtime metadata and their knowledge of your code to produce
 documentation for both the library and your application code. All you need to do
-is use jsdoc3 comment syntax and place your comments inside the method body.
+is use jsdoc3 comment syntax and place your comments inside the method body. See
+the TIBET source code for examples on how to author for live runtime access
+to comment text.
 
 <a name="tutorials" href="#"></a>
 #### Tutorials

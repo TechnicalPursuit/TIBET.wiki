@@ -22,7 +22,7 @@ TIBET is first and foremost a client-side technology but it's not your typical
 web client.
 
 We built TIBET for the desktop not the phone, for applications users run as
-a key task, applications whose users rely on the keyboard and
+a primary task, applications whose users rely on the keyboard and often
 disregard the mouse, applications in service for years, applications with dozens
 or hundreds of screens, applications you may be porting from VB, Delphi,
 PowerBuilder or an old mainframe.
@@ -212,7 +212,7 @@ No other storage product offers us that level of power and flexibility.
 Type the following, replacing {{appname}} with your desired project name:
 
 <pre>
-    tibet clone {{appname}} --dna couchapp
+    tibet clone {{appname}} --dna couch
 </pre>
 <br/>
 See the <a
