@@ -21,11 +21,11 @@ We'll try to get you an anwser as quickly as possible.
 TIBET is first and foremost a client-side technology but it's not your typical
 web client.
 
-We built TIBET for the desktop not the phone, for applications users run as
-a primary task, applications whose users rely on the keyboard and often
-disregard the mouse, applications in service for years, applications with dozens
-or hundreds of screens, applications you may be porting from VB, Delphi,
-PowerBuilder or an old mainframe.
+We built TIBET for enterprise applications, applications users run as their
+primary task, applications whose users depend on the keyboard and disregard the
+mouse, applications in service for years, applications with dozens or hundreds
+of screens, applications you may be porting from VB, Delphi, PowerBuilder or an
+old mainframe.
 
 If that sounds like your project TIBET may be a good fit. On the other
 hand, if you're building a Web 2.0 site with application-like features TIBET
