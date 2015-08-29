@@ -294,7 +294,7 @@ this model you might use CouchDB as both a data store and as a persistent queue
 where specific document save operations trigger the TDS to execute tasks in
 response.
 
-With a dual-port approach the TIBET client can boot from either the TDS or
+With a triangle approach the TIBET client can boot from either the TDS or
 CouchDB with the other server configured for CORS access. The client can then
 choose where to send a particular request without the overhead of an
 intermediate server-side process.
@@ -317,7 +317,7 @@ tibet clone {{appname}} --dna couch
 In response to the above command TIBET will create a new application complete
 with `tibet` commands specific to creating and updating your CouchDB content.
 
-Within a few minutes you'll have a TIBET application in which all application
+In minutes you'll have a TIBET application in which all application
 resources are served directly out of a CouchDB database.
 
 The interesting thing about this model is that by replicating your CouchDB
@@ -328,30 +328,6 @@ application work to the client.
 Deploying to the Cloud? Your effort is limited to deploying CouchDB and pushing
 the latest TIBET application content to it. Scaling is accomplished thanks to
 CouchDB clustering and replication. No other solution can match TIBET+CouchDB.
-
-##### Desktop
-
-TIBET is perhaps the only web development framework that was built entirely
-offline.
-
-Since our earliest days we've built TIBET by launching it from the file system
-rather than a web server, in part to ensure we never became dependent on
-services or features that would be unavailable should the network fail.
-
-This "offline-first" mindset has helped TIBET remain server-agnostic and helped
-us to support the emerging Electron JavaScript runtime to create true desktop
-applications.
-
-To create a TIBET-based desktop application leveraging Electron just type:
-
-```
-tibet clone {{appname}} --dna electron
-```
-
-It's that simple. Type `tibet start` and your new desktop application will start
-running, giving you access to all of TIBET and Node.js to create powerful
-desktop applications for Mac, Windows, and Linux using HTML5, CSS3,
-and.Javascript.
 
 #### Server Recap
 
@@ -367,11 +343,78 @@ TIBET offers some compelling pre-built server options but remember:
 | <a href="The-TIBET-Server">TIBET Data Server (TDS)</a> |  |
 | <a href="The-TEC-Stack">The TEC Stack</a> |  |
 | <a href="TIBET-CouchDB">TIBET+CouchDB</a> |  |
-| <a href="TIBET-Electron">TIBET+Electron</a> |  |
-| No (Zero) Server | |
 
 Whatever your server, if it speaks HTTP it'll work with TIBET. Or skip
 the server and build launch-from-the-desktop applications using TIBET.
+
+## Desktop
+
+Since our earliest days we've built TIBET by launching it from the file system
+rather than a web server, in part to ensure we never became dependent on
+services or features that would be unavailable should the network fail.
+
+We've continued to follow this approach throughout our development process with
+the result that TIBET is fully capable of launching and running offline full
+time.
+
+#### File System
+
+One result of our offline-first approach is that you can create simple
+file-based applications without a server. We've built personal finance managers
+and bookmark processing tools this way. It's a great way to prototype new
+functionality as well.
+
+You can create applications that use only the file system with `noserver` dna:
+
+```
+tibet clone {{appname}} --dna noserver
+```
+
+Using `tibet start` with this dna will cause your system's `open` call to be
+invoked on the index.html file for your application, opening it in your default
+browser.
+
+*NOTE: browser-specific security flags are often required for this approach.*
+
+If you want to build a desktop application that doesn't have to worry about
+browser security settings you can leverage the Electron platform.
+
+#### Electron
+
+Electron is a platform built from a combination of Node.js and Chrome, giving
+you access to the "server-side" functionality of Node.js and the "client-side"
+rendering capabilities of the Chrome browser. Applications built on Electron run
+on MacOS, Windows, and Linux.
+
+To create a TIBET-based desktop application leveraging Electron just type:
+
+```
+tibet clone {{appname}} --dna electron
+```
+
+It's that simple.
+
+Type `tibet start` and your new desktop application will start
+running, giving you access to all of TIBET and Node.js to create powerful
+desktop applications for Mac, Windows, and Linux using HTML5, CSS3,
+and.Javascript.
+
+#### Desktop Recap
+
+TIBET is perhaps the only web development tool built entirely offline. One
+pleasant side-effect of this approach is that TIBET is uniquely suited to
+building standalone desktop applications due to its broad range of
+functionality and lack of server dependencies.
+
+<a name="desktop" href="#"></a>
+
+| Desktop Option | Video |
+|:--------------|-------|
+| <a href="TIBET-Electron">TIBET+Electron</a> |  |
+| No (Zero) Server | |
+
+If you're looking for a way to build cross-platform applications quickly and
+easily you should give TIBET+Electron a try.
 
 ---
 
@@ -401,10 +444,15 @@ applications.
 
 #### API Docs
 
+##### tibet reflect
+
 API documentation is generated by the `tibet reflect` command which leverages
-runtime metadata from your installed TIBET release to provide up-to-date docs.
+runtime metadata from your installed TIBET release to provide up-to-date docs
+that are specific to your TIBET release.
 
 With TIBET installed use `tibet help reflect` from your command line for more information on how to use the `tibet reflect` command.
+
+##### tibet apropos
 
 If you aren't sure what you're looking for you can use `tibet apropos` to query
 TIBET's runtime metadata for types, methods, and other objects which may relate
@@ -431,8 +479,6 @@ project.
 - <a href="TIBET-TodoMVC"
   target="_blank">TodoMVC</a> - A focused tutorial for
 building <a href="http://todomvc.com/" target="_blank">TodoMVC</a> in TIBET.
-- <a href="TIBET-CouchDB"
-  target="_blank">TIBET+CouchDB</a> - Building a simple CouchApp in TIBET.
 
 
 <a name="guidelines" href="#"></a>
