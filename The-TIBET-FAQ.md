@@ -319,3 +319,9 @@ TIBET's co-author and evangelist, mentioned that China no longer called Tibet by
 that name. He suggested we call our library TIBET in the hope that if it became
 popular it would continue to bring awareness to the ongoing situation in Tibet.
 
+We recommend visiting <a target="_blank" href="http://www.savetibet.org">The
+International Campaign For TIBET</a>, the <a target="_blank"
+href="http://www.tibet-house-trust.co.uk/">TIBET House Trust</a>, and the
+<a target="_blank" href="http://tibetanvillageproject.org">Tibetan Village
+Project</a> for more information on the situation in Tibet.
+
