@@ -2,18 +2,21 @@
 
 Back in 1997 we built a 50,000 line JavaScript application that ran entirely in
 the browser using nothing but JSON on the wire to communicate with an Oracle
-database. To organize the code via types we used a `.clone()` method similar to
-today's `.extends()`. It worked. But it didn't scale well and it led to a very
-brittle inheritance and message-overriding model.
+database.
+
+To simulate true inheritance we used a `.clone()` method similar to
+today's common `.extends()` routines. It worked, but it didn't scale to large
+codebases and it led to a very brittle inheritance and message-overriding model.
 
 As we continued to develop in JavaScript we found ourselves needing a much
 better way of managing inheritance and the things which naturally follow
-including reflection, invoking or overriding supertype methods, etc. So we
-created it.
+including reflection, invoking or overriding supertype methods, etc. The result
+is the TIBET OO subsystem.
 
-TIBET is a classical type-based object-oriented platform with a metaobject
-system supporting reflection, delegation, missing methods, and more. Most
-importantly it's all implemented as 100% pure JavaScript.
+TIBET is a classical, type-based, object-oriented platform with a full
+metaobject system supporting reflection, delegation, traits, and more.
+Most importantly it's all implemented as 100% pure JavaScript and requires no
+compilation or other development overhead.
 
 ### OO Goals
 
@@ -26,20 +29,22 @@ The primary goals of TIBET's OO subsystem include:
 ### The TIBET Dialect
 
 To support our feature requirements TIBET uses functions rather than several
-commonly used JavaScript keywords and idioms. You can think of it as an
-opinionated dialect of JavaScript. A strongly opinionated dialect.
+commonly used JavaScript keywords and idioms, what Douglas Crockford refers to
+as `method methods`. You can think of these methods as an opinionated dialect of
+JavaScript.
 
-For example, TIBET uses a `.construct()` method rather than the `new` keyword to
-create new instances. Likewise, TIBET uses `.set()` and `.get()` methods rather
-than direct property access for all attribute manipulations.
+For example, TIBET uses `defineMethod` and `defineAttribute` rather that simple
+object containers or direct prototype access. These methods provide both a
+simpler conceptual model and a way for TIBET to collect valuable runtime
+metadata.
 
-Our [TIBET For JavaScript Programmers](TIBET-For-JavaScript-Programmers) document gives you the full list
-of differences when writing TIBET rather than native JavaScript. It's
-not a huge list, but some of the changes aren't optional if you want
-your TIBET applications to function properly.
+Similarly, TIBET uses a `.construct()` method rather than the `new` keyword to
+create new instances. To enhance encapsulation, TIBET uses `.set()` and `.get()`
+methods rather than direct property access for all attribute manipulations.
 
-As that document discusses, most of our changes follow from our decision to make
-TIBET a classical OO platform.
+Our [TIBET For JavaScript Programmers](TIBET-For-JavaScript-Programmers) guide
+provides a full discussion of TIBET's meta-methods, methods that ultimately help
+you write more powerful and maintainable code.
 
 # OO Definitions
 

@@ -22,10 +22,10 @@ TIBET is first and foremost a client-side technology but it's not your typical
 web client.
 
 We built TIBET for enterprise applications, applications users run as their
-primary task, applications whose users depend on the keyboard and disregard the
-mouse, applications in service for years, applications with dozens or hundreds
-of screens, applications you may be porting from VB, Delphi, PowerBuilder or an
-old mainframe.
+primary task, applications whose users depend on the keyboard and often
+disregard the mouse, applications in service for years, applications with dozens
+or hundreds of screens, applications you may be porting from VB, Delphi,
+PowerBuilder or an old mainframe.
 
 If that sounds like your project TIBET may be a good fit. On the other
 hand, if you're building a Web 2.0 site with application-like features TIBET
@@ -300,9 +300,8 @@ accordance with the terms of your current support contract.
 ##### What is your business model?
 
 If you're an enterprise and you're worried about the stability and longevity of
-the platform and vendor you choose, well, that's good :). We've been backing
-TIBET since 1999 and we're still here, still keeping it fresh, current, and
-powerful.
+the platform and vendor you choose, well, that's good :). We've been in business
+since 1999 and we're still here, still keeping TIBET fresh, current, and powerful.
 
 We generate revenue in three ways: TIBET support contracts, TIBET privacy
 waivers, and custom TIBET development. As we bring our Cloud-based services, the
@@ -323,5 +322,5 @@ We recommend visiting <a target="_blank" href="http://www.savetibet.org">The
 International Campaign For TIBET</a>, the <a target="_blank"
 href="http://www.tibet-house-trust.co.uk/">TIBET House Trust</a>, and the
 <a target="_blank" href="http://tibetanvillageproject.org">Tibetan Village
-Project</a> for more information on the situation in Tibet.
+Project</a> for information on how you can help Tibet.
 

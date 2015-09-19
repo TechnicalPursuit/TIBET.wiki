@@ -15,8 +15,8 @@ news. We're not writing articles in sections -- we're building _applications_.
 There are no elements in HTML5 for a menu bar, a toolbar, a status bar, tabs,
 dialog panels, drawers, tree-grids, or enterprise-level data tables. There's no
 markup for business graphics such as bar chart, line chart, etc. The gap is
-huge. Building these out of native HTML5 is certainly possible, but that's an
-approach devoid of leverage. It won't scale.
+huge. Building these out of native HTML5 is possible, but that's an
+approach devoid of leverage and semantics.
 
 The TIBET Tag System is a layer of infrastructure built atop the TIBET
 [Kernel](The-TIBET-Kernel), [Grid](The-TIBET-Grid), and [Shell](The-TIBET-Shell)

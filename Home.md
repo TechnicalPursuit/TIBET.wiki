@@ -43,7 +43,7 @@ reducing the need for costly gurus, ninjas, and rock stars.
 open source <a href="http://www.technicalpursuit.com/html/license.xhtml">privacy
 waivers</a>, and
 <a href="http://www.technicalpursuit.com/html/solutions.xhtml">development services</a> are available
-from Technical Pursuit Inc., the company behind TIBET since 1999.
+from Technical Pursuit Inc., the company behind TIBET.
 
 #### See TIBET in action on the <a target="_blank" href="https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A">TIBET JavaScript Channel</a>.
 
@@ -55,10 +55,10 @@ TIBET is first and foremost a client-side technology but it's not your typical
 web client.
 
 We built TIBET for enterprise applications, applications users run as their
-primary task, applications whose users depend on the keyboard and disregard the
-mouse, applications in service for years, applications with dozens or hundreds
-of screens, applications you may be porting from VB, Delphi, PowerBuilder or an
-old mainframe.
+primary task, applications whose users depend on the keyboard and often
+disregard the mouse, applications in service for years, applications with dozens
+or hundreds of screens, applications you may be porting from VB, Delphi,
+PowerBuilder or an old mainframe.
 
 In the table below we've listed each layer of the TIBET client stack along with
 typical a la carte alternatives used in the creation of custom client stacks.
