@@ -80,7 +80,7 @@ framework:
 | <a href="TIBET-Localization">Localization/I18N</a> |  | - |
 | <a href="TIBET-Signaling">Signaling</a> |  | backbone
 | <a href="TIBET-URIs">Data Models</a> |  | backbone \| angular
-| <a href="TIBET-Paths">Query Paths</a> |  | jquery + jsonpath + xpath.js
+| <a href="TIBET-Paths">Access Paths</a> |  | jquery + jsonpath + xpath.js
 | <a href="TIBET-Templating">Templating</a> |  | handlebars \| angular
 | <a href="TIBET-Data-Binding">Data Binding</a> |  | angular
 | <a href="The-TIBET-Tag-System">Custom Tags</a> |  | angular
@@ -123,7 +123,7 @@ using Node.js.*
 
 ---
 
-## Servers
+## Server Options
 
 Before we talk servers let's make sure we're clear about something important:
 
@@ -158,7 +158,7 @@ lets you built pure Client/Server applications optimized for the Cloud.
 Whatever your server, if it speaks HTTP or WebDAV it'll work with TIBET. Or skip
 the server entirely and build pure desktop applications in TIBET.
 
-## Desktop
+## Desktop Apps
 
 TIBET is perhaps the only web development tool built entirely offline. One
 pleasant side-effect of this approach is that TIBET is uniquely suited to
@@ -189,7 +189,7 @@ easily you should give TIBET+Electron a try.
 
 ---
 
-## TIBET Cloud Services (Coming Soon)
+## Cloud Services (Coming Soon)
 
 To streamline development and deployment of TIBET applications we have two Cloud
 services planned, the TIBET Tag Store&#8482; and TIBET Summit&#8482;, a
