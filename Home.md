@@ -39,11 +39,9 @@ TIBET's <a href="https://github.com/TechnicalPursuit/TIBET/wiki#tools">authoring
 let your team focus on standards-compliant markup, not JavaScript coding,
 reducing the need for costly gurus, ninjas, and rock stars.
 
-<a href="http://www.technicalpursuit.com/html/support.xhtml">Affordable support</a>,
-open source <a href="http://www.technicalpursuit.com/html/license.xhtml">privacy
-waivers</a>, and
+<a href="http://www.technicalpursuit.com/html/support.xhtml">Affordable support</a> and
 <a href="http://www.technicalpursuit.com/html/solutions.xhtml">development services</a> are available
-directly from Technical Pursuit Inc., the company behind TIBET since 1999.
+from Technical Pursuit Inc., the company behind TIBET since 1999.
 
 #### See TIBET in action on the <a target="_blank" href="https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A">TIBET JavaScript Channel</a>.
 
@@ -62,9 +60,9 @@ PowerBuilder or an old mainframe.
 
 In the table below we've listed each layer of the TIBET client stack along with
 typical a la carte alternatives used in the creation of custom stacks. As
-you can see TIBET offers a comprehensive solution that otherwise requires a
-skilled team and costly assembly, maintenance, and in-house support of a custom
-framework:
+you can see TIBET offers a comprehensive solution that would otherwise require
+costly assembly, maintenance, and in-house support of a custom client framework
+from dozens of disjoint modules:
 
 <a name="stack" href="#"></a>
 
@@ -105,7 +103,7 @@ your workflow.
 
 | TIBET tool | Video | Alternative |
 |:-----------|-------|------------:
-| <a href="TIBET-Testing">TP.test.*</a> |  | jasmine + sinon + webdriver
+| <a href="TIBET-Testing">Test Harness</a> |  | jasmine + sinon + webdriver
 | <a href="The-TIBET-Command-Line">TIBET CLI</a> |  | ( grunt \| gulp ) + shelljs
 | <a href="The-TIBET-Shell">TIBET Shell (TSH)</a> |  | - |
 | <a href="The-TIBET-Console">TIBET Console (TDC)</a> |  | Chrome DevTools |
@@ -132,9 +130,9 @@ Before we talk servers let's make sure we're clear about something important:
 Your existing HTTP or WebDAV server is a perfect server for TIBET.
 
 The TIBET client supports the full <a href="TIBET-HTTP-WebDAV">HTTP/WebDAV</a>
-verb set along with expanded support for JSON and XML data including JSON
-Schema, XML Schema, JSON Path, and XPath among other standards. Legacy XML? Not
-a problem.
+verb set along with expanded support for JSON and XML data including support for
+key standards including JSON Schema, XML Schema, JSON Path, and XPath among
+others. Legacy XML? Not a problem.
 
 For projects without an existing investment in a server technology or those
 looking to migrate to a Node.js-based solution we provide the <a
@@ -174,8 +172,8 @@ browsers that support it.
 Electron is a platform built from a combination of Node.js and Chrome, giving
 you access to the "server-side" functionality of Node.js and the "client-side"
 rendering capabilities of the Chrome browser. Electron applications run
-on MacOS, Windows, and Linux and don't have some of the limits found with pure
-file-system web applications.
+on MacOS, Windows, and Linux and aren't limited by the security restrictions
+associated with file-system web applications.
 
 <a name="desktop" href="#"></a>
 
@@ -289,4 +287,23 @@ documentation for both the library and your application code. All you need to do
 is use jsdoc3 comment syntax and place your comments inside the method body.
 
 See TIBET source code for examples on how to author for live runtime docs.
+
+## License
+
+TIBET is Open Source under the OSI-approved <a target="_blank" href="http://opensource.org/licenses/RPL-1.5">Reciprocal Public License (RPL)</a>.
+
+You should read the license but, in short, the RPL requires those who deploy
+applications incorporating RPL'd code to reciprocate by open sourcing their code.
+
+Technical Pursuit Inc., the company behind TIBET, offers privacy waivers which
+allow you to keep your source code private while helping to fund further TIBET
+development. Read more about privacy waivers at <a target="_blank"
+href="http://www.technicalpursuit.com/html/license.xhtml">http://www.technicalpursuit.com/html/license.xhtml</a>.
+
+##### Third Party Libraries
+
+Like virtually all JavaScript frameworks, TIBET uses a number of npm
+modules. The list changes per release. To see the specific licenses for a
+particular TIBET release's third-party components see the content of your TIBET
+release's node\_modules directory.
 
