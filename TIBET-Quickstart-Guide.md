@@ -256,6 +256,7 @@ reconfigure as your application requirements dictate. During development we find
 it useful since it gives us immediate feedback on load progress, or lack
 thereof.
 
+
 ### Boot Complete
 
 Once your application has booted successfully you should see your application's
@@ -268,11 +269,12 @@ default home page content rendered in the window:
 
 Congratulations! You're running your first TIBET application!
 
+
 ### Quickstart Recap
 
 Let's take a moment and review our steps so far. Here's what we did:
 
-```
+```bash
 $ tibet clone hello
 $ cd hello
 $ tibet init
@@ -477,7 +479,7 @@ Once we have our `<hello:world/>` tag we can edit our `<hello:app/>`
 template `src/tags/APP.hello.app.xhtml` and tell it to render our new custom
 tag. In fact, we can use more than one, just for fun :).
 
-```
+```xml
 <div tibet:tag="hello:app">
     <hello:world/>
     <hello:world/>
@@ -530,7 +532,7 @@ To view our results we need to actually use our tag somewhere. To keep things
 simple let's add it to our `<hello:app/>` tag template so we get both
 `<hello:world/>` and `<hello:now/>` output in our home page.
 
-```
+```xml
 <div tibet:tag="hello:app">
     <hello:world/>
     <hello:now/>
