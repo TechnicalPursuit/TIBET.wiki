@@ -480,13 +480,13 @@ template `src/tags/APP.hello.app.xhtml` and tell it to render our new custom
 tag. In fact, we can use more than one, just for fun :).
 
 ```xml
-<div tibet:tag="hello:app">
+<html:div tibet:tag="hello:app">
     <hello:world/>
     <hello:world/>
     <hello:world/>
     <hello:world/>
     <hello:world/>
-</div>
+</html:div>
 ```
 <div width="100%" align="center">src/tags/APP.hello.app.xhtml</div><br/>
 
@@ -533,10 +533,10 @@ simple let's add it to our `<hello:app/>` tag template so we get both
 `<hello:world/>` and `<hello:now/>` output in our home page.
 
 ```xml
-<div tibet:tag="hello:app">
+<html:div tibet:tag="hello:app">
     <hello:world/>
     <hello:now/>
-</div>
+</html:div>
 ```
 <div width="100%" align="center">src/tags/APP.hello.app.xhtml</div><br/>
 
