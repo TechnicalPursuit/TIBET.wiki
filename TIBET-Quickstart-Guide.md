@@ -479,6 +479,9 @@ Once we have our `<hello:world/>` tag we can edit our `<hello:app/>`
 template `src/tags/APP.hello.app.xhtml` and tell it to render our new custom
 tag. In fact, we can use more than one, just for fun :).
 
+_NOTE: due to a Github rendering issue html:div is shown below. Just use div in
+your template content._
+
 ```xml
 <html:div tibet:tag="hello:app">
     <hello:world/>
@@ -531,6 +534,9 @@ $ tibet tag --compiled hello:now
 To view our results we need to actually use our tag somewhere. To keep things
 simple let's add it to our `<hello:app/>` tag template so we get both
 `<hello:world/>` and `<hello:now/>` output in our home page.
+
+_NOTE: due to a Github rendering issue html:div is shown below. Just use div in
+your template content._
 
 ```xml
 <html:div tibet:tag="hello:app">
@@ -609,7 +615,7 @@ TIBET `Request` object as their only parameter so we show that here.
 ##### Line 3
 
 ```javascript
-    return this.callNextMethod();
+return this.callNextMethod();
 ```
 <br/>
 
@@ -696,10 +702,10 @@ The node should be found `.at('node')` in the request object.
 We verify we're dealing with an element using `TP.isElement()`:
 
 ```javascript
-    // Get the initiating element.
-    if (!TP.isElement(elem = aRequest.at('node'))) {
-        return;
-    }
+// Get the initiating element.
+if (!TP.isElement(elem = aRequest.at('node'))) {
+    return;
+}
 ```
 <br/>
 
@@ -708,11 +714,11 @@ original element in the DOM. We use the TIBET primitive `TP.xhtmlnode()` for
 this step and leverage `this.getCanonicalName()` to fill in `tibet:tag`:
 
 ```javascript
-    // Create the replacement element.
-    newElem = TP.xhtmlnode(
-        '<span tibet:tag="' + this.getCanonicalName() + '">' +
-            new Date() +
-        '</span>');
+// Create the replacement element.
+newElem = TP.xhtmlnode(
+    '<span tibet:tag="' + this.getCanonicalName() + '">' +
+    new Date() +
+    '</span>');
 ```
 <br/>
 
@@ -720,8 +726,8 @@ The final step is to replace the old element with the new one. The TIBET
 primitive `TP.elementReplaceWith()` is perfect for this job:
 
 ```javascript
-    // Perform the replacement.
-    TP.elementReplaceWith(elem, newElem);
+// Perform the replacement.
+TP.elementReplaceWith(elem, newElem);
 ```
 <br/>
 
@@ -993,7 +999,7 @@ development differs from development wiht a typical Javascript library.
 
 To continue your exploration of TIBET we encourage you to dig into the next
 document in our tutorial series, <a target="blank_"
-    href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Essentials.md">TIBET Essentials</a>.
+    href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Essentials">TIBET Essentials</a>.
 
 # Feedback
 
