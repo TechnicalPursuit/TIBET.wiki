@@ -995,7 +995,7 @@ creating custom tags, styling them, and adding behavior to their associated
 types.
 
 There's a _lot_ more to TIBET but hopefully this gives you a sense of how TIBET
-development differs from development wiht a typical Javascript library.
+development differs from development with a typical Javascript library.
 
 To continue your exploration of TIBET we encourage you to dig into the next
 document in our tutorial series, <a target="blank_"
