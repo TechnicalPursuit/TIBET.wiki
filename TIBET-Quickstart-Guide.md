@@ -5,28 +5,29 @@ First, thank you for your decision to spend a bit of time trying TIBET!
 We know there are a lot of choices in the market for web development tools so
 we're grateful you're taking a little time to explore TIBET at ground level.
 
-##### TIBET Is A True Framework...
+While this guide touches on only a fraction of the scope of TIBET it does
+introduce the central difference in TIBET development, namely TIBET's
+focus on the creation, refinement, and reuse of custom tags to construct
+enterprise web applications.
 
-TIBET is a true framework in that TIBET code calls you, not the other way
-around.
+The initial steps we'll cover in this guide are:
 
-Like Rails, TIBET offers a convention-over-configuration approach to building
-web front-ends and applications. These conventions help structure your work,
-help keep your code organized, and help TIBET's tools assist you more.
+- Installing TIBET if you haven't already done so.
+- Using the `tibet clone` and `tibet init` commands to create a new project.
+- Using the `tibet start` command to start the optional development server.
+- Launching your new application to confirm project creation was a success.
 
-Designed for large-scale web development, TIBET is more like Smalltalk than
-Scheme, bringing immersive, object-oriented, tag-centered development to
-JavaScript.
+With a project in place we'll then:
 
-##### ...an XHTML5 Framework
+- Edit our application's main tag to change our initial screen content.
+- Refactor our updated app tag content into a resusable custom tag.
+- Style our custom tag and leverage TIBET's automatic style inclusion.
+- Create a dynamic tag to demonstrate logic-driven tag construction.
+- Add a simple event handler to our custom tag leveraging TIBET signals.
 
-TIBET is an XHTML5 framework. That means you have all the power of HTML5 at your
-fingertips while authoring using slightly stricter XML rules with respect to
-markup.
-
-Focusing on XHTML5 means TIBET can offer better tooling support, the ability to
-integrate with any form of XML (not just SVG and MathML), and the ability to
-share tags more effectively across a much broader set of projects world-wide.
+Deeper coverage of TIBET development continues in the <a target="blank_"
+    href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Essentials">TIBET
+Essentials</a> guide.
 
 ---
 
@@ -34,8 +35,7 @@ share tags more effectively across a much broader set of projects world-wide.
 
 ### Installation
 
-You can install TIBET via either `npm` or `git` depending on your needs. The
-`npm` installation is much quicker, particularly if you already have Node.js.
+You can install TIBET via either `npm` or `git` depending on your needs.
 
 If you're installing via `npm` it's simple:
 ``` bash
@@ -45,64 +45,13 @@ $ npm install -g tibet
 If you're installing via `git` or you don't yet have Node.js installed see the
 full installation instructions in <a target="_blank"
 href="http://github.com/TechnicalPursuit/TIBET#installation">the TIBET
-README</a>.
+README</a>, then return here when installation is complete.
 
-### The TIBET CLI
+### tibet quickstart
 
 Once you've installed TIBET, the `tibet` command gives you access to a wide
-range of tools to help streamline your development workflow. We collectively
-refer to the `tibet` command and its subcommands as "the TIBET CLI".
-
-##### tibet help
-
-You can get help on the `tibet` command and its options via `tibet help`:
-
-``` bash
-$ tibet help
-
-Usage: tibet <command> <options>
-
-The tibet command can invoke TIBET built-ins, custom commands,
-tibet makefile.js targets, grunt targets, or gulp targets based
-on your project configuration and your specific customizations.
-
-<command> built-ins include:
-
-    cache clone config context echo freeze help init lint
-    make package quickstart reflect rollup start test thaw
-    tsh version
-
-Project <commands> include:
-
-    sample
-
-makefile.js targets include:
-
-    build checkup clean rollup
-
-<options> always include:
-
-    --help         display command help text
-    --usage        display command usage summary
-    --color        colorize the log output [true]
-    --verbose      work with verbose output [false]
-    --debug        turn on debugging output [false]
-    --stack        display stack with error [false]
-
-Configure default parameters via 'tibet config'.
-
-tibet@v5.0.0-dev.7 /Users/ss/.nvm/v0.10.28/bin/tibet
-```
-<br/>
-The `tibet help` command lists usage information as well as all the built-in
-commands, custom commands, and `tibet make` targets it can find. This list will
-vary from project to project depending on that project's command addons
-and `makefile.js` targets.
-
-You'll be using various commands in the TIBET CLI throughout this guide. The
-first of those is designed specifically to help you get up and running quickly.
-
-##### tibet quickstart
+range of tools to streamline development. We'll start with the `quickstart`
+command.
 
 The `tibet quickstart` command outputs version-specific instructions on how
 to clone, initialize, and start your first TIBET application.
@@ -223,10 +172,9 @@ The 'default' dna template includes support for the TIBET Development
 Server or TDS. The TDS is a Node.js Express-based server used for simple
 projects and to provide server-side tooling support for TIBET's Sherpa IDE.
 
-_TIBET does NOT require you to run the TDS_. You can run TIBET with any
-HTTP-accessible server or directly from the file system if you desire. We
-provide the TDS for convenience and as a starting point for creating
-Node.js applications.
+While we'll be using the TDS to expedite our introduction here note that _TIBET
+does not require you to run the TDS_. You can use TIBET with any HTTP-accessible
+server or directly from the file system if you desire.
 
 To start the TDS use `tibet start`:
 ```
@@ -284,6 +232,9 @@ $ tibet start
 Three simple `tibet` commands and we've got a running application, one
 with a simple Node.js server and TIBET's client-side framework loaded.
 
+Our next set of tasks focuses on adjusting the content and behavior of our
+application by working with TIBET tags and their associated types.
+
 ---
 
 # Tags All The Way Down
@@ -293,18 +244,18 @@ moment your application starts running you're running a system whose primary
 focus is on processing tags whose underlying implementations are TIBET types.
 
 Tags and their associated types provide a consistent, reusable, structured way
-to assemble your applications and to reuse their components across projects.
+to assemble applications and to reuse their components across projects.
 
 By focusing on tags TIBET allows you to staff more effectively by leveraging
-JavaScript-focused developers to create and maintain your tag libraries and
-developers more focused on HTML5/CSS3 to assemble and maintain your business
-applications.
+JavaScript-focused developers to create and maintain custom tag libraries and
+more HTML/CSS-focused developers to prototype and iteratively refine your
+business applications.
 
 ### The Home Page
 
 By default all TIBET applications render `TIBET-INF/boot/xhtml/home.xhtml` as
-their initial screen. The content of that file is a custom tag specific to your
-application:
+their initial screen. The content of that file centers on a single tag specific
+to your application:
 
 ```
 ...
@@ -313,11 +264,13 @@ application:
 ```
 <div width="100%" align="center">home.xhtml</div><br/>
 
-The implication of how TIBET organizes your application into a single "app tag"
-is that all TIBET applications are inherently reusable and composable.
-
-We can take our `<hello:app/>` tag and use it anywhere, not just as a standalone
+One implication of how TIBET organizes your application into a single "app tag"
+is that all TIBET applications are inherently reusable and composable. We can
+take our `<hello:app/>` tag and use it anywhere, not just as a standalone
 application but as a component in a larger-scale application.
+
+The other implication is that you don't alter your TIBET application by editing
+"pages", you alter it by editing tags.
 
 ### src/tags
 
