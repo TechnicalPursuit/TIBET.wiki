@@ -5,25 +5,24 @@ First, thank you for your decision to spend a bit of time trying TIBET!
 We know there are a lot of choices in the market for web development tools so
 we're grateful you're taking a little time to explore TIBET at ground level.
 
-##### TIBET Is A Framework
+##### TIBET Is A True Framework...
 
-Before digging in you should know that TIBET is a different kind of JavaScript
-framework. In fact, TIBET is a true framework in that TIBET code calls you, not
-the other way around as you may expect if you've used most JavaScript libraries.
-
-Designed for large-scale web development, TIBET is more like Smalltalk than
-Scheme, bringing immersive, object-oriented, tag-centered development to
-JavaScript.
+TIBET is a true framework in that TIBET code calls you, not the other way
+around.
 
 Like Rails, TIBET offers a convention-over-configuration approach to building
 web front-ends and applications. These conventions help structure your work,
 help keep your code organized, and help TIBET's tools assist you more.
 
-##### TIBET Is An XHTML5 Framework
+Designed for large-scale web development, TIBET is more like Smalltalk than
+Scheme, bringing immersive, object-oriented, tag-centered development to
+JavaScript.
 
-As you work through this guide keep in mind TIBET is an XHTML5 framework.
-That means you have all the power of HTML5 at your fingertips while authoring
-using slightly stricter XML rules with respect to markup.
+##### ...an XHTML5 Framework
+
+TIBET is an XHTML5 framework. That means you have all the power of HTML5 at your
+fingertips while authoring using slightly stricter XML rules with respect to
+markup.
 
 Focusing on XHTML5 means TIBET can offer better tooling support, the ability to
 integrate with any form of XML (not just SVG and MathML), and the ability to
@@ -38,7 +37,7 @@ You can install TIBET via either `npm` or `git` depending on your needs. The
 `npm` installation is much quicker, particularly if you already have Node.js.
 
 If you're installing via `npm` it's simple:
-```
+``` bash
 $ npm install -g tibet
 ```
 <br/>
@@ -57,7 +56,7 @@ refer to the `tibet` command and its subcommands as "the TIBET CLI".
 
 You can get help on the `tibet` command and its options via `tibet help`:
 
-```
+``` bash
 $ tibet help
 
 Usage: tibet <command> <options>
@@ -96,8 +95,8 @@ tibet@v5.0.0-dev.7 /Users/ss/.nvm/v0.10.28/bin/tibet
 <br/>
 The `tibet help` command lists usage information as well as all the built-in
 commands, custom commands, and `tibet make` targets it can find. This list will
-vary from project to project depending on that project's specific command addons
-and `makefile.js` targets. The content above represents the default list.
+vary from project to project depending on that project's command addons
+and `makefile.js` targets.
 
 You'll be using various commands in the TIBET CLI throughout this guide. The
 first of those is designed specifically to help you get up and running quickly.
@@ -107,7 +106,7 @@ first of those is designed specifically to help you get up and running quickly.
 The `tibet quickstart` command outputs version-specific instructions on how
 to clone, initialize, and start your first TIBET application.
 
-```
+``` bash
 $ tibet quickstart
 
 Welcome to TIBET! This quickstart content is intended to get you up and
@@ -191,7 +190,7 @@ The next step is to initialize our new project. The `tibet init` command ensures
 that all dependencies in the project's `package.json` file are loaded and ready.
 
 If you're not familiar with `package.json` it's a file used by `npm` to define a
-project and its dependent source code modules. All TIBET dna includes this file.
+project and its dependent source code modules.
 
 If you installed TIBET via `npm` you simply use `tibet init`, however if you
 installed via `git` you must use `tibet init --link` to initialize properly:
@@ -206,17 +205,18 @@ Project initialized successfully.
 <br/>
 Once you enter `tibet init` you should see output saying your project is
 initializing and after a short time that your project has initialized
-successfully.
+successfully. Initialization times can vary widely depending on the
+project dna you cloned, network speed, etc. so be patient.
 
 Once the project has initialized you have a runnable application. We have two
-options at this point. We can load the application's index.html file from the
+options at this point. We can load the application's `index.html` file from the
 file system or load it via an HTTP server. We'll do the latter for now.
 
 ##### tibet start
 
-The 'default' dna template includes support for the TIBET Data Server (TDS).
-The TDS is a Node.js Express-based server used for simple projects and to
-provide server-side tooling support for TIBET's Sherpa IDE.
+The 'default' dna template includes support for the TIBET Development
+Server or TDS. The TDS is a Node.js Express-based server used for simple
+projects and to provide server-side tooling support for TIBET's Sherpa IDE.
 
 _TIBET does NOT require you to run the TDS_. You can run TIBET with any
 HTTP-accessible server or directly from the file system if you desire. We
@@ -230,7 +230,7 @@ Starting server at http://0.0.0.0:1407/index.html
 ```
 <br/>
 By default the TDS uses port 1407 so you normally see output to that effect.
-(You can use `tibet start --port <port>` to change the port number).
+(You can use `tibet start --tds.port <port>` to change the port number).
 
 ##### Booting 'hello'
 
@@ -299,7 +299,7 @@ your application user interface or screens. That means you can share logic and
 data across screens without impacting performance or losing context. With TIBET
 you have client-side session state capable of offline operation.
 
-If you look at the bottom of our 'hello' home page you'll see text similar
+If you look at the bottom of the 'hello' home page you'll see text similar
 to 'Hint: You can use Alt-UpArrow to toggle TIBET's boot log or IDE for
 display.'
 
@@ -343,6 +343,7 @@ Here's the core of the default `index.html` file:
 
 <iframe id="UIROOT" frameborder="0"
     src="./TIBET-INF/boot/xhtml/blank.xhtml"></iframe>
+
 <iframe id="UIBOOT" frameborder="0"
     src="./TIBET-INF/boot/xhtml/UIBOOT.xhtml"></iframe>
 

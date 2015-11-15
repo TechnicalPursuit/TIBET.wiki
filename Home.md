@@ -75,8 +75,8 @@ from dozens of disjoint modules:
 | <a href="TIBET-OO">OO & Traits</a> |  | class.js + traits.js
 | <a href="TIBET-State-Management">State Management</a> |  | javascript-state-machine
 | <a href="TIBET-Services">Services</a> |  | - |
-| <a href="TIBET-Localization">Localization/I18N</a> |  | - |
-| <a href="TIBET-Signaling">Signaling</a> |  | backbone
+| <a href="TIBET-Localization">Localization/I18N</a> |  | angular |
+| <a href="TIBET-Signaling">Signaling</a> |  | backbone \| postal.js
 | <a href="TIBET-URIs">Data Models</a> |  | backbone \| angular
 | <a href="TIBET-Paths">Access Paths</a> |  | jquery + jsonpath + xpath.js
 | <a href="TIBET-Templating">Templating</a> |  | handlebars \| angular
@@ -196,12 +196,12 @@ respectively.
 
 <a name="services" href="#"></a>
 
-| TIBET Service | Available |
+| TIBET Service | Video |
 |:--------------------------|-----------:
-| <a href="The-TIBET-Tag-Store">Tag Store&#8482;</a> | Q1 2016
-| <a href="TIBET-Summit">TIBET Summit&#8482;</a> | Q2 2016
+| <a href="The-TIBET-Tag-Store">Tag Store&#8482;</a> | |
+| <a href="TIBET-Summit">TIBET Summit&#8482;</a> | |
 
-The Tag Store is intended to provide you with an easy way to share custom tags
+The Tag Store is designed to provide you with an easy way to share custom tags
 across your internal projects and for tag authors to share tags publicly if they
 wish.
 
@@ -239,6 +239,8 @@ organized.
 - <a href="TIBET-Best-Practices"
   target="_blank">TIBET Best Practices</a> - A set of best-practice
 guidelines we recommend.
+- <a href="TIBET-Standards" target="_blank">TIBET Standards</a> -
+  Coverage of the industry-wide standards TIBET supports.
 - <a href="TIBET-Troubleshooting" target="_blank">TIBET Troubleshooting</a> -
   Solutions to keep you developing smoothly.
 

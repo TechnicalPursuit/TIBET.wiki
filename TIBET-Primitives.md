@@ -230,12 +230,11 @@ Somewhat analogous to `$` from jquery, but supporting not only CSS but XPath,
 JSONPath, and TIBET object identifier (OID) searches:
 
 ```
-byCSS
+byCSSPath
 byContent
 byId
-byJS
-byOID
 byPath
+bySystemId
 ```
 
 ## DOM Primitives
@@ -982,7 +981,7 @@ objectSetValue
 objectSize
 objectSourceValue
 objectStringValue
-objectSuperType
+objectSupertype
 objectSupertypeNames
 objectSupertypes
 objectToString
@@ -1008,10 +1007,8 @@ annotate
 bc
 button
 cc
-constructOrphanObject
 coord
 cpc
-createDocument
 dc
 doc
 ec
@@ -1022,6 +1019,8 @@ frag
 hash
 hc
 job
+jpc
+llc
 nc
 node
 oc
@@ -1057,6 +1056,7 @@ cssDimensionValuesFromString
 domkeysigname
 errorAsString
 fragmentFromString
+interpolateColors
 unicode2utf8
 utf82unicode
 utf8decode
@@ -1237,16 +1237,13 @@ iframeSetContent
 insertContent
 inspect
 interface
-interpolateColors
 jid
 join
-jpc
 keyname
 keys
 kill
 lid
 link
-llc
 lname
 loc
 match
