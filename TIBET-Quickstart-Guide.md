@@ -737,32 +737,20 @@ equation for web content is how it is styled via CSS.
 
 ### TIBET CSS
 
-As you can imagine TIBET has some built-in style sheets which are attached to
-our application's screen framing by default, the common one being TIBET's
-`master.css` sheet which loads a TIBET baseline sheet and `app.css`:
+As you can imagine TIBET has some default style sheets which are attached to
+our application's screen framing. The specific set of style sheets vary by
+which portion of TIBET's framing is being styled. Once set of sheets styles the
+launch progress screen, another set styles your application home page to
+provide a set of minimal styles.
 
-```css
-/**
- * @overview Top-level css file which loads lib and app root css files.
- */
-
-@import url("../node_modules/tibet/lib/styles/tibet_content.css");
-
-@import url("app.css");
-```
-<div width="100%" align="center">~lib_css/master.css</div><br/>
-
-The primary role of the `tibet_content.css` sheet is to load `tibet_reset.css`
-which provides a set of CSS rules which normalize rendering across the browsers
-which TIBET supports. It also includes some simple content rules.
-
-Our project's `app.css` file is for rules specific to our application.
+In addition to TIBET's style sheets an empty `app.css` sheet contained in your
+project's `styles` subdirectory is also included in both the launch and home
+page content so you can style them as needed.
 
 ### Application CSS
 
 For simple applications we can style content by adding style rules
-to our project's `app.css` file, typically found in the project's
-`styles` subdirectory.
+to our project's `app.css` file.
 
 Let's do that now, adding a rule to create a margin that will move our content
 off the top-left corner of our 'hello' application window.
@@ -840,8 +828,11 @@ To avoid trying to load files that might not exist and triggering spurious
 related to our tags.
 
 For our `APP.hello.world` tag that config value is set by a property
-entry placed in our application's config file by the `tibet tag`
-command when we created the tag:
+entry placed in our application's config file found in the project's
+`TIBET-INF/cfg` subdirectory.
+
+When you create tags using the `tibet tag` command it creates entries in your
+application configuration file `app.xml` resembling the property tag below:
 
 ```
 <property name="path.APP.hello.world.style" value="NO_RESULT"/>
@@ -1136,8 +1127,8 @@ Unlike templating however, data binding is a recurring substitution, one that is
 executed any time a piece of substitution source data changes.
 
 Since TIBET supports handlebars-like substitutions in page content using the
-defacto standard syntax of doubled braces ({{...}}) we define a bound value by
-using doubled square-brackets ([[...]]) to distinguish content that will be
+defacto standard syntax of doubled braces `{{...}}` we define a bound value by
+using doubled square-brackets `[[...]]` to distinguish content that will be
 substituted once during injection from content that will constantly refresh in
 response to state changes.
 
@@ -1177,7 +1168,7 @@ We can also leverage the JSON Path standard to query for individual references:
 ```
 
 Adding the previous `span` to our page will cause the span to reflect the
-current tibet.json value for `boot.profile`.
+current `tibet.json` value for `boot.profile`.
 
 
 ### XML Binding
@@ -1212,7 +1203,7 @@ value changes the associated `span` element will update.
 We can examine the underlying URN content in a JavaScript console by entering:
 
 ```javascript
-TP.uc('urn:tibet:userXML#xpath1()').getResource().then(
+TP.uc('urn:tibet:userXML').getResource().then(
 function(result) {
     console.log(TP.str(result));
 });
@@ -1275,21 +1266,10 @@ To continue your exploration of TIBET we encourage you to dig into the next
 document in our tutorial series, <a target="blank_"
     href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Essentials">TIBET Essentials</a>.
 
-# Feedback
-
-We hope you choose TIBET for your project(s) but if not, please take a moment and <a
-href="mailto:tibet@technicalpursuit.com?subject=TIBET&amp;body=Hi%2C%0A%0AI%20think%20TIBET%20needs%20...%0A%0A%0AThanks!%0A%0A">tell
-us what we can do to improve</a> so TIBET is a better fit in the future.
-
 # More...
 
 The rest of <a href="https://github.com/TechnicalPursuit/TIBET/wiki"
 target="_blank">TIBET Wiki</a> provides extensive tutorials, screencasts,
 whitepapers, and other conceptual and design documentation for TIBET.
 
-API documentation is generated from within TIBET itself via `tibet reflect` at
-the command line and via `:reflect` from within the TIBET Shell/Sherpa.
-
 For information on TIBET-related services see <a href="http://www.technicalpursuit.com" target="_blank">www.technicalpursuit.com</a>.
-
-
