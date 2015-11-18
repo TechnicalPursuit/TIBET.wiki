@@ -1,3 +1,5 @@
+# NOTE: This document needs review and may contain old concepts, commands, syntax and capabilities!
+
 These days having a JavaScript Console isn't particularly interesting
 in and of itself; most modern browsers have a way to get to a console
 for simple eval() processing.
@@ -107,7 +109,7 @@ responses and signaling their completion.
 Shift-Return    Sends the current input cell text to the current shell for
                 processing. This can be altered if a command makes a
                 UserInputRequest, thereby gaining control over subsequent
-                input. See Shift-Esc for more info. 
+                input. See Shift-Esc for more info.
 
 Shift-Delete    Clears the current input cell text. (Similar to Ctrl-U in UNIX
                 environments).
@@ -121,14 +123,14 @@ Shift-Esc       Cancels the current command or request controlling input
 
 Shift-Up        Shifts the current shell’s history list index down by one
                 (decrements it) and returns the history list entry at
-                that index. 
+                that index.
 
 Shift-Down      Shifts the current shell’s history list index up by one
                 (increments it) and returns the history list entry at
-                that index. 
+                that index.
 
 Shift-Right     Shifts the shell index down by one (decrements it) and
-                makes the shell at that index the current shell. 
+                makes the shell at that index the current shell.
 
 Shift-Left      Shifts the shell index up by one (increments it) and makes
                 the shell at that index the current shell.
@@ -138,7 +140,7 @@ Shift-Left      Shifts the shell index up by one (increments it) and makes
 
 We’ll cover the last two items listed here a little later; in the meantime
 let’s take a closer look at the sequences you’ll use consistently in the
-various shells. 
+various shells.
 
 ##### Evaluating Command Input
 
@@ -159,7 +161,7 @@ quick [Shift-Delete] will clear the input cell so you’re ready to go again.
 ##### Cancelling an Input Request
 
 [Shift-Escape] is a little different, but useful when dealing with the shell’s
-interactive prompting. 
+interactive prompting.
 
 When a shell needs input from the user (that’s you) it makes a
 UserInputRequest, literally signaling via TIBET’s event system that it
@@ -183,7 +185,7 @@ we require the Shift key to trigger history traversal. Each entry is placed in
 the input cell so you can edit it as needed, then use [Shift-Return] to (re)run
 it.
 
-### Targets 
+### Targets
 
 As mentioned earlier the TDC lets you interact with multiple shells, what we
 call targets, from the same command line. This feature is supported by the
@@ -243,7 +245,7 @@ Notice we said object, not string.
 When you evaluate 1+2 in the TDC the result isn’t the string 3, it’s the
 Number instance 3. That Number can be messaged or manipulated using any method
 Number objects respond to. When constructing pipes or other command sequences
-in the shell it’s important to keep this in mind. 
+in the shell it’s important to keep this in mind.
 
 The $RESULT display is critical to using the TDC effectively – it tells
 you what kind of object you’re dealing with so you can message it
@@ -312,7 +314,7 @@ simultaneously after each entry you should now see a message about being logged
 in, followed with the TSH prompt:
 
 ```
-tsh» 
+tsh»
 ```
 
 By default the TSH simply compares the values you enter for username and
@@ -386,29 +388,29 @@ by this shell type.
 ##### TPShell specific commands include:
 
 ```
-about     returns the shell's announcement and introduction data 
+about     returns the shell's announcement and introduction data
 alias     returns or updates shell command aliases
-bugs      accesses the current bug tracking system 
-cd        alters the shell's path list and updates the current path index 
-clear     clears the display, a shell list (history etc.), or a TIBET log 
-context   returns or updates the current command evaluation or target context 
-demos     returns a list of available demos 
+bugs      accesses the current bug tracking system
+cd        alters the shell's path list and updates the current path index
+clear     clears the display, a shell list (history etc.), or a TIBET log
+context   returns or updates the current command evaluation or target context
+demos     returns a list of available demos
 docs      returns a list available documentation
-help      returns a list of available help topics, or help on a single topic 
-history   returns the history list, or a specific history entry 
-login     logs in as a specific user 
+help      returns a list of available help topics, or help on a single topic
+history   returns the history list, or a specific history entry
+login     logs in as a specific user
 logout    logs out of the current shell, saving profile data and changes
-ls        lists the contents of the current path or a specified path 
+ls        lists the contents of the current path or a specified path
 ns        returns or updates the command namespace
-paths     returns the current path list 
-popd      pops a path off the path list 
-printenv  returns the shell environment data 
-pushd     pushes a new path on the current path list 
-quit      logs out of the current shell without saving any profile changes 
+paths     returns the current path list
+popd      pops a path off the path list
+printenv  returns the shell environment data
+pushd     pushes a new path on the current path list
+quit      logs out of the current shell without saving any profile changes
 resize    resizes the console for proper fit to the enclosing window
 save      saves an object to a target path, usually profile data
-set       returns or updates the value for a shell variable 
-snippet   returns or updates the snippet list 
+set       returns or updates the value for a shell variable
+snippet   returns or updates the snippet list
 ```
 
 As you can see, the features of the TPShell type revolve around profile
@@ -521,34 +523,34 @@ application development.
 
 ```
 base          defines the current xml:base for URI expansion
-change        creates a new entry in the current change set 
+change        creates a new entry in the current change set
 colors        displays a table of the web-safe color chart with hex keys
 counts        displays a table of object creation counts for TIBET
 display       produces a visual representation of an object
-edit          displays an object editor for a specific object 
-entities      displays a table of the HTML entities and their character 
-flags         displays a table of TIBET control flags 
-globals       displays available global variables, functions, or types 
-halo          configures the TIBET Halo on a target document 
+edit          displays an object editor for a specific object
+entities      displays a table of the HTML entities and their character
+flags         displays a table of TIBET control flags
+globals       displays available global variables, functions, or types
+halo          configures the TIBET Halo on a target document
 implementers  lists types which implement a particular method name
-import        imports a file, type, or a TIBET source module target 
-inspect       displays an object inspector for a specific object 
-instrument    instruments a window with basic TIBET interaction hooks 
-interests     displays all registered XML Event interests (observations) 
-jobs          displays a table of active timeouts and alarms 
+import        imports a file, type, or a TIBET source module target
+inspect       displays an object inspector for a specific object
+instrument    instruments a window with basic TIBET interaction hooks
+interests     displays all registered XML Event interests (observations)
+jobs          displays a table of active timeouts and alarms
 kill          kills a specific job in the job list (an alarm or timeout)
-line          displays a line, or range of lines from a file 
-lint          runs a quality control check for common JavaScript coding errors 
-load          loads a URI, reading in either XML or text content 
-log           displays one of the various TIBET activity logs 
-reflect       displays dynamically generated documentation on an object 
-source        imports the file of source code which loaded a type or method 
-sync          synchronizes a target file relative to a source file 
-test          displays or executes available TIBET unit tests 
-tidy          runs the W3C's tidy service against a URI 
-validate      runs the W3C's validation service against a URI 
-xpath         displays visual results of running an XPath on a file or node 
-xslt          transforms a file or node using an XSLT file or node 
+line          displays a line, or range of lines from a file
+lint          runs a quality control check for common JavaScript coding errors
+load          loads a URI, reading in either XML or text content
+log           displays one of the various TIBET activity logs
+reflect       displays dynamically generated documentation on an object
+source        imports the file of source code which loaded a type or method
+sync          synchronizes a target file relative to a source file
+test          displays or executes available TIBET unit tests
+tidy          runs the W3C's tidy service against a URI
+validate      runs the W3C's validation service against a URI
+xpath         displays visual results of running an XPath on a file or node
+xslt          transforms a file or node using an XSLT file or node
 ```
 
 The next section goes into detail on the TSH so we’ll defer discussing these in
@@ -568,12 +570,12 @@ parameters, log its performance, track call counts, etc.
 ##### TDB commands include:
 
 ```
-break     creates a debugger launch wrapper on a function 
-profile   creates a profiling wrapper on a function 
-stats     displays statistics from a specified (profiled) function 
-trace     creates a tracing wrapper on a function 
+break     creates a debugger launch wrapper on a function
+profile   creates a profiling wrapper on a function
+stats     displays statistics from a specified (profiled) function
+trace     creates a tracing wrapper on a function
 unwatch   stops observing and reporting change notifications
-unwrap    removes a tracing or profiling wrapper on a function 
+unwrap    removes a tracing or profiling wrapper on a function
 watch     starts observing and reporting change notifications
 ```
 
@@ -590,7 +592,7 @@ the TSH’s features if using the debugging commands appeals to you.
 
 The YAK Shell is an interactive shell for instant messaging via the XMPP
 (Jabber) protocol. The YAK shell exercises TIBET's XMPP types to support
-zero-applet, zero-plugin chat in the browser. 
+zero-applet, zero-plugin chat in the browser.
 
 Unlike the other TIBET shells the XMPP shell doesn't actually 'evaluate' most
 input; it sends it along to the currently targeted JID (Jabber ID) as the text
@@ -602,19 +604,19 @@ tool.
 YAK commands include:
 
 ```
-available     makes the current JID available with a status of Online 
-away          sets the current JID’s status to away with the message provided 
-debug         sets or displays the current debugging status (for xml logging) 
-js            executes a string of JavaScript or TIBET source code 
-roster        displays the current JIDs roster with subscription information 
-secure        enables encryption to and from a particular JID 
-send          sends a message from the current JID to a target JID 
-status        displays the current status for all known JIDs 
-subscribe     sends a subscription request to a particular JID 
-to            sets the current IM target to a JID, or messages a JID once 
-unavailable   makes the current JID unavailable with a status of 'away' 
-unsecure      disables encryption to and from a particular JID 
-unsubscribe   sends an unsubscription request to a particular JID 
+available     makes the current JID available with a status of Online
+away          sets the current JID’s status to away with the message provided
+debug         sets or displays the current debugging status (for xml logging)
+js            executes a string of JavaScript or TIBET source code
+roster        displays the current JIDs roster with subscription information
+secure        enables encryption to and from a particular JID
+send          sends a message from the current JID to a target JID
+status        displays the current status for all known JIDs
+subscribe     sends a subscription request to a particular JID
+to            sets the current IM target to a JID, or messages a JID once
+unavailable   makes the current JID unavailable with a status of 'away'
+unsecure      disables encryption to and from a particular JID
+unsubscribe   sends an unsubscription request to a particular JID
 ```
 
 Of particular interest is the :js command, which allows you to be in the YAK
@@ -638,10 +640,10 @@ functionality. The key to leveraging variables is the :set command.
 
 ##### The :set Command
 
-Using :set you can view or update the values for one or more shell variables. 
+Using :set you can view or update the values for one or more shell variables.
 
 NOTE:  shell variables are not the same as the environment variables defined by
-the boot system. 
+the boot system.
 
 The syntax of the :set command is simple:
 
@@ -661,7 +663,7 @@ variables whose values are not defaulted.
 variable  String  The name of the variable you want set or clear.
 value   String  The value to assign, or empty to  clear the variable.
 ```
- 
+
 TIBET's use of variables is different than that of the TCSH on which it was
 modeled. In TCSH you can refer to the variable WIDTH as $WIDTH or ${WIDTH} but
 TIBET only supports the latter syntax to retain compatibility with JavaScript
@@ -703,10 +705,10 @@ BUFFER_LENGTH         The number of output cells to retain before trimming the
                       console cell count. Default is 100.
 
 CHANGES               True if the console should attempt to log input as change
-                      set entries. Default is false. 
+                      set entries. Default is false.
 
 CHANGE_SET_PREFIX     The filename prefix to use for change set files. Defaults
-                      to the current appname with timestamp. 
+                      to the current appname with timestamp.
 
 COMMAND_NS            The current command namespace. Used for ":" (colon)
                       commands.
@@ -714,7 +716,7 @@ COMMAND_NS            The current command namespace. Used for ":" (colon)
 COMPUTE_COSTS         True if computation of milliseconds, object creations,
                       and other stats should occur. Default is false.
 
-  
+
 DEMOINDEX             The URI of the TPI demonstrations index page, shown when
                       the :demo command is run.
 
@@ -722,14 +724,14 @@ DEMOPATH              The default path(s) used when searching for locally
                       installed demos.
 
 DISCARD               True if change set content should be discarded when
-                      exiting the shell. Default is false. 
-  
+                      exiting the shell. Default is false.
+
 DOCINDEX              The URI of the TPI documentation index page, shown when
                       the :docs command is run.
 
 DOCPATH               The default path(s) used when searching for locally
                       installed documentation.
-  
+
 ECHO                  True if command input should be echoed back to the
                       console as part of the output process. Default is true.
 
@@ -744,10 +746,10 @@ HISTDUP               'prev' if sequential duplicates should be removed. 'all'
                       if the entire list should be uniqued. Default is 'prev'
 
 HISTLIT               True if history entries should be stored in their literal
-                      form instead of their expanded form. Default is true. 
+                      form instead of their expanded form. Default is true.
 
-HISTSIZE              Maximum size of the history list. Default is 100. 
-  
+HISTSIZE              Maximum size of the history list. Default is 100.
+
 HOME                  The path used when the :cd command is executed without a
                       parameter.
 
@@ -766,7 +768,7 @@ MANPATH               The default path(s) used to search for help files within
 PATHDUP               'prev' if sequential duplicates should be removed. 'all'
                       if the entire list should be uniqued. Default is 'prev'
 
-PATHSIZE              Maximum size of the list of path entries. Default is 100. 
+PATHSIZE              Maximum size of the list of path entries. Default is 100.
 
 RAISE                 True will cause eval exceptions to raise() in addition to
                       normal logging. Default is false.
@@ -782,19 +784,19 @@ $RESULT ($_)          The result of the last command execution. You can use
                       you forget to assign them.
 
 SAVEALIAS             True if alias data should be saved on logout. Default is
-                      true. 
+                      true.
 
 SAVEDIRS              True if path data should be saved on logout. Default is
-                      true. 
+                      true.
 
 SAVEHIST              True if history data should be saved on logout. Default
-                      is true. 
+                      is true.
 
 SAVESNIPS             True if snippet data should be saved on logout. Default
-                      is true. 
+                      is true.
 
 SAVEVARS              True if shell variable data should be saved on logout.
-                      Default is true. 
+                      Default is true.
 
 $STATUS               The status code from the last execution. Usually SUCCESS
                       or FAILURE.
@@ -806,7 +808,7 @@ TREE_NODES            True if node display should attempt to render in
                       expandable tree format. Default is false.
 
 USER                  The current user ID as defined when you logged in.
-  
+
 WIDTH                 The width in characters of the console. Text output will
                       attempt to split at this width. Default is 80.
 ```
@@ -820,7 +822,7 @@ proper command processing. In particular, @, \*, #, and : are used to tell the
 controller or shell there is something special about the input cell's content.
 Prefix processing happens early in the command handling sequence so
 understanding how to leverage prefixes is an important element of getting the
-most out of the TDC. 
+most out of the TDC.
 
 ##### @ (commat) -- Shell target
 
@@ -829,7 +831,7 @@ target list. This list is an ordered list of shells which have been
 created within the context of the current console. In other words, you can
 create a TSH shell, a YAK shell, and other shell instances within the console
 and then switch between them via target commands prefixed with an @ symbol.
-(Future versions may also support tabbed access to multiple shells). 
+(Future versions may also support tabbed access to multiple shells).
 
 The @ symbol is actually handled by the console controller rather than any
 particular shell. The controller captures this prefix so it is never seen by an
@@ -843,7 +845,7 @@ is 'TSH', @0 will set the shell to the one at index 0 in the shell
 target list, and @+1 will increment the shell index by 1. The
 Shift-Right and Shift-Left keys also shift shell target indexes.
 
-You can view the shell target list by using @? (commat-quest). 
+You can view the shell target list by using @? (commat-quest).
 
 ##### \* (ast) -- Non-rewritable content
 
@@ -867,7 +869,7 @@ can escape this with a leading \ (backslash) to protect it.
 As with the Unix CSH/TCSH a history event can include a word specifier
 signified by a leading colon directly after the #N event reference. For
 example, #23:2 is a reference to word 2 of event 23 where word numbering starts
-with 0. 
+with 0.
 
 NOTE: History expansion ignores #’s not followed by a number, presuming they’re
 URI fragments.
@@ -886,7 +888,7 @@ of reducing the need for scripting. For example, in XForms you’d use
 call to document.getObjectById(‘inputField’).focus().
 
 We extended the concept of actions to support what you think of as shell
-commands. 
+commands.
 
 In truth, the commands supported by each shell are action tags – tags you could
 just as easily place in your pages. When you write custom tags to condense
@@ -898,7 +900,7 @@ allowed you to leave off the prefix to default it to the canonical prefix for
 the current ${COMMAND\_NS}. To keep parsing faster we still require you to put a
 leading colon on actions to tell the shell that what follows is an action
 rather than standard JavaScript, hence the appearance that commands start with
-a ":" (colon). 
+a ":" (colon).
 
 A command’s full name is the canonical prefix for that command’s
 namespace followed by the colon and action name. For example, the :help
@@ -923,7 +925,7 @@ setTimeout and setInterval functions. Unfortunately, managing these
 commands can sometimes be a challenge, particularly when you're trying
 to run multiple jobs. TIBET allows you to request asynchronous command
 execution via the & (amp) suffix. This is similar to the behavior of a
-trailing & in a UNIX shell. 
+trailing & in a UNIX shell.
 
 When using the & suffix a new TPAlarm is created and the resulting job
 is placed in TIBET's job list. The job will be run after FORK\_DELAY
@@ -956,7 +958,7 @@ examples.
 ### Pipes
 
 One particularly powerful feature of the TSH hasn’t been covered yet --
-its ability to process pipes and redirects much like a UNIX shell. 
+its ability to process pipes and redirects much like a UNIX shell.
 
 A UNIX pipe is made up of a series of commands that are chained such
 that each command in the pipe uses the output from the prior command as
@@ -987,7 +989,7 @@ last URI is a tibet: URI, a URI scheme which provides a way to uniquely
 address an element in the browser using a URI. This is difficult or
 impossible to do using a traditional file: or http: URI since neither of
 those forms support window references. TIBET URIs are discussed in
-detail in the TIBET Developer Kit (TDK) Guide. 
+detail in the TIBET Developer Kit (TDK) Guide.
 
 TIBET pipes make use of a special variable, $\_, to maintain continuity
 between commands. To be well behaved a pipe segment must read $\_ as
@@ -1059,7 +1061,7 @@ up your work environment so you can be your most productive.
 ##### :logout
   logs out of the current shell, saving profile data and changes
 ##### :quit
-  logs out of the current shell without saving any profile data or changes 
+  logs out of the current shell without saving any profile data or changes
 ##### :save
   saves profile data (or objects)
 ##### :set
@@ -1067,150 +1069,150 @@ up your work environment so you can be your most productive.
 
 ### Controlling Your Environment
 
-##### :set  
-  sets or shows the value for a shell variable 
-##### :flags  
-  displays a table of TIBET control flags 
-##### :printenv 
-  prints the shell environment data 
+##### :set
+  sets or shows the value for a shell variable
+##### :flags
+  displays a table of TIBET control flags
+##### :printenv
+  prints the shell environment data
 
 ### Managing the Display
 
-##### :clear  
-  clears the display 
-##### :resize 
+##### :clear
+  clears the display
+##### :resize
   resizes the console for proper fit to the enclosing window
 
 ### Getting Help
 
-##### :help 
-  displays a list of available help topics, or help on a single topic 
-##### :docs 
+##### :help
+  displays a list of available help topics, or help on a single topic
+##### :docs
   displays a list available TIBET documentation
-##### :demos  
-  displays a list of available demos 
+##### :demos
+  displays a list of available demos
 ##### :bugs
-  opens a window on the TPI bug tracking system 
+  opens a window on the TPI bug tracking system
 
 ### Reducing Typing
 
-##### :alias  
-  displays or manipulates shell command aliases 
-##### :history  
-  displays the history list, or a specific history entry 
-##### :snippet  
-  manipulates or displays the snippet list 
+##### :alias
+  displays or manipulates shell command aliases
+##### :history
+  displays the history list, or a specific history entry
+##### :snippet
+  manipulates or displays the snippet list
 ##### :halo
-  configures the TIBET Halo on a target document 
-##### :clear  
+  configures the TIBET Halo on a target document
+##### :clear
   clears a shell list
 
 ###  Working with Code
 
-##### :globals  
-  displays available global variables, functions, or types 
+##### :globals
+  displays available global variables, functions, or types
 ##### :implementers
     returns a list of objects which implement a particular method
-##### :source 
-  imports the file of source code which loaded a type or method 
-##### :import 
-  imports a file, type, or a TIBET source module target 
-##### :lint 
-  runs a quality control check for common JavaScript coding errors 
-##### :test 
-  displays or executes available TIBET unit tests 
+##### :source
+  imports the file of source code which loaded a type or method
+##### :import
+  imports a file, type, or a TIBET source module target
+##### :lint
+  runs a quality control check for common JavaScript coding errors
+##### :test
+  displays or executes available TIBET unit tests
 
 ### Working with "Content"
 
-##### :load 
-  loads a URI, reading in either XML or text content 
-##### :save 
-  saves an object to a target path 
-##### :sync 
-  synchronizes a target file relative to a source file 
+##### :load
+  loads a URI, reading in either XML or text content
+##### :save
+  saves an object to a target path
+##### :sync
+  synchronizes a target file relative to a source file
 
 ### Compiling Pages
 
-##### :compile  
+##### :compile
   TODO
 
 ### Expiring Content Caches
 
-##### :expire 
+##### :expire
   TODO
 
 ### Cleaning Up HTML
 
 ##### :tidy
-  runs the W3C's tidy service against a URI 
+  runs the W3C's tidy service against a URI
 
 ### Validating Content
 
-##### :validate 
-  runs the W3C's validation service against a URI 
+##### :validate
+  runs the W3C's validation service against a URI
 
 ### XPath Visualization
 
 ##### :xpath
-  displays visual results of running an XPath on a file or node 
+  displays visual results of running an XPath on a file or node
 
 ### XSLT Processing
 
-##### :xslt 
-  transforms a file or node using an XSLT file or node 
+##### :xslt
+  transforms a file or node using an XSLT file or node
 
 ### Working with Objects
 
-##### :edit 
-  displays an object editor for a specific object 
-##### :inspect  
-  displays an object inspector for a specific object 
-##### :reflect  
-  displays dynamically generated documentation on an object 
-##### :save 
-  saves an object to a target path 
+##### :edit
+  displays an object editor for a specific object
+##### :inspect
+  displays an object inspector for a specific object
+##### :reflect
+  displays dynamically generated documentation on an object
+##### :save
+  saves an object to a target path
 
 ### Working with Paths
 
 ##### :base
   TODO
-##### :cd 
-  alters the shell's path list and updates the current path index 
-##### :ls 
-  lists the contents of the current path or a specified path 
-##### :paths  
-  displays the current path list 
-##### :popd 
-  pops a path off the path list 
-##### :pushd  
-  pushes a new path on the current path list 
+##### :cd
+  alters the shell's path list and updates the current path index
+##### :ls
+  lists the contents of the current path or a specified path
+##### :paths
+  displays the current path list
+##### :popd
+  pops a path off the path list
+##### :pushd
+  pushes a new path on the current path list
 
 ### Working with Windows
 
-##### :context  
+##### :context
   sets or displays the current evaluation context (TPShell)
-##### :instrument 
+##### :instrument
   instruments a window with basic TIBET interaction hooks
-##### :halo 
-  configures the TIBET Halo on a target document 
+##### :halo
+  configures the TIBET Halo on a target document
 ##### :highlight
   TODO!!! highlights based on a CSS selector query
 
 ### Leveraging the Logs
 
-##### :clear  
-  clears a TIBET log 
-##### :log  
-  displays one of the various TIBET activity logs 
+##### :clear
+  clears a TIBET log
+##### :log
+  displays one of the various TIBET activity logs
 ##### :flags
   log-specific flags
-##### :line 
-  displays a line, or range of lines from a file 
+##### :line
+  displays a line, or range of lines from a file
 
 ### Managing Change Sets
 
-##### :change 
-  creates a new entry in the current change set 
+##### :change
+  creates a new entry in the current change set
 ##### :logout / :quit revisited
 
 ### Building A Deployment Package
@@ -1222,40 +1224,40 @@ up your work environment so you can be your most productive.
 
 ##### & and &&
   forking and polling
-##### :jobs 
-  displays a table of active timeouts and alarms 
-##### :kill 
+##### :jobs
+  displays a table of active timeouts and alarms
+##### :kill
   kills a specific job in the job list (an alarm or timeout)
 
 ### Running OS Commands
 
-##### :execute  
+##### :execute
   TODO
 
 ### Viewing Reference Materials
 
 ##### :keys
   TODO
-##### :colors 
+##### :colors
   displays a table of the web-safe color chart with hex keys
-##### :entities 
-  displays a table of the XHTML entities and their characters 
+##### :entities
+  displays a table of the XHTML entities and their characters
 ##### :specs
   TODO!!! W3C Specifications
 
 ### Viewing TIBET Metadata
 
-##### :counts 
+##### :counts
   displays a table of object creation counts for TIBET
-##### :interests  
-  displays all registered XML Event interests (observations) 
-##### :reflect  
-  displays dynamically generated documentation on an object 
+##### :interests
+  displays all registered XML Event interests (observations)
+##### :reflect
+  displays dynamically generated documentation on an object
 
 ### Reflection
 
 Perhaps the most powerful, yet often under-utilized, feature of the TSH
-is the :reflect command. 
+is the :reflect command.
 
 Using the :reflect command you can explore TIBET, or get information
 about the interfaces available on the current object you’re holding. For
@@ -1295,7 +1297,7 @@ work done quickly and efficiently.
 # TDC Walkthrough
 
 There are two general approaches to using the TDC with your apps:
-external and embedded. 
+external and embedded.
 
 In external mode you’ll start the console by launching it as an
 independent TIBET application. You then open one or more windows to load
@@ -1326,7 +1328,7 @@ To keep things moving along we’ve created a simple page containing the
 basic HTML elements and placed it in the console’s demo directory
 (~/TIBET-INF/demo/html\_elements.html). This page forms the basis of our
 simple exploration of the console’s features so to start our work we
-want to get it displayed in a window accessible to the TDC. 
+want to get it displayed in a window accessible to the TDC.
 
 In the examples which follow we’ll be using some snippets of TIBET
 syntax particular to aiding the development process. Don’t worry if
@@ -1445,14 +1447,14 @@ TODO: Figure 2-5 (document.body TREE_NODES)
 ```
 
 As you can see, the TDC can help you visualize both your HTML and XML
-content more effectively. 
+content more effectively.
 
 NOTE that the TREE\_NODES setting requires EXPAND\_NODES to be true or
 you’ll continue to see simple text output. If EXPAND\_NODES is false, or
 you get an Array or other collection back (i.e. a nodelist) you may
 still see output that is simple text. This is where the status bar can
 come in handy. By looking at the type of object returned you’ll quickly
-get used to working with command results. 
+get used to working with command results.
 
 If you forget to store your command results in a variable you can use
 the shell’s $RESULT variable (updated with each execution) to get a
@@ -1516,7 +1518,7 @@ tsh» textfield.style.color="white"; [Return]
 textfield.style.backgroundColor="#336699"; [Shift-Return]
 ```
 
-Note the use of [RETURN] on the first line above. 
+Note the use of [RETURN] on the first line above.
 
 As mentioned earlier, the TDC’s input cell is multi-line so you can
 enter two commands (or more) in a single command entry:
@@ -1591,10 +1593,10 @@ First, you have to imagine that your browser _is_ an IDE. What would
 that be like? Well, you’d be able to just bring up pages, manipulate
 them until they were correct, and save the results. As you just saw, the
 TDC already lets you do that but in a fairly manual way -- by entering
-commands. 
+commands.
 
 If you’re like us you’d say "Cool, but I don’t want to type that much,
-can’t I just point at stuff?" 
+can’t I just point at stuff?"
 
 Yes, you can, thanks to the halo command.
 
@@ -1641,7 +1643,7 @@ If you look closely at the status bar for the window in Figure 2-12
 you’ll see TIBET is updating it with a text version of the element
 hierarchy so you can view the elements. Each element is shown with the
 element name, a hash (#) and the element’s ID (either the one specified
-in markup, a generated ID care of TIBET, or null if no ID is found). 
+in markup, a generated ID care of TIBET, or null if no ID is found).
 
 The nice thing about all this is that the TSH and halo work together so
 that each time you focus on an element the shell’s $HALO variable gets
@@ -1713,7 +1715,7 @@ can again manipulate them on-the-fly to assist with your development
 process.
 
 As a simple example let’s put a standard JavaScript change handler on
-our text field. 
+our text field.
 
 Depending on whether you were using TIBET syntax or native syntax your
 textfield variable will either display "Object" or "html:input" as its
@@ -1780,7 +1782,7 @@ requested.
 Let’s do something more interesting, updating the textarea value from
 the textfield value. Even in this simple example we’ll start to run into
 some of the cross-platform issues that led us to build TIBET, but we’ll
-stick with standard JavaScript for now. 
+stick with standard JavaScript for now.
 
 As you may know, IE won’t pass any arguments to a handler, whereas
 Mozilla-based browsers will pass the event object. We leverage this
@@ -1875,7 +1877,7 @@ Now enter
 $elementGetOuterContent(win.getNativeDocument().documentElement). This
 time we’re using a TIBET primitive that lets you get the outer content
 in a cross-browser fashion. The result is a fairly consistent
-representation of our current markup from the window. 
+representation of our current markup from the window.
 
 Enter a filename such as ~/TIBET-INF/tmp/testfile.html for the filename
 and press [Shift-Return]. This time you can check your results by
@@ -1914,12 +1916,12 @@ loading new pages via :instrument win; or by adding TIBET's onload
 functionality to your page. Either way, what you type will now be
 evaluated within that window. This allows you to interact with
 third-party widget kits, Flash components, SVG, and any other content in
-your page via the TDC. 
+your page via the TDC.
 
 NOTE: based on your installation approach (chrome or non-chrome) in
 certain versions of Mozilla you must load TIBET from the same domain as
 your application code to avoid permission errors. See the TIBET Boot
-System Guide for more information. 
+System Guide for more information.
 
 ##### Hint #1: Leverage the history list.
 
@@ -1927,7 +1929,7 @@ The shell's history list keeps track of each command input sequence. You
 can access these history entries in a number of ways to reduce typing
 repetitive sequences -- something that comes up quite often during
 development and debugging. Executing the :history command or using #?
-will display the history list. 
+will display the history list.
 
 The : and # prefixes can both be used with a numeric index into the
 history list. Putting a trailing ! on the entry will cause immediate
@@ -1937,12 +1939,12 @@ placed in the input cell for editing and evaluation. You can also place
 \#23 ! adds the history entry at index 23 to the snippet list. As with
 the Unix shells, entries in single quotes will not be expanded while
 those in double quotes will. Using the form #N:W will index to a
-specific word in entry N. Word indexes start at 0. 
+specific word in entry N. Word indexes start at 0.
 
 You can also use the Shift-Up and Shift-Down arrows to move between
-entries in the history list via the Up/Down arrow keys. 
+entries in the history list via the Up/Down arrow keys.
 
-See :help history for more information. 
+See :help history for more information.
 
 ##### Hint #2: Save common or repetitive operations as snippets.
 
@@ -1968,9 +1970,9 @@ locate the file from which that type or function was loaded. If
 successful, that file will be reimported, automatically updating your
 running TIBET application. This is accomplished via TIBET's load node
 tracking feature, which allows TIBET to perform a variety of functions
-relative to source files. 
+relative to source files.
 
-See :help source for more information. 
+See :help source for more information.
 
 ##### Hint #4: Use the :change command when editing code inside the console
 
@@ -1990,7 +1992,7 @@ entry to advise you of this fact. You can toggle this setting using the
 TIBET.shouldLogChanges() method with true or false as an argument.
 
 You can save your current changes using the :save changes command, or by
-logging out when the DISCARD variable is not set to true. 
+logging out when the DISCARD variable is not set to true.
 
 When you exit the shell, the DISCARD variable controls whether your
 changes are automatically saved. You can use the :quit command to exit
@@ -1999,7 +2001,7 @@ etc).
 
 See :help change for more information.
 
-##### Hint #5: Leverage the TIBET logs and logging levels 
+##### Hint #5: Leverage the TIBET logs and logging levels
 
 TIBET has several logs which can provide valuable information during
 development. For example, all TIBET interaction with the server can be
@@ -2011,17 +2013,17 @@ correctly infer the desired behavior -- but at a price in performance.
 When you see a performance slowdown one of the first things to check is
 whether TIBET is inferring behavior. Of course, the error log is always
 valuable and TIBET not only logs errors but can log a stack trace at the
-location of the error to help you track down the source of your problem. 
+location of the error to help you track down the source of your problem.
 
 See :help log for more information.
 
-##### Hint #6: Use Shift-Delete to clear input cell content 
+##### Hint #6: Use Shift-Delete to clear input cell content
 
 When you find yourself with content in the input cell you'd like to
 remove quickly use the Shift-Delete key sequence. This will empty the
 input cell.
 
-See :help keys for more information. 
+See :help keys for more information.
 
 ##### Hint #7: Use Home and End, or Up and Down arrows to move in the input cell
 
@@ -2030,5 +2032,5 @@ properly within the console. If you need to move quickly within a block
 of text you can use these keys to speed you input process.
 
 Use the :docs commmand to view the TIBET Documentation index for more
-information. 
+information.
 

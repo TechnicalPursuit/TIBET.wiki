@@ -41,7 +41,7 @@ on JavaScript to focusing on markup as the primary application authoring medium.
 You can install TIBET via either `npm` or `git` depending on your needs. The
 easiest approach is to use `npm`:
 
-``` bash
+```bash
 $ npm install -g tibet
 ```
 

@@ -91,6 +91,9 @@ We've re-engineered TIBET 5.x to focus exclusively on modern HTML5 browsers:
 
 TIBET also boots in PhantomJS 2.0.0 in support of the CLI and test harness.
 
+Note that, as of this writing (2015-11-15) TIBET has not yet been ported to
+Microsoft Edge for Windows 10.
+
 ##### Does TIBET integrate with other libs?
 
 Yes, but it's normally unnecessary.
@@ -314,9 +317,10 @@ Rest assured, we're here to stay.
 ##### Why did you call it TIBET?
 
 While discussing names for what would eventually become TIBET, Bill Edney,
-TIBET's co-author and evangelist, mentioned that China no longer called Tibet by
-that name. He suggested we call our library TIBET in the hope that if it became
-popular it would continue to bring awareness to the ongoing situation in Tibet.
+TIBET's co-author and evangelist, mentioned that China didn't call the region
+traditionally known as 'Tibet' by that name. He suggested we call our library
+TIBET in the hope that if it became popular it would continue to bring awareness
+to the ongoing situation in Tibet.
 
 We recommend visiting <a target="_blank" href="http://www.savetibet.org">The
 International Campaign For TIBET</a>, the <a target="_blank"

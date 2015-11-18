@@ -1,3 +1,5 @@
+# NOTE: This document needs review and may contain old concepts, commands, syntax and capabilities!
+
 ## Introduction
 
 If the web had been forced to rely on JavaScript programming to produce web

@@ -1,3 +1,5 @@
+# NOTE: This document needs review and may contain old concepts, commands, syntax and capabilities!
+
 ## Introduction
 
 [TodoMVC](http://todomvc.com) is a web Todo application specification whose

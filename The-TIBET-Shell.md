@@ -1,3 +1,5 @@
+# NOTE: This document needs review and may contain old concepts, commands, syntax and capabilities!
+
 ## Introduction
 
 As developers we've always found it invaluable to have an interactive command

@@ -81,13 +81,13 @@ Here's the relevant UI framing from the default `index.html` file:
 Here we can see TIBET's standard `UIROOT` and `UIBOOT` iframe elements.
 
 During loading your application typically displays content in the `UIBOOT`
-iframe which includes a variety of built-in boot progress displays. Once your
+`<iframe>` which includes a variety of built-in boot progress displays. Once your
 application code has loaded your project's root page loads and the `UIROOT`
-iframe becomes active.
+`<iframe>` becomes active.
 
 #### The Code Frame
 
-We mentioned `UIBOOT` and `UIROOT`, the two iframe elements TIBET uses to
+We mentioned `UIBOOT` and `UIROOT`, the two `<iframe>` elements TIBET uses to
 manage the user interface during startup and application operation.
 There's one other frame (or more accurately Window) we haven't talked about:
 `top`.

@@ -1,3 +1,5 @@
+# NOTE: This document needs review and may contain old concepts, commands, syntax and capabilities!
+
 The TIBET Tag Store&trade; is a hosted clearinghouse for tags built both by
 Team TIBET and by the TIBET community at large.
 
@@ -18,12 +20,12 @@ collection of files makes up a tag bundle, a virtual collection of tag assets.
 
 You may recall from other discussions that tags in TIBET are never used without
 consulting the type itself. This rule applies not only to application use, but
-to use of the tag with respect to installation, packaging, and the Tag Store. 
+to use of the tag with respect to installation, packaging, and the Tag Store.
 
 When TIBET wants to do anything with a tag, from any tool, it first loads the
 tag's type. Methods on the type are then invoked to perform the desired
 operation. This approach allows each tag to control its destiny as it were,
-such that it can organize its resources to match its specific requirements. 
+such that it can organize its resources to match its specific requirements.
 
 # Publishing a Tag
 
@@ -149,7 +151,7 @@ directory you can specify them just as you would on the npm command line:
 
     tibet install tag 'foo:bar' --npm ./foo_bar.tgz
 
-OR 
+OR
 
     tibet install tag 'foo:bar' --npm ./node_modules/foo_bar/
 

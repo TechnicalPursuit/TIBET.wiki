@@ -1,3 +1,5 @@
+# NOTE: This document needs review and may contain old concepts, commands, syntax and capabilities!
+
 ## Introduction
 
 The [TIBET Shell](The-TIBET-Shell) and [Tag Library](The-TIBET-Tag-Library) give

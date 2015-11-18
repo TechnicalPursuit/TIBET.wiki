@@ -9,6 +9,12 @@ We're firmly convinced the more of these recommendations you follow the less
 time you’ll lose over the life of your project struggling with HTML, CSS, or
 JavaScript.
 
+NOTE: TIBET has been written in accordance with ECMAScript edition 5 rules.
+Therefore, some of points in this guide very well might be pointing out issues
+that are now solved by new syntax in later editions of the specification.
+However, given the widespread availability of E5 engines, these are still highly
+recommended.
+
 # JavaScript
 
 ### Bug Avoidance
@@ -31,7 +37,7 @@ Do this:
 
 ```js
 if (foo.equalTo(bar)) {
-    alert(‘Foo does indeed equal bar’);
+    alert('Foo does indeed equal bar');
 }
 ```
 
@@ -40,7 +46,7 @@ Not this:
 ```js
 //  DON'T DO THIS
 if (foo.equalTo(bar))
-    alert(‘Foo does indeed equal bar’);
+    alert('Foo does indeed equal bar');
 ```
 
 ##### Terminate every line with a semi-colon
@@ -51,7 +57,7 @@ so a semicolon preserves code integrity.
 
 ```js
 if (foo.equalTo(bar)) {
-    alert(‘Foo does indeed equal bar’);  // <= Semicolon here.
+    alert('Foo does indeed equal bar');  // <= Semicolon here.
 }  // <= Not here (on blocks) if you're using modern JS linters.
 
 var myFunc = function () {
@@ -292,7 +298,10 @@ Catching a missing var declaration, or a property assignment to a keyword you
 overlooked, or a window method (status is a common one), etc. can save you a
 lot of pain and suffering later. Common JavaScript linting tools, such as
 eslint, JSLint or JSHint can save a lot of time. TIBET's tools also have
-built-in linting tools, courtesy of eslint.
+built-in linting tools, courtesy of eslint. In fact, TIBET's project templates
+all have prebuilt eslint configuration files that closely model the TIBET
+authors style (obviously removing these or altering them will not affect your
+project in any way).
 
 ### Style & Formatting Standards
 
@@ -317,7 +326,7 @@ We write comments and documentation accordingly. You should too.
 
 ###### Namespaces
 
-Namespaces should be lowercase and descend from the top-level 'TP' global.
+Namespaces should be lowercase and descend from the top-level `TP` or `APP` global.
 
 This:
 
@@ -333,6 +342,13 @@ Not this:
 ```js
 TP.Foo
 TP.BAR
+```
+
+NOTE: The `TP` global is reserved for use by the TIBET library For your projects,
+you should be using the `APP` global:
+
+```js
+APP.mycorp
 ```
 
 ###### Types
@@ -452,8 +468,8 @@ In other words, if you call `get('lastname')` TIBET will check for a
 `get()` routine will invoke `$get()`, a primitive slot access routine.
 
 If you're implementing the `getLastname` routine itself you don't want to call
-`get('lastname')` or you'll create a recursion. Therefore getters you implement
-should always use the `$get()` call.
+`get('lastname')` or you'll create an endless recursion. Therefore getters you
+implement should always use the `$get()` call.
 
 This:
 
@@ -605,8 +621,8 @@ of debugging.
 Perhaps the biggest source of bugs in DOM-related code comes from assuming that
 all nodes in the `.childNode` list for an element are themselves Elements. This
 is a dangerous assumption. As part of the HTML5 specification, the new
-`.children` Array containing only Element-type children. Use it or, better,
-TIBET-supplied methods like `TP.nodeGetChildElements()`.
+`.children` Array containing only Element-type children is available. Use it or,
+better, TIBET-supplied methods like `TP.nodeGetChildElements()`.
 
 Different browsers will treat certain forms of whitespace differently, resulting
 in text nodes (`#text`) rather than the element node you expected. As a result
@@ -692,7 +708,7 @@ share a common sheet, and then load their own "overrides" as needed.
         it will observe the disabled="true" setting here -->
 <link id="moz_css" rel="stylesheet" href="../css/moz.css" type="text/css" disabled="true"/>
 
-<link id="ie10_css" rel="stylesheet" href="../css/ie6.css" type="text/css"/>
+<link id="ie11_css" rel="stylesheet" href="../css/ie11.css" type="text/css"/>
 ```
 
 ##### Do not use inline style attributes:
@@ -728,11 +744,11 @@ Use CSS to style your tables, but retain the `cellspacing` attribute to turn off
 extra spacing of cells. Don’t place `width`, `border`, `cellpadding`, or other
 attributes on your table elements - use their CSS equivalents.
 
-##### Read "CSS Mastery" by Andy Budd and “Bulletproof Web Design" by Dan
-Cederholm:
+##### Read great books on modern CSS3 techniques
 
 There are too many specific CSS tricks, traps, and workarounds to cover in this
-document, but reading these two books while keeping the previous rules in mind
-– particularly those regarding hacks -- will give you the best foundation
+document, but reading great books on modern CSS design (remember that TIBET only
+runs in environments that are CSS3 compliant) while keeping the previous rules in
+mind – particularly those regarding hacks -- will give you the best foundation
 possible.
 

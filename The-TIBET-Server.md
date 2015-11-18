@@ -1,3 +1,5 @@
+# NOTE: This document needs review and may contain old concepts, commands, syntax and capabilities!
+
 There are a lot of moving parts in a typical web application these days. With
 the advent of Node.js it's finally possible to reduce some of that complexity by
 using a common technology on both the client and server.

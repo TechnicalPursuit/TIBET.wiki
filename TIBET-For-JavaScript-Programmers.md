@@ -62,13 +62,34 @@ TP.lang.Object.defineSubtype('NewType');
 ```
 
 By default the `defineSubtype()` call puts your new subtype on the namespace of the
-supertype. You can change this by simply adding a namespace (separated from the
+supertype.
+
+```js
+//  'MySubtype' will be placed into the 'lang' namespace.
+TP.lang.Object.defineSubtype('MySubtype');
+
+//  Construct one thusly:
+myInstance = TP.lang.MySubtype.construct();
+```
+
+You can change this by simply adding a namespace (separated from the
 type name by a dot - `.` or a colon - `:`):
 
-```
+```js
 TP.lang.Object.defineSubtype('NewNamespace.NewType');
 //  OR
 TP.lang.Object.defineSubtype('NewNamespace:NewType');
+
+//  Construct one thusly:
+myInstance = TP.NewNamespace.NewType.construct();
+```
+
+Note that it is *not* recommended to put your own classes in the `TP` global or
+in any of it's namespaces. Use the `APP` global instead:
+
+```js
+TP.lang.Object.defineSubtype('APP.MySubtype');
+myInstance = APP.MySubtype.construct();
 ```
 
 ### Use init() not the function body.
@@ -221,7 +242,7 @@ There are several pretty cool things to note here.
 * First, those are _type_ methods. And `Bar` is inheriting the behavior of its
 supertype `Foo`. This is powerful stuff which provides the foundation for much
 of how TIBET operates.
-* Second, we don't specify `Foo` anywhere in `Bar`'s implementation of doX. We
+* Second, we don't specify `Foo` anywhere in `Bar`'s implementation of `doX`. We
 don't have to. It just works. Adding parameters to the call also 'just works'.
 * Third, if we need to refactor with a type between `Foo` and `Bar` we change
 one line of code, the `defineSubtype()` call which created `Bar`. We don't have to
@@ -254,7 +275,8 @@ This method will return true if the `obj` serves as a TIBET ***or*** native type
 
 ### Summary
 
-We could go on. In the end, inheritance and reflection in JavaScript are either
+We could go on (multiple inheritance, traits, etc. - the TIBET type system is
+quite expansive). In the end, inheritance and reflection in JavaScript are either
 limited or broken depending on your viewpoint. Trying to use native reflection
 with TIBET's multi-track inheritance system only makes things worse. As you'll
 discover, TIBET provides methods for virtually every operation you'll need and
