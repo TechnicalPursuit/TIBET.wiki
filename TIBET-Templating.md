@@ -770,7 +770,7 @@ which produces:
 This is a row value: second
 ```
 
-Of course, we probably want to invoke the 'rowTemplate' template as a 'partial'
+Of course, we probably want to invoke the `rowTemplate` template as a 'partial'
 from another template. Given prior examples, this works how you might expect -
 just invoke it with our 'dot-percent' syntax using the name that we registered
 the template under as the expression format. Because we're formatting the whole

@@ -159,7 +159,7 @@ bind them to the right source data type.
 ### Access Paths and XPointers
 
 It should be noted that the data in the example above is accessible via the
-XPath/XPointer expression: `urn:tibet:currentEmployee#tibet(lname)`
+XPointer expression: `urn:tibet:currentEmployee#tibet(lname)`
 
 You may be unfamiliar with this syntax, so a short explanation is in order. To
 reference data in URIs, TIBET uses the W3C standard 'XPointer' syntax. This
@@ -195,31 +195,40 @@ http://www.foo.com/data.xml#xpath1(//*)
 An alternative to this to reference JSON data would be:
 
 ```xhtml
-http://www.foo.com/rest/endpoint#tibet(data.results)
+http://www.foo.com/rest/endpoint#json($.data.results)
 ```
 
-Here you see usage of TIBET's `#tibet(...)` XPointer scheme. This is a
+Here you see usage of TIBET's `#json(...)` XPointer scheme. This is a
 TIBET-supported scheme that allows you to query JavaScript data using a TIBET
-variation of the popular 'JSONPath' JSON querying language. We'll see more
+variation of the popular JSONPath JSON querying language. We'll see more
 examples of this below.
+
+TIBET currently supports 3 schemes:
+
+```
+Data type               Path type       XPointer scheme
+XML                     XPath           'xpath1' or 'xpointer'
+JSON                    JSONPath        'json'
+JavaScript objects      TIBET paths     'tibet'
+```
 
 By supporting XPointer syntax TIBET allows clean, durable and
 standards-compliant access to either local or remote data across the system.
 
 For more information on access paths, see
-[TIBET Access Paths](TIBET-Paths).
+[TIBET Paths](TIBET-Paths).
 
 #### URN shorthand
 
+> Note: URN shorthand syntax is not currently supported in this release
+
 Because 'TIBET URNs' (i.e. URNs formed by `urn:tibet:`) are so common, TIBET
-allows a shorthand form to be used - `urn::`. This means that the
-`urn:tibet:currentEmployee` syntax that you see above can be shortened to
-`urn:tibet:currentEmployee`.
+allows a shorthand form to be used - `::`. This means that the
+`::currentEmployee` syntax that you see above can be shortened to
+`::currentEmployee`.
 
 For more information on URIs, including URNs and 'virtual' URIs, see
 [TIBET URIs](TIBET-URIs).
-
-> Note: URN shorthand syntax is not currently supported in this release
 
 ## Binding Scopes
 
@@ -287,6 +296,8 @@ urn:tibet:currentData#tibet(employee.fname)
 ```
 
 #### Via TIBET types
+
+> Note: Type-level bind scoping is not currently supported in this release
 
 In addition to their role in signal responder chains your Application and URI
 controllers also serve as implicit binding scopes. In other words binds can
@@ -385,8 +396,8 @@ check Application and URI-routed controllers to resolve binding expressions.
 Keep in mind that automatic scopes are only leveraged when the binding
 expression is a relative expression. When the binding expression refers to the
 'top-level' object (i.e. *start*ing an expression with a 'data object root' -
-`//` for XPath or `^` for TIBET's flavor of JSONPath) the top-level scope is
-specified in the path and the scoping chain is ignored for that expression:
+`//` for XPath or `$` for JSONPath) the top-level scope is specified in the path
+and the scoping chain is ignored for that expression:
 
 ```xhtml
 <body>
@@ -397,8 +408,8 @@ specified in the path and the scoping chain is ignored for that expression:
         </header>
 
         <form>
-            <!-- This does NOT pay attention to the bind scope - '^' denotes a top-level reference in JSONPath -->
-            <span>There are: [[^employeecount]] employees.</span>
+            <!-- This does NOT pay attention to the bind scope - '$' denotes a top-level reference in JSONPath -->
+            <span>There are: [[$.employeecount]] employees.</span>
 
             <!-- These pay attention to the bind scope -->
             <input type="text" value="[[fname]]"/>
@@ -413,8 +424,6 @@ specified in the path and the scoping chain is ignored for that expression:
 
 </body>
 ```
-
-> Note: Type-level bind scoping is not currently supported in this release
 
 ## Repeating Binds
 
@@ -480,7 +489,7 @@ needed. Here we're iterating across odd indices from 1 through 10
 ```
 
 For more information on TIBET's access path capabilities, including range/slice
-syntax, see [TIBET Access Paths](TIBET-Paths).
+syntax, see [TIBET Paths](TIBET-Paths).
 
 ## Nested Binds
 
@@ -544,9 +553,9 @@ update certain variables for use by your template. These include `$ITEM`,
 ensure that the appropriate variable resolution occurs for each iteration
 context.
 
-> Note: Binding variables are not currently supported in this release
-
 ## Conditional Binds
+
+> Note: Conditional binding is not currently supported in this release
 
 Sometimes it is necessary to include or exclude a portion of markup based on the
 value of an expression. To do this, you use the `bind:if` attribute.
@@ -564,8 +573,7 @@ value to change.
             <input type="text" value="[[phone]]"/>
             <input type="text" value="[[dob]]"/>
             <input type="text" value="[[salary]]"/>
-            <!-- Read below about the 'exist:' namespace -->
-            <input type="checkbox" exist:checked="[[isUSCitizen]]"/>
+            <input type="checkbox" checked="[[isUSCitizen]]"/>
             <span bind:if="[[isUSCitizen]]">
                 <input type="text" value="[[SSNNumber]]"/>
             </span>
@@ -573,9 +581,9 @@ value to change.
     </span>
 ```
 
-> Note: Conditional binding is not currently supported in this release
-
 ## CRUD Support
+
+> Note: CRUD signaling and handling is not currently supported in this release
 
 When dealing with the master portion of a master/detail application one of the
 central questions is how to support the various CRUD methods (Create, Retrieve,
@@ -606,14 +614,14 @@ value changes it triggers a `CreateItem` signal containing an optional payload
 with data to initialize a new employee record.
 
 To ensure our `CreateItem` signal targets the right model we name the model in
-a `bind:scope` attribute. This step is critical to ensure our CreateItem signal
+a `bind:scope` attribute. This step is critical to ensure our `CreateItem` signal
 reaches its intended target. We'll discuss model targeting in depth a bit later.
 
 `CreateItem` signals can include payload data describing the position for the
 new item and whether it should be placed before or after that insertion point in
 addition to field data for the new record.
 
-!!! TODO: Need an example of that here !!!
+!!! TODO: Example here !!!
 
 ##### Clone (Create from Existing)
 
@@ -725,8 +733,6 @@ associating a schema (either XML Schema or JSON Schema) with the content being
 managed. This allows you to create smart data with a minimum of code. See the
 [Defining a content object with a schema] section for more information.
 
-> Note: CRUD signaling and handling is not currently supported in this release
-
 ### Model Targeting
 
 The CRUD signals we've just discussed have to target a model to be effective. In
@@ -785,9 +791,10 @@ $@              Alias for $FOCUS                Alias for $FOCUS
 $SELECTION      The currently selected item     The currently selected item
                 in the current UI canvas.       in the current UI canvas.
 $*              Alias for $SELECTION            Alias for $SELECTION
+$TAG            The tag the expression is on.   The tag the expression is on.
+$SOURCE         The originally authored tag.    The originally authored tag.
+$TARGET         The tag's target document       The tag's target document.
 ```
-
-> Note: Binding variables are not currently supported in this release
 
 ## Binds Impact The Responder Chain
 
@@ -864,7 +871,7 @@ A two-way bind to the element's value uses the `bind:io` attribute:
 ```xhtml
 <!-- Two-way binding using 'bind:io' -->
 <!-- This assumes we're binding the 'value' property of the element, as per the discussion above -->
-<input type="text" bind:io="urn:tibet:currentEmployee#tibet(lname)"/>
+<input type="text" bind:io="{value: urn:tibet:currentEmployee#tibet(lname)}"/>
 ```
 
 With this syntax you can quickly do common binds for form elements where the
@@ -878,7 +885,7 @@ accomplished using the `bind:in` attribute:
 ```xhtml
 <!-- One-way binding - read only using 'bind:in' -->
 <!-- This assumes we're binding the 'value' property of the element, as per the discussion above -->
-<span bind:in="urn:tibet:currentEmployee#tibet(lname)"/>
+<span bind:in="{content: urn:tibet:currentEmployee#tibet(lname)}"/>
 ```
 
 Here we've set up a read-only binding which ensures that if the
@@ -894,7 +901,7 @@ a value. Examples include add or delete buttons related to CRUD operations:
 
 ```xhtml
 <!-- One-way binding - write only using 'bind:out' -->
-<button id="add-item" bind:out="urn:tibet:employees">Add Item</button>
+<button id="add-item" bind:out="{value: urn:tibet:employees}">Add Item</button>
 ```
 
 The `bind:out` attribute defines a target for the bind but doesn't set up any
@@ -920,7 +927,7 @@ bind we'd need to use something like this:
 <!-- This assumes an element with a 'bind:scope' or some other scoping attribute above use that can resolve 'messageClass' and 'message' -->
 
 <!-- One-way bindings up into both the span's 'class' and it's 'value' (i.e. content) -->
-<span bind:in="@class: messageClass ; value: message"></span>
+<span bind:in="{class: messageClass, value: message}"></span>
 ```
 
 In the example above our `<span>` is holding a message. It might be a warning,
@@ -1007,89 +1014,82 @@ Unfortunately, this syntax has a number of limitations:
 - It uses the `@type` attribute access syntax at the end of the expression, which
   is actually a non-standard TIBET extension to XPointer.
 
-That's not to say that 'tibet://' URLs aren't incredibly powerful and useful in
+That's not to say that `tibet://` URLs aren't incredibly powerful and useful in
 a variety of contexts. You can read more about them in [TIBET URIs](TIBET-URIs).
 
 For this common case, fortunately, TIBET provides a 'sugar'ed syntax that
-doesn't require the element to have an `id` or to use complex syntax. Instead of
-using triple curly braces (`[[` and `]]`), we use triple square brackets
-(`[[[` and `]]]`):
+doesn't require the element to have an `id` or to use complex syntax. Instead,
+we use the `$TAG` scoping variable:
 
 ```xhtml
-<input type="checkbox" myns:mytype="[[[@type]]]"/>
+<input type="checkbox" myns:mytype="[[$TAG.type]]"/>
 ```
-
-This is basically telling TIBET \'don't use the normal scoping chain to resolve
-`@type`... use the element as the scope to resolve the expression'.
 
 Note that you can use any kind of TIBET-enhanced JSONPath or XPath data
 expressions here, just like if you were using the regular data binding scope
 chain.
 
-> Note: Access to tag values and methods are not currently supported in this
-release
-
 #### Tag aspects
 
-We've already seen how to access the value of an 'attribute' on an element -
-just use a '`@` path'. But it's also possible to access regular aspects of an
-element - those that the TIBET type is managing for the particular element.
+We just saw how to access the value of an 'attribute' on an element. But it's
+also possible to access regular aspects of an element - those that the TIBET
+type is managing for the particular element.
 
 Let's look at an example. You have the following markup and you're interested in
 having the element's current `height` placed into an attribute named
 `myns:currentHeight`. Since `get('height')` is a method inherited by all visible
 tag types in TIBET and XHTML `div` tags are represented by the `TP.html.div` type
-in TIBET, you can use the `[[[...]]]` syntax to obtain the value inside of a data
+in TIBET, you can use the `$TAG` variable to obtain the value inside of a data
 expression:
 
 ```xhtml
-<div myns:currentHeight="[[[height]]]"/>
+<div myns:currentHeight="[[$TAG.height]]"/>
 ```
 
-Note that you can use any data path expression with the `[[[...]]]` syntax
-(usually, because we're dealing with markup, XPath is the data access path
-type used here, but you can also use CSS Paths). Here are some more examples:
+You can also use any data path expression with the `$TAG` variable, as long as
+you separate the path from the variable expression with parentheses. Here are
+some more examples:
 
 ```js
 //  Access parent element's version of 'type' (XPath):
-[[[../@type]]]
+[[$TAG.(../@type)]]
 //  Access the body element's 'foo' attribute (XPath):
-[[[/html/body@foo]]]
+[[$TAG.(/html/body@foo)]]
 //  Access the body element's 'foo' attribute (CSSPath):
-[[[body@foo]]]
+[[$TAG.(body@foo)]]
 ```
 
-> Note: Access to tag aspects are not currently supported in this release
-
 #### Tag helper methods
+
+> Note: Tag helper methods are not currently supported in this release
 
 We can also access methods on the tag by using this syntax and adding a simple
 `()` behind it. Here is an example where we're calling the `.show()` instance
 method of the tag itself:
 
 ```xhtml
-<span>[[[show()]]]</span>
+<span>[[$TAG.show()]]</span>
 ```
 
 We can also pass arguments to the helper method call. Here is an example where
 we're calling the `.pluralize()` instance method of the tag itself:
 
 ```xhtml
-<span>We have: [[[pluralize(activeCount)]]] actives.</span>
+<span>We have: [[$TAG.pluralize(activeCount)]] actives.</span>
 ```
 
-Note that the 'activeCount' parameter here is coming *from the currently bound
+Note that the `activeCount` parameter here is coming *from the currently bound
 data source*, **not** from the tag itself. If we want to use data from the tag
-as the parameter to the helper method call, we can do so by using the same
-`[[[...]]]` syntax for the parameter name, like this:
+as the parameter to the helper method call, we can do so by just using the
+`$TAG` variable for the parameter name, like this:
 
 ```xhtml
-<span>The content of a child element with our same tag name is: [[[getChildTextContent([[[tagName]]])]]]<span>Hi there!</span></span>
+<span>The content of a child element with our same tag name is: [[$TAG.getChildTextContent($TAG.tagName)]]<span>Hi there!</span></span>
 ```
 
-> Note: Tag helper methods are not currently supported in this release
-
 #### String table lookup
+
+> Note: String tables are not currently supported in this release
 
 It is possible to look up Strings from a string table within our markup. String
 tables are used in applications to factor out commonly used Strings. They are
@@ -1116,13 +1116,11 @@ of a string table taken from TIBET's version of the TodoMVC application):
 
 Assume that this string table had been defined 'further up' in the element
 hierarchy from the element we want to use it with. To access a value in it, we
-use the `[[[%%...]]]` special syntax, like this:
+use the `[[%%...]]` special syntax, like this:
 
 ```xhtml
-<input type="text" placeholder="[[[%%placeholder]]]"/>
+<input type="text" placeholder="[[%%placeholder]]"/>
 ```
-
-> Note: String tables are not currently supported in this release
 
 ## Formatters
 
@@ -1157,12 +1155,14 @@ two provide you with lightweight data adapter capabilities relative to a model.
 
 ### Input Formatters
 
+> Note: Input formatters are not currently supported in this release
+
 Input formatters transform user input into UI content. As a user enters data it
 is processed by any input formatter present and the result is placed in the UI.
 This process is entirely independent of whether the control is bound to a model.
 
 Input formatters use the same formatting capabilities that are available to the
-templating system. Additionally, the `ui:format` attribute allows a further
+templating system. Additionally, the `ui:input` attribute allows a further
 sugar in that if there is no specific aspect that is being formatted (i.e. it is
 the default `value` aspect), the formatting expression bracing syntax can be
 dropped entirely. Let's see some examples of this.
@@ -1171,48 +1171,48 @@ In concrete terms an example might be an input formatter which formats according
 to a simple character substitution:
 
 ```xhtml
-<!-- The ui:format attribute here is a shortened form of: ui:format="{{ .% @{@@@-@@@-@@@@} }}". -->
+<!-- The ui:input attribute here is a shortened form of: ui:input="$_ .| @{@@@-@@@-@@@@}". -->
 <!-- This also assumes an element with a 'bind:scope' or some other scoping attribute that can resolve 'phone'. -->
-<input type="phone" id="phone-field" ui:format="@{@@@-@@@-@@@@}" value="[[phone]]"/>
+<input type="phone" id="phone-field" ui:input="@{@@@-@@@-@@@@}" value="[[phone]]"/>
 ```
 
 or a simple number format:
 
 ```xhtml
-<!-- The ui:format attribute here is a shortened form of: ui:format="{{ .% #{00.00} }}" -->
+<!-- The ui:input attribute here is a shortened form of: ui:input="$_ .| #{00.00}" -->
 <!-- This also assumes an element with a 'bind:scope' or some other scoping attribute that can resolve 'total'. -->
-<input type="text" id="total-field" ui:format="#{00.00}" value="[[total]]"/>
+<input type="text" id="total-field" ui:input="#{00.00}" value="[[total]]"/>
 ```
 
 You can mix plain text into a format as well (here it's the leading `$` literal
 character):
 
 ```xhtml
-<!-- The ui:format attribute here is a shortened form of: ui:format="${{ .% #{#,###.00} }}" -->
+<!-- The ui:input attribute here is a shortened form of: ui:input="$_ .| '$#{#,###.00}'" -->
 <!-- This also assumes an element with a 'bind:scope' or some other scoping attribute that can resolve 'salary'. -->
-<input type="text" id="salary-field" ui:format="$#{#,###.00}" value="[[salary]]"/>
+<input type="text" id="salary-field" ui:input="$#{#,###.00}" value="[[salary]]"/>
 ```
 
-You can use any TIBET templating expression in the `ui:format` attribute (note
+You can use any TIBET templating expression in the `ui:input` attribute (note
 that some templating expressions - for instance those that produce markup or
 iterate - will have unpredictable results in this context). Here is an example
 that makes any content have its first character be uppercase:
 
 ```xhtml
-<!-- The ui:format attribute here is a shortened form of: ui:format="{{ .% startUpper}}" -->
+<!-- The ui:input attribute here is a shortened form of: ui:input="{{$_ .| startUpper}}" -->
 <!-- This also assumes an element with a 'bind:scope' or some other scoping attribute that can resolve 'fName'. -->
-<input type="text" id="fname-field" ui:format="startUpper" value="[[fName]]"/>
+<input type="text" id="fname-field" ui:input="startUpper" value="[[fName]]"/>
 ```
 
 For more information about TIBET format expressions and TIBET Templating, see
 [TIBET Templating](TIBET-Templating).
 
-You can also invoke certain TSH expressions in the `ui:format` attribute. This
+You can also invoke certain TSH expressions in the `ui:input` attribute. This
 one uses the `fmt:trim` type to trim whitespace and then makes its first
 character be uppercase via the `fmt:asStartUpper` type:
 
 ```xhtml
-<input type="text" ui:format="fmt:trim .| fmt:asStartUpper"/>
+<input type="text" ui:input="$_ .| fmt:trim .| fmt:asStartUpper"/>
 ```
 
 Note that since input formatting is independent of whether a bind exists, input
@@ -1227,7 +1227,7 @@ Note that input formatting does not take effect on the contents of the control
 until the control loses focus, _unless_ `ui:incremental` _is set to "control"_.
 
 ```xhtml
-<input type="text" ui:format="fmt:trim .| fmt:asStartUpper" ui:incremental="control"/>
+<input type="text" ui:input="$_ .| fmt:trim .| fmt:asStartUpper" ui:incremental="control"/>
 ```
 
 A related point is that changes to the value of a control do not trigger
@@ -1235,7 +1235,7 @@ A related point is that changes to the value of a control do not trigger
 focus _unless_ `ui:incremental` _is set to "model"_.
 
 ```xhtml
-<input type="text" ui:format="fmt:trim .| fmt:asStartUpper" ui:incremental="model"/>
+<input type="text" ui:input="$_ .| fmt:trim .| fmt:asStartUpper" ui:incremental="model"/>
 ```
 
 With `ui:incremental` set to `model` as soon as the input formatter completes
@@ -1250,7 +1250,7 @@ the control as the user types, but the control will send a `Change` notification
 to the model with each keystroke. To have both behaviors take effect, set
 `ui:incremental` to `both`.
 
-> Note: UI formatters are not currently supported in this release
+> Note: `ui:incremental` is not currently supported in this release
 
 ### Error Formatters
 
@@ -1271,6 +1271,8 @@ Presumably that's a styled element on the page we're using for message display
 to the user. In the absence of an error formatter any error is handled by the
 responder chain per normal signaling and exception handling rules.
 
+> Note: Error formatters are not currently supported in this release
+
 ### Display Formatters
 
 Display formatters transform data flowing from the model to the control. A
@@ -1283,8 +1285,8 @@ display formatter place an attribute on the element using the `display:`
 namespace and the name of the attribute as the attribute's 'local name':
 
 ```xhtml
-<!-- The ui:format attribute here is a shortened form of: ui:format="{{ .% @{@@@-@@-@@@@} }}". -->
-<input type="text" id="ssn-field" display:value="@{@@@-@@-@@@@}" value="[[SSN]]"/>
+<!-- The ui:display attribute here is a shortened form of: ui:display="{{ .% @{@@@-@@-@@@@} }}". -->
+<input type="text" id="ssn-field" ui:display="@{@@@-@@-@@@@}" value="[[SSN]]"/>
 ```
 
 Let's take another look at a formatter which takes salary data in numerical form
@@ -1292,14 +1294,12 @@ and adds currency and thousands/decimal separators:
 
 ```xhtml
 <!-- This also assumes an element with a 'bind:scope' or some other scoping attribute that can resolve 'salary'. -->
-<input type="text" id="salary-field" value="[[salary}}" display:value="SalaryDisplay"/>
+<input type="text" id="salary-field" value="[[salary}}" ui:display="SalaryDisplay"/>
 ```
 
 Note that display formatters are independent of `$FOCUS` since the change events
 which trigger a display formatter originate with the model and can occur at any
 time, regardless of the current `$FOCUS`.
-
-> Note: Error formatters are not currently supported in this release
 
 ### Storage Formatters
 
@@ -1312,7 +1312,7 @@ Just like display formatters, storage formattings get their own namespace:
 
 ```xhtml
 <!-- This also assumes an element with a 'bind:scope' or some other scoping attribute that can resolve 'salary'. -->
-<input type="text" id="salary-field" value="[[salary]]" display:value="SalaryDisplay" storage:value="SalaryStorage"/>
+<input type="text" id="salary-field" value="[[salary]]" ui:display="SalaryDisplay" ui:storage="SalaryStorage"/>
 
 ```
 
@@ -1320,8 +1320,6 @@ In the example above we've added an storage formatter to our salary field which
 runs the value in the control through the `SalaryStorage` type, presumably
 removing any formatting such as currency or thousands-separators before targeting
 the model.
-
-> Note: Storage formatters are not currently supported in this release
 
 ### No display or storage formatter
 
