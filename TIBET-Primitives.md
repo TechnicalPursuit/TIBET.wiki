@@ -251,21 +251,25 @@ attributeGetOwnerElement
 attributeStringAsHash
 attributeStringFromHash
 
+cssLinkElementFlattenImports
+cssStyleElementGetContent
+cssStyleElementSetContent
+
 documentAddCSSElement
+documentAddCSSLinkElement
+documentAddCSSStyleElement
 documentAddContent
-documentAddLinkElement
-documentAddStyleElement
 documentClearSelection
 documentCollapseSelection
 documentCopyCSSElements
 documentCopyCSSLinkElement
 documentCopyCSSStyleElement
-documentCreateElement
-documentCreateEvent
-documentCreateFragment
-documentCreateIFrameElement
-documentCreateScriptElement
-documentCreateSelectionMarker
+documentConstructElement
+documentConstructEvent
+documentConstructFragment
+documentConstructIFrameElement
+documentConstructScriptElement
+documentConstructSelectionMarker
 documentEnsureHeadElement
 documentFocusAutofocusedElement
 documentFromNode
@@ -307,16 +311,16 @@ documentIsSelectionCollapsed
 documentIsVisible
 documentMoveSelectionToMarker
 documentPathContainsNode
+documentReloadCSSLinkElementHref
 documentRemoveSelection
 documentReplaceSelection
-documentRewriteSpecialHacks
+documentRewriteHacks
 documentScrollBy
 documentScrollTo
 documentSetContent
 documentSetLocation
 documentSetTheme
 documentSetTitleContent
-documentStyleHrefReload
 documentTransformFile
 documentTransformNode
 
@@ -324,7 +328,7 @@ elementAddAttributeValue
 elementAddClass
 elementAddContent
 elementAddNamespace
-elementAddStyle
+elementAddStyleValue
 elementBecome
 elementBubbleXMLNSAttributes
 elementClearStyleProperty
@@ -356,9 +360,9 @@ elementGetCanonicalName
 elementGetChangeAction
 elementGetClass
 elementGetClipRect
-elementGetComputedStyle
 elementGetComputedStyleObj
 elementGetComputedStyleProperty
+elementGetComputedStyleString
 elementGetComputedTransformMatrix
 elementGetContentHeight
 elementGetContentWidth
@@ -400,9 +404,9 @@ elementGetScrollOffsetFromAncestor
 elementGetScrollOffsetFromContainer
 elementGetScrollXY
 elementGetSideClosestTo
-elementGetStyle
 elementGetStyleObj
 elementGetStyleProperty
+elementGetStyleString
 elementGetStyleValueInPixels
 elementGetStyleValuesInPixels
 elementGetTransformMatrix
@@ -414,7 +418,7 @@ elementHasAttribute
 elementHasAttributeValue
 elementHasClass
 elementHasFocus
-elementHasStyle
+elementHasStyleString
 elementHide
 elementHideBusyMessage
 elementInsertContent
@@ -442,11 +446,11 @@ elementRemoveAttribute
 elementRemoveAttributeValue
 elementRemoveClass
 elementRemoveNamespace
-elementRemoveStyle
 elementRemoveStyleProperty
+elementRemoveStyleValue
 elementReplaceAttributeValue
 elementReplaceClass
-elementReplaceStyle
+elementReplaceStyleValue
 elementReplaceWith
 elementResolveXMLBase
 elementRestoreStyle
@@ -462,8 +466,8 @@ elementSetClipRect
 elementSetContent
 elementSetHeight
 elementSetOpacity
-elementSetStyle
 elementSetStyleProperty
+elementSetStyleString
 elementSetTransform
 elementSetTransformOrigin
 elementSetWidth
@@ -586,9 +590,6 @@ nodeSetTextContent
 nodeSiblingsPerform
 nodeSwapNode
 
-styleElementFlattenImports
-styleElementGetContent
-styleElementSetContent
 styleRuleGetSourceInfo
 styleRuleGetStyleSheet
 styleSheetGetImportSheets
@@ -623,7 +624,9 @@ windowGetParentNames
 windowGetScreenWidthAndHeight
 windowGetX
 windowGetY
+windowInstallBackspaceHook
 windowInstallDocumentVisibilityHook
+windowInstallFocusHook
 windowInstallOnBeforeUnloadHook
 windowInstallOnlineOfflineHook
 windowIsInstrumented
@@ -633,8 +636,6 @@ windowMoveTo
 windowQueryCSSMedia
 windowRefreshContentFrom
 windowResetLocation
-windowSetupBackKeyHandlers
-windowSetupFocusHandlers
 windowStopLoading
 ```
 
@@ -670,7 +671,6 @@ eventGetUnicodeCharCode
 eventGetWheelDelta
 eventGetWindow
 eventIsDuplicate
-eventNameNativeValue
 eventNormalize
 eventPreventDefault
 eventResolveTarget
@@ -711,7 +711,7 @@ htmlElementInsertContent
 htmlElementReplaceWith
 htmlElementSetContent
 htmlEntitiesToLiterals
-htmlEntitiesToXmlEntities
+htmlEntitiesToXMLEntities
 htmlLiteralsToEntities
 htmlNodeAsXHTMLNode
 htmlNodeAsXHTMLString
@@ -726,7 +726,7 @@ xmlElementAddContent
 xmlElementInsertContent
 xmlElementReplaceWith
 xmlElementSetContent
-xmlEntitiesToHtmlEntities
+xmlEntitiesToHTMLEntities
 xmlEntitiesToLiterals
 xmlLiteralsToEntities
 
@@ -744,7 +744,7 @@ Support functionality for HTTP, WebDAV, and WebSocket communication:
 ```
 httpAbort
 httpCall
-httpCreate
+httpConstruct
 httpDelete
 httpDidRedirect
 httpDidSucceed
@@ -765,7 +765,7 @@ jsonpCall
 webSocketAbort
 webSocketCall
 webSocketClose
-webSocketCreate
+webSocketConstruct
 webSocketError
 
 webdavCall
@@ -1046,17 +1046,17 @@ Format conversions of various forms:
 args
 atob
 btoa
-convertColorStringToArray
-convertColorStringToHex
-convertColorStringToLongNumber
-convertHSLAToRGBA
-convertHueToRGB
-convertLongNumberToColorString
+colorStringAsArray
+colorStringAsHex
+colorStringAsLongNumber
+colorValuesInterpolate
 cssDimensionValuesFromString
 domkeysigname
 errorAsString
 fragmentFromString
-interpolateColors
+longNumberAsColorString
+rgbValuesAsHue
+rgbaValuesAsHue
 unicode2utf8
 utf82unicode
 utf8decode
@@ -1167,8 +1167,8 @@ matrixAs3DMatrix
 matrixFromCSSString
 matrixTransformPoint
 matrixTransformRect
-multiplyMatrix
-translateMatrix
+matrixMultiply
+matrixTranslate
 ```
 
 
