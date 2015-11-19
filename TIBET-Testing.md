@@ -64,36 +64,36 @@ In TIBET you define tests using messages targeting the object you're testing:
 
 ```js
 //  Test the Foo type
-TP.example.Foo.Type.describe('a type test suite', function(testObj) {
-    this.it('has a construct method', function(testObj) {
+TP.example.Foo.Type.describe('a type test suite', function(testObj, options) {
+    this.it('has a construct method', function(test, options) {
     ...
     });
 });
 
 //  Test the Foo type's instances
-TP.example.Foo.Inst.describe('an instance test suite', function(testObj) {
-    this.it('has a double method', function(testObj) {
+TP.example.Foo.Inst.describe('an instance test suite', function(testObj, options) {
+    this.it('has a double method', function(test, options) {
     ...
     });
 });
 
 //  Test the example namespace.
-TP.example.describe('a namespace test suite', function(testObj) {
-    this.it('has a Foo type', function(testObj) {
+TP.example.describe('a namespace test suite', function(testObj, options) {
+    this.it('has a Foo type', function(test, options) {
     ...
     });
 });
 
 //  Test the Foo type's construct method
-TP.example.Foo.Type.getMethod('construct').describe('a construct test suite', function(testObj) {
-    this.it('requires a parameter', function(testObj) {
+TP.example.Foo.Type.getMethod('construct').describe('a construct test suite', function(testObj, options) {
+    this.it('requires a parameter', function(test, options) {
     ...
     });
 });
 
 //  Test the Foo instance's double method
-TP.example.Foo.Inst.getMethod('double').describe('a double test suite', function(testObj) {
-    this.it('should double its input', function(testObj) {
+TP.example.Foo.Inst.getMethod('double').describe('a double test suite', function(testObj, options) {
+    this.it('should double its input', function(test, options) {
     ...
     });
 });
@@ -108,15 +108,17 @@ Within your test functions there are two objects of particular interest, `this`
 and `arguments[0]` (canonically `testObj`).
 
 When your tests are run they're invoked such that the `this` reference within
-your `describe` function points to the test.Suite instance and the `this`
-reference within your `it` functions point to the current test.Case instance.
+your `describe` function points to the `TP.test.Suite` instance and the `this`
+reference within your `it` functions point to the current `TP.test.Case`
+instance.
 
-The `it` method is, in fact, a method on test.Suite that describes a new
-`test.Case`.
+The `it` method is, in fact, a method on `TP.test.Suite` that describes a new
+`TP.test.Case`.
 
-Methods on test.Suite and test.Case allow you to fail the suite/case, time it
-out, or control it in other ways. The majority of test-related functionality,
-including assertions, expectations, matchers, etc. are methods on these objects.
+Methods on `TP.test.Suite` and `TP.test.Case` allow you to fail the suite/case,
+time it out, or control it in other ways. The majority of test-related
+functionality, including assertions, expectations, matchers, etc. are methods on
+these objects.
 
 ##### The Object-Under-Test
 
@@ -154,8 +156,8 @@ this.refute.isMethod(testObj.getMethod('single'));
 
 There are a wide variety of specific assert-prefixed tests you can leverage in
 your tests. For the full list see the `TP.test.Case` API documentation. Why
-`TP.test.Case`? Because that's the type you're messaging via `this` when you're
-inside a test case.
+`TP.test.Case`? Because that's the type of object you're messaging via `this`
+when you're inside a test case.
 
 ##### Expect
 
@@ -270,8 +272,8 @@ When your test logic is too complex for a simple assert or expect call you can
 fail tests manually by calling `this.fail()`:
 
 ```js
-TP.example.Foo.Type.describe('Test Foo Type', function (testObj) {
-    this.it('should do X', function () {
+TP.example.Foo.Type.describe('Test Foo Type', function(testObj, options) {
+    this.it('should do X', function(test, options) {
         ...
         if (some_nasty_condition) {
             this.fail();
@@ -289,7 +291,8 @@ and on the server.
 When you're running on the server you can invoke the `tibet test` command:
 
 ```bash
-tibet test [suite|all]
+tibet test [target|suite|"all"] [--target <target>] [--suite <suite>] [--cases <casename>] [--ignore-only] [--ignore-skip] [--no-tap] [--remote-debug-port <portnumber>]
+
 ```
 
 TIBET supports the `npm` standard for invoking tests as well:
@@ -304,13 +307,13 @@ way to integrate your tests with a continuous integration (CI) system.
 In the client CLI (available in both the Console and IDE) you'd enter:
 
 ```bash
-:test [object|"all"]
+:test [target|suite|"all"] [--target='<target>'] [--suite='<suite>'] [--cases='<casename>'] [--ignore-only] [--ignore-skip] [--no-tap]
 ```
 
 OR, if you have an object to message:
 
 ```js
-object.runTests();
+object.runTestSuites();
 ```
 
 We'll cover a lot more about test execution but before we do let's dig into how
@@ -329,15 +332,15 @@ you can target a single instance, all instances, or the type for testing.
 
 Defining tests in TIBET is a simple matter of selecting a target object
 and using the `describe` method. The result of invoking `describe()` is that the
-target object has a new TP.test.Suite created and added to the list of tests
+target object has a new `TP.test.Suite` created and added to the list of tests
 for that object. An object can have an unlimited number of suites assigned to
 it.
 
 The function you pass to `describe()` should define one or more individual tests
-by invoking `this.it`. Why the 'this' prefix? Because `it()` is a method on the
-TP.test.Suite class and that's the object in scope when your test suite function
-is run. We'll see why having the `test.Suite` as our 'this' object is a powerful
-option as we discuss testing in more depth.
+by invoking `this.it`. Why the `this` prefix? Because `it()` is a method on the
+`TP.test.Suite` class and that's the object in scope when your test suite
+function is run. We'll see why having the instance of `TP.test.Suite` as our
+'this' object is a powerful option as we discuss testing in more depth.
 
 With that short introduction let's look at a typical development sequence.
 
@@ -361,11 +364,11 @@ add a simple test suite for the `TP.example.Foo` type. Since this is a type one
 focal point for testing is confirming whether it implements a specific API:
 
 ```js
-TP.example.Foo.Inst.describe('Test Foo Instance API', function (testObj) {
+TP.example.Foo.Inst.describe('Test Foo Instance API', function(testObj, options) {
     // The testObj param is always set to the object messaged via describe().
 
     // The 'it' method is always sent to the current test.Suite instance.
-    this.it('should have a "double" method', function () {
+    this.it('should have a "double" method', function(test, options) {
 
         // Inside a test 'this' is a reference to a test.Case instance.
         this.assert.isMethod(testObj.getMethod('double'));
@@ -376,7 +379,7 @@ TP.example.Foo.Inst.describe('Test Foo Instance API', function (testObj) {
 Let's run our new test:
 
 ```
-TP.example.Foo.runTests();
+TP.example.Foo.runTestSuites();
 ...
 Fail
 ```
@@ -385,7 +388,7 @@ Our test will fail since we haven't defined a `double` instance method on this
 type. Let's fix that:
 
 ```js
-TP.example.Foo.Inst.addMethod('double', function () {
+TP.example.Foo.Inst.defineMethod('double', function() {
     // We'll add a method body later.
 });
 ```
@@ -393,7 +396,7 @@ TP.example.Foo.Inst.addMethod('double', function () {
 Let's re-run our type-level tests:
 
 ```js
-TP.example.Foo.runTests();
+TP.example.Foo.runTestSuites();
 ...
 Pass
 ```
@@ -413,8 +416,8 @@ inst.double
 Looks like we have no tests for our `double` method. Let's fix that next.
 
 ```js
-TP.example.Foo.Inst.getMethod('double').describe('Test double operation', function(testObj) {
-    this.it('should double input', function() {
+TP.example.Foo.Inst.getMethod('double').describe('Test double operation', function(testObj, options) {
+    this.it('should double input', function(test, options) {
         var inst = testObj.construct();
         this.expect(inst.double(2)).to.equal(4);
     });
@@ -424,7 +427,7 @@ TP.example.Foo.Inst.getMethod('double').describe('Test double operation', functi
 Let's run our new method-level test:
 
 ```js
-TP.example.Foo.Inst.getMethod('double').runTests();
+TP.example.Foo.Inst.getMethod('double').runTestSuites();
 ...
 Fail
 ```
@@ -432,7 +435,7 @@ Fail
 That should fail since `double` has no method body, just a stub. Let's fix that.
 
 ```js
-TP.example.Foo.Inst.addMethod('double', function (in) {
+TP.example.Foo.Inst.defineMethod('double', function(in) {
     return in * 2;
 });
 ```
@@ -440,7 +443,7 @@ TP.example.Foo.Inst.addMethod('double', function (in) {
 Let's re-run our method-level test:
 
 ```js
-TP.example.Foo.Inst.getMethod('double').runTests();
+TP.example.Foo.Inst.getMethod('double').runTestSuites();
 ...
 Pass
 ```
@@ -467,7 +470,7 @@ We can also do one more thing unique to TIBET. We can run our tests on
 `TP.example.Bar`:
 
 ```js
-TP.example.Bar.runTests({'inherited': true});
+TP.example.Bar.runTestSuites({'inherited': true});
 ...
 Pass
 ```
@@ -497,10 +500,10 @@ either the test suite or test case level. This can be done using either the
 ###### test.Suite before()
 
 ```js
-TP.example.Foo.Type.describe('Test Foo Type', function (testObj) {
+TP.example.Foo.Type.describe('Test Foo Type', function(testObj, options) {
 
     // Perform one-time setup which runs _BEFORE THE FIRST_ test case.
-    this.before(function () {
+    this.before(function(suite, options) {
         ...
     });
     ...
@@ -510,10 +513,10 @@ TP.example.Foo.Type.describe('Test Foo Type', function (testObj) {
 ###### test.Suite beforeEach()
 
 ```js
-TP.example.Foo.Type.describe('Test Foo Type', function (testObj) {
+TP.example.Foo.Type.describe('Test Foo Type', function(testObj, options) {
 
     // Perform setup which runs _BEFORE EACH_ test case.
-    this.beforeEach(function () {
+    this.beforeEach(function(test, options) {
         ...
     });
     ...
@@ -529,10 +532,10 @@ either `after` or `afterEach` methods to accomplish that.
 ###### test.Suite after()
 
 ```js
-TP.example.Foo.Type.describe('Test Foo Type', function (testObj) {
+TP.example.Foo.Type.describe('Test Foo Type', function(testObj, options) {
 
     // Perform one-time teardown which runs _AFTER THE LAST_ test case.
-    this.after(function () {
+    this.after(function(suite, options) {
         ...
     });
     ...
@@ -542,10 +545,10 @@ TP.example.Foo.Type.describe('Test Foo Type', function (testObj) {
 ###### test.Suite afterEach()
 
 ```js
-TP.example.Foo.Type.describe('Test Foo Type', function (testObj) {
+TP.example.Foo.Type.describe('Test Foo Type', function(testObj, options) {
 
     // Perform teardown which runs _AFTER EACH_ test case.
-    this.afterEach(function () {
+    this.afterEach(function(test, options) {
         ...
     });
     ...
@@ -566,7 +569,7 @@ of milliseconds. If the test takes any longer than that it will automatically be
 ###### test.Suite timeout()
 
 ```js
-TP.example.Foo.Type.describe('Test Foo Type', function (testObj) {
+TP.example.Foo.Type.describe('Test Foo Type', function(testObj, options) {
     // If the suite takes longer than 2 seconds time it out.
     this.timeout(2000);
     ...
@@ -576,10 +579,10 @@ TP.example.Foo.Type.describe('Test Foo Type', function (testObj) {
 ###### test.Case timeout()
 
 ```js
-TP.example.Foo.Type.describe('Test Foo Type', function (testObj) {
+TP.example.Foo.Type.describe('Test Foo Type', function(testObj, options) {
     ...
     // If this test case takes more than a second to run time it out.
-    this.it('should do X', function () {
+    this.it('should do X', function(test, options) {
         this.timeout(1000);
         ...
     });
@@ -588,6 +591,8 @@ TP.example.Foo.Type.describe('Test Foo Type', function (testObj) {
 ```
 
 ### Deferring Tests
+
+> Note: Deferring tests is not currently supported in this release
 
 When you're following good Test-Driven Development processes it's not unusual to
 realize the need for tests which you know you can't possibly pass at the moment,
@@ -607,7 +612,7 @@ deferred and help trigger you to remove the deferral when it not longer applies.
 In the example below we're deferring this entire test suite:
 
 ```js
-TP.example.Foo.Type.describe('Test Foo Type', function (testObj) {
+TP.example.Foo.Type.describe('Test Foo Type', function(testObj, options) {
     ...
 }).defer('This needs to wait until we do Z');
 ```
@@ -617,9 +622,9 @@ TP.example.Foo.Type.describe('Test Foo Type', function (testObj) {
 In the example below we've deferred the first test case (should do X):
 
 ```js
-TP.example.Foo.Type.describe('Test Foo Type', function (testObj) {
+TP.example.Foo.Type.describe('Test Foo Type', function(testObj, options) {
     ...
-    this.it('should do X', function () {
+    this.it('should do X', function(test, options) {
         ...
     }).defer('This needs to wait until we do Z');
     ...
@@ -641,7 +646,7 @@ When you've defined multiple test suites for a target but only want to run a
 particular suite you can mark it with `only` as shown below:
 
 ```js
-TP.example.Foo.Type.describe('Test Foo Type', function (testObj) {
+TP.example.Foo.Type.describe('Test Foo Type', function(testObj, options) {
     ...
 }).only();
 ```
@@ -652,9 +657,9 @@ When you're drilling down to a specific test case you can mark it as the `only`
 one to run by messaging the test.Case returned from the `it` call:
 
 ```js
-TP.example.Foo.Type.describe('Test Foo Type', function (testObj) {
+TP.example.Foo.Type.describe('Test Foo Type', function(testObj, options) {
     ...
-    this.it('should do X', function () {
+    this.it('should do X', function(test, options) {
         ...
     }).only();
     ...
@@ -667,22 +672,29 @@ If you're used to using xUnit-style test frameworks you may find the whole idea
 of attaching tests directly to objects a bit foreign. You might find yourself
 simply wanting to create tests which don't appear to have a natural owner.
 
-Strictly speaking you can never have a truly detached test in TIBET. But you can
-obviously create a random object whose only purpose is to give you a place to
-create 'detached tests'.
+Strictly speaking you can never have a truly detached test in TIBET (as
+*everything* is an Object). But you can obviously create a random object whose
+only purpose is to give you a place to create 'detached tests'.
 
 For a variety of reasons we recommend you avoid this practice; there are usually
 better ways to organize tests. In fact, the sense that a test has no good owner
-is often a sign that you're missing a controller. Still, if you must, use a
-`TP.test.Group` subtype:
+is often a sign that you're missing a controller. Still, if you must, just use a
+regular object.
 
 ```js
-TP.test.Group.defineSubtype('RandomUITests');
-RandomUITests.describe('A random test suite', function(testObj) {
-    this.it('should do random testing', function(testObj) {
+TP.test.MyTester = TP.lang.Object.construct();
+
+TP.test.MyTester.describe('A random test suite', function(testObj, options) {
+    this.it('should do random testing', function(test, options) {
         ...
     });
 })
+```
+
+and to execute:
+
+```js
+TP.test.MyTester.runTestSuites();
 ```
 
 Since you can create any object configuration you like and still rely on
@@ -826,8 +838,8 @@ for more information.
 
 ### Stubs
 
-Stubs are spies with the special behavior that they never invoke their wrapped
-function.
+Stubs are spies with special behavior: they never invoke their wrapped function,
+but may invoke an alternate implementation supplied to them.
 
 Like spies, you can have anonymous stubs or stubs which wrap a function. Unlike
 spies, with a stub you can optionally provide an alternative implementation for
@@ -908,11 +920,18 @@ var stub = TP.test.stub(logger);
 var stub = TP.test.stub(function() {...}, logger);
 var stub = TP.test.stub(func, logger);
 
-var stub = TP.example.Foo.stubOn('getBar', logger);
-var stub = TP.example.Foo.Inst.stubOn('double', logger);
+//  Stub a type-level method
+var stub = TP.example.Foo.Type.stubOn('getFoo', logger);
 
+//  Stub a type *local* method
+var stub = TP.example.Foo.stubOn('getBaz', logger);
+
+//  Stub a instance-level method
+var stub = TP.example.Foo.Inst.stubOn('getBar', logger);
+
+//  Stub an instance *local* method
 var inst = TP.example.Foo.construct();
-inst.stubOn('double', logger);
+inst.stubOn('getBar', logger);
 ```
 
 In each of the variants above we've added a reference to a `logger` function
@@ -934,11 +953,17 @@ stub.restore();
 There are also `restore` variants for type, instance, and local methods:
 
 ```js
-TP.example.Foo.Type.restoreMethod('getBar');
+//  Type
+TP.example.Foo.Type.restoreMethod('getFoo');
 
-TP.example.Foo.Inst.restoreMethod('double');
+//  Type local
+TP.example.Foo.restoreMethod('getBaz');
 
-inst.restoreMethod('double');
+//  Instance
+TP.example.Foo.Inst.restoreMethod('getBar');
+
+//  Instance local
+inst.restoreMethod('getBar');
 ```
 
 ### Mocks
@@ -989,13 +1014,13 @@ For this test we attach our test suite to the `Foo` type we're testing. The
 individual test cases simply ensure that each of the methods in our API exist:
 
 ```js
-TP.example.Foo.Type.describe("Test Foo's Type API", function(testObj) {
+TP.example.Foo.Type.describe("Test Foo's Type API", function(testObj, options) {
 
-    this.it('should implement construct', function(testObj) {
+    this.it('should implement construct', function(test, options) {
         this.expect(testObj.construct).to.be.a(Function);
     });
 
-    this.it('should implement sample', function(testObj) {
+    this.it('should implement sample', function(test, options) {
         this.expect(testObj.sample).to.be.a(Function);
     });
 });
@@ -1011,13 +1036,13 @@ You can test the API of an instance of the `Foo` type using identical test synta
 but targeted at Foo's `inst` reference:
 
 ```js
-TP.example.Foo.Inst.describe("Test Foo's Instance API", function(testObj) {
+TP.example.Foo.Inst.describe("Test Foo's Instance API", function(testObj, options) {
 
-    this.it('should implement double', function(testObj) {
+    this.it('should implement double', function(test, options) {
         this.expect(testObj.double).to.be.a(Function);
     });
 
-    this.it('should implement triple', function(testObj) {
+    this.it('should implement triple', function(test, options) {
         this.expect(testObj.triple).to.be.a(Function);
     });
 });
@@ -1038,17 +1063,17 @@ In the example below we test our `TP.test` namespace for three of the Sinon API
 methods we expect it to publish:
 
 ```js
-TP.test.describe('Test the Test API', function(testObj) {
+TP.test.describe('Test the Test API', function(testObj, options) {
 
-    this.it('should implement spy', function(testObj) {
+    this.it('should implement spy', function(test, options) {
         this.expect(testObj.spy).to.be.a(Function);
     });
 
-    this.it('should implement stub', function(testObj) {
+    this.it('should implement stub', function(test, options) {
         this.expect(testObj.stub).to.be.a(Function);
     });
 
-    this.it('should implement mock', function(testObj) {
+    this.it('should implement mock', function(test, options) {
         this.expect(testObj.mock).to.be.a(Function);
     });
 });
@@ -1071,8 +1096,8 @@ access them via code.
 ##### Verifying Type Properties
 
 ```js
-TP.example.Foo.Type.describe('Test Foo Type Properties', function(testObj) {
-    this.it('should publish a test slot', function(testObj) {
+TP.example.Foo.Type.describe('Test Foo Type Properties', function(testObj, options) {
+    this.it('should publish a test slot', function(test, options) {
         this.expect(testObj.get('test')).to.be.valid();
     });
 });
@@ -1081,8 +1106,8 @@ TP.example.Foo.Type.describe('Test Foo Type Properties', function(testObj) {
 ##### Verifying Instance Properties
 
 ```js
-TP.example.Foo.Inst.describe('Test Foo Instance Properties', function(testObj) {
-    this.it('should publish a sample slot', function(testObj) {
+TP.example.Foo.Inst.describe('Test Foo Instance Properties', function(testObj, options) {
+    this.it('should publish a sample slot', function(test, options) {
         this.expect(testObj.get('sample')).to.be.valid();
     });
 });
@@ -1091,8 +1116,8 @@ TP.example.Foo.Inst.describe('Test Foo Instance Properties', function(testObj) {
 ##### Verifying Object/Namespace Properties
 
 ```js
-TP.test.describe('Test the Test properties', function(testObj) {
-    this.it('should publish a config slot', function(testObj) {
+TP.test.describe('Test the Test properties', function(testObj, options) {
+    this.it('should publish a config slot', function(test, options) {
         this.expect(testObj.get('config')).to.be.valid();
     });
 });
@@ -1107,8 +1132,8 @@ constants are used within source code.
 Here's a test to ensure our Foo type exports an important constant:
 
 ```js
-TP.example.Foo.Type.describe('Test Foo Type Constants', function(testObj) {
-    this.it('should export a TIBET constant', function(testObj)
+TP.example.Foo.Type.describe('Test Foo Type Constants', function(testObj, options) {
+    this.it('should export a TIBET constant', function(test, options)
         this.expect(testObj.TIBET).to.be.valid();
     });
 });
@@ -1119,8 +1144,8 @@ TP.example.Foo.Type.describe('Test Foo Type Constants', function(testObj) {
 For targeting an instance we just add the `inst` reference to our type:
 
 ```js
-TP.example.Foo.Inst.describe('Test Foo Instance Constants', function(testObj) {
-    this.it('should export a TIBET constant', function(testObj)
+TP.example.Foo.Inst.describe('Test Foo Instance Constants', function(testObj, options) {
+    this.it('should export a TIBET constant', function(test, options)
         this.expect(testObj.TIBET).to.be.valid();
     });
 });
@@ -1131,14 +1156,16 @@ TP.example.Foo.Inst.describe('Test Foo Instance Constants', function(testObj) {
 When you test a namespace you just target the namespace object itself:
 
 ```js
-TP.test.describe('Test "test" namespace Constants', function(testObj) {
-    this.it('should export a TIBET constant', function(testObj)
+TP.test.describe('Test "test" namespace Constants', function(testObj, options) {
+    this.it('should export a TIBET constant', function(test, options)
         this.expect(testObj.TIBET).to.be.valid();
     });
 });
 ```
 
 ### Testing Methods
+
+!!! TODO: The semantics here have changed - needs review !!!
 
 To test a method you first need a handle to it. Once we have the handle we can
 invoke `describe()` just as with any other target. The test suite which results
@@ -1164,8 +1191,8 @@ describe the proper target references are passed along.
 Here's an example:
 
 ```js
-TP.example.Foo.getMethod('addY').describe('Test the addY method', function(testObj) {
-    this.it('should add Y', function(testObj) {
+TP.example.Foo.getMethod('addY').describe('Test the addY method', function(testObj, options) {
+    this.it('should add Y', function(test, options) {
         this.expect(testObj.addY('X')).to.equal('XY');
     });
 });
@@ -1178,8 +1205,8 @@ using naming conventions and tooling rather than closures and boilerplate export
 code.
 
 ```js
-TP.example.Foo.getMethod('$get').describe('Test the $get method', function(testObj) {
-    this.it('should return addY', function(testObj) {
+TP.example.Foo.getMethod('$get').describe('Test the $get method', function(testObj, options) {
+    this.it('should return addY', function(test, options) {
         this.expect(testObj.$get('addY')).to.be.identical(testObj.addY);
     });
 });
@@ -1192,7 +1219,7 @@ have noticed that while we sent `describe()` to the method what we got as
 
 Getting the right `testObj` so you can invoke your method properly without using
 either `apply()` or `call()` is a side-effect of using `getMethod()` to access the
-method before invoking describe().
+method before invoking `describe()`.
 
 ##### Testing Instance Methods
 
@@ -1200,8 +1227,8 @@ Testing instance methods just requires that we add the `inst` getter to our
 path:
 
 ```js
-TP.example.Foo.Inst.getMethod('sample').describe('Test sample instance method', function(testObj) {
-    this.it('should return a number', function(testObj) {
+TP.example.Foo.Inst.getMethod('sample').describe('Test sample instance method', function(testObj, options) {
+    this.it('should return a number', function(test, options) {
         this.expect(testObj.ownerApply()).to.be.a('Number');
     });
 });
@@ -1214,8 +1241,8 @@ object. And as with type methods we need to be sure to leverage `getMethod()` or
 we won't get the right `testObj` in our test functions:
 
 ```js
-TP.test.getMethod('spy').describe('Test the spy function', function(testObj) {
-    this.it('should create a new spy when invoked', function(testObj) {
+TP.test.getMethod('spy').describe('Test the spy function', function(testObj, options) {
+    this.it('should create a new spy when invoked', function(test, options) {
         this.expect(testObj()).to.be.valid();
     });
 });
@@ -1237,8 +1264,8 @@ When you add methods to a type they go on that type's prototype so subtypes will
 inherit them. When you add methods to a type's instance prototype those methods
 are inherited by instances. When you add methods "locally" they do not inherit.
 
-From a testing perspective that means you need to be aware of `type`, `inst`,
-and `local` and how they affect whether your test will be inherited.
+From a testing perspective that means you need to be aware of `'type'`, `'inst'`,
+and `'local'` and how they affect whether your test will be inherited.
 
 The majority of your tests should be inheritable. That way you can occasionally
 run a full test which ensures that none of your subtypes violate the contracts
@@ -1252,8 +1279,8 @@ subtypes you must make it a local test (i.e. omit the `Type` reference before
 the `.describe` statement).
 
 ```js
-TP.example.Foo.describe('Test Only Foo', function(testObj) {
-    this.it('does not publish this test', function() {
+TP.example.Foo.describe('Test Only Foo', function(testObj, options) {
+    this.it('does not publish this test', function(test, options) {
         ...
     });
 });
@@ -1266,17 +1293,17 @@ resulting test is placed on the type's "instance prototype". Those tests inherit
 since they're using the prototype chain.
 
 To create a test that is truly local to a specific instance you need to have a
-unique instance. With that object handle you can then use describe() and the
+unique instance. With that object handle you can then use `describe()` and the
 resulting test will be unique and local to your target instance.
 
-As you might imagine, the tests you describe() using the above approach have
+As you might imagine, the tests you `describe()` using the above approach have
 their lifespan tied to that of the instance so this approach is used largely for
 instances which will be kept and/or registered so they're long-lived.
 
 ```js
 var specialInstance = TP.example.Foo.construct();
-specialInstance.describe('a local test suite', function(testObj) {
-    this.it('runs on specialInstance', function(testObj) {
+specialInstance.describe('a local test suite', function(testObj, options) {
+    this.it('runs on specialInstance', function(test, options) {
         ...
     });
 });
@@ -1286,7 +1313,7 @@ specialInstance.describe('a local test suite', function(testObj) {
 
 Namespace tests are automatically local tests. In fact, there's no way to make
 them inheritable since there is no inheritance behavior between random instances
-of Object (other than through their prototype...in which case it's an instance
+of `Object` (other than through their prototype...in which case it's an instance
 test).
 
 ### Testing Tag Expansion
@@ -1321,8 +1348,8 @@ test).
 
 If you've done much testing of UI for web applications you've probably run
 across the Selenium automation framework. While it's often referred to as a
-testing framework we tend to think of it as an automation engine, which is
-then leveraged by the asserts and other machinery.
+testing framework we tend to think of it as an automation engine, which is then
+leveraged by the asserts and other machinery.
 
 In TIBET the role of test automation is handled by the TIBET shell and the
 various commands it has at its disposal. Since TIBET's shell includes full
@@ -1331,8 +1358,8 @@ input, output, and error redirection there's a significant amount of power
 available to you for test automation through the TSH.
 
 Coupled with the shell's ability to script activity is TIBET's leverage of
-signaling. TIBET's `EventSignal` subtypes give you the means by which to trigger
-native events and target them as you like. Combining this signaling with
+signaling. TIBET's 'Event signal' subtypes give you the means by which to
+trigger native events and target them as you like. Combining this signaling with
 scripting means you can build automation sequences for your testing which can
 simulate arbitrary sequences of user actions.
 
@@ -1394,8 +1421,6 @@ embedded whitespace:
 
 :test TP.example
 
-:test *
-
 :test --self
 ```
 
@@ -1407,19 +1432,19 @@ Console:
 
 ```js
 // Run all type tests.
-TP.example.Foo.runTests();
+TP.example.Foo.runTestSuites();
 
 // Run all namespace tests.
-TP.example.runTests();
+TP.example.runTestSuites();
 
 // Run all 'sample' method tests.
-TP.example.Foo.getMethod('sample').runTests();
+TP.example.Foo.getMethod('sample').runTestSuites();
 
 // Run all instance tests.
-TP.example.Foo.Inst.runTests();
+TP.example.Foo.Inst.runTestSuites();
 
 // Run all 'double' instance method tests.
-TP.example.Foo.Inst.getMethod('double').runTests();
+TP.example.Foo.Inst.getMethod('double').runTestSuites();
 ```
 
 ### Testing parameters
@@ -1454,11 +1479,11 @@ Common parameters in this group include:
 - all
 
 Typically the value for these is implied by the object you targeted with your
-`runTests()` message.
+`runTestSuites()` message.
 
 For efficiency reasons TIBET defaults to running the SMALLEST set of tests
-possible. In other words, if you target a `type` you get type methods, if you
-target `inst` you get instance methods, if you target `local` you get local
+possible. In other words, if you target a `'type'` you get type methods, if you
+target `'inst'` you get instance methods, if you target `'local'` you get local
 methods.
 
 When you want to expand the list of tests you can add one or more of the flags
@@ -1484,3 +1509,6 @@ Integration with your Continuous Integration (CI) system is normally handled by
 leveraging the `npm test` command. TIBET applications are configured by default
 to run their entire test suite in response to `npm test`.
 
+#### Executing the TIBET test harness using Karma
+
+!!! TODO !!!
