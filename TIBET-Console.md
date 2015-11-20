@@ -16,7 +16,7 @@ list; and much more.
 
 In essence, we missed the features we were used to from years of
 development on NeXTs and other UNIX platforms. We wanted a web shell.
-The TIBET Console and the [TIBET Shell](The-TIBET-Shell) are the result
+The TIBET Console and the [TIBET Shell](TIBET-Shell) are the result
 of that desire.
 
 ### TDC (TIBET Developer Console) Goals
@@ -38,13 +38,13 @@ are actually three (3) shells you'll typically interact with:
 - YAK&trade; - Our XMPP/Jabber shell which lets you chat interactively.
 
 To get the most out of this document you should be familiar with the
-[TIBET Shell](The-TIBET-Shell). The TDB and YAK are covered later.
+[TIBET Shell](TIBET-Shell). The TDB and YAK are covered later.
 
 
 # TDC Overview
 
 The TIBET Console can be launched either as a standalone tool or via the
-[Sherpa&trade;](The-TIBET-Sherpa). In both cases you can access the
+[Sherpa&trade;](TIBET-Sherpa). In both cases you can access the
 console by ensuring you've launched your application in development mode
 and then activating the tool using either the developer tool hot key
 (Control-Up by default) or the tool icon presented in the developer tool
@@ -1307,7 +1307,7 @@ and also allows you to use the console with web content that you don’t
 control or that isn’t TIBET-based.
 
 In embedded mode you include the TDC’s configuration data in your
-application’s tibet.xml file (see the [TIBET Loader](The-TIBET-Loader) for more
+application’s tibet.xml file (see the [TIBET Loader](TIBET-Loader) for more
 info). In the embedded model the console isn’t displayed until you
 activate it, typically in response to pressing a command key mapped to
 the tibet.tshkey boot property (Escape by default). This can be a useful

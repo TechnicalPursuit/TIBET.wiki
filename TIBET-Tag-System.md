@@ -21,7 +21,7 @@ huge. Building these out of native HTML5 is possible, but that's an
 approach devoid of leverage and semantics.
 
 The TIBET Tag System is a layer of infrastructure built atop the TIBET
-[Kernel](The-TIBET-Kernel), [Grid](The-TIBET-Grid), and [Shell](The-TIBET-Shell)
+[Kernel](TIBET-Kernel), [Grid](TIBET-Grid), and [Shell](TIBET-Shell)
 which supports creation, combination, and reuse of application-level semantic
 markup in the form of 'smart tags'.
 
@@ -173,7 +173,7 @@ system will default to the TIBET type corresponding to `<h1>` rather than
 
 Let's say we want our hello tag to respond to click events with an alert(). We
 can implement the handler easily by following TIBET's naming convention
-for event handlers as outlined in the [Grid](The-TIBET-Grid):
+for event handlers as outlined in the [Grid](TIBET-Grid):
 
 ```js
 'example:hello'.defineHandler('onClick', function(node) {
@@ -388,9 +388,9 @@ type.
 As you can see, the potential for tags is virtually endless. TIBET ships with a
 set we feel addresses the 80% of functionality needed to build typical
 single-page applications. These are described in the
-[Tag Library](The-TIBET-Tag-Library).
+[Tag Library](TIBET-Tag-Library).
 
 
-The [Tag Store](The-TIBET-Tag-Store) provides access to an open-ended set of
+The [Tag Store](TIBET-Tag-Store) provides access to an open-ended set of
 tag-encapsulated functionality.
 

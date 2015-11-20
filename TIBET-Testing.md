@@ -285,7 +285,7 @@ TP.example.Foo.Type.describe('Test Foo Type', function(testObj, options) {
 ### Interactive vs. Automated Execution
 
 Interactive testing in TIBET is accomplished via the
-[TIBET CLI](The-TIBET-Command-Line) which is available both in the client
+[TIBET CLI](TIBET-Command-Line) which is available both in the client
 and on the server.
 
 When you're running on the server you can invoke the `tibet test` command:
@@ -1363,7 +1363,7 @@ trigger native events and target them as you like. Combining this signaling with
 scripting means you can build automation sequences for your testing which can
 simulate arbitrary sequences of user actions.
 
-See the documentation on the [TIBET Shell](The-TIBET-Shell) and [TIBET
+See the documentation on the [TIBET Shell](TIBET-Shell) and [TIBET
 Signaling](TIBET-Signaling) for more information.
 
 # Test Execution

@@ -14,7 +14,7 @@ or otherwise manage tags within your application(s).
 
 # Tag Bundles
 
-As mentioned in [The Tags](The-TIBET-Tag-Library) a tag bundle consists of
+As mentioned in [The Tags](TIBET-Tag-Library) a tag bundle consists of
 a JavaScript file for the tag type and zero or more additional asset files. This
 collection of files makes up a tag bundle, a virtual collection of tag assets.
 

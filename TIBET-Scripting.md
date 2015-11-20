@@ -2,14 +2,14 @@
 
 ## Introduction
 
-The [TIBET Shell](The-TIBET-Shell) and [Tag Library](The-TIBET-Tag-Library) give
+The [TIBET Shell](TIBET-Shell) and [Tag Library](TIBET-Tag-Library) give
 you a lot of raw material for scripting your applications via markup. In this
 document we'll explore some common scenarios which should help you get more out
 of the shell and tag library.
 
 To get the most out of this document you should be familiar with the
-[Shell](The-TIBET-Shell), [Tag Library](The-TIBET-Tag-Library), and
-[Console](The-TIBET-Console). If you haven't reviewed those documents we'd
+[Shell](TIBET-Shell), [Tag Library](TIBET-Tag-Library), and
+[Console](TIBET-Console). If you haven't reviewed those documents we'd
 recommend you do that before working through the examples presented here.
 
 ### Variables

@@ -14,8 +14,8 @@ environmentally "localized" resources.
 
 As part of the TIBET ecosystem, the Loader's package and configuration files not
 only drive application loading but are also leveraged by the [TIBET
-CLI](The-TIBET-Command-Line) and TIBET's IDE, the [TIBET
-Sherpa](The-TIBET-Sherpa). All of TIBET's tools can make use of the Loader's
+CLI](TIBET-Command-Line) and TIBET's IDE, the [TIBET
+Sherpa](TIBET-Sherpa). All of TIBET's tools can make use of the Loader's
 package metadata.
 
 
@@ -240,7 +240,7 @@ difference from most libraries:
 
 Not much there, just a single custom tag: `<tibet:root/>`; what we call the "root tag". As we'll
 see there's a lot of power in that tag and the [TIBET Tag
-System](The-TIBET-Tag-System) that supports it.
+System](TIBET-Tag-System) that supports it.
 
 ###### The Home Page
 
@@ -906,8 +906,8 @@ is you have complete control over the boot UI.
 ## Loader Integration
 
 One final thing to be aware of is that the package files used by the Loader are
-also used by the [TIBET CLI](The-TIBET-Command-Line) and the [TIBET
-Sherpa](The-TIBET-Sherpa).
+also used by the [TIBET CLI](TIBET-Command-Line) and the [TIBET
+Sherpa](TIBET-Sherpa).
 
 For example, there's a `<config/>` used to build the Loader itself which is used
 by the `tibet rollup` command we use within the library:

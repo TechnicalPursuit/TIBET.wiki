@@ -4,7 +4,7 @@ Logging, like configuration, is an essential feature of large-scale
 applications.
 
 TIBET has two layers of logging, a basic logging facility used by the [TIBET
-Loader](The-TIBET-Loader), and a more comprehensive logging facility based on
+Loader](TIBET-Loader), and a more comprehensive logging facility based on
 the <a target="_blank" href="http://logging.apache.org/log4j/2.x/">Log4J 2.0</a>
 specification.
 
@@ -15,7 +15,7 @@ subsystem.
 
 ## The Boot Log
 
-The [TIBET Loader](The-TIBET-Loader) includes a low-level logging facility that
+The [TIBET Loader](TIBET-Loader) includes a low-level logging facility that
 begins logging the moment you invoke `TP.boot.launch`:
 
 ```
@@ -29,10 +29,10 @@ are used to log all activity performed by the Loader. These calls provide output
 in leveled form which allows you to filter how much output you see.
 
 While the boot log can be extremely useful application code doesn't interact
-with it, it's purely a way for the [TIBET Loader](The-TIBET-Loader) to keep you
+with it, it's purely a way for the [TIBET Loader](TIBET-Loader) to keep you
 informed about progress, warnings, errors, etc. during startup.
 
-As described in the [TIBET Loader](The-TIBET-Loader) documentation you can
+As described in the [TIBET Loader](TIBET-Loader) documentation you can
 control aspects of boot log processing and display through configuration
 parameters managed by the [TIBET Configuration](TIBET-Configuration) subsystem.
 

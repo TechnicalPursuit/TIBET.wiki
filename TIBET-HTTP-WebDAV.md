@@ -57,7 +57,7 @@ XML standards allowing you to integrate seamlessly with legacy XML services.
 
 For projects without an existing investment in a server technology or those
 looking to migrate to a Node.js-based solution we provide the <a
-href="The-TIBET-Server">TIBET Data Server (TDS)</a>.
+href="TIBET-Server">TIBET Data Server (TDS)</a>.
 
 ##### REST easy
 
@@ -169,7 +169,7 @@ TIBET offers some compelling server configuration options but remember:
 | Server Option | Video |
 |:--------------|-------|
 | Any HTTP Server | |
-| <a href="The-TIBET-Server">TIBET Data Server (TDS)</a> |  |
+| <a href="TIBET-Server">TIBET Data Server (TDS)</a> |  |
 | <a href="The-TEC-Stack">The TEC Stack</a> |  |
 | <a href="TIBET-CouchDB">TIBET+CouchDB</a> |  |
 

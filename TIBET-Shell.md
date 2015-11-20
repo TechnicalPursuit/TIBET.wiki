@@ -28,8 +28,8 @@ The goals of the TSH are to support:
 ### Interactive Development
 
 Interactive use of the TSH is enabled through the
-[TIBET CLI](The-TIBET-Command-Line) and its client-side counterpart the
-[TIBET Console](The-TIBET-Console).
+[TIBET CLI](TIBET-Command-Line) and its client-side counterpart the
+[TIBET Console](TIBET-Console).
 
 The concrete user interface of the CLI and Console differs due to platform
 differences however in both environments the UI provides a
@@ -246,7 +246,7 @@ be used to assist the shell in parsing and processing your input.
 
 ### Command Line Use
 
-The TSH can be run at [the command line](The-TIBET-Command-Line) using
+The TSH can be run at [the command line](TIBET-Command-Line) using
 the `tsh` command installed with TIBET.
 
 The trickiest part of command-line TSH is escaping the content you want to run
@@ -267,11 +267,11 @@ sugaring/expansion already completed, making the operation more efficient.
 
 ### Console/IDE Use
 
-TIBET's client-side tools integrate a [TIBET Console](The-TIBET-Console) which
+TIBET's client-side tools integrate a [TIBET Console](TIBET-Console) which
 gives you full TSH access.
 
 Using the standalone Console or the embedded console provided by the
-[Sherpa&trade;](The-TIBET-Sherpa) you can enter any valid TSH command and see
+[Sherpa&trade;](TIBET-Sherpa) you can enter any valid TSH command and see
 the results immediately rendered in the client.
 
 These two client-side tools are central to developing in TIBET and in getting
@@ -735,7 +735,7 @@ double quotes substitution proceeds as normal.
 The shell recognizes content which starts with `<` and ends with `>` as markup.
 Markup strings are processed using TIBET’s tag processing machinery so you can
 test tag sets via the console. See the documentation on
-[tag processing](The-TIBET-Tag-System.md) for more information on content
+[tag processing](TIBET-Tag-System.md) for more information on content
 processing in TIBET.
 
 ##### URI rewriting

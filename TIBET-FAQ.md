@@ -132,12 +132,12 @@ No. TIBET is 100% server-agnostic, so much so you can run it without _any_
 server.
 
 The <a target="_blank"
-href="http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Server">TIBET Data
+href="http://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Server">TIBET Data
 Server (TDS)</a> is
 an option for projects without an existing investment in server technology or
 those looking to migrate to Node.js. The TDS also offers advanced
 development features for projects taking advantage of the <a target="_blank"
-href="http://github.com/TechnicalPursuit/TIBET/wiki/The-TIBET-Sherpa">TIBET
+href="http://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Sherpa">TIBET
 Sherpa</a>, our IDE.
 
 ### Getting Started

@@ -14,7 +14,7 @@ The goals of the TIBET Server include:
 
 - Providing a consistent programming model for both client and server,
 - Ensuring the TIBET IDE and other client-side tools have REST support, and
-- Supporting XMPP-based signal distribution between TIBET [Grid](The-TIBET-Grid)
+- Supporting XMPP-based signal distribution between TIBET [Grid](TIBET-Grid)
   nodes.
 
 Note that so-called "mobile code", code which can migrate without change from
@@ -29,8 +29,8 @@ including support for authentication, content processing, error handling,
 etc.
 
 On startup the TIBET Server loads the
-[MicroKernel](The-TIBET-Kernel#wiki-microkernel), the [Client/Server
-Kernel](The-TIBET-Kernel#wiki-cskernel), and the [TIBET Shell](The-TIBET-Shell).
+[MicroKernel](TIBET-Kernel#wiki-microkernel), the [Client/Server
+Kernel](TIBET-Kernel#wiki-cskernel), and the [TIBET Shell](TIBET-Shell).
 These three components provide the Server with all the core functionality it
 requires.
 
@@ -42,7 +42,7 @@ TODO: Figure 1 - Server Components
 
 The TIBET Server is actually a very simple engine.
 
-Like the TIBET Client, the Server relies on the TIBET [Grid](The-TIBET-Grid) and
+Like the TIBET Client, the Server relies on the TIBET [Grid](TIBET-Grid) and
 its [Signaling](TIBET-Signaling) and [Routing](TIBET-Routing) behavior to manage
 requests. If you haven't read those documents you should. The Server
 doesn't add anything new, it simply provides an execution context for
@@ -102,7 +102,7 @@ AuthorsController.defineHandler('onRetrieveSlot', function(s) {
 ```
 
 If we create that handler and ensure it's loaded via the [TIBET
-Loader](The-TIBET-Loader) our server can handle requests to our URL.
+Loader](TIBET-Loader) our server can handle requests to our URL.
 
 As you might imagine, if you don't load any types into the Server the only event
 handlers will be those which are loaded by default, and they don't do much. That
@@ -184,14 +184,14 @@ is that your TIBET Server code is simply TIBET code built to handle
 inbound routes.
 
 The key difference between Server and Client is that the Server does not load
-the [UI Kernel](The-TIBET-Kernel#wiki-uikernel). The CS Kernel loads on both
+the [UI Kernel](TIBET-Kernel#wiki-uikernel). The CS Kernel loads on both
 Client and Server however the implementation of various external I/O routines
 differs. That's about it.
 
 # Server Administration
 
 Starting, stopping, and otherwise administering the server is done via the
-[TIBET Command Line](The-TIBET-Command-Line).
+[TIBET Command Line](TIBET-Command-Line).
 
 ### Starting The Server
 

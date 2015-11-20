@@ -16,7 +16,7 @@ shell.
 ### The `config` command
 
 The primary command line interface to the configuration system is the `tibet
-config` command, part of the [TIBET CLI](The-TIBET-Command-Line). The `config`
+config` command, part of the [TIBET CLI](TIBET-Command-Line). The `config`
 command gives you complete control over project configuration by managing data
 in your project's [tibet.json](#tibet.json) file.
 
@@ -194,7 +194,7 @@ described in the discussion below.
 ### Launch Parameters
 
 Launch parameters are values you set directly in the `TP.boot.launch` command
-which triggers the [TIBET Loader](The-TIBET-Loader) to start running.
+which triggers the [TIBET Loader](TIBET-Loader) to start running.
 
 By default your project's `index.html` file will invoke `TP.boot.launch` without
 any options passed as a parameter:

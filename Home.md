@@ -73,7 +73,7 @@ from dozens of disjoint modules:
 | TIBET Layer | Video | Alternative
 |:------------|-------|-------------------:
 | <a href="TIBET-Configuration">Configuration</a> |  | - |
-| <a href="The-TIBET-Loader">Loading</a> |  | require.js \| browserify
+| <a href="TIBET-Loader">Loading</a> |  | require.js \| browserify
 | <a href="TIBET-Logging">Logging</a> |  | log4javascript \| log4js
 | <a href="TIBET-Primitives">Primitives</a> |  | has.js + underscore
 | <a href="TIBET-OO">OO & Traits</a> |  | class.js + traits.js
@@ -85,7 +85,7 @@ from dozens of disjoint modules:
 | <a href="TIBET-Paths">Access Paths</a> |  | jquery + jsonpath + xpath.js
 | <a href="TIBET-Templating">Templating</a> |  | handlebars \| angular
 | <a href="TIBET-Data-Binding">Data Binding</a> |  | angular
-| <a href="The-TIBET-Tag-System">Custom Tags</a> |  | angular
+| <a href="TIBET-Tag-System">Custom Tags</a> |  | angular
 | <a href="TIBET-Routing">Routing & History</a> |  | director + history.js \| angular
 | <a href="TIBET-XControls">Widgets/Controls</a> |  | bootstrap \| react
 
@@ -108,10 +108,10 @@ your workflow.
 | TIBET tool | Video | Alternative |
 |:-----------|-------|------------:
 | <a href="TIBET-Testing">Test Harness</a> |  | jasmine + sinon + webdriver
-| <a href="The-TIBET-Command-Line">TIBET CLI</a> |  | ( grunt \| gulp ) + shelljs
-| <a href="The-TIBET-Shell">TIBET Shell (TSH)</a> |  | - |
-| <a href="The-TIBET-Console">TIBET Console (TDC)</a> |  | Chrome DevTools |
-| <a href="The-TIBET-Sherpa">TIBET Sherpa&#8482;</a> |  | - |
+| <a href="TIBET-Command-Line">TIBET CLI</a> |  | ( grunt \| gulp ) + shelljs
+| <a href="TIBET-Shell">TIBET Shell (TSH)</a> |  | - |
+| <a href="TIBET-Console">TIBET Console (TDC)</a> |  | Chrome DevTools |
+| <a href="TIBET-Sherpa">TIBET Sherpa&#8482;</a> |  | - |
 
 We're passionate about browser-based development, particularly fine-grained
 context-sensitive development that lets you stay in the flow and avoid reloads,
@@ -140,7 +140,7 @@ others. Legacy XML? Not a problem.
 
 For projects without an existing investment in a server technology or those
 looking to migrate to a Node.js-based solution we provide the <a
-href="The-TIBET-Server">TIBET Data Server (TDS)</a>, a server specifically
+href="TIBET-Server">TIBET Data Server (TDS)</a>, a server specifically
 designed to leverage the TIBET client and support our development tools.
 
 For applications suited to a NoSQL database <a href="TIBET-CouchDB"
@@ -154,7 +154,7 @@ lets you built pure Client/Server applications optimized for the Cloud.
 | Server Option | Video |
 |:--------------|-------|
 | <a href="TIBET-HTTP-WebDAV">HTTP / WebDAV</a> | |
-| <a href="The-TIBET-Server">TIBET Data Server (TDS)</a> |  |
+| <a href="TIBET-Server">TIBET Data Server (TDS)</a> |  |
 | <a href="TIBET-CouchDB">TIBET + CouchDB</a> |  |
 
 Whatever your server, if it speaks HTTP or WebDAV it'll work with TIBET. Or skip
@@ -202,7 +202,7 @@ respectively.
 
 | TIBET Service | Video |
 |:--------------------------|-----------:
-| <a href="The-TIBET-Tag-Store">Tag Store&#8482;</a> | |
+| <a href="TIBET-Tag-Store">Tag Store&#8482;</a> | |
 | <a href="TIBET-Summit">TIBET Summit&#8482;</a> | |
 
 The Tag Store is designed to provide you with an easy way to share custom tags
@@ -229,7 +229,7 @@ project.
 <a name="guidelines" href="#"></a>
 #### Guidelines
 
-- <a href="The-TIBET-FAQ" target="_blank">TIBET FAQ</a> - Answers to common
+- <a href="TIBET-FAQ" target="_blank">TIBET FAQ</a> - Answers to common
   TIBET-related questions.
 - <a href="TIBET-For-JavaScript-Programmers"
   target="_blank">TIBET For JavaScript Programmers</a> - JavaScript: the TIBET

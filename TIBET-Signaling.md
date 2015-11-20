@@ -5,7 +5,7 @@ routing, data binding to Exception handling. Fully embracing signaling is one
 of the keys to mastering TIBET development.
 
 This document drills deeper into the signaling functionality provided by the
-[Grid](The-TIBET-Grid), TIBET's core signaling subsystem. If you're not
+[Grid](TIBET-Grid), TIBET's core signaling subsystem. If you're not
 familar with the Grid take a few minutes to read that documentation now.
 
 As the Grid discussion outlines, TIBET traps raw events via the Event Tap,
@@ -198,7 +198,7 @@ define the signal payload:
 
 ```js
 //  Fire a signal from an object ('who', which becomes the origin) and include
-//  payload data. Notice the parameters here are 'what' and 'why'. 
+//  payload data. Notice the parameters here are 'what' and 'why'.
 this.fire('Foo', TP.hc('bar', 1, 'baz', 2 ));
 ```
 
@@ -247,7 +247,7 @@ Assume the following HTML5:
   <div class="content">
     <form>
       <button class="help" id="help-button">Help</button>
-    </form>  
+    </form>
   <div>
   <footer>...</footer>
 </body>
@@ -297,7 +297,7 @@ In the example above, you might think of the responder chain as one that
 And, in fact, one of the 'responder policies' in TIBET is indeed `DOM`.
 
 It is important to note that, given how Event Taps work (described in
-[Grid](The-TIBET-Grid)), TIBET intercepts all Event dispatch and handles it via
+[Grid](TIBET-Grid)), TIBET intercepts all Event dispatch and handles it via
 the responder chain mechanism itself. And even though this might seem redundant,
 by taking over the process of DOM computation and dispatch, TIBET is able to
 simulate precise capture/bubble semantics even in the face of things like
@@ -326,7 +326,7 @@ part of its responsibilities as a widget:
   <div t:tag="help:form">
     <form>
       <button class="help" id="help-button">Help</button>
-    </form>  
+    </form>
   <div>
   <footer>...</footer>
 </body>
@@ -392,7 +392,7 @@ handler what other options do we have?
 In order to support customization of a simple application, TIBET adds an
 instance of an application-specific subtype of `TP.core.Application` type to the
 responder chain. This type is always given an opportunity to handle any signals
-for your application regardless of their source or type. 
+for your application regardless of their source or type.
 
 So you could imagine that, for a DOM-policy capture/bubble, the responder chain
 might look like:
@@ -436,7 +436,7 @@ TP.sig.ClickEvent.fire('HelpButton');
 ```
 
 or
-   
+
 ```js
 'HelpButton'.fire(TP.sig.ClickEvent);
 ```
@@ -539,7 +539,7 @@ redirect responder operations to a 'HelpController' rather than to the default
 
 Using the standardized XMLEvents `ev:observer` attribute we can tell TIBET's
 responder computation logic to compute a different responder (aka observer) when
-it sees events arrive at, or originate with, this element. 
+it sees events arrive at, or originate with, this element.
 
 ##### Responder Delegates
 
@@ -572,7 +572,7 @@ functionality without impacting inheritance.
 ### State-specific Responders
 
 The responder delegate approach can be used very effectively to support
-state-specific responders. 
+state-specific responders.
 
 TIBET includes a general purpose signal-driven state machine subsystem. Using
 this system your application components can signal state changes which are
@@ -595,7 +595,7 @@ applications.
 
 So, we want a button - but a special one.
 
-In TIBET you can subtype `html:button` using the `defineSubtype()` call: 
+In TIBET you can subtype `html:button` using the `defineSubtype()` call:
 
 ```js
 'html:button'.defineSubtype('help:button');
@@ -612,7 +612,7 @@ identically to html:button. Our `help:button` _isa_ `html:button`:
 We don't need to define an ID since we don't need to directly access this button
 by ID to register event handlers. Likewise we don't need to specify a class
 because all custom tags are easily addressable in CSS via 'namespaced element'
-rules: 
+rules:
 
 ```css
 help|button {
@@ -643,10 +643,10 @@ This process of creating a new tag subtype can be done to any level or degree.
 Create a subtype of `help:button` with unique style or content and the inherited
 handler will still be invoked just as you'd imagine. Override it and you'll see
 the variation specific to your subtype execute. It 'just works' thanks to
-TIBET's OO layer. 
+TIBET's OO layer.
 
 Best of all you now have a modular package you can share across applications or
-with others via the [Tag Store&trade;](The-TIBET-Tag-Store). If you bundle
+with others via the [Tag Store&trade;](TIBET-Tag-Store). If you bundle
 up your tag's JavaScript, template (not used in this example), and CSS you can
 publish your extension so anyone can leverage your tag in their applications.
 
@@ -668,7 +668,7 @@ With that recap in mind let's move on to the last piece of the puzzle: Handlers.
 # Handlers
 
 Handlers are functions which respond to events in the form of a Signal instance.
- 
+
 As we've been showing, TIBET 5.0 uses naming conventions rather than explicit
 observe and ignore methods. This change has been adopted because experience
 shows that for large applications ad-hoc registration ultimately leads to
@@ -787,7 +787,7 @@ or perhaps simple alternatives for the signal via:
 ```
 
 The only caveat is your choice of regex should consider matching the synthetic
-handler name built for the event. 
+handler name built for the event.
 
 What does that mean exactly?
 
@@ -828,7 +828,7 @@ APP.TestApp.defineHandler('onClickOf*', function(signal) {
 First, notice that we assign the handler to an object which is in the responder
 chain. Since responder chain filtering is always active only the document or one
 of our Application or URI controllers will suffice.
- 
+
 Second, we provide `true` as a final parameter to define this as a capturing
 handler. The capture flag is required in this case. If elements chose to stop
 propagation of their click events, our high-level handler might never see them.
@@ -969,7 +969,7 @@ you dramatically improve the readability and maintainability of your code.
 Instead of dozens of `onClick` methods which are harder to disambiguate you can
 have `onHelpRequest`, `onAboutRequest`, and other semantic events which could be
 triggered by a wide variety of means other than via a mouse click. The result is
-code that's far more granular, literate, and easy to maintain. 
+code that's far more granular, literate, and easy to maintain.
 
 # Change Notification
 
@@ -981,7 +981,7 @@ Some of the most interesting signals are those which work their way bottom up
 from a socket, worker thread, or other source; signals that cause one or more
 objects to undergo a state change that needs to be reflected elsewhere.
 
-The classic name for such objects would be models. 
+The classic name for such objects would be models.
 
 Change notification is a core functional characteristic of Model/View/Controller
 (MVC) designs as well as virtually all of their alternatives. Unfortunately most
@@ -1094,10 +1094,10 @@ When an object's `set()` method is invoked TIBET performs simple checks to see
 if the inbound value matches the existing value. If so the operation is ignored.
 If the value is going to change however, TIBET will capture the old value, the
 new value, and the 'aspect' which is changing and trigger an `AspectChange`
-signal. 
+signal.
 
 As with UI signals, Application and URI are a part of the responder chain for
-`Change` signals. This means, regardless of the nature of the object undergoing 
+`Change` signals. This means, regardless of the nature of the object undergoing
 a state change, the object's Change events can be managed by the Application or
 URI controller.
 

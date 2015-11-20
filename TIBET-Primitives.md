@@ -3,7 +3,7 @@
 TIBET is a layered system whose functionality builds from the bottom up with
 increasing levels of abstraction as you go higher in the framework.
 
-At the top level of abstraction is TIBET's [Tag System](The-TIBET-Tag-System).
+At the top level of abstraction is TIBET's [Tag System](TIBET-Tag-System).
 Working at this level allows you work largely with reusable custom markup rather
 than JavaScript.
 
