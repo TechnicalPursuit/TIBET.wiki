@@ -224,9 +224,6 @@ development.
 - <a href="TIBET-Essentials"
   target="_blank">TIBET Essentials</a> - An in-depth walk through a new TIBET
 project.
-- <a href="TIBET-TodoMVC"
-  target="_blank">TodoMVC</a> - A focused tutorial for
-building <a href="http://todomvc.com/" target="_blank">TodoMVC</a> in TIBET.
 
 
 <a name="guidelines" href="#"></a>

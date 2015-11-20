@@ -1096,8 +1096,7 @@ tables are used in applications to factor out commonly used Strings. They are
 such a common occurrence in applications that TIBET provides a special syntax
 just for them.
 
-Assume that you had a string table defined as such (this is a simplified version
-of a string table taken from TIBET's version of the TodoMVC application):
+Assume that you had a string table defined as such:
 
 ```xml
 <tibet:strings id="todo-strings"><![CDATA[{
