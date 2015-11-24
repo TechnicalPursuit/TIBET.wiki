@@ -217,8 +217,8 @@ width="128"/>
 
 ---
 
-TIBET is unique in that it literally "boots" into your browser, loading and
-parsing your application code once, staying resident regardless of how many
+TIBET is unique in that it literally boots into your browser, loading and
+parsing your code once, staying resident regardless of how many
 times you redraw your UI.
 
 The TIBET Loader is responsible for loading the TIBET library and your
@@ -283,7 +283,7 @@ Next we'll start modifying our application to create our Hello World! demo.
 
 ---
 
-We often say TIBET is "tags all the way down". We're not kidding. From the
+We often say TIBET is 'tags all the way down'. We're not kidding. From the
 moment our application starts we're running a system whose focus
 is processing tags.
 
@@ -306,13 +306,13 @@ our application:
 ```
 <div width="100%" align="center">home.xhtml</div><br/>
 
-One implication of TIBET organizing an application around an "app tag"
+One implication of TIBET organizing an application around an 'app tag'
 is that all TIBET applications are composable. We can take our `<hello:app/>`
 tag and use it anywhere, not just as a standalone application but as a
 reusable component.
 
 The other implication is that we don't alter TIBET applications by editing
-"pages", we alter them by editing tags, starting with the application tag and
+'pages', we alter them by editing tags, starting with the application tag and
 working down through any nested component tags that ultimately define the
 application's interface and behavior.
 
@@ -345,7 +345,7 @@ Our first foray into TIBET development will be to alter that content.
 
 ---
 
-### The "App Tag"
+### The 'App Tag'
 
 When our application starts TIBET processes the content of our home page and
 transforms our `hello:app` tag to produce what we see as home page content.
@@ -382,14 +382,14 @@ cycles.
 **With TIBET you can edit source code, template files, and style sheet content
 and TIBET will instantly integrate your changes _without reloading the page_.**
 
-TIBET's "live sourcing" is a powerful improvement on live reload in that TIBET
+TIBET's 'live sourcing' is a powerful improvement on live reload in that TIBET
 never truly reloads the page, potentially flushing valuable context, data, etc.
 Instead TIBET patches your source code, templates, and style changes in-situ.
 
 How did TIBET know to load and render `src/tags/APP.hello.app.xhtml`? The answer
 lies in the key TIBET enhancement behind every tag...the tag's type.
 
-### The "App Tag", Part Deux
+### The 'App Tag', Part Deux
 
 Tag-based development isn't unique to TIBET. Where TIBET differs from other
 tag-based systems is that in TIBET all tags, even built-in tags, have types
@@ -403,7 +403,8 @@ to types. For `<hello:app/>` convention dictates a type name of `APP.hello.app`.
 
 _Application-specific resources use a root JavaScript namespace of `APP` in
 TIBET. Library-based resources are rooted on the `TP` namespace. We highly
-recommend that you use the `APP` namespace for your TIBET code._
+recommend that you leverage the JavaScript `APP` namespace for your app-specific
+code._
 
 By default all tags are found in the `src/tags` directory. In the case of our
 `hello:app` tag the type's source code is therefore in
@@ -524,7 +525,7 @@ development process.
 <img alt="Precision" src="./images/precision.png" height="20%" width="20%"/>
 
 When you need more precision in rendering your tags than you can get with
-templating TIBET offers another approach, what we refer to as "compiled tags".
+templating TIBET offers another approach, what we refer to as 'compiled tags'.
 
 ### hello:now
 
@@ -668,7 +669,7 @@ method ends up depends on the object messaged.
 
 In this case we want our `tagCompile` method to be a type method so we add
 `.Type` to our tag name to signify that. If we want an instance method we add
-`.Inst`. If we want a "local" method, a method unique to a single unique object,
+`.Inst`. If we want a 'local' method, a method unique to a single unique object,
 we leave off any qualifier such as Type or Inst and invoke `defineMethod`
 directly on the target object.
 
@@ -692,7 +693,7 @@ Now things get a little more interesting.
 
 TIBET is strongly Object-Oriented. As a result we often need to invoke the
 supertype version of a method. In this case we're asking our stub to do just
-that, to call "the next method" up the inheritance/lookup chain without
+that, to call 'the next method' up the inheritance/lookup chain without
 requiring hard-coded references.
 
 Since we subtyped `TP.core.CompiledTag` that type will be checked for
@@ -1097,8 +1098,8 @@ When we think of behavior in JavaScript terms we're typically thinking about how
 an object responds to events. Event-driven development is central to web
 development, particularly client-side web development.
 
-A key feature of TIBET is its "Signaling System", a set of components which
-unify how events work across browsers while also supporting non-native "events".
+A key feature of TIBET is its 'Signaling System', a set of components which
+unify how events work across browsers while also supporting non-native 'events'.
 In TIBET you work with Signal instances for DOM events, Exceptions, state
 changes, etc.
 
@@ -1124,7 +1125,7 @@ APP.hello.now.Inst.defineHandler('UIActivate', function(aSignal) {
 
 In the code above we define a signal handler for notification of `UIActivate`
 signals. TIBET's `UIActivate` signal is a generalization of `click` and `keyup`
-and is one of a number of "UI Signals" TIBET provides to enhance accessibility
+and is one of a number of 'UI Signals' TIBET provides to enhance accessibility
 and testability.
 
 **With this change `hello:now` instances will respond to `UIActivate` with an
@@ -1170,17 +1171,16 @@ In the code above we access the signal's target via `getTarget`. This is the
 object that received the initial event, much as we'd expect from a normal DOM
 event handler.
 
-The next line "wraps" that low-level element in the best-fit TIBET type, in
+The next line wraps that low-level element in the best-fit TIBET type, in
 this case an instance of our `APP.hello.now` type, granting access to the
 tag's instance methods.
 
-The final line leverages one of our tag's built-in methods, `setValue`, via
-TIBET's special 'getter'/'setter' syntax to set the content of the element to
-the current date/time string. Note that this method leverage the Object-Oriented
-notion of 'polymorphism' in that setting the `value` of different tag types may
-cause different behavior. For an input field, this would set its `.value`,
-property but because our target here is an inline, non-form element, it defaults
-to setting its content.
+The final line leverages TIBET's 'getter/setter' syntax via `set()`, ultimately
+triggering a call to `setValue` on our tag. Note that this method leverages the
+OO notion of 'polymorphism' in that setting the `value` of different tag types
+may cause different behavior. For an input field, this would set its `.value`,
+property but because our target here is an inline, non-form element, it instead
+sets its content.
 
 **Save the new handler definition and then click on the `hello:now` text.**
 
