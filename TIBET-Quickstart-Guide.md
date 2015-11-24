@@ -218,8 +218,8 @@ width="128"/>
 ---
 
 TIBET is unique in that it literally "boots" into your browser, loading and
-parsing your application code once, regardless of how many times you redraw your
-UI.
+parsing your application code once, staying resident regardless of how many
+times you redraw your UI.
 
 The TIBET Loader is responsible for loading the TIBET library and your
 application code, which it does in two phases. First the TIBET library loads,
@@ -402,7 +402,8 @@ As a convention-driven system TIBET uses strict naming conventions to map tags
 to types. For `<hello:app/>` convention dictates a type name of `APP.hello.app`.
 
 _Application-specific resources use a root JavaScript namespace of `APP` in
-TIBET. Library-based resources are rooted on the `TP` namespace._
+TIBET. Library-based resources are rooted on the `TP` namespace. We highly
+recommend that you use the `APP` namespace for your TIBET code._
 
 By default all tags are found in the `src/tags` directory. In the case of our
 `hello:app` tag the type's source code is therefore in
@@ -867,7 +868,7 @@ elements you desire.
 @import url(../TIBET-INF/boot/styles/tibet_intro.css);
 ```
 
-The single @import line brings in a default sheet used to style the initial
+The single `@import` line brings in a default sheet used to style the initial
 home page content. You can remove that line once you start editing your page
 content. For this tutorial we'll leave it in place, just know it's entirely
 optional in your applications.
@@ -1002,10 +1003,10 @@ with a vertical bar `|`.
 }
 ```
 
-If your tag replaces XML with a native XHTML element you can use this form, which
-relies on the tibet:tag attribute. As we just mentioned however, the `:` must be
-replaced with a vertical bar `|` hence the `tibet|tag` value in the attribute
-selector.
+If your tag replaces XML with a native XHTML element you can use this form,
+which relies on the `tibet:tag` attribute. As we just mentioned however, the `:`
+must be replaced with a vertical bar `|` hence the `tibet|tag` value in the
+attribute selector.
 
 #### Simplified CSS
 
@@ -1122,8 +1123,9 @@ APP.hello.now.Inst.defineHandler('UIActivate', function(aSignal) {
 <div width="100%" align="center">src/tags/APP.hello.now.js</div><br/>
 
 In the code above we define a signal handler for notification of `UIActivate`
-signals. TIBET's `UIActivate` signal is a generalization of "click" and one of a
-number of "UI Signals" TIBET provides to enhance accessibility and testability.
+signals. TIBET's `UIActivate` signal is a generalization of `click` and `keyup`
+and is one of a number of "UI Signals" TIBET provides to enhance accessibility
+and testability.
 
 **With this change `hello:now` instances will respond to `UIActivate` with an
 `alert`.**
@@ -1159,7 +1161,7 @@ APP.hello.now.Inst.defineHandler('UIActivate', function(aSignal) {
     target = aSignal.getTarget();
     tag = TP.wrap(target);
 
-    tag.setContent(new Date().toString());
+    tag.set('value', new Date().toString());
 });
 ```
 <div width="100%" align="center">src/tags/APP.hello.now.js</div><br/>
@@ -1172,8 +1174,13 @@ The next line "wraps" that low-level element in the best-fit TIBET type, in
 this case an instance of our `APP.hello.now` type, granting access to the
 tag's instance methods.
 
-The final line leverages one of our tag's built-in methods, `setContent`, to set
-the content of the element to the current date/time string.
+The final line leverages one of our tag's built-in methods, `setValue`, via
+TIBET's special 'getter'/'setter' syntax to set the content of the element to
+the current date/time string. Note that this method leverage the Object-Oriented
+notion of 'polymorphism' in that setting the `value` of different tag types may
+cause different behavior. For an input field, this would set its `.value`,
+property but because our target here is an inline, non-form element, it defaults
+to setting its content.
 
 **Save the new handler definition and then click on the `hello:now` text.**
 
@@ -1243,7 +1250,7 @@ starting with a `~` you're looking at a virtual path. This one resolves to
 
 Our result value is a TIBET URN, a specific subtype of TIBET URI used to hold
 objects via a unique identifier. You can think of a TIBET URN (or any TIBET URI
-for that matter) as a value holder in Smalltalk terms. Our JSON content is the
+for that matter) as a 'value holder' in Smalltalk terms. Our JSON content is the
 value in this case.
 
 ##### `activateOn="AttachComplete"`
@@ -1360,8 +1367,8 @@ Note TIBET's doubled square bracket syntax defining the value of the
 `code` tag.
 
 Since TIBET supports handlebars-like substitutions in page content using the
-defacto standard syntax of doubled braces `{{...}}` we define a bound value by
-using doubled square-brackets `[[...]]` to distinguish content that will be
+defacto standard syntax of doubled braces `{{...}}`, we define a bound value by
+using doubled square-brackets `[[...]]`. This distinguishes content that will be
 substituted once during injection from content that will refresh in
 response to `ValueChange` observations.
 
