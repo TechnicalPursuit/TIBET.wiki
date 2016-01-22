@@ -324,12 +324,13 @@ application's interface and behavior.
 
 When we cloned the 'default' dna during the first step in creating our project
 TIBET processed our dna template files and created a default application tag.
-The resulting file(s) are found in our application's tag directory, `src/tags`.
+The resulting file(s) are found in our application's tag directory,
+`public/src/tags`.
 
-**A listing of our project's `src/tags` directory shows the following:**
+**A listing of our project's `public/src/tags` directory shows the following:**
 
 ```
-$ ls -C1 src/tags
+$ ls -C1 public/src/tags
 ...
 APP.hello.app.css
 APP.hello.app.js
@@ -337,7 +338,7 @@ APP.hello.app.xhtml
 APP.hello.app_test.js
 ...
 ```
-<div width="100%" align="center">src/tags</div><br/>
+<div width="100%" align="center">public/src/tags</div><br/>
 
 There's our application tag type and unit test file along with an associated
 style sheet and xhtml template. If we were to open that template
@@ -365,14 +366,15 @@ When our application starts TIBET processes the content of our home page and
 transforms our `hello:app` tag to produce what we see as home page content.
 
 By default TIBET application tags are template-driven so for our `hello:app` tag
-we see the content of `src/tags/APP.hello.app.xhtml`, our tag's template file.
+we see the content of `public/src/tags/APP.hello.app.xhtml`, our tag's template
+file.
 
-**Using your favorite editor change `src/tags/APP.hello.app.xhtml` to contain:**
+**Using your favorite editor change `public/src/tags/APP.hello.app.xhtml` to:**
 
 ```
 <h1 tibet:tag="hello:app">Hello World!</h1>
 ```
-<div width="100%" align="center">src/tags/APP.hello.app.xhtml</div><br/>
+<div width="100%" align="center">public/src/tags/APP.hello.app.xhtml</div><br/>
 
 There's our single line of code...or XHTML actually...to create Hello World!
 
@@ -400,8 +402,8 @@ TIBET's 'live sourcing' is a powerful improvement on live reload in that TIBET
 never truly reloads the page, potentially flushing valuable context, data, etc.
 Instead TIBET patches your source code, templates, and style changes in-situ.
 
-How did TIBET know to load and render `src/tags/APP.hello.app.xhtml`? The answer
-lies in the key TIBET enhancement behind every tag...the tag's type.
+How did TIBET know to load and render `public/src/tags/APP.hello.app.xhtml`? The
+answer lies in the key TIBET enhancement behind every tag...the tag's type.
 
 ### The 'App Tag', Part Deux
 
@@ -420,9 +422,9 @@ TIBET. Library-based resources are rooted on the `TP` namespace. We highly
 recommend that you leverage the JavaScript `APP` namespace for your app-specific
 code._
 
-By default all tags are found in the `src/tags` directory. In the case of our
-`hello:app` tag the type's source code is therefore in
-`src/tags/APP.hello.app.js`:
+By default all tags are found in the `public/src/tags` directory. In the case of
+our `hello:app` tag the type's source code is therefore in
+`public/src/tags/APP.hello.app.js`:
 
 ```javascript
 /**
@@ -434,7 +436,7 @@ By default all tags are found in the `src/tags` directory. In the case of our
 
 TP.core.TemplatedTag.defineSubtype('APP.hello:app');
 ```
-<div width="100%" align="center">src/tags/APP.hello.app.js</div><br/>
+<div width="100%" align="center">public/src/tags/APP.hello.app.js</div><br/>
 
 The single line of code here makes use of TIBET's `defineSubtype` method,
 creating our tag as a subtype of `TP.core.TemplatedTag`. As you may guess,
@@ -442,8 +444,8 @@ the `TemplatedTag` in that name is why `hello:app` renders via a template.
 
 Additional naming conventions in TIBET dictate that unless we map our tag's
 template file to another location the content should be in
-`src/tags/APP.hello.app.xhtml` so editing that file automatically results in new
-content being rendered.
+`public/src/tags/APP.hello.app.xhtml` so editing that file automatically results
+in new content being rendered.
 
 ### Recap
 
@@ -482,15 +484,15 @@ associated template file and ensure they'll load when TIBET launches our
 application.
 
 To get our new tag to render the desired content we want to edit the
-newly-created template file `src/tags/APP.hello.world.xhtml` to contain our
-target text.
+newly-created template file `public/src/tags/APP.hello.world.xhtml` to contain
+our target text.
 
-**Edit the new tag's template `src/tags/APP.hello.world.xhtml` to contain:**
+**Edit the new tag's template `public/src/tags/APP.hello.world.xhtml` to:**
 
 ```
 <h1 tibet:tag="hello:world">Hello World!</h1>
 ```
-<div width="100%" align="center">src/tags/APP.hello.world.xhtml</div><br/>
+<div width="100%" align="center">public/src/tags/APP.hello.world.xhtml</div><br/>
 
 Note this is almost identical to our earlier edits for the `hello:app` tag
 but we've now set `tibet:tag` to point to our new `hello:world` tag type.
@@ -498,8 +500,8 @@ but we've now set `tibet:tag` to point to our new `hello:world` tag type.
 ### hello:app
 
 Once we have our `<hello:world/>` tag ready we can edit our `<hello:app/>`
-template file `src/tags/APP.hello.app.xhtml` and tell it to render our new
-custom tag.
+template file `public/src/tags/APP.hello.app.xhtml` and tell it to render our
+new custom tag.
 
 In the example below we use more than one, just for fun :).
 
@@ -517,7 +519,7 @@ Just use `div` in your template content._
     <hello:world/>
 </html:div>
 ```
-<div width="100%" align="center">src/tags/APP.hello.app.xhtml</div><br/>
+<div width="100%" align="center">public/src/tags/APP.hello.app.xhtml</div><br/>
 
 **Save your changes and you should again see Hello World!...a lot :).**
 
@@ -570,7 +572,7 @@ get both `<hello:world/>` and `<hello:now/>` output in our home page.
     <hello:now/>
 </html:div>
 ```
-<div width="100%" align="center">src/tags/APP.hello.app.xhtml</div><br/>
+<div width="100%" align="center">public/src/tags/APP.hello.app.xhtml</div><br/>
 
 _NOTE: As earlier, `html:div` is shown here. Just use `div` in your template
 content._
@@ -619,9 +621,9 @@ support those tags. The `tagCompile` method is perhaps the most commonly used of
 those since it's the method responsible for providing rendered output.
 
 We'll start our implementation by taking a look at the `tagCompile` stub
-generated by `tibet tag` in the source file `src/tags/APP.hello.now.js`.
+generated by `tibet tag` in the source file `public/src/tags/APP.hello.now.js`.
 
-**Open the `src/tags/APP.hello.now.js` file implementing our `hello:now` type:**
+**Open `public/src/tags/APP.hello.now.js`, our `hello:now` type's source:**
 
 ```javascript
 /**
@@ -654,7 +656,7 @@ function(aRequest) {
 //  end
 //  ========================================================================
 ```
-<div width="100%" align="center">src/tags/APP.hello.now.js</div><br/>
+<div width="100%" align="center">public/src/tags/APP.hello.now.js</div><br/>
 
 Since this is our first look at TIBET code let's take it a line at a time:
 
@@ -775,7 +777,7 @@ function(aRequest) {
     return TP.elementReplaceWith(elem, newElem);
 });
 ```
-<div width="100%" align="center">src/tags/APP.hello.now.js</div><br/>
+<div width="100%" align="center">public/src/tags/APP.hello.now.js</div><br/>
 
 Let's look at this chunk by chunk.
 
@@ -959,7 +961,7 @@ so TIBET has created two style sheets for us, `APP.hello.world.css` and
 
 Let's take a look at the default style sheet created for our `hello:world` tag:
 
-**Open `src/tags/APP.hello.world.css` in your favorite editor:**
+**Open `public/src/tags/APP.hello.world.css` in your favorite editor:**
 
 ```css
 /**
@@ -987,7 +989,7 @@ Let's take a look at the default style sheet created for our `hello:world` tag:
 hello|app {
 }
 ```
-<div width="100%" align="center">src/tags/APP.hello.world.css</div><br/>
+<div width="100%" align="center">public/src/tags/APP.hello.world.css</div><br/>
 
 If you haven't used CSS with XML this may look a little foreign so let's step
 through it, ignoring comment lines for purposes of line numbering here.
@@ -1034,7 +1036,7 @@ CSS in your tag style sheet based on either XML or native element conversion.
 
 Since our `hello:world` tag becomes an XHTML `h1` we can simplify quite a bit.
 
-**Edit your `src/tags/APP.hello.world.css` file to contain this text:**
+**Edit your `public/src/tags/APP.hello.world.css` file to contain this text:**
 
 ```css
 /**
@@ -1079,7 +1081,7 @@ body {
 ```
 <div width="100%" align="center">css/app.css</div><br/>
 
-**Add a `color` declaration to `src/tags/APP.hello.world.css` ala:**
+**Add a `color` declaration to `public/src/tags/APP.hello.world.css` ala:**
 
 ```css
 /**
@@ -1092,7 +1094,7 @@ body {
     color: green;
 }
 ```
-<div width="100%" align="center">src/tags/APP.hello.world.css</div><br/>
+<div width="100%" align="center">public/src/tags/APP.hello.world.css</div><br/>
 
 **Save this set of changes and our UI should now appear as:**
 
@@ -1136,14 +1138,14 @@ Because we want to add behavior to `hello:now` tags we will define our event
 handler in the JavaScript source file specific to that tag. This is just one
 more way TIBET helps to organize and modularize your code.
 
-**Edit `src/tags/APP.hello.now.js` and add the following handler definition:**
+**Edit `public/src/tags/APP.hello.now.js` and add the following handler:**
 
 ```javascript
 APP.hello.now.Inst.defineHandler('UIActivate', function(aSignal) {
     alert('UIActivate');
 });
 ```
-<div width="100%" align="center">src/tags/APP.hello.now.js</div><br/>
+<div width="100%" align="center">public/src/tags/APP.hello.now.js</div><br/>
 
 In the code above we define a signal handler for notification of `UIActivate`
 signals for _instances_ of `hello:now` tags thanks to the `Inst` qualifier.
@@ -1175,7 +1177,7 @@ We still need to make our tag update its content in response to activation. We
 do that by leveraging data in the `Signal` instance provided to the signal
 handler.
 
-**Edit `src/tags/APP.hello.now.js` again, updating the handler to match:**
+**Edit `public/src/tags/APP.hello.now.js` again, updating the handler to match:**
 
 ```javascript
 APP.hello.now.Inst.defineHandler('UIActivate', function(aSignal) {
@@ -1188,7 +1190,7 @@ APP.hello.now.Inst.defineHandler('UIActivate', function(aSignal) {
     tag.set('value', new Date().toString());
 });
 ```
-<div width="100%" align="center">src/tags/APP.hello.now.js</div><br/>
+<div width="100%" align="center">public/src/tags/APP.hello.now.js</div><br/>
 
 In the code above we access the signal's target via `getTarget`. This is the
 object that received the initial event, much as we'd expect from a normal DOM
@@ -1246,7 +1248,7 @@ trigger.
 To demonstrate, let's add a simple `tibet:service` tag to our application
 template.
 
-**Edit `src/tags/APP.hello.app.xhtml`, adding the following tag:**
+**Edit `public/src/tags/APP.hello.app.xhtml`, adding the following tag:**
 
 ```xml
 <tibet:service id="tibetJSON"
@@ -1254,7 +1256,7 @@ template.
     result="urn:tibet:tibetJSON"
     activateOn="AttachComplete"/>
 ```
-<div width="100%" align="center">src/tags/APP.hello.app.xhtml</div><br/>
+<div width="100%" align="center">public/src/tags/APP.hello.app.xhtml</div><br/>
 
 What you just added is an AJAX call to retrieve JSON and place it in a named
 value holder that runs when the tag is ready as indicated by an `AttachComplete`
@@ -1382,7 +1384,7 @@ our project's `tibet.json` file on demand. We can access that data by
 accessing the URN instance identified by the name `urn:tibet:tibetJSON` used on
 that tag.
 
-**Edit `src/tags/APP.hello.app.xhtml` and add the following tags:**
+**Edit `public/src/tags/APP.hello.app.xhtml` and add the following tags:**
 
 ```xml
 <br/><br/>
@@ -1436,7 +1438,7 @@ content the query (path) syntax we use is `XPath`.
 Let's add a bit of `tibet:data` to our application template next. In this
 case we'll directly embed a small chunk of XML data we can target with a bind.
 
-**Add a `tibet:data` tag to `src/tags/APP.hello.app.xhtml` as our `model`:**
+**Add a `tibet:data` tag to `public/src/tags/APP.hello.app.xhtml` as a `model`:**
 
 ```xml
 <tibet:data id="userXML" name="urn:tibet:userXML">
@@ -1446,7 +1448,7 @@ case we'll directly embed a small chunk of XML data we can target with a bind.
     </person>
 </tibet:data>
 ```
-<div width="100%" align="center">src/tags/APP.hello.app.xhtml</div><br/>
+<div width="100%" align="center">public/src/tags/APP.hello.app.xhtml</div><br/>
 
 With this block of markup we've embedded information about a hypothetical user
 and created a uniquely identified value holder for that information:
@@ -1471,7 +1473,7 @@ template which display the first and last name from our userXML data.
 <span>[[urn:tibet:userXML#xpath1(/person/firstname/text())]]</span>
 <span>[[urn:tibet:userXML#xpath1(/person/lastname/text())]]</span>
 ```
-<div width="100%" align="center">src/tags/APP.hello.app.xhtml</div><br/>
+<div width="100%" align="center">public/src/tags/APP.hello.app.xhtml</div><br/>
 
 **Save our new view elements and we should see a screen similar to:**
 
