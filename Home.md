@@ -75,7 +75,7 @@ from dozens of disjoint modules:
 | <a href="TIBET-Configuration">Configuration</a> |  | - |
 | <a href="TIBET-Loader">Loading</a> |  | require.js \| browserify
 | <a href="TIBET-Logging">Logging</a> |  | log4javascript \| log4js
-| <a href="TIBET-Primitives">Primitives</a> |  | has.js + underscore
+| <a href="TIBET-Primitives">Primitives</a> |  | underscore + jquery
 | <a href="TIBET-OO">OO & Traits</a> |  | class.js + traits.js
 | <a href="TIBET-State-Management">State Management</a> |  | javascript-state-machine
 | <a href="TIBET-Services">Services</a> |  | - |
@@ -90,7 +90,7 @@ from dozens of disjoint modules:
 | <a href="TIBET-XControls">Widgets/Controls</a> |  | bootstrap \| react
 
 Additional TIBET modules cover a variety of enterprise standards you
-may require including JSON Schema, XML Schema, XSLT, XMPP, vCard, SOAP, TMX, and
+may require including JSON Schema, XML Schema, XSLT, XMPP, vCard, and
 more.
 
 ---
@@ -146,7 +146,7 @@ designed to leverage the TIBET client and support our development tools.
 For applications suited to a NoSQL database <a href="TIBET-CouchDB"
 target="_blank">TIBET+CouchDB</a> is a compelling solution. CouchDB's
 native HTTP and JSON support make it a perfect server for TIBET and one that
-lets you built pure Client/Server applications optimized for the Cloud.
+lets you build pure Client/Server applications optimized for the Cloud.
 
 
 <a name="servers" href="#"></a>
@@ -162,22 +162,17 @@ the server entirely and build pure desktop applications in TIBET.
 
 ## Desktop Apps
 
-TIBET is perhaps the only web development tool built entirely offline. One
-pleasant side-effect of this approach is that TIBET is uniquely suited to
-building standalone desktop applications due to its broad range of
-functionality and lack of server dependencies.
-
-We built TIBET by launching it from the file system in part to ensure we never
-became dependent on services or features that would be unavailable should the
-network fail. We've continued to follow this approach throughout our development
-process with the result that TIBET runs directly from the file system via
-browsers that support it.
+We build TIBET by launching it from the file system in part to ensure we never
+become dependent on services or features that would be unavailable should the
+network fail. TIBET's server independence also makes it easy to use with the
+Electron platform if your goal is the development and deployment of
+cross-platform desktop applications.
 
 Electron is a platform built from a combination of Node.js and Chrome, giving
 you access to the "server-side" functionality of Node.js and the "client-side"
 rendering capabilities of the Chrome browser. Electron applications run
 on MacOS, Windows, and Linux and aren't limited by the security restrictions
-associated with file-system web applications.
+associated with file-launched web applications.
 
 <a name="desktop" href="#"></a>
 
