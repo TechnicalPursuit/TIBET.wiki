@@ -15,7 +15,7 @@ We'll try to get you an anwser as quickly as possible.
 
 ### Decisions, Decisions
 
-<a href="" name="rightforme"></a>
+<a href="#" name="rightforme"></a>
 ##### Is TIBET right for my project?
 
 TIBET is first and foremost a client-side technology but it's not your typical
@@ -31,10 +31,9 @@ If that sounds like your project TIBET may be a good fit. On the other
 hand, if you're building a Web 2.0 site with application-like features TIBET
 may not be optimal.
 
-Ask yourself how much of the <a
-href="https://github.com/TechnicalPursuit/TIBET/wiki#stack">full client
-stack</a> you're going to need long-term. If you envision needing a significant
-client stack TIBET should be a great fit.
+One good filter is this: Is the first page of your application a login page?
+Yes? Sounds like a real application and not a web site; we recommend you give
+TIBET a try.
 
 ##### Why TIBET? Why not {{some\_other\_framework}}?
 
@@ -327,4 +326,8 @@ International Campaign For TIBET</a>, the <a target="_blank"
 href="http://www.tibet-house-trust.co.uk/">TIBET House Trust</a>, and the
 <a target="_blank" href="http://tibetanvillageproject.org">Tibetan Village
 Project</a> for information on how you can help Tibet.
+
+##### What is that logo?
+
+The TIBET logo is the word 'Tibet' in Tibetan script.
 
