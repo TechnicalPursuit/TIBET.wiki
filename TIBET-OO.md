@@ -859,6 +859,9 @@ the `traits.js` open source library.
 
 !!! TODO !!!
 
+<a name="reflection" href="#"></a>
+##### Reflection
+
 # Summary
 
 Our experience shows that while a functional programming model is effective,

@@ -70,15 +70,15 @@ from dozens of disjoint modules:
 
 <a name="stack" href="#"></a>
 
-| TIBET Layer | Video | Alternative
-|:------------|-------|-------------------:
+| TIBET Layer | Video | À la carte Stack Alternatives(s)
+|:------------|-------|--------------------------------:
 | <a href="TIBET-Configuration">Configuration</a> |  | - |
 | <a href="TIBET-Loader">Loading</a> |  | require.js \| browserify
 | <a href="TIBET-Logging">Logging</a> |  | log4javascript \| log4js
 | <a href="TIBET-Primitives">Primitives</a> |  | underscore + jquery
 | <a href="TIBET-OO">OO & Traits</a> |  | class.js + traits.js
 | <a href="TIBET-State-Management">State Management</a> |  | javascript-state-machine
-| <a href="TIBET-Services">Services</a> |  | - |
+| <a href="TIBET-Services">Services</a> |  | request.js |
 | <a href="TIBET-Localization">Localization/I18N</a> |  | angular |
 | <a href="TIBET-Signaling">Signaling</a> |  | backbone \| postal.js
 | <a href="TIBET-URIs">Data Models</a> |  | backbone \| angular
@@ -87,6 +87,7 @@ from dozens of disjoint modules:
 | <a href="TIBET-Data-Binding">Data Binding</a> |  | angular
 | <a href="TIBET-Tag-System">Custom Tags</a> |  | angular
 | <a href="TIBET-Routing">Routing & History</a> |  | director + history.js \| angular
+| <a href="TIBET-Permissions">Permissions</a> |  | - |
 | <a href="TIBET-XControls">Widgets/Controls</a> |  | bootstrap \| react
 
 Additional TIBET modules cover a variety of enterprise standards you
@@ -105,8 +106,8 @@ your workflow.
 
 <a name="tools" href="#"></a>
 
-| TIBET tool | Video | Alternative |
-|:-----------|-------|------------:
+| TIBET Tool | Video | À la carte Tool Alternatives(s)
+|:-----------|-------|-------------------------------:
 | <a href="TIBET-Testing">Test Harness</a> |  | jasmine + sinon + webdriver
 | <a href="TIBET-Command-Line">TIBET CLI</a> |  | ( grunt \| gulp ) + shelljs
 | <a href="TIBET-Shell">TIBET Shell (TSH)</a> |  | - |
@@ -135,7 +136,7 @@ Your existing HTTP or WebDAV server is a perfect server for TIBET.
 
 The TIBET client supports the full <a href="TIBET-HTTP-WebDAV">HTTP/WebDAV</a>
 verb set along with expanded support for JSON and XML data including support for
-key standards including JSON Schema, XML Schema, JSON Path, and XPath among
+key standards like JSON Schema, XML Schema, JSON Path, and XPath among
 others. Legacy XML? Not a problem.
 
 For projects without an existing investment in a server technology or those
@@ -174,15 +175,18 @@ rendering capabilities of the Chrome browser. Electron applications run
 on MacOS, Windows, and Linux and aren't limited by the security restrictions
 associated with file-launched web applications.
 
+If you're looking for a way to build cross-platform applications quickly and
+easily you should give TIBET+Electron a try.
+
 <a name="desktop" href="#"></a>
 
 | Desktop Option | Video |
 |:--------------|-------|
 | <a href="TIBET-No-Server">No (Zero) Server</a> | |
-| <a href="TIBET-Electron">TIBET+Electron</a> |  |
+| <a href="TIBET-Electron">TIBET + Electron</a> |  |
 
-If you're looking for a way to build cross-platform applications quickly and
-easily you should give TIBET+Electron a try.
+Looking to migrate off the desktop and into the Cloud? We have a pair of
+Cloud-based services in the works that may interest you.
 
 ---
 
@@ -214,11 +218,13 @@ applications.
 #### Tutorials
 
 - <a href="TIBET-Quickstart-Guide"
-  target="_blank">Quickstart Guide</a> - A quick introduction to TIBET
-development.
+  target="_blank">Quickstart Guide</a> - Hello World! for TIBET developers.
 - <a href="TIBET-Essentials"
-  target="_blank">TIBET Essentials</a> - An in-depth walk through a new TIBET
-project.
+  target="_blank">TIBET Essentials</a> - An in-depth introduction to TIBET
+development.
+- <a href="TIBET-TodoMVC"
+  target="_blank">TIBET TodoMVC</a> - A detailed walkthrough of TodoMVC
+in TIBET.
 
 
 <a name="guidelines" href="#"></a>
@@ -240,9 +246,15 @@ guidelines we recommend.
 - <a href="TIBET-Troubleshooting" target="_blank">TIBET Troubleshooting</a> -
   Solutions to keep you developing smoothly.
 
-<a name="workflows" href="#"></a>
-#### Workflows
+<a name="mastery" href="#"></a>
+#### Mastery
 
+- <a href="TIBET-Live-Sourcing"
+  target="_blank">Live Sourcing</a> - Leveraging the TDS for hot patching client
+resources.
+- <a href="TIBET-Reflection"
+  target="_blank">Reflection</a> - Getting more out of TIBET by leveraging
+metadata.
 - <a href="TIBET-Scripting"
   target="_blank">Scripting</a> - Using the TSH for interactive development and automation.
 
