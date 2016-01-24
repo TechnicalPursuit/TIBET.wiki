@@ -1,4 +1,0 @@
-TIBET+CouchDB
-
-...coming soon...
-
