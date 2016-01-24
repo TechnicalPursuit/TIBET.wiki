@@ -257,8 +257,8 @@ resources.
 metadata.
 - <a href="TIBET-Scripting"
   target="_blank">Scripting</a> - Using the TSH for interactive development and automation.
-- <a href="TIBET-Taskrunner"
-  target="_blank">Taskrunner</a> - Combining the TDS + CouchDB for simple
+- <a href="TIBET-Workflow"
+  target="_blank">Workflow</a> - Combining the TDS + CouchDB for simple
 workflow tasks.
 
 <a name="whitepapers" href="#"></a>
