@@ -148,11 +148,11 @@ default.
 
 ##### flow
 
-The optional `flow` field lets you specify that this task definition is actually
-a reference to a named flow, meaning the task is run by running the flow in
-question as a job step. When this field is specified only the `type`, `name`
-and `error` fields are used, the `plugin`, `retry`, and `timeout` fields are
-ignored and the flow's task values are used.
+FUTURE: The optional `flow` field lets you specify that this task definition is
+actually a reference to a named flow, meaning the task is run by running the
+flow in question as a job step. When this field is specified only the `type`,
+`name` and `error` fields are used, the `plugin`, `retry`, and `timeout` fields
+are ignored and the flow's task values are used.
 
 ##### plugin
 
@@ -341,11 +341,12 @@ which are used by the engine internally. These states use a `$$` prefix and
 include:
 
 ```js
-$$ready
-$$active
-$$error
-$$timeout
-$$complete
+$$ready     - Job or step entry
+$$timeout   - Job or step entry
+$$error     - Job or step entry
+$$complete  - Job or step entry
+
+$$active    - Step entry only
 ```
 
 Jobs start out without a state field and have this value set to `$$ready` on
@@ -435,6 +436,8 @@ steps  - an empty array [] for holding individual task execution records
 
 When the job is saved with these updates all observing TWS processes are again
 notified of a document change and task execution begins.
+
+_Note that each job automatically gets a unique id (`_id`)  via CouchDB._
 
 #### Task Execution
 
@@ -572,7 +575,19 @@ A view on the 'app' design document named 'flows' for flow name filtering:
 ```js
 function(doc) {
     if (doc.type === 'flow') {
-        emit(doc.name, doc);
+        emit(doc.name + '::' + doc.owner, doc);
+    }
+}
+```
+
+#### Jobs
+
+A view on the 'app' design document named 'jobs' for job-by-flow filtering:
+
+```js
+function(doc) {
+    if (doc.type === 'job') {
+        emit(doc.name + '::' + doc.owner, doc);
     }
 }
 ```
