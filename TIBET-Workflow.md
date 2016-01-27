@@ -8,7 +8,7 @@ JSON and HTTP support, document change notification, etc.) with features of the
 TDS and TIBET to create a scalable and fault-tolerant foundation for
 workflow-driven web applications.
 
-Administration pages accessible via the built-in `/tasks/admin` route
+Administration pages accessible via the built-in `/tds/admin` route
 allow you to administer tasks, flows, and jobs with a simple graphical
 interface.
 
@@ -33,13 +33,39 @@ With your project initialized, enable the TDS `tasks` plugin:
 $ tibet config tds.use.tasks=true
 ```
 
-Start the server:
+Make sure CouchDB is running on an accessible host.
+
+```bash
+$ curl -X GET http://127.0.0.1:5984
+
+{"couchdb":"Welcome","uuid":"7fc1109a1e23ff100270f46ee4afb887","version":"1.6.0","vendor":{"version":"1.6.0","name":"The
+Apache Software Foundation"}}
+```
+
+Confirm the TDS parameters for CouchDB are set properly, particularly the
+scheme, host, port, and db\_name:
+
+```bash
+$ tibet config couch
+
+{
+    "couch.app.root": "public",
+    "couch.app_name": "app",
+    "couch.db_name": "tasker",      //  your project name by default
+    "couch.host": "127.0.0.1",
+    "couch.port": 5984,
+    "couch.scheme": "http",
+    ...snipped...
+}
+```
+
+Start the TIBET Data Server:
 
 ```bash
 $tibet start
 ```
 
-Open the route `/tasks/admin` from any HTML5-compliant browser.
+Open the route `/tds/admin` from any HTML5-compliant browser.
 
 ---
 <img alt="TWS Administration" src="./images/task_admin.png"/>
@@ -49,29 +75,74 @@ Open the route `/tasks/admin` from any HTML5-compliant browser.
 ---
 ## Cookbook
 
+#### Define a Task:
+
+Tasks are JSON documents stored in CouchDB and used as steps in a Flow.
+
+Each task must include a `type` of `task`, and a unique `name`. The `name` must
+match a TWS plugin from the project's `tasks` directory. Use `plugin` to
+define a different name for the TWS module that will process this task type.
+Tasks can also include a `retry` count, a `timeout` in milliseconds, and
+an `error` task name to run if the task fails. Any `params` serve as
+as default values for job steps which invoke the task.
+
+```json
+{
+    "type": "task",
+    "name": "mail",
+    "params": {
+        "from": "mailer@technicalpursuit.com"
+    }
+}
+```
+
+#### Define a Workflow:
+
+Workflows (flows) are CouchDB documents defining tasks to be run as a job.
+
+Each workflow must include a `type` of `flow`, a `name` and `owner` which
+combine to form a unique composite key for job triggering, and a `tasks` object
+defining a `structure` and associated task configuration. At the present time
+the only valid `structure` is `sequence`, meaning an ordered list of tasks.
 
 ```json
 {
     "type": "flow",
     "name": "mailbucket",
     "owner": "Team TIBET",
-    "tasks": ["mail", "s3"]
+    "tasks": {
+        "structure": "sequence",
+        "sequence": ["mail", "s3"]
+    }
 }
 ```
 
+
+#### Submit a job via the TDS 'jobs' route:
+
+```bash
+curl -X POST \
+     -H 'Content-Type: application/json' \
+     -d '{"type":"job","flow":"mailbucket","owner":"Team TIBET"}' \
+     http://127.0.0.1:4444/tds/jobs
+```
+
+#### Submit a job directly to CouchDB:
+
+```bash
+curl -X POST \
+     -H 'Content-Type: application/json' \
+     -d '{"type":"job", "flow":"mailbucket", "owner":"Team TIBET"}' \
+     http://127.0.0.1:5984/d2d
+```
 
 ---
 ## Concepts
 
 Coming soon...
 
-
-
-
-
-
-
 ---
+<a href="#" name="internals"></a>
 ## Internals
 
 TWS operation is driven by documents and views stored in CouchDB which
