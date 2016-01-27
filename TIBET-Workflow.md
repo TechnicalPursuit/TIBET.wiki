@@ -8,7 +8,7 @@ JSON and HTTP support, document change notification, etc.) with features of the
 TDS and TIBET to create a scalable and fault-tolerant foundation for
 workflow-driven web applications.
 
-Administration pages accessible via the built-in `/tds/admin` route
+(FUTURE) Administration pages accessible via the built-in `/tds/admin` route
 allow you to administer tasks, flows, and jobs with a simple graphical
 interface.
 
@@ -42,6 +42,11 @@ $ curl -X GET http://127.0.0.1:5984
 Apache Software Foundation"}}
 ```
 
+**NOTE: Prior to having the admin routes in place you need to ensure that
+your target CouchDB database includes definitions for the [Views](#views)
+described in the [Internals](#internals) section. These views allow the
+TWS to access flow and task definition documents.**
+
 Confirm the TDS parameters for CouchDB are set properly, particularly the
 scheme, host, port, and db\_name:
 
@@ -65,7 +70,7 @@ Start the TIBET Data Server:
 $tibet start
 ```
 
-Open the route `/tds/admin` from any HTML5-compliant browser.
+(FUTURE) Open the route `/tds/admin` from any HTML5-compliant browser.
 
 ---
 <img alt="TWS Administration" src="./images/task_admin.png"/>
@@ -149,7 +154,7 @@ TWS operation is driven by documents and views stored in CouchDB which
 reference and trigger invocation of TWS plugins kept in
 the `~tds_tasks` directory of your project.
 
-Pages vended from the `/tasks/admin` route provide a simple way to manage
+(FUTURE) Pages vended from the `/tds/admin` route provide a simple way to manage
 tasks, workflows, and jobs without interacting directly with CouchDB but you can
 always do so, provided you know the schema of the documents the TWS
 relies upon.
@@ -183,6 +188,8 @@ form:
 }
 ```
 
+Only `type` and `name` are required.
+
 ##### type
 
 The required `type` field must always be `task` for a task definition.
@@ -193,10 +200,15 @@ The required `name` field must be a string identifying the task. The value here
 is used as a key in Flow definitions and cross-checked in `params` fields for
 any parameter values which should be defaulted or passed to the task.
 
+NOTE: the `name` field must match a known TWS plugin in your project's
+`~tds_tasks` directory. If not, you must use the `plugin` field to point to
+to the proper plugin.
+
 ##### params
 
 The optional `params` field should contain JSON-formatted data for default
-values.
+values. This field's values are copied into the individual step execution
+documents for the task.
 
 ##### error
 
@@ -215,11 +227,13 @@ default is `15000` milliseconds (15 seconds).
 
 The optional `retry` field defines how many times this task can be retried if it
 fails for any reason. The default value is 0 meaning tasks do not retry by
-default.
+default. Note that this is a `retry` count, not a "total attempts" number, in
+other words, a retry count of 2 means the task will be attempted a total of 3
+times (the initial attempt and two retry attempts).
 
 ##### flow
 
-FUTURE: The optional `flow` field lets you specify that this task definition is
+(FUTURE) The optional `flow` field lets you specify that this task definition is
 actually a reference to a named flow, meaning the task is run by running the
 flow in question as a job step. When this field is specified only the `type`,
 `name` and `error` fields are used, the `plugin`, `retry`, and `timeout` fields
@@ -252,6 +266,8 @@ executed in response to Job requests. A flow is defined as follows:
 }
 ```
 
+Only `type`, `name`, `owner`, and `tasks` are required.
+
 ##### type
 
 The required `type` field must always be `flow` for a flow definition.
@@ -272,7 +288,9 @@ workflow to execute.
 ##### tasks
 
 The required `tasks` entry contains a JSON string defining the structure of the
-workflow. The current version expects a structure matching:
+workflow. During job execution a copy of this field is made in the `job`
+document so that jobs run independently of the workflow and maintain their
+script for logging/auditing.
 
 ```json
 {
@@ -281,14 +299,18 @@ workflow. The current version expects a structure matching:
 }
 ```
 
-As shown above, the TWS takes a JSON string defining a `structure` which
+As shown above, the `tasks` field takes an object defining a `structure` which
 currently must be set to `sequence` and a matching `sequence` key containing an
-array of task names. Future versions will support other structure values.
+array of task names. Future versions will support other `structure` values.
 
 ##### params
 
-The optional `params` field should contain JSON-formatted data for default
-values.
+(FUTURE) The optional `params` field should contain JSON-formatted data for
+default values. As with `task` parameters a flow's `params` field contains
+default values for the tasks it contains. To pass parameters from a
+flow to a task you can use keys matching the step names. Step names follow a
+format of {{taskname}}-N so a workflow invocation of a task `fluff` as the
+second job step can be parameterized using a key of 'fluff-2'.
 
 ##### error
 
@@ -299,8 +321,8 @@ another flow.
 
 ##### timeout
 
-The optional `timeout` field defines a millisecond count during which a job
-running the entire flow must complete the flow or cause the job to time out.
+(FUTURE) The optional `timeout` field defines a millisecond count during which a
+job running the entire flow must complete the flow or cause the job to time out.
 The default is `60000` milliseconds (1 minute). Note that for flows this figure
 is not a hard cutoff but instead is treated as a cutoff for new task startup. In
 other words an in-process task may exceed this limit and, if it's the final
@@ -316,8 +338,8 @@ the flow's last uncompleted task to be retried.
 
 ##### enabled
 
-The optional `enabled` field can be used to disable a workflow so no jobs for
-that workflow will run. Jobs requesting the flow will fail until it is
+(FUTURE) The optional `enabled` field can be used to disable a workflow so no
+jobs for that workflow will run. Jobs requesting the flow will fail until it is
 re-enabled. Enabled defaults to true.
 
 ---
@@ -347,6 +369,11 @@ initial job request includes:
     "params": [JSON]
 }
 ```
+
+Note that `params` are optional but certain tasks may require them and will fail
+if the job does not specify appropriate values. See the documentation for
+specific task runners for more information.
+
 
 ##### type
 
@@ -416,6 +443,8 @@ $$ready     - Job or step entry
 $$timeout   - Job or step entry
 $$error     - Job or step entry
 $$complete  - Job or step entry
+
+$$cancelled - (FUTURE)
 
 $$active    - Step entry only
 ```
@@ -621,11 +650,12 @@ resolution.
 If the job has more tasks to run this cycle will continue, with a TWS process
 accepting the next task, and the next, until the job completes in some fashion.
 
+<a href="#" name="internals"></a>
 ### Views
 
 The TWS interacts with CouchDB by manipulating documents and querying the
-document store for information. The queries used by the TWS rely on a small set
-of CouchDB view definitions which must exist in the target database.
+document store for information. **The queries used by the TWS rely on a small
+set of CouchDB view definitions which must exist in the target database.**
 
 #### Tasks
 
