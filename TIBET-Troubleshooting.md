@@ -1,5 +1,7 @@
 # Common Errors
 
+# PhantomJS
+
 ## TypeError: undefined is not a constructor
 
 This error is a favorite way for PhantomJS to report that you tried to invoke a
@@ -25,3 +27,21 @@ function() {
 
 not ok - compiles simple strings error: TypeError: undefined is not a constructor (evaluating 'test.assert.isEqual(result.first(), /fluffy/.toString())').
 ```
+
+# Packager
+
+The current TIBET packager doesn't like '%%' and rewrites them into strange
+combinations, so break up sequences using a '+' such as:
+
+Change this:
+
+```
+"%%",
+```
+
+To this:
+
+```
+"%" + "%"
+```
+

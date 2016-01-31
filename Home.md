@@ -27,8 +27,8 @@
 #### The Sum Of The Parts, Not Some Of The Parts&#8482;
 
 We like to say TIBET is The Sum Of The Parts, Not Some Of The Parts&#8482;,
-our way of saying TIBET is a seamlessly integrated framework; one focused on
-**solving both the technical and business problems** associated with
+our way of saying TIBET is a seamlessly integrated framework; one **focused on
+solving the business and technical problems** associated with
 large-scale web development.
 
 TIBET's <a href="https://github.com/TechnicalPursuit/TIBET/wiki#stack">client stack</a>
@@ -39,8 +39,13 @@ TIBET's <a href="https://github.com/TechnicalPursuit/TIBET/wiki#tools">authoring
 let your team focus on standards-compliant markup, not JavaScript coding,
 reducing the need for costly gurus, ninjas, and rock stars.
 
-<a href="http://www.technicalpursuit.com/html/support.xhtml">Affordable support</a> and
-<a href="http://www.technicalpursuit.com/html/solutions.xhtml">development services</a> are available
+Optional <a
+href="https://github.com/TechnicalPursuit/TIBET/wiki#server-options">full-stack components</a>
+let you build and deploy collaborative Cloud applications based on a
+fully-supported Node.js server with lightweight workflow support.
+
+<a href="http://www.technicalpursuit.com/html/support.xhtml">Affordable vendor-backed support</a> and
+<a href="http://www.technicalpursuit.com/html/solutions.xhtml">development solutions</a> are available
 from Technical Pursuit Inc., the company behind TIBET since 1999.
 
 ---
@@ -53,7 +58,7 @@ from Technical Pursuit Inc., the company behind TIBET since 1999.
 
 ## The TIBET Client
 
-TIBET is first and foremost a client-side technology but it's not your typical
+TIBET is primarily a client-side technology but it's not your typical
 web client.
 
 We built TIBET for enterprise applications, applications users run as their
@@ -65,7 +70,7 @@ PowerBuilder or an old mainframe.
 In the table below we've listed each layer of the TIBET client stack along with
 typical a la carte alternatives used in the creation of custom stacks. As
 you can see TIBET offers a comprehensive solution that would otherwise require
-costly assembly, maintenance, and in-house support of a custom client framework
+costly assembly, maintenance, and in-house support of a custom framework
 from dozens of disjoint modules:
 
 <a name="stack" href="#"></a>
@@ -103,6 +108,11 @@ to the Sherpa, TIBET's tools are also fully-integrated, leveraging TIBET's
 client-side logic, shared configuration system, and runtime metadata to optimize
 your workflow.
 
+We're passionate about browser-based development, particularly fine-grained
+context-sensitive development that lets you stay in the flow and avoid reloads,
+compile cycles, and anything else that lowers productivity. Our tools reflect
+that passion.
+
 
 <a name="tools" href="#"></a>
 
@@ -114,11 +124,6 @@ your workflow.
 | <a href="TIBET-Console">TIBET Console (TDC)</a> |  | Chrome DevTools |
 | <a href="TIBET-Sherpa">TIBET Sherpa&#8482;</a> |  | - |
 
-We're passionate about browser-based development, particularly fine-grained
-context-sensitive development that lets you stay in the flow and avoid reloads,
-compile cycles, and anything else that lowers productivity. Our tools reflect
-that passion.
-
 
 *Other than the CLI and Server (TDS) all of TIBET's tools run entirely
 in the browser and are built with TIBET itself. The CLI and Server are built
@@ -128,17 +133,6 @@ using Node.js.*
 
 ## Server Options
 
-Before we talk servers let's make sure we're clear about something important:
-
-**TIBET is 100% server-agnostic and can run standalone or with any HTTP server.**
-
-Your existing HTTP or WebDAV server is a perfect server for TIBET.
-
-The TIBET client supports the full <a href="TIBET-HTTP-WebDAV">HTTP/WebDAV</a>
-verb set along with expanded support for JSON and XML data including support for
-key standards like JSON Schema, XML Schema, JSON Path, and XPath among
-others. Legacy XML? Not a problem.
-
 For projects without an existing investment in a server technology or those
 looking to migrate to a Node.js-based solution we provide the <a
 href="TIBET-Server">TIBET Data Server (TDS)</a>, a server specifically
@@ -146,17 +140,24 @@ designed to leverage the TIBET client and support our development tools.
 
 For applications suited to a NoSQL database <a href="TIBET-CouchDB"
 target="_blank">TIBET+CouchDB</a> is a compelling solution. CouchDB's
-native HTTP and JSON support make it a perfect server for TIBET and one that
-lets you build pure Client/Server applications optimized for the Cloud.
+native HTTP and JSON support make it a perfect complement to TIBET,
+one we leverage for turnkey client/server, workflow, and collaboration
+solutions.
 
+**The TDS and CouchDB are entirely optional, TIBET is 100% server-agnostic.**
+
+The TIBET client **works with any <a href="TIBET-HTTP-WebDAV">HTTP/WebDAV</a>
+server** and includes expanded support for JSON and XML data including support for
+key standards like JSON Schema, XML Schema, JSON Path, and XPath. Got XML? Not a
+problem.
 
 <a name="servers" href="#"></a>
 
 | Server Option | Video |
 |:--------------|-------|
-| <a href="TIBET-HTTP-WebDAV">HTTP / WebDAV</a> | |
 | <a href="TIBET-Server">TIBET Data Server (TDS)</a> |  |
 | <a href="TIBET-CouchDB">TIBET + CouchDB</a> |  |
+| <a href="TIBET-HTTP-WebDAV">HTTP / WebDAV</a> | |
 
 Whatever your server, if it speaks HTTP or WebDAV it'll work with TIBET. Or skip
 the server entirely and build pure desktop applications in TIBET.
@@ -165,7 +166,9 @@ the server entirely and build pure desktop applications in TIBET.
 
 We build TIBET by launching it from the file system in part to ensure we never
 become dependent on services or features that would be unavailable should the
-network fail. TIBET's server independence also makes it easy to use with the
+network fail.
+
+TIBET's server independence makes it easy to use with the
 Electron platform if your goal is the development and deployment of
 cross-platform desktop applications.
 

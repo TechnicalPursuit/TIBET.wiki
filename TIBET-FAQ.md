@@ -18,65 +18,67 @@ We'll try to get you an anwser as quickly as possible.
 <a href="#" name="rightforme"></a>
 ##### Is TIBET right for my project?
 
-TIBET is first and foremost a client-side technology but it's not your typical
-web client.
+Is the first page of your application a login page? Would you have built it
+in VB, Delphi, PowerBuilder etc. ten years ago? Does it need to run offline? Is
+it a "single-page" application? If you answer yes to any of those we recommend
+giving TIBET a try.
 
 We built TIBET for enterprise applications, applications users run as their
 primary task, applications whose users depend on the keyboard and often
 disregard the mouse, applications in service for years, applications with dozens
-or hundreds of screens, applications you may be porting from VB, Delphi,
-PowerBuilder or an old mainframe.
+or hundreds of screens, applications targeting enterprise Desktops and
+Chromebooks, not phones.
 
 If that sounds like your project TIBET may be a good fit. On the other
 hand, if you're building a Web 2.0 site with application-like features TIBET
 may not be optimal.
 
-One good filter is this: Is the first page of your application a login page?
-Yes? Sounds like a real application and not a web site; we recommend you give
-TIBET a try.
-
 ##### Why TIBET? Why not {{some\_other\_framework}}?
 
 TIBET is _seamless_ and _supported_.
 
-Assuming your project fits the criteria outlined in
-<a href="#rightforme">'Is TIBET right for me?'</a>
-you're going to find yourself needing a broad spectrum of functionality
-including configuration, logging, signaling, routing, localization, binding,
-widgets and more...<a
-href="https://github.com/TechnicalPursuit/TIBET/wiki#stack">a full client
-stack</a>.
+Those aren't technical features, they're business features and they're the
+central argument for "Why TIBET?". **TIBET is a business solution.**
 
-Building your own a la carte framework may provide "early success" but it
-always costs more than you imagine. A few days slapping modules together to
-support a prototype becomes weeks and then months updating, extending, and
-reworking to support the full feature requirements of a production enterprise
-application; and when you're done you have a custom stack only the team that
-built it can truly support long-term.
+TIBET isn't a framework in search of a problem, "the problem" has been with us
+since at least 2006 and it's <a
+href="http://ajaxian.com/archives/ajax-experience-day-2-keynote-from-scott-dietzen-zimbra">recruiting</a>.
+Ten years on it's still exceptionally hard to find, hire, and retain skilled
+JavaScript developers. TIBET directly addresses the hiring problem.
 
-With TIBET you're starting with a framework covering the entire client
-stack from configuration to UI components, a framework that's fully
-integrated across layers; a framework with an integrated CLI and client-side
-IDE,
-<a target="_blank" href="http://www.technicalpursuit.com/support.xhtml">a
-framework we support</a>.
+TIBET provides the entire <a
+href="https://github.com/TechnicalPursuit/TIBET/wiki#stack">client stack</a>, eliminating
+costly a la carte stack assembly and the need for skilled developers to create
+and maintain it over time; a task made harder by an ever-changing landscape of
+unsupported modules and frameworks.
+
+Seamlessly <a href="https://github.com/TechnicalPursuit/TIBET/wiki#tools">integrated tools</a>
+support interactive, markup-driven, development that eliminates compilation and
+reload delays while focusing on an iterative, top-down, prototype-to-production
+development cycle fully supported by tests.
+
+Critically, TIBET is <a target="_blank"
+href="http://www.technicalpursuit.com/support.xhtml"> fully supported by the
+vendor who built it</a>, Technical Pursuit Inc. Our business is enterprise web
+development and TIBET is the product of 19 years of in-the-trenches experience
+building web applications for <a target="_blank"
+href="http://www.technicalpursuit.com/experience.xhtml">enterprise and
+government</a>.
 
 ##### How fast does TIBET load?
 
-From application cache TIBET can often load in less than 1 second.
+Depending on browser, launch times are in the 1-3 second range; roughly
+equivalent to launch times for full web applications like GMail and well
+within the timeframe necessary for the kinds of enterprise applications TIBET
+was designed to support.
 
-Typical full startup times are in the 1-3 second range; roughly equivalent to
-startup times for web-based applications like GMail and well within the
-timeframe necessary for the kinds of enterprise applications TIBET was designed
-to support.
+For applications with a login page TIBET uses a unique two-phase approach which
+loads TIBET in parallel with the login process and your application-specific
+code on login success. The result is user-perceived startup times that are
+consistently sub-second.
 
-For applications with a login page TIBET uses a unique two-phase booting
-approach so you boot the TIBET library in parallel with the login process and
-independently of application-specific code for nearly-instant user-perceived
-startup times.
-
-Upcoming improvements to our code condenser and code analysis tools should allow
-us to reduce those times even further over time.
+Upcoming improvements to our code condenser and launch process should allow
+us to reduce those times dramatically over the coming year.
 
 ##### What browsers does TIBET support?
 
@@ -95,14 +97,14 @@ Microsoft Edge for Windows 10.
 
 ##### Does TIBET integrate with other libs?
 
-Yes, but it's normally unnecessary.
+Yes, but it's largely unnecessary.
 
-TIBET already integrates jquery's Sizzle engine and several other leading
+TIBET already embeds jquery's Sizzle engine and several other leading
 libraries such as bluebird, d3, forge, sinon, and syn while maintaining API
-isolation so we can update, evolve, and integrate new internal modules
-without impacting your development APIs.
+isolation so we can update, evolve, and integrate new modules without impacting
+your development APIs.
 
-TIBET also includes hundreds of function primitives and object-oriented types
+TIBET includes hundreds of function primitives and object-oriented types
 which work together in a fully-integrated client-side stack, eliminating the
 need for reverting to a costly and time-consuming a la carte approach to your
 development.
@@ -163,6 +165,9 @@ API documentation for TIBET is generated on-the-fly by the TIBET runtime system.
 This up-to-the-minute documentation is accessible via both the TIBET CLI and
 Sherpa.
 
+The `tibet apropos` and `:apropos` commands let you query TIBET for
+functionality related to one or more terms. These are a good starting point.
+
 From the CLI you can access API docs via the `tibet reflect` command:
 <pre>
     tibet reflect
@@ -170,11 +175,9 @@ From the CLI you can access API docs via the `tibet reflect` command:
 
 From the Sherpa you can access API documentation using the Sherpa's TSH prompt
 via the `:reflect` command:
-
 <pre>
     :reflect
 </pre>
-
 
 ### CouchDB
 
@@ -268,9 +271,10 @@ purchase a privacy waiver. See <a target="_blank" href="http://www.technicalpurs
 We offer work-week support and 24x7 production support.
 
 Work-week support covers 7am-7pm MST and is available in standard or
-accelerated response formats. Standard response is 24 hours. Accelerated
-response is 4 hours. In both cases initial ticket notification is done by
-logging an issue with our issue tracker and initial response is via email.
+accelerated response formats. Standard response is 36 hours (next day).
+Accelerated response is 12 hours (same day). In both cases initial ticket
+notification is done by logging an issue with our issue tracker and initial
+response is via email.
 
 Production support is 24x7x52 with a 2-hour time to first response. Initial
 ticket notification is done by logging an issue and first response is done via
