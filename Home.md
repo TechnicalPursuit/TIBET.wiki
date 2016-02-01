@@ -28,7 +28,7 @@
 
 We like to say TIBET is The Sum Of The Parts, Not Some Of The Parts&#8482;,
 our way of saying TIBET is a seamlessly integrated framework; one **focused on
-solving the business and technical problems** associated with
+solving both the business and technical problems** associated with
 large-scale web development.
 
 TIBET's <a href="https://github.com/TechnicalPursuit/TIBET/wiki#stack">client stack</a>

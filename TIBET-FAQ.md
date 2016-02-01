@@ -19,19 +19,23 @@ We'll try to get you an anwser as quickly as possible.
 ##### Is TIBET right for my project?
 
 Is the first page of your application a login page? Would you have built it
-in VB, Delphi, PowerBuilder etc. ten years ago? Does it need to run offline? Is
-it a "single-page" application? If you answer yes to any of those we recommend
-giving TIBET a try.
+in VB, Delphi, PowerBuilder etc. ten years ago? Is it a mission-critical
+application? Is it a "single-page" application?  These are the kinds of projects
+TIBET was built to excel at.
+
+On the other hand, if you're building something with a few application-like
+features, something that's more consumer-web focused, TIBET may not be
+optimal.
 
 We built TIBET for enterprise applications, applications users run as their
 primary task, applications whose users depend on the keyboard and often
 disregard the mouse, applications in service for years, applications with dozens
-or hundreds of screens, applications targeting enterprise Desktops and
-Chromebooks, not phones.
+or hundreds of screens, applications targeting Desktops, laptops, and
+Chromebook-class hardware.
 
-If that sounds like your project TIBET may be a good fit. On the other
-hand, if you're building a Web 2.0 site with application-like features TIBET
-may not be optimal.
+If all that sounds like your project we think TIBET is the best business
+solution.
+
 
 ##### Why TIBET? Why not {{some\_other\_framework}}?
 
@@ -40,24 +44,27 @@ TIBET is _seamless_ and _supported_.
 Those aren't technical features, they're business features and they're the
 central argument for "Why TIBET?". **TIBET is a business solution.**
 
-TIBET isn't a framework in search of a problem, "the problem" has been with us
-since at least 2006 and it's <a
-href="http://ajaxian.com/archives/ajax-experience-day-2-keynote-from-scott-dietzen-zimbra">recruiting</a>.
-Ten years on it's still exceptionally hard to find, hire, and retain skilled
-JavaScript developers. TIBET directly addresses the hiring problem.
+TIBET <a
+href="http://ajaxian.com/archives/ajax-experience-day-2-keynote-from-scott-dietzen-zimbra">solves "the
+hardest AJAX problem"</a>, namely finding, hiring, and retaining skilled
+JavaScript developers, by dramatically reducing the need for JavaScript coding.
 
-TIBET provides the entire <a
-href="https://github.com/TechnicalPursuit/TIBET/wiki#stack">client stack</a>, eliminating
-costly a la carte stack assembly and the need for skilled developers to create
-and maintain it over time; a task made harder by an ever-changing landscape of
-unsupported modules and frameworks.
+First, TIBET provides the <a
+href="https://github.com/TechnicalPursuit/TIBET/wiki#stack">full client stack</a>,
+eliminating costly in-house stack creation and the need for skilled developers
+to create and maintain that custom stack over time.
 
-Seamlessly <a href="https://github.com/TechnicalPursuit/TIBET/wiki#tools">integrated tools</a>
-support interactive, markup-driven, development that eliminates compilation and
-reload delays while focusing on an iterative, top-down, prototype-to-production
-development cycle fully supported by tests.
+Second, TIBET development centers on using classical OO coupled with powerful
+object composition via traits to _create reusable components in the form of
+markup_. TIBET's <a href="#">markup-based authoring</a> further reduces the need for large
+teams of JS coders.
 
-Critically, TIBET is <a target="_blank"
+Third, TIBET's groundbreaking <a
+href="https://github.com/TechnicalPursuit/TIBET/wiki#tools">integrated tools</a>
+support a dynamic, top-down, prototype-to-production development cycle fully
+backed by unit and functional tests.
+
+Finally, TIBET is <a target="_blank"
 href="http://www.technicalpursuit.com/support.xhtml"> fully supported by the
 vendor who built it</a>, Technical Pursuit Inc. Our business is enterprise web
 development and TIBET is the product of 19 years of in-the-trenches experience
@@ -67,15 +74,15 @@ government</a>.
 
 ##### How fast does TIBET load?
 
-Depending on browser, launch times are in the 1-3 second range; roughly
-equivalent to launch times for full web applications like GMail and well
-within the timeframe necessary for the kinds of enterprise applications TIBET
-was designed to support.
-
 For applications with a login page TIBET uses a unique two-phase approach which
 loads TIBET in parallel with the login process and your application-specific
 code on login success. The result is user-perceived startup times that are
 consistently sub-second.
+
+Depending on browser, overall load times are in the 1-3 second range; roughly
+equivalent to launch times for applications like GMail and well within the
+timeframe necessary for the kinds of enterprise applications TIBET was designed
+to support.
 
 Upcoming improvements to our code condenser and launch process should allow
 us to reduce those times dramatically over the coming year.
@@ -325,9 +332,11 @@ traditionally known as 'Tibet' by that name. He suggested we call our library
 TIBET in the hope that if it became popular it would continue to bring awareness
 to the ongoing situation in Tibet.
 
+Note that the product name is always presented in full-caps, e.g. TIBET.
+
 We recommend visiting <a target="_blank" href="http://www.savetibet.org">The
-International Campaign For TIBET</a>, the <a target="_blank"
-href="http://www.tibet-house-trust.co.uk/">TIBET House Trust</a>, and the
+International Campaign For Tibet</a>, the <a target="_blank"
+href="http://www.tibet-house-trust.co.uk/">Tibet House Trust</a>, and the
 <a target="_blank" href="http://tibetanvillageproject.org">Tibetan Village
 Project</a> for information on how you can help Tibet.
 
