@@ -1403,7 +1403,7 @@ that tag.
 
 ```xml
 <br/><br/>
-<code>[[urn:tibet:tibetJSON#json($_) .% JSONSource)]]</code>
+<code>[[urn:tibet:tibetJSON#json($_) .% JSONSource]]</code>
 ```
 
 Note TIBET's doubled square bracket syntax defining the value of the
@@ -1521,7 +1521,7 @@ Note here how we're using a wrapping `span` element with an attribute
 for a our data expressions. This allows us to avoid repetition and hardcoded
 brittleness in our data binding expressions. This chunk of markup could have
 been written in the following, fully expanded, form, but it's less readable and
-more suspectible to breaking if our overall path changes.
+more suspectible to breaking if our overall path changes:
 
 ```xml
 <label for="firstname">First Name:</label>
