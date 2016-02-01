@@ -18,65 +18,74 @@ We'll try to get you an anwser as quickly as possible.
 <a href="#" name="rightforme"></a>
 ##### Is TIBET right for my project?
 
-TIBET is first and foremost a client-side technology but it's not your typical
-web client.
+Is the first page of your application a login page? Would you have built it
+in VB, Delphi, PowerBuilder etc. ten years ago? Is it a mission-critical
+application? Is it a "single-page" application?  These are the kinds of projects
+TIBET was built to excel at.
+
+On the other hand, if you're building something with a few application-like
+features, something that's more consumer-web focused, TIBET may not be
+optimal.
 
 We built TIBET for enterprise applications, applications users run as their
 primary task, applications whose users depend on the keyboard and often
 disregard the mouse, applications in service for years, applications with dozens
-or hundreds of screens, applications you may be porting from VB, Delphi,
-PowerBuilder or an old mainframe.
+or hundreds of screens, applications targeting Desktops, laptops, and
+Chromebook-class hardware.
 
-If that sounds like your project TIBET may be a good fit. On the other
-hand, if you're building a Web 2.0 site with application-like features TIBET
-may not be optimal.
+If all that sounds like your project we think TIBET is the best business
+solution.
 
-One good filter is this: Is the first page of your application a login page?
-Yes? Sounds like a real application and not a web site; we recommend you give
-TIBET a try.
 
 ##### Why TIBET? Why not {{some\_other\_framework}}?
 
 TIBET is _seamless_ and _supported_.
 
-Assuming your project fits the criteria outlined in
-<a href="#rightforme">'Is TIBET right for me?'</a>
-you're going to find yourself needing a broad spectrum of functionality
-including configuration, logging, signaling, routing, localization, binding,
-widgets and more...<a
-href="https://github.com/TechnicalPursuit/TIBET/wiki#stack">a full client
-stack</a>.
+Those aren't technical features, they're business features and they're the
+central argument for "Why TIBET?". **TIBET is a business solution.**
 
-Building your own a la carte framework may provide "early success" but it
-always costs more than you imagine. A few days slapping modules together to
-support a prototype becomes weeks and then months updating, extending, and
-reworking to support the full feature requirements of a production enterprise
-application; and when you're done you have a custom stack only the team that
-built it can truly support long-term.
+TIBET <a
+href="http://ajaxian.com/archives/ajax-experience-day-2-keynote-from-scott-dietzen-zimbra">solves "the
+hardest AJAX problem"</a>, namely finding, hiring, and retaining skilled
+JavaScript developers, by dramatically reducing the need for JavaScript coding.
 
-With TIBET you're starting with a framework covering the entire client
-stack from configuration to UI components, a framework that's fully
-integrated across layers; a framework with an integrated CLI and client-side
-IDE,
-<a target="_blank" href="http://www.technicalpursuit.com/support.xhtml">a
-framework we support</a>.
+First, TIBET provides the <a
+href="https://github.com/TechnicalPursuit/TIBET/wiki#stack">full client stack</a>,
+eliminating costly in-house stack creation and the need for skilled developers
+to create and maintain that custom stack over time.
+
+Second, TIBET development centers on using classical OO coupled with powerful
+object composition via traits to _create reusable components in the form of
+markup_. TIBET's <a href="#">markup-based authoring</a> further reduces the need for large
+teams of JS coders.
+
+Third, TIBET's groundbreaking <a
+href="https://github.com/TechnicalPursuit/TIBET/wiki#tools">integrated tools</a>
+support a dynamic, top-down, prototype-to-production development cycle fully
+backed by unit and functional tests.
+
+Finally, TIBET is <a target="_blank"
+href="http://www.technicalpursuit.com/support.xhtml"> fully supported by the
+vendor who built it</a>, Technical Pursuit Inc. Our business is enterprise web
+development and TIBET is the product of 19 years of in-the-trenches experience
+building web applications for <a target="_blank"
+href="http://www.technicalpursuit.com/experience.xhtml">enterprise and
+government</a>.
 
 ##### How fast does TIBET load?
 
-From application cache TIBET can often load in less than 1 second.
+For applications with a login page TIBET uses a unique two-phase approach which
+loads TIBET in parallel with the login process and your application-specific
+code on login success. The result is user-perceived startup times that are
+consistently sub-second.
 
-Typical full startup times are in the 1-3 second range; roughly equivalent to
-startup times for web-based applications like GMail and well within the
+Depending on browser, overall load times are in the 1-3 second range; roughly
+equivalent to launch times for applications like GMail and well within the
 timeframe necessary for the kinds of enterprise applications TIBET was designed
 to support.
 
-For applications with a login page TIBET uses a unique two-phase booting
-approach so you boot the TIBET library in parallel with the login process and
-independently of application-specific code for nearly-instant user-perceived
-startup times.
-
-Upcoming improvements to our code condenser and code analysis tools should allow
-us to reduce those times even further over time.
+Upcoming improvements to our code condenser and launch process should allow
+us to reduce those times dramatically over the coming year.
 
 ##### What browsers does TIBET support?
 
@@ -95,14 +104,14 @@ Microsoft Edge for Windows 10.
 
 ##### Does TIBET integrate with other libs?
 
-Yes, but it's normally unnecessary.
+Yes, but it's largely unnecessary.
 
-TIBET already integrates jquery's Sizzle engine and several other leading
+TIBET already embeds jquery's Sizzle engine and several other leading
 libraries such as bluebird, d3, forge, sinon, and syn while maintaining API
-isolation so we can update, evolve, and integrate new internal modules
-without impacting your development APIs.
+isolation so we can update, evolve, and integrate new modules without impacting
+your development APIs.
 
-TIBET also includes hundreds of function primitives and object-oriented types
+TIBET includes hundreds of function primitives and object-oriented types
 which work together in a fully-integrated client-side stack, eliminating the
 need for reverting to a costly and time-consuming a la carte approach to your
 development.
@@ -163,6 +172,9 @@ API documentation for TIBET is generated on-the-fly by the TIBET runtime system.
 This up-to-the-minute documentation is accessible via both the TIBET CLI and
 Sherpa.
 
+The `tibet apropos` and `:apropos` commands let you query TIBET for
+functionality related to one or more terms. These are a good starting point.
+
 From the CLI you can access API docs via the `tibet reflect` command:
 <pre>
     tibet reflect
@@ -170,11 +182,9 @@ From the CLI you can access API docs via the `tibet reflect` command:
 
 From the Sherpa you can access API documentation using the Sherpa's TSH prompt
 via the `:reflect` command:
-
 <pre>
     :reflect
 </pre>
-
 
 ### CouchDB
 
@@ -268,9 +278,10 @@ purchase a privacy waiver. See <a target="_blank" href="http://www.technicalpurs
 We offer work-week support and 24x7 production support.
 
 Work-week support covers 7am-7pm MST and is available in standard or
-accelerated response formats. Standard response is 24 hours. Accelerated
-response is 4 hours. In both cases initial ticket notification is done by
-logging an issue with our issue tracker and initial response is via email.
+accelerated response formats. Standard response is 36 hours (next day).
+Accelerated response is 12 hours (same day). In both cases initial ticket
+notification is done by logging an issue with our issue tracker and initial
+response is via email.
 
 Production support is 24x7x52 with a 2-hour time to first response. Initial
 ticket notification is done by logging an issue and first response is done via
@@ -321,9 +332,11 @@ traditionally known as 'Tibet' by that name. He suggested we call our library
 TIBET in the hope that if it became popular it would continue to bring awareness
 to the ongoing situation in Tibet.
 
+Note that the product name is always presented in full-caps, e.g. TIBET.
+
 We recommend visiting <a target="_blank" href="http://www.savetibet.org">The
-International Campaign For TIBET</a>, the <a target="_blank"
-href="http://www.tibet-house-trust.co.uk/">TIBET House Trust</a>, and the
+International Campaign For Tibet</a>, the <a target="_blank"
+href="http://www.tibet-house-trust.co.uk/">Tibet House Trust</a>, and the
 <a target="_blank" href="http://tibetanvillageproject.org">Tibetan Village
 Project</a> for information on how you can help Tibet.
 
