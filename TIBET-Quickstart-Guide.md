@@ -304,7 +304,7 @@ that simply means closing tags and quoting attributes. TIBET handles the rest._
 ### Pages vs Tags
 
 Default TIBET applications render `TIBET-INF/boot/xhtml/home.xhtml` as their
-initial screen. The content of that file centers on a single tag specific to
+initial screen. In the content of that file there is a single tag specific to
 our application:
 
 ```
@@ -1403,24 +1403,25 @@ that tag.
 
 ```xml
 <br/><br/>
-<code>[[urn:tibet:tibetJSON#tibet($_ .% string)]]</code>
+<code>[[urn:tibet:tibetJSON#json($_) .% JSONSource)]]</code>
 ```
 
 Note TIBET's doubled square bracket syntax defining the value of the
 `code` tag.
 
 Since TIBET supports handlebars-like substitutions in page content using the
-defacto standard syntax of doubled braces `{{...}}`, we define a bound value by
+de facto standard syntax of doubled braces `{{...}}`, we define a bound value by
 using doubled square-brackets `[[...]]`. This distinguishes content that will be
 substituted once during injection from content that will refresh repeatedly in
-response to `ValueChange` signals.
+response to `Change` signals.
 
 Within the brackets we tell TIBET the resource we want is the content of the
 TIBET URN `urn:tibet:tibetJSON` which holds our `tibet:service` tag result.
 
-The `#tibet()` portion contains an XPointer expression `$_ .% string`, TIBET
-syntax for a formatting pipeline taking the current content (`$_`) and
-formatting it as a string.
+The `#json()` portion contains an XPointer expression `$_`. This retrieves the
+result of the URN. You might think of this as 'obtaining standard in', much like
+in a *nix pipe. By then adding the `.% JSONSource`, TIBET forms a formatting
+pipeline for taking that content and formatting it as a JSON source string.
 
 **Save your changes and our `tibet:service` AJAX result is displayed:**
 
@@ -1435,15 +1436,21 @@ We can also leverage the JSON Path standard to query for individual references.
 
 ```xml
 <br/><br/>
-<span>[[urn:tibet:tibetJSON#json($.boot.profile)]]</span>
+<span>[[urn:tibet:tibetJSON#json($.project.name)]]</span>
 ```
 
-**Save these latest changes and the `boot.profile` value is also displayed:**
+Note here that the leading `$` here is *different* than our `$_` 'standard in'
+variable. Since we're specifying a whole JSON path that drills down under the
+top level object, that standard requires us to use a leading `$` followed by a
+dot-separated path. It's a coincidence that the two use a leading `$`, but
+they're really unrelated.
+
+**Save these latest changes and the `project.name` value is also displayed:**
 
 ---
 <img alt="JSON Binding - boot.profile" src="./images/hello_bootprofile.png"/>
 ---
-<div width="100%" align="center">Bound JSON - boot.profile</div><br/>
+<div width="100%" align="center">Bound JSON - project.name</div><br/>
 
 
 ### XML Binding
@@ -1478,17 +1485,19 @@ template which display the first and last name from our userXML data.
 
 ```xml
 <br/><br/>
-<label for="firstname">First Name:</label>
-<input type="text" id="firstname"
-    value="[[urn:tibet:userXML#xpath1(/person/firstname/text())]]"/>
-<br/>
-<label for="lastname">Last Name:</label>
-<input type="text" id="lastname"
-    value="[[urn:tibet:userXML#xpath1(/person/lastname/text())]]"/>
-<br/>
-<br/>
-<span>[[urn:tibet:userXML#xpath1(/person/firstname/text())]]</span>
-<span>[[urn:tibet:userXML#xpath1(/person/lastname/text())]]</span>
+<span bind:scope="urn:tibet:userXML#xpath1(/person)">
+    <label for="firstname">First Name:</label>
+    <input type="text" id="firstname"
+        value="[[firstname]]"/>
+    <br/>
+    <label for="lastname">Last Name:</label>
+    <input type="text" id="lastname"
+        value="[[lastname]]"/>
+    <br/>
+    <br/>
+    <span>[[firstname]]</span>
+    <span>[[lastname]]</span>
+</span>
 ```
 <div width="100%" align="center">public/src/tags/APP.hello.app.xhtml</div><br/>
 
@@ -1499,12 +1508,34 @@ template which display the first and last name from our userXML data.
 ---
 <div width="100%" align="center">Bound XML</div><br/>
 
+**Enter a new value, `Chess`, for the Firstname field and hit `tab`.** You'll
+notice TIBET's data binding framework in action.
+
 Since our `input` and `span` elements share the model represented by our URN,
 entering a new value in either of the `input` fields will automatically update
 the value in the URN. When that value changes the associated `span` element will
 update.
 
-**Enter a new value, `Chess`, for the Firstname field and hit `tab`:**
+Note here how we're using a wrapping `span` element with an attribute
+`bind:scope="urn:tibet:userXML#xpath1(/person)` to provide a 'scoping context'
+for a our data expressions. This allows us to avoid repetition and hardcoded
+brittleness in our data binding expressions. This chunk of markup could have
+been written in the following, fully expanded, form, but it's less readable and
+more suspectible to breaking if our overall path changes.
+
+```xml
+<label for="firstname">First Name:</label>
+<input type="text" id="firstname"
+    value="[[urn:tibet:userXML#xpath1(/person/firstname)]]"/>
+<br/>
+<label for="lastname">Last Name:</label>
+<input type="text" id="lastname"
+    value="[[urn:tibet:userXML#xpath1(/person/lastname)]]"/>
+<br/>
+<br/>
+<span>[[urn:tibet:userXML#xpath1(/person/firstname)]]</span>
+<span>[[urn:tibet:userXML#xpath1(/person/lastname)]]</span>
+```
 
 ---
 <img alt="XML Binding - input update" src="./images/hello_input_bind_update.png"/>
@@ -1560,6 +1591,16 @@ function(result) {
 <img alt="URN inspection" src="./images/hello_xml_update.png"/>
 ---
 <div width="100%" align="center">XML URN update</div><br/>
+
+An alterative to see the XML data model in the console is to see it directly in
+your page, much like how we're displaying the JSON model above. To do so, add
+this tag to your page (preferably at the bottom, but it's your choice):
+
+```xml
+<br/>
+<br/>
+<code>[[urn:tibet:userXML#xpath1(/) .% String]]</code>
+```
 
 ### Recap
 
