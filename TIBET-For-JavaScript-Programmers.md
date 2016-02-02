@@ -324,6 +324,7 @@ Note that:
 - We don't mention a supertype at any point in the overridden method.
 - We don't have to pass `arguments` to get `param` passed for us.
 - The "next method" might be an `.Inst` method if a local one exists.
+- The "next method" may traverse a variety of types due to trait resolution.
 
 <a name="isType" href="#"></a>
 #### Use `TP.isType()`, not `typeof === 'function'`.
