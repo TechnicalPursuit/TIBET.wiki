@@ -66,10 +66,10 @@ backed by unit and functional tests.
 
 Finally, TIBET is <a target="_blank"
 href="http://www.technicalpursuit.com/support.xhtml"> fully supported by the
-vendor who built it</a>, Technical Pursuit Inc. Our business is enterprise web
-development and TIBET is the product of 19 years of in-the-trenches experience
-building web applications for <a target="_blank"
-href="http://www.technicalpursuit.com/experience.xhtml">enterprise and
+vendor who built it</a>, Technical Pursuit Inc. Our _only_ business is
+enterprise web development and TIBET is the product of 19 years of
+in-the-trenches experience building web applications for <a target="_blank"
+href="http://www.technicalpursuit.com/experience.xhtml">business and
 government</a>.
 
 ##### How fast does TIBET load?

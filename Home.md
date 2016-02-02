@@ -21,7 +21,6 @@
                                                        '/
                                                         /
 
-
 ---
 
 #### The Sum Of The Parts, Not Some Of The Parts&#8482;
@@ -31,21 +30,29 @@ our way of saying TIBET is a seamlessly integrated framework; one **focused on
 solving both the business and technical problems** associated with
 large-scale web development.
 
+##### Full Client Stack
+
 TIBET's <a href="https://github.com/TechnicalPursuit/TIBET/wiki#stack">client stack</a>
 combines best-of-breed technology with unmatched standards support in a
 comprehensive, vendor-supported stack that reduces technical risk.
 
+##### Fully Tooled
+
 TIBET's <a href="https://github.com/TechnicalPursuit/TIBET/wiki#tools">authoring tools</a>
 let your team focus on standards-compliant markup, not JavaScript coding,
 reducing the need for costly gurus, ninjas, and rock stars.
+
+##### Full Stack Option
 
 Optional <a
 href="https://github.com/TechnicalPursuit/TIBET/wiki#server-options">full-stack components</a>
 let you build and deploy collaborative Cloud applications based on a
 fully-supported Node.js server with lightweight workflow support.
 
-<a href="http://www.technicalpursuit.com/html/support.xhtml">Affordable vendor-backed support</a> and
-<a href="http://www.technicalpursuit.com/html/solutions.xhtml">development solutions</a> are available
+##### Fully Supported
+
+<a href="http://www.technicalpursuit.com/support.xhtml">Affordable vendor-backed support</a> and
+<a href="http://www.technicalpursuit.com/solutions.xhtml">development solutions</a> are available
 from Technical Pursuit Inc., the company behind TIBET since 1999.
 
 ---
@@ -178,9 +185,6 @@ rendering capabilities of the Chrome browser. Electron applications run
 on MacOS, Windows, and Linux and aren't limited by the security restrictions
 associated with file-launched web applications.
 
-If you're looking for a way to build cross-platform applications quickly and
-easily you should give TIBET+Electron a try.
-
 <a name="desktop" href="#"></a>
 
 | Desktop Option | Video |
@@ -236,14 +240,14 @@ in TIBET.
 - <a href="TIBET-FAQ" target="_blank">TIBET FAQ</a> - Answers to common
   TIBET-related questions.
 - <a href="TIBET-For-JavaScript-Programmers"
-  target="_blank">TIBET For JavaScript Programmers</a> - JavaScript: the TIBET
+  target="_blank">TIBET For JS Programmers</a> - JavaScript: the TIBET
 parts.
+- <a href="TIBET-Coding-Standards"
+  target="_blank">TIBET Coding Standards</a> - The coding standard used in
+TIBET source.
 - <a href="TIBET-Conventions"
   target="_blank">TIBET Conventions</a> - TIBET conventions to keep your code
 organized.
-- <a href="TIBET-Best-Practices"
-  target="_blank">TIBET Best Practices</a> - A set of best-practice
-guidelines we recommend.
 - <a href="TIBET-Standards" target="_blank">TIBET Standards</a> -
   Coverage of the industry-wide standards TIBET supports.
 - <a href="TIBET-Troubleshooting" target="_blank">TIBET Troubleshooting</a> -
@@ -314,7 +318,7 @@ applications incorporating RPL'd code to reciprocate by open sourcing their code
 Technical Pursuit Inc., the company behind TIBET, offers privacy waivers which
 allow you to keep your source code private while helping to fund further TIBET
 development. Read more about privacy waivers at <a target="_blank"
-href="http://www.technicalpursuit.com/html/license.xhtml">http://www.technicalpursuit.com/html/license.xhtml</a>.
+href="http://www.technicalpursuit.com/license.xhtml">http://www.technicalpursuit.com/license.xhtml</a>.
 
 ##### Third Party Libraries
 

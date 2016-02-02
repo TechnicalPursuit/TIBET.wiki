@@ -1,19 +1,6 @@
 ## Introduction
 
-Based on the assumption we’d all like to produce high-quality code, this
-document describes what we believe are best practices for TIBET development,
-ways of working in a JavaScript environment that help ensure higher quality
-output over time.
 
-We're firmly convinced the more of these recommendations you follow the less
-time you’ll lose over the life of your project struggling with HTML, CSS, or
-JavaScript.
-
-NOTE: TIBET has been written in accordance with ECMAScript edition 5 rules.
-Therefore, some of points in this guide very well might be pointing out issues
-that are now solved by new syntax in later editions of the specification.
-However, given the widespread availability of E5 engines, these are still highly
-recommended.
 
 # JavaScript
 

@@ -364,6 +364,7 @@ This latter form is far more common since it's a bit cleaner and easier to use.
 The `boot.config` value defaults to the value of the `default` attribute on the
 `boot.profile` document's root `<package/>` element.
 
+<a name="packages" href="#"></a>
 ## Loader Packages
 
 #### Package Files
