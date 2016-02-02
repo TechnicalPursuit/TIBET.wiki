@@ -888,3 +888,8 @@ both jobs poorly.
 
 Since our priority is on the overall platform and not sugar for a single type
 we went with providing a real Hash type and suitable collection APIs.
+
+---
+
+For general coding guidelines see [TIBET-Coding-Standards](TIBET Coding
+Standards).
