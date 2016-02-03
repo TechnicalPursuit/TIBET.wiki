@@ -7,16 +7,20 @@ interpreter, no build or reload delays, no fussing with source maps. TIBET is
 "100% Pure JavaScript" optimized for ease of development, ease of tooling, and
 ease of maintenance.
 
-To meet those goals there are coding patterns in TIBET which aren't optional and
-which aren't compatible with using JavaScript 'as is'. This document summarizes
-them all. For detailed information see the documentation for the various
-methods referenced here.
+That said, TIBET does require you to use APIs designed to support those goals,
+APIs that replace many of the standard JavaScript keywords with functions and
+methods that avoid many of the issues with authoring in standard JavaScript.
+
+This document outlines the key differences you’ll encounter writing code for
+TIBET relative to writing standard JavaScript. We strongly recommend reading
+this document as one of your first steps in becoming familar with TIBET.
+
 
 <a name="tldr" href="#"></a>
 ## tl;dr
 
 In return for a significant increase in power, control, and maintainability,
-TIBET requires you to make some changes to your approach to JavaScript.
+TIBET requires you to make some changes in your approach to JavaScript coding.
 
 In extreme form the quick summary of these changes is:
 
@@ -39,6 +43,7 @@ TIBET provides much more powerful replacements, namely:
 The rest of this document provides specific details on the various changes
 recommended and/or required when developing code for TIBET.
 
+<a name="toc" href="#"></a>
 ## toc
 
 ##### [Modules](#modules)
@@ -744,7 +749,7 @@ arr.perform(function(item, index) {
 ```
 
 <a name="remove" href="#"></a>
-#### Use remove\*(), not delete.
+#### Use `remove\*()`, not `delete`.
 
 The `delete` operator shouldn't be used with TIBET collections. And you're not
 going to be using raw objects as hashes, right? ;) Since TIBET's collections
