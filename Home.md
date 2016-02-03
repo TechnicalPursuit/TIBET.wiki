@@ -319,12 +319,3 @@ Technical Pursuit Inc., the company behind TIBET, offers privacy waivers which
 allow you to keep your source code private while helping to fund further TIBET
 development. Read more about privacy waivers at <a target="_blank"
 href="http://www.technicalpursuit.com/license.xhtml">http://www.technicalpursuit.com/license.xhtml</a>.
-
-##### Third Party Libraries
-
-Like virtually all JavaScript frameworks, TIBET uses a number of npm
-modules. The list changes per release. To see the specific licenses for a
-particular TIBET release's third-party components see the content of your TIBET
-release's node\_modules directory.
-
-
