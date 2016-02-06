@@ -13,10 +13,49 @@ href="https://groups.google.com/forum/#!forum/tibetjs">tibetjs group</a>,<br/>
 
 We'll try to get you an anwser as quickly as possible.
 
-### Decisions, Decisions
+## toc
 
-<a href="#" name="rightforme"></a>
-##### Is TIBET right for my project?
+##### [Decisions, Decisions](#decisions)
+- [Is TIBET right for my project?](#rightforme)
+- [Why TIBET? Why not {{some\_other\_framework}}?](#whytibet)
+- [How fast does TIBET load?](#howfast)
+- [What browsers does TIBET support?](#browsers)
+- [Does TIBET integrate with other libs?](#otherlibs)
+- [Does TIBET run on mobile devices?](#mobile)
+- [Does TIBET require plugins (Flash etc)?](#plugins)
+- [Do I have to use the TIBET Data Server (TDS)?](#tds)
+
+##### [Getting Started](#starting)
+- [How do I install TIBET?](#installing)
+- [Are there tutorials for TIBET?](#tutorials)
+- [Where are the API docs?](#apidocs)
+
+##### [CouchDB](#couchdb)
+- [Why CouchDB? Why not {{xyz}}?](#whycouch)
+- [Can I use TIBET with {{xyz}} instead of CouchDB?](#otherdbs)
+- [How do I create a TIBET+CouchDB project?](#howtocouch)
+- [Do you offer CouchDB support?](#couchsupport)
+
+##### [Licensing](#licensing)
+- [What license does TIBET use?](#whatlicense)
+- [Is TIBET Open Source?](#opensource)
+- [Is TIBET free (as in beer) ?](#free)
+
+##### [Support](#support)
+- [What kind of support do you offer?](#supporttypes)
+- [Is there phone support?](#phone)
+- [How do I file a support ticket?](#supportticket)
+
+##### [Other](#other)
+- [What is your business model?](#business)
+- [Why did you call it TIBET?](#whyname)
+- [What is that logo?](#logo)
+
+<a name="decisions" href="#"></a>
+## Decisions, Decisions
+
+<a name="rightforme" href="#"></a>
+#### Is TIBET right for my project?
 
 Is the first page of your application a login page? Would you have built it
 in VB, Delphi, PowerBuilder etc. ten years ago? Is it a mission-critical
@@ -37,7 +76,8 @@ If all that sounds like your project we think TIBET is the best business
 solution.
 
 
-##### Why TIBET? Why not {{some\_other\_framework}}?
+<a name="whytibet" href="#"></a>
+#### Why TIBET? Why not {{some\_other\_framework}}?
 
 TIBET is _seamless_ and _supported_.
 
@@ -72,7 +112,8 @@ in-the-trenches experience building web applications for <a target="_blank"
 href="http://www.technicalpursuit.com/experience.xhtml">business and
 government</a>.
 
-##### How fast does TIBET load?
+<a name="howfast" href="#"></a>
+#### How fast does TIBET load?
 
 For applications with a login page TIBET uses a unique two-phase approach which
 loads TIBET in parallel with the login process and your application-specific
@@ -87,7 +128,8 @@ to support.
 Upcoming improvements to our code condenser and launch process should allow
 us to reduce those times dramatically over the coming year.
 
-##### What browsers does TIBET support?
+<a name="browsers" href="#"></a>
+#### What browsers does TIBET support?
 
 We've re-engineered TIBET 5.x to focus exclusively on modern HTML5 browsers:
 
@@ -102,7 +144,8 @@ TIBET also boots in PhantomJS 2.0.0 in support of the CLI and test harness.
 Note that, as of this writing (2015-11-15) TIBET has not yet been ported to
 Microsoft Edge for Windows 10.
 
-##### Does TIBET integrate with other libs?
+<a name="otherlibs" href="#"></a>
+#### Does TIBET integrate with other libs?
 
 Yes, but it's largely unnecessary.
 
@@ -121,7 +164,8 @@ If you feel there's a missing feature we'd encourage you to
 a feature request</a>. That way the entire community can benefit from a
 supported and fully-integrated module.
 
-##### Does TIBET run on mobile devices?
+<a name="mobile" href="#"></a>
+#### Does TIBET run on mobile devices?
 
 TIBET is pure JavaScript so the short answer is "yes" provided the device has a
 fully compliant HTML5 browser implementation. That said, TIBET was built
@@ -129,12 +173,13 @@ primarily for enterprise applications and our focus has been on desktops,
 laptops, and Chromebook-class hardware, hardware optimized for data entry, not
 data consumption.
 
-
-##### Does TIBET require plugins (Flash etc)?
+<a name="plugins" href="#"></a>
+#### Does TIBET require plugins (Flash etc)?
 
 No. TIBET is 100% Pure JavaScript.
 
-##### Do I have to use the TIBET Data Server (TDS)?
+<a name="tds" href="#"></a>
+#### Do I have to use the TIBET Data Server (TDS)?
 
 No. TIBET is 100% server-agnostic, so much so you can run it without _any_
 server.
@@ -148,14 +193,17 @@ development features for projects taking advantage of the <a target="_blank"
 href="http://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Sherpa">TIBET
 Sherpa</a>, our IDE.
 
-### Getting Started
+<a name="starting" href="#"></a>
+## Getting Started
 
-##### How do I install TIBET?
+<a name="installing" href="#"></a>
+#### How do I install TIBET?
 
 You can install TIBET via either `npm` or `git` depending on your needs. Full
 instructions for installing TIBET can be found in the <a target="_blank" href="http://github.com/TechnicalPursuit/TIBET#installation">TIBET README</a>.
 
-##### Are there tutorials for TIBET?
+<a name="tutorials" href="#"></a>
+#### Are there tutorials for TIBET?
 
 We've created a few tutorials to give you an introduction to TIBET:
 
@@ -166,7 +214,8 @@ target="_blank" href="http://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Essent
 
 More tutorial documentation is available from the <a href="http://github.com/TechnicalPursuit/TIBET/wiki#tutorials">TIBET Wiki</a>.
 
-##### Where are the API docs?
+<a name="apidocs" href="#"></a>
+#### Where are the API docs?
 
 API documentation for TIBET is generated on-the-fly by the TIBET runtime system.
 This up-to-the-minute documentation is accessible via both the TIBET CLI and
@@ -186,9 +235,11 @@ via the `:reflect` command:
     :reflect
 </pre>
 
-### CouchDB
+<a name="couchdb" href="#"></a>
+## CouchDB
 
-##### Why CouchDB? Why not {{xyz}}?
+<a name="whycouch" href="#"></a>
+#### Why CouchDB? Why not {{xyz}}?
 
 First, let's point out that TIBET is not limited to use with CouchDB.
 
@@ -219,7 +270,16 @@ binding features.
 
 No other storage product offers us that level of power and flexibility.
 
-##### How do I create a TIBET+CouchDB project?
+<a name="otherdbs" href="#"></a>
+#### Can I use TIBET with {{xyz}} instead of CouchDB?
+
+Absolutely!
+
+You can use TIBET with any HTTP or WebDAV server, and couple that server to any
+database backend you like. LevelUP-compatibility is built in.
+
+<a name="howtocouch" href="#"></a>
+#### How do I create a TIBET+CouchDB project?
 
 Type the following, replacing {{appname}} with your desired project name:
 
@@ -230,24 +290,19 @@ Type the following, replacing {{appname}} with your desired project name:
 See the <a
 target="_blank" href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-CouchDB">TIBET+CouchDB</a> guide for a complete overview of TIBET+CouchDB.
 
-##### Do you offer CouchDB support?
+<a name="couchsupport" href="#"></a>
+#### Do you offer CouchDB support?
 
 Yes and no. We use CouchDB ourselves both with and without TIBET so we have some
 experience with CouchDB. That said, our support is officially limited to use of
 TIBET, not CouchDB. If you have a support contract we'll obviously do what we
 can to help you be successful with your project.
 
-##### Can I use TIBET with {{xyz}} instead of CouchDB?
+<a name="licensing" href="#"></a>
+## Licensing
 
-Absolutely!
-
-You can use TIBET with any HTTP or WebDAV server, and couple that server to any
-database backend you like. LevelUP-compatibility is built in.
-
-
-### Licensing
-
-##### What license does TIBET use?
+<a name="whatlicense" href="#"></a>
+#### What license does TIBET use?
 
 TIBET is Open Source under the OSI-approved <a target="_blank" href="http://opensource.org/licenses/RPL-1.5">Reciprocal Public License (RPL)</a>.
 
@@ -259,21 +314,25 @@ allow you to keep your source code private while helping to fund further TIBET
 development. Read more about privacy waivers at <a target="_blank"
 href="http://www.technicalpursuit.com/license.xhtml">http://www.technicalpursuit.com/license.xhtml</a>.
 
-##### Is TIBET Open Source?
+<a name="opensource" href="#"></a>
+#### Is TIBET Open Source?
 
 Yes. TIBET's license is approved by the <a target="_blank" href="http://opensource.org">
 Open Source Initiative (OSI)</a>, the organization responsible for maintaining
 the official definition of Open Source.
 
-##### Is TIBET free (as in beer) ?
+<a name="free" href="#"></a>
+#### Is TIBET free (as in beer) ?
 
 That depends on you. If you open source your code then TIBET is free of cost. If
 you want to keep source code for a particular application private you can
 purchase a privacy waiver. See <a target="_blank" href="http://www.technicalpursuit.com/license.xhtml">http://www.technicalpursuit.com/license.xhtml</a>.
 
-### Support
+<a name="support" href="#"></a>
+## Support
 
-##### What kind of support do you offer?
+<a name="supportypes" href="#"></a>
+#### What kind of support do you offer?
 
 We offer work-week support and 24x7 production support.
 
@@ -288,14 +347,16 @@ ticket notification is done by logging an issue and first response is done via
 email but we escalate to chat and/or phone as needed to ensure you get the
 result you need.
 
-##### Is there phone support?
+<a name="phone" href="#"></a>
+#### Is there phone support?
 
 Production support escalates to chat and/or phone as needed. All other support
 formats rely primarily on email and our issue tracker although we will escalate
 to chat at our discretion to ensure your issue gets resolved as quickly and
 efficiently as possible.
 
-##### How do I file a support ticket?
+<a name="supportticket" href="#"></a>
+#### How do I file a support ticket?
 
 Visit our <a target="_blank"
 href="https://github.com/TechnicalPursuit/TIBET/issues">Issue Tracker</a>.
@@ -308,9 +369,11 @@ If your user ID matches a supported user ID you'll receive a response in
 accordance with the terms of your current support contract.
 
 
-### Other
+<a name="other" href="#"></a>
+## Other
 
-##### What is your business model?
+<a name="business" href="#"></a>
+#### What is your business model?
 
 If you're an enterprise and you're worried about the stability and longevity of
 the platform and vendor you choose, well, that's good :). We've been in business
@@ -324,7 +387,8 @@ subscription-based revenues.
 Rest assured, we're here to stay.
 
 
-##### Why did you call it TIBET?
+<a name="whyname" href="#"></a>
+#### Why did you call it TIBET?
 
 While discussing names for what would eventually become TIBET, Bill Edney,
 TIBET's co-author and evangelist, mentioned that China didn't call the region
@@ -340,7 +404,8 @@ href="http://www.tibet-house-trust.co.uk/">Tibet House Trust</a>, and the
 <a target="_blank" href="http://tibetanvillageproject.org">Tibetan Village
 Project</a> for information on how you can help Tibet.
 
-##### What is that logo?
+<a name="logo" href="#"></a>
+#### What is that logo?
 
 The TIBET logo is the word 'Tibet' in Tibetan script.
 
