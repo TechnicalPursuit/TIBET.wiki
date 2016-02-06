@@ -1,12 +1,9 @@
-# Introduction
-
 First, thank you for your decision to spend a bit of time trying TIBET!
 
 <img alt="Great Idea" src="./images/solutions.png"/>
 
-Over the next few minutes we'll create a full-stack Hello World application
-with reusable tags, behavior, and data binding to introduce some of TIBET's key
-features.
+Over the next few minutes we'll create a simple Hello World application to get
+you familiar with creating and working in a TIBET project.
 
 ##### Before we start coding we'll first walk through:
 
@@ -15,7 +12,7 @@ features.
 - Using `tibet start` to start TIBET's optional development server, the TDS.
 - Launching our new application to confirm project creation was a success.
 
-##### To get familiar with TIBET's tag-centric development we'll then:
+##### To introduce TIBET's tag-centric development we'll then:
 
 - Edit our application's main tag to change the initial screen content.
 - Refactor our application tag content into a reusable custom tag.
@@ -23,24 +20,17 @@ features.
 - Add runtime behavior to our custom tag by leveraging TIBET signals.
 - Style our app and tags thanks to TIBET's automatic style inclusion.
 
-##### Finally, we'll introduce a few easy ways to work with data by:
-
-- Fetching JSON data via AJAX using markup instead of JavaScript.
-- Embedding XML data directly in page markup without JavaScript.
-- Binding JSON and XML data to UI controls without using JavaScript.
-- Automatically triggering UI updates based on MVC change notification.
-
 #### ...and we'll do all that without Reloads of any kind.
 
 ---
 
-# First Steps
+## First Steps
 
 <img alt="First Steps" src="./images/first_steps.png"/>
 
 ---
 
-### Installation
+#### Installation
 
 You can install TIBET via either `npm` or `git` depending on your needs. The
 easiest approach is to use `npm` which is what we recommend here:
@@ -54,13 +44,13 @@ full installation instructions in the <a target="_blank"
 href="http://github.com/TechnicalPursuit/TIBET#installation">TIBET
 README</a>, then return here when the installation is complete.
 
-### tibet quickstart
+#### tibet quickstart
 
 Once TIBET is installed the `tibet` command gives us access to a wide
 range of tools to streamline development. We'll start with the `quickstart`
 command:
 
-```bash
+<pre>
 $ tibet quickstart
 
 Welcome to TIBET! This quickstart content is intended to get you up and
@@ -109,20 +99,20 @@ for your project in an HTML5 browser and you should see text directing you
 on how to take the next step in your TIBET journey.
 
 For more info visit http://github.com/TechnicalPursuit/TIBET/wiki.
-```
+</pre>
 
 We're going to follow `quickstart`'s steps to get our first project started.
 
 ---
 
-# Project Framing
+## Project Framing
 
 <img alt="Project Framing" src="./images/framing.png" height="128"
 width="128"/>
 
 ---
 
-### tibet clone
+#### tibet clone
 
 The `tibet clone` command creates a new TIBET project by cloning a template
 directory, what we call 'dna', into a target directory. The simple form is
@@ -146,7 +136,7 @@ $ tibet clone hello
 TIBET dna 'default' cloned to hello as app 'hello'.
 ```
 
-### tibet init
+#### tibet init
 
 The next step is to initialize our new project. The `tibet init` command ensures
 that all dependencies in the project's `package.json` file are loaded and ready.
@@ -167,7 +157,7 @@ Project initialized successfully.
 
 **Once the project has initialized we've got a runnable TIBET application.**
 
-### tibet start
+#### tibet start
 
 The 'default' dna template includes support for the TIBET Data Server or TDS.
 The TDS is a Node.js server that makes it easy to create full-stack TIBET
@@ -216,7 +206,7 @@ project is running on as well as the URL you can use to launch the application
 from the client. Once you see that information your server is ready to handle
 requests.
 
-# Project Launch
+## Project Launch
 
 <img alt="Supported Browsers" src="./images/browsers.png" height="128"
 width="128"/>
@@ -231,7 +221,7 @@ The TIBET Loader is responsible for loading the TIBET library and your
 application code, which it does in two phases. First the TIBET library loads,
 then your application code.
 
-### Booting 'hello'
+#### Booting 'hello'
 
 Let's boot our new `hello` application and see the loader in action.
 
@@ -252,7 +242,7 @@ other configurable options and, of course, you can alter this UI to fit your
 needs. For example, there's a simple login screen option but we cover that in
 other tutorials._
 
-### Boot Complete
+#### Boot Complete
 
 Once the application has booted successfully you should see the application's
 default home page content rendered in the window:
@@ -262,7 +252,7 @@ default home page content rendered in the window:
 ---
 <div width="100%" align="center">Default Home Page</div><br/>
 
-#### Congratulations! You're running your first TIBET application!
+##### Congratulations! You're running your first TIBET application!
 
 Let's take a moment and review our steps so far. Here's what we did:
 
@@ -281,7 +271,7 @@ Next we'll start modifying our application to create our Hello World! demo.
 
 ---
 
-# <s>Turtles</s> Tags All The Way Down
+## <s>Turtles</s> Tags All The Way Down
 
 &lt;turtle/&gt;<br/>
 &lt;turtle/&gt;<br/>
@@ -301,16 +291,14 @@ _For maximum power and toolability TIBET is a strict XHTML5 framework, one that
 requires XHTML syntax. When we say tag we mean XML/XHTML tag. For most authoring
 that simply means closing tags and quoting attributes. TIBET handles the rest._
 
-### Pages vs Tags
+#### Pages vs Tags
 
 Default TIBET applications render `TIBET-INF/boot/xhtml/home.xhtml` as their
 initial screen. In the content of that file there is a single tag specific to
 our application:
 
-```
-<body>
+```xhtml
 <hello:app xmlns:hello="urn:app:hello"/>
-</body>
 ```
 <div width="100%" align="center">home.xhtml</div><br/>
 
@@ -324,7 +312,7 @@ The other implication is that we don't alter TIBET applications by editing
 working down through any nested component tags that ultimately define the
 application's interface and behavior.
 
-### Where The Tags Are
+#### Where The Tags Are
 
 When we cloned the `default` dna during the first step in creating our project
 TIBET processed our dna template files and created a `hello:app` application
@@ -362,13 +350,13 @@ reflected in the browser without requiring reloads and without losing any
 client-side state.**
 
 
-# Tag Authoring
+## Tag Authoring
 
 <img alt="Tag Authoring" src="./images/authoring.png"/>
 
 ---
 
-### The 'App Tag'
+#### The 'App Tag'
 
 When our application starts TIBET processes the content of our home page and
 transforms our `hello:app` tag to produce what we see as home page content.
@@ -393,9 +381,9 @@ There's our single line of code...or XHTML actually...to create Hello World!
 ---
 <div width="100%" align="center">Hello World!</div><br/>
 
-Our Hello World! application is complete and we didn't even have to reload.
+Our initial Hello World! application is complete and we didn't even have to reload.
 
-### Live Sourcing
+#### Live Sourcing
 
 <img alt="F5 reload" src="./images/reload.jpg" height="30%" width="30%"/>
 
@@ -413,7 +401,7 @@ Instead TIBET patches your source code, templates, and style changes in-situ.
 How did TIBET know to load and render `public/src/tags/APP.hello.app.xhtml`? The
 answer lies in the key TIBET enhancement behind every tag...the tag's type.
 
-### The 'App Tag', Part Deux
+#### The 'App Tag', Part Deux
 
 Tag-based development isn't unique to TIBET. Where TIBET differs from other
 tag-based systems is that in TIBET all tags, even built-in tags, have types
@@ -426,9 +414,7 @@ As a convention-driven system TIBET uses strict naming conventions to map tags
 to types. For `<hello:app/>` convention dictates a type name of `APP.hello.app`.
 
 _Application-specific resources use a root JavaScript namespace of `APP` in
-TIBET. Library-based resources are rooted on the `TP` namespace. We highly
-recommend that you leverage the JavaScript `APP` namespace for your app-specific
-code._
+TIBET. Library-based resources are rooted on the `TP` namespace._
 
 By default all tags are found in the `public/src/tags` directory. In the case of
 our `hello:app` tag the type's source code is therefore in
@@ -455,7 +441,7 @@ template file to another location the content should be in
 `public/src/tags/APP.hello.app.xhtml` so editing that file automatically results
 in new content being rendered.
 
-### Recap
+#### Recap
 
 With three commands and one line of markup we've created a full-stack
 application and updated it to display Hello World!, appropriate effort for
@@ -466,7 +452,7 @@ content into a reusable component. After all, TIBET was built not only to build
 applications, but to help you build reusable component libraries you can share
 across enterprise projects.
 
-# Tag Refactoring
+## Tag Refactoring
 
 <img alt="Components" src="./images/components.jpg" height="128" width="128"/>
 
@@ -476,7 +462,7 @@ Now that we've seen both a tag template and a tag type let's refactor our
 Hello World! `<h1/>` into a reusable component, one we can add to our corporate
 tag library.
 
-### hello:world
+#### hello:world
 
 We're going to create a new custom tag, a `<hello:world/>` tag, which will
 render 'Hello World!' anywhere we use it, then leverage that from our app tag.
@@ -505,7 +491,7 @@ our target text.
 Note this is almost identical to our earlier edits for the `hello:app` tag
 but we've now set the `tibet:tag` attribute to point to our `hello:world` type.
 
-### hello:app
+#### hello:app
 
 Once we have our `<hello:world/>` tag ready we can edit our `<hello:app/>`
 template file `public/src/tags/APP.hello.app.xhtml` and tell it to render our
@@ -536,22 +522,25 @@ Just use `div` in your template content._
 ---
 <div width="100%" align="center">Hello World!!!!!</div><br/>
 
-### Recap
+#### Recap
 
-With these changes we've successfully factored some functionality out of our
-top-level app tag and put it into a reusable component tag. Imagine doing this
-with a common application header, a common footer, navigation, menus, etc. and
-you start to glimpse the real power of TIBET's tag system in modularizing the
-development process.
+Using the `tibet tag` command we created a new custom tag. We then updated that
+reusable component to produce `Hello World!`, then used our new reusable tag
+within our application's main tag template to display `Hello World!` multiple
+times.
 
-# Compiled Tags
+Imagine doing the same sequence with a common application header, a common
+footer, navigation, menus, etc. and you start to glimpse the real power of
+TIBET's tag system in modularizing the development process.
+
+## Compiled Tags
 
 <img alt="Precision" src="./images/precision.png" height="20%" width="20%"/>
 
 When you need more precision in rendering your tags than you can get with
 templating TIBET offers another approach, what we refer to as 'compiled tags'.
 
-### hello:now
+#### hello:now
 
 To create a simple example let's build another custom tag, this time one that
 outputs the current date/time when it renders. We'll call this tag
@@ -846,16 +835,19 @@ return TP.elementReplaceWith(elem, newElem);
 
 Success!
 
-### Recap
+#### Recap
 
-We've worked iteratively in this section to create, edit, and
-refine the implementation of a new custom tag to display the date/time
-via TIBET's compiled tag capability.
+Using the `tibet tag` command with a `--compiled` flag we've created
+a new tag that renders based on a JavaScript method on the tag type, the
+`tagCompile` method.
+
+Our current implementation simply outputs the current `Date.now()` value but
+complex logic is easy to support using this approach.
 
 With both templated and compiled tags under our belt it's time to look at
 styling our tags so they match our visual expectations.
 
-# Tag Styling
+## Tag Styling
 
 <img alt="Tag Styling" src="./images/tag_style.jpg" height="25%" width="25%"/>
 
@@ -866,7 +858,7 @@ what markup they produce when they render. The other half of the visual
 equation for web content is how our templated or compiled markup is styled via
 CSS.
 
-### TIBET CSS
+#### TIBET CSS
 
 As you may imagine TIBET has some default style sheets which are attached to
 our application's screen framing. The specific set of style sheets vary by
@@ -880,7 +872,7 @@ directory and are linked from the default `xhtml` pages found in
 either the default page templates or these style sheets. TIBET gives you a
 simpler way to alter your application's look and feel.
 
-### Application CSS
+#### Application CSS
 
 A simple `app.css` sheet contained in your project's `styles` subdirectory is
 automatically included as the last stylesheet in each default `xhtml` page so
@@ -955,7 +947,7 @@ h1 {
 As with our changes to template text earlier, changes to style sheet content are
 immediately reflected without page reloads when running the TDS.
 
-### Tag CSS
+#### Tag CSS
 
 For larger applications keeping all the rules in one file isn't
 considered best practice.
@@ -1114,14 +1106,14 @@ body {
 <img alt="hello:world style sheet" src="./images/hello_green.png"/>
 ---
 
-### Recap
+#### Recap
 
 We've worked iteratively, top-down, from the markup in, to create custom tags,
 define their markup structure, and define how they should style that markup.
 
 With the "look" in place, the next step is to add behavior ("feel") to our tag.
 
-# Tag Behavior
+## Tag Behavior
 
 <img alt="Tag Behavior" src="./images/behavior.jpg" height="30%" width="30%"/>
 ---
@@ -1139,7 +1131,7 @@ For this tutorial our goal is to add reusable behavior to our `hello:now`
 tag so it will update its date/time display any time we activate (click) it. We
 do that via signal handling.
 
-### defineHandler
+#### defineHandler
 
 To define a signal handler we use the `defineHandler` method, a variant of
 `defineMethod` specific to signal handlers. As with `defineMethod` the first
@@ -1224,407 +1216,7 @@ sets its content (innerHTML in this case).
 The `hello:now` tag should display the current time each time we click. It's
 that easy.
 
-### Recap
-
-In addition to our earlier work to create reusable tags composed of markup and
-style we've now included behavior in our tag definition.
-
-With a few lines of code we've created a reusable widget that displays the
-current date/time and updates that display any time we click. We can bundle this
-component up and now share it across projects with ease. Moreover, consumers of
-this component can use it entirely via markup, no JavaScript coding required.
-
-_Exposing reusable components via markup is the core business value TIBET
-offers._
-
-We'll take a little deeper look at how focusing on tags changes the fundamental
-nature of web application development next.
-
-# Tag Categories
-
-<img alt="Tag Categories" src="./images/tag_categories.png"/>
----
-
-So far we've dealt with tags that have a visual representation but TIBET
-has two other general categories of tag: action tags and info tags.
-
-### Action Tags
-
-An action tag is a tag whose primary function isn't to render but to run. The
-HTML `script` tag is essentially an action tag...it runs, but doesn't render.
-
-In page content the most common TIBET action tag is the `tibet:service` tag, a
-tag whose purpose is to retrieve data and make it available in response to a
-trigger.
-
-#### tibet:service
-
-To demonstrate, let's add a simple `tibet:service` tag to our application
-template.
-
-**Edit `public/src/tags/APP.hello.app.xhtml`, adding the following tag:**
-
-```xml
-<tibet:service id="tibetJSON"
-    href="~/tibet.json"
-    result="urn:tibet:tibetJSON"
-    activateOn="AttachComplete"/>
-```
-<div width="100%" align="center">public/src/tags/APP.hello.app.xhtml</div><br/>
-
-You just added an AJAX call to retrieve JSON and place it in a named location,
-a call that runs when the tag receives an `AttachComplete` signal. All without
-JavaScript.
-
-Let's break that down attribute by attribute.
-
-##### `href="~/tibet.json"`
-
-TIBET supports what we call virtual paths for URL references which allow us to
-eliminate hardcoded paths for resources. Any time you see a URL in TIBET
-starting with a `~` you're looking at a virtual path. This one resolves to
-`http://127.0.0.1:1407/tibet.json`.
-
-##### `result="urn:tibet:tibetJSON"`
-
-Our result value is a TIBET URN, a specific subtype of TIBET URI used to hold
-objects via a unique identifier. You can think of a TIBET URN (or any TIBET URI
-for that matter) as a 'value holder' in Smalltalk terms. Our JSON content is the
-value in this case.
-
-##### `activateOn="AttachComplete"`
-
-This attribute refers to the trigger signal which will cause this `service` tag
-to run. Here we ask it to run once the tag attachment cycle has completed and
-the tag is ready.
-
-_The `tibet:service` tag has a lot of other capabilities, allowing you to define
-the verb, headers, mime type, etc. all from markup. You can also parameterize
-any of these values via binds to create dynamic service invocations purely via
-markup._
-
-### Info Tags
-
-As its name implies, an info tag provides information or metadata to one or more
-consumers. The HTML `meta` tag is an example of a native info tag.
-
-In page content a common TIBET info tag is the `tibet:data` tag,
-which provides a way to embed static reference data into a page.
-
-#### tibet:data
-
-The `tibet:data` tag allows us to create a reference to static data in markup.
-
-##### JSON Data
-
-You can easily embed raw JSON data in your page for use in data binding etc. In
-the example below we've provided some simple user data in JSON format:
-
-```xml
-<tibet:data id="userJSON" name="urn:tibet:userJSON">
-    <![CDATA[
-    {"person": {"lastname": "Champion", "firstname": "TIBET"}}
-    ]]>
-</tibet:data>
-```
-
-**NOTE the `<![CDATA[ ... ]]>` block to ensure proper XHTML (XML) syntax.**
-
-The use of a `CDATA` block is necessary since TIBET is a strict XHTML platform.
-
-##### XML Data
-
-XML data can also be directly embedded. This can be useful if we have
-static XML data files we wish to leverage as source data without conversion
-overhead. For example, you might directly embed ATOM or KML data, result data
-from an ASP.NET call, SOAP content, XMPP stanzas, the list is endless thanks to
-TIBET's use of XHTML.
-
-In the example below we've embedded raw XML encoding our previous JSON data:
-
-```xml
-<tibet:data id="userXML" name="urn:tibet:userXML">
-    <person xmlns="">
-        <lastname>Champion</lastname>
-        <firstname>TIBET</firstname>
-    </person>
-</tibet:data>
-```
-
-**NOTE the `xmlns=""` to ensure proper namespacing of the embedded data.**
-
-The `xmlns=""` value makes sure our `person` content isn't treated as `xhtml`.
-
-### Recap
-
-For most of this guide we've worked with tags as visual elements with markup,
-style, and behavior and created our own custom tags with those features.
-
-In this section we've introduced the TIBET concepts of action and info tags,
-tags whose roles are functional, not visual, tags which dramatically
-reduce the need for JavaScript.
-
-In particular we've outlined using an action tag and an info tag to provide
-data by triggering AJAX calls or by directly embedding data in our page.
-
-Our next task is to integrate our newly-available data with our UI.
-
-# Data Binding
-
-<img alt="Tag Categories" src="./images/data_binding.jpg" height="25%" width="25%"/>
----
-
-TIBET's data binding functionality is essentially syntactic sugar for observing
-a data source for `ValueChange` signals and responding to changes by
-updating the UI.
-
-The majority of objects and collections in TIBET can signal `ValueChange` in
-response to state changes allowing virtually any object to serve as a `Model` in
-MVC parlance. To make these objects available for data binding we simply
-associate them with a URI (usually a TIBET URN which serves as both a public ID
-and value holder).
-
-Tags, or more accurately the DOM nodes managed by TIBET UI tags, provide the
-`View` component and can observe one or more models for change should they
-choose.
-
-TIBET data binding provides a markup-based syntax for expressing the
-observations you'd like your views (tags) to make with respect to one or more
-models (urls).
-
-### JSON Binding
-
-Earlier we added a `tibet:service` tag to our `hello:app` template so we'd fetch
-our project's `tibet.json` file on demand. We can access that data by
-accessing the URN instance identified by the name `urn:tibet:tibetJSON` used on
-that tag.
-
-**Edit `public/src/tags/APP.hello.app.xhtml` and append the following content:**
-
-```xml
-<br/><br/>
-<code>[[urn:tibet:tibetJSON#json($_) .% JSONSource]]</code>
-```
-
-Note TIBET's doubled square bracket syntax defining the value of the
-`code` tag.
-
-Since TIBET supports handlebars-like substitutions in page content using the
-de facto standard syntax of doubled braces `{{...}}`, we define a bound value by
-using doubled square-brackets `[[...]]`. This distinguishes content that will be
-substituted once during injection from content that will refresh repeatedly in
-response to `Change` signals.
-
-Within the brackets we tell TIBET the resource we want is the content of the
-TIBET URN `urn:tibet:tibetJSON` which holds our `tibet:service` tag result.
-
-The `#json()` portion contains an XPointer expression `$_`. This retrieves the
-result of the URN. You might think of this as 'obtaining standard in', much like
-in a *nix pipe. By then adding the `.% JSONSource`, TIBET forms a formatting
-pipeline for taking that content and formatting it as a JSON source string.
-
-**Save your changes and our `tibet:service` AJAX result is displayed:**
-
----
-<img alt="JSON Binding - tibet.json" src="./images/hello_tibetjson_bind.png"/>
----
-<div width="100%" align="center">Bound JSON - tibet.json</div><br/>
-
-We can also leverage the JSON Path standard to query for individual references.
-
-**Append the following markup to slice out a specific JSON property:**
-
-```xml
-<br/><br/>
-<span>[[urn:tibet:tibetJSON#json($.project.name)]]</span>
-```
-
-Note here that the leading `$` here is *different* than our `$_` 'standard in'
-variable. Since we're specifying a whole JSON path that drills down under the
-top level object, that standard requires us to use a leading `$` followed by a
-dot-separated path. It's a coincidence that the two use a leading `$`, but
-they're really unrelated.
-
-**Save these latest changes and the `project.name` value is also displayed:**
-
----
-<img alt="JSON Binding - boot.profile" src="./images/hello_bootprofile.png"/>
----
-<div width="100%" align="center">Bound JSON - project.name</div><br/>
-
-
-### XML Binding
-
-Binding your UI to XML data is just as easy, although because we're querying XML
-content the query (path) syntax we use is `XPath`.
-
-Let's add a bit of `tibet:data` to our application template to see this in
-action. In this case we'll directly embed a small chunk of XML data we can
-target with a bind.
-
-**Add a `tibet:data` tag to `public/src/tags/APP.hello.app.xhtml` as a `model`:**
-
-```xml
-<tibet:data id="userXML" name="urn:tibet:userXML">
-    <person xmlns="">
-        <lastname>Champion</lastname>
-        <firstname>TIBET</firstname>
-    </person>
-</tibet:data>
-```
-<div width="100%" align="center">public/src/tags/APP.hello.app.xhtml</div><br/>
-
-With this block of markup we've embedded information about a hypothetical user
-and created a uniquely identified value holder for that information:
-`urn:tibet:userXML`.
-
-Next we'll add a pair of input fields and spans to our app tag
-template which display the first and last name from our userXML data.
-
-**Append the following content to the app template, representing the `view`:**
-
-```xml
-<br/><br/>
-<span bind:scope="urn:tibet:userXML#xpath1(/person)">
-    <label for="firstname">First Name:</label>
-    <input type="text" id="firstname"
-        value="[[firstname]]"/>
-    <br/>
-    <label for="lastname">Last Name:</label>
-    <input type="text" id="lastname"
-        value="[[lastname]]"/>
-    <br/>
-    <br/>
-    <span>[[firstname]]</span>
-    <span>[[lastname]]</span>
-</span>
-```
-<div width="100%" align="center">public/src/tags/APP.hello.app.xhtml</div><br/>
-
-**Save our new view elements and we should see a screen similar to:**
-
----
-<img alt="XML Binding" src="./images/hello_xml_bind.png"/>
----
-<div width="100%" align="center">Bound XML</div><br/>
-
-**Enter a new value, `Chess`, for the Firstname field and hit `tab`.** You'll
-notice TIBET's data binding framework in action.
-
-Since our `input` and `span` elements share the model represented by our URN,
-entering a new value in either of the `input` fields will automatically update
-the value in the URN. When that value changes the associated `span` element will
-update.
-
-Note here how we're using a wrapping `span` element with an attribute
-`bind:scope="urn:tibet:userXML#xpath1(/person)` to provide a 'scoping context'
-for a our data expressions. This allows us to avoid repetition and hardcoded
-brittleness in our data binding expressions. This chunk of markup could have
-been written in the following, fully expanded, form, but it's less readable and
-more suspectible to breaking if our overall path changes:
-
-```xml
-<label for="firstname">First Name:</label>
-<input type="text" id="firstname"
-    value="[[urn:tibet:userXML#xpath1(/person/firstname)]]"/>
-<br/>
-<label for="lastname">Last Name:</label>
-<input type="text" id="lastname"
-    value="[[urn:tibet:userXML#xpath1(/person/lastname)]]"/>
-<br/>
-<br/>
-<span>[[urn:tibet:userXML#xpath1(/person/firstname)]]</span>
-<span>[[urn:tibet:userXML#xpath1(/person/lastname)]]</span>
-```
-
----
-<img alt="XML Binding - input update" src="./images/hello_input_bind_update.png"/>
----
-<div width="100%" align="center">Bound XML - input update</div><br/>
-
-An important thing to understand is that we're not binding the `input` element
-and the `span` to each other as some UI update machinery does. We're binding
-them to a `model` represented by our URN. A model we can change independently.
-
-We can examine the underlying URN content in a JavaScript console by entering:
-
-```javascript
-TP.uc('urn:tibet:userXML').getResource().then(
-function(result) {
-    console.log(TP.str(result));
-});
-```
-
-This code snippet accesses our URL's resource and attaches a `then` clause to
-the resulting `Promise` object which logs that content when the Promise
-resolves.
-
-**Open a JavaScript console (Chrome DevTools is best) and run that snippet:**
-
----
-<img alt="URN inspection" src="./images/hello_xml_inspect.png"/>
----
-<div width="100%" align="center">XML URN inspection</div><br/>
-
-Our result shows the underlying XML content for our URN:
-
-```xml
-<person xmlns="">
-    <lastname>Champion</lastname>
-    <firstname>Chess</firstname>
-</person>
-```
-
-We can change the value of the model and watch the UI update automatically
-thanks to TIBET change notification and our UI bindings using this snippet:
-
-```javascript
-TP.uc('urn:tibet:userXML').getResource().then(
-function(result) {
-    result.set('/person/firstname', 'TIBET');
-});
-```
-
-**Run this new data update snippet in your console and watch the UI refresh:**
-
----
-<img alt="URN inspection" src="./images/hello_xml_update.png"/>
----
-<div width="100%" align="center">XML URN update</div><br/>
-
-An alterative to see the XML data model in the console is to see it directly in
-your page, much like how we're displaying the JSON model above. To do so, add
-this tag to your page (preferably at the bottom, but it's your choice):
-
-```xml
-<br/>
-<br/>
-<code>[[urn:tibet:userXML#xpath1(/) .% String]]</code>
-```
-
-### Recap
-
-In this final section we've introduced the basics of TIBET data binding.
-
-First, we used data acquired via markup thanks to the `tibet:service`
-and `tibet:data` tags to feed data to and from our view elements in an MVC
-fashion.
-
-We then accessed that data directly by name by leveraging the TIBET URN type's
-ability to provide named value holders to any part of our application.
-
-We did all this using pure markup, accessing data, embedding data, and binding
-data, all without a single line of JavaScript.
-
-We've now completed our tasks for this tutorial. We'll wrap up with a quick
-review.
-
-# Summary
-
-<img alt="The Pup" src="./images/summary.jpg" height="25%" width="25%"/>
----
-
-Again, thanks for taking the time to check out TIBET. We hope you had fun.
+## Summary
 
 This quickstart guide has focused on a central aspect of TIBET development,
 namely creating, refining, and combining custom tags to create reusable
@@ -1642,16 +1234,7 @@ Next we added a new custom `hello:now` tag to output the current date and
 time and added behavior to our `hello:now` tag to update its display on
 activation (click).
 
-Our exploration continued with a discussion of TIBET action and info tags and
-our use of those tags to provide data to our page without the need for
-JavaScript coding.
-
-Finally we bound data from those tag sources into our UI in a simple MVC pattern
-driven by state change observation, triggering those changes from both the UI
-and code.
-
-**We did all that with ~ 15 lines of code, 30 lines of markup, and 0 Reloads.**
-
+**We did all that with 0 Reloads.**
 
 There's a _lot_ more to TIBET but hopefully this gives you a sense of some of
 the primary ways TIBET development differs from working with a typical
@@ -1659,11 +1242,9 @@ Javascript library, namely a heavy emphasis on developing reusable components in
 markup form coupled with a dramatic reduction in boilerplate code and
 near-elimination of Reload cycles.
 
-# More...
+#### To continue your exploration check out: <a target="blank_" href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Essentials">TIBET Essentials</a>.
 
-To continue your exploration of TIBET check out our next tutorial:
-<a target="blank_"
-    href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Essentials">TIBET Essentials</a>.
+## More...
 
 Visit the <a href="https://github.com/TechnicalPursuit/TIBET/wiki"
 target="_blank">TIBET Wiki</a> for additional developer documentation and
