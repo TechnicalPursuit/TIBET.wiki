@@ -1,4 +1,4 @@
-TIBET isn't JavaScript, it's just written in it. That sounds extreme but in
+TIBET isn't JavaScript, it's just written in it. While that sounds extreme in
 some sense it's better to start with this extreme standpoint and work our way
 back to reality.
 
@@ -9,11 +9,11 @@ ease of maintenance.
 
 That said, TIBET does require you to use APIs designed to support those goals,
 APIs that replace many of the standard JavaScript keywords with functions and
-methods that avoid many of the issues with authoring in standard JavaScript.
+methods that avoid common issues with authoring in standard JavaScript.
 
 This document outlines the key differences you’ll encounter writing code for
-TIBET relative to writing standard JavaScript. We strongly recommend reading
-this document as one of your first steps in becoming familar with TIBET.
+TIBET relative to writing standard JavaScript. Becoming familiar with the
+content here will help you be more productive and successful with TIBET.
 
 
 <a name="tldr" href="#"></a>
@@ -46,11 +46,11 @@ recommended and/or required when developing code for TIBET.
 <a name="toc" href="#"></a>
 ## toc
 
-##### [Modules](#modules)
-- [Don't use module boilerplate in source files.](#boilerplate)
+##### [Modules](#modules1)
+- [Don't use 'module' boilerplate in source files.](#boilerplate)
 - [Define modules in TIBET Loader package files.](#packages)
 
-##### [Types](#types)
+##### [Types](#types1)
 - [Use `defineSubtype()`, not Function instance.](#defineSubtype)
 - [Use `defineAttribute()`, not constructor/prototype properties.](#defineAttribute)
 - [Use `defineMethod()`, not constructor/prototype properties.](#defineMethod)
@@ -58,7 +58,7 @@ recommended and/or required when developing code for TIBET.
 - [Use `callNextMethod()`, not `HardCodedType.method.call()`.](#callNextMethod)
 - [Use `TP.isType()`, not `typeof === 'function'`.](#isType)
 
-##### [Instances](#instances)
+##### [Instances](#instances1)
 - [Use `construct()`, not `new`, to create instances.](#construct)
 - [Use `get()` not `this.x`.](#get)
 - [Use `set()` not `this.x = y`.](#set)
@@ -66,42 +66,47 @@ recommended and/or required when developing code for TIBET.
 - [Use `TP.isMemberOf()`, not `constructor` checks.](#isMemberOf)
 - [Use `TP.tname()`, not `typeof`.](#tname)
 
-##### [Collections](#collections)
+##### [Collections](#collections1)
 - [Use `TP.hc()`, not `{}`, for dictionaries.](#hc)
 - [Use `perform()`, not `for/in`, to iterate.](#iterators)
 - [Use `remove\*()`, not `delete`.](#remove)
 
-##### [Comparisons](#comparisons)
+##### [Comparisons](#comparisons1)
 - [Use `TP.isValid()` or `TP.notValid()` for boolean checks.](#isValid)
 - [Use `TP.isNull()` or `TP.notNull`.](#isNull)
 - [Use `TP.isDefined()` or `TP.notDefined`.](#isDefined)
 - [Use `TP.equal()`, not `==`.](#equal)
 - [Consider `TP.identical()` rather than `===`.](#identical)
 
-##### [Summary](#summary)
+##### [Summary](#summary1)
 - [Keywords considered harmful. Avoid if possible.](#keywords)
 - [Prefer methods over operators where possible.](#operators)
 - [Raw objects aren't dictionaries. Don't use them as such.](#objects)
 
-<a name="modules" href="#"></a>
+<a name="modules1" href="#"></a>
 ## Modules
 
-TIBET is browser-specific and no, it's not gonna run in Node.js some day. That
-means you can dispense with all the ceremony and boilerplate and just type
-client-side code.
+TIBET doesn't implement a true module construct although it does have a strong
+sense of load packages, groups of resources you configure to meet your
+application needs.
 
-TIBET modules are not defined in JavaScript source code, they're described in
+TIBET packages are not defined in JavaScript source code, they're described in
 [package files](TIBET-Loader#packages) which provide complete control over what
-goes where and when it gets loaded.
+constitutes each load package. Package definitions can be nested and
+automatically detect and eliminate circular or duplicate resource references. A
+resource can be referenced in as many packages as you like.
 
-The TIBET Loader reads package definitions, allowing you to run from unpackaged
-source during development and packaged/minified source in production.
+The TIBET Loader reads package definitions and loads the defined resources based
+on runtime data including whether you want minified source, concatenated source,
+source specific to a particular browser, language, user role, etc. You have
+fine-grained control over what loads for each individual user if necessary.
 
 <a name="boilerplate" href="#"></a>
-#### Don't use module boilerplate in source files.
+#### Don't use 'module' boilerplate in source files.
 
-There's no boilerplate required to define a TIBET module that must be placed in
-your source code files. Just enter your code without ceremony.
+TIBET does not use constructs such as `define` or `require`. There's no
+boilerplate that must be placed in your TIBET source files. Just enter your
+code without ceremony.
 
 ```js
 //  DON'T DO THIS IN TIBET
@@ -176,12 +181,15 @@ linting, testing, etc.
 
 See the `tibet package` and TIBET Loader documentation for more detail.
 
-<a name="types" href="#"></a>
+<a name="types1" href="#"></a>
 ## Types
 
 How you define your types, attributes, and methods has a huge impact on
-your results. Because it's such a critical part of the coding process and has
-such a dramatic impact on functionality TIBET takes control of this process.
+your results.
+
+Because it's such a critical part of the coding process and has
+such a dramatic impact on functionality TIBET takes control of type definition
+via strict APIs.
 
 <a name="defineSubtype" href="#"></a>
 #### Use `defineSubtype()`, not Function instance.
@@ -204,6 +212,10 @@ and message it. You know, like it was an object with behavior and stuff ;).
 ```js
 TP.lang.Object.defineSubtype('APP.demo.Demo');
 ```
+
+`TP.lang.Object` is TIBET's root Object type so it's a common starting point.
+The TIBET library has a number of others specific to controllers, models, and
+tags.
 
 <a name="defineAttribute" href="#"></a>
 #### Use `defineAttribute()`, not constructor/prototype properties.
@@ -237,11 +249,15 @@ APP.demo.Demo.defineAttribute('fluffy');
 APP.demo.Demo.Inst.defineAttribute('fluffy');
 ```
 
+While not shown above you can pass an optional default value as the second
+parameter or an object property descriptor. See the documentation on
+`defineAttribute` for more.
+
 <a name="defineMethod" href="#"></a>
 #### Use `defineMethod()`, not constructor/prototype properties.
 
 In common JS development methods are just attributes whose values happen to be
-functions. As with typical attributes, don't do that for methods in TIBET.
+functions. As with attributes, don't define methods as properies in TIBET.
 
 ```js
 //  DON'T DO THIS IN TIBET
@@ -258,18 +274,19 @@ In TIBET use the `defineMethod` method. This approach creates a new method with
 appropriate metadata and inheritance behavior.
 
 ```js
-//  DEFINE A TYPE METHOD (INHERITED BY SUBTYPES)
+//  DEFINE A TYPE (.Type) METHOD (INHERITED BY SUBTYPES)
 APP.demo.Demo.Type.defineMethod('isFluffy', function() { ... });
 
-//  DEFINE A LOCAL METHOD (NOT INHERITED)
+//  DEFINE A LOCAL (No .Type or .Inst) METHOD (NOT INHERITED)
 APP.demo.Demo.defineMethod('isFluffy', function() { ... });
 
-//  DEFINE AN INSTANCE METHOD
+//  DEFINE AN INSTANCE (.Inst) METHOD.
 APP.demo.Demo.Inst.defineMethod('isFluffy', function() { ... });
 ```
 
 As with attribute definition note that the object being messaged determines
-where the method ends up and how it is inherited.
+where the method ends up and how it is inherited. TIBET's OO system supports
+inheritance of both type and instance behavior similar to Ruby or Smalltalk.
 
 
 #### Use `init()` not constructor function body.
@@ -365,7 +382,7 @@ infrastructure you should use rather than native JS.
 
 See the documentation for [TIBET OO](TIBET-OO) for more examples.
 
-<a name="instances" href="#"></a>
+<a name="instances1" href="#"></a>
 ## Instances
 
 We've already seen some of the implications of using Function instances as
@@ -439,7 +456,8 @@ using it.
 The `get` call will also try to find an "aspect path", essentially a mapping
 from a complex path to a simple name. For example, if you suddenly define `foo`
 as a path to `lastname[0]` TIBET will run that path in response to `get('foo')`
-calls.
+calls. This feature lets you use a common `get()` API but remap the paths should
+your underlying data structure need to change (your JSON or XML shifts format).
 
 If you were to use `get('foo.bar')` TIBET converts that into
 `get('foo').get('bar')` and runs the same lookup process for each step.
@@ -473,7 +491,8 @@ notification.
 As you may have read elsewhere, TIBET is a _heavily_ event-driven system. One
 of the key aspects of signaling in TIBET is change notification. Through the
 `set()` call most objects can serve as a 'model' in an MVC pattern. This is one
-reason TIBET doesn't have a special 'Model' type, all objects can be models.
+reason TIBET doesn't have a special 'Model' type, virtually all objects can be
+models in TIBET.
 
 When you `set()` a value TIBET checks to ensure the value is actually changing.
 If so it automatically creates a Change signal of the proper form and triggers
@@ -501,7 +520,7 @@ notification from just that object via the `.shouldSignalChange()` method
 that all TIBET-based objects inherit:
 
 ```js
-//  Turn it off. Change tracking remains in force.
+//  Turn it off.
 newInst.shouldSignalChange(false);
 
 //  Do a lot of 'set's
@@ -509,8 +528,9 @@ newInst.set('foo', 2);
 newInst.set('bar', 3);
 newInst.set('baz', 4);
 ...
-//  Turn it back on. Change notification happens now.
+//  Turn it back on and signal manually.
 newInst.shouldSignalChange(true);
+newInst.changed();
 ```
 
 <a name="isKindOf" href="#"></a>
@@ -582,8 +602,8 @@ TP.tname(TP.sys.getApplication());  //   => 'APP.demo.Application'.
 Note that if you use `TP.tname()` on a TIBET _type_ you'll get back an
 answer that might surprise you. TIBET types are instances of a special set of
 objects called metatypes. These metatype objects are arranged in a parallel
-hierarchy to the standard type hierarchy and found under the `TP.meta`
-namespace.
+hierarchy to the standard type hierarchy and found under the `TP.meta` and
+`APP.meta` namespaces.
 
 If we use `TP.tname()` on a TIBET type we'll get back the name of the metatype:
 
@@ -592,7 +612,7 @@ TP.tname(TP.demo.Demo); //     => TP.meta.demo.Demo
 ```
 
 All of this may seem strange/wrong until you recall that asking a native type
-(Array for example) type what its type is it will tell you 'Function', a similar
+(Array for example) what its type is it will tell you 'Function', a similar
 response that highlights that native types aren't instances of themselves
 either.
 
@@ -609,7 +629,7 @@ TP.name(TP.demo.Demo); //  => TP.demo.Demo
 As with virtually all of TIBET's reflection methods you can use `TP.tname()` on
 native JS objects and TIBET will try to 'do the right thing'.
 
-<a name="collections" href="#"></a>
+<a name="collections1" href="#"></a>
 ## Collections
 
 One of the more unfortunate oversights in the original design of JavaScript is
@@ -770,7 +790,7 @@ In addition to handling deletion of a key, TIBET's hash type can also remove by
 value, remove all values, remove only particular key/value pairs, etc. It's a
 true collection, not an Object pressed into servitude as a poor substitute.
 
-<a name="comparisons" href="#"></a>
+<a name="comparisons1" href="#"></a>
 ## Comparisons
 
 Object comparisons in JavaScript are subject to a number of unpredictable
@@ -851,7 +871,7 @@ if (TP.identical(a, b)) { ... };
 if (a === b) { ... };
 ```
 
-<a name="summary" href="#"></a>
+<a name="summary1" href="#"></a>
 ## Summary
 
 TIBET is the result of almost 20 years of hands-on experience building
@@ -861,7 +881,7 @@ amounts to an "Enterprise Web DSL" for others.
 
 This document has presented the key differences you'll encounter in writing
 code for the TIBET platform relative to writing standard JavaScript. Almost all
-fall into two basic camps: always use methods and never use objects as
+fall into two basic camps: always use methods and never use raw objects as
 collections.
 
 <a name="keywords" href="#"></a>
@@ -871,9 +891,19 @@ As you may have noticed, TIBET essentially removes `new`, `typeof`,
 `instanceof`, `for/in`, and `delete` from your JavaScript lexicon. Don't use
 them in TIBET.
 
-The first three aren't useful because they don't work well with TIBET's unique
-combination of classical OO and modern composition via Traits, the latter two
-because they don't work consistently or properly with a true dictionary type.
+The first three aren't useful because they don't work well with TIBET's powerful
+combination of multi-track OO and composition via Traits, the latter two fall
+short because they don't work consistently or properly with a true dictionary type.
+
+ES6 keywords for types (`class`, `static`, `extends`) don't appear to add much
+value to TIBET code. ES6 classes don't provide the OO + Traits power of TIBET so
+while you're free to use them the resulting classes won't benefit from any of TIBET's
+advances.
+
+ES6 module keywords like `import` and `export` seem useful on the surface but
+it's not clear how well they'll work in practice. For example, things you don't
+export are things you can't test. We'd prefer to test everything and let a
+lint-like process check for things like violations of encapsulation.
 
 <a name="operators" href="#"></a>
 #### Prefer methods over operators where possible.
