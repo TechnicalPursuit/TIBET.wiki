@@ -1216,7 +1216,25 @@ sets its content (innerHTML in this case).
 The `hello:now` tag should display the current time each time we click. It's
 that easy.
 
+#### Recap
+
+In this final section we used the `defineHandler` method to add a signal handler
+to our `hello:now` tag. Our new signal handler updates the tag's time display
+whenever it receives a `UIActivate` signal, expanding the value of our
+reusable component.
+
+As with our previous efforts we didn't have to reload the page to activate this
+behavior, we simply edited the source file and saved our changes and TIBET did
+the rest.
+
+Of special interest is that clicking on a previously rendered tag "just worked".
+There was no need to set up listeners or do other boilerplate coding for events.
+
+
 ## Summary
+
+<img alt="Summary" src="./images/summary.jpg" height="25%" width="25%"/>
+---
 
 This quickstart guide has focused on a central aspect of TIBET development,
 namely creating, refining, and combining custom tags to create reusable
