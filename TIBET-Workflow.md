@@ -686,17 +686,19 @@ set of CouchDB view definitions which must exist in the target database.**
 To create each view we'll use the Futon application which comes built in to
 CouchDB.
 
+Navigate to the project database (`tasker` in our example here`) and select
+'Temporary View...' from the View: menu as shown below.
+
 ---
 <img alt="Futon View Creation" src="./images/task_futon_views.png"/>
 ---
 <div width="100%" align="center">Futon View Creation</div><br/>
 
-Navigate to the project database (`tasker` in our example here`) and select
-'Temporary View...' from the View: menu as shown above.
-
-Using the JavaScript source in each of the the sections below as the 'Map
+Using the JavaScript source in each of the sections below as the 'Map
 Function' copy and paste each view's definition into place and use the 'Save
-As...' button to Save each view using the name provided in each section.
+As...' button to Save each view using the name provided in each section. Note
+you need to use `app` as the 'Design Document' name as shown in the screenshot
+below:
 
 ---
 <img alt="Futon Save View As" src="./images/task_view_saveas.png"/>
