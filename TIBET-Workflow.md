@@ -19,6 +19,8 @@ interface.
 
 ---
 
+##### Create/init a Couch-enabled project
+
 Create a TIBET+CouchDB project using the typical steps:
 
 ```bash
@@ -27,27 +29,17 @@ $ cd tasker
 $ tibet init [--link]
 ```
 
+##### Enable the TDS tasks plugin
+
 With your project initialized, enable the TDS `tasks` plugin:
 
 ```bash
 $ tibet config tds.use.tasks=true
 ```
 
-Make sure CouchDB is running on an accessible host.
+##### Confirm the TDS parameters for CouchDB are set
 
-```bash
-$ curl -X GET http://127.0.0.1:5984
-
-{"couchdb":"Welcome","uuid":"7fc1109a1e23ff100270f46ee4afb887","version":"1.6.0","vendor":{"version":"1.6.0","name":"The
-Apache Software Foundation"}}
-```
-
-**NOTE: Prior to having the admin routes in place you need to ensure that
-your target CouchDB database includes definitions for the [Views](#views)
-described in the [Internals](#internals) section. These views allow the
-TWS to access flow and task definition documents.**
-
-Confirm the TDS parameters for CouchDB are set properly, particularly the
+Verify TIBET's CouchDB parameters, particularly
 scheme, host, port, and db\_name:
 
 ```bash
@@ -64,7 +56,41 @@ $ tibet config couch
 }
 ```
 
-Start the TIBET Data Server:
+##### Make sure CouchDB is running
+
+Use `curl` or a similar command to confirm CouchDB is accessible:
+
+```bash
+$ curl -X GET http://127.0.0.1:5984
+
+{"couchdb":"Welcome","uuid":"7fc1109a1e23ff100270f46ee4afb887","version":"1.6.0","vendor":{"version":"1.6.0","name":"The
+Apache Software Foundation"}}
+```
+
+
+##### Create the project database
+
+Use the `tibet createdb` command to construct the project database.
+
+```bash
+$ tibet createdb
+Delegating to 'tibet make createdb'
+CouchDB base [http://127.0.0.1:5984] ?
+using base url 'http://127.0.0.1:5984'.
+Database name [tasker] ?
+creating database: http://127.0.0.1:5984/tasker
+database ready at http://127.0.0.1:5984/tasker
+Task success: 7400ms.
+```
+
+##### Create the task engine views
+
+Prior to having the admin routes in place you need to ensure that
+your target CouchDB database includes definitions for the [Views](#views)
+described in the [Internals](#internals) section. These views allow the
+TWS to access flow and task definition documents.
+
+##### Start the TIBET Data Server:
 
 ```bash
 $tibet start
@@ -656,6 +682,26 @@ accepting the next task, and the next, until the job completes in some fashion.
 The TWS interacts with CouchDB by manipulating documents and querying the
 document store for information. **The queries used by the TWS rely on a small
 set of CouchDB view definitions which must exist in the target database.**
+
+To create each view we'll use the Futon application which comes built in to
+CouchDB.
+
+---
+<img alt="Futon View Creation" src="./images/task_futon_views.png"/>
+---
+<div width="100%" align="center">Futon View Creation</div><br/>
+
+Navigate to the project database (`tasker` in our example here`) and select
+'Temporary View...' from the View: menu as shown above.
+
+Using the JavaScript source in each of the the sections below as the 'Map
+Function' copy and paste each view's definition into place and use the 'Save
+As...' button to Save each view using the name provided in each section.
+
+---
+<img alt="Futon Save View As" src="./images/task_view_saveas.png"/>
+---
+<div width="100%" align="center">Futon Save View As...</div><br/>
 
 #### Tasks
 
