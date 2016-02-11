@@ -37,6 +37,17 @@ With your project initialized, enable the TDS `tasks` plugin:
 $ tibet config tds.use.tasks=true
 ```
 
+##### Install task plugin dependencies
+
+By default the `mail` task uses nodemailer and the mandrill transport to
+demonstrate sending email as a task. You'll need to install those dependencies
+in your project (as well as any dependencies for s3 and stripe).
+
+```bash
+npm install --save nodemailer
+npm install --save nodemailer-mandrill-transport
+```
+
 ##### Confirm the TDS parameters for CouchDB are set
 
 Verify TIBET's CouchDB parameters, particularly
@@ -77,6 +88,21 @@ $ tibet createdb
 Delegating to 'tibet make createdb'
 CouchDB base [http://127.0.0.1:5984] ?
 using base url 'http://127.0.0.1:5984'.
+Database name [tasker] ?
+creating database: http://127.0.0.1:5984/tasker
+database ready at http://127.0.0.1:5984/tasker
+Task success: 7400ms.
+```
+
+If you get an error stating that `You are not a server admin.` you'll need to
+adjust your parameter values to include a valid username/password combination
+for a CouchDB administrator. We've used 'admin' and 'admin' below:
+
+```bash
+$ tibet createdb
+Delegating to 'tibet make createdb'
+CouchDB base [http://127.0.0.1:5984] ? http://admin:admin@127.0.0.1:5984
+using base url 'http://admin:admin@127.0.0.1:5984'.
 Database name [tasker] ?
 creating database: http://127.0.0.1:5984/tasker
 database ready at http://127.0.0.1:5984/tasker
@@ -155,7 +181,7 @@ the only valid `structure` is `sequence`, meaning an ordered list of tasks.
 curl -X POST \
      -H 'Content-Type: application/json' \
      -d '{"type":"job","flow":"mailbucket","owner":"Team TIBET"}' \
-     http://127.0.0.1:4444/tds/jobs
+     http://127.0.0.1:1407/tds/jobs
 ```
 
 #### Submit a job directly to CouchDB:
@@ -164,7 +190,7 @@ curl -X POST \
 curl -X POST \
      -H 'Content-Type: application/json' \
      -d '{"type":"job", "flow":"mailbucket", "owner":"Team TIBET"}' \
-     http://127.0.0.1:5984/d2d
+     http://127.0.0.1:5984/tasker
 ```
 
 ---
@@ -736,7 +762,7 @@ A view on the 'app' design document named 'jobs' for job-by-flow filtering:
 ```js
 function(doc) {
     if (doc.type === 'job') {
-        emit(doc.name + '::' + doc.owner, doc);
+        emit(doc.flow + '::' + doc.owner, doc);
     }
 }
 ```
