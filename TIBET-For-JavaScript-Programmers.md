@@ -1,5 +1,5 @@
-TIBET isn't JavaScript, it's just written in it. While that sounds extreme in
-some sense it's better to start with this extreme standpoint and work our way
+TIBET isn't JavaScript, it's just written in it. While that sounds extreme,
+it's better to start with this extreme standpoint and work our way
 back to reality.
 
 In reality, TIBET _is_ just JavaScript, there's no TIBET compiler or
@@ -46,11 +46,11 @@ recommended and/or required when developing code for TIBET.
 <a name="toc" href="#"></a>
 ## toc
 
-##### [Modules](#modules1)
+#### [Modules](#modules1)
 - [Don't use 'module' boilerplate in source files.](#boilerplate)
 - [Define modules in TIBET Loader package files.](#packages)
 
-##### [Types](#types1)
+#### [Types](#types1)
 - [Use `defineSubtype()`, not Function instance.](#defineSubtype)
 - [Use `defineAttribute()`, not constructor/prototype properties.](#defineAttribute)
 - [Use `defineMethod()`, not constructor/prototype properties.](#defineMethod)
@@ -58,7 +58,7 @@ recommended and/or required when developing code for TIBET.
 - [Use `callNextMethod()`, not `HardCodedType.method.call()`.](#callNextMethod)
 - [Use `TP.isType()`, not `typeof === 'function'`.](#isType)
 
-##### [Instances](#instances1)
+#### [Instances](#instances1)
 - [Use `construct()`, not `new`, to create instances.](#construct)
 - [Use `get()` not `this.x`.](#get)
 - [Use `set()` not `this.x = y`.](#set)
@@ -66,19 +66,19 @@ recommended and/or required when developing code for TIBET.
 - [Use `TP.isMemberOf()`, not `constructor` checks.](#isMemberOf)
 - [Use `TP.tname()`, not `typeof`.](#tname)
 
-##### [Collections](#collections1)
+#### [Collections](#collections1)
 - [Use `TP.hc()`, not `{}`, for dictionaries.](#hc)
 - [Use `perform()`, not `for/in`, to iterate.](#iterators)
 - [Use `remove\*()`, not `delete`.](#remove)
 
-##### [Comparisons](#comparisons1)
+#### [Comparisons](#comparisons1)
 - [Use `TP.isValid()` or `TP.notValid()` for boolean checks.](#isValid)
 - [Use `TP.isNull()` or `TP.notNull`.](#isNull)
 - [Use `TP.isDefined()` or `TP.notDefined`.](#isDefined)
 - [Use `TP.equal()`, not `==`.](#equal)
 - [Consider `TP.identical()` rather than `===`.](#identical)
 
-##### [Summary](#summary1)
+#### [Summary](#summary1)
 - [Keywords considered harmful. Avoid if possible.](#keywords)
 - [Prefer methods over operators where possible.](#operators)
 - [Raw objects aren't dictionaries. Don't use them as such.](#objects)
@@ -161,6 +161,9 @@ whatsoever.
 ```
 
 Seriously, just type in your code.
+
+The only dependencies in typical TIBET source are that subtypes should be loaded
+after their supertype. That's an easy order to maintain in your package files.
 
 <a name="packages" href="#"></a>
 #### Define modules in TIBET Loader package files.

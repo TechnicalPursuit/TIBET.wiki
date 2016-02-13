@@ -293,9 +293,9 @@ that simply means closing tags and quoting attributes. TIBET handles the rest._
 
 #### Pages vs Tags
 
-Default TIBET applications render `TIBET-INF/boot/xhtml/home.xhtml` as their
-initial screen. In the content of that file there is a single tag specific to
-our application:
+Default TIBET applications render `public/TIBET-INF/boot/xhtml/home.xhtml` as
+their initial screen. In that file there is a single tag specific
+to our application:
 
 ```xhtml
 <hello:app xmlns:hello="urn:app:hello"/>
@@ -1272,4 +1272,5 @@ For information on TIBET-related services see <a href="http://www.technicalpursu
 
 <img alt="The Pup" src="./images/thepup.jpg" height="15%" width="15%"/>
 ---
+
 

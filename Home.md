@@ -69,7 +69,7 @@ TIBET is primarily a client-side technology but it's not your typical
 web client.
 
 We built TIBET for enterprise applications, applications users run as their
-primary task, applications whose users depend on the keyboard and often
+main task, applications whose users depend on the keyboard and often
 disregard the mouse, applications in service for years, applications with dozens
 or hundreds of screens, applications you may be porting from VB, Delphi,
 PowerBuilder or an old mainframe.
@@ -90,9 +90,9 @@ from dozens of disjoint modules:
 | <a href="TIBET-Primitives">Primitives</a> |  | underscore + jquery
 | <a href="TIBET-OO">OO & Traits</a> |  | class.js + traits.js
 | <a href="TIBET-State-Management">State Management</a> |  | javascript-state-machine
-| <a href="TIBET-Services">Services</a> |  | request.js |
 | <a href="TIBET-Localization">Localization/I18N</a> |  | angular |
 | <a href="TIBET-Signaling">Signaling</a> |  | backbone \| postal.js
+| <a href="TIBET-Services">Services</a> |  | request.js |
 | <a href="TIBET-URIs">Data Models</a> |  | backbone \| angular
 | <a href="TIBET-Paths">Access Paths</a> |  | jquery + jsonpath + xpath.js
 | <a href="TIBET-Templating">Templating</a> |  | handlebars \| angular
@@ -100,6 +100,7 @@ from dozens of disjoint modules:
 | <a href="TIBET-Tag-System">Custom Tags</a> |  | angular
 | <a href="TIBET-Routing">Routing & History</a> |  | director + history.js \| angular
 | <a href="TIBET-Permissions">Permissions</a> |  | - |
+| <a href="TIBET-Devices">Keyboard/Mouse</a> |  | - |
 | <a href="TIBET-XControls">Widgets/Controls</a> |  | bootstrap \| react
 
 Additional TIBET modules cover a variety of enterprise standards you
