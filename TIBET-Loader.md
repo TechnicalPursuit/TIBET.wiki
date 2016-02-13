@@ -1,5 +1,3 @@
-## Introduction
-
 TIBET's loader is built to boot your applications from the file system,
 from the HTML5 application cache, or from any HTTP-compliant server. This latter
 option includes booting TIBET directly from CouchDB, a NoSQL database with a
@@ -18,7 +16,230 @@ CLI](TIBET-Command-Line) and TIBET's IDE, the [TIBET
 Sherpa](TIBET-Sherpa). All of TIBET's tools can make use of the Loader's
 package metadata.
 
+<a name="tldr" href="#"></a>
+## tl;dr
 
+TIBET has it's own resource loader and packaging subsystem, eliminating the need
+for `require`, `define`, and other loading boilerplate in your source code
+files.
+
+The TIBET Loader is found in the `tibet_loader.js` script (or its minified
+version). When your application starts it loads the loader and the loader loads
+your application.
+
+TIBET package files and their `package`, `config`, and various resource tags
+define load packages and are found in `~app_cfg` (normally
+`public/TIBET-INF/cfg`).
+
+TIBET's `boot.*` parameters drive most of the loader's runtime operation, which
+includes options for progress screens, logins, pausing, logging, etc.
+
+TIBET projects default the various settings and configuration so you normally
+don't need to interact directly with the loader.
+
+<a name="toc" href="#"></a>
+## toc
+
+#### [Loader Cookbook](#cookbook)
+- [Show The Boot Log On Launch](#showonlaunch)
+- [Log At A Detailed Level During Boot](#loglevel)
+- [Log To The Browser Console](#logconsole)
+- [Pause After Loading/Before Starting](#pauseonload)
+- [Disable URL Argument Parsing](#disableurl)
+- [Load Unminified Code](#unminified)
+- [Load Unpackaged ("live") Code](#unpackaged)
+
+#### [Loader Activation](#activation)
+
+#### [Loader Framing](#framing)
+- [The `index.html` file](#indexhtml)
+- [The Code Frame](#codeframe)
+
+#### [Loader Stages](#stages)
+- [Prelaunch](#prelaunch)
+- [Configuring](#configuring)
+- [Expanding](#expanding)
+- [Import (Phase One)](#phaseone)
+- [Import (Paused)](#importpaused)
+- [Import (Phase Two)](#phasetwo)
+- [Paused](#paused)
+- [Activating](#activating)
+- [Initializing](#initializing)
+- [Rendering](#rendering)
+- [Liftoff](#liftoff)
+- [Stopped](#stopped)
+
+#### [Loader Profiles](#profiles)
+- [boot.profile](#bootprofile)
+- [boot.config](#bootconfig)
+
+#### [Loader Packages](#packages)
+- [Package Files](#packagefiles)
+- [`<package/>` Tags](#packagetags)
+- [`<config/>` Tags](#configtags)
+- [`<script/>` Tags](#scripttags)
+- [`<property/>` Tags](#propertytags)
+- [`<echo/>` Tags](#echotags)
+- [Package Examples](#examples)
+
+#### [Virtual Paths](#virtualpaths)
+
+#### [Conditional Loading](#conditional)
+
+#### [Loader Screens](#screens)
+- [The Boot Page](#bootpage)
+- [Boot Page CSS](#bootpagecss)
+- [Missing Boot UI](#missingbootui)
+
+#### [Loader Configuration](#configuration)
+
+#### [Loader Integration](#integration)
+
+
+<a name="cookbook" href="#"></a>
+## Loader Cookbook
+
+Below are a few common things you may want to try out:
+
+<a name="showonlaunch" href="#"></a>
+#### Show The Boot Log On Launch
+
+Set `boot.showlog` to true:
+
+```
+http://127.0.0.1:1407#?boot.showlog
+```
+
+---
+<img alt="TIBET boot.showlog=true" src="./images/boot.showlog_info.png"/>
+---
+<div width="100%" align="center">#boot.showlog</div><br/>
+
+By default the boot log will display messages output at the `TP.SYSTEM` level, a
+level reserved for system messages from TIBET.
+
+
+<a name="loglevel" href="#"></a>
+#### Log At A Detailed Level During Boot
+
+Set `boot.level` to a specific value from the list:
+
+```
+TP.ALL = 'ALL';
+TP.TRACE = 'TRACE';
+TP.DEBUG = 'DEBUG';
+TP.INFO = 'INFO';
+TP.WARN = 'WARN';
+TP.ERROR = 'ERROR';
+TP.SEVERE = 'SEVERE';
+TP.FATAL = 'FATAL';
+TP.SYSTEM = 'SYSTEM';
+TP.OFF = 'OFF';
+```
+
+Note that you can use uppercase or lowercase level names:
+
+```
+http://127.0.0.1:1407#?boot.level=trace
+```
+
+---
+<img alt="TIBET boot.showlog=true" src="./images/boot.showlog_trace.png"/>
+---
+<div width="100%" align="center">#boot.showlog&boot.level=trace</div><br/>
+
+When logging at `TP.TRACE` level the boot log will show you each file and inline
+script it loads, in order.
+
+
+<a name="logconsole" href="#"></a>
+#### Log To The Browser Console
+
+Set `boot.consolelog` to true, or use it on the URL:
+
+```
+http://127.0.0.1:1407#?boot.consolelog
+```
+
+---
+<img alt="TIBET boot.consolelog=true" src="./images/boot.consolelog_trace.png"/>
+---
+<div width="100%" align="center">#boot.consolelog&boot.level=trace</div><br/>
+
+Console-directed logging can be extremely useful if you've modified the boot
+screens or made other changes to the default TIBET startup infrastructure.
+
+
+<a name="pauseonload" href="#"></a>
+#### Pause After Loading/Before Starting
+
+Set `boot.pause` to true, or use it on the URL:
+
+```
+http://127.0.0.1:1407#?boot.pause
+```
+
+---
+<img alt="TIBET boot.showlog=true" src="./images/boot.pause.png"/>
+---
+<div width="100%" align="center">#boot.showlog</div><br/>
+
+Boot with your debugger closed so you don't wait too long, then open it, set
+your breakpoints, get yourself set, and then yes, just click the play/pause
+button :).
+
+
+<a name="disableurl" href="#"></a>
+#### Disable URL Argument Parsing
+
+Set `boot.nourlargs` to true via `tibet config` or `TP.sys.launch`:
+
+Via `tibet config` on the command line:
+
+```
+$ tibet config boot.nourlargs=true
+```
+
+Via `TP.sys.launch` in your `index.html` file:
+
+```
+...
+<body onload="init()">
+...
+<script src="./node_modules/tibet/lib/src/tibet_loader.min.js"></script>
+<script>
+//<![CDATA[
+function init() {
+    TP.boot.launch({ boot: { nourlargs: true }});
+}
+//]]>
+</script>
+...
+</body>
+...
+```
+
+<a name="unminified" href="#"></a>
+#### Load Unminified Code
+
+Set `boot.unminified` to true:
+
+```
+http://127.0.0.1:1407#?boot.unminified
+```
+
+<a name="unpackaged" href="#"></a>
+#### Load Unpackaged ("live") Code
+
+Set `boot.unpackaged` to true:
+
+```
+http://127.0.0.1:1407#?boot.unpackaged
+```
+
+
+
+<a name="activation" href="#"></a>
 ## Loader Activation
 
 TIBET applications load in response to invoking the `TP.boot.launch` method
@@ -55,12 +276,16 @@ operation. As a result the TIBET loader expects certain framing elements to work
 effectively.
 
 
+<a name="framing" href="#"></a>
 ## Loader Framing
 
 Like most web applications, TIBET applications start out from `index.html`. The
 TIBET difference is that you rarely edit this file since it defines
 framing to isolate code and data for single-page applications and reduce reload
 overhead.
+
+<a name="indexhtml" href="#"></a>
+#### The `index.html` file
 
 Here's the relevant UI framing from the default `index.html` file:
 
@@ -85,6 +310,7 @@ During loading your application typically displays content in the `UIBOOT`
 application code has loaded your project's root page loads and the `UIROOT`
 `<iframe>` becomes active.
 
+<a name="codeframe" href="#"></a>
 #### The Code Frame
 
 We mentioned `UIBOOT` and `UIROOT`, the two `<iframe>` elements TIBET uses to
@@ -100,6 +326,7 @@ remains isolated in `UIROOT`, allowing you to completely reload the UI without
 impacting any shared code or data. Your code and data persist regardless of UI
 changes.
 
+<a name="stages" href="#"></a>
 ## Loader Stages
 
 The TIBET Loader actually operates by iterating through a sequence of stages,
@@ -124,6 +351,7 @@ Here's the complete list of stages, in order, along with their general role:
 }
 ```
 
+<a name="prelaunch" href="#"></a>
 ##### Prelaunch
 
 The `prelaunch` stage verifies the current browser environment is supported.
@@ -131,6 +359,7 @@ Verification involves a combination of feature detection and browser version
 checks. If the application cannot be run the launch is halted and an
 error message is displayed.
 
+<a name="configuring" href="#"></a>
 ##### Configuring
 
 TIBET is an integrated system and the Loader is no exception.
@@ -140,6 +369,7 @@ Configuration](TIBET-Configuration) data. The `configuring` stage handles
 loading configuration data, checking launch options, parsing url arguments, and
 ensuring the system is configured.
 
+<a name="expanding" href="#"></a>
 ##### Expanding
 
 Loader profiles are essentially file names which point to TIBET package files
@@ -149,6 +379,7 @@ loading.
 
 Production profiles normally reference a flat manifest to minimize overhead.
 
+<a name="phaseone" href="#"></a>
 ##### Import (Phase One)
 
 The TIBET framework operates in terms of two logical packages: lib and app.
@@ -163,6 +394,7 @@ packages and uses `import_phase_one` to load static/shared library code.
 
 While in this phase the configuration parameter `boot.phaseone` is true.
 
+<a name="importpaused" href="#"></a>
 ##### Import (Paused)
 
 Perception is 9/10ths of reality and perceived performance is a key perception
@@ -177,6 +409,7 @@ The `import_paused` phase is a pause state specific to scenarios where the
 application wants to load shared code early, perhaps from the HTML5 cache, and
 only load the remaining code once a proper response from the server is received.
 
+<a name="phasetwo" href="#"></a>
 ##### Import (Phase Two)
 
 The `import_phase_two` stage is typically used to load application-specific
@@ -189,6 +422,7 @@ get the latest stable release of library code.
 
 While in this phase the configuration parameter `boot.phasetwo` is true.
 
+<a name="paused" href="#"></a>
 ##### Paused
 
 Once all application code has finished loading the Loader will check the
@@ -199,6 +433,7 @@ cause dramatically slower load times.
 
 Click the default boot UI's "play/pause" icon to complete the startup sequence.
 
+<a name="activating" href="#"></a>
 ##### Activating
 
 The `activating` phase configures onunload hooks to ensure the user is prompted
@@ -207,6 +442,7 @@ the TIBET framework's startup routine.
 
 At this point control actually moves from the Loader into the TIBET framework.
 
+<a name="initializing" href="#"></a>
 ##### Initializing
 
 TIBET is a heavily object-oriented framework with hundreds of types. Before
@@ -214,6 +450,7 @@ triggering your application class to `start()` all types with an `initialize`
 method have that method run so they can do any post-loading/pre-start
 initialization required.
 
+<a name="rendering" href="#"></a>
 ##### Rendering
 
 The `rendering` phase is responsible for getting your application's UI ready for
@@ -281,6 +518,7 @@ Further, having an application tag implies that there's little reason to alter
 application tag is.
 
 
+<a name="liftoff" href="#"></a>
 ##### Liftoff
 
 This is the final stage, which performs no processing but is simply a way of
@@ -290,6 +528,7 @@ This phase is set by the TIBET framework once the UI has fully loaded and the
 application has finished running its `start()` method. For more on the framework
 startup sequence see the documentation for the `TP.core.Application` type.
 
+<a name="stopped" href="#"></a>
 ##### Stopped
 
 There's one other stage the loader can find itself in...which hopefully you'll
@@ -306,12 +545,14 @@ logged at the `FATAL` level, and the other is that `boot.fatalistic` is true and
 an error in a framework phase (activating, initializing, rendering) is logged.
 
 
+<a name="profiles" href="#"></a>
 ## Loader Profiles
 
 When the Loader starts it relies on configuration settings to help it determine
 what to load and how to load it. The most important of these Loader-centric
 configuration settings are the `boot.profile` and `boot.config` values.
 
+<a name="bootprofile" href="#"></a>
 #### boot.profile
 
 The `boot.profile` setting tells the Loader which TIBET package file to read.
@@ -337,6 +578,7 @@ extension to arrive at `~app_cfg/development.xml`.
 
 This value defaults to `standard` and hence `~app_cfg/standard.xml`.
 
+<a name="bootconfig" href="#"></a>
 #### boot.config
 
 Along with the `boot.profile` the Loader needs a value for `boot.config` which
@@ -367,6 +609,7 @@ The `boot.config` value defaults to the value of the `default` attribute on the
 <a name="packages" href="#"></a>
 ## Loader Packages
 
+<a name="packagefiles" href="#"></a>
 #### Package Files
 
 A package file is an XML file containing at least one root `<package/>` tag and
@@ -413,6 +656,7 @@ As you can see from this package file the lib vs. app pattern is very clear. The
 `tibet.xml` packages provide configurations of library code while the `app.xml`
 packages provide configurations of your application code.
 
+<a name="packagetags" href="#"></a>
 #### `<package/>` Tags
 
 A root `<package/>` tag provides information about the package such as the
@@ -438,6 +682,7 @@ The following entry refers to the `app.xml` package's `tests` config:
 <package src="app.xml" config="tests"/>
 ```
 
+<a name="configtags" href="#"></a>
 #### `<config/>` Tags
 
 A TIBET `<config/>` tag defines a specific set of resources to load and any
@@ -482,6 +727,7 @@ The third `<config/>` is identified as `app_img` and contains three `<script/>`
 elements which reference source code residing in the application's source
 directory (referenced here as `~app_src`, another path configuration value).
 
+<a name="scripttags" href="#"></a>
 #### `<script/>` Tags
 
 Loader `<script/>` tags are similar to typical script tags with the exception
@@ -528,6 +774,7 @@ module used by the TIBET test harness to load it properly:
 </config>
 ```
 
+<a name="propertytags" href="#"></a>
 #### `<property/>` Tags
 
 The `<property/>` tag gives you a way of setting [TIBET
@@ -559,6 +806,7 @@ configure them to be run in phase one and as the first part of a larger config:
 </config>
 ```
 
+<a name="echotags" href="#"></a>
 #### `<echo/>` Tags
 
 An `<echo/>` tag gives you a simple way to inject your own messages into the
@@ -570,12 +818,14 @@ log:
 
 You can use the `level` attribute to set a TIBET log level for the message.
 
+<a name="packageexamples" href="#"></a>
 #### Package Examples
 
 For more examples of usage see the package files in an application's
 TIBET-INF/cfg directory or in the TIBET library's lib/cfg directory.
 
 
+<a name="virtualpaths" href="#"></a>
 ## Virtual Paths
 
 We've seen/used configuration values beginning with a `~` (tilde) in a few
@@ -598,6 +848,7 @@ $ tibet config path.lib_boot
 {app_directory}/node_modules/tibet/TIBET-INF/boot
 ```
 
+<a name="conditional" href="#"></a>
 ## Conditional Loading
 
 For every tag it comes across the Loader checks for `if` and `unless`
@@ -635,6 +886,77 @@ attribute used by the `tibet lint` command here; both are good examples of
 leveraging the Loader's package descriptions for more than loading.
 
 
+<a name="screens" href="#"></a>
+## Loader Screens
+
+The TIBET Loader doesn't just load code, it also provides a variety of ways to
+get visual feedback during the boot process. For example, on startup TIBET will
+display a default load screen and interactive progress bar during loading:
+
+---
+<img alt="TIBET import screen" src="./images/hello_launch.png"/>
+---
+<div width="100%" align="center">TIBET Launch</div><br/>
+
+<a name="bootpage" href="#"></a>
+#### The Boot Page
+
+What you see while you boot is controlled by a variety of factors but the most
+important is simply the file which is placed in the `UIBOOT` frame.
+
+The default `UIBOOT` page is `TIBET-INF/boot/xhtml/UIBOOT.xhtml`. This value
+is set in your project's `index.html` file as you may recall. Changing it to
+point to any other page is a simple way to change your application's boot
+screen.
+
+<a name="bootpagecss" href="#"></a>
+#### Boot Page CSS
+
+Rather than altering the page you could simply manipulate the CSS which affects
+it. Your project's `app.css` file, typically found in `styles/app.css`, is
+loaded in your `UIBOOT.xhtml`, `UIROOT.xhtml`, and `home.xhtml` files for this
+reason.
+
+The `UIBOOT.xhtml` file contains a number of elements whose `id` values begin
+with `BOOT-` giving you an easy handle to most of them.
+
+For example, you can turn off display of everything but the standard Loader
+progress bar using the following CSS in your project's `app.css` file:
+
+```
+#BOOT-IMAGE, #BOOT-SPLASH, #BOOT-HEAD, #BOOT-SUBHEAD {
+    display: none;
+}
+```
+
+---
+<img alt="TIBET import screen" src="./images/boot.css.png"/>
+---
+<div width="100%" align="center">Boot CSS Updates</div><br/>
+
+Obviously you can use this approach to change images, alter colors, fonts, etc.
+to meet the needs of your project.
+
+<a name="missingui" href="#"></a>
+#### Missing Boot UI
+
+The boot parameters which define IDs for UI elements help the loader find those
+elements in the `UIBOOT` frame. If the elements aren't found the Loader simply
+continues. This allows the Loader to run regardless of how you decide to
+manipulate the UI page.
+
+As a test you can "turn off" a lot of the boot UI interactions by altering the
+ID the Loader is looking for so to something that can't be found.
+
+```
+http://127.0.0.1:1407#?boot.uiboot=MISSING
+```
+
+In this latter case you might want to combine that flag with some CSS
+alterations so your users don't see the prelaunch phase display. The key point
+is you have complete control over the boot UI.
+
+<a name="configuration" href="#"></a>
 ## Loader Configuration
 
 The Loader both installs and leverages the [TIBET
@@ -702,208 +1024,8 @@ Documentation for the individual flags is currently sparse, but you can get a
 decent idea of how each flag is used by looking at the content of
 `~lib_boot/tibet_cfg.js`.
 
-## Loader Cookbook
 
-Below are a few common things you may want to try out:
-
-#### Show The Boot Log On Launch
-
-Set `boot.showlog` to true:
-
-```
-http://127.0.0.1:1407#?boot.showlog
-```
-
----
-<img alt="TIBET boot.showlog=true" src="./images/boot.showlog_info.png"/>
----
-<div width="100%" align="center">#boot.showlog</div><br/>
-
-By default the boot log will display messages output at the `TP.SYSTEM` level, a
-level reserved for system messages from TIBET.
-
-
-#### Log At A Detailed Level During Boot
-
-Set `boot.level` to a specific value from the list:
-
-```
-TP.ALL = 'ALL';
-TP.TRACE = 'TRACE';
-TP.DEBUG = 'DEBUG';
-TP.INFO = 'INFO';
-TP.WARN = 'WARN';
-TP.ERROR = 'ERROR';
-TP.SEVERE = 'SEVERE';
-TP.FATAL = 'FATAL';
-TP.SYSTEM = 'SYSTEM';
-TP.OFF = 'OFF';
-```
-
-Note that you can use uppercase or lowercase level names:
-
-```
-http://127.0.0.1:1407#?boot.level=trace
-```
-
----
-<img alt="TIBET boot.showlog=true" src="./images/boot.showlog_trace.png"/>
----
-<div width="100%" align="center">#boot.showlog&boot.level=trace</div><br/>
-
-When logging at `TP.TRACE` level the boot log will show you each file and inline
-script it loads, in order.
-
-
-#### Log To The Browser Console
-
-Set `boot.consolelog` to true, or use it on the URL:
-
-```
-http://127.0.0.1:1407#?boot.consolelog
-```
-
----
-<img alt="TIBET boot.consolelog=true" src="./images/boot.consolelog_trace.png"/>
----
-<div width="100%" align="center">#boot.consolelog&boot.level=trace</div><br/>
-
-Console-directed logging can be extremely useful if you've modified the boot
-screens or made other changes to the default TIBET startup infrastructure.
-
-
-#### Pause After Loading/Before Starting
-
-Set `boot.pause` to true, or use it on the URL:
-
-```
-http://127.0.0.1:1407#?boot.pause
-```
-
----
-<img alt="TIBET boot.showlog=true" src="./images/boot.pause.png"/>
----
-<div width="100%" align="center">#boot.showlog</div><br/>
-
-Boot with your debugger closed so you don't wait too long, then open it, set
-your breakpoints, get yourself set, and then yes, just click the play/pause
-button :).
-
-
-#### Disable URL Argument Parsing
-
-Set `boot.nourlargs` to true via `tibet config` or `TP.sys.launch`:
-
-Via `tibet config` on the command line:
-
-```
-$ tibet config boot.nourlargs=true
-```
-
-Via `TP.sys.launch` in your `index.html` file:
-
-```
-...
-<body onload="init()">
-...
-<script src="./node_modules/tibet/lib/src/tibet_loader.min.js"></script>
-<script>
-//<![CDATA[
-function init() {
-    TP.boot.launch({ boot: { nourlargs: true }});
-}
-//]]>
-</script>
-...
-</body>
-...
-```
-
-#### Load Unminified Code
-
-Set `boot.unminified` to true:
-
-```
-http://127.0.0.1:1407#?boot.unminified
-```
-
-#### Load Unpackaged ("live") Code
-
-Set `boot.unpackaged` to true:
-
-```
-http://127.0.0.1:1407#?boot.unpackaged
-```
-
-## Loader Screens
-
-The TIBET Loader doesn't just load code, it also provides a variety of ways to
-get visual feedback during the boot process. For example, on startup TIBET will
-display a default load screen and interactive progress bar during loading:
-
----
-<img alt="TIBET import screen" src="./images/hello_import.png"/>
----
-<div width="100%" align="center">TIBET Launch</div><br/>
-
-#### Altering The Boot UI
-
-###### The Boot Page
-
-What you see while you boot is controlled by a variety of factors but the most
-important is simply the file which is placed in the `UIBOOT` frame.
-
-The default `UIBOOT` page is `TIBET-INF/boot/xhtml/UIBOOT.xhtml`. This value
-is set in your project's `index.html` file as you may recall. Changing it to
-point to any other page is a simple way to change your application's boot
-screen.
-
-###### Boot Page CSS
-
-Rather than altering the page you could simply manipulate the CSS which affects
-it. Your project's `app.css` file, typically found in `styles/app.css`, is
-loaded in your `UIBOOT.xhtml`, `UIROOT.xhtml`, and `home.xhtml` files for this
-reason.
-
-The `UIBOOT.xhtml` file contains a number of elements whose `id` values begin
-with `BOOT-` giving you an easy handle to most of them.
-
-For example, you can turn off display of everything but the standard Loader
-progress bar using the following CSS in your project's `app.css` file:
-
-```
-#BOOT-IMAGE, #BOOT-SPLASH, #BOOT-HEAD, #BOOT-SUBHEAD {
-    display: none;
-}
-```
-
----
-<img alt="TIBET import screen" src="./images/boot.css.png"/>
----
-<div width="100%" align="center">Boot CSS Updates</div><br/>
-
-Obviously you can use this approach to change images, alter colors, fonts, etc.
-to meet the needs of your project.
-
-###### Missing Boot UI
-
-The boot parameters which define IDs for UI elements help the loader find those
-elements in the `UIBOOT` frame. If the elements aren't found the Loader simply
-continues. This allows the Loader to run regardless of how you decide to
-manipulate the UI page.
-
-As a test you can "turn off" a lot of the boot UI interactions by altering the
-ID the Loader is looking for so to something that can't be found.
-
-```
-http://127.0.0.1:1407#?boot.uiboot=MISSING
-```
-
-In this latter case you might want to combine that flag with some CSS
-alterations so your users don't see the prelaunch phase display. The key point
-is you have complete control over the boot UI.
-
-
+<a name="integration" href="#"></a>
 ## Loader Integration
 
 One final thing to be aware of is that the package files used by the Loader are
