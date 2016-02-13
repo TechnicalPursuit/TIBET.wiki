@@ -10,6 +10,12 @@ During loading all logging is handled by the Loader's low-level logging facility
 aka "the boot log". Once the system starts all logging transitions to the TP.log
 subsystem.
 
+Every component and layer of TIBET seamlessly integrates with both TIBET's
+configuration and logging subsystems, meaning you have access to detailed
+information about TIBET operation, information you can control, capture, and
+leverage, information that's often missing from frameworks that don't include
+integrated logging.
+
 <a name="tldr" href="#"></a>
 ## tl;dr
 

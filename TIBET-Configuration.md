@@ -5,7 +5,9 @@ and deployment.
 
 TIBET uses an integrated configuration subsystem that shares configuration data
 between the command line tools, client stack, TIBET Data Server, and
-TIBET shell.
+TIBET shell. TIBET's unified approach to configuration data provides numerous
+advantages since it allows every aspect of TIBET to work with a common set of
+tools and data values.
 
 <a name="tldr" href="#"></a>
 ## tl;dr

@@ -1,20 +1,17 @@
-TIBET's loader is built to boot your applications from the file system,
-from the HTML5 application cache, or from any HTTP-compliant server. This latter
-option includes booting TIBET directly from CouchDB, a NoSQL database with a
-native HTTP interface, in what is essentially a pure Client/Server approach
-specific to leveraging NoSQL and the Web.
+TIBET's Loader loads application resources from the file system, the HTML5
+application cache, or any HTTP-compliant server. This latter option includes
+booting TIBET directly from CouchDB, a NoSQL database with a native HTTP
+interface, in what is essentially a pure Client/Server approach specific to
+leveraging NoSQL and the Web.
 
-The Loader uses a profile-driven approach which lets you alter the scripts
-and other resources it loads based on [TIBET Configuration](TIBET-Configuration)
-data and runtime parameters. The loader also chooses resources based on the
-operating system, browser, user language, etc. allowing applications to load
-environmentally "localized" resources.
+A central advantage of TIBET's approach to resource loading is that you do not
+use module boilerplate in your source files. Instead, TIBET lets you create
+specific package definitions which define how and when a particular resource
+should be loaded.
 
-As part of the TIBET ecosystem, the Loader's package and configuration files not
-only drive application loading but are also leveraged by the [TIBET
-CLI](TIBET-Command-Line) and TIBET's IDE, the [TIBET
-Sherpa](TIBET-Sherpa). All of TIBET's tools can make use of the Loader's
-package metadata.
+TIBET package definitions not only inform the Loader, they are shared by the
+TIBET CLI including tools like `tibet rollup`, `tibet package`, `tibet lint` and
+others.
 
 <a name="tldr" href="#"></a>
 ## tl;dr
