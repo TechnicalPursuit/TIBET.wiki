@@ -40,12 +40,14 @@ $ tibet config tds.use.tasks=true
 ##### Install task plugin dependencies
 
 By default the `mail` task uses nodemailer and the mandrill transport to
-demonstrate sending email as a task. You'll need to install those dependencies
+demonstrate sending email as a task. And the 's3' task uses the Amazon AWS
+NodeJS tools to communicate with S3. You'll need to install those dependencies
 in your project (as well as any dependencies for s3 and stripe).
 
 ```bash
 npm install --save nodemailer
 npm install --save nodemailer-mandrill-transport
+npm install --save aws-sdk
 ```
 
 ##### Confirm the TDS parameters for CouchDB are set
