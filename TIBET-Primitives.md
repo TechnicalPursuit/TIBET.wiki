@@ -1,21 +1,65 @@
-## Introduction
-
 TIBET is a layered system whose functionality builds from the bottom up with
 increasing levels of abstraction as you go higher in the framework.
-
-At the top level of abstraction is TIBET's [Tag System](TIBET-Tag-System).
-Working at this level allows you work largely with reusable custom markup rather
-than JavaScript.
-
-Below the tag layer is TIBET's [OO Layer](TIBET-OO), an unmatched blend of
-classical OO and traits that lets you create powerful, reusable, extensible
-types for your applications while leveraging hundreds of types TIBET already
-provides.
 
 At the lowest level are TIBET's "primitives", functions that provide core
 functionality as well as a low-level interface to, and encapsulation of,
 native browser APIs. These functions are all found on TIBET's `TP` root object.
 
+By building on a common set of primitives TIBET has been able to support
+browsers and their evolution since 1999, that's 17 years of evolution in the
+browser market without the need for anything but porting the primitive layer
+from browser to browser.
+
+<a name="tldr" href="#"></a>
+## tl;dr
+
+TIBET is designed as a layered system of primitives, object types, and tags.
+This layered design approach has allowed TIBET to survive 17 years of evolution
+in browsers and their APIs with minimal impact on public APIs.
+
+You can think of TIBET's primitive layer as being somewhat similar to shim
+libraries such as underscore, lodash, etc. however TIBET's primitives cover a
+much broader spectrum of functionality and are fully integrated with TIBET's
+configuration, logging, and exception handling infrastructure.
+
+Becoming familiar with the TIBET primitive layer is central to becoming
+effective with TIBET and avoiding long-term maintenance issues. Your best tools
+for this are `tibet apropos` and `tibet reflect` which provide runtime access to
+TIBET docs.
+
+<a name="toc" href="#"></a>
+## toc
+
+#### [The TP Object](#tp)
+- [TP Constants](#constants)
+- [TP Namespaces](#namespaces)
+- [The TIBET "VM"](#tibetvm)
+
+#### [Primitive Documentation](#documentation)
+- [tibet apropos](#apropos)
+- [tibet reflect](#reflect)
+
+#### [Primitive Categories](#categories)
+- [Query Primitives](#query)
+- [DOM Primitives](#dom)
+- [Event Primitives](#event)
+- [Serialization Primitives](#serialization)
+- [Markup Primitives](#markup)
+- [Communication Primitives](#communication)
+- [URI Primitives](#uri)
+- [Testing Primitives](#testing)
+- [Branching (Ternary) Primitives](#branching)
+- [Object Primitives](#object)
+- [Construct() Primitives](#construct)
+- [Conversion Primitives](#conversion)
+- [Definition Primitives](#definition)
+- [Access Primitives](#access)
+- [Signaling Primitives](#signaling)
+- [Logging Primitives](#logging)
+- [Matrix Primitives](#matrix)
+- [Utility Primitives](#utility)
+
+<a name="tp" href="#"></a>
 ## The TP Object
 
 All of TIBET's library functionality is rooted on a single global, the `TP`
@@ -28,6 +72,7 @@ The primary content of the `TP` object centers around three things:
 - namespaces, and
 - primitives.
 
+<a name="constants" href="#"></a>
 #### TP Constants
 
 TIBET is a comprehensive system and we don't like magic numbers or strings. As a
@@ -47,6 +92,7 @@ create one of your own. There are roughly 600 of them defined.
 Most `TP` constants are used internally and aren't necessary for authoring. When
 a `TP` constant is needed you'll find it covered in task-specific documentation.
 
+<a name="namespaces" href="#"></a>
 #### TP Namespaces
 
 Functionality in TIBET is organized around namespaces in more ways than one.
@@ -118,13 +164,7 @@ TP.sig        //  Signal types
 TP.test       //  TIBET's test harness
 ```
 
-
-## TP Primitives
-
-The bulk of functionality on the `TP` object is found in functions we refer to
-as "primitives", a nod to the Smalltalk environment which inspired a
-lot of TIBET.
-
+<a name="tibetvm" href="#"></a>
 #### The TIBET "VM"
 
 A portion of TIBET's primitive layer forms a kind of TIBET virtual machine in
@@ -150,12 +190,14 @@ properties, `$` for "private" properties, and `_` for "protected" properties.
 These conventions aren't strictly enforced but you should respect them and avoid
 using internal or private features.
 
+<a name="documentation" href="#"></a>
 ## Primitive Documentation
 
 For API documentation TIBET leverages its runtime system and the `tibet reflect`
 and `tibet apropos` commands. This approach lets you query your version of TIBET
 for the specific documentation for any function in the system.
 
+<a name="apropos" href="#"></a>
 #### tibet apropos
 
 When you know a word or phrase you're interested in but are unsure about what
@@ -193,6 +235,7 @@ Finished in 6519 ms w/TSH exec time of 2307 ms.
 Note that the numbers after each line represent the count of references to the
 search term you used.
 
+<a name="reflect" href="#"></a>
 #### tibet reflect
 
 When you know the name of a method, perhaps thanks to using `tibet apropos`, you
@@ -223,8 +266,11 @@ function json(anObject)
 Finished in 3903 ms w/TSH exec time of 52 ms.
 ```
 
+<a name="categories" href="#"></a>
+## Primitive Categories
 
-## Query Primitives
+<a name="query" href="#"></a>
+#### Query Primitives
 
 Somewhat analogous to `$` from jquery, but supporting not only CSS but XPath,
 JSONPath, and TIBET object identifier (OID) searches:
@@ -237,7 +283,8 @@ byPath
 bySystemId
 ```
 
-## DOM Primitives
+<a name="dom" href="#"></a>
+#### DOM Primitives
 
 From HTML to XHTML you can operate on any aspect of the DOM or related Window
 objects including full support for namespace-qualified XML operations:
@@ -639,7 +686,8 @@ windowResetLocation
 windowStopLoading
 ```
 
-## Event Primitives
+<a name="event" href="#"></a>
+#### Event Primitives
 
 Events are normalized by TIBET across browsers to ensure consistency and can be
 queried, manipulated, or created to meet your needs:
@@ -678,7 +726,8 @@ eventSetType
 eventStopPropagation
 ```
 
-## Serialization Primitives
+<a name="serialization" href="#"></a>
+#### Serialization Primitives
 
 Conversions to/from JSON or XMLRPC strings:
 
@@ -694,7 +743,8 @@ json2xmlrpc
 jsonsrc
 ```
 
-## Markup Primitives
+<a name="markup" href="#"></a>
+#### Markup Primitives
 
 Working with HTML, XHTML, and XML from a node or string perspective:
 
@@ -737,7 +787,8 @@ xml2js
 xml2json
 ```
 
-## Communication Primitives
+<a name="communication" href="#"></a>
+#### Communication Primitives
 
 Support functionality for HTTP, WebDAV, and WebSocket communication:
 
@@ -796,7 +847,8 @@ webdavUnlock
 webdavVersionControl
 ```
 
-## URI Primitives
+<a name="uri" href="#"></a>
+#### URI Primitives
 
 Processing both URI strings and TIBET's URI instances:
 
@@ -832,7 +884,8 @@ uriTransformNode
 uriWithRoot
 ```
 
-## Testing Primitives
+<a name="testing" href="#"></a>
+#### Testing Primitives
 
 Type checks, content checks, and other focused object testing:
 
@@ -925,7 +978,8 @@ notTrue
 notValid
 ```
 
-## Branching (Ternary) Primitives
+<a name="branching" href="#"></a>
+#### Branching (Ternary) Primitives
 
 Utility functions which replace or support low-level ternary operations:
 
@@ -949,7 +1003,8 @@ ifUndefined
 ifWarn
 ```
 
-## Object Primitives
+<a name="object" href="#"></a>
+#### Object Primitives
 
 Fun with objects of any type. These utilities let you convert to string form,
 query for ID, type, or keys, and perform numerous other useful operations on
@@ -996,7 +1051,8 @@ objectXMLNode
 objectXMLString
 ```
 
-## Construct() Primitives
+<a name="construct" href="#"></a>
+#### Construct() Primitives
 
 Shortcuts for TIBET's construct calls for common types:
 
@@ -1038,7 +1094,8 @@ xhr
 xpc
 ```
 
-## Conversion Primitives
+<a name="conversion" href="#"></a>
+#### Conversion Primitives
 
 Format conversions of various forms:
 
@@ -1063,7 +1120,8 @@ utf8decode
 utf8encode
 ```
 
-## Definition Primitives
+<a name="definition" href="#"></a>
+#### Definition Primitives
 
 Metadata definition support. NOTE that some of these are actually direct
 methods on TP but most support TIBET`s OO layer:
@@ -1086,7 +1144,8 @@ definePrimitive
 defineSlot
 ```
 
-## Access Primitives
+<a name="access" href="#"></a>
+#### Access Primitives
 
 Getters designed to work with generic object types:
 
@@ -1116,7 +1175,8 @@ getTestSuites
 getTypeNames
 ```
 
-## Signaling Primitives
+<a name="signaling" href="#"></a>
+#### Signaling Primitives
 
 Support for general signaling. Most signaling can and should be done directly
 from the object originating the signal but you can also use a `TP` primitive:
@@ -1136,7 +1196,8 @@ signal
 suspend
 ```
 
-## Logging Primitives
+<a name="logging" href="#"></a>
+#### Logging Primitives
 
 Support methods for quickly logging from the framework. NOTE that most of these
 methods have corrolary functions on the `APP` object for logging
@@ -1157,7 +1218,8 @@ stdin
 stdout
 ```
 
-## Matrix Primitives
+<a name="matrix" href="#"></a>
+#### Matrix Primitives
 
 A few matrix operation support primitives can come in handy some times :)
 
@@ -1172,7 +1234,8 @@ matrixTranslate
 ```
 
 
-## Utility Primitives
+<a name="utility" href="#"></a>
+#### Utility Primitives
 
 And the inevitable "miscellaneous bucket":
 
