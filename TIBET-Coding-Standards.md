@@ -9,10 +9,12 @@ conspiring against you and introducing subtle bugs while you're not
 looking...hence the discipline requirement.
 
 This document lists the coding standards we've arrived at over our almost 20
-years developing software for the web. Like any set of coding standards these
-will undoubtedly cause heated discussion and dissent in some cases. That's fine,
-they're _our_ standards not yours. Take them or leave them, if you "use the
-source" you'll see them in TIBET.
+years developing software for the web, standards that helped TIBET survive
+17 years of browser and web standards evolution with minimal impact.
+
+Like any set of coding standards these will undoubtedly cause heated discussion
+and dissent in some cases. That's fine, they're _our_ standards not yours. Take
+them or leave them, if you "use the source" you'll see them in TIBET.
 
 <a name="tldr" href="#"></a>
 ## tl;dr
@@ -32,8 +34,7 @@ markup using XML tools including well-formed checks and XMLSchema if desired.
 #### CSS (less, CSSLint)
 
 We use `less` for authoring in most cases, but we also optionally run
-CSSLint (which is frankly not up to the ESLint level and needs to be). CSS
-tooling is weak industry-wide.
+CSSLint (which is frankly not up to the ESLint level and needs to be).
 
 <a name="toc" href="#"></a>
 ## toc

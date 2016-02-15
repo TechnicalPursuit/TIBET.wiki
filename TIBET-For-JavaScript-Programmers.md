@@ -11,10 +11,9 @@ That said, TIBET does require you to use APIs designed to support those goals,
 APIs that replace many of the standard JavaScript keywords with functions and
 methods that avoid common issues with authoring in standard JavaScript.
 
-This document outlines the key differences you’ll encounter writing code for
-TIBET relative to writing standard JavaScript. Becoming familiar with the
-content here will help you be more productive and successful with TIBET.
-
+Over our almost 20 years developing enterprise-class applications for the web
+we've found these changes to be critical to maintaining, extending, and evolving
+the TIBET platform and its applications with a minimum of overhead.
 
 <a name="tldr" href="#"></a>
 ## tl;dr

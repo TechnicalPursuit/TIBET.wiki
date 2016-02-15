@@ -102,7 +102,7 @@ teams of JS coders.
 Third, TIBET's groundbreaking <a
 href="https://github.com/TechnicalPursuit/TIBET/wiki#tools">integrated tools</a>
 support a dynamic, top-down, prototype-to-production development cycle fully
-backed by unit and functional tests.
+backed by interactive, browser-based testing.
 
 Finally, TIBET is <a target="_blank"
 href="http://www.technicalpursuit.com/support.xhtml"> fully supported by the

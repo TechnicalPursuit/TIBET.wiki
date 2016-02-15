@@ -1,17 +1,19 @@
-TIBET's Loader loads application resources from the file system, the HTML5
-application cache, or any HTTP-compliant server. This latter option includes
-booting TIBET directly from CouchDB, a NoSQL database with a native HTTP
-interface, in what is essentially a pure Client/Server approach specific to
-leveraging NoSQL and the Web.
+TIBET applications launch and load using the TIBET Loader, a powerful,
+configuration-driven resource loader capable of launching your applications from
+the file system, Electron, or any HTTP-compliant server including CouchDB.
 
-A central advantage of TIBET's approach to resource loading is that you do not
-use module boilerplate in your source files. Instead, TIBET lets you create
-specific package definitions which define how and when a particular resource
-should be loaded.
+TIBET resource packages include conditional loading support, allowing you to
+load packages based on browser, development environment, user role, and other
+criteria.
 
-TIBET package definitions not only inform the Loader, they are shared by the
-TIBET CLI including tools like `tibet rollup`, `tibet package`, `tibet lint` and
-others.
+Package metadata not only informs the Loader, it's shared by the TIBET CLI
+including tools like `tibet rollup`, `tibet package`, `tibet lint` and others.
+You can also use this information to drive tools like Grunt and Gulp as needed.
+
+An additional advantage of TIBET's approach to resource loading is that you do
+not use module boilerplate in your source files, avoiding common pitfalls with
+that approach.
+
 
 <a name="tldr" href="#"></a>
 ## tl;dr
@@ -28,11 +30,12 @@ TIBET package files and their `package`, `config`, and various resource tags
 define load packages and are found in `~app_cfg` (normally
 `public/TIBET-INF/cfg`).
 
+The TIBET CLI includes several commands including `tibet package` and `tibet
+rollup` which leverage package metadata, data also accessible to Grunt and
+Gulp.
+
 TIBET's `boot.*` parameters drive most of the loader's runtime operation, which
 includes options for progress screens, logins, pausing, logging, etc.
-
-TIBET projects default the various settings and configuration so you normally
-don't need to interact directly with the loader.
 
 <a name="toc" href="#"></a>
 ## toc
@@ -573,7 +576,7 @@ which defaults to the `TIBET-INF/cfg` directory in your application's
 root directory. Load packages must be XML so we can use a `.xml`
 extension to arrive at `~app_cfg/development.xml`.
 
-This value defaults to `standard` and hence `~app_cfg/standard.xml`.
+This value defaults to `app` and hence `~app_cfg/app.xml`.
 
 <a name="bootconfig" href="#"></a>
 #### boot.config
@@ -647,7 +650,7 @@ Here's the default package used by most TIBET applications:
 
 </package>
 ```
-<div width="100%" align="center">~app\_cfg/standard.xml</div><br/>
+<div width="100%" align="center">~app\_cfg/app.xml</div><br/>
 
 As you can see from this package file the lib vs. app pattern is very clear. The
 `tibet.xml` packages provide configurations of library code while the `app.xml`
@@ -665,11 +668,11 @@ value, and the base directory from which to compute any relative paths.
     name="demo" default="base" basedir="~app_cfg">
 ```
 
-Looking back at the `standard.xml` package we just listed the package name is
+Looking back at the `app.xml` package we just listed the package name is
 `demo` and the default config ID is `base`. The basedir for path
 computation is `~app_cfg`.
 
-As shown in the `standard` package, `<package/>` tags can also be used within a
+As shown in the `app` package, `<package/>` tags can also be used within a
 `<config/>` tag to point to an external package. This allows you to create
 nested packages and easily reference external component configurations.
 
@@ -687,7 +690,7 @@ properties which should be defined during the `configuring` stage of the load
 process.
 
 The Loader always works from the `boot.config` referenced `<config/>` tag down,
-recursively `expanding` all its contained `<config/>` and `<package/>`
+recursively expanding all its contained `<config/>` and `<package/>`
 components until it has a flattened list of load resources, properties, and
 instructions.
 
@@ -943,7 +946,7 @@ continues. This allows the Loader to run regardless of how you decide to
 manipulate the UI page.
 
 As a test you can "turn off" a lot of the boot UI interactions by altering the
-ID the Loader is looking for so to something that can't be found.
+ID the Loader is looking for, setting it to something that can't be found.
 
 ```
 http://127.0.0.1:1407#?boot.uiboot=MISSING

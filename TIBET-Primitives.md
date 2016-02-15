@@ -1,9 +1,9 @@
 TIBET is a layered system whose functionality builds from the bottom up with
 increasing levels of abstraction as you go higher in the framework.
 
-At the lowest level are TIBET's "primitives", functions that provide core
+At the lowest level are TIBET's primitives, functions that provide core
 functionality as well as a low-level interface to, and encapsulation of,
-native browser APIs. These functions are all found on TIBET's `TP` root object.
+native browser APIs.
 
 By building on a common set of primitives TIBET has been able to support
 browsers and their evolution since 1999, that's 17 years of evolution in the
@@ -18,9 +18,10 @@ This layered design approach has allowed TIBET to survive 17 years of evolution
 in browsers and their APIs with minimal impact on public APIs.
 
 You can think of TIBET's primitive layer as being somewhat similar to shim
-libraries such as underscore, lodash, etc. however TIBET's primitives cover a
-much broader spectrum of functionality and are fully integrated with TIBET's
-configuration, logging, and exception handling infrastructure.
+libraries such as underscore, lodash, etc. Unlike those options however, TIBET's
+primitives cover a much broader spectrum of functionality and are fully
+integrated with TIBET's configuration, logging, and exception handling
+infrastructure.
 
 Becoming familiar with the TIBET primitive layer is central to becoming
 effective with TIBET and avoiding long-term maintenance issues. Your best tools
@@ -87,7 +88,8 @@ Object.keys(TP).filter(function(key) {
 ```
 
 It's always a good idea to check the `TP` object's list of constants before you
-create one of your own. There are roughly 600 of them defined.
+create one of your own. There are roughly 600 of them defined as of this
+writing.
 
 Most `TP` constants are used internally and aren't necessary for authoring. When
 a `TP` constant is needed you'll find it covered in task-specific documentation.
@@ -266,6 +268,10 @@ function json(anObject)
 Finished in 3903 ms w/TSH exec time of 52 ms.
 ```
 
+As you can see here the `tibet reflect` command will output any method
+documentation along with a reference to the file in which the method is defined,
+allowing you to "use the source" if you want more detail.
+
 <a name="categories" href="#"></a>
 ## Primitive Categories
 
@@ -275,7 +281,7 @@ Finished in 3903 ms w/TSH exec time of 52 ms.
 Somewhat analogous to `$` from jquery, but supporting not only CSS but XPath,
 JSONPath, and TIBET object identifier (OID) searches:
 
-```
+```js
 byCSSPath
 byContent
 byId
@@ -290,7 +296,7 @@ From HTML to XHTML you can operate on any aspect of the DOM or related Window
 objects including full support for namespace-qualified XML operations:
 
 
-```
+```js
 attributeGetCanonicalName
 attributeGetFullName
 attributeGetLocalName
@@ -692,7 +698,7 @@ windowStopLoading
 Events are normalized by TIBET across browsers to ensure consistency and can be
 queried, manipulated, or created to meet your needs:
 
-```
+```js
 eventAsHTMLString
 eventAsJSONSource
 eventAsPrettyString
@@ -731,7 +737,7 @@ eventStopPropagation
 
 Conversions to/from JSON or XMLRPC strings:
 
-```
+```js
 js2json
 js2xml
 js2xmlrpc
@@ -748,7 +754,7 @@ jsonsrc
 
 Working with HTML, XHTML, and XML from a node or string perspective:
 
-```
+```js
 htmlnode
 htmlstr
 
@@ -792,7 +798,7 @@ xml2json
 
 Support functionality for HTTP, WebDAV, and WebSocket communication:
 
-```
+```js
 httpAbort
 httpCall
 httpConstruct
@@ -852,7 +858,7 @@ webdavVersionControl
 
 Processing both URI strings and TIBET's URI instances:
 
-```
+```js
 uriCollapsePath
 uriCollectionPath
 uriExpandPath
@@ -889,7 +895,7 @@ uriWithRoot
 
 Type checks, content checks, and other focused object testing:
 
-```
+```js
 isAnnotation
 isArgArray
 isArray
@@ -983,7 +989,7 @@ notValid
 
 Utility functions which replace or support low-level ternary operations:
 
-```
+```js
 ifBlank
 ifDebug
 ifEmpty
@@ -1010,7 +1016,7 @@ Fun with objects of any type. These utilities let you convert to string form,
 query for ID, type, or keys, and perform numerous other useful operations on
 objects of unknown (generic) type:
 
-```
+```js
 objectCopy
 objectGetLoadCollectionPath
 objectGetLoadConfig
@@ -1056,7 +1062,7 @@ objectXMLString
 
 Shortcuts for TIBET's construct calls for common types:
 
-```
+```js
 ac
 apc
 annotate
@@ -1099,7 +1105,7 @@ xpc
 
 Format conversions of various forms:
 
-```
+```js
 args
 atob
 btoa
@@ -1126,7 +1132,7 @@ utf8encode
 Metadata definition support. NOTE that some of these are actually direct
 methods on TP but most support TIBET`s OO layer:
 
-```
+```js
 defineAttribute
 defineAttributeSlot
 defineBinding
@@ -1149,7 +1155,7 @@ defineSlot
 
 Getters designed to work with generic object types:
 
-```
+```js
 getAttr
 getClass
 getContent
@@ -1181,7 +1187,7 @@ getTypeNames
 Support for general signaling. Most signaling can and should be done directly
 from the object originating the signal but you can also use a `TP` primitive:
 
-```
+```js
 arm
 changed
 disarm
@@ -1203,7 +1209,7 @@ Support methods for quickly logging from the framework. NOTE that most of these
 methods have corrolary functions on the `APP` object for logging
 application activity.
 
-```
+```js
 debug
 error
 fatal
@@ -1223,7 +1229,7 @@ stdout
 
 A few matrix operation support primitives can come in handy some times :)
 
-```
+```js
 matrixAs2DMatrix
 matrixAs3DMatrix
 matrixFromCSSString
@@ -1239,7 +1245,7 @@ matrixTranslate
 
 And the inevitable "miscellaneous bucket":
 
-```
+```js
 addAttr
 addClass
 addContent

@@ -82,16 +82,16 @@ from dozens of disjoint modules:
 
 <a name="stack" href="#"></a>
 
-| TIBET Layer | Video | À la carte Stack Alternatives(s)
+| TIBET Layer | Video | À la carte Stack Alternative(s)
 |:------------|-------|--------------------------------:
 | <a href="TIBET-Configuration">Configuration</a> |  | - |
 | <a href="TIBET-Loader">Loading</a> |  | require.js \| browserify
 | <a href="TIBET-Logging">Logging</a> |  | log4javascript \| log4js
 | <a href="TIBET-Primitives">Primitives</a> |  | underscore + jquery
 | <a href="TIBET-OO">OO & Traits</a> |  | class.js + traits.js
+| <a href="TIBET-Signaling">Signaling</a> |  | backbone \| postal.js
 | <a href="TIBET-State-Management">State Management</a> |  | javascript-state-machine
 | <a href="TIBET-Localization">Localization/I18N</a> |  | angular |
-| <a href="TIBET-Signaling">Signaling</a> |  | backbone \| postal.js
 | <a href="TIBET-Services">Services</a> |  | request.js |
 | <a href="TIBET-URIs">Data Models</a> |  | backbone \| angular
 | <a href="TIBET-Paths">Access Paths</a> |  | jquery + jsonpath + xpath.js
@@ -124,7 +124,7 @@ that passion.
 
 <a name="tools" href="#"></a>
 
-| TIBET Tool | Video | À la carte Tool Alternatives(s)
+| TIBET Tool | Video | À la carte Tool Alternative(s)
 |:-----------|-------|-------------------------------:
 | <a href="TIBET-Testing">Test Harness</a> |  | jasmine + sinon + webdriver
 | <a href="TIBET-Command-Line">TIBET CLI</a> |  | ( grunt \| gulp ) + shelljs
