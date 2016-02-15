@@ -1,5 +1,3 @@
-## Introduction
-
 Back in 1997 we built a 50,000 line JavaScript application that ran entirely in
 the browser using nothing but JSON on the wire to communicate with an Oracle
 database.
@@ -11,153 +9,176 @@ codebases and it led to a very brittle inheritance and message-overriding model.
 As we continued to develop in JavaScript we found ourselves needing a much
 better way of managing inheritance and the things which naturally follow
 including reflection, invoking or overriding supertype methods, etc. The result
-is the TIBET OO subsystem.
+is the TIBET OO subsystem, an OO layer that exceeds the functionality of current
+frameworks and proposed JS standards.
+
+<a name="tldr" href="#"></a>
+## tl;dr
 
 TIBET is a classical, type-based, object-oriented platform with a full
 metaobject system supporting reflection, delegation, traits, and more.
 Most importantly it's all implemented as 100% pure JavaScript and requires no
 compilation or other development overhead.
 
-### OO Goals
+TIBET uses definition functions, what Douglas Crockford refers to as `method
+methods`, rather than commonly used JavaScript keywords and idioms, You can
+think of these methods as an opinionated dialect of JavaScript.
 
-The primary goals of TIBET's OO subsystem include:
+Define new types, methods, attributes, constants, and handlers using
+`defineSubtype`, `defineMethod`, `defineAttribute`, `defineConstant`, and
+`defineHandler` respectively.
 
-- Supporting full behavior and property inheritance for types and instances,
-- Providing low-maintenance ways to override or invoke supertype methods, and
-- Supporting encapsulation and late-binding to isolate properties and methods.
+Create new instances use `.construct()` rather than the `new` keyword to
+maintain control over instance `alloc` and `init` invocation.
 
-### The TIBET Dialect
+Invoke inherited functionality _on both types and instances_ using the
+`callNextMethod` routine, which automatically resolves correctly even when using
+TIBET traits (a mixin-based form of multiple inheritance).
 
-To support our feature requirements TIBET uses functions rather than several
-commonly used JavaScript keywords and idioms, what Douglas Crockford refers to
-as `method methods`. You can think of these methods as an opinionated dialect of
-JavaScript.
+Use `get` and `set` methods to manage encapsulation and support dynamic method
+lookup, automatic change notification, and more.
 
-For example, TIBET uses `defineMethod` and `defineAttribute` rather that simple
-object containers or direct prototype access. These methods provide both a
-simpler conceptual model and a way for TIBET to collect valuable runtime
-metadata.
+Use `tibet apropos` and `tibet reflect` for detailed API documentation.
 
-Similarly, TIBET uses a `.construct()` method rather than the `new` keyword to
-create new instances. To enhance encapsulation, TIBET uses `.set()` and `.get()`
-methods rather than direct property access for all attribute manipulations.
+Read the [TIBET For JavaScript Programmers](TIBET-For-JavaScript-Programmers)
+guide for a full discussion of TIBET's meta-methods and other changes you need
+to make to write effective TIBET code.
 
-Our [TIBET For JavaScript Programmers](TIBET-For-JavaScript-Programmers) guide
-provides a full discussion of TIBET's meta-methods, methods that ultimately help
-you write more powerful and maintainable code.
 
-# OO Definitions
+<a name="toc" href="#"></a>
+## toc
+
+#### [OO Definitions](#definitions)
+- [Messaging](#messaging)
+- [Polymorphism](#polymorphism)
+- [Encapsulation](#encapsulation)
+- [Inheritance](#inheritance)
+
+#### [Type Definition](#types)
+- [Define A Subtype](#subtype)
+- [Define A Namespaced Subtype](#nssubtype)
+- [Define a Custom Tag Type](#tagtype)
+
+#### [Trait Definition](#traits)
+- [Define a Trait](#definetrait)
+- [Mix in a Trait](#mixintrait)
+- [Resolving Traits](#resolvetrait)
+
+#### [Behavior Definition](#behavior)
+- [Define A Type Method (inherited by subtypes)](#typemethod)
+- [Define An Instance Method (inherited by subtype instances)](#instmethod)
+- [Define A Local Method (not inherited)](#localmethod)
+
+#### [Attribute Definition](#attributes)
+- [Define A Type Attribute (inherited by subtypes)](#typeattr)
+- [Define An Instance Attribute (inherited by subtype instances)](#instattr)
+- [Define A Local Attribute (not inherited)](#localattr)
+
+#### [Calling super (`callNextMethod()`)](#callsuper)
+
+#### [Initializers](#initializers)
+- [Define A Type Initializer](#typeinit)
+- [Define An Instance Initializer](#instinit)
+
+#### [Overrides](#overrides)
+- [Override A Supertype Method](#overridesuper)
+- [Override A Constructor (advanced)](#overrideconstruct)
+
+#### [Encapsulation](#encap)
+
+#### [Polymorphism](#poly)
+
+#### [Summary](#summary)
+
+
+<a name="definitions" href="#"></a>
+## OO Definitions
 
 Ask 100 programmers what object-orientation is and you're likely to get 100
 distinct answers. It's an unfortunate reality of our industry that terms are
-often twisted by marketers until they start to lose their clarity and their
-value. Still, we'll venture that OO is defined by three key features: messaging,
-polymorphism, and encapsulation. While not strictly required we believe
-inheritance's contributions to reuse make it worthwhile as well.
+often twisted or co-opted until they start to lose their clarity and their
+value. Still, most developers seem to define OO as encompassing three key
+features: messaging, polymorphism, and encapsulation. We believe inheritance's
+contributions to reuse make it worth including as well.
 
 Because we want to be clear about what _we_ mean when we discuss OO we've added
 a few paragraphs in each section that follows to define each term as we use it.
 You can disagree. Just be aware TIBET uses these definitions.
 
-### Messaging
+<a name="messaging" href="#"></a>
+#### Messaging
 
 The operations a particular object can perform to get work done are typically
 referred to as methods. Methods associated directly with a type are known as
 type methods or, in some languages, static methods. Methods associated with
-individual instances of a type are known as instance methods. Certain languages
+individual instances are known as instance methods. Certain languages
 (VB, Self, JavaScript, etc.) also allow individual instances to have methods
-which are local to the instance. We call these local methods.
+specific to the instance. We call these local methods.
 
 Invoking a particular method on an object is referred to as messaging the object.
 
 Messaging is perhaps the central feature of OO in that its use directly supports
-the other two key features. If you're not using messages you're unlikely to be
-leveraging polymorphism and you're probably violating encapsulation.
+the other key features. If you're not using messages you're unlikely to be
+leveraging polymorphism and you're probably violating encapsulation. TIBET is
+heavily "message oriented".
 
-### Polymorphism
+<a name="polymorphism" href="#"></a>
+#### Polymorphism
 
-The most misunderstood element of OO has to be <a
+One of the more misunderstood elements of OO has to be <a
 href="http://en.wikipedia.org/wiki/Polymorphism_(computer_science"
-target="_blank">polymorphism</a>. For our purposes the definition is simple:
+target="_blank">polymorphism</a> which is often conflated with inheritance. For
+our purposes the definition of polymorphism is simple:
 
 ***The provision of a single interface to entities of different types.***
 
-In terms of how polymorphism is achieved, whether by subtyping, generics, or some
-other means, we try to avoid putting any constraints on the development model.
-For what it's worth TIBET supports pretty much all variants.
+In terms of how polymorphism is achieved, whether by subtyping, composition, or
+some other means, we try to avoid putting any constraints on the development
+model. For what it's worth TIBET supports pretty much all variants from
+inheritance to composition.
 
-### Encapsulation
+<a name="encapsulation" href="#"></a>
+#### Encapsulation
 
 One could argue that without encapsulation you can't possibly have objects.
 After all, a defining characteristic of an object is the integration of state
 and behavior -- particularly integration such that the state can't be corrupted.
-That means using only messaging for access and completely encapsulating the
-state.
+That means using only messaging for property access, otherwise it's just data
+and functions, not objects.
 
 Encapsulation is what protects programmers from corrupting data by manipulating
-it directly. You'd never do that, right? ;-)
+it directly rather than protecting it via API. You'd never do that, right? ;-)
 
-### Inheritance
+<a name="inheritance" href="#"></a>
+#### Inheritance
 
-Inheritance is the ability of children to reuse behavior and attributes defined
-by their ancestors. In programming terms, the children are referred to as
-subclasses or subtypes, while ancestors are referred to as superclasses or
+Inheritance is the ability of descendants to reuse behavior and attributes
+defined by their ancestors. In programming terms, the descendants are referred
+to as subclasses or subtypes, while ancestors are referred to as superclasses or
 supertypes.
 
-TIBET uses the term type rather than class specifically to avoid confusion with
-the reserved `class` keyword in JavaScript.  TIBET types are _not_ JavaScript
-classes, nor is it likely they ever will be.
+TIBET uses the term `type` rather than class specifically to avoid confusion
+with the reserved `class` keyword in JavaScript.  TIBET types are _not_
+JavaScript classes, nor is it likely they ever will be.
 
-When children can inherit from multiple parents that's known as multiple
-inheritance, an extension over the single-parent form referred to as single
-inheritance.
+When descendants can inherit from multiple parents that's known as multiple
+inheritance. This approach is supported in TIBET through the use of traits which
+allows our core single-inheritance tree to be augmented via composition. We
+believe the result is the most powerful system for factoring
+and reusing functionality in JavaScript applications.
 
-Inheritance isn't the only way to achieve reuse but we feel it's the one most
-suitable to building large-scale applications. In our experience JavaScript's
-functional approach tends to degrade at about 30k lines of code.
+<a name="types" href="#"></a>
+## Type Definition
 
-# TIBET-an OO
-
-With our definitions in place let's look at how TIBET supports the core tenets of
-Object-Oriented development.
-
-### Messaging
-
-Messaging is built in to JavaScript via the `()` operator so to some extent
-messaging support is outside of TIBET's scope, it's a natural feature of the
-underlying platform.
-
-Unfortunately the JavaScript language doesn't use messaging for some of it's most
-critical functionality. Instead JavaScript has taken a 'keyword' approach which
-robs it of significant power.
-
-TIBET changes that, replacing most keywords with methods, putting control back
-in your hands.
-
-Specific examples of TIBET's methods-first mindset can be found throughout the
-sections that follow.
-
-### Inheritance
-
-While inheritance is a bit orthoganal to pure OO we consider it a first-class
-citizen in TIBET because it has such a direct impact on how types, their
-attributes, and their methods are defined.
-
-There's a good discussion in [TIBET For JavaScript Programmers](TIBET-For-JavaScript-Programmers) about
-the shift from keywords to methods as they relate to type construction. We'll
-simply summarize the TIBET API here.
-
-#### Inheritance Structure
-
-In TIBET, subtypes are a dynamic structure. They are created dynamically and can
+In TIBET, types are a dynamic entity. They are created dynamically and can
 be created on-the-fly. While they leverage the prototypal inheritance of
 JavaScript 'under the covers', the API they present imposes a 'classical
-inheritance' approach for ease-of-use. That being said, the dynamic nature of
-JavaScript allows quite a bit of flexibility here.
+inheritance' approach for ease-of-use.
 
-##### Define A Subtype:
+<a name="subtype" href="#"></a>
+#### Define A Subtype:
 
-This is the general form of defining a subtype of an existing type:
+To define a subtype of an existing type use the `defineSubtype` method:
 
 ```js
 <SupertypeRef>.defineSubtype('<SubtypeName>');
@@ -171,21 +192,16 @@ subtype of it:
 TP.lang.Object.defineSubtype('MyType');
 ```
 
-This now allows us to create subtypes of our type by using the `.construct()`
-message to our new type object:
+By default a new subtype receives the namespace of the supertype so in the
+example above our resulting type's full name is `TP.lang.MyType`. That's
+probably not what we want in most cases, but we can provide a namespace to
+change that as shown below.
 
-```js
-anInstanceOfMyType = MyType.construct();
-```
+<a name="nssubtype" href="#"></a>
+#### Define A Namespaced Subtype:
 
-Note the use of a message to a type object to construct instances here. This is
-in contrast to JavaScript's `new` keyword. See the
-[TIBET For JavaScript Programmers](TIBET-For-JavaScript-Programmers) document about why `new` cannot be
-used in conjunction with TIBET's type system.
-
-##### Define A Namespaced Subtype:
-
-This is the general form of defining a namespaced subtype of an existing type:
+To ensure new types get namespaces explicitly we can provide the namespace and
+separate it from the type name using either dots (`.`) or colons (`:`).
 
 ```js
 // Use a dot ('.') for a JavaScript namespace.
@@ -197,149 +213,213 @@ This is the general form of defining a namespaced subtype of an existing type:
 <SupertypeRef>.defineSubtype('<NamespaceName>:<SubtypeName>');
 ```
 
-TIBET namespaces are very useful to 'group' a particular set of types together.
-While it is not strictly required to create types with namespaces, it is highly
-recommended. Namespaces can be nested to provide fine-grained groupings.
+There are two namespace roots in the TIBET namespace hierarchy:
+`TP` and `APP`.
 
-There are two namespaces defined at the 'top' of the namespace hierarchy. These
-are `TP.` and `APP.`. All Technical Pursuit Inc. related TIBET code has been
-placed in the `TP.` namespace and it is intended for you to put all of your
-application-specific code in the `APP.` namespace.
+All TIBET library code has been placed in the `TP.` namespace while application
+code is intended to target the `APP.` namespace. (New project code follows this
+convention).
 
-Let's create an `APP.`-namespaced subtype of `TP.lang.Object` for use in an
-application:
+_It is strongly recommended you provide at least one nested namespace level
+below the `APP` level rather than placing new types and logic directly on
+`APP`._
 
-```js
-TP.lang.Object.defineSubtype('APP.MyType');
-```
-
-One convenience that TIBET provides is that subtypes of a type are automatically
-placed into the same namespace as the type they're inheriting from. So these two
-statements are equivalent:
+Assuming we want our code in a `corp` namespace we can create a new type as:
 
 ```js
-APP.MyType.defineSubtype('MySubType');
-//  IS THE SAME AS
-APP.MyType.defineSubtype('APP.MySubType');
+TP.lang.Object.defineSubtype('APP.corp.MyType');
 ```
 
-###### Custom TIBET tags are just TIBET types:
+If you already have a supertype in `corp` you might use the simpler syntax which
+relies on the new subtype inheriting the namespace roots from the supertype:
 
-Note that, because in TIBET 'custom tags' are modeled via types, subtypes of the
-TIBET-defined `TP.core.ElementNode` type can also be defined using a colon (`:`)
-separator for readability. TIBET normalizes this to a `.` for when referring to
-this type in the rest of the system:
+```js
+APP.corp.MyType.defineSubtype('MySubType');
+```
+
+In both cases the result is a new type in the `APP.corp` namespace.
+
+<a name="tagtype" href="#"></a>
+#### Define a Custom Tag Type:
+
+In TIBET, 'custom tags' are modeled via types. For syntactic consistency you can
+use a colon (`:`) when defining these subtypes, as in:
 
 ```js
 TP.core.Element.defineSubtype('mycorp:header');
 ```
 
-This can be now referred to in this way:
+Our new type can be referenced using either standard JavaScript dot syntax, or
+by using a string with the colon:
 
 ```js
 var newHeadInst = mycorp.header.construct();
+
+// OR
+
+var newHeadInst = "mycorp:header".construct();
 ```
 
-Note that custom tag types are very seldom constructed this way (instances are
-created for you when you `TP.wrap()` an element reference or use a call which
-returns a wrapped element).
-
-As an aside, when using custom tags in your page, you should also be defining an
-XML namespace that matches (in this case) and registering it with the following
-call:
+If your tag relies on an unknown namespace prefix you also need to define a URL
+and prefix for it via code similar to:
 
 ```js
 TP.w3.Xmlns.registerNSInfo('http://www.mycorp.com', TP.hc('prefix', 'mycorp'));
 ```
 
 Note that TIBET's application template does this for you for a single 'starter'
-namespace corresponding to your app when you perform a `tibet clone` operation,
-but you will need to do it for additional namespaces you wish to define.
+namespace corresponding to your app name when you perform a `tibet clone`
+operation, but you will need to do it for additional namespaces you wish to
+define.
 
-#### Behavior Definition
+<a name="traits" href="#"></a>
+## Trait Definition
 
-TIBET has a very structured way of adding behavior to types. This provides a
-robust way of managing the inevitable complexity that comes with managing
-'type', 'instance' and 'local' level behavior.
+<a name="definetrait" href="#"></a>
+#### Define a Trait
 
-##### Define A Type Method (inherited by subtypes):
+TIBET's multiple inheritance / composition system is an implementation of a
+traits-based model - inspiration for which can be found in the
+`traits.js` open source library.
 
-This is the general form of defining a type method on a TIBET type:
+TIBET's implemetation of traits is seamlessly integrated with the rest of
+TIBET's OO infrastructure so that defining a trait is identical to defining any
+other type in TIBET.
+
+One "hint" you can provide that a type is a trait is to define the type as
+"abstract". You do that via the `isAbstract` type method:
 
 ```js
+APP.corp.MyType.isAbstract(true);
+```
+
+That's it. Your type will now throw an exception if you attempt to `construct` a
+new instance, but all of its attributes and methods are available to be mixed
+in.
+
+<a name="mixintrait" href="#"></a>
+#### Mix in a Trait
+
+Unlike single inheritance via `defineSubtype` to leverage a trait in one of your
+types you need to mix in that trait, adding its properties to one or more
+targets.
+
+Use the `addTraits` method to mix in one or more traits. The example below is
+taken directly from the TIBET logging subsystem:
+
+```js
+TP.log.Logger.addTraits(TP.log.Leveled);
+TP.log.Logger.addTraits(TP.log.Filtered);
+```
+
+As the sample above shows, adding traits is a simple process. But what about
+conflicts? How does TIBET resolve those? The answer is "it doesn't, you do".
+
+<a name="resolvetrait" href="#"></a>
+#### Resolving Traits
+
+TIBET's trait implementation uses the C3 resolution algorithm to determine which
+trait'ed behavior or property should "win" in the case of conflicts. In most
+cases this algorithm is sufficient, but when you want more control over the
+resolution process TIBET gives you that capability via the `resolveTrait` and
+`resolveTraits` methods.
+
+```js
+// Logger's inherit from their ancestor chain so we need to preserve getters.
+TP.log.Logger.Inst.resolveTraits(
+    TP.ac('getFilters', 'getLevel', 'getParent'),
+    TP.log.Logger);
+
+TP.log.Logger.Inst.resolveTrait('getName', TP.log.Nestable);
+```
+
+The examples above are again drawn from TIBET's logging subsystem which makes
+use of traits for a number of features.
+
+The first segment ensures that TP.log.Logger instances retain their getFilters,
+getLevel, and getParent functionality in the face of overlays from traits.
+
+The second segment tells the system that TP.log.Logger instances should use the
+getName function from the TP.log.Nestable trait rather than some other source.
+
+<a name="behavior" href="#"></a>
+## Behavior Definition
+
+TIBET has a very structured way of adding behavior to types using what Douglas
+Crockford refers to as `method methods`.
+
+TIBET's method-based approach provides a robust way of managing the inevitable
+complexity that comes with managing 'type', 'instance' and 'local' behavior.
+
+<a name="typemethod" href="#"></a>
+#### Define A Type Method (inherited by subtypes):
+
+Type behavior in TIBET is inheritable by subtypes, something that's not
+supported in languages with 'statics' like Java, C++, ES6 JavaScript, etc.
+
+To define an inheritable type method use the `defineMethod` call and target the
+`.Type` object of your type:
+
+```js
+//  The `.Type` part here is key:
 <TypeRef>.Type.defineMethod('<methodName>', function() {
-    //  type method functionality
-    //  Note that 'this.' references in this method refer to the *type*.
+    //  Type method functionality
+    //  'this.' references in this method refer to the *type*.
 });
 ```
 
-Let's create a type method on our brand new type that we created above,
-`APP.MyType`:
+A concrete example might resemble:
 
 ```js
-APP.MyType.Type.defineMethod('getStuff', function() {
-    //  In this method, we 'get something' and return that as 'stuff'...
+APP.corp.MyType.Type.defineMethod('getStuff', function() {
+    //  As a type method the `this` reference is the Type.
     return this.get('something');
 });
 ```
 
-Note here how we use the unique `.Type` property of a type to make sure that we
-are creating a method that is inherited by types of this type (see below for how
-to create type-level methods that are not inherited).
-
-We can use this method by messaging the type directly:
+We can use this new `getStuff` method by messaging the type directly:
 
 ```js
-var stuff = APP.MyType.getStuff();
+var stuff = APP.corp.MyType.getStuff();
 ```
 
-Note that instances of this type will ***not*** respond to `getStuff` since it
-is a 'type method':
+Because this method is inherited (we defined the method on the `.Type` object
+of our `APP.corp.MyType`), subtypes can also use this method:
 
 ```js
-//  NO!!! This will not work - getStuff is a type method!
-var newInst = APP.MyType.construct();
-newInst.getStuff();
-```
-
-Because this method is inherited (we defined the method on the special `.Type`
-property of `APP.MyType` above), subtypes of this type can also use this method:
-
-```js
-//  Define a subtype of APP.MyType
-APP.MyType.defineSubtype('APP.MySubType');
+APP.corp.MyType.defineSubtype('MySubType');
 
 //  This works - true 'type-level' inheritance
-var stuff = APP.MySubType.getStuff();
+var stuff = APP.corp.MySubType.getStuff();
 ```
 
-##### Define An Instance Method (inherited by subtype instances):
+<a name="instmethod" href="#"></a>
+#### Define An Instance Method (inherited by subtype instances):
 
-This is the general form of defining an instance method on a TIBET type:
+Defining an instance method is similar to defining a type method, however we
+target the `.Inst` property of the type rather than the `.Type` property:
 
 ```js
+//  The `.Inst` part here is key:
 <TypeRef>.Inst.defineMethod('<methodName>', function() {
-    //  inst method functionality
-    //  Note that 'this.' references in this method refer to the *instances* of the type.
+    //  Inst method functionality
+    //  'this.' references in this method refer to *instances* of the type.
 });
 ```
 
-Let's create an instance method on our type, `APP.MyType`:
+Let's create an instance method on our type, `APP.corp.MyType`:
 
 ```js
-APP.MyType.Inst.defineMethod('getThings', function() {
-    //  In this method, we 'get something' and return that as 'things'...
+APP.corp.MyType.Inst.defineMethod('getThings', function() {
+    //  As an inst method the `this` reference is the instance.
     return this.get('something');
 });
 ```
-
-Note here how we use the unique `.Inst` property of a type to make sure that we
-are creating a method that is inherited by **instances** of this type.
 
 We can use this method by messaging **instances** of the type:
 
 ```js
-var newInst = APP.MyType.construct();
+var newInst = APP.corp.MyType.construct();
 var things = newInst.getThings();
 ```
 
@@ -347,17 +427,23 @@ Because this method is inherited, subtypes of this type can also use this
 method:
 
 ```js
-//  Define a subtype of APP.MyType
-APP.MyType.defineSubtype('APP.MySubType');
+//  Define a subtype of APP.corp.MyType
+APP.corp.MyType.defineSubtype('MySubType');
 
-//  Create an instance of it
-var newInst = APP.MySubType.construct();
+//  Create an instance and message it.
+var newInst = APP.corp.MySubType.construct();
 var things = newInst.getThings();
 ```
 
-##### Define A Local Method (not inherited):
+<a name="localmethod" href="#"></a>
+#### Define A Local Method (not inherited):
 
-This is the general form of defining a local method on any object:
+A 'local' method is a method defined on a single object, be it a type or
+instance. This is possible in JavaScript since all objects can contain their own
+unique properties.
+
+To define a local method leave off the `.Type` or `.Inst` specializer and just
+use `defineMethod` directly on the type or instance in question:
 
 ```js
 <objectRef>.defineMethod('<methodName>', function() {
@@ -365,29 +451,26 @@ This is the general form of defining a local method on any object:
 });
 ```
 
-To use this, we merely have to have an object of any type which we can message
-with `.defineMethod()`:
+For example, we can create a method on our type that is _not_ inherited:
 
 ```js
-//  TP.oc() is shorthand for: TP.lang.Object.create();
-myInst = TP.oc();
-myInst.defineMethod('getLocalStuff', function() {
+APP.corp.MyType.defineMethod('getLocalStuff', function() {
     //  Stuff that only this object can provide.
 });
 ```
 
-which can then be invoked:
+Our local method can then be invoked as follows:
 
 ```js
-myInst.getLocalStuff();
+APP.corp.MyType.getLocalStuff();
 ```
 
 Note that using local methods effectively 'overrides' any methods that the
 object inherited. This is standard JavaScript behavior:
 
 ```
-//  Assume an instance of 'APP.MyType' as defined above
-var newInst = APP.MyType.construct();
+//  Assume an instance of 'APP.corp.MyType' as defined earlier.
+var newInst = APP.corp.MyType.construct();
 
 //  Call the 'getThings' instance method
 var things = newInst.getThings();
@@ -401,325 +484,177 @@ newInst.defineMethod('getThings', function() {
 things = newInst.getThings();
 ```
 
-Since any object in JavaScript can have a method placed on it, it is common to
-see locally-programmed objects in many other JavaScript libraries. This is
-commonly done via assigning the property directly on the object:
-
-```js
-//  HIGHLY DISCOURAGED
-<objectRef>.<methodName> = function() {...};
-```
-
-The TIBET framework discourages local programming as it has a detrimental effect
-on code reuse. Should you find the need to do so, however, using the official
-`.defineMethod(...)` method is the TIBET-sanctioned way to achieve this effect.
-See below for additional capabilities that you pick up (specifically,
-`.callNextMethod()` behavior) when you locally program your objects using the
-TIBET mechanism.
-
-###### Locally programming types to avoid inheritance
-
-Type objects themselves can also be locally programmed. This is how you can put
-methods on a type that will not be inherited.
-
-Here is an example of a method put on `App.MyType` that won't inherit. Note how,
-unlike a regular inherited Type method, we are **not** calling `.defineMethod()`
-on the `Type` special object, but we are calling it directly on `APP.MyType`:
-
-```js
-APP.MyType.defineMethod('getLocalStuff', function() {
-    //  Note that this only affects the APP.MyType type - APP.MySubType, being
-    //  a subtype of APP.MyType will *not* get this method.
-    return this.get('somethingElse');
-});
-```
-#### Attribute Definition
+<a name="attributes" href="#"></a>
+## Attribute Definition
 
 Having defined your type structure and the behavior of the various types and
-their instances, you’ll want to define attributes next. As you might imagine, the
-methods for attribute definition follow a similar pattern to those for method
-definition, with a twist: attribute definition and attribute values are
-different.
+their instances, you’ll want to define attributes next. As you might imagine,
+the methods for attribute definition follow a similar pattern to those for
+method definition.
 
-A bit of explanation is in order. When defining methods, you supply the value
-(the Function object) that is to be used as the method. This value isn't
-typically changed during the course of the application.
+<a name="typeattr" href="#"></a>
+#### Define A Type Attribute (inherited by subtypes)
 
-Attributes, on the other hand, are state data meant to be changed as the
-application runs. Therefore, defining the existence of an attribute does not
-necessarily imply a particular value.
+As with methods, defining a type attribute is done by messaging the `.Type`
+property of a type. The attribute name is the first parameter followed by either
+a property descriptor or a default value. Attributes are initialized to `null`
+by default.
 
-The best way to describe this behavior is to see examples of defining attributes
-for both types and instances of a type. Note that all of these examples show how
-the `.defineAttribute()` method can actually take a defaultValue. If the
-receiver of the `.defineAttribute()` call is the special `.Type` property, that
-value will be shared by the type as well as all of its subtypes. Similarly, if
-the receiver of the `.defineAttribute()` call is the special `.Inst` property,
-that value will be shared by all instances of the type.
-
-Note that you can supply a default value to the `.defineAttribute()` call.
-Depending on the object messaged (see below) this is the default value that the
-attribute will have for all objects 'shared down the hiearchy'.
-
-##### Define A Type Attribute
-
-This is the general form of defining a type attribute on a TIBET type:
+When the default value is an object rather than a non-mutable value such as a
+string or number you should provide it as the 'value' property of the property
+descriptor.
 
 ```js
+//  The `.Type` part here is key:
 <TypeRef>.Type.defineAttribute('<attributeName>', defaultValue);
 ```
 
-Let's create a type attribute on `APP.MyType`. Just like a type method created
-in this way, by messaging the special `.Type` property of the type, we're able
-to create an Attribute **definition** that is inherited by subtypes of
-`APP.MyType`.
+Let's see a couple of concrete examples of type attributes on `APP.corp.MyType`:
 
 ```js
-APP.MyType.Type.defineAttribute('typeStuff');
+//  Define a simple type attribute which will initialize to `null`.
+APP.corp.MyType.Type.defineAttribute('typeStuff');
+
+//  Define a type attribute that's default value is `false`.
+APP.corp.MyType.Type.defineAttribute('fluffy', false);
+
+//  Define a type attribute with an object value as a default.
+APP.corp.MyType.Type.defineAttribute('info', {value: {infostuff: 'str'}});
 ```
 
-##### Setting A Type Attribute - sharing the value
+Using the approaches above each unique subtype will inherit the default value
+but will have its own value if the attribute is `set`. In other words, using
+this approach preserves the copy-on-write semantics from standard JavaScript.
 
-Setting the value by messaging the `.Type` property causes the value of that
-attribute to be shared by all of the subtypes of the type:
+<a name="instattr" href="#"></a>
+#### Define An Instance Attribute (inherited by subtype instances):
 
-```js
-APP.MyType.Type.set('sharedStuff', 'This is some shared stuff');
-
-//  This works
-APP.MyType.get('sharedStuff'); // This returns 'This is some shared stuff'
-//  And so does this
-APP.MySubType.get('sharedStuff'); // This returns 'This is some shared stuff'
-```
-
-##### Setting a Type Attribute - not sharing the value
-
-It is possible to set a value on a type to **not** be shared to all of its
-subtypes. To do this, just message the type directly, **not** the special
-`.Type` property.
+Defining a instance attribute follows the same pattern as a type attribute, but
+targets the `.Inst` property of the desired type:
 
 ```js
-APP.MyType.set('typeStuff', 'This is some stuff');
-
-//  This works
-APP.MyType.get('typeStuff'); // This returns 'This is some stuff'
-//  But this doesn't
-APP.MySubType.get('typeStuff'); // This returns undefined
-```
-
-Why is this so? It really has nothing to do with the attribute definition - it
-has to do with the object that we messaged to `.set()` the value. In the above
-case, we're treating the type object as a regular JavaScript object. Therefore
-we are setting 'local' state on that object.
-
-##### Setting A Type Attribute - sharing the value (alternate way)
-
-An alternate way to provide a 'shared down the hierarchy' value for type
-attributes is to supply the value as the default value to the
-`.defineAttribute()` call:
-
-```js
-APP.MyType.Type.defineAttribute('typeStuff', 'This is some stuff');
-```
-
-This value can, of course, be changed from it's default during the course of the
-application. The same rules apply:
-
-```js
-//  This changes the value for just 'APP.MyType'
-APP.MyType.set('typeStuff', 'This is other stuff');
-
-//  This has the new value
-APP.MyType.get('typeStuff'); // This returns 'This is other stuff'
-//  But this still has the default, shared value
-APP.MySubType.get('typeStuff'); // This returns 'This is some stuff'
-
-//  Messaging the special '.Type' object here - this will change it for the type
-//  and all subtypes
-APP.MyType.Type.set('typeStuff', 'This is other stuff');
-
-//  Now this has the new value
-APP.MyType.get('typeStuff'); // This returns 'This is other stuff'
-//  And so does this one
-APP.MySubType.get('typeStuff'); // This returns 'This is other stuff'
-```
-
-Note that, for the 'shared down the hierarchy' value, the standard JavaScript
-'copy on write' semantics are in effect here. If we overwrite this shared value
-at the `APP.MySubType` level using a `.set()` message to the special `.Type`
-object, it will change it for `APP.MySubType` and any subtypes of it, but it
-will not change the value for it's supertype, `APP.MyType`:
-
-```js
-//  Set the value at the APP.MySubType level to a different value
-APP.MySubType.Type.set('typeStuff', 'This is actually nothing');
-
-//  This works, but still has it's old value
-APP.MyType.get('typeStuff'); // This returns 'This is some stuff'
-//  This gets the new value
-APP.MySubType.get('typeStuff'); // This returns 'This is actually nothing'
-
-//  Define a new subtype of APP.MySubType
-APP.MySubType.defineSubtype('APP.MySubSubType');
-//  It already has the new value
-APP.MySubSubType.get('typeStuff'); // This returns 'This is actually nothing'
-
-```
-
-##### Define An Instance Attribute (inherited by subtype instances):
-
-This is the general form of defining an instance attribute on a TIBET type:
-
-```js
+//  The `.Inst` part here is key:
 <TypeRef>.Inst.defineAttribute('<attributeName>', defaultValue);
 ```
 
-Since instance attributes are, by their very nature, not shared with other
-instances, managing values for instance attributes is simpler than that of type
-attributes.
-
-Let's create an instance attribute on `APP.MyType`:
+Let's create a simple instance attribute on `APP.corp.MyType`:
 
 ```js
-APP.MyType.Inst.defineAttribute('instanceStuff');
+//  The value of this instance attribute will default to `null`:
+APP.corp.MyType.Inst.defineAttribute('instanceStuff');
 ```
 
-Just like a instance method created in this way, by messaging the special
-`.Inst` property of the type, we're able to create an Attribute **definition**
-that is inherited by instances of subtypes of `APP.MyType`. Again, though, the
-value assigned to each instance for that defined Attribute could be very
-different.
-
-Setting the value of an instance attribute is a very common operation:
+Setting the runtime value of an instance attribute is a simple `set` operation:
 
 ```js
-var newInst = APP.MyType.construct();
+var newInst = APP.corp.MyType.construct();
 newInst.set('instanceStuff', 'This is some instance stuff');
-```
-
-Note that we can actually set a shared value for all instances of a type by
-either supplying it as the default value when the instance attribute is defined
-or by messaging the special `.Inst` object with a `.set()` call:
-
-```js
-//  This sets a shared value for all instances of APP.MyType
-APP.MyType.Inst.defineAttribute('instanceStuff', 'This is some shared instance stuff');
-//  So does this
-APP.MyType.Inst.set('instanceStuff', 'This is some shared instance stuff');
 ```
 
 One thing to note with regards to default instance values is that JavaScript's
 copy-on-write semantics don't hold true for reference types (Array and Object in
-particular) so you typically won't assign an Array or Dictionary in a
-`.defineAttribute()` method. You'll set up the instance's value for reference
-type variables in the type's `init()` method (discussed a bit later).
+particular).
 
-##### Define A Local Attribute (not inherited):
+To define an Array or Dictionary as a default value for an instance
+you don't normally use `defineAttribute`, instead you set the value in the
+`init` method for instances of the type (discussed a bit later).
 
-This is the general form of defining a local attribute on any TIBET object (or
-'meta programmed' regular JavaScript object - see below for which regular
-JavaScript objects are meta programmed in TIBET).
+<a name="localattr" href="#"></a>
+#### Define A Local Attribute (not inherited):
+
+As with methods, if you want a local attribute leave off the `.Type` or `.Inst`
+qualifier and message the target object directly via `defineAttribute`:
 
 ```js
 <aRef>.defineAttribute('<attributeName>', defaultValue);
 ```
 
-Local attributes affect **only the instance they're defined on** and they can be
-used with (almost) any object in a running TIBET system:
+Local attributes affect **only the object they're defined on** and they can be
+used with (almost) any object in a running TIBET system.
 
-```js
-//  'localStuff' doesn't exist as an instance attribute on APP.MyType
-var newInst = APP.MyType.construct();
-//  So we define it right on the instance
-newInst.defineAttribute('localStuff');
-newInst.set('localStuff', 'This is some local stuff');
-```
+<a name="callsuper" href="#"></a>
+## Calling "super": `callNextMethod()`
 
-#### The callNextMethod() method
+In an OO system a common requirement is invoking an inherited implementation of
+a method in a subtype's override of that method. This operation is commonly
+referred to as "calling super", a reference to invoking the "supertype" version
+of a method.
 
-To 'call up' an inheritance chain in TIBET, you use the `.callNextMethod()`
+
+In TIBET to 'call up' an inheritance chain you use the `.callNextMethod()`
 method.
 
-The `.callNextMethod()` name is specifically _not_ called `callSuper*` for a
-variety of factors. Because JavaScript, and hence TIBET, can also have local
-methods, calling a 'less specific' method (i.e. from a locally programmed method
-to a shared method) can't really considered 'calling super'. Also, when you
-factor in TIBET's form of multiple inheritance ('trait' inheritance - see
-below), the whole notion of 'calling super' becomes a bit specious.
+TIBET's `.callNextMethod()` name is specifically _not_ called `callSuper*` for a
+variety of reasons, perhaps the most relevant being that with multiple
+inheritance via traits the "next method" may not follow the strict supertype
+chain. In addition, thanks to local methods the next method may actually be on
+the local type, not on a supertype.
 
-So the way that `.callNextMethod()` works is that when you message an object
-that object might have a local method which can respond. If not, it looks at its
-type's prototype. From there it moves on to the prototype (aka supertype) chain.
+All you need to know is that, regardless of whether you're in a local method, an
+instance method, a type method, or a traited method, `callNextMethod` will find
+and invoke the proper "next method" and ensure its bound to the invoking object.
+
+In the common example below we implement an `init` method for our sample
+subtype and start off by invoking the next method up the chain, ensuring that
+our `init` doesn't skip any functionality from prior `init` implementations.
 
 ```js
-APP.Dog.Inst.defineMethod('makeNoise', function() {
-    this.soundOut('arf! arf!');
-});
-
-APP.Dog.defineSubtype('SmallDog');
-
-APP.SmallDog.Inst.defineMethod('makeNoise', function() {
-    this.increaseVolume();
-    //  Call up to APP.Dog's 'makeNoise' instance method
+APP.corp.MySubType.Inst.defineMethod('init', function() {
+    //  Almost always do this first in an `init` override:
     this.callNextMethod();
+
+    //  Do subtype stuff...
+
+    //  Return the instance object to return from `construct`:
+    return this;
 });
 ```
 
-From a TIBETan perspective, since you can also message type objects themselves,
-this chaining works for them as well. The type is checked for a local method
-and, if one is found, it is executed. Otherwise, the 'type prototype' chain is
-consulted and the method is dispatched along that chain.
+When invoking `callNextMethod` any arguments to the current method are
+automatically provided to the next method invoked. You only need to provide
+arguments when you need to alter the parameter list being passed.
 
-```js
-APP.Dog.Type.defineMethod('computeBreed', function() {
-    this.set('breed', 'Plain');
-    //  Do other stuff...
-});
-
-APP.Dog.defineSubtype('MuttDog');
-
-APP.MuttDog.Type.defineMethod('computeBreed', function() {
-    //  Call up to APP.Dog's 'computeBreed' *type* method
-    this.callNextMethod();
-
-    this.set('breed', this.get('breeds').join(' ');
-});
-```
-
-TIBET takes all of this into account when computing the right methods to call.
-
-#### Initializers
+<a name="initializers" href="#"></a>
+## Initializers
 
 In TIBET you can initialize both instances and types. In both cases the object
 being initialized is initialized only once.
 
 For types, initialization happens after all types have been loaded but before
-the `TP.core.AppStart` signal is dispatched by the TIBET infrastructure.
+the application starts running. This type initialization phase is part of the
+TIBET Loader's sequencing which ensures that all code is loaded before any type
+initialization is run, helping to eliminate cyclic dependencies.
 
-For instances, initialization happens after allocation but before the instance
-is returned for use.
+For instances, initialization happens after the new object is created via `alloc`
+but before the instance is returned for use from the `construct` method.
 
-##### Define A Type Initializer:
+<a name="typeinit" href="#"></a>
+#### Define A Type Initializer:
 
-You can define a one-time initializer for a type by defining an `initialize`
-type method:
+Define a one-time initializer for a type by defining an `initialize` type
+method:
 
 ```js
 <TypeRef>.Type.defineMethod('initialize', function() {
+
     // DO NOT CALL callNextMethod here!
 
     // Perform one-time type configuration...
     ...
+
+    //  Return value isn't used so no need to return the type.
+    return;
 });
 ```
 
-Type initializers _must not_ call their supertype initializer. TIBET will do
-that automatically.
+Type initializers _must not_ call their supertype initializer. TIBET invokes
+each initializer once per type so invoking them via each subtype is neither
+necessary nor appropriate.
 
-##### Define An Instance Initializer:
+<a name="instinit" href="#"></a>
+#### Define An Instance Initializer:
 
-You can control instance initialization by creating an `init` instance method
-for the type:
+You can control instance initialization by creating an `init` instance method:
 
 ```js
 <TypeRef>.Inst.defineMethod('init', function() {
@@ -730,19 +665,22 @@ for the type:
     ...
 
     // Return an alternative object if you need to here.
+    return this;
 });
 ```
 
 All instance initializers should invoke `.callNextMethod()` to ensure 'top-down'
 (i.e. supertype all the way down to subtype) initialization occurs properly.
 
-#### Overrides
+<a name="overrides" href="#"></a>
+## Overrides
 
 Using inheritance implies you'll often need to alter how a subtype responds to
 messages. With TIBET you can easily override supertype methods and invoke them
 via `.callNextMethod()` as needed in your new implementation.
 
-##### Override (and invoke) A Supertype Method:
+<a name="overridesuper" href="#"></a>
+#### Override A Supertype Method:
 
 The first step to overriding is simply to define the method in a subtype:
 
@@ -768,11 +706,13 @@ variant:
     // More custom stuff here...
 });
 ```
-##### Override A Constructor (advanced):
+
+<a name="overrideconstruct" href="#"></a>
+#### Override A Constructor (advanced):
 
 While it's not common to override the actual constructor function for a type you
-can do it. The default `construct()` method invokes an allocation function to
-get an instance, then invokes the `init()` method of that instance.
+can do it. The default `construct()` method invokes an allocation function
+(`$alloc`) to get an instance, then invokes the `init()` method of that instance.
 
 Normally you can simply override `init()` and you're all set. But what if you
 want your type to manage allocation differently? Perhaps you want to manage a
@@ -793,7 +733,8 @@ the allocator.
 });
 ```
 
-### Encapsulation
+<a name="encap" href="#"></a>
+## Encapsulation
 
 To support encapsulation to the greatest extent possible, TIBET implements a
 standard `set()`/`get()` method pair that offers a lot of power without some of
@@ -808,7 +749,8 @@ lname = inst.get('lastname');
 
 When the `get()` method is invoked, TIBET first looks for a method of the name
 `getBlah` where `Blah` is the title case version of whatever you've queried for.
-So in our example, TIBET would attempt to find a `getLastname()` method to
+
+In our prior example, TIBET would attempt to find a `getLastname()` method to
 invoke. If found, that method is run. If not, the `get()` call resorts to
 calling a lower-level routine (`$get()`) to access the data.
 
@@ -824,45 +766,41 @@ The nice thing about this approach is:
 
 The best part of the TIBET approach is the impact on maintainability.
 
-As you need to implement smarter setters and getters in your application they
+As you implement smarter setters and getters in your application they
 automatically get used, without you having to go back and update the code that
 calls them.
 
 If all this sounds similar to the behavior of the setter and getter
 functionality which has found its way into modern browsers via ECMAScript
-Edition 5, it should. Even still, we believe even in modern environments having
+Edition 5, it should. Still, we believe even in modern environments having
 complete control over the API via methods you can override and extend with
 additional parameters is worth it.
 
-### Polymorphism
+See [TIBET For JavaScript Programmers](TIBET-For-JavaScript-Programmers) for a
+more detailed discussion of using `set` and `get` rather than direct property
+access.
+
+<a name="poly" href="#"></a>
+## Polymorphism
 
 As defined, polymorphism just means that different objects of random types can
-respond to a message.
+respond to a message and that their response is potentially specific to their
+type.
 
-In TIBET you can provide the implementations which 'back' those messages in a
-number of ways:
+In TIBET you can provide method implementations in a number of ways:
 
-- Inheritance - Types across the system can inherit their method
-  implementations. We discussed inheritance above.
+- Inheritance - Perhaps the most common approach in TIBET, but not required.
 - Traits - Traits are a mechanism used to provide a form of multiple
   inheritance. They avoid many of the problems with multiple inheritance by
   providing mechanisms for explict conflict resolution of same-named methods.
+- Local Methods - Directly programming one or more objects to respond.
 
-Of these three, two are particularly interesting since they diverge from how
-many other systems work.
+The key point is TIBET gives you a variety of ways to factor and
+reuse functionality without the limitations found in many other JavaScript
+OO implementations.
 
-##### Traits
-
-Oh yes... TIBET has multiple inheritance. TIBET's multiple inheritance system is
-inspired by a 'Traits'-based model - an implementation of which can be found in
-the `traits.js` open source library.
-
-!!! TODO !!!
-
-<a name="reflection" href="#"></a>
-##### Reflection
-
-# Summary
+<a name="summary" href="#"></a>
+## Summary
 
 Our experience shows that while a functional programming model is effective,
 particularly for smaller applications, it often fails to stay manageable as
@@ -873,9 +811,6 @@ predictable for new developers joining a team. This is consistent with what
 we've seen with other convention-over-configuration tools.
 
 With TIBET we've taken what we believe are the most important features of
-classical OO and added a few innovative twists to help them keep code size
-small. This latter consideration is key for code deploying via HTTP.
-
-Finally, having control over type definition gives TIBET a huge store of
-metadata which helps drive both the runtime system and our
-[development tools](Home#wiki-tools).
+classical OO and added a few innovative twists to support composition and
+"multiple inheritance" without losing control or creating long-term maintenance
+issues.
