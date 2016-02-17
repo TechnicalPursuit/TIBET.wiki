@@ -313,16 +313,17 @@ TP.log.Logger.addTraits(TP.log.Filtered);
 ```
 
 As the sample above shows, adding traits is a simple process. But what about
-conflicts? How does TIBET resolve those? The answer is "it doesn't, you do".
+conflicts? How does TIBET resolve those? The answer is "it tries, but when you
+don't like it's choice, you do".
 
 <a name="resolvetrait" href="#"></a>
 #### Resolving Traits
 
-TIBET's trait implementation uses the C3 resolution algorithm to determine which
-trait'ed behavior or property should "win" in the case of conflicts. In most
-cases this algorithm is sufficient, but when you want more control over the
-resolution process TIBET gives you that capability via the `resolveTrait` and
-`resolveTraits` methods.
+TIBET's trait implementation uses the well-known, robust C3 resolution algorithm
+to determine which trait'ed behavior or property should "win" in the case of
+conflicts. In most cases this algorithm is sufficient, but when you want more
+control over the resolution process TIBET gives you that capability via the
+`resolveTrait` and `resolveTraits` methods.
 
 ```js
 // Logger's inherit from their ancestor chain so we need to preserve getters.
@@ -336,11 +337,17 @@ TP.log.Logger.Inst.resolveTrait('getName', TP.log.Nestable);
 The examples above are again drawn from TIBET's logging subsystem which makes
 use of traits for a number of features.
 
-The first segment ensures that TP.log.Logger instances retain their getFilters,
-getLevel, and getParent functionality in the face of overlays from traits.
+The first segment ensures that `TP.log.Logger` instances retain their
+`getFilters`, `getLevel`, and `getParent` functionality in the face of overlays
+from traited types.
 
-The second segment tells the system that TP.log.Logger instances should use the
-getName function from the TP.log.Nestable trait rather than some other source.
+The second segment tells the system that `TP.log.Logger` instances should use
+the `getName` function from the TP.log.Nestable trait rather than some other
+source.
+
+Note that the above two `resolveTraits` methods are happening on the `.Inst`
+track, but traits work and can be resolved in exactly the same way on the
+`.Type` track for 'type-side' multiple inheritance / traiting.
 
 <a name="behavior" href="#"></a>
 ## Behavior Definition
@@ -587,8 +594,9 @@ method.
 TIBET's `.callNextMethod()` name is specifically _not_ called `callSuper*` for a
 variety of reasons, perhaps the most relevant being that with multiple
 inheritance via traits the "next method" may not follow the strict supertype
-chain. In addition, thanks to local methods the next method may actually be on
-the local type, not on a supertype.
+chain. In addition, thanks to local methods (i.e. methods directly placed on the
+*instance* of the object) the next method may actually be on that object's local
+type, not on a supertype.
 
 All you need to know is that, regardless of whether you're in a local method, an
 instance method, a type method, or a traited method, `callNextMethod` will find
