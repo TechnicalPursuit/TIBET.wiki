@@ -8,8 +8,8 @@ between the command line tools, client stack, TIBET Data Server, and
 TIBET shell.
 
 TIBET's unified approach to configuration data provides numerous advantages
-since it allows every aspect of TIBET to work with a common set of tools and
-data values.
+since it allows every aspect of TIBET to work with a common set of configuration
+tools.
 
 <a name="tldr" href="#"></a>
 ## tl;dr
