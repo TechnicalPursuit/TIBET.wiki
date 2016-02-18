@@ -5,20 +5,27 @@ and deployment.
 
 TIBET uses an integrated configuration subsystem that shares configuration data
 between the command line tools, client stack, TIBET Data Server, and
-TIBET shell.
+TIBET shell. Every component in TIBET is able to access and update application
+configuration data.
 
-TIBET's unified approach to configuration data provides numerous advantages
-since it allows every aspect of TIBET to work with a common set of configuration
-tools.
+TIBET's unified approach to configuration provides numerous advantages
+since it allows every aspect of TIBET and your application components to share
+common tooling and data values, giving you complete control over your
+application's runtime configuration.
 
 <a name="tldr" href="#"></a>
 ## tl;dr
 
 TIBET integrates a comprehensive configuration system that's shared by the
-client, the server, and the command line tools. Default values are found in the
-TIBET library and can be adjusted in the `tibet.json` and `tds.json` files in a
-standard TIBET project. You can also optionally adjust client-side values on the
-URL via fragment parameters.
+client, the server, and the command line tools. Default values are kept in the
+`tibet_cfg.js` file and can be adjusted in each project's `tibet.json`,
+`tds.json` and load package files. You can also optionally adjust client-side
+values on the URL via fragment parameters.
+
+---
+<img alt="TIBET Configuration" src="./images/configuration_overview.png"/>
+---
+<div width="100%" align="center">Configuration Overview</div><br/>
 
 ##### From the CLI
 
@@ -43,8 +50,6 @@ mirrors that of the server-side portion of a URL (`#route/path?param&param&...`)
 ```
 http://127.0.0.1:1407#/?boot.unminified&boot.unpackaged
 ```
-
-You can disable URL parameters as needed for your application.
 
 ##### From a TIBET package
 
@@ -183,6 +188,10 @@ fluffy stuff
 
 Boolean and numeric values are automatically converted to their proper form so
 they work correctly. All numeric conversions use a radix of base 10.
+
+NOTE: If you use the command line `tibet config` command to set a value  with a
+`tds.` prefix that value will be stored in the `tds.json` file rather than the
+`tibet.json` file to keep it from being exposed to the client.
 
 <a name="clireading" href="#"></a>
 #### Reading A Value
@@ -434,10 +443,9 @@ you now have a "feature flipper" for that code.
 <a name="serverside" href="#"></a>
 ## Server-Side Configuration
 
-The TIBET Server also shares configuration data with the rest of TIBET, although
-it augments the standard `tibet.json` file with a `tds.json` file which is only
-readable from the server. Using a prefix of `tds` for any config value will
-cause TIBET to rely on the `tds.json` file for those values.
+The TIBET Server shares configuration data with the rest of TIBET and
+augments the standard `tibet.json` file with a `tds.json` file which is only
+readable from the server.
 
 <a name="serverread" href="#"></a>
 #### Reading A Runtime TDS Value
@@ -453,17 +461,16 @@ var level = TDS.getcfg('tds.log.level);
 #### Reading Multiple Runtime TDS Values
 
 Just like the command line options, you can read multiple values by providing
-just the prefix for a set of values:
+the prefix for a set of values:
 
 ```
 var bootparams = TDS.getcfg('tds.use');
 ```
 
 In this latter case the result is a raw JS object containing the keys and values
-for the properties in question.
+for the properties in question (TIBET isn't present so neither is TP.core.Hash).
 
-You can access the entire configuration dictionary using `TDS.getcfg` without
-parameters:
+You can access the entire configuration dictionary using `TDS.getcfg()`:
 
 ```
 var cfg = TDS.getcfg();
@@ -481,9 +488,9 @@ For example, you might temporarily enable code for an experimental feature with:
 TDS.setcfg('featureX', true);
 ```
 
-If you've wrapped that feature's code with `if (TDS.getcfg('featureX')) {...}`
-you now have a "feature flipper" for that code.
-
+NOTE: If you use the command line `tibet config` command to set a value  with a
+`tds.` prefix that value will be stored in the `tds.json` file rather than the
+`tibet.json` file to keep it from being exposed to the client.
 
 <a name="configfiles" href="#"></a>
 ## Configuration Files
@@ -558,13 +565,13 @@ rest of the configuration values come from?
 The answer is the `tibet_cfg.js` file found in your version of TIBET. This file
 is typically found in the `src/tibet/boot` directory of your TIBET installation.
 
-The `tibet_cfg.js` file is a series of calls to `TP.sys.setcfg` which define all
+The `tibet_cfg.js` file is a series of calls to `TP.sys.setcfg` which define
 the default configuration values for TIBET.
 
 When you run the CLI a `TP.sys.setcfg` method is built so calls in
 `tibet_cfg.js` run properly. This allows both the CLI and client-side
-runtime to share baseline configuration data. Both environments also load your
-`tibet.json` file.
+runtime to share baseline configuration data. All environments load your
+`tibet.json` file. Only the TDS loads `tds.json`.
 
 ##### NOTE: Do not edit `tibet_cfg.js`. Edit `tibet.json` or `tds.json` instead.
 
