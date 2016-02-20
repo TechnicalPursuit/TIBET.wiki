@@ -16,7 +16,7 @@ leverage.
 ## wins
 
 - Configurable logging during application loading and startup sequence.
-- Extensible Log4J 2.0-inspired logging post application startup.
+- Extensible Log4J 2.0-inspired logging after application startup.
 - Seamlessly integrated with the [TIBET Configuration](TIBET-Configuration) subsystem.
 - APP vs. LIB logger roots: TIBET (`TP`) and APP (`APP`) loggers.
 - Built via [TIBET OO](TIBET-OO) and fully extensible using TIBET types/traits.
@@ -26,7 +26,7 @@ leverage.
 
 TIBET has two logging subsystems: the "boot log" used by `tibet_loader.js` and
 the "system log" rooted on `TP.log`. Both loggers read config data to control
-their actions. The system log provided two root logger instances, one for
+their actions. The system log provides two root logger instances, one for
 library code (`TP`) and one for application code (`APP`). You should use `APP`
 for your code. You can extend the logging system by creating custom Logger,
 Appender, Layout, Filter, and Marker types.
