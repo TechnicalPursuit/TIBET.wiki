@@ -10,18 +10,30 @@ browsers and their evolution since 1999, that's 17 years of evolution in the
 browser market without the need for anything but porting the primitive layer
 from browser to browser.
 
+<a name="wins" href="#"></a>
+## wins
+
+- Time-tested isolation from browser bugs, differences, & evolution.
+- Unprecedented scope covering JS, DOM, XSLT, and other browser APIs.
+- Fully integrated with configuration, logging, and TIBET `raise()`.
+- Extensively documented and reviewable via `apropos` and `reflect`.
+- Leveraged throughout TIBET, serving as the underlying "VM".
+
 <a name="tldr" href="#"></a>
 ## tl;dr
 
-TIBET is designed as a layered system of primitives, object types, and tags.
-This layered design approach has allowed TIBET to survive 17 years of evolution
-in browsers and their APIs with minimal impact on public APIs.
-
 You can think of TIBET's primitive layer as being somewhat similar to shim
-libraries such as underscore, lodash, etc. Unlike those options however, TIBET's
-primitives cover a much broader spectrum of functionality and are fully
-integrated with TIBET's configuration, logging, and exception handling
-infrastructure.
+libraries such as underscore et.al, however TIBET's primitives cover a
+much broader spectrum of functionality and are fully integrated with TIBET's
+configuration, logging, and exception handling infrastructure. By coding to
+TIBET's primitives you future-proof your code.
+
+#### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
+
+---
+<img alt="TIBET Primitives" src="./images/primitives_overview.png"/>
+---
+<div width="100%" align="center">Primitives Overview</div><br/>
 
 Becoming familiar with the TIBET primitive layer is central to becoming
 effective with TIBET and avoiding long-term maintenance issues. Your best tools
@@ -119,43 +131,7 @@ Object.keys(TP).filter(function(key) {
 }).sort().unique().join('\n')
 ```
 
-And here's the current list:
-
-```
-acl
-amz
-api
-bind
-core
-ev
-extern
-goog
-gui
-html
-ietf
-iso
-lang
-log
-meta
-regex
-sherpa
-sig
-svg
-templatetest
-test
-tibet
-tsh
-vcard_temp
-w3
-xctrls
-xforms
-xi
-xmpp
-xs
-xsl
-```
-
-The most commonly used ones in TIBET JavaScript code are:
+The most commonly used ones in TIBET application code are:
 
 ```
 TP.core       //  Core types
@@ -206,36 +182,58 @@ When you know a word or phrase you're interested in but are unsure about what
 functions, types, etc. to use you can try `tibet apropos` which scans TIBET for
 related content and rank orders the results.
 
-For example, here's a scan of TIBET for methods/mentions of `json`:
+For example, here's a scan of TIBET for primitives mentioning `json`:
 
 ```
 $ tibet apropos json
 Loading TIBET via PhantomJS 2.0.0 at May 3, 2015 at 10:20:20 MDT
 TIBET loaded in 4212 ms. Starting execution.
-TP_Primitive_$xml2jsonObj (4)
-TP_Primitive_json (4)
-TP_Primitive_js2json (4)
-TP_Primitive_jsonpCall (3)
-TP_Primitive_$jsonObj2xml (3)
-TP_Primitive_json2js (3)
-TP_Primitive_jsonsrc (3)
-TP.json.JSONSchemaType_Type_setSchema (2)
-TP_Primitive_json2xmlrpc (2)
-TP_Primitive_xml2json (2)
-TP_Primitive_json2xml (2)
-TP_Primitive_objectJSONSource (2)
-TP.core.JSONPURLHandler_Type_save (1)
-TP.core.JSONPURLHandler_Type_nuke (1)
-TP.json.JSONSchemaType_Type_validate (1)
-TP.json.JSONSchemaType_Type_fromString (1)
-TP_Primitive_getJSONPIFrame (1)
-TP_Primitive_httpEncode (1)
+
+...snipped...
+
+TP_Primitive_$jsonObj2xml
+TP_Primitive_$xml2jsonObj
+TP_Primitive_eventAsJSONSource
+TP_Primitive_getJSONPIFrame
+TP_Primitive_isJSONString
+TP_Primitive_js2json
+TP_Primitive_json
+TP_Primitive_json2js
+TP_Primitive_json2xml
+TP_Primitive_json2xmlrpc
+TP_Primitive_jsoncc
+TP_Primitive_jsonpCall
+TP_Primitive_jsonsrc
+TP_Primitive_objectJSONSource
+TP_Primitive_reformatJSToJSON
+TP_Primitive_windowAsJSONSource
+TP_Primitive_xml2json
 
 Finished in 6519 ms w/TSH exec time of 2307 ms.
 ```
 
-Note that the numbers after each line represent the count of references to the
-search term you used.
+The `apropos` command searches method names by default. You can get it to search
+method comment text by adding `--comments` to the command line:
+
+```bash
+$ tibet apropos json --comments
+
+...snipped...
+
+- by comment
+
+TP.core.JSONPURLHandler_Type_load (3)
+TP.core.JSONPath_Type_asXPath (3)
+TP.core.ElementNode_Inst_$deleteRepeatRowAt (2)
+TP.core.ElementNode_Inst_$insertRepeatRowAt (2)
+TP.core.JSONContent_Inst_defineTypes (2)
+TP.core.JSONPURLHandler_Type_nuke (2)
+TP.core.JSONPath_Inst_$setupXMLPath (2)
+TP.json.JSONSchemaType_Type_setSchema (2)
+TP_Primitive_jpc (2)
+```
+
+The number behind each line is a count of matches to the search term.
 
 <a name="reflect" href="#"></a>
 #### tibet reflect
@@ -243,10 +241,10 @@ search term you used.
 When you know the name of a method, perhaps thanks to using `tibet apropos`, you
 can use `tibet reflect` to view documentation and location information.
 
-Here's an example of using `tibet reflect` to learn about `TP.js2json`:
+Here's an example of using `tibet reflect` to learn more about `TP.js2json`:
 
 
-```
+```bash
 $ tibet reflect TP.js2json
 Loading TIBET via PhantomJS 2.0.0 at May 3, 2015 at 10:15:06 MDT
 TIBET loaded in 3851 ms. Starting execution.
@@ -270,7 +268,8 @@ Finished in 3903 ms w/TSH exec time of 52 ms.
 
 As you can see here the `tibet reflect` command will output any method
 documentation along with a reference to the file in which the method is defined,
-allowing you to "use the source" if you want more detail.
+allowing you to "use the source" if you want even more detail on a particular
+method's operation.
 
 <a name="categories" href="#"></a>
 ## Primitive Categories
