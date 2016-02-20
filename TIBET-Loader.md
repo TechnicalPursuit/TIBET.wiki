@@ -18,9 +18,9 @@ and much more.
 
 - Explicit control over package configuration and load conditions.
 - Startup progress display and ability to pause launch process.
-- Two-phase load cycle (shared library code, then application code).
 - Integrated login page and login-triggered application load.
 - No module boilerplate in source code. No cyclic dependencies.
+- Full reflection data; all types, methods, attributes know load path.
 
 <a name="tldr" href="#"></a>
 ## tl;dr
@@ -70,6 +70,15 @@ Gulp.
 TIBET's `boot.*` parameters drive most of the loader's runtime operation, which
 includes options for progress screens, logins, pausing, logging, etc.
 
+##### Reflection Metadata
+
+The Loader ensures that each type, method, attribute, or constant defined using
+TIBET's APIs (`defineSubtype`, `defineMethod`, etc.) gets information about both
+it's source path (where it really lives) and the load path (which file actually
+contained it for this load sequence). This information helps TIBET's tools,
+particularly the [TIBET Sherpa](TIBET-Sherpa).
+
+
 <a name="toc" href="#"></a>
 ## toc
 
@@ -81,6 +90,7 @@ includes options for progress screens, logins, pausing, logging, etc.
 - [Disable URL Argument Parsing](#disableurl)
 - [Load Unminified Code](#unminified)
 - [Load Unpackaged ("live") Code](#unpackaged)
+- [Reflect on Load Path](#loadpath)
 
 #### [Loader Activation](#activation)
 
@@ -229,13 +239,13 @@ Set `boot.nourlargs` to true via `tibet config` or `TP.sys.launch`:
 
 Via `tibet config` on the command line:
 
-```
+```bash
 $ tibet config boot.nourlargs=true
 ```
 
 Via `TP.sys.launch` in your `index.html` file:
 
-```
+```html
 ...
 <body onload="init()">
 ...
@@ -257,7 +267,7 @@ function init() {
 
 Set `boot.unminified` to true:
 
-```
+```js
 http://127.0.0.1:1407#?boot.unminified
 ```
 
@@ -266,10 +276,20 @@ http://127.0.0.1:1407#?boot.unminified
 
 Set `boot.unpackaged` to true:
 
-```
+```js
 http://127.0.0.1:1407#?boot.unpackaged
 ```
 
+<a name="loadpath" href="#"></a>
+#### Reflect on Load Path
+
+Query any TIBET type, method, etc. via the `TP.objectGetLoadPath` primitive:
+
+```js
+TP.objectGetLoadPath(TP.core.Hash);
+
+"~lib_src/tibet/kernel/TIBETCollections.js"
+```
 
 
 <a name="activation" href="#"></a>
