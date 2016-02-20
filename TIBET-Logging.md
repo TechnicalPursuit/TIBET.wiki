@@ -1,39 +1,68 @@
 Logging, like configuration, is an essential feature of large-scale
 applications.
 
-TIBET has two layers of logging, a basic logging facility used by the [TIBET
-Loader](TIBET-Loader), and a more comprehensive logging facility based on
-the <a target="_blank" href="http://logging.apache.org/log4j/2.x/">Log4J 2.0</a>
-specification.
-
-During loading all logging is handled by the Loader's low-level logging facility
-aka "the boot log". Once the system starts all logging transitions to the
-`TP.log` subsystem.
+TIBET has two layers of logging. During loading all logging is handled by the
+[Loader's](TIBET-Loader) low-level logging facility aka "the boot log". After
+startup all logging transitions to the `TP.log` subsystem, a comprehensive
+logging facility based on <a target="_blank"
+href="http://logging.apache.org/log4j/2.x/">Log4J 2.0</a>.
 
 Every component and layer of TIBET seamlessly integrates with both TIBET's
 configuration and logging subsystems, meaning you have access to detailed
-information about TIBET operation, information you can control, capture, and
+logs regarding TIBET operation, information you can control, capture, and
 leverage.
+
+<a name="wins" href="#"></a>
+## wins
+
+- Configurable logging during application loading and startup sequence.
+- Extensible Log4J 2.0-inspired logging post application startup.
+- Seamlessly integrated with the [TIBET Configuration](TIBET-Configuration) subsystem.
+- APP vs. LIB logger roots: TIBET (`TP`) and APP (`APP`) loggers.
+- Built via [TIBET OO](TIBET-OO) and fully extensible using TIBET types/traits.
 
 <a name="tldr" href="#"></a>
 ## tl;dr
 
-TIBET has two integrated logging subsystems, one used during boot (the 'boot
-log') and one used once the framework has finished loading (the `TP.log` system).
+TIBET has two logging subsystems: the "boot log" used by `tibet_loader.js` and
+the "system log" rooted on `TP.log`. Both loggers read config data to control
+their actions. The system log provided two root logger instances, one for
+library code (`TP`) and one for application code (`APP`). You should use `APP`
+for your code. You can extend the logging system by creating custom Logger,
+Appender, Layout, Filter, and Marker types.
 
-The 'boot log' is accessible via `TP.sys.writeBootLog()` which will output to
-the JavaScript console by default. Once the system starts this log is not used.
+#### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
+
+---
+<img alt="TIBET Logging" src="./images/logging_overview.png"/>
+---
+<div width="100%" align="center">Logging Overview</div><br/>
+
+##### Boot Log
+
+The 'boot log' is used by the TIBET Loader during startup. Once the application
+has started you can view the boot log via `TP.sys.writeBootLog()` which will
+output to the JavaScript console by default. Once the system starts this log is
+not used.
+
+##### System Log
 
 The main TIBET logging system is based on `log4j 2.0` and includes full support
 for appenders, loggers, and other components that let you customize logging to
 meet your specific needs. All primary TIBET components log using this system.
 
-Simple logging can be done via `APP.*` methods which provide access to an
-application-specific logger and its related appenders. TIBET logging uses `TP.*`
-methods which use a TIBET-specific logger. This approach keeps APP logs easy to
-filter from TIBET logs.
+##### APP vs. LIB (TP)
 
-The methods you probably want to get started with are:
+TIBET library code uses `TP.*` methods which use a TIBET-specific logger. A
+second set of `APP.*` methods access an APP-specific logger. This approach keeps
+APP logs easy to filter from TIBET logs. You should use `APP.*` logging methods
+in your code.
+
+<img alt="APP vs LIB logging" src="./images/appvsliblogs.png"/>
+
+As the image here shows, all `TP.*` methods will be prefixed with a `TP` and the
+level while `APP.*` logging methods output an `APP` prefix. As a result you
+should normally log via:
 
 ```js
 APP.trace
