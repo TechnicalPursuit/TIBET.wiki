@@ -1,34 +1,67 @@
-TIBET applications launch and load using the TIBET Loader, a powerful,
-configuration-driven resource loader capable of launching your applications from
-the file system, Electron, or any HTTP-compliant server including CouchDB.
+TIBET applications launch and load via the TIBET Loader, a powerful,
+configuration-driven resource loader capable of loading components
+from the file system, Electron, or any HTTP-compliant server, including
+HTTP-aware DBMS's like CouchDB.
 
-TIBET resource packages include conditional loading support, allowing you to
-load packages based on browser, development environment, user role, and other
-criteria.
+The TIBET Loader reads and processes package definitions to load resources.
+This approach allows you to define resource packages explicitly and apply
+conditions to each resource. You can conditionally load based on browser, user
+language, user role, etc. and do so either at startup time or dynamically at
+runtime. You are in control.
 
-Package metadata not only informs the Loader, it's shared by the TIBET CLI
-including tools like `tibet rollup`, `tibet package`, `tibet lint` and others.
-You can also use this information to drive tools like Grunt and Gulp as needed.
+Loading occurs in a sequence which allows you to see visible progress during
+startup, pause the application after loading, integrate login-triggered loading,
+and much more.
 
-An additional advantage of TIBET's approach to resource loading is that you do
-not use module boilerplate in your source files, avoiding common pitfalls with
-that approach.
+<a name="wins" href="#"></a>
+## wins
 
+- Explicit control over package configuration and load conditions.
+- Startup progress display and ability to pause launch process.
+- Two-phase load cycle (shared library code, then application code).
+- Integrated login page and login-triggered application load.
+- No module boilerplate in source code. No cyclic dependencies.
 
 <a name="tldr" href="#"></a>
 ## tl;dr
 
-TIBET has it's own resource loader and packaging subsystem, eliminating the need
-for `require`, `define`, and other loading boilerplate in your source code
-files.
+The TIBET Loader (`tibet_loader.js`) reads TIBET package definition files
+(`app.xml`, `tibet.xml`, and a project-specific file by default) and loads
+your resources into `top`. Boot progress is displayed in `UIBOOT` and your
+application UI in `UIROOT`. Using `iframe` elements for UI lets you redraw
+entire screens without flushing code or shared data. Package metadata is also
+available to the TIBET CLI, Grunt, or Gulp as needed.
 
-The TIBET Loader is found in the `tibet_loader.js` script (or its minified
-version). When your application starts it loads the loader and the loader loads
-your application.
+#### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
+
+---
+<img alt="TIBET Loader" src="./images/loader_overview.png"/>
+---
+<div width="100%" align="center">Loader Overview</div><br/>
+
+##### No Module Boilerplate
+
+TIBET has it's own resource loader and packaging subsystem, eliminating the need
+for `require`, `define`, `import`, `export`, and other boilerplate in your
+source code.
+
+##### Single-Page Optimized
+
+TIBET loads your application code into `top` and uses a special `<iframe/>` with
+the id `UIBOOT` to display boot progress. Your application's UI is loaded in a
+second `<iframe/>` with the id `UIROOT`. You can load entirely new pages in
+`UIROOT` without flushing code or shared data, making TIBET perfect for
+multi-screen single-page applications.
+
+##### Explicit Configuration
 
 TIBET package files and their `package`, `config`, and various resource tags
 define load packages and are found in `~app_cfg` (normally
-`public/TIBET-INF/cfg`).
+`public/TIBET-INF/cfg`). These definitions can be nested yet never result in
+circular dependencies. You can also define context-specific load conditions for
+each resource.
+
+##### Fully-Integrated
 
 The TIBET CLI includes several commands including `tibet package` and `tibet
 rollup` which leverage package metadata, data also accessible to Grunt and

@@ -8,19 +8,25 @@ between the command line tools, client stack, TIBET Data Server, and
 TIBET shell. Every component in TIBET is able to access and update application
 configuration data.
 
-TIBET's unified approach to configuration provides numerous advantages
-since it allows every aspect of TIBET and your application components to share
-common tooling and data values, giving you complete control over your
-application's runtime configuration.
+<a name="wins" href="#"></a>
+## wins
+
+- Single unified configuration system for client, server, and CLI.
+- Separate server-only configuration file for improved security.
+- URL access to alter client-side configuration on startup.
+- Can disable URL parameter reads for more security.
+- Command-line access to set/get configuration values.
 
 <a name="tldr" href="#"></a>
 ## tl;dr
 
 TIBET integrates a comprehensive configuration system that's shared by the
-client, the server, and the command line tools. Default values are kept in the
+client, the server, and command line tools. Default values are kept in TIBET's
 `tibet_cfg.js` file and can be adjusted in each project's `tibet.json`,
 `tds.json` and load package files. You can also optionally adjust client-side
 values on the URL via fragment parameters.
+
+#### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
 
 ---
 <img alt="TIBET Configuration" src="./images/configuration_overview.png"/>
@@ -29,18 +35,17 @@ values on the URL via fragment parameters.
 
 ##### From the CLI
 
-The `tibet config` command gives you access to config data from the CLI. Use the
+Use `tibet config` to set/get configuration data from the CLI. Use the
 CLI's `--help` flag (`tibet --help config`) for details.
 
 ##### From the Client
 
-The `TP.sys.getcfg` and `TP.sys.setcfg` commands provide client-side access to
-configuration data.
+Use `TP.sys.getcfg` and `TP.sys.setcfg` to access client-side configuration
+data.
 
 ##### From the Server
 
-The `TDS.getcfg` and `TDS.setcfg` functions provide access to TIBET config data
-within TIBET Data Server plugins.
+Use `TDS.getcfg` and `TDS.setcfg` in TDS mocks, routes, or plugins.
 
 ##### From the URL
 
@@ -53,8 +58,7 @@ http://127.0.0.1:1407#/?boot.unminified&boot.unpackaged
 
 ##### From a TIBET package
 
-Use a `property` tag in a TIBET package file to set properties specifically for
-a particular boot profile/config combination.
+Use a `property` tag in a TIBET package file to set properties in load packages.
 
 
 <a name="toc" href="#"></a>
