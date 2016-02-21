@@ -58,7 +58,7 @@ second set of `APP.*` methods access an APP-specific logger. This approach keeps
 APP logs easy to filter from TIBET logs. You should use `APP.*` logging methods
 in your code.
 
-<img alt="APP vs LIB logging" src="./images/appvsliblogs.png"/>
+<img alt="APP vs LIB logging" src="./images/logging_appvslib.png"/>
 
 As the image here shows, all `TP.*` methods will be prefixed with a `TP` and the
 level while `APP.*` logging methods output an `APP` prefix. As a result you
@@ -87,9 +87,13 @@ to the value for `log.level` in the TIBET configuration system (INFO by default)
 - [Log To The Browser Console](#logconsole)
 
 #### [The System Log](#syslog)
-- [Logging Primitives](#logprimitives)
+- [Prebuilt Logging](#prebuilt)
 - [Lib vs. App For Logging](#libapp)
-- [Output Primitives](#outputprimitives)
+- [Logging Primitives](#loggingprimitives)
+    - [varargs](#varargs")
+    - [Log Names](#lognames")
+    - [Markers](#markers")
+    - [Formatting (sprintf)](#sprintf")
 - [Branching Primitives](#branching)
 - [Built-in Logs](#builtins)
 
@@ -140,13 +144,14 @@ Throughout the boot process the `TP.boot.$stdout` and `TP.boot.$stderr` calls
 are used to log all activity performed by the Loader. These calls provide output
 in leveled form which allows you to filter how much output you see.
 
-While the boot log can be extremely useful application code doesn't interact
-with it, it's purely a way for the [TIBET Loader](TIBET-Loader) to keep you
-informed about progress, warnings, errors, etc. during startup.
+While the boot log can be extremely useful, application code doesn't normally
+interact with the boot log, it's purely a way for the [TIBET
+Loader](TIBET-Loader) to keep you informed about progress, warnings, errors (
+like syntax problems in load resources) etc. during startup.
 
-As described in the [TIBET Loader](TIBET-Loader) documentation you can
-control aspects of boot log processing and display through configuration
-parameters managed by the [TIBET Configuration](TIBET-Configuration) subsystem.
+As described in the [TIBET Loader](TIBET-Loader) docs you can control various
+aspects of the boot log through configuration parameters managed by the
+[TIBET Configuration](TIBET-Configuration) subsystem.
 
 <a name="showlog" href="#"></a>
 #### Show The Boot Log On Launch
@@ -221,19 +226,21 @@ screens or made other changes to the default TIBET startup infrastructure.
 Once TIBET has loaded and initialized all logging shifts from the boot log to
 the primary logging subsystem rooted on `TP.log`.
 
-If you've worked with Log4J 1.x, Log4J 2.0, or log4javascript you should find
+If you've worked with Log4J 1.x, 2.x, or log4javascript you should find
 `TP.log` and it's associated types and APIs very familiar. The `TP.log`
-subsystem is an implementation of Log4J 2.0 APIs on top of TIBET's
-[Object-Oriented Infrastructure](TIBET-OO).
+subsystem is an implementation of Log4J 2.0 APIs using TIBET's
+Object-Oriented Infrastructure. This approach allowed us to seamlessly integrate
+logging with the rest of TIBET and allows you to create your own loggers,
+appenders, layouts, filters, markers, etc. using TIBET types and traits.
 
 
-<a name="logprimitives" href="#"></a>
-#### Logging Primitives
+<a name="prebuilt" href="#"></a>
+#### Prebuilt Logging
 
-TIBET makes it easy to do level-filtered logging without having to configure
-loggers, appenders, or other Log4J constructs. This simplification is the result
-of a set of logging-related [TIBET primitives](TIBET-Primitives) and some
-default object construction by the framework.
+TIBET makes it easy to do quick level-filtered logging without having to
+configure loggers, appenders, or other Log4J constructs. This simplification is
+the result of a set of logging-related [TIBET primitives](TIBET-Primitives) and
+some default object construction by the framework.
 
 <a name="libapp" href="#"></a>
 #### Lib vs. App For Logging
@@ -242,16 +249,17 @@ As you may know, TIBET provides two global roots: `APP` and `TP`. The `APP`
 root is specific to application code while the `TP` root is specific to TIBET
 code.
 
-When you start TIBET it creates a pair of default loggers, one for the `TP` root
-and one for the `APP` root. These default loggers leverage
-TP.log.ConsoleAppenders by default, meaning they write their output to the
+When you start TIBET it also creates a pair of default loggers, one for the `TP`
+root and one for the `APP` root. These default loggers use
+`TP.log.ConsoleAppenders` by default, meaning they write their output to the
 JavaScript console.
 
-The `TP` and `APP` root objects provide access to their respective default
-loggers by virtue of a set of output primitives on each root.
+TIBET's default loggers are integrated with the `TP` and `APP` root objects
+by virtue of a set of logging primitives on each root, primitives which make it
+easy to log by level.
 
-<a name="outputprimitives" href="#"></a>
-#### Output Primitives
+<a name="loggingprimitives" href="#"></a>
+#### Logging Primitives
 
 For logging purposes there are primitives on each root, one for each logging
 level supported by the default logging system:
@@ -286,9 +294,72 @@ APP.trace(message);
 When you use a primitive of this form it ensures the arguments are logged using
 the level defined by the primitive name.
 
+<a name="varargs" href="#"></a>
+##### varargs
+
 All of TIBET's logging primitives of this form accept a variable argument list.
-The elements of this list are typically the messages you want to log, but you
-can leverage TP.log.Marker instances as the first item, marking the log entry.
+You can build logging output from multiple strings just by providing them as
+separate arguments:
+
+<img alt="APP vs LIB logging" src="./images/logging_varargs.png"/>
+
+<a name="lognames" href="#"></a>
+##### Log Names
+
+One caveat with using variable arguments is that TIBET always processes the
+first argument to check for a `TP.log.Marker` or `TP.log.Logger` name. For
+example, if we use our prior inputs but change `Sample` to `Test` TIBET thinks
+we want to log to the test log and as a result the output is quite different:
+
+<img alt="APP vs LIB logging" src="./images/logging_testvarargs.png"/>
+
+In this case TIBET recognizes there's a `test` log and assumes we want to use
+that logger. As a result we see the `test INFO` as the log name and level rather
+than `APP INFO`. In addition, the log name (or what TIBET assumed was the log
+name) has been removed from the message text itself.
+
+<a name="markers" href="#"></a>
+##### Markers
+
+As mentioned in the Log Names section, one of the things TIBET checks the first
+logging argument against is a list of `TP.log.Marker` names. Markers are a
+`Log4J 2.0` construct that allows you to effectively "tag" a logging message.
+
+For example, let's say our application has a "forms" component. We can log from
+that component and tag all messages as being from the forms component as
+follows:
+
+```js
+//  Do this once to tell TIBET we have a marker named 'forms'.
+var mark = TP.log.Marker.construct('forms');
+
+//  Log using our marker.
+APP.info(mark, 'Generating another form.');
+```
+
+<img alt="APP vs LIB logging" src="./images/logging_markers.png"/>
+
+As the output here shows we see `APP INFO` output identifying this as an
+`APP` logger message at the `INFO` level. But we also see `[forms]` in the
+output, marking this message with our forms marker. `TP.log.Filter` objects can
+filter by marker allowing you to leverage appenders specific to a marker or set
+of markers.
+
+<a name="sprintf" href="#"></a>
+##### Formatting (sprintf)
+
+TIBET's logging primitives have one additional feature. Once the vararg list has
+been checked for log name/marker matches and the remaining arguments have been
+adjusted the first argument is checked for conformance to a `sprintf` string.
+
+If the first non-marker argument includes `sprintf` formatting it is used as a
+format:
+
+<img alt="APP vs LIB logging" src="./images/logging_sprintf.png"/>
+
+See the documentation for <a target="_blank"
+href="https://github.com/alexei/sprintf.js">sprintf.js</a> for more details and
+examples.
 
 <a name="branching" href="#"></a>
 #### Branching Primitives
