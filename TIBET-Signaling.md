@@ -7,8 +7,8 @@ between application components TIBET relies on an integrated signaling subsystem
 Via TIBET signaling you can trigger application events, respond to UI events,
 handle data from a web socket, communicate with a worker thread, `Request`
 services from a TIBET `Service`, handle TIBET `Exception` signals, respond to
-Route, State, or object change notifications, leverage data binding, and more
-using a single approach.
+Route, State, or object change notifications, leverage data binding, and much
+more, all using a single approach.
 
 <a name="wins" href="#"></a>
 ## wins
@@ -22,11 +22,17 @@ using a single approach.
 <a name="tldr" href="#"></a>
 ## tl;dr
 
-TIBET signaling focuses on invoking handlers for a `TP.sig.Signal` instance.
-Explicit handler registrations (via `TP.observe`) are found in
-`TP.sig.SignalMap.INTERESTS`. Implicit registrations (via `defineHandler`)
- are stored as `handle*` methods. When a signal triggers via `TP.signal()` or
-`TP.raise()` a signal-specific policy is used to find matching handlers.
+TIBET signaling focuses on finding/invoking handlers for `TP.sig.Signal`
+instances.
+
+Explicit handler registrations via `TP.observe` are kept in
+`TP.sig.SignalMap.INTERESTS`. Implicit registrations via `defineHandler` are
+stored as `handle*` methods.
+
+When a signal triggers via `TP.signal()` or `TP.raise()` a signal-specific
+"firing policy" is used to find and invoke handlers. Policies allow different
+signal types to dispatch differently, a powerful feature that TIBET leverages
+extensively.
 
 #### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
 
