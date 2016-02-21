@@ -88,7 +88,7 @@ to the value for `log.level` in the TIBET configuration system (INFO by default)
 
 #### [The System Log](#syslog)
 - [Prebuilt Logging](#prebuilt)
-- [Lib vs. App For Logging](#libapp)
+- [Lib vs. App Logging](#libapp)
 - [Logging Primitives](#loggingprimitives)
     - [varargs](#varargs")
     - [Log Names](#lognames")
@@ -243,7 +243,7 @@ the result of a set of logging-related [TIBET primitives](TIBET-Primitives) and
 some default object construction by the framework.
 
 <a name="libapp" href="#"></a>
-#### Lib vs. App For Logging
+#### Lib vs. App Logging
 
 As you may know, TIBET provides two global roots: `APP` and `TP`. The `APP`
 root is specific to application code while the `TP` root is specific to TIBET

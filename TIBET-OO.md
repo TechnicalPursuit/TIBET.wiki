@@ -29,6 +29,10 @@ metaobject system supporting reflection, delegation, traits, and more.
 Most importantly it's all implemented as 100% pure JavaScript 1.5, requiring
 no compilation or browser enhancement.
 
+Read the [TIBET For JavaScript Programmers](TIBET-For-JavaScript-Programmers)
+guide for a full discussion of TIBET's meta-methods and other changes you need
+to make to write effective TIBET code.
+
 #### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
 
 ---
@@ -50,19 +54,17 @@ multiple inheritance.
 ##### Method Methods
 
 TIBET uses definition functions, what Douglas Crockford refers to as `method
-methods`, rather than commonly used JavaScript keywords and idioms, You can
-think of these methods as an opinionated dialect of JavaScript.
+methods` in `JavaScript: The Good Parts`, rather than commonly used JavaScript
+keywords and idioms, You can think of these methods as an opinionated dialect of
+JavaScript.
 
 Define new types, methods, attributes, constants, and handlers using
 `defineSubtype`, `defineMethod`, `defineAttribute`, `defineConstant`, and
 `defineHandler` respectively.
 
 Create new instances use `.construct()` rather than the `new` keyword to
-maintain control over instance `alloc` and `init` invocation.
-
-Read the [TIBET For JavaScript Programmers](TIBET-For-JavaScript-Programmers)
-guide for a full discussion of TIBET's meta-methods and other changes you need
-to make to write effective TIBET code.
+maintain control over instance `$alloc()` and `init()` invocation. Override
+these methods as needed.
 
 ##### `callNextMethod` (aka call super)
 
