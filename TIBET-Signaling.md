@@ -1,30 +1,82 @@
 The three things a web application needs to communicate with most: the user, the
 window, and the server, all operate asynchronously.
 
-Historically developers relied on event registrations and callbacks to respond
-to asynch notifications. With the advent of HTML5 the async picture gets a
-little more complex.
+To unify interactions with these elements while maintaining loose coupling
+between application components TIBET relies on an integrated signaling subsystem.
 
-New interfaces for HTTP access, worker threads, web sockets, and server-sent
-events provide a mix of onmessage callbacks, event listeners, and Promises.
-Generators and async method invocation syntax in proposed versions of the
-JavaScript standard will add even more variability to equation.
+Via TIBET signaling you can trigger application events, respond to UI events,
+handle data from a web socket, communicate with a worker thread, `Request`
+services from a TIBET `Service`, handle TIBET `Exception` signals, respond to
+Route, State, or object change notifications, leverage data binding, and more
+using a single approach.
 
-TIBET's answer to this broad range of asynchronous interfaces is to unify things
-under a common Signal layer which is leveraged throughout TIBET, providing a
-common way to interact with asynchronous services while keeping code organized
-and maintainable.
+<a name="wins" href="#"></a>
+## wins
+
+- Single unified approach to dealing with async interfaces of various types.
+- Simple semantic event firing from DOM elements via `on:` attributes.
+- Boilerplate-free "responder" signaling with integrated controller stack.
+- Change signaling via TIBET `get`, `set`; integrated with [Data Binding](TIBET-Data-Binding).
+- Recoverable error handling via TIBET `Exception` signal types.
 
 <a name="tldr" href="#"></a>
 ## tl;dr
 
-To develop effectively with TIBET you need to know:
+TIBET signaling focuses on invoking handlers for a `TP.sig.Signal` instance.
+Explicit handler registrations (via `TP.observe`) are found in
+`TP.sig.SignalMap.INTERESTS`. Implicit registrations (via `defineHandler`)
+ are stored as `handle*` methods. When a signal triggers via `TP.signal()` or
+`TP.raise()` a signal-specific policy is used to find matching handlers.
 
-- how [signals](#signals) and events are related and triggered,
-- how [responders](#responders) and responder chains are computed, and
-- how [handlers](#handlers) are named, matched, and invoked.
+#### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
 
-The rest of this document covers these three elements in detail.
+---
+<img alt="TIBET Signaling" src="./images/signaling_overview.png"/>
+---
+<div width="100%" align="center">Signaling Overview</div><br/>
+
+##### Unified Approach
+
+TIBET provides APIs that allow you to register handlers either explicitly
+(`TP.observe` - legacy) or implicitly (`defineHandler`). Once registered your
+handler will be invoked in response to async notification from the browser based
+on extensible firing policies.
+
+##### Semantic DOM Firing
+
+Most DOM events are generic, providing little or no semantic value. TIBET allows
+you to change this via `on:` attributes. For example, you can alter a native DOM
+click to be a `SaveEmployee` signal as easily as:
+
+```html
+<button on:click="SaveEmployee">Save</button>
+```
+
+This approach allows you to register handlers for `SaveEmployee` and similar
+events rather than dozens of simple "click handlers", improving maintainability
+and modularity.
+
+##### Responder Firing
+
+Events transformed via `on:` as well as `ResponderSignal` instances generated
+by TIBET use what we call "responder firing". This approach checks a signal's
+potential responders (types and controllers), not just the DOM. Responder signal
+handlers can be registered once via `defineHandler`. No repetitive observe
+boilerplate is needed in these cases.
+
+##### Change Notification
+
+All TIBET types as well as native Array objects can signal `Change` in
+response to updates via `set` or other mutators. Observing `Change` is
+a central aspect of `MVC` and a central feature of TIBET. Change notification
+from URIs/URNs drives [TIBET Data Binding](TIBET-Data-Binding).
+
+##### Recoverable Exceptions
+
+Native `try/catch` logic can be too "final" for many application errors since it
+alters the call stack. TIBET's `TP.sig.Exception` is a Signal type used by
+`TP.raise()` to signal a potentially recoverable error. Signaling does not
+flush the call stack like `try/catch`.
 
 <a name="toc" href="#"></a>
 ## toc
