@@ -20,11 +20,12 @@ configuration data.
 <a name="tldr" href="#"></a>
 ## tl;dr
 
-TIBET integrates a comprehensive configuration system that's shared by the
-client, the server, and command line tools. Default values are kept in TIBET's
-`tibet_cfg.js` file and can be adjusted in each project's `tibet.json`,
-`tds.json` and load package files. You can also optionally adjust client-side
-values on the URL via fragment parameters.
+TIBET provides a configuration system that's shared by the client, the server,
+and command line tools. Default values are kept in TIBET's `tibet_cfg.js` file.
+Project values can be set in each project's `tibet.json`, `tds.json` and
+loader package files. The `tibet config` command lets you access `tibet.json`
+and `tds.json` values from the command line. You can also set temporary client
+configuration values via the URL fragment.
 
 #### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
 

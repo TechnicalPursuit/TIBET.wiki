@@ -3,15 +3,15 @@ configuration-driven resource loader capable of loading components
 from the file system, Electron, or any HTTP-compliant server, including
 HTTP-aware DBMS's like CouchDB.
 
+TIBET loading occurs in a sequence which allows you to integrate login-triggered
+loading, see load progress, pause after load, track object load paths, and much
+more.
+
 The TIBET Loader reads and processes package definitions to load resources.
 This approach allows you to define resource packages explicitly and apply
-conditions to each resource. You can conditionally load based on browser, user
-language, user role, etc. and do so either at startup time or dynamically at
-runtime. You are in control.
-
-Loading occurs in a sequence which allows you to see visible progress during
-startup, pause the application after loading, integrate login-triggered loading,
-and much more.
+conditions to each resource. Resources can load conditionally based on browser,
+user language, user role, etc. and do so during application launch or
+dynamically at runtime. You are in control.
 
 <a name="wins" href="#"></a>
 ## wins
