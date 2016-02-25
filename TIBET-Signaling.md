@@ -42,6 +42,7 @@ signal origin's responder chain.
 ---
 <div width="100%" align="center">Signaling Overview</div><br/>
 
+<a name="unified" href="#"></a>
 ##### Unified Approach
 
 TIBET provides APIs that allow you to register handlers explicitly
@@ -49,8 +50,9 @@ TIBET provides APIs that allow you to register handlers explicitly
 handler will be invoked in response to signals based on each signal's
 firing policy. For W3C compatibility TIBET `DOM*` signals only check explicit
 registrations. We recommend using `ResponderSignal` observations instead as
-these signals also check component and controller registrations.
+these signals also check responder chain registrations.
 
+<a name="semanticfiring" href="#"></a>
 ##### Semantic DOM Firing
 
 DOM Events are generic, providing little or no semantic value; a click
@@ -62,11 +64,7 @@ example, you can alter a native DOM click to be a `SaveEmployee` signal using
 <button on:click="SaveEmployee">Save</button>
 ```
 
-Rather than registering a handler, the `on:*` approach allows you to remap any
-native event to one that has semantic meaning for your application. The result
-is that you can code for events like `SaveEmployee` rather than common DOM
-events.
-
+<a name="responderfiring" href="#"></a>
 ##### Responder Firing
 
 Events remapped via `on:` as well as most signal instances generated
@@ -75,6 +73,7 @@ potential responders such as tag types and controllers. Responder signal
 handlers are often registered once via `defineHandler` and by component,
 eliminating the need for repetitive `observe` calls.
 
+<a name="changenote" href="#"></a>
 ##### Change Notification
 
 All TIBET types as well as native Array objects can signal `Change` in
@@ -82,6 +81,7 @@ response to updates via `set` or other mutators. Observing `Change` is
 a central aspect of `MVC` and a central feature of TIBET. Change notification
 from URIs/URNs drives [TIBET Data Binding](TIBET-Data-Binding).
 
+<a name="recoverable" href="#"></a>
 ##### Recoverable Exceptions
 
 Native `try/catch` logic can be too final for many application errors since it
@@ -92,44 +92,61 @@ flush the call stack like `try/catch`.
 <a name="toc" href="#"></a>
 ## toc
 
-#### [Signals](#)
-- [Event Signals](#)
-- [DOM Signals](#)
-- [Responder Signals](#)
-- [Generic Signals](#)
-- [Exception Signals](#)
+#### [Signals](#signaloverview)
+- [Signal Categories](#sigcats)
+- [Event Signals](#eventsigs)
+- [DOM Signals](#domsigs)
+- [Responder Signals](#respondersigs)
+- [Generic Signals](#genericsigs)
+- [Exception Signals](#exceptionsigs)
 
-#### [Signal Data](#)
+#### [Signal Data](#sigdata)
 
-#### [Origins](#)
-- [URNs as Origins](#)
+#### [Origins](#origs)
+- [Object IDs](#objids)
+- [URNs as Origins](#urnsasorigs)
 
-#### [Responders](#)
-- [DOM Responders](#)
-- [Tag Responders](#)
-- [The Controller Stack](#)
-    - [pushController/popController](#)
-- [Responder Recap](#)
+#### [Responders](#responderoverview)
+- [DOM Responders](#domresp)
+- [Tag Responders](#tagresp)
+- [The Controller Stack](#controllerstack)
+    - [pushController/popController](#pushpop)
+- [Responder Recap](#resprecap)
 
-#### [Handlers](#)
-- [Handler Naming](#)
-- [Synthetic Handler Names](#)
-- [Handling Multiple Events](#)
-- [Handling Multiple Origins](#)
-- [Handling Multiple States](#)
-- [Handler Recap](#)
+#### [Handlers](#handleroverview)
+- [Handler Naming](#handlernames)
+- [Handling Multiple Signals](#multiplesigs)
+- [Handling Multiple Origins](#multipleorigs)
+- [Handling States](#states)
+- [Handler Recap](#hrecap)
 
-#### [Signal Mapping](#)
-- [Default Mapping](#)
-- [Markup-based Signal Mapping](#)
+#### [Signal Mapping](#sigmapping)
+- [Default Mapping](#defmapping)
+- [`on:` Signal Mapping](#onstars)
 
-#### [Change Notification](#)
-- [AspectChange Signals](#)
-- [Inheritance-Based Dispatch](#)
-- [ValueHolders](#)
-- [Change Notification Recap](#)
+#### [Change Notification](#chgnote)
+- [Change Signals](#aspectchange)
+- [Inheritance-Based Dispatch](#inheritance)
+- [ValueHolders](#holders)
+- [Change Notification Recap](#chgnoterecap)
 
-<a name="signals" href="#"></a>
+#### [Cookbook](#actions)
+- [Triggering](#triggers)
+    - [Signaling via `fire()`](#fire)
+    - [Signaling via `signal()`](#sig)
+    - [Signaling via `raise()`](#raise)
+
+- [Observing](#observing)
+    - [Observing via `defineHandler()`](#define)
+    - [Observing via `observe()`](#observe)
+    - [Ignoring via `ignore()`](#ignore)
+
+- [Handling](#handling)
+    - [Basic Handlers](#basics)
+    - [Stopping Propagation](#stop)
+    - [Preventing Default Actions](#prevent)
+
+<a name="signaloverview" href="#"></a>
 ## Signals
 
 Signals are TIBET's answer to Events in native JavaScript. In TIBET when you
@@ -146,6 +163,9 @@ of objects that should be searched for matching handlers. Once computed,
 each signal's responder chain is scanned and any matching handlers are
 invoked and passed the `Signal`.
 
+<a name="sigcats" href="#"></a>
+#### Signal Categories
+
 There are five primary categories of TIBET Signal to be aware of:
 
 - Event signals
@@ -154,6 +174,7 @@ There are five primary categories of TIBET Signal to be aware of:
 - Generic signals
 - Exceptions
 
+<a name="eventsigs" href="#"></a>
 #### Event Signals
 
 Event signals are the subset of TIBET `Signal` types which wrap native `Event`
@@ -181,6 +202,7 @@ For non-DOM interfaces see the documentation on each individual TIBET type for
 the specific Promise interfaces and/or signals used to interface with that
 component. For DOM-specific signals read on.
 
+<a name="domsigs" href="#"></a>
 #### DOM Signals
 
 TIBET's `DOM*` signal types are Event signals specific to standard browser DOM
@@ -208,7 +230,7 @@ directly:
 ```js
 //  NOTE we need to use `observe` for DOM signals, not `defineHandler`
 TP.sys.getApplication().observe(TP.ANY, 'DOMClick', function(signal) {
-    console.log('Got a click event: ' + TP.dump(signal.getEvent()));
+    APP.info('Got a click event: ' + TP.dump(signal.getEvent()));
 });
 
 TP.sig.DOMClick.construct(TP.hc('x', 123, 'y', 456)).fire();
@@ -227,6 +249,7 @@ incorporate the TIBET controller stack, nor do they leverage TIBET's
 `defineHandler` API. You must use `observe()` to express interest in a DOM
 signal.
 
+<a name="respondersigs" href="#"></a>
 #### Responder Signals
 
 As mentioned in the previous section TIBET maintains consistency with standard
@@ -250,7 +273,7 @@ a `UIActivate` handler on a hypothetical `hello:app` tag using:
 ```js
 //  Assume the 'app' tag for a `hello` project, we can define a handler as:
 APP.hello.app.Inst.defineHandler('UIActivate', function(aSignal) {
-    console.log('UIActivate');
+    APP.info('UIActivate');
 });
 ```
 
@@ -353,6 +376,7 @@ TP.sig.UIValid
 TP.sig.UIValueChange"
 ```
 
+<a name="genericsigs" href="#"></a>
 #### Generic Signals
 
 In TIBET a generic signal is a signal that doesn't fit into a specific category
@@ -420,6 +444,7 @@ The `signal` method is used when triggering a signal from a specific origin and
 also takes parameters for payload, policy, etc. See TIBET's API documention for
 more.
 
+<a name="exceptionsigs" href="#"></a>
 #### Exception Signals
 
 JavaScript incorporates `try/catch` error handling triggered by the `throw()`
@@ -457,7 +482,7 @@ handlers.
 APP.hello.Application.Inst.defineHandler('FileAccessException', function(signal) {
     var payload = signal.getPayload();
 
-    console.log(signal.getSignalName() + ': ' + TP.dump(payload));
+    APP.info(signal.getSignalName() + ': ' + TP.dump(payload));
 
     //  Exceptions fire via inheritance-aware processing. If we leave this out
     //  we'll continue looking for a handler for supertypes etc.
@@ -474,6 +499,7 @@ perform comprehensive and recoverable error handing. Exceptions don't
 imply the call sequence will be terminated and the call stack altered as with
 `try/catch`.
 
+<a name="sigdata" href="#"></a>
 ## Signal Data
 
 Generic signals are typically triggered using `signal` or `fire`. Event signals
@@ -531,13 +557,16 @@ signal.getSignalName();
 signal.getPayload();
 ```
 
-<a name="origins" href="#"></a>
+<a name="origs" href="#"></a>
 ## Origins
 
 There is no way to create an observation which relies on a direct memory
 reference in TIBET. This is by design since such references are a source of
 memory leaks and maintenance overhead. Instead, all explicit observations are
 based on IDs.
+
+<a name="objids" href="#"></a>
+##### Object IDs
 
 Every object in TIBET has a unique OID which is auto-generated. Objects can also
 be assigned a public ID which is independent of the internal OID. For element
@@ -572,6 +601,7 @@ If you want to use a public name rather than the internal OID for signal
 origin the best approach is to leverage a TIBET URN, essentially a registered
 public name.
 
+<a name="urnsasorigs" href="#"></a>
 ##### URNs as Origins
 
 If you're not familiar with URN syntax the standard form is:
@@ -601,7 +631,7 @@ URNs of this form are used extensively in [TIBET Data
 Binding](TIBET-Data-Binding) (which requires all data sources to be expressed as
 URIs of some form).
 
-<a name="responders" href="#"></a>
+<a name="responderoverview" href="#"></a>
 ## Responders
 
 Put simply, responders are objects which make up the set of potential
@@ -615,6 +645,7 @@ Responder chain computation in TIBET depends on at least two key factors:
 
 Let's take a look at a familiar DOM signal to see how this works in practice.
 
+<a name="domresp" href="#"></a>
 #### DOM Responders
 
 Assume the following HTML5:
@@ -659,6 +690,7 @@ This expanded list of elements (or more accurately their TIBET wrapper types)
 makes up the responder chain for this particular instance of `click`. A similar
 computation is done for any Event signal in TIBET that is DOM-based.
 
+<a name="tagresp" href="#"></a>
 #### Tag Responders
 
 As mentioned earlier, the DOM firing policy can be restrictive when it comes to
@@ -715,6 +747,7 @@ Responder signals on the other hand focus on tag type and controller mappings
 which imply handler. Responder signals also explicitly incorporate the TIBET
 controller stack during both capture and bubbling phases.
 
+<a name="controllerstack" href="#"></a>
 #### The Controller Stack
 
 As you may know, all TIBET applications include an `Application` object. You can
@@ -732,6 +765,7 @@ traversed from the top-most controller to the application instance.
 This approach allows your application instance the first chance to capture a
 signal and the final opportunity to handle a bubbling signal.
 
+<a name="pushpop" href="#"></a>
 ##### pushController/popController
 
 While your application runs you can use the `pushController`, `popController`,
@@ -751,6 +785,7 @@ Manipulating the controller stack in response to Route or State signals is
 another common way to keep application logic factored across controllers in
 TIBET.
 
+<a name="resprecap" href="#"></a>
 #### Responder Recap
 
 Here are the key points to keep in mind relative to responders:
@@ -763,7 +798,7 @@ Here are the key points to keep in mind relative to responders:
 
 With that recap in mind let's move on to the last piece of the puzzle: Handlers.
 
-<a name="handlers" href="#"></a>
+<a name="handleroverview" href="#"></a>
 ## Handlers
 
 Handlers are functions invoked in response to signals.
@@ -792,6 +827,7 @@ Using the `defineHandler` API ultimately calls `defineMethod` after
 normalizing the handler name to match strict naming conventions that are
 necessary for handler invocation.
 
+<a name="handlernames" href="#"></a>
 #### Handler Naming
 
 There are three main keys used in the definition of any signal handler name:
@@ -826,7 +862,8 @@ provide the signal name, phase, origin, and state your handler cares about along
 with the actual handler function and TIBET ensures your handler method is
 named properly.
 
-#### Handling Multiple Events
+<a name="multiplesigs" href="#"></a>
+#### Handling Multiple Signals
 
 You can leverage TIBET's inheritance-aware signaling to observe
 branches of the signal hierarchy, or observe 'Signal' to see signals of
@@ -835,7 +872,7 @@ by using:
 
 ```js
 TP.hello.Application.Inst.defineHandler('Signal', function(signal) {
-    console.log('Application handled: ' + signal.getSignalName());
+    APP.info('Application handled: ' + signal.getSignalName());
 });
 ```
 
@@ -850,7 +887,7 @@ unrelated signals (at least in terms of inheritance):
 ```js
 TP.sys.getApplication().observe(TP.ANY, ['Fluffy', 'Fuzzy'],
 function(signal) {
-    console.log('Application handled: ' + signal.getSignalName());
+    APP.info('Application handled: ' + signal.getSignalName());
 });
 ```
 
@@ -867,6 +904,7 @@ Application handled: Fuzzy
 >
 ```
 
+<a name="multipleorigs" href="#"></a>
 #### Handling Multiple Origins
 
 Observing events from any origin is easy as long as you keep responder chain
@@ -876,7 +914,7 @@ Below we're observing UIActivate events from any origin:
 
 ```js
 APP.core.Application.Inst.defineHandler('UIActivate', function(signal) {
-    console.log('click event at: ' + signal.getOrigin());
+    APP.info('click event at: ' + signal.getOrigin());
 }, true);
 ```
 
@@ -900,7 +938,7 @@ origins.isOriginSet(true)
 //  Use `observe` with the origins list as the origin to observe:
 TP.sys.getApplication().observe(origins, 'Fluffy',
 function(signal) {
-    console.log('Application handled: ' + signal.getSignalName() + ' from: ' +
+    APP.info('Application handled: ' + signal.getSignalName() + ' from: ' +
         signal.getOrigin());
 });
 
@@ -913,6 +951,7 @@ Application handled: Fluffy from: Foo
 Application handled: Fluffy from: Bar``js
 ```
 
+<a name="states" href="#"></a>
 #### Handling States
 
 State-specific filtering follows the patterns outlined for signal name and
@@ -933,6 +972,7 @@ state which much match for our handler to trigger. Additional options include
 phase and origin to support filtering based on capture/bubble/at-target or by
 signal source.
 
+<a name="hrecap" href="#"></a>
 #### Handler Recap
 
 Here are the key points to keep in mind relative to handlers:
@@ -942,67 +982,68 @@ Here are the key points to keep in mind relative to handlers:
 - Handlers declared via `defineHandler` result in `handle*` methods.
 - Handlers declared via `observe` reside in `TP.sig.SignalMap.INTERESTS`.
 
+<a name="sigmapping" href="#"></a>
 ## Signal Mapping
 
 As mentioned earlier, the Event objects created by the native environments of
 both client and server are powerful, but they lack any kind of semantic meaning
-with respect to applications. A 'click' is a 'click' is a 'click'. A key-up is a
-key-up. Etc.
+with respect to applications. A `click` is a `click` is a `click`. A `keyup` is
+a `keyup`. Etc.
 
-Unfortunately, a one-event-fits-all approach for clicks, or mousemove events,
-or key presses, rarely scales well to widgets and applications. What you often
-want is a semantically meaningful event, something like HelpRequest not click.
+Unfortunately, a one-event-fits-all approach for `click` or `mousemove` or
+`keyup` rarely scales well to widgets and applications. What you often
+want is a semantically meaningful event, something like `HelpRequest` not
+`click`.
 
+<a name="defmapping" href="#"></a>
 #### Default Mapping
 
 When an event is triggered from an element both the element's type and the
 event's signal type are queried to determine how things should proceed. One of
 these queries is "What signal name should be used?"
 
-Signal name translations are provided by methods whose default behavior is to
-look in a map of event names to signal names. For each tag/signal pair it's
-possible to either update the map or to simply override the query method to
-provide the information that's correct for your circumstances.
+As an example, TIBET's `UIActivate` signal is a translation of any event which
+can cause a control to activate (click and certain keyboard events). Other
+examples are `UIFocus`, `UIBlur` and other TIBET's `ResponderSignal` subtypes,
+which are often translations of low-level `DOM*` events.
 
-TIBET's UIActivate signal is a translation of any event which can cause a
-control to activate (click and certain keyboard events). Mapping to semantic
-events provides a lot of power for very little effort by making things more
-accessible and maintainable.
+These default mappings are typically wired in to the low-level event handling
+machinery in TIBET, but you can also create mappings yourself via markup.
 
-Some transformations from low-level event names to higher-level semantic names
-are built-in. UIActivate is an example. But what about more application-level
-events? How do we get our various controls to signal what we want semantically?
+<a name="onstars" href="#"></a>
+#### `on:` Signal Mapping
 
-#### Markup-based Signal Mapping
+Semantic events are just as important to maintainability as semantic markup.
+We wanted to be able to quickly map native events to semantic signals directly
+from markup.
 
-Since semantic events are just as important to maintainability as semantic
-markup we wanted to be able to quickly and easily map native events to more
-semantic names directly from within markup.
+TIBET lets you remap native DOM events via a custom `on:` namespace. When an
+`on:{event}` attribute is used, events with the attribute name are remapped to
+the attribute value. For example, `on:click` remaps click, `on:focus` remaps
+focus, and so on.
 
-We accomplish this using a custom `on:` namespace. When an `on:{event}`
-attribute is used, events with the attribute name are remapped to the
-attribute value.
-
-The following markup tells TIBET you want to allow click events from the Help
-button to pass through the signaling system as HelpRequest events:
+The following markup tells TIBET you want click events from the Help
+button to pass through the signaling system as HelpRequest signals:
 
 ```xhtml
 <button id="Help" on:click="HelpRequest">Help</button>
 ```
 
-By translating events into semantic events you not only optimize event dispatch
+By translating events into semantic signals you not only optimize event dispatch
 you dramatically improve the readability and maintainability of your code.
 
-Instead of dozens of `onClick` methods which are harder to disambiguate you can
-have `handleHelpRequest`, `handleAboutRequest`, and other semantic events which
-could be triggered by a wide variety of means other than via a mouse click. The
-result is code that's far more granular, literate, and easy to maintain.
+Thanks to `defineHandler` and the naming conventions it supports your tags and
+controllers have `handleHelpRequest`, `handleAboutRequest`, and other semantic
+signal handlers, handlers which could be triggered by a wide variety of means
+other than via a mouse click. The result is code that's far more granular,
+literate, and easy to maintain.
 
 One additional benefit of using the `on:` namespace attribute to remap a signal
 is that signals mapped in this fashion are fired as responder signals, meaning
-the pick up the ability to leverage tag types, tag controllers, and the overall
+the pick up the ability to leverage tag types, tag controllers, and the TIBET
 controller stack.
 
+<a name="chgnote" href="#"></a>
 ## Change Notification
 
 The majority of our discussion to this point has focused on what we might call
@@ -1016,29 +1057,27 @@ objects to undergo a state change that needs to be reflected elsewhere.
 The classic name for such objects would be models.
 
 Change notification is a core functional characteristic of Model/View/Controller
-(MVC) designs as well as virtually all of their alternatives. Unfortunately most
-implementations rely on inheritance from one or more types to leverage MVC (i.e.
-you have to inherit from a 'Model' type in order to be notified of state
-changes).
+(MVC) designs as well as virtually all of their alternatives.
 
 In TIBET every object is capable of signaling `Change`. It's not necessary to
 inherit from a particular type to serve as a data source, nor are change
 notifications restricted to the UI or special types. Any object can observe any
 other object for `Change`.
 
-#### AspectChange Signals
+<a name="aspectchange" href="#"></a>
+#### Change Signals
 
 When an object's `set()` method is invoked TIBET performs simple checks to see
 if the inbound value matches the existing value. If so the operation is ignored.
 If the value is going to change however, TIBET will capture the old value, the
-new value, and the 'aspect' which is changing and trigger an `AspectChange`
-signal.
+new value, and the 'aspect' which is changing and trigger a notification.
 
 As with UI signals the controller stack is a part of the responder chain for
 `Change` signals. This means, regardless of the nature of the object undergoing
 a state change, the object's Change events can be managed by the Application or
 other controller.
 
+<a name="inheritance" href="#"></a>
 ##### Inheritance-Based Dispatch
 
 Change events are typically dispatched using an inheritance-aware policy. This
@@ -1047,24 +1086,30 @@ name that changes as the dispatch process unfolds. An example helps to
 illustrate.
 
 Let's assume we update the phone number of an employee instance. The result of
-that change is an `AspectChange` signal specific to the 'phoneNumber' aspect.
+that change is a `ValueChange` signal specific to the 'phoneNumber' aspect.
 From a TIBET perspective the signal's inheritance hierarchy is computed as:
 
 ```js
-TP.sig.PhoneNumberChange -> TP.sig.AspectChange -> TP.sig.Change
+TP.sig.PhoneNumberChange -> TP.sig.ValueChange -> TP.sig.Change
 ```
 
 As the signal is dispatched TIBET looks for `PhoneNumberChange` handlers,
-followed by `AspectChange` handlers, followed by `Change` handlers. This
+followed by `ValueChange` handlers, followed by `Change` handlers. This
 approach allows you to manage change at whatever granularity makes sense.
 
+Note that not all changes are value changes. For example, the `readonly` status
+of a field might change, which would result in signaling that the `readonly`
+aspect of the phoneNumber field changed. Specifics on the change are found in
+the signal payload.
+
+<a name="holders" href="#"></a>
 #### ValueHolders
 
 Smalltalk, which is arguably the origin of the MVC pattern, relied on a common
-idiom of a 'ValueHolder', an object whose value changes over time which triggers
-a `Change` event when it does. This is a common pattern for master/detail and
-other related situations where the observation needs to remain stable while the
-content changes.
+idiom of a 'ValueHolder', an object that served as a fixed point for observation
+whose internal value could change over time. This is a common pattern for
+master/detail and other related situations where the observation needs to remain
+stable while the content changes.
 
 Let's say we want to build a simple master/detail screen that lets us view
 details on employee records. The master portion of the screen is a simple table
@@ -1114,6 +1159,7 @@ By using URN instances with well-known names you can easily connect observers
 to their data sources. This approach maintains a key level of indirection
 and isolation since no direct object references ever exist between components.
 
+<a name="chgnoterecap" href="#"></a>
 #### Change Notification Recap
 
 - Any object is capable of signaling `Change` (no special 'Model' type is
@@ -1121,9 +1167,274 @@ and isolation since no direct object references ever exist between components.
 - Change notification leverages TIBET responder chains and inheritance.
 - Change notifications are triggered in TIBET by using the `.set()` method.
 - Change signals are generated based on the 'aspect' of the object that changed
-  (i.e. <obj>.set('lastName', 'Smith') would trigger a 'lastNameChange' signal).
-  These signals inherit from `TP.sig.AspectChange`, which inherits from
+  (i.e. <obj>.set('lastName', 'Smith') would trigger a 'LastNameChange' signal).
+  These signals inherit from `TP.sig.ValueChange`, which inherits from
   `TP.sig.Change`.
 - URNs are useful as 'value holders' - objects which allow their contents to
-  change and will, in fact, signal `TP.sig.ContentChange` when they do. These
-  objects are available throughout the system using the TP.core.URN type.
+
+<a name="actions" href="#"></a>
+## Cookbook
+
+<a name="triggers" href="#"></a>
+#### Triggering A Signal
+
+You can trigger a signal a variety of ways, by signaling from a String, Signal
+type, or Signal instance, by using the `TP.signal` primitive, or by signaling
+from the origin itself.
+
+<a name="fire" href="#"></a>
+##### Signaling via `fire()`
+
+String, Signal type, and Signal instance triggering all rely on a `fire` method
+which takes a signal origin, an optional signal payload, and an optional firing
+policy.
+
+Here's the method signature for the `fire` call, which works on Strings, Signal
+types, and Signal instances:
+
+```js
+//  `fire`
+function(anOrigin, aPayload, aPolicy) {}
+```
+
+Below are a few examples of using `fire()` from String sources:
+
+```js
+//  Fire a 'SignalName' signal with no origin, payload or policy.
+'SignalName'.fire();
+
+//  Fire a 'SignalName' signal from the 'Fluffy' origin with a TP.core.Hash
+//  containing some payload data:
+'SignalName'.fire('Fluffy', TP.hc('age', 2));
+```
+
+You can also `fire()` a Signal type or instance:
+
+```
+//  Fire directly from a Signal type:
+TP.sig.Change.fire('currentEmployee', TP.hc('aspect', 'lastName'));
+
+//  Fire a constructed Signal instance:
+sig = TP.sig.Change.construct();
+sig.fire('currentEmployee', TP.hc('aspect', 'lastName'));
+```
+
+<a name="sig" href="#"></a>
+##### Signaling via `signal()`
+
+When you are working within an object method or other context where you have an
+origin you can signal directly from that origin:
+
+```js
+//  Signal from an origin, in this case the Array instance:
+arr = [1, 2, 3];
+arr.signal('Change');
+```
+
+You can also use `TP.signal()` which takes origin, signal, payload, and policy:
+
+```js
+arr = [1, 2, 3];
+TP.signal(arr, 'Change');
+```
+
+<a name="raise" href="#"></a>
+##### Signaling via `raise()`
+
+Exception signals are triggered via the `raise()` call, either from the origin
+or via the `TP.raise` primitive:
+
+```js
+...
+if (arguments.length < 1) {
+    return this.raise('InvalidParameter');
+}
+...
+
+if (TP.notValid(employee)) {
+    return TP.raise('EmployeeValidator', 'InvalidEmployee');
+}
+```
+
+<a name="observing" href="#"></a>
+#### Observing A Signal
+
+Observation is TIBET's term for expressing interest in one or more signals.
+
+<a name="define" href="#"></a>
+##### Observing via `defineHandler`
+
+The preferred method for expressing interest in a signal is `defineHandler`, a
+method found on all TIBET objects which lets you associate handler logic with an
+object.
+
+Using `defineHandler` ultimately results in the invocation of `defineMethod`
+with a normalized method name which ensures proper handler matching can occur.
+
+```js
+APP.hello.Application.Inst.defineHandler('Fluffy', function(signal) {
+    APP.info('Saw ' + signal.getSignalName() + ' from: ' + signal.getOrigin());
+});
+```
+
+Because `defineHandler` ultimately defines methods it is the preferred approach
+since the resulting methods can be inherited, overridden, or otherwise
+specialized.
+
+Here's the full description of the `defineHandler` method:
+
+```
+TP.defineMetaInstMethod('defineHandler',
+function(aDescriptor, aHandler, isCapturing) {
+
+    /**
+     * @method defineHandler
+     * @summary Defines a new signal handler. The descriptor can be a simple
+     *     string when describing just a signal name, or you can provide a
+     *     Hash or Object defining additional criteria such as origin, state,
+     *     capturing, etc. which further restrict when the handler should be
+     *     matched for use with a signal.
+     * @param {String|Object} descriptor The 'descriptor' parameter can be
+     *     either a simple String denoting signal name or a property descriptor.
+     *     That property descriptor should be a plain JS object containing one
+     *     or more of the following properties:
+     *          signal (TIBET type or String signal name)
+     *          origin (object or String id)
+     *          state (String state name)
+     *          phase (TP.CAPTURING, TP.AT_TARGET, TP.BUBBLING (default)).
+     * @param {Function} aHandler The function body for the event handler.
+     * @param {Boolean} [isCapturing=false] Should this be considered a
+     *     capturing handler? Can also be specified via 'phase: TP.CAPTURING' in
+     *     the descriptor property.
+     * @return {Object} The receiver.
+     */
+```
+
+<a name="observe" href="#"></a>
+##### Observing via `observe()`
+
+The `observe()` calls in TIBET let you express an explicit interest in one or
+more signals from one or more origins. The observe API, much like the `signal()`
+API, is available both in primitive form and as an object method.
+
+First let's look at the object method forms:
+
+```js
+//  Define an observation in which the object expressing interest is the
+//  handler. In this form the object's `handleChange` method will be called
+//  automatically. This approach is recommended since handler functions are
+//  methods which can be inherited or specialized.
+this.observe(currentRecord, 'Change');
+
+//  Define an observation, providing an explicit handler function. In this case
+//  the function provided will be invoked in response to 'Change' signals from
+//  currentRecord object.
+this.observe(currentRecord, 'Change', function(aSignal) {...});
+```
+
+You can also use the `TP.observe` primitive to express interest:
+
+```js
+//  The primitive version always requires a handler, but it can be either an
+//  object containing an appropriate method, or a function reference:
+TP.observe(currentRecord, 'Change', recordUpdater);
+...
+TP.observe(currentRecord, 'Change', function(aSignal) {...});
+```
+
+<a name="ignore" href="#"></a>
+##### Ignoring via `ignore()`
+
+To stop observing use the primitive or method form of TIBET's `ignore` call:
+
+```js
+this.ignore(currentRecord, 'Change');
+...
+TP.ignore(currentRecord, 'Change', recordUpdater);
+```
+
+You can also `suspend()` and `resume()` observations if you like. Note that
+these operations only apply to `observe` operations, not those done via
+`defineHandler`.
+
+
+<a name="handling" href="#"></a>
+#### Handling A Signal
+
+<a name="basics" href="#"></a>
+##### Handler Basics
+
+All TIBET signal handlers are invoked with the specific signal instance as their
+one and only parameter. This object contains common [signal data](#sigdata) you
+can access to drive your handler and it's processing:
+
+```js
+APP.hello.Application.Inst.defineHandler('Fluffy', function(signal) {
+    //  Common data for signals is the signal name and origin.
+    APP.info('Saw ' + signal.getSignalName() + ' from: ' +
+        signal.getOrigin());
+
+    //  Log any payload data as well. Payloads vary by signal type but
+    //  allow you to pass what amount to arguments to signal handlers.
+    var payload = signal.getPayload();
+    if (TP.notEmpty(payload)) {
+        APP.info(TP.str(payload));
+    }
+});
+```
+
+<a name="stop" href="#"></a>
+##### Stopping Signal Propagation
+
+As you might expect TIBET provides simple methods on Signal instances which
+allow you to stop their propagation. You can use `stopPropagation` to set the
+propagation flag and `shouldStop` to test it.
+
+```js
+APP.hello.Application.Inst.defineHandler('Fluffy', function(signal) {
+...
+    signal.stopPropagation();
+});
+
+//  Test the status of the propagation flag...although this is contrived since
+//  the signaling system would likely have skipped invocation:
+APP.hello.Application.Inst.defineHandler('Fluffy', function(signal) {
+...
+    if (signal.shouldStop()) {
+        //  processing the last level of handlers...do something special
+    }
+});
+```
+
+Variations of these methods also exist for immediately stopping, namely
+`stopImmediatePropagation` and `shouldStopImmediately`. These variants are used
+to stop propagation within a specific "level" of handler, particularly during
+DOM firing. See the W3C standard for more specific details.
+
+<a name="prevent" href="#"></a>
+##### Preventing Default Actions
+
+TIBET's signal instances respond to `preventDefault` and `shouldPrevent`,
+methods which allow you to set/get the current status of the signal with respect
+to default action processing.
+
+```js
+APP.hello.Application.Inst.defineHandler('Fluffy', function(signal) {
+
+    //  do some stuff...then:
+    signal.preventDefault();
+
+    return;
+});
+
+//  Check status and act accordingly:
+APP.hello.Application.Inst.defineHandler('Fluffy', function(signal) {
+
+    if (signal.shouldPrevent()) {
+        //  skip doing the default stuff...
+    }
+
+    return;
+});
+```
+
