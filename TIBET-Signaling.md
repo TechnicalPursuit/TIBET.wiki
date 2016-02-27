@@ -20,6 +20,69 @@ more, all using a single approach.
   Binding](TIBET-Data-Binding).
 - Recoverable error handling via TIBET `Exception` signal types.
 
+#### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
+
+---
+
+<a name="toc" href="#"></a>
+## toc
+
+#### [Signaling Cookbook](#cookbook)
+- [Triggering](#triggers)
+    - [Signaling via `fire()`](#fire)
+    - [Signaling via `signal()`](#sig)
+    - [Signaling via `raise()`](#raise)
+
+- [Observing](#observing)
+    - [Observing via `defineHandler()`](#define)
+    - [Observing via `observe()`](#observe)
+    - [Ignoring via `ignore()`](#ignore)
+
+- [Handling](#handling)
+    - [Basic Handlers](#basics)
+    - [Stopping Propagation](#stop)
+    - [Preventing Default Actions](#prevent)
+
+#### [Signals](#signaloverview)
+- [Signal Categories](#sigcats)
+- [Event Signals](#eventsigs)
+- [DOM Signals](#domsigs)
+- [Responder Signals](#respondersigs)
+- [Generic Signals](#genericsigs)
+- [Exception Signals](#exceptionsigs)
+
+#### [Signal Data](#sigdata)
+
+#### [Origins](#origs)
+- [Object IDs](#objids)
+- [URNs as Origins](#urnsasorigs)
+
+#### [Responders](#responderoverview)
+- [DOM Responders](#domresp)
+- [Tag Responders](#tagresp)
+- [The Controller Stack](#controllerstack)
+    - [pushController/popController](#pushpop)
+- [Responder Recap](#resprecap)
+
+#### [Handlers](#handleroverview)
+- [Handler Naming](#handlernames)
+- [Handling Multiple Signals](#multiplesigs)
+- [Handling Multiple Origins](#multipleorigs)
+- [Handling States](#states)
+- [Handler Recap](#hrecap)
+
+#### [Signal Mapping](#sigmapping)
+- [Default Mapping](#defmapping)
+- [`on:` Signal Mapping](#onstars)
+
+#### [Change Notification](#chgnote)
+- [Change Signals](#aspectchange)
+- [Inheritance-Based Dispatch](#inheritance)
+- [ValueHolders](#holders)
+- [Change Notification Recap](#chgnoterecap)
+
+---
+
 <a name="tldr" href="#"></a>
 ## tl;dr
 
@@ -34,8 +97,6 @@ When a signal triggers via `TP.signal()` or `TP.raise()` a signal-specific
 firing policy is used to find and invoke handlers. All policies check the
 explicit interest map, non-DOM policies also check for handlers along the
 signal origin's responder chain.
-
-#### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
 
 ---
 <img alt="TIBET Signaling" src="./images/signaling_overview.png"/>
@@ -89,62 +150,274 @@ alters the call stack. TIBET's `TP.sig.Exception` is a Signal type used by
 `TP.raise()` to signal a potentially recoverable error. Signaling does not
 flush the call stack like `try/catch`.
 
-<a name="toc" href="#"></a>
-## toc
+---
 
-#### [Signals](#signaloverview)
-- [Signal Categories](#sigcats)
-- [Event Signals](#eventsigs)
-- [DOM Signals](#domsigs)
-- [Responder Signals](#respondersigs)
-- [Generic Signals](#genericsigs)
-- [Exception Signals](#exceptionsigs)
+<a name="cookbook" href="#"></a>
+## Signaling Cookbook
 
-#### [Signal Data](#sigdata)
+<a name="triggers" href="#"></a>
+#### Triggering A Signal
 
-#### [Origins](#origs)
-- [Object IDs](#objids)
-- [URNs as Origins](#urnsasorigs)
+You can trigger a signal a variety of ways, by signaling from a String, Signal
+type, or Signal instance, by using the `TP.signal` primitive, or by signaling
+from the origin itself.
 
-#### [Responders](#responderoverview)
-- [DOM Responders](#domresp)
-- [Tag Responders](#tagresp)
-- [The Controller Stack](#controllerstack)
-    - [pushController/popController](#pushpop)
-- [Responder Recap](#resprecap)
+<a name="fire" href="#"></a>
+##### Signaling via `fire()`
 
-#### [Handlers](#handleroverview)
-- [Handler Naming](#handlernames)
-- [Handling Multiple Signals](#multiplesigs)
-- [Handling Multiple Origins](#multipleorigs)
-- [Handling States](#states)
-- [Handler Recap](#hrecap)
+String, Signal type, and Signal instance triggering all rely on a `fire` method
+which takes a signal origin, an optional signal payload, and an optional firing
+policy.
 
-#### [Signal Mapping](#sigmapping)
-- [Default Mapping](#defmapping)
-- [`on:` Signal Mapping](#onstars)
+Here's the method signature for the `fire` call, which works on Strings, Signal
+types, and Signal instances:
 
-#### [Change Notification](#chgnote)
-- [Change Signals](#aspectchange)
-- [Inheritance-Based Dispatch](#inheritance)
-- [ValueHolders](#holders)
-- [Change Notification Recap](#chgnoterecap)
+```js
+//  `fire`
+function(anOrigin, aPayload, aPolicy) {}
+```
 
-#### [Cookbook](#actions)
-- [Triggering](#triggers)
-    - [Signaling via `fire()`](#fire)
-    - [Signaling via `signal()`](#sig)
-    - [Signaling via `raise()`](#raise)
+Below are a few examples of using `fire()` from String sources:
 
-- [Observing](#observing)
-    - [Observing via `defineHandler()`](#define)
-    - [Observing via `observe()`](#observe)
-    - [Ignoring via `ignore()`](#ignore)
+```js
+//  Fire a 'SignalName' signal with no origin, payload or policy.
+'SignalName'.fire();
 
-- [Handling](#handling)
-    - [Basic Handlers](#basics)
-    - [Stopping Propagation](#stop)
-    - [Preventing Default Actions](#prevent)
+//  Fire a 'SignalName' signal from the 'Fluffy' origin with a TP.core.Hash
+//  containing some payload data:
+'SignalName'.fire('Fluffy', TP.hc('age', 2));
+```
+
+You can also `fire()` a Signal type or instance:
+
+```
+//  Fire directly from a Signal type:
+TP.sig.Change.fire('currentEmployee', TP.hc('aspect', 'lastName'));
+
+//  Fire a constructed Signal instance:
+sig = TP.sig.Change.construct();
+sig.fire('currentEmployee', TP.hc('aspect', 'lastName'));
+```
+
+<a name="sig" href="#"></a>
+##### Signaling via `signal()`
+
+When you are working within an object method or other context where you have an
+origin you can signal directly from that origin:
+
+```js
+//  Signal from an origin, in this case the Array instance:
+arr = [1, 2, 3];
+arr.signal('Change');
+```
+
+You can also use `TP.signal()` which takes origin, signal, payload, and policy:
+
+```js
+arr = [1, 2, 3];
+TP.signal(arr, 'Change');
+```
+
+<a name="raise" href="#"></a>
+##### Signaling via `raise()`
+
+Exception signals are triggered via the `raise()` call, either from the origin
+or via the `TP.raise` primitive:
+
+```js
+...
+if (arguments.length < 1) {
+    return this.raise('InvalidParameter');
+}
+...
+
+if (TP.notValid(employee)) {
+    return TP.raise('EmployeeValidator', 'InvalidEmployee');
+}
+```
+
+<a name="observing" href="#"></a>
+#### Observing A Signal
+
+Observation is TIBET's term for expressing interest in one or more signals.
+
+<a name="define" href="#"></a>
+##### Observing via `defineHandler`
+
+The preferred method for expressing interest in a signal is `defineHandler`, a
+method found on all TIBET objects which lets you associate handler logic with an
+object.
+
+Using `defineHandler` ultimately results in the invocation of `defineMethod`
+with a normalized method name which ensures proper handler matching can occur.
+
+```js
+APP.hello.Application.Inst.defineHandler('Fluffy', function(signal) {
+    APP.info('Saw ' + signal.getSignalName() + ' from: ' + signal.getOrigin());
+});
+```
+
+Because `defineHandler` ultimately defines methods it is the preferred approach
+since the resulting methods can be inherited, overridden, or otherwise
+specialized.
+
+Here's the full description of the `defineHandler` method:
+
+```
+TP.defineMetaInstMethod('defineHandler',
+function(aDescriptor, aHandler, isCapturing) {
+
+    /**
+     * @method defineHandler
+     * @summary Defines a new signal handler. The descriptor can be a simple
+     *     string when describing just a signal name, or you can provide a
+     *     Hash or Object defining additional criteria such as origin, state,
+     *     capturing, etc. which further restrict when the handler should be
+     *     matched for use with a signal.
+     * @param {String|Object} descriptor The 'descriptor' parameter can be
+     *     either a simple String denoting signal name or a property descriptor.
+     *     That property descriptor should be a plain JS object containing one
+     *     or more of the following properties:
+     *          signal (TIBET type or String signal name)
+     *          origin (object or String id)
+     *          state (String state name)
+     *          phase (TP.CAPTURING, TP.AT_TARGET, TP.BUBBLING (default)).
+     * @param {Function} aHandler The function body for the event handler.
+     * @param {Boolean} [isCapturing=false] Should this be considered a
+     *     capturing handler? Can also be specified via 'phase: TP.CAPTURING' in
+     *     the descriptor property.
+     * @return {Object} The receiver.
+     */
+```
+
+<a name="observe" href="#"></a>
+##### Observing via `observe()`
+
+The `observe()` calls in TIBET let you express an explicit interest in one or
+more signals from one or more origins. The observe API, much like the `signal()`
+API, is available both in primitive form and as an object method.
+
+First let's look at the object method forms:
+
+```js
+//  Define an observation in which the object expressing interest is the
+//  handler. In this form the object's `handleChange` method will be called
+//  automatically. This approach is recommended since handler functions are
+//  methods which can be inherited or specialized.
+this.observe(currentRecord, 'Change');
+
+//  Define an observation, providing an explicit handler function. In this case
+//  the function provided will be invoked in response to 'Change' signals from
+//  currentRecord object.
+this.observe(currentRecord, 'Change', function(aSignal) {...});
+```
+
+You can also use the `TP.observe` primitive to express interest:
+
+```js
+//  The primitive version always requires a handler, but it can be either an
+//  object containing an appropriate method, or a function reference:
+TP.observe(currentRecord, 'Change', recordUpdater);
+...
+TP.observe(currentRecord, 'Change', function(aSignal) {...});
+```
+
+<a name="ignore" href="#"></a>
+##### Ignoring via `ignore()`
+
+To stop observing use the primitive or method form of TIBET's `ignore` call:
+
+```js
+this.ignore(currentRecord, 'Change');
+...
+TP.ignore(currentRecord, 'Change', recordUpdater);
+```
+
+You can also `suspend()` and `resume()` observations if you like. Note that
+these operations only apply to `observe` operations, not those done via
+`defineHandler`.
+
+
+<a name="handling" href="#"></a>
+#### Handling A Signal
+
+<a name="basics" href="#"></a>
+##### Handler Basics
+
+All TIBET signal handlers are invoked with the specific signal instance as their
+one and only parameter. This object contains common [signal data](#sigdata) you
+can access to drive your handler and it's processing:
+
+```js
+APP.hello.Application.Inst.defineHandler('Fluffy', function(signal) {
+    //  Common data for signals is the signal name and origin.
+    APP.info('Saw ' + signal.getSignalName() + ' from: ' +
+        signal.getOrigin());
+
+    //  Log any payload data as well. Payloads vary by signal type but
+    //  allow you to pass what amount to arguments to signal handlers.
+    var payload = signal.getPayload();
+    if (TP.notEmpty(payload)) {
+        APP.info(TP.str(payload));
+    }
+});
+```
+
+<a name="stop" href="#"></a>
+##### Stopping Signal Propagation
+
+As you might expect TIBET provides simple methods on Signal instances which
+allow you to stop their propagation. You can use `stopPropagation` to set the
+propagation flag and `shouldStop` to test it.
+
+```js
+APP.hello.Application.Inst.defineHandler('Fluffy', function(signal) {
+...
+    signal.stopPropagation();
+});
+
+//  Test the status of the propagation flag...although this is contrived since
+//  the signaling system would likely have skipped invocation:
+APP.hello.Application.Inst.defineHandler('Fluffy', function(signal) {
+...
+    if (signal.shouldStop()) {
+        //  processing the last level of handlers...do something special
+    }
+});
+```
+
+Variations of these methods also exist for immediately stopping, namely
+`stopImmediatePropagation` and `shouldStopImmediately`. These variants are used
+to stop propagation within a specific "level" of handler, particularly during
+DOM firing. See the W3C standard for more specific details.
+
+<a name="prevent" href="#"></a>
+##### Preventing Default Actions
+
+TIBET's signal instances respond to `preventDefault` and `shouldPrevent`,
+methods which allow you to set/get the current status of the signal with respect
+to default action processing.
+
+```js
+APP.hello.Application.Inst.defineHandler('Fluffy', function(signal) {
+
+    //  do some stuff...then:
+    signal.preventDefault();
+
+    return;
+});
+
+//  Check status and act accordingly:
+APP.hello.Application.Inst.defineHandler('Fluffy', function(signal) {
+
+    if (signal.shouldPrevent()) {
+        //  skip doing the default stuff...
+    }
+
+    return;
+});
+```
+
 
 <a name="signaloverview" href="#"></a>
 ## Signals
@@ -1171,270 +1444,3 @@ and isolation since no direct object references ever exist between components.
   These signals inherit from `TP.sig.ValueChange`, which inherits from
   `TP.sig.Change`.
 - URNs are useful as 'value holders' - objects which allow their contents to
-
-<a name="actions" href="#"></a>
-## Cookbook
-
-<a name="triggers" href="#"></a>
-#### Triggering A Signal
-
-You can trigger a signal a variety of ways, by signaling from a String, Signal
-type, or Signal instance, by using the `TP.signal` primitive, or by signaling
-from the origin itself.
-
-<a name="fire" href="#"></a>
-##### Signaling via `fire()`
-
-String, Signal type, and Signal instance triggering all rely on a `fire` method
-which takes a signal origin, an optional signal payload, and an optional firing
-policy.
-
-Here's the method signature for the `fire` call, which works on Strings, Signal
-types, and Signal instances:
-
-```js
-//  `fire`
-function(anOrigin, aPayload, aPolicy) {}
-```
-
-Below are a few examples of using `fire()` from String sources:
-
-```js
-//  Fire a 'SignalName' signal with no origin, payload or policy.
-'SignalName'.fire();
-
-//  Fire a 'SignalName' signal from the 'Fluffy' origin with a TP.core.Hash
-//  containing some payload data:
-'SignalName'.fire('Fluffy', TP.hc('age', 2));
-```
-
-You can also `fire()` a Signal type or instance:
-
-```
-//  Fire directly from a Signal type:
-TP.sig.Change.fire('currentEmployee', TP.hc('aspect', 'lastName'));
-
-//  Fire a constructed Signal instance:
-sig = TP.sig.Change.construct();
-sig.fire('currentEmployee', TP.hc('aspect', 'lastName'));
-```
-
-<a name="sig" href="#"></a>
-##### Signaling via `signal()`
-
-When you are working within an object method or other context where you have an
-origin you can signal directly from that origin:
-
-```js
-//  Signal from an origin, in this case the Array instance:
-arr = [1, 2, 3];
-arr.signal('Change');
-```
-
-You can also use `TP.signal()` which takes origin, signal, payload, and policy:
-
-```js
-arr = [1, 2, 3];
-TP.signal(arr, 'Change');
-```
-
-<a name="raise" href="#"></a>
-##### Signaling via `raise()`
-
-Exception signals are triggered via the `raise()` call, either from the origin
-or via the `TP.raise` primitive:
-
-```js
-...
-if (arguments.length < 1) {
-    return this.raise('InvalidParameter');
-}
-...
-
-if (TP.notValid(employee)) {
-    return TP.raise('EmployeeValidator', 'InvalidEmployee');
-}
-```
-
-<a name="observing" href="#"></a>
-#### Observing A Signal
-
-Observation is TIBET's term for expressing interest in one or more signals.
-
-<a name="define" href="#"></a>
-##### Observing via `defineHandler`
-
-The preferred method for expressing interest in a signal is `defineHandler`, a
-method found on all TIBET objects which lets you associate handler logic with an
-object.
-
-Using `defineHandler` ultimately results in the invocation of `defineMethod`
-with a normalized method name which ensures proper handler matching can occur.
-
-```js
-APP.hello.Application.Inst.defineHandler('Fluffy', function(signal) {
-    APP.info('Saw ' + signal.getSignalName() + ' from: ' + signal.getOrigin());
-});
-```
-
-Because `defineHandler` ultimately defines methods it is the preferred approach
-since the resulting methods can be inherited, overridden, or otherwise
-specialized.
-
-Here's the full description of the `defineHandler` method:
-
-```
-TP.defineMetaInstMethod('defineHandler',
-function(aDescriptor, aHandler, isCapturing) {
-
-    /**
-     * @method defineHandler
-     * @summary Defines a new signal handler. The descriptor can be a simple
-     *     string when describing just a signal name, or you can provide a
-     *     Hash or Object defining additional criteria such as origin, state,
-     *     capturing, etc. which further restrict when the handler should be
-     *     matched for use with a signal.
-     * @param {String|Object} descriptor The 'descriptor' parameter can be
-     *     either a simple String denoting signal name or a property descriptor.
-     *     That property descriptor should be a plain JS object containing one
-     *     or more of the following properties:
-     *          signal (TIBET type or String signal name)
-     *          origin (object or String id)
-     *          state (String state name)
-     *          phase (TP.CAPTURING, TP.AT_TARGET, TP.BUBBLING (default)).
-     * @param {Function} aHandler The function body for the event handler.
-     * @param {Boolean} [isCapturing=false] Should this be considered a
-     *     capturing handler? Can also be specified via 'phase: TP.CAPTURING' in
-     *     the descriptor property.
-     * @return {Object} The receiver.
-     */
-```
-
-<a name="observe" href="#"></a>
-##### Observing via `observe()`
-
-The `observe()` calls in TIBET let you express an explicit interest in one or
-more signals from one or more origins. The observe API, much like the `signal()`
-API, is available both in primitive form and as an object method.
-
-First let's look at the object method forms:
-
-```js
-//  Define an observation in which the object expressing interest is the
-//  handler. In this form the object's `handleChange` method will be called
-//  automatically. This approach is recommended since handler functions are
-//  methods which can be inherited or specialized.
-this.observe(currentRecord, 'Change');
-
-//  Define an observation, providing an explicit handler function. In this case
-//  the function provided will be invoked in response to 'Change' signals from
-//  currentRecord object.
-this.observe(currentRecord, 'Change', function(aSignal) {...});
-```
-
-You can also use the `TP.observe` primitive to express interest:
-
-```js
-//  The primitive version always requires a handler, but it can be either an
-//  object containing an appropriate method, or a function reference:
-TP.observe(currentRecord, 'Change', recordUpdater);
-...
-TP.observe(currentRecord, 'Change', function(aSignal) {...});
-```
-
-<a name="ignore" href="#"></a>
-##### Ignoring via `ignore()`
-
-To stop observing use the primitive or method form of TIBET's `ignore` call:
-
-```js
-this.ignore(currentRecord, 'Change');
-...
-TP.ignore(currentRecord, 'Change', recordUpdater);
-```
-
-You can also `suspend()` and `resume()` observations if you like. Note that
-these operations only apply to `observe` operations, not those done via
-`defineHandler`.
-
-
-<a name="handling" href="#"></a>
-#### Handling A Signal
-
-<a name="basics" href="#"></a>
-##### Handler Basics
-
-All TIBET signal handlers are invoked with the specific signal instance as their
-one and only parameter. This object contains common [signal data](#sigdata) you
-can access to drive your handler and it's processing:
-
-```js
-APP.hello.Application.Inst.defineHandler('Fluffy', function(signal) {
-    //  Common data for signals is the signal name and origin.
-    APP.info('Saw ' + signal.getSignalName() + ' from: ' +
-        signal.getOrigin());
-
-    //  Log any payload data as well. Payloads vary by signal type but
-    //  allow you to pass what amount to arguments to signal handlers.
-    var payload = signal.getPayload();
-    if (TP.notEmpty(payload)) {
-        APP.info(TP.str(payload));
-    }
-});
-```
-
-<a name="stop" href="#"></a>
-##### Stopping Signal Propagation
-
-As you might expect TIBET provides simple methods on Signal instances which
-allow you to stop their propagation. You can use `stopPropagation` to set the
-propagation flag and `shouldStop` to test it.
-
-```js
-APP.hello.Application.Inst.defineHandler('Fluffy', function(signal) {
-...
-    signal.stopPropagation();
-});
-
-//  Test the status of the propagation flag...although this is contrived since
-//  the signaling system would likely have skipped invocation:
-APP.hello.Application.Inst.defineHandler('Fluffy', function(signal) {
-...
-    if (signal.shouldStop()) {
-        //  processing the last level of handlers...do something special
-    }
-});
-```
-
-Variations of these methods also exist for immediately stopping, namely
-`stopImmediatePropagation` and `shouldStopImmediately`. These variants are used
-to stop propagation within a specific "level" of handler, particularly during
-DOM firing. See the W3C standard for more specific details.
-
-<a name="prevent" href="#"></a>
-##### Preventing Default Actions
-
-TIBET's signal instances respond to `preventDefault` and `shouldPrevent`,
-methods which allow you to set/get the current status of the signal with respect
-to default action processing.
-
-```js
-APP.hello.Application.Inst.defineHandler('Fluffy', function(signal) {
-
-    //  do some stuff...then:
-    signal.preventDefault();
-
-    return;
-});
-
-//  Check status and act accordingly:
-APP.hello.Application.Inst.defineHandler('Fluffy', function(signal) {
-
-    if (signal.shouldPrevent()) {
-        //  skip doing the default stuff...
-    }
-
-    return;
-});
-```
-

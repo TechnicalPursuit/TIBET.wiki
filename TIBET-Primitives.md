@@ -19,29 +19,16 @@ from browser to browser.
 - Extensively documented and reviewable via `apropos` and `reflect`.
 - Leveraged throughout TIBET, serving as the underlying "VM".
 
-<a name="tldr" href="#"></a>
-## tl;dr
-
-You can think of TIBET's primitive layer as being somewhat similar to shim
-libraries such as underscore et.al, however TIBET's primitives cover a
-much broader spectrum of functionality and are fully integrated with TIBET's
-configuration, logging, and exception handling infrastructure. By coding to
-TIBET's primitives you future-proof your code.
-
 #### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
 
 ---
-<img alt="TIBET Primitives" src="./images/primitives_overview.png"/>
----
-<div width="100%" align="center">Primitives Overview</div><br/>
-
-Becoming familiar with the TIBET primitive layer is central to becoming
-effective with TIBET and avoiding long-term maintenance issues. Your best tools
-for this are `tibet apropos` and `tibet reflect` which provide runtime access to
-TIBET docs.
 
 <a name="toc" href="#"></a>
 ## toc
+
+#### [tl;dr](#tldr)
+
+#### [Primitives Cookbook](#cookbook)
 
 #### [The TP Object](#tp)
 - [TP Constants](#constants)
@@ -71,6 +58,32 @@ TIBET docs.
 - [Logging Primitives](#logging)
 - [Matrix Primitives](#matrix)
 - [Utility Primitives](#utility)
+
+---
+
+<a name="tldr" href="#"></a>
+## tl;dr
+
+You can think of TIBET's primitive layer as being somewhat similar to shim
+libraries such as underscore et.al, however TIBET's primitives cover a
+much broader spectrum of functionality and are fully integrated with TIBET's
+configuration, logging, and exception handling infrastructure. By coding to
+TIBET's primitives you future-proof your code.
+
+---
+<img alt="TIBET Primitives" src="./images/primitives_overview.png"/>
+---
+<div width="100%" align="center">Primitives Overview</div><br/>
+
+Becoming familiar with the TIBET primitive layer is central to becoming
+effective with TIBET and avoiding long-term maintenance issues. Your best tools
+for this are `tibet apropos` and `tibet reflect` which provide runtime access to
+TIBET docs.
+
+---
+
+<a name="cookbook" href="#"></a>
+## Primitives Cookbook
 
 <a name="tp" href="#"></a>
 ## The TP Object

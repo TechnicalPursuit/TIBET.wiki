@@ -21,6 +21,61 @@ frameworks and proposed JS standards.
 - Full runtime reflection data on types, subtypes, methods, attributes, etc.
 - Runs entirely in JS 1.5, no compiler, transpiler, or ES6 support needed.
 
+#### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
+
+---
+
+<a name="toc" href="#"></a>
+## toc
+
+#### [tl;dr](#tldr)
+
+#### [OO/Traits Cookbook](#cookbook)
+
+#### [OO Definitions](#definitions)
+- [Messaging](#messaging)
+- [Polymorphism](#polymorphism)
+- [Encapsulation](#encapsulation)
+- [Inheritance](#inheritance)
+
+#### [Type Definition](#types)
+- [Define A Subtype](#subtype)
+- [Define A Namespaced Subtype](#nssubtype)
+- [Define a Custom Tag Type](#tagtype)
+
+#### [Trait Definition](#traits)
+- [Define a Trait](#definetrait)
+- [Mix in a Trait](#mixintrait)
+- [Resolving Traits](#resolvetrait)
+
+#### [Behavior Definition](#behavior)
+- [Define A Type Method (inherited by subtypes)](#typemethod)
+- [Define An Instance Method (inherited by subtype instances)](#instmethod)
+- [Define A Local Method (not inherited)](#localmethod)
+
+#### [Attribute Definition](#attributes)
+- [Define A Type Attribute (inherited by subtypes)](#typeattr)
+- [Define An Instance Attribute (inherited by subtype instances)](#instattr)
+- [Define A Local Attribute (not inherited)](#localattr)
+
+#### [Calling super (`callNextMethod()`)](#callsuper)
+
+#### [Initializers](#initializers)
+- [Define A Type Initializer](#typeinit)
+- [Define An Instance Initializer](#instinit)
+
+#### [Overrides](#overrides)
+- [Override A Supertype Method](#overridesuper)
+- [Override A Constructor (advanced)](#overrideconstruct)
+
+#### [Encapsulation](#encap)
+
+#### [Polymorphism](#poly)
+
+#### [Summary](#summary)
+
+---
+
 <a name="tldr" href="#"></a>
 ## tl;dr
 
@@ -32,8 +87,6 @@ no compilation or browser enhancement.
 Read the [TIBET For JavaScript Programmers](TIBET-For-JavaScript-Programmers)
 guide for a full discussion of TIBET's meta-methods and other changes you need
 to make to write effective TIBET code.
-
-#### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
 
 ---
 <img alt="TIBET OO" src="./images/oo_overview.png"/>
@@ -86,52 +139,10 @@ root of the TIBET type chain. This set of methods includes a full suite of
 reflection methods including `getSubtypes`, `getSupertypes`, `getInterface`, and
 more.
 
+---
 
-<a name="toc" href="#"></a>
-## toc
-
-#### [OO Definitions](#definitions)
-- [Messaging](#messaging)
-- [Polymorphism](#polymorphism)
-- [Encapsulation](#encapsulation)
-- [Inheritance](#inheritance)
-
-#### [Type Definition](#types)
-- [Define A Subtype](#subtype)
-- [Define A Namespaced Subtype](#nssubtype)
-- [Define a Custom Tag Type](#tagtype)
-
-#### [Trait Definition](#traits)
-- [Define a Trait](#definetrait)
-- [Mix in a Trait](#mixintrait)
-- [Resolving Traits](#resolvetrait)
-
-#### [Behavior Definition](#behavior)
-- [Define A Type Method (inherited by subtypes)](#typemethod)
-- [Define An Instance Method (inherited by subtype instances)](#instmethod)
-- [Define A Local Method (not inherited)](#localmethod)
-
-#### [Attribute Definition](#attributes)
-- [Define A Type Attribute (inherited by subtypes)](#typeattr)
-- [Define An Instance Attribute (inherited by subtype instances)](#instattr)
-- [Define A Local Attribute (not inherited)](#localattr)
-
-#### [Calling super (`callNextMethod()`)](#callsuper)
-
-#### [Initializers](#initializers)
-- [Define A Type Initializer](#typeinit)
-- [Define An Instance Initializer](#instinit)
-
-#### [Overrides](#overrides)
-- [Override A Supertype Method](#overridesuper)
-- [Override A Constructor (advanced)](#overrideconstruct)
-
-#### [Encapsulation](#encap)
-
-#### [Polymorphism](#poly)
-
-#### [Summary](#summary)
-
+<a name="cookbook" href="#"></a>
+## OO/Traits Cookbook
 
 <a name="definitions" href="#"></a>
 ## OO Definitions

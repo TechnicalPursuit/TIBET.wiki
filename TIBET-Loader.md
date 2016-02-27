@@ -4,8 +4,8 @@ from the file system, Electron, or any HTTP-compliant server, including
 HTTP-aware DBMS's like CouchDB.
 
 TIBET loading occurs in a sequence which allows you to integrate login-triggered
-loading, see load progress, pause after load, track object load paths, and much
-more.
+loading, visualize load progress, pause after load, track load paths, and
+much more.
 
 The TIBET Loader reads and processes package definitions to load resources.
 This approach allows you to define resource packages explicitly and apply
@@ -17,70 +17,19 @@ dynamically at runtime. You are in control.
 ## wins
 
 - Explicit control over package configuration and load conditions.
-- Startup progress display and ability to pause launch process.
-- Integrated login page and login-triggered application load.
+- Single-page optimized with live sourcing without flushing data.
 - No module boilerplate in source code. No cyclic dependencies.
+- Fully-integrated metadata shared across app, tools, and CLI.
 - Full reflection data; all types, methods, attributes know load path.
-
-<a name="tldr" href="#"></a>
-## tl;dr
-
-The TIBET Loader (`tibet_loader.js`) reads TIBET package definition files
-(`app.xml`, `tibet.xml`, and a project-specific file by default) and loads
-your resources into `top`. Boot progress is displayed in `UIBOOT` and your
-application UI in `UIROOT`. Using `iframe` elements for UI lets you redraw
-entire screens without flushing code or shared data. Package metadata is also
-available to the TIBET CLI, Grunt, or Gulp as needed.
 
 #### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
 
 ---
-<img alt="TIBET Loader" src="./images/loader_overview.png"/>
----
-<div width="100%" align="center">Loader Overview</div><br/>
-
-##### No Module Boilerplate
-
-TIBET has it's own resource loader and packaging subsystem, eliminating the need
-for `require`, `define`, `import`, `export`, and other boilerplate in your
-source code.
-
-##### Single-Page Optimized
-
-TIBET loads your application code into `top` and uses a special `<iframe/>` with
-the id `UIBOOT` to display boot progress. Your application's UI is loaded in a
-second `<iframe/>` with the id `UIROOT`. You can load entirely new pages in
-`UIROOT` without flushing code or shared data, making TIBET perfect for
-multi-screen single-page applications.
-
-##### Explicit Configuration
-
-TIBET package files and their `package`, `config`, and various resource tags
-define load packages and are found in `~app_cfg` (normally
-`public/TIBET-INF/cfg`). These definitions can be nested yet never result in
-circular dependencies. You can also define context-specific load conditions for
-each resource.
-
-##### Fully-Integrated
-
-The TIBET CLI includes several commands including `tibet package` and `tibet
-rollup` which leverage package metadata, data also accessible to Grunt and
-Gulp.
-
-TIBET's `boot.*` parameters drive most of the loader's runtime operation, which
-includes options for progress screens, logins, pausing, logging, etc.
-
-##### Reflection Metadata
-
-The Loader ensures that each type, method, attribute, or constant defined using
-TIBET's APIs (`defineSubtype`, `defineMethod`, etc.) gets information about both
-it's source path (where it really lives) and the load path (which file actually
-contained it for this load sequence). This information helps TIBET's tools,
-particularly the [TIBET Sherpa](TIBET-Sherpa).
-
 
 <a name="toc" href="#"></a>
 ## toc
+
+#### [tl;dr](#tldr)
 
 #### [Loader Cookbook](#cookbook)
 - [Show The Boot Log On Launch](#showonlaunch)
@@ -138,6 +87,59 @@ particularly the [TIBET Sherpa](TIBET-Sherpa).
 
 #### [Loader Integration](#integration)
 
+
+---
+
+<a name="tldr" href="#"></a>
+## tl;dr
+
+The TIBET Loader (`tibet_loader.js`) reads TIBET package definition files
+(`app.xml`, `tibet.xml`, and a project-specific file by default) and loads
+your resources into `top`. Boot progress is displayed in `UIBOOT` and your
+application UI in `UIROOT`. Using `iframe` elements for UI lets you redraw
+entire screens without flushing code or shared data. Package metadata is also
+available to the TIBET CLI, Grunt, or Gulp as needed.
+
+---
+<img alt="TIBET Loader" src="./images/loader_overview.png"/>
+---
+<div width="100%" align="center">Loader Overview</div><br/>
+
+#### `tibet_loader.min.js`
+
+The TIBET Loader is found in the `tibet_loader.min.js` file. This file is
+automatically included in the head of TIBET project `index.html` and
+`index.handlebars` files. It must be included in the page used to launch TIBET.
+
+#### `TP.boot.launch`
+
+The loader is activated by invoking the `TP.boot.launch` method with optional
+configuration arguments. This code is also included in the `index.html` and
+`index.handlebars` files of standard TIBET projects.
+
+```js
+<body onload="init()">
+//<![CDATA[
+function init() {
+    TP.boot.launch({ boot: { nourlargs: true }});
+}
+//]]>
+</script>
+```
+
+#### URL arguments
+
+The Loader reads your application URL and splits off the fragment portion. This
+fragment is then further split into route and parameter portions by finding the
+first `?` in the fragment content. Data in front of the fragment `?` is
+considered by TIBET's routing logic while parameters are leveraged by the
+Loader.
+
+The Loader focuses on `boot.*` parameters which define which profile,
+configuration, logging, visualization, and other options you wish to configure.
+See the full list produced by `tibet config boot` for the full list.
+
+---
 
 <a name="cookbook" href="#"></a>
 ## Loader Cookbook

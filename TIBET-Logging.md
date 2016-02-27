@@ -21,65 +21,16 @@ leverage.
 - APP vs. LIB logger roots: TIBET (`TP`) and APP (`APP`) loggers.
 - Built via [TIBET OO](TIBET-OO) and fully extensible using TIBET types/traits.
 
-<a name="tldr" href="#"></a>
-## tl;dr
-
-TIBET has two logging subsystems: the "boot log" used by `tibet_loader.js` and
-the "system log" rooted on `TP.log`. Both loggers read config data to control
-their actions. The system log provides two root logger instances, one for
-library code (`TP`) and one for application code (`APP`). You should use `APP`
-for your code. You can extend the logging system by creating custom Logger,
-Appender, Layout, Filter, and Marker types.
-
 #### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
 
 ---
-<img alt="TIBET Logging" src="./images/logging_overview.png"/>
----
-<div width="100%" align="center">Logging Overview</div><br/>
-
-##### Boot Log
-
-The 'boot log' is used by the TIBET Loader during startup. Once the application
-has started you can view the boot log via `TP.sys.writeBootLog()` which will
-output to the JavaScript console by default. Once the system starts this log is
-not used.
-
-##### System Log
-
-The main TIBET logging system is based on `log4j 2.0` and includes full support
-for appenders, loggers, and other components that let you customize logging to
-meet your specific needs. All primary TIBET components log using this system.
-
-##### APP vs. LIB (TP)
-
-TIBET library code uses `TP.*` methods which use a TIBET-specific logger. A
-second set of `APP.*` methods access an APP-specific logger. This approach keeps
-APP logs easy to filter from TIBET logs. You should use `APP.*` logging methods
-in your code.
-
-<img alt="APP vs LIB logging" src="./images/logging_appvslib.png"/>
-
-As the image here shows, all `TP.*` methods will be prefixed with a `TP` and the
-level while `APP.*` logging methods output an `APP` prefix. As a result you
-should normally log via:
-
-```js
-APP.trace
-APP.debug
-APP.info
-APP.warn
-APP.error
-APP.severe
-APP.fatal
-APP.system
-```
-
-Logging methods filter based on the current logging level, normally defaulting
-to the value for `log.level` in the TIBET configuration system (INFO by default).
 
 <a name="toc" href="#"></a>
 ## toc
+
+#### [tl;dr](#tldr)
+
+#### [Logging Cookbook](#cookbook)
 
 #### [The Boot Log](#bootlog)
 - [Show The Boot Log On Launch](#showlog)
@@ -127,6 +78,68 @@ to the value for `log.level` in the TIBET configuration system (INFO by default)
 #### [`TP.log.Marker`](#tplogmarker)
 
 #### [Summary](#summary)
+
+---
+
+<a name="tldr" href="#"></a>
+## tl;dr
+
+TIBET has two logging subsystems: the "boot log" used by `tibet_loader.js` and
+the "system log" rooted on `TP.log`. Both loggers read config data to control
+their actions. The system log provides two root logger instances, one for
+library code (`TP`) and one for application code (`APP`). You should use `APP`
+for your code. You can extend the logging system by creating custom Logger,
+Appender, Layout, Filter, and Marker types.
+
+---
+<img alt="TIBET Logging" src="./images/logging_overview.png"/>
+---
+<div width="100%" align="center">Logging Overview</div><br/>
+
+##### Boot Log
+
+The 'boot log' is used by the TIBET Loader during startup. Once the application
+has started you can view the boot log via `TP.sys.writeBootLog()` which will
+output to the JavaScript console by default. Once the system starts this log is
+not used.
+
+##### System Log
+
+The main TIBET logging system is based on `log4j 2.0` and includes full support
+for appenders, loggers, and other components that let you customize logging to
+meet your specific needs. All primary TIBET components log using this system.
+
+##### APP vs. LIB (TP)
+
+TIBET library code uses `TP.*` methods which use a TIBET-specific logger. A
+second set of `APP.*` methods access an APP-specific logger. This approach keeps
+APP logs easy to filter from TIBET logs. You should use `APP.*` logging methods
+in your code.
+
+<img alt="APP vs LIB logging" src="./images/logging_appvslib.png"/>
+
+As the image here shows, all `TP.*` methods will be prefixed with a `TP` and the
+level while `APP.*` logging methods output an `APP` prefix. As a result you
+should normally log via:
+
+```js
+APP.trace
+APP.debug
+APP.info
+APP.warn
+APP.error
+APP.severe
+APP.fatal
+APP.system
+```
+
+Logging methods filter based on the current logging level, normally defaulting
+to the value for `log.level` in the TIBET configuration system (INFO by default).
+
+---
+
+<a name="cookbook" href="#"></a>
+## Logging Cookbook
 
 <a name="bootlog" href="#"></a>
 ## The Boot Log
