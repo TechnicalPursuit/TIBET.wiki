@@ -42,6 +42,8 @@ dynamically at runtime. You are in control.
 - [Reflect on Load Path](#loadpath)
 
 #### [Loader Activation](#activation)
+- [Load State](#loadstate)
+- [Startup Sequence](#startup)
 
 #### [Loader Framing](#framing)
 - [The `index.html` file](#indexhtml)
@@ -325,7 +327,7 @@ containing logic similar to what you see here. You include the `tibet_loader.js`
 script or a minified version of it and trigger `TP.boot.launch` once the page
 has loaded.
 
-<a name="startup" href="#"></a>
+<a name="loadstate" href="#"></a>
 #### Load State
 
 Once the `TP.boot.launch` sequence is triggered TIBET will begin loading
@@ -350,6 +352,7 @@ has finished loading all resources, that it has initialized all types with an
 `initialize` method, and that it has triggered and completed the application
 startup sequence.
 
+<a name="startup" href="#"></a>
 #### Startup Sequence
 
 Once the system has loaded a sequence of methods and signals are invoked which
