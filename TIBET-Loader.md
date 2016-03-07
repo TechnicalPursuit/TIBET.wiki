@@ -200,16 +200,16 @@ script it loads, in order.
 <a name="logconsole" href="#"></a>
 #### Log To The Browser Console
 
-Set `boot.consolelog` to true, or use it on the URL:
+Set `boot.console_log` to true, or use it on the URL:
 
 ```
-http://127.0.0.1:1407#?boot.consolelog
+http://127.0.0.1:1407#?boot.console_log
 ```
 
 ---
-<img alt="TIBET boot.consolelog=true" src="./images/boot.consolelog_trace.png"/>
+<img alt="TIBET boot.console_log=true" src="./images/boot.consolelog_trace.png"/>
 ---
-<div width="100%" align="center">#boot.consolelog&boot.level=trace</div><br/>
+<div width="100%" align="center">#boot.console_log&boot.level=trace</div><br/>
 
 Console-directed logging can be extremely useful if you've modified the boot
 screens or made other changes to the default TIBET startup infrastructure.
@@ -325,11 +325,85 @@ containing logic similar to what you see here. You include the `tibet_loader.js`
 script or a minified version of it and trigger `TP.boot.launch` once the page
 has loaded.
 
-There's a bit more to the typical TIBET application's `index.html` file however.
-TIBET is specifically designed for single-page applications and offline
-operation. As a result the TIBET loader expects certain framing elements to work
-effectively.
+<a name="startup" href="#"></a>
+#### Load State
 
+Once the `TP.boot.launch` sequence is triggered TIBET will begin loading
+resources. TIBET library resources load during phase one, your application
+resources load during phase two. During this process TIBET sets variables to
+track load status:
+
+```js
+TP.sys.hasKernel();
+TP.sys.hasLoaded();
+TP.sys.hasInitialized();
+TP.sys.hasStarted();
+```
+
+The `TP.sys.hasKernel` setting is defined by the last file of the kernel
+package, `TIBETFinalization.js`. This flag lets certain aspects of the system
+switch from "boot primitives" to "kernel primitives" which have more error
+handling.
+
+The `hasLoaded`, `hasInitialized` and `hasStarted` flags let you know that TIBET
+has finished loading all resources, that it has initialized all types with an
+`initialize` method, and that it has triggered and completed the application
+startup sequence.
+
+#### Startup Sequence
+
+Once the system has loaded a sequence of methods and signals are invoked which
+provide you with multiple hook points into system activation. The rough sequence
+is outlined in the list below which takes things from start to finish:
+
+```js
+TP.boot.launch()        // Trigger the loader to begin running.
+
+TP.sys.hasKernel(true); // End of `TIBETFinalization.js` load.
+TP.sys.hasLoaded(true); // End of all resources loading.
+
+TP.boot.main()          // Invoked after all resources are loaded.
+TP.boot.$activate()     // Installs onbeforeunload and similar hooks.
+TP.sys.activate()       // Triggers application startup sequence.
+
+    //  Hookable signals prior to type and core initialization.
+    TP.signal('TP.sys', 'AppWillInitialize');
+    TP.signal('TP.sys', 'AppInitialize');
+
+Type Initialization // Invokes `initialize` on implementing types.
+Core Initialization // Series of initialization functions.
+    'Initializing root canvas...'
+    'Initializing type proxies...'
+    'Initializing namespace support...'
+    'Initializing default locale...'
+
+TP.sys.hasInitialized(true);
+
+    //  Hookable signal for post-initialization processing. This is a good place
+    //  for things like registering strings for locale(s) etc. so they're
+    //  available prior to UI loading (which comes next).
+    TP.signal('TP.sys', 'AppDidInitialize');
+
+TP.sys.loadUIRoot();    // Begins the UI loading/rendering cycle.
+
+    //  Hookable signals prior to application start invocation...but after the
+    //  UI has been loaded so initial screen DOM is accessible.
+    TP.signal('TP.sys', 'AppWillStart');
+    TP.signal('TP.sys', 'AppStart');
+
+//  Default handler for AppStart triggers...
+TP.sys.getApplication().handleAppStart()
+
+//  Normally not overridden, better to use signal handlers or finalizeGUI.
+TP.sys.getApplication().start(aSignal);
+
+    //  Override this as needed, but invoke TP.boot.showUIRoot() when done or
+    //  better yet `return this.callNextMethod()` :).
+    TP.sys.getApplication().finalizeGUI();
+
+    //  Hookable signal for post-startup processing. App is running.
+    TP.signal('TP.sys', 'AppDidStart');
+```
 
 <a name="framing" href="#"></a>
 ## Loader Framing
@@ -1024,7 +1098,7 @@ Here's a current list of boot-prefixed configuration values:
 {
     "boot.assets": null,
     "boot.config": null,
-    "boot.consolelog": false,
+    "boot.console_log": false,
     "boot.context": "nodejs",
     "boot.defer": true,
     "boot.delta.threshold": 50,
