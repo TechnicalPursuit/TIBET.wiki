@@ -36,8 +36,8 @@ TIBET's <a href="https://github.com/TechnicalPursuit/TIBET/wiki#stack">client st
 combines best-of-breed technology with unmatched standards support in a
 comprehensive, vendor-supported stack that reduces technical risk.
 
-Optional <a
-href="https://github.com/TechnicalPursuit/TIBET/wiki#server-options">server components</a>
+<a
+href="https://github.com/TechnicalPursuit/TIBET/wiki#server-options">Optional server components</a>
 let you build and deploy collaborative Cloud applications based on a
 fully-supported Node.js server with lightweight workflow support.
 
