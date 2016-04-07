@@ -1316,7 +1316,6 @@ identical
 iframeAddContent
 iframeSetContent
 insertContent
-inspect
 interface
 jid
 join
@@ -1324,7 +1323,6 @@ keyname
 keys
 kill
 lid
-link
 lname
 loc
 match
@@ -1341,7 +1339,6 @@ prefix
 prefixAssignmentStatements
 preserveStyle
 pretty
-print
 process
 processAndExecuteWith
 profile

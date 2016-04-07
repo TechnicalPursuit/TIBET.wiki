@@ -106,6 +106,12 @@ Hit `apply` to update the UI.
 
 You should see header and footer text and a link whose text is `<todomvc:todos/>`.
 
+---
+<img alt="App Tag Apply" src="./images/apptag_apply.png"/>
+---
+<div width="100%" align="center">todomvc:app Apply</div><br/>
+
+
 If everything looks as expected hit `push` to save your changes to the
 [TDS](TIBET-Server). The UI will not update a second time but if you were to
 reload at this point your edits would persist.

@@ -219,16 +219,16 @@ script it loads, in order.
 <a name="logconsole" href="#"></a>
 #### Log To The Browser Console
 
-Set `boot.consolelog` to true, or use it on the URL:
+Set `boot.console_log` to true, or use it on the URL:
 
 ```
-http://127.0.0.1:1407#?boot.consolelog
+http://127.0.0.1:1407#?boot.console_log
 ```
 
 ---
-<img alt="TIBET boot.consolelog=true" src="./images/boot.consolelog_trace.png"/>
+<img alt="TIBET boot.console_log=true" src="./images/boot.consolelog_trace.png"/>
 ---
-<div width="100%" align="center">#boot.consolelog&boot.level=trace</div><br/>
+<div width="100%" align="center">#boot.console_log&boot.level=trace</div><br/>
 
 Console-directed logging can be extremely useful if you've modified the boot
 screens or made other changes to the default TIBET startup infrastructure.

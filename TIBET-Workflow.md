@@ -8,7 +8,7 @@ JSON and HTTP support, document change notification, etc.) with features of the
 TDS and TIBET to create a scalable and fault-tolerant foundation for
 workflow-driven web applications.
 
-(FUTURE) Administration pages accessible via the built-in `/tds/admin` route
+(FUTURE) Administration pages accessible via the built-in `/_tds/admin` route
 allow you to administer tasks, flows, and jobs with a simple graphical
 interface.
 
@@ -124,7 +124,7 @@ TWS to access flow and task definition documents.
 $tibet start
 ```
 
-(FUTURE) Open the route `/tds/admin` from any HTML5-compliant browser.
+(FUTURE) Open the route `/_tds/admin` from any HTML5-compliant browser.
 
 ---
 <img alt="TWS Administration" src="./images/task_admin.png"/>
@@ -183,7 +183,7 @@ the only valid `structure` is `sequence`, meaning an ordered list of tasks.
 curl -X POST \
      -H 'Content-Type: application/json' \
      -d '{"type":"job","flow":"mailbucket","owner":"Team TIBET"}' \
-     http://127.0.0.1:1407/tds/jobs
+     http://127.0.0.1:1407/_tds/jobs
 ```
 
 #### Submit a job directly to CouchDB:
@@ -208,7 +208,7 @@ TWS operation is driven by documents and views stored in CouchDB which
 reference and trigger invocation of TWS plugins kept in
 the `~tds_tasks` directory of your project.
 
-(FUTURE) Pages vended from the `/tds/admin` route provide a simple way to manage
+(FUTURE) Pages vended from the `/_tds/admin` route provide a simple way to manage
 tasks, workflows, and jobs without interacting directly with CouchDB but you can
 always do so, provided you know the schema of the documents the TWS
 relies upon.

@@ -12,15 +12,15 @@
              /`              //       /'
             /                //      '/
            ,/____             /'    ,/_____
-          /////////;;,,_      //   ,//////////;,_
-                      `'/,_   '/              `'///,_
+          ////////;,,,_       //   ,//////////;,_
+                     '`'/,_   '/              `'///,_
                          `'/,_ /                   '//,
                             '/,/,                    '/_
                               `/,                     `/,
                                 '                      `/
                                                        '/
                                                         /
-
+                                                        '
 ---
 
 #### The Sum Of The Parts, Not Some Of The Parts&#8482;
@@ -30,24 +30,23 @@ our way of saying TIBET is a seamlessly integrated framework; one **focused on
 solving both the business and technical problems** associated with
 large-scale web development.
 
-##### Full Client Stack
+##### Full Stack
 
 TIBET's <a href="https://github.com/TechnicalPursuit/TIBET/wiki#stack">client stack</a>
 combines best-of-breed technology with unmatched standards support in a
 comprehensive, vendor-supported stack that reduces technical risk.
+
+Optional <a
+href="https://github.com/TechnicalPursuit/TIBET/wiki#server-options">server components</a>
+let you build and deploy collaborative Cloud applications based on a
+fully-supported Node.js server with lightweight workflow support.
+
 
 ##### Fully Tooled
 
 TIBET's <a href="https://github.com/TechnicalPursuit/TIBET/wiki#tools">authoring tools</a>
 let your team focus on standards-compliant markup, not JavaScript coding,
 reducing the need for costly gurus, ninjas, and rock stars.
-
-##### Full Stack Option
-
-Optional <a
-href="https://github.com/TechnicalPursuit/TIBET/wiki#server-options">full-stack components</a>
-let you build and deploy collaborative Cloud applications based on a
-fully-supported Node.js server with lightweight workflow support.
 
 ##### Fully Supported
 
