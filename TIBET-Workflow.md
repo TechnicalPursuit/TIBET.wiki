@@ -1,5 +1,3 @@
-## Introduction
-
 The TIBET Workflow System (TWS) is a feature of the [TIBET Data Server
 (TDS)](TIBET-Server).
 
@@ -12,23 +10,104 @@ workflow-driven web applications.
 allow you to administer tasks, flows, and jobs with a simple graphical
 interface.
 
----
-## tl;dr
-
 #### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
 
+<a name="wins" href="#"></a>
+## wins
+
+- Powerful, lightweight task engine running on Node.js.
+- Fully supported component of TIBET ecosystem.
+- Job state changes are persistent and trigger actions.
+- Event-driven task and job transitions via change feed.
+- Fully extensible via plugins written in simple JS.
+
 ---
 
+<a name="toc" href="#"></a>
+## Contents
+
+#### [tl;dr](#tldr)
+
+#### [TWS Cookbook](#cookbook)
+
+##### Preliminaries
+- [Create/init a Couch-enabled project](#createproj)
+- [Enable the TDS tasks plugin](#enabletws)
+- [Install task plugin dependencies](#installdeps)
+- [Confirm TDS parameters for CouchDB](#confirmparams)
+- [Make sure CouchDB is running](#confirmcouch)
+- [Create the project database](#createprojdb)
+- [Create the task engine views](#createengineviews)
+- [Start the TIBET Data Server](#starttds)
+
+##### Tasks & Workflows
+- [Define a Task](#definetask)
+- [Define a Workflow](#defineflow)
+
+##### Jobs
+- [Submit a job via the TDS 'jobs' route](#submitviatds)
+- [Submit a job directly to CouchDB](#submitviacouch)
+
+#### [Concepts](#concepts)
+- [Definition](#definition)
+    - [Tasks](#tasks)
+    - [Flows](#flows)
+- [Execution](#execution)
+    - [Job Requests](#jobrequests)
+    - [Job Updates](#jobupdates)
+    - [Job Initialization](#jobinitialization)
+    - [Task Execution](#taskexecution)
+
+#### [Internals](#internals)
+- [Views](#internalviews)
+- [Tasks](#internaltasks)
+- [Flows](#internalflows)
+- [Jobs](#internaljobs)
+
+---
+
+<a name="tldr" href="#"></a>
+## tl;dr
+
+The TIBET Workflow System (TWS) is a built-in feature of the TDS which supports
+lightweight workflows defined as sequences of tasks. Tasks can take any form.
+Samples are sending email, storing data, and performing credit card
+transactions.
+
+CouchDB provides the data storage and change notification features which drive
+TWS operation. Storage of a new job document triggers flow activation. As
+each task completes and updates the database a new change notification is
+generated which triggers activation of the next task. All operation is done in
+response to changes to persistent state in CouchDB so task and workflow state
+are never lost.
+
+---
+<img alt="TIBET Workflow" src="./images/workflow_overview.png"/>
+---
+<div width="100%" align="center">Workflow Overview</div><br/>
+
+Scripting together individual task (microservice) plugins in the form of
+workflows allows you to leverage microservices in a highly-configurable fashion.
+
+---
+
+<a name="cookbook" href="#"></a>
+## TWS Cookbook
+
+#### Preliminaries
+
+<a name="createproj" href="#"></a>
 ##### Create/init a Couch-enabled project
 
 Create a TIBET+CouchDB project using the typical steps:
 
 ```bash
-$ tibet clone tasker --dna couch
-$ cd tasker
-$ tibet init [--link]
+$ tibet clone {{appname}} --dna couch
+$ cd {{appname}}
+$ tibet init
 ```
 
+<a name="enabletws" href="#"></a>
 ##### Enable the TDS tasks plugin
 
 With your project initialized, enable the TDS `tasks` plugin:
@@ -37,12 +116,15 @@ With your project initialized, enable the TDS `tasks` plugin:
 $ tibet config tds.use.tasks=true
 ```
 
+<a name="installdeps" href="#"></a>
 ##### Install task plugin dependencies
 
 By default the `mail` task uses nodemailer and the mandrill transport to
-demonstrate sending email as a task. And the 's3' task uses the Amazon AWS
-NodeJS tools to communicate with S3. You'll need to install those dependencies
-in your project (as well as any dependencies for s3 and stripe).
+demonstrate sending email as a task. The 's3' task uses the Amazon AWS
+NodeJS tools to communicate with S3. Other plugins may have their own
+dependencies.
+
+Install plugin dependencies using `npm` in a fashion similar to:
 
 ```bash
 npm install --save nodemailer
@@ -50,10 +132,11 @@ npm install --save nodemailer-mandrill-transport
 npm install --save aws-sdk
 ```
 
-##### Confirm the TDS parameters for CouchDB are set
+<a name="confirmparams" href="#"></a>
+##### Confirm TDS parameters for CouchDB are set
 
 Verify TIBET's CouchDB parameters, particularly
-scheme, host, port, and db\_name:
+`scheme`, `host`, `port`, and `db_name`:
 
 ```bash
 $ tibet config couch
@@ -61,7 +144,7 @@ $ tibet config couch
 {
     "couch.app.root": "public",
     "couch.app_name": "app",
-    "couch.db_name": "tasker",      //  your project name by default
+    "couch.db_name": "{{appname}}",      //  your project name by default
     "couch.host": "127.0.0.1",
     "couch.port": 5984,
     "couch.scheme": "http",
@@ -69,6 +152,7 @@ $ tibet config couch
 }
 ```
 
+<a name="confirmcouch" href="#"></a>
 ##### Make sure CouchDB is running
 
 Use `curl` or a similar command to confirm CouchDB is accessible:
@@ -80,7 +164,7 @@ $ curl -X GET http://127.0.0.1:5984
 Apache Software Foundation"}}
 ```
 
-
+<a name="createprojdb" href="#"></a>
 ##### Create the project database
 
 Use the `tibet createdb` command to construct the project database.
@@ -90,9 +174,9 @@ $ tibet createdb
 Delegating to 'tibet make createdb'
 CouchDB base [http://127.0.0.1:5984] ?
 using base url 'http://127.0.0.1:5984'.
-Database name [tasker] ?
-creating database: http://127.0.0.1:5984/tasker
-database ready at http://127.0.0.1:5984/tasker
+Database name [{{appname}}] ?
+creating database: http://127.0.0.1:5984/{{appname}}
+database ready at http://127.0.0.1:5984/{{appname}}
 Task success: 7400ms.
 ```
 
@@ -105,12 +189,13 @@ $ tibet createdb
 Delegating to 'tibet make createdb'
 CouchDB base [http://127.0.0.1:5984] ? http://admin:admin@127.0.0.1:5984
 using base url 'http://admin:admin@127.0.0.1:5984'.
-Database name [tasker] ?
-creating database: http://127.0.0.1:5984/tasker
-database ready at http://127.0.0.1:5984/tasker
+Database name [{{appname}}] ?
+creating database: http://127.0.0.1:5984/{{appname}}
+database ready at http://127.0.0.1:5984/{{appname}}
 Task success: 7400ms.
 ```
 
+<a name="createengineviews" href="#"></a>
 ##### Create the task engine views
 
 Prior to having the admin routes in place you need to ensure that
@@ -118,6 +203,7 @@ your target CouchDB database includes definitions for the [Views](#views)
 described in the [Internals](#internals) section. These views allow the
 TWS to access flow and task definition documents.
 
+<a name="starttds" href="#"></a>
 ##### Start the TIBET Data Server:
 
 ```bash
@@ -125,16 +211,15 @@ $tibet start
 ```
 
 (FUTURE) Open the route `/_tds/admin` from any HTML5-compliant browser.
-
----
+<!--
 <img alt="TWS Administration" src="./images/task_admin.png"/>
----
 <div width="100%" align="center">Task Administration</div><br/>
+-->
 
----
-## Cookbook
+#### Tasks & Workflows
 
-#### Define a Task:
+<a name="definetask" href="#"></a>
+##### Define a Task:
 
 Tasks are JSON documents stored in CouchDB and used as steps in a Flow.
 
@@ -155,7 +240,8 @@ as default values for job steps which invoke the task.
 }
 ```
 
-#### Define a Workflow:
+<a name="defineflow" href="#"></a>
+##### Define a Workflow:
 
 Workflows (flows) are CouchDB documents defining tasks to be run as a job.
 
@@ -176,8 +262,10 @@ the only valid `structure` is `sequence`, meaning an ordered list of tasks.
 }
 ```
 
+#### Jobs
 
-#### Submit a job via the TDS 'jobs' route:
+<a name="submitviatds" href="#"></a>
+##### Submit a job via the TDS 'jobs' route:
 
 ```bash
 curl -X POST \
@@ -186,23 +274,20 @@ curl -X POST \
      http://127.0.0.1:1407/_tds/jobs
 ```
 
-#### Submit a job directly to CouchDB:
+<a name="submitviacouch" href="#"></a>
+##### Submit a job directly to CouchDB:
 
 ```bash
 curl -X POST \
      -H 'Content-Type: application/json' \
      -d '{"type":"job", "flow":"mailbucket", "owner":"Team TIBET"}' \
-     http://127.0.0.1:5984/tasker
+     http://127.0.0.1:5984/{{appname}}
 ```
 
 ---
+
+<a href="#" name="concepts"></a>
 ## Concepts
-
-Coming soon...
-
----
-<a href="#" name="internals"></a>
-## Internals
 
 TWS operation is driven by documents and views stored in CouchDB which
 reference and trigger invocation of TWS plugins kept in
@@ -221,8 +306,10 @@ individual tasks and workflows the system is configured to execute. Executions
 are documents containing runtime execution state and history. We'll start out
 looking at the definition documents.
 
-### Definitions
+<a href="#" name="definition"></a>
+### Definition
 
+<a href="#" name="tasks"></a>
 #### Tasks
 
 A task is a single atomic step in a larger workflow. All flows are defined as
@@ -301,6 +388,7 @@ defaults to task `name`.
 
 ---
 
+<a href="#" name="flows"></a>
 #### Flows
 
 Flows, or more accurately "workflows", define a configuration of tasks to be
@@ -397,6 +485,8 @@ jobs for that workflow will run. Jobs requesting the flow will fail until it is
 re-enabled. Enabled defaults to true.
 
 ---
+
+<a href="#" name="execution"></a>
 ### Execution
 
 TWS execution is initiated by storage of a Job document. The document stored to
@@ -408,6 +498,7 @@ notification the TWS ensures that job state is never lost due to process
 failures and that task execution can be handled across multiple observing
 TDS/TWS processes.
 
+<a href="#" name="jobrequests"></a>
 #### Job Requests
 
 Like tasks and flows a job is essentially just a JSON document stored in
@@ -448,6 +539,7 @@ with the `flow` value this must match an enabled flow definition.
 The optional `params` field should contain JSON-formatted data which is parsed
 then used by the various tasks in a workflow as needed.
 
+<a href="#" name="jobupdates"></a>
 #### Job Updates
 
 During execution a Job's document is modified to contain the current state of
@@ -570,6 +662,7 @@ failed job of some type.
 The `end` field contains the JavaScript `Date.now()` value captured at the
 moment the job is completed (set to the `$$complete` state).
 
+<a href="#" name="jobinitialization"></a>
 #### Job Initialization
 
 When the TWS machinery is triggered by a new job document any TWS-enabled
@@ -593,6 +686,7 @@ notified of a document change and task execution begins.
 
 _Note that each job automatically gets a unique id (`_id`)  via CouchDB._
 
+<a href="#" name="taskexecution"></a>
 #### Task Execution
 
 ##### Acceptance
@@ -705,6 +799,9 @@ If the job has more tasks to run this cycle will continue, with a TWS process
 accepting the next task, and the next, until the job completes in some fashion.
 
 <a href="#" name="internals"></a>
+## Internals
+
+<a href="#" name="internalviews"></a>
 ### Views
 
 The TWS interacts with CouchDB by manipulating documents and querying the
@@ -733,6 +830,7 @@ below:
 ---
 <div width="100%" align="center">Futon Save View As...</div><br/>
 
+<a href="#" name="internaltasks"></a>
 #### Tasks
 
 A view on the 'app' design document named 'tasks' for task name filtering:
@@ -745,6 +843,7 @@ function(doc) {
 }
 ```
 
+<a href="#" name="internalflows"></a>
 #### Flows
 
 A view on the 'app' design document named 'flows' for flow name filtering:

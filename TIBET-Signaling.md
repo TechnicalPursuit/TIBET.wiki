@@ -10,6 +10,8 @@ services from a TIBET `Service`, handle TIBET `Exception` signals, respond to
 Route, State, or object change notifications, leverage data binding, and much
 more, all using a single approach.
 
+### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
+
 <a name="wins" href="#"></a>
 ## wins
 
@@ -20,28 +22,26 @@ more, all using a single approach.
   Binding](TIBET-Data-Binding).
 - Recoverable error handling via TIBET `Exception` signal types.
 
-#### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
-
 ---
 
 <a name="toc" href="#"></a>
-## toc
+## Contents
 
 #### [Signaling Cookbook](#cookbook)
-- [Triggering](#triggers)
-    - [Signaling via `fire()`](#fire)
-    - [Signaling via `signal()`](#sig)
-    - [Signaling via `raise()`](#raise)
+##### [Triggering](#triggers)
+- [Signaling via `fire()`](#fire)
+- [Signaling via `signal()`](#sig)
+- [Signaling via `raise()`](#raise)
 
-- [Observing](#observing)
-    - [Observing via `defineHandler()`](#define)
-    - [Observing via `observe()`](#observe)
-    - [Ignoring via `ignore()`](#ignore)
+##### [Observing](#observing)
+- [Observing via `defineHandler()`](#define)
+- [Observing via `observe()`](#observe)
+- [Ignoring via `ignore()`](#ignore)
 
-- [Handling](#handling)
-    - [Basic Handlers](#basics)
-    - [Stopping Propagation](#stop)
-    - [Preventing Default Actions](#prevent)
+##### [Handling](#handling)
+- [Basic Handlers](#basics)
+- [Stopping Propagation](#stop)
+- [Preventing Default Actions](#prevent)
 
 #### [Signals](#signaloverview)
 - [Signal Categories](#sigcats)

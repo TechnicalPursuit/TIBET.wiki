@@ -1,19 +1,69 @@
-With any application development process there are inevitable
-administrative tasks to perform. You need to create your application,
-you need to reconfigure its components, you need to test it, you need to deploy
-it into production.
+With any application development process there are inevitable administrative
+tasks to perform. You need to create your application, you need to configure
+its components, you need to test it, you need to deploy it into production.
 
-The `tibet` command provides you with an interface to perform some or
-all of these actions by invoking an extensible set of commands which
-includes:
+The `tibet` command provides you with an interface to perform all the common
+tasks involved in creating, testing, packaging, and deploying your application.
 
-- Commands to create, test, and deploy your application,
-- Commands to manage an optional TIBET Server instance,
-- Commands you create yourself to perform custom tasks.
+Task runners such as Grunt or Gulp provide support for a lot of these common
+tasks, and you're welcome to use them with TIBET, but we prefer the `tibet`
+command.
 
-Note that the `tibet` command is not a part of the runtime system of your
-application. You can run any server you wish or run entirely without a server.
-The `tibet` command simply helps you manage your development process.
+Unlike a typical task runner, the `tibet` command provides access
+to runtime information from your application including the
+types, methods, and resources your application uses. This metadata is
+leveraged by `tibet` commands to optimize your workflow.
+
+### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
+
+<a name="wins" href="#"></a>
+## wins
+
+- No installation of additional components, packages, or modules.
+- Fully supported component of the TIBET ecosystem.
+- Fully integrated with the TIBET client and server (TDS).
+- Full access to runtime metadata and TIBET Shell commands.
+- Extensible via custom commands, 'tibet make', Grunt, or Gulp.
+
+---
+
+<a name="toc" href="#"></a>
+## Contents
+
+#### [tl;dr](#tldr)
+
+#### [Subject Cookbook](#cookbook)
+
+---
+
+<a name="tldr" href="#"></a>
+## tl;dr
+
+Summary...
+
+---
+<img alt="TIBET {{title}}" src="./images/{{title}}_overview.png"/>
+---
+<div width="100%" align="center">{{title}} Overview</div><br/>
+
+Restate advantages
+
+---
+
+<a name="cookbook" href="#"></a>
+## Subject Cookbook
+
+
+
+
+
+
+
+
+
+
+
+
 
 ### Getting Started
 

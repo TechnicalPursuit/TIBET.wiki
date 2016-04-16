@@ -8,6 +8,8 @@ between the command line tools, client stack, TIBET Data Server, and
 TIBET shell. Every component in TIBET is able to access and update application
 configuration data.
 
+### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
+
 <a name="wins" href="#"></a>
 ## wins
 
@@ -17,40 +19,39 @@ configuration data.
 - Can disable URL parameter reads for more security.
 - Command-line access to set/get configuration values.
 
-### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
 ---
 
 <a name="toc" href="#"></a>
-## toc
+## Contents
 
 #### [tl;dr](#tldr)
 
 #### [Configuration Cookbook](#cookbook)
 
-#### [CLI Access](#commandline)
+##### [CLI Access](#commandline)
 - [The `config` command](#cliconfig)
 - [Setting A Value](#clisetting)
 - [Reading A Value](#cliread)
 - [Reading Multiple Values](#clireadmulti)
 - [Reading All Values](#clireadall)
 
-#### [URL Parameters](#urlparams)
+##### [URL Parameters](#urlparams)
 - [Setting A Single URL Parameter](#urlsingle)
 - [Setting Multiple URL Parameters](#urlmulti)
 - [Disabling URL Parsing](#urldisable)
 
-#### [Boot Profiles](#bootprofiles)
+##### [Boot Profiles](#bootprofiles)
 - [Setting a profile property.](#profileset)
 
-#### [Launch Parameters](#launch)
+##### [Launch Parameters](#launch)
 - [Setting A Launch Value](#launchset)
 
-#### [Client-Side Configuration](#clientside)
+##### [Client-Side Configuration](#clientside)
 - [Reading A Runtime Client Value](#clientread)
 - [Reading Multiple Runtime Client Values](#clientreadmulti)
 - [Setting A Runtime Client Value](#clientset)
 
-#### [Server-Side Configuration](#serverside)
+##### [Server-Side Configuration](#serverside)
 - [Reading A Runtime TDS Value](#serverread)
 - [Reading Multiple Runtime TDS Values](#serverreadmulti)
 - [Setting A Runtime TDS Value](#serverset)
@@ -114,10 +115,10 @@ Use a `property` tag in a TIBET package file to set properties in load packages.
 ## Configuration Cookbook
 
 <a name="commandline" href="#"></a>
-## CLI Access
+#### CLI Access
 
 <a name="cliconfig" href="#"></a>
-#### The `config` command
+##### The `config` command
 
 The primary command line interface to the configuration system is the `tibet
 config` command, part of the [TIBET CLI](TIBET-Command-Line). The `config`
@@ -179,7 +180,7 @@ February 2016                                            TIBET-CONFIG(1)
 ```
 
 <a name="clisetting" href="#"></a>
-#### Setting A Value
+##### Setting A Value
 
 To set a configuration value simply use a `key=value` syntax:
 
@@ -209,7 +210,7 @@ NOTE: If you use the command line `tibet config` command to set a value  with a
 `tibet.json` file to keep it from being exposed to the client.
 
 <a name="clireading" href="#"></a>
-#### Reading A Value
+##### Reading A Value
 
 Reading values is simple, just name the value on the command line:
 
@@ -219,7 +220,7 @@ fluffy stuff
 ```
 
 <a name="clireadmulti" href="#"></a>
-#### Reading Multiple Values
+##### Reading Multiple Values
 
 You can see all the settings for a particular configuration prefix by using
 the prefix alone.
@@ -236,7 +237,7 @@ $ tibet config tibet
 ```
 
 <a name="clireadall" href="#"></a>
-#### Reading All Values
+##### Reading All Values
 
 To view all known configuration values just leave off any parameters:
 
@@ -251,7 +252,7 @@ $ tibet config
 ```
 
 <a name="urlparams" href="#"></a>
-## URL Parameters
+#### URL Parameters
 
 One of the key features of the TIBET configuration subsystem is the ability to
 alter any parameter via the browser URL on startup.
@@ -268,7 +269,7 @@ call.
 
 
 <a name="urlsingle" href="#"></a>
-#### Setting A Single URL Parameter
+##### Setting A Single URL Parameter
 
 You can alter TIBET configuration variables on the URL by adding a fragment
 specifier and parameter section to that fragment:
@@ -295,7 +296,7 @@ http://127.0.0.1:1407#?boot.showlog
 ```
 
 <a name="urlmulti" href="#"></a>
-#### Setting Multiple URL Parameters
+##### Setting Multiple URL Parameters
 
 As you might imagine, you use `&` to add additional parameters to the URL:
 
@@ -306,7 +307,7 @@ http://127.0.0.1:1407#?boot.showlog=true&boot.level=trace
 The only limit is the size of URL allowed by the user's browser.
 
 <a name="urldisable" href="#"></a>
-#### Disabling URL Parsing
+##### Disabling URL Parsing
 
 For production deployment and other circumstances you may not want TIBET to
 parse the URL for parameters. You can make that a reality by setting
@@ -314,7 +315,7 @@ parse the URL for parameters. You can make that a reality by setting
 described in the discussion below.
 
 <a href="#" name="bootprofiles"></a>
-## Boot Profiles
+#### Boot Profiles
 
 When your application launches it reads `boot.profile` and `boot.config`
 configuration values to determine which application package to load. These
@@ -354,7 +355,7 @@ Note the `<property/>` tags above which turn on the Sherpa, allow the debugger
 keyword to trigger the debugger, and set logging to the DEBUG level.
 
 <a href="#" name="profileset"></a>
-#### Setting a profile property.
+##### Setting a profile property.
 
 You can set any valid configuration property by adding a valid `property` tag to
 one or more `config` entries in your application package files.
@@ -372,7 +373,7 @@ whenever you launch that package/config.
 
 
 <a name="launch" href="#"></a>
-## Launch Parameters
+#### Launch Parameters
 
 Launch parameters are values you set directly in the `TP.boot.launch` command
 which triggers the [TIBET Loader](TIBET-Loader) to start running.
@@ -388,7 +389,7 @@ TP.boot.launch();
 ```
 
 <a name="launchset" href="#"></a>
-#### Setting A Launch Value
+##### Setting A Launch Value
 
 You can configure your application parameters by passing a JavaScript object
 (not JSON) to this call:
@@ -404,13 +405,13 @@ what values you provide as configuration properties. TIBET's configuration
 system will happily let you set any value without complaint.
 
 <a name="clientside" href="#"></a>
-## Client-Side Configuration
+#### Client-Side Configuration
 
 At runtime your TIBET application has full access to, and control over, your
 application configuration using the `TP.sys.getcfg` and `TP.sys.setcfg` calls.
 
 <a name="clientread" href="#"></a>
-#### Reading A Runtime Client Value
+##### Reading A Runtime Client Value
 
 The `TP.sys.cfg` command gives you access to configuration data from inside your
 application. For example, you can read the value for `boot.level` as follows:
@@ -420,7 +421,7 @@ var level = TP.sys.cfg('boot.level);
 ```
 
 <a name="clientreadmulti" href="#"></a>
-#### Reading Multiple Runtime Client Values
+##### Reading Multiple Runtime Client Values
 
 Just like the command line options, you can read multiple values by providing
 just the prefix for a set of values:
@@ -440,7 +441,7 @@ var cfg = TP.sys.cfg();
 ```
 
 <a name="clientset" href="#"></a>
-#### Setting A Runtime Client Value
+##### Setting A Runtime Client Value
 
 The `TP.sys.setcfg` method lets you set a configuration value at runtime. Values
 set in this fashion are transient, they don't persist in your project's
@@ -456,14 +457,14 @@ you now have a "feature flipper" for that code.
 
 
 <a name="serverside" href="#"></a>
-## Server-Side Configuration
+#### Server-Side Configuration
 
 The TIBET Server shares configuration data with the rest of TIBET and
 augments the standard `tibet.json` file with a `tds.json` file which is only
 readable from the server.
 
 <a name="serverread" href="#"></a>
-#### Reading A Runtime TDS Value
+##### Reading A Runtime TDS Value
 
 The `TDS.getcfg` command gives you access to configuration data from inside your
 server. For example, you can read the value for `tds.log.level` as follows:
@@ -473,7 +474,7 @@ var level = TDS.getcfg('tds.log.level);
 ```
 
 <a name="serverreadmulti" href="#"></a>
-#### Reading Multiple Runtime TDS Values
+##### Reading Multiple Runtime TDS Values
 
 Just like the command line options, you can read multiple values by providing
 the prefix for a set of values:
@@ -492,7 +493,7 @@ var cfg = TDS.getcfg();
 ```
 
 <a name="serverset" href="#"></a>
-#### Setting A Runtime TDS Value
+##### Setting A Runtime TDS Value
 
 The `TDS.setcfg` method lets you set a configuration value at runtime. Values
 set in this fashion are transient, they don't persist in your project's

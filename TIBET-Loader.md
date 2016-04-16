@@ -13,6 +13,8 @@ conditions to each resource. Resources can load conditionally based on browser,
 user language, user role, etc. and do so during application launch or
 dynamically at runtime. You are in control.
 
+### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
+
 <a name="wins" href="#"></a>
 ## wins
 
@@ -22,12 +24,10 @@ dynamically at runtime. You are in control.
 - Fully-integrated metadata shared across app, tools, and CLI.
 - Full reflection data; all types, methods, attributes know load path.
 
-#### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
-
 ---
 
 <a name="toc" href="#"></a>
-## toc
+## Contents
 
 #### [tl;dr](#tldr)
 
@@ -96,7 +96,7 @@ dynamically at runtime. You are in control.
 ## tl;dr
 
 The TIBET Loader (`tibet_loader.js`) reads TIBET package definition files
-(`app.xml`, `tibet.xml`, and a project-specific file by default) and loads
+(`main.xml`, `tibet.xml`, and `{{appname}}`.xml by default) and loads
 your resources into `top`. Boot progress is displayed in `UIBOOT` and your
 application UI in `UIROOT`. Using `iframe` elements for UI lets you redraw
 entire screens without flushing code or shared data. Package metadata is also
@@ -134,7 +134,7 @@ function init() {
 The Loader reads your application URL and splits off the fragment portion. This
 fragment is then further split into route and parameter portions by finding the
 first `?` in the fragment content. Data in front of the fragment `?` is
-considered by TIBET's routing logic while parameters are leveraged by the
+processed by TIBET's routing logic while parameters are leveraged by the
 Loader.
 
 The Loader focuses on `boot.*` parameters which define which profile,
@@ -149,7 +149,7 @@ See the full list produced by `tibet config boot` for the full list.
 Below are a few common things you may want to try out:
 
 <a name="showonlaunch" href="#"></a>
-#### Show The Boot Log On Launch
+##### Show The Boot Log On Launch
 
 Set `boot.showlog` to true:
 
@@ -167,7 +167,7 @@ level reserved for system messages from TIBET.
 
 
 <a name="loglevel" href="#"></a>
-#### Log At A Detailed Level During Boot
+##### Log At A Detailed Level During Boot
 
 Set `boot.level` to a specific value from the list:
 
@@ -200,7 +200,7 @@ script it loads, in order.
 
 
 <a name="logconsole" href="#"></a>
-#### Log To The Browser Console
+##### Log To The Browser Console
 
 Set `boot.console_log` to true, or use it on the URL:
 
@@ -218,7 +218,7 @@ screens or made other changes to the default TIBET startup infrastructure.
 
 
 <a name="pauseonload" href="#"></a>
-#### Pause After Loading/Before Starting
+##### Pause After Loading/Before Starting
 
 Set `boot.pause` to true, or use it on the URL:
 
@@ -237,7 +237,7 @@ button :).
 
 
 <a name="disableurl" href="#"></a>
-#### Disable URL Argument Parsing
+##### Disable URL Argument Parsing
 
 Set `boot.nourlargs` to true via `tibet config` or `TP.sys.launch`:
 
@@ -267,7 +267,7 @@ function init() {
 ```
 
 <a name="unminified" href="#"></a>
-#### Load Unminified Code
+##### Load Unminified Code
 
 Set `boot.unminified` to true:
 
@@ -276,7 +276,7 @@ http://127.0.0.1:1407#?boot.unminified
 ```
 
 <a name="unpackaged" href="#"></a>
-#### Load Unpackaged ("live") Code
+##### Load Unpackaged ("live") Code
 
 Set `boot.unpackaged` to true:
 
@@ -285,7 +285,7 @@ http://127.0.0.1:1407#?boot.unpackaged
 ```
 
 <a name="loadpath" href="#"></a>
-#### Reflect on Load Path
+##### Reflect on Load Path
 
 Query any TIBET type, method, etc. via the `TP.objectGetLoadPath` primitive:
 
@@ -708,7 +708,7 @@ which defaults to the `TIBET-INF/cfg` directory in your application's
 root directory. Load packages must be XML so we can use a `.xml`
 extension to arrive at `~app_cfg/development.xml`.
 
-This value defaults to `app` and hence `~app_cfg/app.xml`.
+This value defaults to `main` and hence `~app_cfg/main.xml`.
 
 <a name="bootconfig" href="#"></a>
 #### boot.config

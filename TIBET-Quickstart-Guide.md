@@ -1260,8 +1260,6 @@ Javascript library, namely a heavy emphasis on developing reusable components in
 markup form coupled with a dramatic reduction in boilerplate code and
 near-elimination of Reload cycles.
 
-#### To continue your exploration check out: <a target="blank_" href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Essentials">TIBET Essentials</a>.
-
 ## More...
 
 Visit the <a href="https://github.com/TechnicalPursuit/TIBET/wiki"

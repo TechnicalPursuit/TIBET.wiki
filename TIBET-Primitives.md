@@ -10,6 +10,8 @@ browsers and their evolution since 1999, that's 17 years of evolution in the
 browser market without the need for anything but porting the primitive layer
 from browser to browser.
 
+### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
+
 <a name="wins" href="#"></a>
 ## wins
 
@@ -19,16 +21,12 @@ from browser to browser.
 - Extensively documented and reviewable via `apropos` and `reflect`.
 - Leveraged throughout TIBET, serving as the underlying "VM".
 
-#### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
-
 ---
 
 <a name="toc" href="#"></a>
-## toc
+## Contents
 
 #### [tl;dr](#tldr)
-
-#### [Primitives Cookbook](#cookbook)
 
 #### [The TP Object](#tp)
 - [TP Constants](#constants)
@@ -81,9 +79,6 @@ for this are `tibet apropos` and `tibet reflect` which provide runtime access to
 TIBET docs.
 
 ---
-
-<a name="cookbook" href="#"></a>
-## Primitives Cookbook
 
 <a name="tp" href="#"></a>
 ## The TP Object

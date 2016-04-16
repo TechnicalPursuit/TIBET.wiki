@@ -30,23 +30,25 @@ our way of saying TIBET is a seamlessly integrated framework; one **focused on
 solving both the business and technical problems** associated with
 large-scale web development.
 
-##### Full Stack
+##### Full Client Stack
 
 TIBET's <a href="https://github.com/TechnicalPursuit/TIBET/wiki#stack">client stack</a>
 combines best-of-breed technology with unmatched standards support in a
 comprehensive, vendor-supported stack that reduces technical risk.
-
-<a
-href="https://github.com/TechnicalPursuit/TIBET/wiki#server-options">Optional server components</a>
-let you build and deploy collaborative Cloud applications based on a
-fully-supported Node.js server with lightweight workflow support.
-
 
 ##### Fully Tooled
 
 TIBET's <a href="https://github.com/TechnicalPursuit/TIBET/wiki#tools">authoring tools</a>
 let your team focus on standards-compliant markup, not JavaScript coding,
 reducing the need for costly gurus, ninjas, and rock stars.
+
+##### Full-Stack Option
+
+<a
+href="https://github.com/TechnicalPursuit/TIBET/wiki#server-options">Optional server components</a>
+let you build and deploy collaborative Cloud applications based on a
+fully-supported Node.js server with lightweight workflow support.
+
 
 ##### Fully Supported
 
@@ -91,16 +93,16 @@ from dozens of disjoint modules:
 | <a href="TIBET-Signaling">Signaling</a> |  | backbone \| postal.js
 | <a href="TIBET-State-Management">State Management</a> |  | javascript-state-machine
 | <a href="TIBET-Localization">Localization/I18N</a> |  | angular |
+| <a href="TIBET-Devices">Devices</a> |  | - |
 | <a href="TIBET-Services">Services</a> |  | request.js |
 | <a href="TIBET-URIs">Data Models</a> |  | backbone \| angular
 | <a href="TIBET-Paths">Access Paths</a> |  | jquery + jsonpath + xpath.js
 | <a href="TIBET-Templating">Templating</a> |  | handlebars \| angular
 | <a href="TIBET-Data-Binding">Data Binding</a> |  | angular
-| <a href="TIBET-Tag-System">Custom Tags</a> |  | angular
 | <a href="TIBET-Routing">Routing & History</a> |  | director + history.js \| angular
-| <a href="TIBET-Permissions">Permissions</a> |  | - |
-| <a href="TIBET-Devices">Keyboard/Mouse</a> |  | - |
+| <a href="TIBET-Tag-System">Custom Tags</a> |  | angular
 | <a href="TIBET-XControls">Widgets/Controls</a> |  | bootstrap \| react
+| <a href="TIBET-Permissions">Permissions</a> |  | - |
 
 Additional TIBET modules cover a variety of enterprise standards you
 may require including JSON Schema, XML Schema, XSLT, XMPP, vCard, and
@@ -148,15 +150,14 @@ designed to leverage the TIBET client and support our development tools.
 For applications suited to a NoSQL database <a href="TIBET-CouchDB"
 target="_blank">TIBET+CouchDB</a> is a compelling solution. CouchDB's
 native HTTP and JSON support make it a perfect complement to TIBET,
-one we leverage for turnkey client/server, workflow, and collaboration
-solutions.
+one we leverage for turn-key client/server, <a href="TIBET-Workflow"
+target="_blank">workflow</a>, and collaboration solutions.
 
 **The TDS and CouchDB are entirely optional, TIBET is 100% server-agnostic.**
 
-The TIBET client **works with any <a href="TIBET-HTTP-WebDAV">HTTP/WebDAV</a>
-server** and includes expanded support for JSON and XML data including support for
-key standards like JSON Schema, XML Schema, JSON Path, and XPath. Got XML? Not a
-problem.
+The TIBET client **works with any HTTP or WebDAV server** and includes expanded
+support for JSON and XML data including support for key standards like JSON
+Schema, XML Schema, JSON Path, and XPath. Got XML? Not a problem.
 
 <a name="servers" href="#"></a>
 
@@ -164,7 +165,7 @@ problem.
 |:--------------|-------|
 | <a href="TIBET-Server">TIBET Data Server (TDS)</a> |  |
 | <a href="TIBET-CouchDB">TIBET + CouchDB</a> |  |
-| <a href="TIBET-HTTP-WebDAV">HTTP / WebDAV</a> | |
+| <a href="TIBET-Workflow">TIBET Workflow System (TWS)</a> |  |
 
 Whatever your server, if it speaks HTTP or WebDAV it'll work with TIBET. Or skip
 the server entirely and build pure desktop applications in TIBET.
@@ -226,12 +227,6 @@ applications.
 
 - <a href="TIBET-Quickstart-Guide"
   target="_blank">Quickstart Guide</a> - Hello World! for TIBET developers.
-- <a href="TIBET-Essentials"
-  target="_blank">TIBET Essentials</a> - An in-depth introduction to TIBET
-development.
-- <a href="TIBET-TodoMVC"
-  target="_blank">TIBET TodoMVC</a> - A detailed walkthrough of TodoMVC
-in TIBET.
 
 
 <a name="guidelines" href="#"></a>
@@ -264,9 +259,6 @@ resources.
 metadata.
 - <a href="TIBET-Scripting"
   target="_blank">Scripting</a> - Using the TSH for interactive development and automation.
-- <a href="TIBET-Workflow"
-  target="_blank">Workflow</a> - Combining the TDS + CouchDB for simple
-workflow tasks.
 
 <a name="whitepapers" href="#"></a>
 #### White Papers

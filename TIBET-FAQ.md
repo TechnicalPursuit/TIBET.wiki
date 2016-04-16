@@ -13,7 +13,10 @@ href="https://groups.google.com/forum/#!forum/tibetjs">tibetjs group</a>,<br/>
 
 We'll try to get you an anwser as quickly as possible.
 
-## toc
+---
+
+<a name="toc" href="#"></a>
+## Contents
 
 ##### [Decisions, Decisions](#decisions)
 - [Is TIBET right for my project?](#rightforme)
@@ -50,6 +53,8 @@ We'll try to get you an anwser as quickly as possible.
 - [What is your business model?](#business)
 - [Why did you call it TIBET?](#whyname)
 - [What is that logo?](#logo)
+
+---
 
 <a name="decisions" href="#"></a>
 ## Decisions, Decisions
@@ -115,18 +120,20 @@ government</a>.
 <a name="howfast" href="#"></a>
 #### How fast does TIBET load?
 
+1-2 seconds for production packages, 3-5 seconds for development packages.
+
 For applications with a login page TIBET uses a unique two-phase approach which
-loads TIBET in parallel with the login process and your application-specific
-code on login success. The result is user-perceived startup times that are
-consistently sub-second.
+loads TIBET code in the background and your application-specific code on login
+success. The result is user-perceived startup times in the 1 second range.
 
-Depending on browser, overall load times are in the 1-3 second range; roughly
-equivalent to launch times for applications like GMail and well within the
-timeframe necessary for the kinds of enterprise applications TIBET was designed
-to support.
+When launching without a login page TIBET's library code typically loads
+from application cache, limiting HTTP traffic to just what's needed to load your
+application-specific code. In such cases startup is generally in the 2 second
+range.
 
-Upcoming improvements to our code condenser and launch process should allow
-us to reduce those times dramatically over the coming year.
+At the other end of the scale, if you're working as a developer and loading the
+entire TIBET library, IDE, and test suite you may see startup times in the 3-5
+second range.
 
 <a name="browsers" href="#"></a>
 #### What browsers does TIBET support?
@@ -205,12 +212,8 @@ instructions for installing TIBET can be found in the <a target="_blank" href="h
 <a name="tutorials" href="#"></a>
 #### Are there tutorials for TIBET?
 
-We've created a few tutorials to give you an introduction to TIBET:
-
-- a <a
-target="_blank" href="http://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Quickstart-Guide">Quickstart Guide</a> to get you up and running in minutes, and<br/>
-- an in-depth walkthrough covering <a
-target="_blank" href="http://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Essentials">TIBET Essentials</a>.<br/>
+The <a
+target="_blank" href="http://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Quickstart-Guide">TIBET Quickstart Guide</a> will get you up and running in minutes.<br/>
 
 More tutorial documentation is available from the <a href="http://github.com/TechnicalPursuit/TIBET/wiki#tutorials">TIBET Wiki</a>.
 
@@ -295,8 +298,9 @@ target="_blank" href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Couch
 
 Yes and no. We use CouchDB ourselves both with and without TIBET so we have some
 experience with CouchDB. That said, our support is officially limited to use of
-TIBET, not CouchDB. If you have a support contract we'll obviously do what we
-can to help you be successful with your project.
+TIBET, not CouchDB. If you have a <a target="_blank"
+href="http://www.technicalpursuit.com/support.xhtml">support contract</a> we'll
+obviously do what we can to help you be successful with your project.
 
 <a name="licensing" href="#"></a>
 ## Licensing
@@ -343,9 +347,9 @@ notification is done by logging an issue with our issue tracker and initial
 response is via email.
 
 Production support is 24x7x52 with a 2-hour time to first response. Initial
-ticket notification is done by logging an issue and first response is done via
-email but we escalate to chat and/or phone as needed to ensure you get the
-result you need.
+ticket notification is done by logging an issue. Production support relies on
+chat, video conference, and phone interaction to ensure you get the result you
+need.
 
 <a name="phone" href="#"></a>
 #### Is there phone support?
