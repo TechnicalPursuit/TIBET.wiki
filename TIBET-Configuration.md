@@ -24,7 +24,7 @@ configuration data.
 <a name="toc" href="#"></a>
 ## Contents
 
-#### [tl;dr](#tldr)
+#### [tl;dr](#tl)
 
 #### [Configuration Cookbook](#cookbook)
 
@@ -67,7 +67,7 @@ configuration data.
 
 ---
 
-<a name="tldr" href="#"></a>
+<a name="tl" href="#"></a>
 ## tl;dr
 
 TIBET provides a configuration system that's shared by the client, the server,
