@@ -1,14 +1,14 @@
 The three things a web application needs to communicate with most: the user, the
-window, and the server, all operate asynchronously.
+browser, and the server, all operate asynchronously.
 
 To unify interactions with these elements while maintaining loose coupling
 between application components TIBET relies on an integrated signaling subsystem.
 
 Via TIBET signaling you can trigger semantic events, respond to UI events,
 handle data from a web socket, communicate with a worker thread, `Request`
-services from a TIBET `Service`, handle TIBET `Exception` signals, respond to
+services from a TIBET `Service`, handle TIBET `Exceptions`, respond to
 Route, State, or object change notifications, leverage data binding, and much
-more, all using a single approach.
+more.
 
 ### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
 
