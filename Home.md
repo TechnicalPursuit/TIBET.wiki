@@ -240,13 +240,6 @@ parts.
 - <a href="TIBET-Coding-Standards"
   target="_blank">TIBET Coding Standards</a> - The coding standard used in
 TIBET source.
-- <a href="TIBET-Conventions"
-  target="_blank">TIBET Conventions</a> - TIBET conventions to keep your code
-organized.
-- <a href="TIBET-Standards" target="_blank">TIBET Standards</a> -
-  Coverage of the industry-wide standards TIBET supports.
-- <a href="TIBET-Troubleshooting" target="_blank">TIBET Troubleshooting</a> -
-  Solutions to keep you developing smoothly.
 
 <a name="mastery" href="#"></a>
 #### Mastery
@@ -259,6 +252,8 @@ resources.
 metadata.
 - <a href="TIBET-Scripting"
   target="_blank">Scripting</a> - Using the TSH for interactive development and automation.
+- <a href="TIBET-Troubleshooting" target="_blank">TIBET Troubleshooting</a> -
+  Solutions to keep you developing smoothly.
 
 <a name="whitepapers" href="#"></a>
 #### White Papers

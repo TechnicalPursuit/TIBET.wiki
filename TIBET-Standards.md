@@ -1,4 +1,0 @@
-TIBET Standards
-
-...coming soon...
-
