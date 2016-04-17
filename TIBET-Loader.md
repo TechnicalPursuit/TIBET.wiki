@@ -557,7 +557,7 @@ For example, as a TIBET customer your application code will be changing daily as
 you develop, but you may only update your TIBET framework weekly, or monthly, to
 get the latest stable release of library code.
 
-While in this phase the configuration parameter `boot.phasetwo` is true.
+While in this phase the configuration parameter `boot.phase_two` is true.
 
 <a name="paused" href="#"></a>
 ##### Paused
@@ -787,7 +787,7 @@ Here's the default package used by most TIBET applications:
 
 </package>
 ```
-<div width="100%" align="center">~app\_cfg/main.xml</div><br/>
+<div width="100%" align="center">~app_cfg/main.xml</div><br/>
 
 As you can see from this package file the lib vs. app pattern is very clear. The
 `tibet.xml` packages provide configurations of library code while the
@@ -829,13 +829,14 @@ process.
 The Loader always works from the `boot.config` referenced `<config/>` tag down,
 recursively expanding all its contained `<config/>` and `<package/>`
 components until it has a flattened list of load resources, properties, and
-instructions.
+instructions. Circular references are discarded and duplicates are removed so
+you get a single, consistently ordered list.
 
 Let's look at a few examples pulled from the default `{{appname}}.xml` package:
 
 ``` xml
 ...
-<config id="base" if="boot.phasetwo">
+<config id="base" if="boot.phase_two">
     <config ref="app_img"/>
 </config>
 
@@ -1006,7 +1007,7 @@ A common test is a phase check to ensure a certain config or script is only
 loaded during a particular phase:
 
 ``` xml
-<config id="base" if="boot.phasetwo">
+<config id="base" if="boot.phase_two">
     <config ref="app_img"/>
 </config>
 ```
@@ -1104,40 +1105,41 @@ Here's a current list of boot-prefixed configuration values:
 
 ``` json
 {
-    "boot.assets": null,
-    "boot.config": null,
     "boot.console_log": false,
     "boot.context": "nodejs",
     "boot.defer": true,
-    "boot.delta.threshold": 50,
-    "boot.error.max": 20,
+    "boot.delta_threshold": 50,
+    "boot.error_max": 20,
     "boot.fatalistic": false,
+    "boot.karma_offset": "../../../../..",
+    "boot.karma_root": "/base",
     "boot.level": "INFO",
     "boot.libcomp": "script",
-    "boot.loadoffset": "../../..",
-    "boot.moz.xpcom": false,
-    "boot.notibetfile": false,
-    "boot.nourlargs": false,
-    "boot.package": "~lib_cfg/TIBET.xml",
-    "boot.package.default": "standard.xml",
-    "boot.parallel": true,
+    "boot.loader_offset": "../../..",
+    "boot.moz_xpcom": false,
+    "boot.no_tibet_file": false,
+    "boot.no_url_args": false,
+    "boot.parallel": false,
     "boot.pause": false,
-    "boot.pause.on.error": false,
-    "boot.phaseone": true,
-    "boot.phasetwo": false,
-    "boot.profile": null,
+    "boot.pause_on_error": false,
+    "boot.phantom_offset": "../../..",
     "boot.reporter": "console",
-    "boot.rootcomp": "tibetdir",
-    "boot.show.ide": false,
-    "boot.showlog": false,
-    "boot.stop.onerror": false,
-    "boot.tibetdir": "node_modules",
-    "boot.tibetfile": "tibet.json",
-    "boot.tibetinf": "TIBET-INF",
-    "boot.tibetlib": "tibet",
-    "boot.tibetload": "tibet_loader",
-    "boot.toggle.on": "TP.sig.DOM_Alt_Up_Up",
-    "boot.twophase": true,
+    "boot.rootcomp": "tibet_dir",
+    "boot.show_ide": false,
+    "boot.show_log": false,
+    "boot.stop_onerror": false,
+    "boot.supported": true,
+    "boot.supported_browsers": {"ie":[{"major":11}],"chrome":[{"major":39}],"firefox":[{"major":34}],"safari":[{"major":7}]},
+    "boot.supported_contexts": ["browser","electron","phantomjs"],
+    "boot.teamtibet": false,
+    "boot.tibet_dir": "node_modules",
+    "boot.tibet_file": "tibet.json",
+    "boot.tibet_inf": "TIBET-INF",
+    "boot.tibet_lib": "tibet",
+    "boot.tibet_loader": "tibet_loader",
+    "boot.tibet_pub": "public",
+    "boot.toggle_key": "TP.sig.DOM_Alt_Up_Up",
+    "boot.two_phase": true,
     "boot.uiboot": "UIBOOT",
     "boot.uichunked": "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
     "boot.uicommand": "BOOT-COMMAND",
@@ -1149,11 +1151,14 @@ Here's a current list of boot-prefixed configuration values:
     "boot.uipercent": "BOOT-PERCENT",
     "boot.uiprogress": "BOOT-PROGRESS",
     "boot.uisection": "================================================================================",
+    "boot.uisplash": "BOOT-SPLASH",
     "boot.uisubhead": "BOOT-SUBHEAD",
     "boot.uisubsection": "--------------------------------------------------------------------------------",
     "boot.unminified": false,
+    "boot.unminified_lib": false,
     "boot.unpackaged": false,
-    "boot.uselogin": false
+    "boot.unresourced": false,
+    "boot.use_login": false
 }
 ```
 
@@ -1183,12 +1188,14 @@ by the `tibet rollup` command we use within the library:
 ```
 
 Examples of commands which use package file information include `lint`, `test`,
-`package`, and `rollup`. These commands are able to focus on the specific files
-your application uses rather than scanning or relying on ignore patterns.
+`package`, `resources`, and `rollup`. These commands are able to focus on the
+specific files your application uses rather than scanning or relying on ignore
+patterns.
 
-The `rollup` command makes use of the `no-minify` attribute on the
-`copyright.js` entry to ensure that the copyright comment isn't stripped out of
-the rolled up version(s) of the `tibet_loader.js` script.
+Attribute values are also relevant. For example, the `rollup` command makes use
+of the `no-minify` attribute on the `copyright.js` entry to ensure that the
+copyright comment isn't stripped out of the rolled up version(s) of the
+`tibet_loader.js` script.
 
 By leveraging an external manifest-style package and config format all of TIBET
 can share Loader metadata and augment it as needed.
