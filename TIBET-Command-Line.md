@@ -32,40 +32,92 @@ leveraged by `tibet` commands to optimize your workflow.
 
 #### [tl;dr](#tldr)
 
-#### [Subject Cookbook](#cookbook)
+#### [CLI Cookbook](#cookbook)
+
+##### [Installation](#install)
+- [Installing `tibet`](#installtibet)
+- [PhantomJS](#installphantom)
+
+##### [Command Help](#commandhelp)
+- [List All Commands](#listall)
+- [Specific Command Help](#specifichelp)
+
+##### [Application Basics](#appcreation)
+- [Create A Project](#cookbookclone)
+- [Initialize A Project](#cookbookinit)
+- [Start The Server](#cookbookstart)
+
+##### [Application Development](#appdevelopment)
+- [Creating A Tag](#cookbooktag)
+- [Creating A Type](#cookbooktype)
+- [Linting Your Code](#cookbooklint)
+
+##### [Application Testing](#apptesting)
+- [Testing With PhantomJS](#phantomtesting)
+- [Testing With Karma](#karmatesting)
+
+#### [Command Reference](#commands)
+
+#### [Extending The CLI](#extending)
+- [Creating A Command](#customcmds)
+- [Using `tibet make`](#make)
+- [Integrating Grunt](#grunt)
+- [Integrating Gulp](#gulp)
 
 ---
 
 <a name="tldr" href="#"></a>
 ## tl;dr
 
-Summary...
+The `tibet` command is installed with TIBET and is a fully-supported element of
+the TIBET ecosystem. With the `tibet` command you can create, configure, test,
+package, and deploy your applications out of the box. For certain
+reflection-driven commands the `tibet` command relies on PhantomJS. No other
+dependencies are required.
 
----
-<img alt="TIBET {{title}}" src="./images/{{title}}_overview.png"/>
----
-<div width="100%" align="center">{{title}} Overview</div><br/>
+```
+$ tibet
 
-Restate advantages
+Usage: tibet <command> <options>
+
+The tibet command can invoke TIBET built-ins, custom commands,
+tibet makefile.js targets, grunt targets, or gulp targets based
+on your project configuration and your specific customizations.
+
+<command> built-ins include:
+
+    apropos cache clone config context doclint echo freeze
+    help init lint make package quickstart reflect release
+    resources rollup start tag test thaw tsh user version
+
+makefile.js targets include:
+
+    build checkup clean resources rollup
+
+<options> always include:
+
+    --help         display command help text
+    --usage        display command usage summary
+    --color        colorize the log output [true]
+    --verbose      work with verbose output [false]
+    --debug        turn on debugging output [false]
+    --stack        display stack with error [false]
+
+Configure default parameters via 'tibet config'.
+
+demo@0.1.0 /Users/ss/.nvm/v0.10.36/bin/tibet
+```
 
 ---
 
 <a name="cookbook" href="#"></a>
-## Subject Cookbook
+## CLI Cookbook
 
+<a name="install" href="#"></a>
+#### Installation
 
-
-
-
-
-
-
-
-
-
-
-
-### Getting Started
+<a name="installtibet" href="#"></a>
+##### Installing `tibet`
 
 The `tibet` command is installed automatically when you install TIBET. If you
 haven't installed TIBET yet first make sure you've installed Node.js 0.10 or
@@ -75,455 +127,625 @@ higher. With Node.js installed can use `npm install -g` to install TIBET:
 npm install -g tibet
 ```
 
-Once the installation completes you can verify everything by typing `tibet
-help`:
+<a name="installphantom" href="#"></a>
+##### Installing PhantomJS
 
-```bash
-$ tibet help
+A few commands in the TIBET CLI rely on PhantomJS to operate properly (test,
+tsh, reflect). Commands that rely on PhantomJS will prompt you to install
+PhantomJS if you run them without PhantomJS installed.
+
+To install PhantomJS follow the instructions at <a
+target="_blank" href="http://phantomjs.org">http://phantomjs.org</a>.
+
+<a name="commandhelp" href="#"></a>
+#### Command Help
+
+<a name="listall" href="#"></a>
+##### List All Commands
+
+To list all available built-in commands, `tibet make` targets, and custom
+commands within a project use the `tibet` command alone or `tibet help`:
+
+```
+$ tibet [help]
 
 Usage: tibet <command> <options>
 
-TIBET <command> choices include:
+The tibet command can invoke TIBET built-ins, custom commands,
+tibet makefile.js targets, grunt targets, or gulp targets based
+on your project configuration and your specific customizations.
 
-	clone config echo help init lint make package
-	rollup start version
+<command> built-ins include:
 
-Common <options> include:
+    apropos cache clone config context doclint echo freeze
+    help init lint make package quickstart reflect release
+    resources rollup start tag test thaw tsh user version
 
-	--help         display command help text
-	--usage        display command usage summary
-	--color        colorize the log output [true]
-	--verbose      work with verbose output [false]
-	--debug        turn on debugging output [false]
-	--stack        display stack with error [false]
+makefile.js targets include:
 
-Configure default parameters via tibet.json
+    build checkup clean resources rollup
 
-tibet@5.0.0 /Users/ss/.nvm/v0.10.24/lib/node_modules/tibet
+<options> always include:
+
+    --help         display command help text
+    --usage        display command usage summary
+    --color        colorize the log output [true]
+    --verbose      work with verbose output [false]
+    --debug        turn on debugging output [false]
+    --stack        display stack with error [false]
+
+Configure default parameters via 'tibet config'.
+
+demo@0.1.0 /Users/ss/.nvm/v0.10.36/bin/tibet
 ```
 
+The output will show the current list of commands as well as any common command
+options and the version of TIBET you're currently running.
 
-# Application Development
 
-In the context of the CLI, application development refers to the
-lifecycle events all applications require including:
+<a name="specifichelp" href="#"></a>
+##### Specific Command Help
 
-- application creation
-- application execution
-- application testing
-- application packaging
-- application deployment
+To get help on a specific command use either `tibet help <command>` or `tibet
+<command> --help`. In the sample below we're displaying help for the `tibet
+apropos` command.
 
-### Application Creation
+TIBET's CLI commands produce UNIX-style man pages for their help output:
 
-<a name="clone" href="#"></a>
-To create a new application you use `tibet clone`. Let's take a look at the help
-for that command:
+```
+$ tibet help apropos
 
-```bash
-$ tibet help clone
+TIBET-APROPOS(1)                                                                                                  TIBET-APROPOS(1)
 
-Usage: tibet clone <appname> [--dna <template>]
+NAME
+       tibet-apropos - list objects/methods related to one or more terms
 
-Clones a TIBET application template from a TIBET 'dna' directory.
-<appname> is required and must be a valid directory name to create.
-The optional --dna parameter lets you clone any valid template in
-TIBET's 'dna' directory or a directory of your choosing. This latter
-option lets you create your own reusable custom application templates.
+SYNOPSIS
+         tibet apropros <terms> [--comments] [--limit=N] [--no-ignorecase]
 
---dna <template>       Provides for cloning any directory or template.
+DESCRIPTION
+       Runs the TSH :apropos command to find methods related to one or more topics.
 
-```bash
-The `tibet clone` command builds a new application named {appname} by cloning a
-template directory and running its files through a templating engine to replace
-any content templates. The default template is a directory named `default` in
-TIBET's `dna` directory but you can use any template you like.
+       This is a good command to use when you know what you'd like to do conceptually
+       but are unsure of what options TIBET may offer to support your goals.
 
-Currently supported templates include:
+       By default this command searches method names for matches to search terms.
+       The terms provided can be simple strings or JavaScript-style RegExp literals.
+       When you provide more than one term the terms are combined using and semantics
+       meaning that all terms must match a result for it to be presented. You can use
+       RegExp literal syntax with vertical bars (|) to create or conditions.
 
-* `default` - A simple `connect` server configuration for basic development.
-* `ghpages` - Creates a TIBET web application that can be hosted on GitHub Pages.
-* `couchdb` - Creates a "direct-to-database" TIBET+CouchDB web application.
-* `noserver` - Uses a "NoServer" configuration for standalone applications.
+OPTIONS
+       o terms :
+         A space-separated list of separate terms to match. Each term can be either a
+         simple string or a JavaScript RegExp literal.
 
-##### Default
+       o --comments :
+         Search comment text in addition to the method name. This will greatly expand
+         the set of returned values depending on the term in question.
 
-The default template uses a simple Node.js `connect` server instance. You can
-use this as a starting point by typing:
+       o --limit :
+         Set a minimum match count for success. Items which don't match the search
+         term at least --limit number of times will be discarded. The default value is
+         2.
 
-```bash
-# Clone the template to create a new project
-tibet clone <appname>
+       o --no-ignorecase :
+         Use a case-sensitive search. Searches are normally case-insensitive to
+         improve the chances you will find appropriate suggestions in the result list.
 
-# cd into the project and initialize it for TIBET
-cd <appname>
-tibet init
+EXAMPLES
+   Search for methods whose name matches a regular expression:
+         $ tibet apropos '/nodeGetFirst/'
 
-# start the simple server and open your new app in your default browser
-tibet start
-open http://127.0.0.1:1407/index.html
+         Loading TIBET via PhantomJS 2.0.0 at September 26, 2015 at 11:14:56 MDT
+         TIBET loaded in 3516 ms. Starting execution.
+         - by name
+
+         TP_Primitive_nodeGetFirstAncestorByAttribute
+         TP_Primitive_nodeGetFirstAncestorByTagName
+         TP_Primitive_nodeGetFirstChildByType
+         TP_Primitive_nodeGetFirstChildContentNode
+         TP_Primitive_nodeGetFirstChildElement
+         TP_Primitive_nodeGetFirstDescendantByType
+         TP_Primitive_nodeGetFirstElementByAttribute
+         TP_Primitive_nodeGetFirstElementByTagName
+         TP_Primitive_nodeGetFirstElementChildByAttribute
+         TP_Primitive_nodeGetFirstElementChildByTagName
+         TP_Primitive_nodeGetFirstSiblingElement
+
+   Search for methods whose name includes a particular string:
+         $ tibet apropos clip
+
+         Loading TIBET via PhantomJS 2.0.0 at September 26, 2015 at 11:14:56 MDT
+         TIBET loaded in 3516 ms. Starting execution.
+         - by name
+
+         TP_Primitive_elementSetClipRect (8)
+         TP_Primitive_elementGetClipRect (7)
+
+   Expand that search to include method comment text:
+         $ tibet apropos clip --comments --limit 1
+
+         Loading TIBET via PhantomJS 2.0.0 at September 26, 2015 at 11:14:56 MDT
+         TIBET loaded in 3516 ms. Starting execution.
+         - by name
+
+         TP_Primitive_elementSetClipRect (8)
+         TP_Primitive_elementGetClipRect (7)
+
+         - by comment
+
+   Expand that search to include method comments and only 1 match:
+         $ tibet apropos clip --comments --limit 1
+
+         Loading TIBET via PhantomJS 2.0.0 at September 26, 2015 at 11:14:56 MDT
+         TIBET loaded in 3516 ms. Starting execution.
+         - by name
+
+         TP_Primitive_elementSetClipRect (8)
+         TP_Primitive_elementGetClipRect (7)
+
+         - by comment
+
+         TP.core.MultiTransition_Inst_step (1)
+         TP.xctrls.clipbox_Inst_setDisplayValue (1)
+         TP_Primitive_elementWrapToContent (1)
+
+ENVIRONMENT
+SEE ALSO
+       o reflect(1)
+
+                                                            April 2016                                            TIBET-APROPOS(1)
 ```
 
-##### CouchDB
+<a name="appcreation" href="#"></a>
+#### Application Basics
 
-TIBET can leverage CouchDB as a server and run your application as a
-CouchApp. To use CouchDB:
+<a name="cookbookclone" href="#"></a>
+##### Create A Project
 
-- Make sure your CouchDB server is running
-- Note the URL of your CouchDB server
-
-```bash
-# Clone the template to create a new project, specifying the 'couchapp' dna
-tibet clone <appname> --dna couchapp
-
-# cd into the project and initialize it for TIBET
-cd <appname>
-tibet init
-
-# 'freeze' a copy of TIBET into your project, ready for pushing into CouchDB
-tibet freeze
-
-# create a Couch database
-tibet createdb
-
-# push TIBET and your app over into it
-tibet pushdb
-
-# open your new app in your default browser
-open http://0.0.0.0:5984/<appname>/_design/app/index.html
-```
-
-##### NoServer
-
-TIBET supports launching applications directly from the file system without a
-server of any kind. To create a TIBET application of this form use:
+To create a new application you use `tibet clone`:
 
 ```bash
-# Clone the template to create a new project, specifying the 'noserver' dna
-tibet clone <appname> --dna noserver
-
-# cd into the project and initialize it for TIBET
-cd <appname>
-tibet init
-
-# Open your new no-server application in your default browser
-open index.html
-
-# OR, in a browser:
-file://<path-to-appname-dir>/index.html
+$ tibet clone hello
+TIBET dna 'default' cloned to hello as app 'hello'.
 ```
 
-###### File-based Security
+In the above example we've created a simple `hello` application that uses the
+`default` project dna which gives you everything you need to build a full-stack
+TIBET application based on the TIBET Data Server.
 
-NOTE that some browsers have security constraints which may interfere
-with launching from the file system. Depending on your deployment
-requirements you can choose to configure your browser to allow
-file-system launching, install your application as a browser extension,
-or use a temporary HTTP server to bootstrap your application into
-browser storage where it can then run offline.
-
-Firefox requires the following to allow file-system launching:
-
-- enter `about:config` in the URL bar
-- set the `security.fileuri.strict_origin_policy` preference to `false`.
-
-Chrome requires the following to allow file-system launching:
-
-- Execute Chrome from the command line with the `--allow-file-access-from-files`
-  flag.
-
-At the time of this writing, Safari and Internet Explorer do not require any
-special configuration to execute TIBET from the file system.
-
-##### GitHub Pages
-
-TIBET supports launching applications from GitHub Pages - an environment that
-supports only plain web pages and has no application server capability. To use
-GitHub Pages as a TIBET deployment environment, first follow the instructions
-here:
-
-<a href="https://pages.github.com" target="_blank">GitHub Pages</a>
-
-Then, after you've cloned the repository and pushed the initial index page,
-follow these steps:
+You can list the available `dna` options using `tibet clone --list`:
 
 ```bash
-# Remove the initial index.html to make way for the TIBET index.html
-rm index.html
-
-# Clone the template to create a new project, specifying the 'ghpages' dna
-tibet clone . --name <appname> --dna ghpages
-
-# Initialize the project for TIBET
-tibet init
-
-# 'freeze' a copy of TIBET into your project, ready for pushing into GitHub
-# pages
-tibet freeze
-
-# Verify that your app works locally off of the file system before pushing it to
-# GitHub Pages
-tibet start
-
-# Commit and push TIBET and your app into GitHub pages
-git commit -am "Initial TIBET baseline"
-git push origin master
+$ tibet clone --list
+couch
+default
+electron
+ghpages
+noserver
 ```
 
-Note that, as stated on the GitHub Pages web site, you may have to wait a few
-minutes after the first time you push to a new GitHub Pages site for your site
-to be accessible. This is due to how GitHub Pages works and is not
-TIBET related.
+<a name="cookbookinit" href="#"></a>
+##### Initialize A Project
 
-##### Apache et. al.
-
-In virtually all other cases you can simply link TIBET into the proper
-directory for your server and add a reference to `tibet.js` to your
-index.html. When you open your index.html file TIBET will attempt to
-boot using the URL it was loaded from to find application resources.
-
-Link TIBET into your server's directory tree using:
+Once a project has been created you need to initialize it to install the various
+`npm` packages and dependencies for that particular project type.
 
 ```bash
-npm link tibet
+$ cd hello
+$ tibet init
+Initializing new default project...
+installing project dependencies via 'npm install', be patient.
+Project initialized successfully.
 ```
 
+<a name="cookbookstart" href="#"></a>
+##### Start The Server
 
-<a name="customdna" href="#"></a>
-##### Custom DNA
+Start the TDS by typing `tibet start`:
+
+```
+$ tibet start
+
+                                  ,`
+                            __,~//`
+   ,///,_            .~////////'`
+  '///////,       //////''`
+         '//,   ///'`
+            '/_/'
+              `
+    ////////////////////     ///////////////////  ////
+    `//'````````````///      `//'```````````````  '''
+     /`              //       /'
+    /                //      '/
+   ,/____             /'    ,/_____
+  /////////;;,,_      //   ,//////////;,_
+              `'/,_   '/              `'///,_
+                 `'/,_ /                   '//,
+                    '/,/,                    '/_
+                      `/,                     `/,
+                        '                      `/
+                                               '/
+                                                /
+
+hello 0.1.0 (development) running on TIBET v5.0.0-dev.7 at http://127.0.0.1:1407
+```
+
+<a name="appdevelopment" href="#"></a>
+#### Application Development
+
+<a name="cookbooktag" href="#"></a>
+##### Creating A New Tag
+
+TIBET development is largely about creating, refining, and leveraging tags. For
+example, you can create a new `hello:world` tag using:
+
+``` bash
+$ tibet tag hello:world
+```
+
+Running this command within a project will create a new tag type and
+associated template file and ensure they'll load when TIBET launches the
+application. Code for the new tag will be placed in `~app_src/tags/{{tagname}}`
+and includes a controller, template, style sheet, and test file by default. Tags
+normally use <a href="TIBET-Data-Binding">Data Binding</a> for model data.
+
+<a name="cookbooktype" href="#"></a>
+##### Creating A New Type
+
+For types which are not tags you can use the `tibet type` command:
+
+``` bash
+$ tibet type hello:controller
+```
+
+Unlike the `tibet tag` command this command will produce a single file and will
+place it in the `~app_src` directory. Options on the command allow you to
+specify a supertype.
+
+
+<a name="cookbooklint" href="#"></a>
+##### Linting Your Code
+
+TIBET projects include a `.eslintrc` file adhering to
+<a target="_blank" href="TIBET-Coding-Standards">TIBET Coding Standards</a>. You
+can obviously edit this file to match your specific requirements.
+
+You can lint your project using `tibet lint`, which runs ESLint against the
+subset of files TIBET knows make up your application:
+
+```bash
+$ tibet lint
+
+0 errors, 0 warnings in 12 of 12 files.
+```
+
+<a name="apptesting" href="#"></a>
+#### Application Testing
+
+<a name="phantomtesting" href="#"></a>
+##### Testing With PhantomJS
+
+TIBET projects come ready to test. The `tibet test` command will test your
+project by launching and running it within PhantomJS.
+
+```bash
+$ tibet test
+
+# Loading TIBET via PhantomJS 2.0.0 at April 16, 2016 at 19:53:51 MDT
+# TIBET loaded in 3161 ms. Starting execution.
+# TIBET starting test run
+# 2 suite(s) found.
+1..3
+#
+# tibet test APP --suite='APP suite'
+ok - Has a namespace.
+ok - Has an application type.
+# pass: 2 total, 2 pass, 0 fail, 0 error, 0 skip, 0 todo, 0 only.
+#
+# tibet test APP.hello.app --suite='APP.hello:app suite'
+ok - Is a templated tag.
+# pass: 1 total, 1 pass, 0 fail, 0 error, 0 skip, 0 todo, 0 only.
+#
+# PASS: 3 total, 3 pass, 0 fail, 0 error, 0 skip, 0 todo, 0 only.
+
+# Finished in 3247 ms w/TSH exec time of 86 ms.
+```
+
+<a name="karmatesting" href="#"></a>
+##### Testing With Karma
+
+TIBET also supports testing via the `karma` package.
+
+See the instructions at <a target="_blank" href="https://www.npmjs.com/package/karma-tibet">https://www.npmjs.com/package/karma-tibet</a> for more.
+
+
+<a href="commands" href="#"></a>
+## Command Reference
+
+The current command list for `tibet` is listed below. To get detailed
+information on a specific command use `tibet help <command>`:
+
+- apropos     - lists TIBET types, methods, etc. related to a topic.
+- cache       - manages application cache manifest content.
+- clone       - clones project DNA to create a new project.
+- config      - manages the TIBET configuration data for a project.
+- context     - prints the current TIBET project/library context info.
+- doclint     - runs documentation comment lint on your application code.
+- echo        - echoes command line arguments. useful an an example command.
+- freeze      - freezes a copy of the TIBET library in a project directory.
+- help        - produces help on the tibet command set or a specific command.
+- init        - initializes a new TIBET project after cloning has been done.
+- lint        - runs ESLint on project assets as determined by package data.
+- make        - runs a TIBET makefile.js target such as clean, build, etc.
+- package     - outputs TIBET loader package information for a project.
+- quickstart  - prints help output for getting up and running quickly.
+- reflect     - prints reflection data for the TIBET system or your app.
+- release     - produces a release package with appropriate versioning.
+- resources   - lists and optionally builds inline resource files.
+- rollup      - outputs rolled-up (concatenated) application packages.
+- start       - starts the TIBET Data Server (TDS).
+- tag         - creates a new TIBET tag and its associated resources.
+- test        - runs the TIBET test harness to test your application.
+- thaw        - thaws a previously frozen application.
+- tsh         - runs a TIBET Shell (TSH) command via PhantomJS + TIBET.
+- user        - configures simple TDS user accounts / passwords.
+- version     - displays application and library version information.
+
+
+<a href="extending" href="#"></a>
+## Extending The CLI
+
+
+<a name="customcmds" href="#"></a>
+#### Creating A Command
+
+Every TIBET project includes a `TIBET-INF/cmd` directory either at the top level
+or within a `public` directory if it's a project that includes a server. This
+directory is referred to by TIBET configuration data as `~app_cmd`.
+
+To create a new command you can copy the TIBET library `echo` command to the
+~app_cmd directory. Name it whatever you like, but be aware that commands in the
+application will override commands in the TIBET library.
+
+For example, from the root of our project we might do the following:
+
+```
+cp ./node_modules/tibet/src/tibet/cli/echo.js ./public/TIBET-INF/cmd/fluffy.js
+```
+
+If you use the `tibet` command to list available commands you'll see:
+
+```
+$ tibet
+...snipped...
+
+Project <commands> include:
+
+    fluffy
+
+...snipped...
+```
+
+TIBET commands inherit from a common supertype and have a number of default
+behaviors which allow you to parse command line arguments, log, format, and do
+other common operations. See the source for the various TIBET commands for
+plenty of detailed examples. In most cases you just want to update `execute`.
+
+Edit the `execute` method to perform whatever operations you desire:
+
+```javascript
+/**
+ * Perform the actual command processing logic.
+ * @returns {Number} A return code. Non-zero indicates an error.
+ */
+Cmd.prototype.execute = function() {
+    if (this.options) {
+        this.info('Options:');
+        this.info(beautify(JSON.stringify(this.options)));
+    }
+};
+
+```
 
 <a name="make" href="#"></a>
-### `tibet make`
+#### Using `tibet make`
+
+To create simple project-specific 'commands' you can leverage `tibet make`
+instead of creating a custom command. The `tibet make` command reads your
+project's `~app_cmd/makefile.js` file and can run any target found there.
+
+Common targets include:
+- build
+- clean
+- checkup
+
+Here's a sample project `makefile.js` file:
 
 ```js
 /**
- * TIBET platform makefile. Key targets here focus on packaging the various
- * portions of the platform for inclusion in TIBET applications.
+ * Sample TIBET-style makefile. Target functions are converted to promise
+ * objects so you can use then() to chain tasks easily. Use resolve or reject
+ * to notify when the target has completed.
  */
 
 (function() {
 
-'use strict';
+    'use strict';
 
-var sh = require('shelljs');
+    var sh,
+        path,
+        helpers,
+        targets;
 
+    path = require('path');
+    sh = require('shelljs');
+    helpers = require('tibet/etc/cli/make_helpers');
 
-/**
- * Canonical `targets` object for exporting the various target functions.
- */
-var targets = {};
+    /**
+     * Canonical `targets` object for exporting the various target functions.
+     */
+    targets = {};
 
+    /**
+     */
+    targets.build = function(make) {
+        make.log('building app...');
 
-/**
- */
-targets.all = function(make) {
-    targets.test(make);
-};
+        targets.clean().then(
+            //targets.resources).then(
+            targets.rollup).then(
+            function() {
+                targets.build.resolve();
+            },
+            function() {
+                targets.build.reject();
+            });
+    };
 
+    /**
+     * Run lint and test commands to verify the code is in good shape.
+     */
+    targets.checkup = function(make) {
+        var result;
 
-/**
- */
-targets.clean = function(make) {
-    make.log('removing build artifacts...');
+        make.log('checking for lint...');
 
-    if (sh.test('-d', './build')) {
-        sh.rm('-rf', './build/*');
-    }
+        result = sh.exec('tibet lint');
+        if (result.code !== 0) {
+            targets.checkup.reject();
+            return;
+        }
 
-    targets.clean.resolve();
-};
+        make.log('running unit tests...');
 
+        result = sh.exec('tibet test');
+        if (result.code !== 0) {
+            targets.checkup.reject();
+            return;
+        }
 
-/**
- */
-targets.changes = function(make) {
-  make.log('building CHANGES file...');
-  targets.changes.resolve();
-};
+        targets.checkup.resolve();
+    };
 
+    /**
+     */
+    targets.clean = function(make) {
+        var dir;
 
-/**
- */
-targets.docs = function(make) {
-  make.log('generating docs...');
-  throw new Error('finish me');
-};
+        make.log('cleaning...');
 
+        dir = make.CLI.expandPath('~app_build');
+        if (sh.test('-d', dir)) {
+            sh.rm('-rf', path.join(dir, '*'));
+        }
 
-/**
- */
-targets.lib = function(make) {
-    make.log('assembling library components...');
+        dir = make.CLI.expandPath('~app_log');
+        if (sh.test('-d', dir)) {
+            sh.rm('-rf', path.join(dir, '*'));
+        }
 
-    targets.clean(make);
+        targets.clean.resolve();
+    };
 
-    // init target is boot, cfg, hook code for index.html pages.
-    make.log('rolling up init');
-    sh.exec('tibet rollup --no-headers --package \'~lib_cfg/TIBET.xml\' --config init',
-        {silent: true},
-        function(code, output) {
-            if (code !== 0) {
-            } else {
-                output.to('./build/tibet_loader.min.js');
-            }
+    /**
+     */
+    targets.resources = function(make) {
+        var dir;
+
+        make.log('inlining resources...');
+
+        helpers.resources(make, {
+
+        }).then(
+        function() {
+            targets.resources.resolve();
+        },
+        function() {
+            targets.resources.reject();
         });
+    };
 
-    // hook target is just hook code for TIBET-enabled pages.
-    make.log('rolling up hook');
-    sh.exec('tibet rollup --no-headers --package \'~lib_cfg/TIBET.xml\' --config hook',
-        {silent: true},
-        function(code, output) {
-            if (code !== 0) {
-            } else {
-                output.to('./build/tibet_hook.min.js');
-            }
+    /**
+     */
+    targets.rollup = function(make) {
+        var dir;
+
+        make.log('rolling up assets...');
+
+        dir = make.CLI.expandPath('~app_build');
+        if (!sh.test('-d', dir)) {
+            sh.mkdir(dir);
+        }
+
+        helpers.rollup(make, {
+            pkg: '~app_cfg/tibet.xml',
+            config: 'base',
+            phase: 'one',
+            dir: dir,
+            prefix: 'tibet_',
+            headers: true,
+            minify: false,
+            zip: true
+        }).then(function() {
+            return helpers.rollup(make, {
+                pkg: '~app_cfg/tibet.xml',
+                config: 'base',
+                phase: 'one',
+                dir: dir,
+                prefix: 'tibet_',
+                headers: true,
+                minify: true,
+                zip: true
+            });
+        }).then(function() {
+            return helpers.rollup(make, {
+                pkg: '~app_cfg/main.xml',
+                config: 'base',
+                phase: 'two',
+                dir: dir,
+                prefix: 'app_',
+                headers: true,
+                minify: false,
+                zip: true
+            });
+        }).then(function() {
+            return helpers.rollup(make, {
+                pkg: '~app_cfg/main.xml',
+                config: 'base',
+                phase: 'two',
+                dir: dir,
+                prefix: 'app_',
+                headers: true,
+                minify: true,
+                zip: true
+            });
+        }).then(
+        function() {
+            targets.rollup.resolve();
+        },
+        function() {
+            targets.rollup.reject();
         });
+    };
 
-    // base target is the smaller kernel+workflow package.
-    make.log('rolling up base');
-    sh.exec('tibet rollup --package \'~lib_cfg/TIBET.xml\' --config base',
-        {silent: true},
-        function(code, output) {
-            if (code !== 0) {
-            } else {
-                output.to('./build/tibet_base.min.js');
-            }
-        });
-
-    // full target is the classical 'whole enchilada' build
-    make.log('rolling up full');
-    sh.exec('tibet rollup --package \'~lib_cfg/TIBET.xml\' --config full',
-        {silent: true},
-        function(code, output) {
-            if (code !== 0) {
-            } else {
-                output.to('./build/tibet_full.min.js');
-            }
-        });
-};
-
-
-/**
- */
-targets.test = function(make) {
-  make.log('testing...');
-};
-
-
-/**
- */
-targets.a = function(make) {
-  make.info('task a entry...');
-
-  var func = function() {
-    make.info('task a resolve...');
-    targets.a.resolve();
-    //targets.a.reject('a');
-  };
-
-  setTimeout(func, 3000);
-};
-
-
-/**
- */
-targets.b = function(make) {
-  make.info('task b entry...');
-
-  targets.a(make).then(
-    function() {
-        make.info('task b (a then b) resolve');
-        make.log(JSON.stringify(make.argv));
-        targets.b.resolve();
-    },
-    function() {
-        make.info('task b (a then b) reject');
-        targets.b.reject('b');
-    });
-};
-
-targets.circular1 = function(make) {
-    targets.circular2(make).then(
-    function() {
-        make.debug('then circular1 resolve');
-        targets.circular1.resolve();
-    },
-    function() {
-        make.debug('then circular1 reject');
-        targets.circular1.reject();
-    }
-    );
-};
-
-targets.circular2 = function(make) {
-    targets.circular1(make).then(
-    function() {
-        make.debug('then circular2 resolve');
-        targets.circular2.resolve();
-    },
-    function() {
-        make.debug('then circular2 reject');
-        targets.circular2.reject();
-    }
-    );
-};
-
-targets.testErr = function(make) {
-    targets.testErr.reject(new Error('foo'));
-}
-
-targets.testErrStr = function(make) {
-    targets.testErrStr.reject('FAILURE!!!');
-}
-
-
-targets.testObj = function(make) {
-    targets.testObj.resolve({foo: 1, bar: 2});
-}
-
-targets.testObjStr = function(make) {
-    targets.testObjStr.resolve('SUCCESS!!!');
-}
-
-//  ---
-//  export
-//  ---
-
-module.exports = targets;
+    module.exports = targets;
 
 }());
 ```
 
-### Application Execution
+Targets in a TIBET `makefile.js` file are connected via `Promise` API which
+allows you to build asynchronous command processes with ease.
 
+<a name="grunt" href="#"></a>
+#### Integrating Grunt
 
+If you prefer to use the Grunt task runner as your CLI extension mechanism
+that's fine too. The `tibet` command will automatically delegate unknown command
+operations to `Grunt` provided it sees a standard `Gruntfile.js` file in your
+project root.
 
-### Application Testing
-
-<a name="test" href="#"></a>
-### `tibet test`
-
-
-
-### Application Packaging
-
-<a name="rollup" href="#"></a>
-### `tibet rollup`
-
-
-### Application Deployment
-
-
-<a name="release" href="#"></a>
-### `tibet release`
-
-
-<a name="deploy" href="#"></a>
-### `tibet deploy`
-
-
-
-### Integrating Grunt
 
 ```
 /**
@@ -548,13 +770,16 @@ module.exports = function(grunt) {
 
 ##### Using TIBET package metadata in Grunt
 
+One of the advantages of the `tibet` command is that it knows a fair amount
+about your application thanks to TIBET's package metadata. You can access this
+metadata yourself via the `tibet` package.
 
 ```
 module.exports = function(grunt) {
 
     //  Capture package information and expand it fully for use.
-    var Package = require('tibet/etc/cli/tibet-package');
-    var package = new Package({linting: true});
+    var Package = require('tibet').Package;
+    var package = new Package({boot: {phase_two: true}, linting: true});
 
     package.expandPackage();
 
@@ -572,9 +797,13 @@ module.exports = function(grunt) {
 };
 ```
 
+<a name="gulp" href="#"></a>
 ### Integrating Gulp
 
-
+You can integrate `Gulp` by including a standard `gulpfile.js` in your project.
+The `tibet` command will automatically defer to `Gulp` for unknown commands.
+Integrating with TIBET package data is similar to the `Grunt` example. Simply
+`require('tibet')` and process the package data as needed.
 
 ```
 /**
