@@ -149,16 +149,16 @@ to the value for `log.level` in the TIBET configuration system (INFO by default)
 <a name="showlog" href="#"></a>
 ##### Show The Boot Log On Launch
 
-Set `boot.showlog` to true:
+Set `boot.show_log` to true:
 
 ```
-http://127.0.0.1:1407#?boot.showlog
+http://127.0.0.1:1407#?boot.show_log
 ```
 
 ---
-<img alt="TIBET boot.showlog=true" src="./images/boot.showlog_info.png"/>
+<img alt="TIBET boot.show_log=true" src="./images/boot.showlog_info.png"/>
 ---
-<div width="100%" align="center">#boot.showlog</div><br/>
+<div width="100%" align="center">#boot.show_log</div><br/>
 
 By default the boot log will display messages output at the `TP.SYSTEM` level, a
 level reserved for system messages from TIBET.

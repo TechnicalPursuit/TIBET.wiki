@@ -598,6 +598,10 @@ newInst.defineMethod('getThings', function() {
 things = newInst.getThings();
 ```
 
+Note that TIBET will correctly invoke the overridden instance method when
+"calling super" from within a local method. See <a href="#callsuper">Calling
+"super"</a> for more info.
+
 <a name="attributes" href="#"></a>
 ### Attribute Definition
 
@@ -611,8 +615,11 @@ method definition.
 
 As with methods, defining a type attribute is done by messaging the `.Type`
 property of a type. The attribute name is the first parameter followed by either
-a property descriptor or a default value. Attributes are initialized to `null`
-by default.
+a property descriptor or a default value.
+
+Attributes are initialized to `null` by default which help distinguish
+properties that are known but not yet initialized from those which are unknown
+(aka `undefined`).
 
 When the default value is an object rather than a non-mutable value such as a
 string or number you should provide it as the 'value' property of the property
@@ -670,8 +677,8 @@ copy-on-write semantics don't hold true for reference types (Array and Object in
 particular).
 
 To define an Array or Dictionary as a default value for an instance
-you don't normally use `defineAttribute`, instead you set the value in the
-`init` method for instances of the type (discussed a bit later).
+you don't normally use `defineAttribute`'s second parameter, instead you set the
+value in the `init` method for instances of the type (discussed a bit later).
 
 <a name="localattr" href="#"></a>
 ##### Define A Local Attribute (not inherited):
@@ -707,7 +714,7 @@ type, not on a supertype.
 
 All you need to know is that, regardless of whether you're in a local method, an
 instance method, a type method, or a traited method, `callNextMethod` will find
-and invoke the proper "next method" and ensure its bound to the invoking object.
+and invoke the proper "next method" and ensure it's bound to the invoking object.
 
 In the common example below we implement an `init` method for our sample
 subtype and start off by invoking the next method up the chain, ensuring that
@@ -735,13 +742,13 @@ arguments when you need to alter the parameter list being passed.
 In TIBET you can initialize both instances and types. In both cases the object
 being initialized is initialized only once.
 
-For types, initialization happens after all types have been loaded but before
-the application starts running. This type initialization phase is part of the
+Type initialization happens after all types have been loaded but before
+the application starts running. This "type initialization phase" is part of the
 TIBET Loader's sequencing which ensures that all code is loaded before any type
 initialization is run, helping to eliminate cyclic dependencies.
 
-For instances, initialization happens after the new object is created via `alloc`
-but before the instance is returned for use from the `construct` method.
+Instance initialization happens after the new object is created via
+`alloc` but before the instance is returned for use from the `construct` method.
 
 <a name="typeinit" href="#"></a>
 ##### Define A Type Initializer:
@@ -787,6 +794,10 @@ You can control instance initialization by creating an `init` instance method:
 All instance initializers should invoke `.callNextMethod()` to ensure 'top-down'
 (i.e. supertype all the way down to subtype) initialization occurs properly.
 
+Instance initializers should return the object which will serve as the new
+instance. Note that this actually doesn't have to be the `this` reference,
+although it typically is.
+
 <a name="overrides" href="#"></a>
 ### Overrides
 
@@ -831,7 +842,7 @@ can do it. The default `construct()` method invokes an allocation function
 
 Normally you can simply override `init()` and you're all set. But what if you
 want your type to manage allocation differently? Perhaps you want to manage a
-singleton, or count instance creations, etc.
+singleton, or count instance creations, implement a factory, etc.
 
 In those cases you can override `construct()`, which effectively puts you ahead
 of the invocation of the underlying `new` invocation which typically happens in
