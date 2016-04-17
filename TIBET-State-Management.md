@@ -12,13 +12,13 @@ Intro...
 <a name="toc" href="#"></a>
 ## Contents
 
-#### [tl;dr](#tldr)
+#### [tl;dr](#tl)
 
 #### [Subject Cookbook](#cookbook)
 
 ---
 
-<a name="tldr" href="#"></a>
+<a name="tl" href="#"></a>
 ## tl;dr
 
 Summary...

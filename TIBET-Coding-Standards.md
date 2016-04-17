@@ -30,7 +30,7 @@ them or leave them, if you "use the source" you'll see them in TIBET.
 <a name="toc" href="#"></a>
 ## Contents
 
-#### [tl;dr](#tldr)
+#### [tl;dr](#tl)
 
 #### [Cookbook](#cookbook)
 
@@ -88,7 +88,7 @@ them or leave them, if you "use the source" you'll see them in TIBET.
 
 ---
 
-<a name="tldr" href="#"></a>
+<a name="tl" href="#"></a>
 ## tl;dr
 
 Your coding standard is the one your tools enforce. Here are ours.

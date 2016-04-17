@@ -30,7 +30,7 @@ leveraged by `tibet` commands to optimize your workflow.
 <a name="toc" href="#"></a>
 ## Contents
 
-#### [tl;dr](#tldr)
+#### [tl;dr](#tl)
 
 #### [CLI Cookbook](#cookbook)
 
@@ -66,7 +66,7 @@ leveraged by `tibet` commands to optimize your workflow.
 
 ---
 
-<a name="tldr" href="#"></a>
+<a name="tl" href="#"></a>
 ## tl;dr
 
 The `tibet` command is installed with TIBET and is a fully-supported element of
@@ -458,8 +458,7 @@ ok - Is a templated tag.
 
 TIBET also supports testing via the `karma` package.
 
-See the instructions at <a target="_blank" href="https://www.npmjs.com/package/karma-tibet">https://www.npmjs.com/package/karma-tibet</a> for more.
-
+See the instructions at <a target="_blank" href="https://github.com/TechnicalPursuit/karma-tibet">https://github.com/TechnicalPursuit/karma-tibet</a> for more.
 
 <a href="commands" href="#"></a>
 ## Command Reference

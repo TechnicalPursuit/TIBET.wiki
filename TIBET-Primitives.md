@@ -26,7 +26,7 @@ from browser to browser.
 <a name="toc" href="#"></a>
 ## Contents
 
-#### [tl;dr](#tldr)
+#### [tl;dr](#tl)
 
 #### [The TP Object](#tp)
 - [TP Constants](#constants)
@@ -59,7 +59,7 @@ from browser to browser.
 
 ---
 
-<a name="tldr" href="#"></a>
+<a name="tl" href="#"></a>
 ## tl;dr
 
 You can think of TIBET's primitive layer as being somewhat similar to shim

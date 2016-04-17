@@ -27,6 +27,8 @@ more, all using a single approach.
 <a name="toc" href="#"></a>
 ## Contents
 
+#### [tl;dr](#tl)
+
 #### [Signaling Cookbook](#cookbook)
 ##### [Triggering](#triggers)
 - [Signaling via `fire()`](#fire)
@@ -83,7 +85,7 @@ more, all using a single approach.
 
 ---
 
-<a name="tldr" href="#"></a>
+<a name="tl" href="#"></a>
 ## tl;dr
 
 TIBET signaling focuses on finding/invoking handlers for `TP.sig.Signal`

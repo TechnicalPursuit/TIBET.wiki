@@ -26,7 +26,7 @@ interface.
 <a name="toc" href="#"></a>
 ## Contents
 
-#### [tl;dr](#tldr)
+#### [tl;dr](#tl)
 
 #### [TWS Cookbook](#cookbook)
 
@@ -66,7 +66,7 @@ interface.
 
 ---
 
-<a name="tldr" href="#"></a>
+<a name="tl" href="#"></a>
 ## tl;dr
 
 The TIBET Workflow System (TWS) is a built-in feature of the TDS which supports

@@ -27,7 +27,7 @@ the TIBET platform and its applications with a minimum of overhead.
 <a name="toc" href="#"></a>
 ## Contents
 
-#### [tl;dr](#tldr)
+#### [tl;dr](#tl)
 
 #### [Cookbook](#cookbook)
 
@@ -70,7 +70,7 @@ the TIBET platform and its applications with a minimum of overhead.
 
 ---
 
-<a name="tldr" href="#"></a>
+<a name="tl" href="#"></a>
 ## tl;dr
 
 In return for a significant increase in power, control, and maintainability,

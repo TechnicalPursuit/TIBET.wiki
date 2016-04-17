@@ -28,7 +28,7 @@ leverage.
 <a name="toc" href="#"></a>
 ## Contents
 
-#### [tl;dr](#tldr)
+#### [tl;dr](#tl)
 
 #### [Logging Cookbook](#cookbook)
 
@@ -84,7 +84,7 @@ leverage.
 
 ---
 
-<a name="tldr" href="#"></a>
+<a name="tl" href="#"></a>
 ## tl;dr
 
 TIBET has two logging subsystems: the "boot log" used by `tibet_loader.js` and

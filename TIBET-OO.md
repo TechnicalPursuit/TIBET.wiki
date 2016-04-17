@@ -28,7 +28,7 @@ frameworks and proposed JS standards.
 <a name="toc" href="#"></a>
 ## Contents
 
-#### [tl;dr](#tldr)
+#### [tl;dr](#tl)
 
 #### [OO Definitions](#definitions)
 - [Messaging](#messaging)
@@ -72,7 +72,7 @@ frameworks and proposed JS standards.
 
 ---
 
-<a name="tldr" href="#"></a>
+<a name="tl" href="#"></a>
 ## tl;dr
 
 TIBET is a classical, type-based, object-oriented platform with a full

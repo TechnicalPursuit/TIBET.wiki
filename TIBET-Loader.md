@@ -29,7 +29,7 @@ dynamically at runtime. You are in control.
 <a name="toc" href="#"></a>
 ## Contents
 
-#### [tl;dr](#tldr)
+#### [tl;dr](#tl)
 
 #### [Loader Cookbook](#cookbook)
 - [Show The Boot Log On Launch](#showonlaunch)
@@ -92,7 +92,7 @@ dynamically at runtime. You are in control.
 
 ---
 
-<a name="tldr" href="#"></a>
+<a name="tl" href="#"></a>
 ## tl;dr
 
 The TIBET Loader (`tibet_loader.js`) reads TIBET package definition files
