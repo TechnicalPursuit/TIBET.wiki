@@ -100,7 +100,8 @@ The TIBET Loader (`tibet_loader.js`) reads TIBET package definition files
 your resources into `top`. Boot progress is displayed in `UIBOOT` and your
 application UI in `UIROOT`. Using `iframe` elements for UI lets you redraw
 entire screens without flushing code or shared data. Package metadata is also
-available to the TIBET CLI, Grunt, or Gulp as needed.
+available to the <a href="TIBET-Command-Line">TIBET Command Line</a>, Grunt,
+Gulp, etc.
 
 ---
 <img alt="TIBET Loader" src="./images/loader_overview.png"/>
@@ -113,10 +114,14 @@ The TIBET Loader is found in the `tibet_loader.min.js` file. This file is
 automatically included in the head of TIBET project `index.html` and
 `index.handlebars` files. It must be included in the page used to launch TIBET.
 
+```html
+<script src="./TIBET-INF/tibet/lib/src/tibet_loader.min.js"></script>
+```
+
 #### `TP.boot.launch`
 
 The loader is activated by invoking the `TP.boot.launch` method with optional
-configuration arguments. This code is also included in the `index.html` and
+configuration arguments. This function is invoked in the `index.html` and
 `index.handlebars` files of standard TIBET projects.
 
 ```js
@@ -133,7 +138,7 @@ function init() {
 
 The Loader reads your application URL and splits off the fragment portion. This
 fragment is then further split into route and parameter portions by finding the
-first `?` in the fragment content. Data in front of the fragment `?` is
+first `?` in the fragment content. Data in front of the fragment's `?` is
 processed by TIBET's routing logic while parameters are leveraged by the
 Loader.
 
@@ -757,36 +762,36 @@ Here's the default package used by most TIBET applications:
 
 <config id="base">
     <package src="tibet.xml" config="base"/>
-    <package src="app.xml" config="base"/>
+    <package src="{{appname}}.xml" config="base"/>
 </config>
 
 <config id="full">
     <package src="tibet.xml" config="full"/>
-    <package src="app.xml" config="full"/>
+    <package src="{{appname}}.xml" config="full"/>
 </config>
 
 <config id="developer">
     <package src="tibet.xml" config="developer"/>
-    <package src="app.xml" config="developer"/>
+    <package src="{{appname}}.xml" config="developer"/>
 </config>
 
 <config id="contributor">
     <package src="tibet.xml" config="contributor"/>
-    <package src="app.xml" config="developer"/>
+    <package src="{{appname}}.xml" config="developer"/>
 </config>
 
 <config id="test">
     <config ref="developer"/>
-    <package src="app.xml" config="tests"/>
+    <package src="{{appname}}.xml" config="tests"/>
 </config>
 
 </package>
 ```
-<div width="100%" align="center">~app\_cfg/app.xml</div><br/>
+<div width="100%" align="center">~app\_cfg/main.xml</div><br/>
 
 As you can see from this package file the lib vs. app pattern is very clear. The
-`tibet.xml` packages provide configurations of library code while the `app.xml`
-packages provide configurations of your application code.
+`tibet.xml` packages provide configurations of library code while the
+`{{appname}}.xml` packages provide configurations of your application code.
 
 <a name="packagetags" href="#"></a>
 #### `<package/>` Tags
@@ -800,18 +805,18 @@ value, and the base directory from which to compute any relative paths.
     name="demo" default="base" basedir="~app_cfg">
 ```
 
-Looking back at the `app.xml` package we just listed the package name is
+Looking back at the `main.xml` package we just listed the package name is
 `demo` and the default config ID is `base`. The basedir for path
 computation is `~app_cfg`.
 
-As shown in the `app` package, `<package/>` tags can also be used within a
+As shown in the `main` package, `<package/>` tags can also be used within a
 `<config/>` tag to point to an external package. This allows you to create
 nested packages and easily reference external component configurations.
 
-The following entry refers to the `app.xml` package's `tests` config:
+The following entry refers to the `{{appname}}.xml` package's `tests` config:
 
 ``` xml
-<package src="app.xml" config="tests"/>
+<package src="{{appname}}.xml" config="tests"/>
 ```
 
 <a name="configtags" href="#"></a>
@@ -826,7 +831,7 @@ recursively expanding all its contained `<config/>` and `<package/>`
 components until it has a flattened list of load resources, properties, and
 instructions.
 
-Let's look at a few examples pulled from the default `app.xml` package:
+Let's look at a few examples pulled from the default `{{appname}}.xml` package:
 
 ``` xml
 ...
