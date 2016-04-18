@@ -83,26 +83,26 @@ from dozens of disjoint modules:
 
 <a name="stack" href="#"></a>
 
-| TIBET Layer | Video | À la carte Stack Alternative(s)
-|:------------|-------|--------------------------------:
-| <a href="TIBET-Configuration">Configuration</a> |  | - |
-| <a href="TIBET-Loader">Loading</a> |  | require.js \| browserify
-| <a href="TIBET-Logging">Logging</a> |  | log4javascript \| log4js
-| <a href="TIBET-Primitives">Primitives</a> |  | underscore + jquery
-| <a href="TIBET-OO">OO & Traits</a> |  | class.js + traits.js
-| <a href="TIBET-Signaling">Signaling</a> |  | backbone \| postal.js
-| <a href="TIBET-State-Management">State Management</a> |  | javascript-state-machine
-| <a href="TIBET-Localization">Localization/I18N</a> |  | angular |
-| <a href="TIBET-Devices">Devices</a> |  | - |
-| <a href="TIBET-Services">Services</a> |  | request.js |
-| <a href="TIBET-URIs">Data Models</a> |  | backbone \| angular
-| <a href="TIBET-Paths">Access Paths</a> |  | jquery + jsonpath + xpath.js
-| <a href="TIBET-Templating">Templating</a> |  | handlebars \| angular
-| <a href="TIBET-Data-Binding">Data Binding</a> |  | angular
-| <a href="TIBET-Routing">Routing & History</a> |  | director + history.js \| angular
-| <a href="TIBET-Tag-System">Custom Tags</a> |  | angular
-| <a href="TIBET-XControls">Widgets/Controls</a> |  | bootstrap \| react
-| <a href="TIBET-Permissions">Permissions</a> |  | - |
+| TIBET Layer | À la carte Stack Alternative(s)
+|:------------|--------------------------------:
+| <a href="TIBET-Configuration">Configuration</a> | - |
+| <a href="TIBET-Loader">Loading</a> | require.js \| browserify
+| <a href="TIBET-Logging">Logging</a> | log4javascript \| log4js
+| <a href="TIBET-Primitives">Primitives</a> | underscore + jquery
+| <a href="TIBET-OO">OO & Traits</a> | class.js + traits.js
+| <a href="TIBET-Signaling">Signaling</a> | backbone \| postal.js
+| <a href="TIBET-State-Management">State Management</a> | javascript-state-machine
+| <a href="TIBET-Localization">Localization/I18N</a> | angular |
+| <a href="TIBET-Devices">Devices</a> | - |
+| <a href="TIBET-Services">Services</a> | request.js |
+| <a href="TIBET-URIs">Data Models</a> | backbone \| angular
+| <a href="TIBET-Paths">Access Paths</a> | jquery + jsonpath + xpath.js
+| <a href="TIBET-Templating">Templating</a> | handlebars \| angular
+| <a href="TIBET-Data-Binding">Data Binding</a> | angular
+| <a href="TIBET-Routing">Routing & History</a> | director + history.js \| angular
+| <a href="TIBET-Tag-System">Custom Tags</a> | angular
+| <a href="TIBET-XControls">Widgets/Controls</a> | bootstrap \| react
+| <a href="TIBET-Permissions">Permissions</a> | - |
 
 Additional TIBET modules cover a variety of enterprise standards you
 may require including JSON Schema, XML Schema, XSLT, XMPP, vCard, and
@@ -125,13 +125,13 @@ that passion.
 
 <a name="tools" href="#"></a>
 
-| TIBET Tool | Video | À la carte Tool Alternative(s)
-|:-----------|-------|-------------------------------:
-| <a href="TIBET-Testing">Test Harness</a> |  | jasmine + sinon + webdriver
-| <a href="TIBET-Command-Line">TIBET CLI</a> |  | ( grunt \| gulp ) + shelljs
-| <a href="TIBET-Shell">TIBET Shell (TSH)</a> |  | - |
-| <a href="TIBET-Console">TIBET Console (TDC)</a> |  | Chrome DevTools |
-| <a href="TIBET-Sherpa">TIBET Sherpa&#8482;</a> |  | - |
+| TIBET Tool | À la carte Tool Alternative(s)
+|:-----------|------------------------------:
+| <a href="TIBET-Testing">Test Harness</a> | jasmine + sinon + webdriver
+| <a href="TIBET-Command-Line">TIBET CLI</a> | ( grunt \| gulp ) + shelljs
+| <a href="TIBET-Console">TIBET Console (TDC)</a> | Chrome DevTools |
+| <a href="TIBET-Shell">TIBET Shell (TSH)</a> | - |
+| <a href="TIBET-Sherpa">TIBET Sherpa&#8482;</a> | - |
 
 
 *Other than the CLI and Server (TDS) all of TIBET's tools run entirely
@@ -161,11 +161,11 @@ Schema, XML Schema, JSON Path, and XPath. Got XML? Not a problem.
 
 <a name="servers" href="#"></a>
 
-| Server Option | Video |
-|:--------------|-------|
-| <a href="TIBET-Server">TIBET Data Server (TDS)</a> |  |
-| <a href="TIBET-CouchDB">TIBET + CouchDB</a> |  |
-| <a href="TIBET-Workflow">TIBET Workflow System (TWS)</a> |  |
+| Server Option |
+|:--------------|
+| <a href="TIBET-Server">TIBET Data Server (TDS)</a> |
+| <a href="TIBET-CouchDB">TIBET + CouchDB</a> |
+| <a href="TIBET-Workflow">TIBET Workflow System (TWS)</a> |
 
 Whatever your server, if it speaks HTTP or WebDAV it'll work with TIBET. Or skip
 the server entirely and build pure desktop applications in TIBET.
@@ -188,10 +188,10 @@ associated with file-launched web applications.
 
 <a name="desktop" href="#"></a>
 
-| Desktop Option | Video |
-|:--------------|-------|
-| <a href="TIBET-No-Server">No (Zero) Server</a> | |
-| <a href="TIBET-Electron">TIBET + Electron</a> |  |
+| Desktop Option |
+|:---------------|
+| <a href="TIBET-No-Server">No (Zero) Server</a> |
+| <a href="TIBET-Electron">TIBET + Electron</a> |
 
 Looking to migrate off the desktop and into the Cloud? We have a pair of
 Cloud-based services in the works that may interest you.
@@ -207,10 +207,10 @@ respectively.
 
 <a name="services" href="#"></a>
 
-| TIBET Service | Video |
-|:--------------------------|-----------:
-| <a href="TIBET-Tag-Store">Tag Store&#8482;</a> | |
-| <a href="TIBET-Summit">TIBET Summit&#8482;</a> | |
+| TIBET Cloud Service |
+|:--------------------|
+| <a href="TIBET-Tag-Store">Tag Store&#8482;</a> |
+| <a href="TIBET-Summit">TIBET Summit&#8482;</a> |
 
 The Tag Store is designed to provide you with an easy way to share custom tags
 across your internal projects and for tag authors to share tags publicly if they
@@ -240,18 +240,6 @@ parts.
 - <a href="TIBET-Coding-Standards"
   target="_blank">TIBET Coding Standards</a> - The coding standard used in
 TIBET source.
-
-<a name="mastery" href="#"></a>
-#### Mastery
-
-- <a href="TIBET-Live-Sourcing"
-  target="_blank">Live Sourcing</a> - Leveraging the TDS for hot patching client
-resources.
-- <a href="TIBET-Reflection"
-  target="_blank">Reflection</a> - Getting more out of TIBET by leveraging
-metadata.
-- <a href="TIBET-Scripting"
-  target="_blank">Scripting</a> - Using the TSH for interactive development and automation.
 - <a href="TIBET-Troubleshooting" target="_blank">TIBET Troubleshooting</a> -
   Solutions to keep you developing smoothly.
 
