@@ -53,8 +53,7 @@ offline, is the perfect framework for leveraging Electron.
 ## tl;dr
 
 TIBET lets you build cross-platform desktop applications via the Electron
-platform. You can create a new Electron project via `tibet clone <appname> --dna
-electron`.
+platform. You can create a new Electron project via `tibet clone {{appname}} --dna electron`.
 
 All of TIBET's functionality is available within your Electron applications,
 including TIBET's interactive development tools and the `tibet` command line.
@@ -102,8 +101,8 @@ TIBET+Electron projects are built using TIBET's standard `tibet clone`/`tibet
 init` approach. Simply add `--dna electron` to get an Electron project:
 
 ```bash
-$ tibet clone <appname> --dna electron
-$ cd <appname>
+$ tibet clone {{appname}} --dna electron
+$ cd {{appname}}
 $ tibet init
 ```
 
@@ -118,7 +117,7 @@ platform. If you installed the `electron-prebuilt` package you should be able to
 use:
 
 ```bash
-$ cd <appname>
+$ cd {{appname}}
 $ tibet start
 Found electron.js. Launching Electron.
 ```

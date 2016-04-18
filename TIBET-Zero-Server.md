@@ -90,8 +90,8 @@ TIBET+Electron projects are built using TIBET's standard `tibet clone`/`tibet
 init` approach. Simply add `--dna electron` to get an Electron project:
 
 ```bash
-$ tibet clone <appname> --dna electron
-$ cd <appname>
+$ tibet clone {{appname}} --dna electron
+$ cd {{appname}}
 $ tibet init
 ```
 
@@ -114,7 +114,7 @@ Next, follow these steps to add TIBET to your GitHub Pages project:
 rm index.html
 
 # Clone the template to create a new project, specifying the 'ghpages' dna
-tibet clone . --name <appname> --dna ghpages
+tibet clone . --name {{appname}} --dna ghpages
 
 # Initialize the project for TIBET
 tibet init
@@ -147,8 +147,8 @@ TIBET related.
 init` approach. Simply add `--dna noserver` to get a browser-only project:
 
 ```bash
-$ tibet clone <appname> --dna noserver
-$ cd <appname>
+$ tibet clone {{appname}} --dna noserver
+$ cd {{appname}}
 $ tibet init
 ```
 
@@ -163,7 +163,7 @@ platform. If you installed the `electron-prebuilt` package you should be able to
 use:
 
 ```bash
-$ cd <appname>
+$ cd {{appname}}
 $ tibet start
 Found electron.js. Launching Electron.
 ```
