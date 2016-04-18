@@ -293,16 +293,16 @@ that simply means closing tags and quoting attributes. TIBET handles the rest._
 
 #### Pages vs Tags
 
-Default TIBET applications render `public/TIBET-INF/boot/xhtml/home.xhtml` as
-their initial screen. In that file there is a single tag specific
-to our application:
+The 'home page' for a default TIBET application differs from typical web
+applications in that it normally contains a single tag in the `<body`, what we
+refer to as the 'app tag':
 
 ```xhtml
 <hello:app xmlns:hello="urn:app:hello"/>
 ```
 <div width="100%" align="center">home.xhtml</div><br/>
 
-One implication of TIBET organizing an application around an 'app tag'
+One implication of TIBET organizing an application around an app tag
 is that all TIBET applications are composable. We can take our `<hello:app/>`
 tag and use it anywhere, not just as a standalone application but as a
 reusable component.
