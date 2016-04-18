@@ -10,7 +10,7 @@ entire TIBET community to share their components quickly and easily.
 
 - Built on the same NoSQL database that runs `npm`: CouchDB.
 - Simple TIBET CLI support via `pack`, `publish`, and `install`.
-- Fully supported component of the TIBET ecosystem.
+- Fully supported as part of the overall TIBET ecosystem.
 
 
 #### Coming Late 2016

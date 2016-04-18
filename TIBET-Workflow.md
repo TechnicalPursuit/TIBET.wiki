@@ -16,10 +16,10 @@ interface.
 ## wins
 
 - Powerful, lightweight task engine running on Node.js.
-- Fully supported component of TIBET ecosystem.
 - Job state changes are persistent and trigger actions.
 - Event-driven task and job transitions via change feed.
 - Fully extensible via plugins written in simple JS.
+- Fully supported as part of the overall TIBET ecosystem.
 
 ---
 

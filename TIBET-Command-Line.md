@@ -20,10 +20,10 @@ leveraged by `tibet` commands to optimize your workflow.
 ## wins
 
 - No installation of additional components, packages, or modules.
-- Fully supported component of the TIBET ecosystem.
 - Fully integrated with the TIBET client and server (TDS).
 - Full access to runtime metadata and TIBET Shell commands.
 - Extensible via custom commands, 'tibet make', Grunt, or Gulp.
+- Fully supported as part of the overall TIBET ecosystem.
 
 ---
 
