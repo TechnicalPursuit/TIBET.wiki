@@ -1,334 +1,461 @@
-# NOTE: This document needs review and may contain old concepts, commands, syntax and capabilities!
+TIBET is at its heart a client-side framework, so much so it can run without a
+server of any kind, launching directly from the file system, Electron, or a
+sandboxed environment where server-side code development either isn't required
+or is perhaps unsupported.
 
-There are a lot of moving parts in a typical web application these days. With
-the advent of Node.js it's finally possible to reduce some of that complexity by
-using a common technology on both the client and server.
+That said, there are good reasons to provide an optional full-stack server:
 
-The optional TIBET Server provides you with the ability to run TIBET on both
-sides of the wire, giving you a consistent development model and a single vendor
-responsible for ensuring your application foundation is stable.
+- Browser security limitations severely restrict file-launched applications.
+- Traditional web servers are often encumbered by heavy templating engines.
+- Department-level applications and sales demos don't need a heavy server.
+- Our goals for interactive development benefit from Client/Server integration.
 
-### Server Goals
+The TIBET Data Server (TDS) is our response; a production-ready Node.js
+server optimized for use with a powerful, offline-capable client like TIBET.
 
-The goals of the TIBET Server include:
+The TDS is an **optional** part of TIBET's ecosystem. **TIBET is 100% server-agnostic**.
 
-- Providing a consistent programming model for both client and server,
-- Ensuring the TIBET IDE and other client-side tools have REST support, and
-- Supporting XMPP-based signal distribution between TIBET [Grid](TIBET-Grid)
-  nodes.
+We use the TDS in our daily development and as the default server for our
+Enterprise clients. **It might be optional but it's powerful,
+extensible, and supported**.
 
-Note that so-called "mobile code", code which can migrate without change from
-client to server, is not a goal. While well-factored TIBET code may be able
-to migrate between client to server we don't consider that a requirement.
+### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
 
-### Server Components
+<a name="wins" href="#"></a>
+## wins
 
-The TIBET Server is a Node.js-based server layered above the Connect.js
-platform. The Connect platform provides common HTTP server functionality
-including support for authentication, content processing, error handling,
-etc.
+- Powerful Node.js/Express server with modular, plugin-based architecture.
+- Pre-configured plugins for security, authentication, logging, and more.
+- Specialized plugins supporting interactive development via TIBET Sherpa.
+- Fully integrated with CouchDB, allowing for easy "full stack" development.
+- Fully supported as part of the overall TIBET ecosystem.
 
-On startup the TIBET Server loads the
-[MicroKernel](TIBET-Kernel#wiki-microkernel), the [Client/Server
-Kernel](TIBET-Kernel#wiki-cskernel), and the [TIBET Shell](TIBET-Shell).
-These three components provide the Server with all the core functionality it
-requires.
+---
 
-```
-TODO: Figure 1 - Server Components
-```
+<a name="toc" href="#"></a>
+## Contents
 
-### Server Operation
+#### [tl;dr](#tl)
 
-The TIBET Server is actually a very simple engine.
+#### [TDS Cookbook](#cookbook)
 
-Like the TIBET Client, the Server relies on the TIBET [Grid](TIBET-Grid) and
-its [Signaling](TIBET-Signaling) and [Routing](TIBET-Routing) behavior to manage
-requests. If you haven't read those documents you should. The Server
-doesn't add anything new, it simply provides an execution context for
-the functionality described there, particularly with respect to Routing.
+##### [Operation](#ops)
+- [Starting The TDS](#start)
+- [Stopping The TDS](#stop)
+- [Configuring The TDS](#tdscfg)
+- [Changing The Port](#port)
+- [Changing Logging Level](#level)
 
-Inbound requests to the Server are converted into resource requests by the
-server-side Event Tap. The resulting requests are then forwarded to the Server's
-Event Hub for processing, just as similar requests are handled in the Client.
+#### [TDS Concepts](#concepts)
+- [Configuration](#config)
+- [Structure](#struct)
+- [Core Plugins](#coreplugs)
+- [Development Plugins](#devplugs)
 
-```
-TODO: Figure 2 - Diagram Of Request Handling Flow
-```
+---
 
-The specific event names for requests are derived via convention by parsing the
-URI. Once an event name has been determined the system uses standard
-event-handler lookup logic to locate the handler or handlers for the request.
-The "routing algorithm" behind all this is described in detail in the
-[Routing](TIBET-Routing) document.
+<a name="tl" href="#"></a>
+## tl;dr
 
-For context let's see how
-`http://example.com/books/17/authors/11/lname` will route.
+---
 
-The responder chain computation based on scheme://host:port/path results
-in:
+```bash
+$ tibet start
 
-```
-Lname[Controller] ->
-Authors[Controller] ->
-Books[Controller] ->
-FooExampleCom ->
-ExampleCom
-```
+                                 ,`
+                           __,~//`
+  ,///,_            .~////////'`
+ '///////,       //////''`
+        '//,   ///'`
+           '/_/'
+             `
+   ////////////////////     ///////////////////  ////
+   `//'````````````///      `//'```````````````  '''
+    /`              //       /'
+   /                //      '/
+  ,/____             /'    ,/_____
+ ////////;,,,_       //   ,//////////;,_
+            '`'/,_   '/              `'///,_
+                `'/,_ /                   '//,
+                   '/,/,                    '/_
+                     `/,                     `/,
+                       '                      `/
+                                              '/
+                                               /
+                                               '
 
-On this list of potential responders TIBET will search for handlers
-matching:
-
-```
-onRetrieveAuthId
-onRetrieveBookId
-onRetrieveSlot
-onRetrieve
-```
-
-Combining our responder chain and handler list information we can
-consider where to put the logic to respond to this URL request.
-
-In the end the most logical handler is likely to be:
-
-```
-AuthorsController.defineHandler('onRetrieveSlot', function(s) {
-  var id = s.getParameter('authId');
-  var slot = s.getParameter('slot');
-  var data = this.getInstanceById(id).get(slot);
-
-  return this.render(data);
-});
+info: hello 0.1.0 (development) running on TIBET at http://127.0.0.1:1407
 ```
 
-If we create that handler and ensure it's loaded via the [TIBET
-Loader](TIBET-Loader) our server can handle requests to our URL.
+---
 
-As you might imagine, if you don't load any types into the Server the only event
-handlers will be those which are loaded by default, and they don't do much. That
-means a vanilla TIBET Server will start but won't start providing real value
-until you develop the types and handlers which support your application
-requirements.
+<a name="cookbook" href="#"></a>
+## TDS Cookbook
 
-# Server Development
+<a name="start" href="#"></a>
+#### Starting The TDS
 
-Developing code for the TIBET Server is, in a very real sense, identical to
-building code for the TIBET Client. That's the whole point really. In both
-environments your programming efforts focus on building out a set of types and
-handlers which support the "routes" implied by the URLs your users will be
-accessing.
+Use the `tibet start` command to start the TDS.
 
-The Routing documentation has a lot of coverage of how URLs are converted into
-URLRequests. Those requests are then handled by the standard TIBET Signaling
-infrastructure which matches requests to handlers.
+You can use `tibet start --help` to get the current set of options:
 
-### Hello World, Server-Side
+```text
+$ tibet start --help
 
-As a simple example, imagine we want to develop a Hello World
-application which runs on the TIBET Server.
+TIBET-START(1)                                                                            TIBET-START(1)
 
-For our simple example we'll assume the URL is
-`http://127.0.0.1:3000/hello`.
+NAME
+       tibet-start - starts the project's TIBET Data Server
 
-Focusing on how URLs are routed to a matching handler gives us a
-couple of options provided we remember:
+SYNOPSIS
+         tibet start
 
-- this is a GET request and GET translates to a 'Retrieve' verb,
-- the path 'hello' can be used either for controller or action naming.
+DESCRIPTION
+       Starts the project's TIBET Data Server, if available.
 
-Given those preconditions we can decide how to proceed.
+       Many TIBET dna templates provide a simple Node.js-based server. If
+       the current project contains either a server.js file or can invoke
+       'npm start' this command will try to start that server.
 
-First, we could implement a handler on the Application type, since that type is
-always in the responder chain. Since we're using a controller that's not
-named 'Hello' or a variant we have to put 'Hello' in the action:
+       The optional --env parameter lets you specify an environment setting
+       such as development or production. The default is development.
+       The current setting is announced in the server startup banner
 
-```
-Application.defineHandler('onRetrieveHello', function(req) {
-    request.setResponse('Hello World!');
-    request.complete();
-});
+       The --tds.port parameter lets you specify a port other than
+       the registered TIBET Data Server port (which is port 1407).
+
+       If your server includes TDS features you can optionally add
+       command-line parameters to provide the various modules of the TDS
+       with config data. All values for the tds are supported. See the
+       output of tibet config tds for a list of current options.
+
+                                               April 2016                                 TIBET-START(1)
 ```
 
-That's an easy solution that's quick to implement. Unfortunately it's
-not very reusable. We can fix that.
-
-A more reusable approach is to create a Hello controller type and make
-that a delegate which handles the request. Since our controller now has
-the 'Hello' portion we no longer need 'Hello' in the action:
+By default the TDS uses port `1407` and will output the current application
+name, version, and 'environment' (env), along with the launch URL:
 
 ```
-URLController.defineSubtype('HelloController');
+$ tibet start
 
-HelloController.defineHandler('onRetrieve', function(req) {
-    request.setResponse('Hello World!');
-    request.complete();
-});
+...snipped...
+
+info: hello 0.1.0 (development) running on TIBET at http://127.0.0.1:1407
 ```
 
-In our second example we've subtyped URLController. That type has
-behavior which helps us in this case since it ensures that our
-controller will be in the responder chain. No additional work is
-necessary.
+<a name="stop" href="#"></a>
+#### Stopping The TDS
 
-### Summary
+The server doens't require any special process to stop it. You can use `^C` or
+whatever is appropriate for your particular platform:
 
-While this is a simple example it demonstrates pretty much everything you need
-to know to get started developing for the TIBET Server. By combining an
-awareness of the Grid (and it's related Signaling and Routing
-documentation) with awareness of how to load code in TIBET via the
-Loader you have everything you need to use TIBET server-side.
-
-Routing and Signaling work on the Server _identically_ to how they function in
-the Client. They're both standard 'nodes' in the TIBET Grid. The result
-is that your TIBET Server code is simply TIBET code built to handle
-inbound routes.
-
-The key difference between Server and Client is that the Server does not load
-the [UI Kernel](TIBET-Kernel#wiki-uikernel). The CS Kernel loads on both
-Client and Server however the implementation of various external I/O routines
-differs. That's about it.
-
-# Server Administration
-
-Starting, stopping, and otherwise administering the server is done via the
-[TIBET Command Line](TIBET-Command-Line).
-
-### Starting The Server
-
-To start the Server use `tibet server start`:
-
-```
-tibet server start [--port {portnum}] [parameter=value] [...]
+```bash
+$ ^C
 ```
 
-You can provide optional startup parameters simply by naming them and providing
-a value as in:
+<a name="tdscfg" href="#"></a>
+#### Configuring The TDS
+
+Use the `tibet config` command to query or configure TDS settings.
+
+##### Query A Value
+
+Supply a single value to the `tibet config` command:
 
 ```
-tibet server start log.level=INFO
+$ tibet config tds.port
+1407
 ```
 
-In the example here we've started the Server and set the logging level to INFO
-(which is a _lot_ of data).
+Use the `--env` flag of `tibet config` to specify a particular 'environment'
+block.
 
-### Stopping The Server
 
-To stop a running TIBET Server use `tibet server stop`:
+##### Query All Values
 
-```
-tibet server stop
-```
-
-Under normal circumstances the stop command will stop accepting new requests but
-will complete processing any requests which are already active. You can force an
-immediate shutdown using the `--now` flag:
+Querying for all TDS settings via `tibet config tds`:
 
 ```
-tibet server stop --now
+$ tibet config tds
+{
+    "tds.auth.strategy": "tds",
+    "tds.cli.uri": "/_tds/cli",
+    "tds.color.alert": "yellow",
+    "tds.color.crit": "red",
+    "tds.color.data": "grey",
+    "tds.color.debug": "green",
+    "tds.color.emerg": "red",
+    "tds.color.error": "red",
+    "tds.color.help": "cyan",
+    "tds.color.info": "green",
+    "tds.color.input": "grey",
+    "tds.color.notice": "yellow",
+    "tds.color.prompt": "grey",
+    "tds.color.silly": "magenta",
+    "tds.color.verbose": "cyan",
+    "tds.color.warn": "yellow",
+    "tds.color.warning": "yellow",
+    "tds.cookie.key1": "T1B3TC00K13",
+    "tds.cookie.key2": "31K00CT3B1T",
+    "tds.https": false,
+    "tds.job.uri": "/_tds/jobs",
+    "tds.log.count": 5,
+    "tds.log.file": "~app_log/tds-{{env}}.log",
+    "tds.log.format": "dev",
+    "tds.log.level": "info",
+    "tds.log.routes": false,
+    "tds.log.size": 5242880,
+    "tds.max_bodysize": "5mb",
+    "tds.patch.root": "~",
+    "tds.patch.uri": "/_tds/patch",
+    "tds.port": 2345,
+    "tds.pouch": "pouch",
+    "tds.pouch.name": "tds",
+    "tds.pouch.prefix": "./pouch/",
+    "tds.pouch.route": "/db",
+    "tds.secret.key": "ThisIsNotSecureChangeIt",
+    "tds.session.key": "T1B3TS3SS10N",
+    "tds.session.store": "memory",
+    "tds.stop_onerror": true,
+    "tds.use.cli": false,
+    "tds.use.couch": true,
+    "tds.use.mocks": false,
+    "tds.use.patch": false,
+    "tds.use.pouch": false,
+    "tds.use.proxy": false,
+    "tds.use.tasks": false,
+    "tds.use.watch": true,
+    "tds.use.webdav": false,
+    "tds.watch.event": "fileChange",
+    "tds.watch.heartbeat": 10000,
+    "tds.watch.ignore": ["node_modules","TIBET-INF/tibet"],
+    "tds.watch.root": "~app",
+    "tds.watch.uri": "/_tds/watch",
+    "tds.webdav.mount": "/",
+    "tds.webdav.root": "~app",
+    "tds.webdav.uri": "/_tds/webdav"
+}
 ```
 
-### Restarting The Server
+##### Set A Value
 
-You can restart the server, reloading all its components, by using
-`tibet server restart`:
-
+Set a value using `tibet config {{param}}={{value}}`:
 ```
-tibet server restart
-```
-
-As with the `stop` command, a `--now` option causes an immediate
-restart, otherwise inbound requests are rejected and any active requests
-are completed before the restart occurs.
-
-
-### Displaying Server Parameters
-
-You can display the current Server's parameter set using `tibet server getcfg`:
-
-```
-tibet server getcfg [parameter]
+$ tibet config tds.port=2345
+2345
 ```
 
-If you omit the parameter the command will display all configuration parameters.
+Use the `--env` flag of `tibet config` to specify a particular 'environment'
+block. The default environment will be taken from your current shell.
 
-### Changing Server Parameters
+The value you set should be echo'd back to the command line. If you don't see
+the value echo properly it was not set for some reason.
 
-You can alter a runtime configuration parameter using `tibet server setcfg`:
+When you supply a value for a `tds`-prefixed setting that value will be stored
+in the `tds.json` file which is used only by the TDS. The client does not have
+access to this file.
 
-```
-tibet server setcfg {parameter} {value}
-```
+<a name="port" href="#"></a>
+#### Changing The Port
 
-If the parameter is successfully updated you'll see the new value reflected back
-to you. If there's a problem setting the parameter an appropriate error message
-is printed.
-
-### Viewing Server Modules
-
-The modules the Server has loaded can be displayed using `tibet server modules`:
+You can change the port for one-time startup using the --tds.port option:
 
 ```
-tibet server modules [pattern]
+$ tibet start --tds.port 3456
 ```
 
-If you add an optional regular expression pattern you'll only see modules which
-match the pattern.
-
-### Loading Server Modules
-
-The TIBET Server is hot load/reload capable. That means you can load or reload a
-module at any time during Server operation. You load modules using the `tibet
-server load` command:
+To change the port for a project permanently use the `tibet config` command:
 
 ```
-tibet server load {module}
+$ tibet config tds.port=3456
 ```
 
-Modules will display their standard loading output as they load and the data is
-also written to the Server log.
+<a name="level" href="#"></a>
+#### Changing Logging Level
 
-### Disabling Server Modules
-
-You can disable a currently loaded module using the `tibet server disable`
-command:
+To change the logging level for a single session use the --tds.log.level flag:
 
 ```
-tibet server disable {module}
+$ tibet start --tds.log.level DEBUG
 ```
 
-The module remains loaded but will no longer contribute to processing requests.
-
-### Viewing Server Logs
-
-All activity in the Server is logged based on TIBET's standard logging-related
-configuration parameters. You can view the log using the `tibet show log`
-command:
+To change the level for a project permanently use the `tibet config` command:
 
 ```
-tibet server log [--tail]
+$ tibet config tds.log.level=DEBUG
 ```
 
-If you use the `--tail` option the log will continue to display in real time.
+---
 
-### Viewing A Client Log
+<a name="concepts" href="#"></a>
+## TDS Concepts
 
-If you know the JID (JabberID) of a specific TIBET Client endpoint that you want
-to observe you can view a filtered log using:
+<a name="config" href="#"></a>
+#### Configuration
+
+The TDS draws its configuration data from two files: `tibet.json` and
+`tds.json`. The `tibet.json` file contains TIBET's default configuration values
+and information in that file is shared by both client and server. The `tds.json`
+file is only available to the TDS.
+
+For brevity we'll skip the `tibet.json` file. Here's a sample `tds.json` file.
+
+```json
+{
+    "default": {
+        "port": 1407,
+        "pouch": "pouch"
+    },
+    "development": {
+        "use": {
+            "couch": true,
+            "watch": true
+        },
+        "port": 2345
+    }
+}
+```
+
+As you can see here, the TDS configuration file is segmented by 'environment'.
+Top-level keys must match the current Express `app.env` value or default
+values will be used.
+
+<a name="structure" href="#"></a>
+#### Structure
+
+The TDS is a `Node.js`-based server built on an `Express 4.0` foundation.
+
+The TDS is assembled as a collection of configurable plugins which cover features
+including request parsing, logging, compression, security, session management,
+authentication, mocking, proxying, and error handling.
+
+<a name="coreplugs" href="#"></a>
+#### Core Plugins
+
+The TDS is a highly modular server whose functionality is driven by a set of
+prebuilt plugins you can adjust or replace to meet your needs:
 
 ```
-tibet server log --jid {jid}
+//  ---
+//  Plugins
+//  ---
+
+//  Shared options which allow modules to essentially share values like the
+//  logger, authentication handler, etc.
+options = {app: app, argv: argv, env: env};
+
+require('./plugins/preload')(options);
+require('./plugins/body-parser')(options);
+require('./plugins/logger')(options);
+require('./plugins/compression')(options);
+require('./plugins/reconfig')(options);
+require('./plugins/public-static')(options);
+require('./plugins/session')(options);
+require('./plugins/security')(options);
+require('./plugins/view-engine')(options);
+require('./plugins/authenticate')(options);
+require('./plugins/private-static')(options);
+require('./plugins/mocks')(options);
+require('./plugins/routes')(options);
+require('./plugins/pouchdb')(options);
+require('./plugins/tds')(options);
+require('./plugins/proxy')(options);
+require('./plugins/fallback')(options);
+require('./plugins/errors')(options);
 ```
 
-Only logging specific to that JID will be displayed. This can be very useful to
-help you debug a specific Client.
+Each TIBET project with a TDS component gets its own copy of these plugins,
+allowing you to adjust their behavior as you see fit.
 
-### Viewing Server Help
+<a name="devplugs" href="#"></a>
+#### Development Plugins
 
-You can view a list of available Server commands via `tibet server help`:
+If you look at the prior list of plugins you'll see that there's a `tds` plugin
+in that list.
+
+The `tds` plugin provides access to a set of specific components
+which support TIBET development and TIBET workflow support:
 
 ```
-tibet server help [command]
+tds-cli.js
+tds-couch.js
+tds-patch.js
+tds-tasks.js
+tds-watch.js
+tds-webdav.js
 ```
 
-Providing an optional command name will dump usage information for that command.
+All of these plugins are controlled by <a target="_blank"
+href="TIBET-Configuration">TIBET Configuration</a> settings.
+
+You can list them using `tibet config tds.use`:
+
+```
+$ tibet config tds.use
+    ...
+    "tds.use.cli": false,
+    "tds.use.couch": false,
+    "tds.use.patch": false,
+    "tds.use.tasks": false,
+    "tds.use.watch": false,
+    "tds.use.webdav": false,
+    ...
+```
+
+As you can see, by default all of these plugins are disabled but
+project-specific configuration files (esp. `development.xml`) will often
+activate one or more.
+
+
+###### tds-cli
+
+The `tds-cli` plugin allows you to invoke `tibet` commands from the TIBET
+Sherpa, a feature used by the Sherpa to support features like adding new tags or
+types to your application. This feature requires you to log in to the TDS for
+security.
+
+###### tds-couch
+
+The `tds-couch` plugin integrates the TDS with CouchDB, allowing you to build
+applications that leverage both the TDS and CouchDB.
+
+###### tds-patch
+
+The `tds-patch` plugin provides the Sherpa with access to `patch` functionality
+which supports pushing client-side code changes to the server for storage. When
+you `push` a code, style, or template change in the sherpa the `patch` feature
+is invoked.
+
+###### tds-tasks
+
+The `tds-tasks` plugin is the foundation of the <a target="_blank"
+href="TIBET-Workflow">TIBET Workflow System (TWS)</a>, a lightweight workflow
+engine driven by state changes in CouchDB relative to 'job' documents and their
+related workflow and task definitions.
+
+###### tds-watch
+
+The `tds-watch` plugin provides the TDS with support for TIBET's 'live sourcing'
+functionality as well as automatic push to CouchDB. When the watch plugin
+detects a change it notifies any connected TIBET clients and those clients can
+then optionally load the changes and refresh affected components. Full reloads
+are _never_ done.
+
+###### tds-webdav
+
+The `tds-webdav` plugin provides simple WebDAV support. It's currently disabled.
+
+<a name="summ" href="#"></a>
+## Summary
+
+While TIBET is primarily a client-side technology there are good reasons to
+provide an optional full-stack server:
+
+- Browser security limitations severely restrict file-launched applications.
+- Traditional web servers are often encumbered by heavy templating engines.
+- Department-level applications and sales demos don't need a heavy server.
+- Our goals for interactive development benefit from Client/Server integration.
+
+The TIBET Data Server (TDS) is our response; a production-ready Node.js
+server optimized for use with a powerful, offline-capable client like TIBET.
 
