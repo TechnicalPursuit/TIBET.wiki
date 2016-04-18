@@ -190,8 +190,8 @@ associated with file-launched web applications.
 
 | Desktop Option |
 |:---------------|
-| <a target="_blank" href="TIBET-No-Server">No (Zero) Server</a> |
 | <a target="_blank" href="TIBET-Electron">TIBET + Electron</a> |
+| <a target="_blank" href="TIBET-Zero-Server">Zero Server</a> |
 
 Looking to migrate off the desktop and into the Cloud? We have a pair of
 Cloud-based services in the works that may interest you.

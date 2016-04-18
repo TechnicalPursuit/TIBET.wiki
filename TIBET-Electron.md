@@ -41,9 +41,9 @@ offline, is the perfect framework for leveraging Electron.
 
 ##### [Development](#dev)
 - [Running Your Electron App](#start)
-- [Testing Your Electron App](#test)
 - [Developing For The `main` Process](#main)
 - [Developing For The `renderer` Process](#renderer)
+- [Testing Your Electron App](#test)
 
 ##### [Summary](#summ)
 
@@ -119,31 +119,8 @@ use:
 
 ```bash
 $ cd <appname>
-$ electron ./electron.js
-```
-
-<a name="test" href="#"></a>
-##### Testing Your Electron App
-
-Like any TIBET project, your TIBET+Electron project is testable right out of the
-box using the `tibet test` command:
-
-```bash
-$ tibet test
-# Loading TIBET via PhantomJS 2.0.0 at April 18, 2016 at 09:49:03 MDT
-# TIBET loaded in 3291 ms. Starting execution.
-# TIBET starting test run
-# 1 suite(s) found.
-1..3
-#
-# tibet test APP --suite='APP suite'
-ok - Has a namespace.
-ok - Has an application type.
-ok - Has an app tag.
-# pass: 3 total, 3 pass, 0 fail, 0 error, 0 skip, 0 todo, 0 only.
-#
-# PASS: 3 total, 3 pass, 0 fail, 0 error, 0 skip, 0 todo, 0 only.
-# Finished in 3375 ms w/TSH exec time of 84 ms.
+$ tibet start
+Found electron.js. Launching Electron.
 ```
 
 <a name="main" href="#"></a>
@@ -222,6 +199,29 @@ All of TIBET's functionality is available to you, including all of
 TIBET's interactive development tools, the TIBET command line, etc. See the
 documentation for those components for details.
 
+<a name="test" href="#"></a>
+##### Testing Your Electron App
+
+Like any TIBET project, your TIBET+Electron project is testable right out of the
+box using the `tibet test` command:
+
+```bash
+$ tibet test
+# Loading TIBET via PhantomJS 2.0.0 at April 18, 2016 at 09:49:03 MDT
+# TIBET loaded in 3291 ms. Starting execution.
+# TIBET starting test run
+# 1 suite(s) found.
+1..3
+#
+# tibet test APP --suite='APP suite'
+ok - Has a namespace.
+ok - Has an application type.
+ok - Has an app tag.
+# pass: 3 total, 3 pass, 0 fail, 0 error, 0 skip, 0 todo, 0 only.
+#
+# PASS: 3 total, 3 pass, 0 fail, 0 error, 0 skip, 0 todo, 0 only.
+# Finished in 3375 ms w/TSH exec time of 84 ms.
+```
 
 <a name="summ" href="#"></a>
 ## Summary
