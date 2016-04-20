@@ -6,7 +6,7 @@ you to leverage the power of TIBET and CouchDB directly from the cloud.
 ## wins
 
 - Highly-scalable client/server architecture leveraging NoSQL.
-- Seamless development and deployment directly to the Cloud
+- Seamless development and deployment directly to the Cloud.
 - Fully supported as part of the overall TIBET ecosystem.
 
 

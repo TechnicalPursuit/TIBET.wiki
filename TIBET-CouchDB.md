@@ -16,11 +16,13 @@ replication, versioning, and change notification. A database whose views,
 queries, and procedures are written in JavaScript. A database that can host
 web applications itself.
 
-Combining TIBET with CouchDB makes good technical and business sense. With fewer
-moving parts development, deployment, and production operation are simplified.
-With a classical Client/Server architecture you get increased scalability,
-increased fault tolerance, faster development, and lower total cost of
-ownership.
+Combining TIBET with CouchDB makes good technical and business sense.
+
+With fewer moving parts your development, deployment, and production operation
+are simplified. With a classical Client/Server architecture you get increased
+scalability, increased fault tolerance, faster development, and lower total cost
+of ownership. With TIBET's development approach you can progress seamlessly from
+prototype to production, from demo app to department app to Cloud app.
 
 ### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
 
@@ -32,7 +34,7 @@ ownership.
 - Standalone-capable client with ability to run offline and sync when online.
 - Integrated lightweight workflow via the <a target="_blank"
 href="TIBET-Workflow">TIBET Workflow System (TWS)</a>.
-- An open-source server backed by IBM, an open source client backed by TPI.
+- Fully supported as part of the overall TIBET ecosystem.
 
 ---
 
@@ -58,6 +60,7 @@ href="TIBET-Workflow">TIBET Workflow System (TWS)</a>.
 - [Running Your CouchDB App](#start)
 - [Freezing TIBET Library Code](#freeze)
 - [Thawing TIBET Library Code](#thaw)
+- [Adding Workflow Support](#workflow)
 
 #### [Summary](#summ)
 
@@ -336,6 +339,24 @@ updating embedded lib_root references...
 updating project lib_root setting...
 Application thawed. TIBET now boots from node_modules.
 ```
+
+<a name="workflow" href="#"></a>
+##### Adding Workflow Support
+
+TIBET's CouchDB integration also includes a lightweight workflow engine as part
+of the <a target="_blank" href="TIBET-Server">TIBET Data Server (TDS)</a> known
+as the <a target="_blank" href="TIBET-Workflow">TIBET Workflow System (TWS)</a>.
+
+To run the TWS you must be running the TDS as part of your application
+architecture, however you can choose the configuration. In other words, you can
+launch your application directly from CouchDB and leverage the TDS purely for
+its workflow capabilities or you can use a more traditional approach and launch
+your application from the TDS, keeping CouchDB behind the app/workflow server.
+Either model will work.
+
+See the documentation on the <a target="_blank" href="TIBET-Workflow">TIBET
+Workflow System (TWS)</a> for details.
+
 
 <a name="summ" href="#"></a>
 ## Summary

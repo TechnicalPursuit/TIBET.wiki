@@ -108,6 +108,12 @@ Configure default parameters via 'tibet config'.
 demo@0.1.0 /Users/ss/.nvm/v0.10.36/bin/tibet
 ```
 
+Take advantage of:
+
+- `tibet help {{command}}` for details on each specific command.
+- `tibet reflect` to view TIBET library types, methods, etc.
+- `tibet apropos` to search for types/methods related to a topic.
+
 ---
 
 <a name="cookbook" href="#"></a>

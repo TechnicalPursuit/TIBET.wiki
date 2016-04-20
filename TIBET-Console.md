@@ -45,6 +45,7 @@ more.
 ##### [The Output Cell(s)](#outputcells)
 - [Setting Display Mode](#setmode)
 - [Pausing A Growl Mode Fadeout](#pausing)
+- [Toggling Growl Cell Display](#toggling)
 
 #### [Output Formatting](#formatting)
 
@@ -55,22 +56,23 @@ more.
 <a name="tl" href="#"></a>
 ## tl;dr
 
-TIBET's tooling includes a powerful cross-browser development console which
-includes multi-line input, multiple output modes, and access to TIBET's Shell
-subtypes.
+TIBET's tooling includes a powerful cross-browser development console with
+multi-line input, multiple output modes, and access to TIBET's
+`TP.core.Shell` subtypes.
 
-The TDC is found at the bottom of the TIBET Sherpa's UI as shown below:
+The TDC input cell is found at the bottom of the TIBET Sherpa's UI. The
+screenshot below shows a single output cell and the TDC input cell with its
+default `tsh >` prompt:
 
 ---
 <img alt="TIBET Developer Console (TDC)" src="./images/tdc_overview.png"/>
 ---
 <div width="100%" align="center">TDC Overview</div><br/>
 
-The active shell is responsible for providing a prompt string. In the example
-above we see the standard TSH prompt. Operation of the TDC is simple. You enter
-text in the multi-line input area and use `Shift-Return` (or a remapped key) to
-send the text to the current shell for evaluation. Results are displayed in
-output cell(s) whose display is configurable.
+Operation of the TDC is simple. You enter text in the multi-line input area and
+use `Shift-Return` (or a remapped key) to send the text to the current shell for
+evaluation. Results are displayed in output cell(s) whose display is
+configurable.
 
 This document covers the I/O interfaces provided by the TDC. To understand the
 full value of the TDC you should also review the documentation on
@@ -229,6 +231,13 @@ If you are in growl mode and want to look at the output cell longer simply hit
 [Space]. The fade of the output cell will pause. The cell will hide once you
 execute the next command, returning you to normal growl mode.
 
+<a name="toggling" href="#"></a>
+##### Toggling Growl Cell Display
+
+If you realize you want to look back at the last growl mode cell you can access
+it via [Shift-Space]. This sequence can be used to toggle viewing of the cell
+from that point forward.
+
 <a name="formatting" href="#"></a>
 ## Output Formatting
 
@@ -239,9 +248,9 @@ result the response data for your input requests can be an object of any type.
 To display your results effectively TIBET relies on a combination of polymorphic
 messaging and a general purpose "pretty printer" to produce output.
 
-Functions, for example, will display their source text, and because TIBET's
-coding standard places the JSDoc-style comments inside the function body you end
-up seeing the entire function and it's comments (in unminified code at any
+Functions, for example, will display their source text. TIBET's
+coding standard places the JSDoc-style comments inside the function body so
+TIBET function display shows both code and comments (in unminified code at any
 rate):
 
 ---
@@ -260,8 +269,21 @@ pairs separated by `=>` symbols:
 <div width="100%" align="center">TDC Hash Display</div><br/>
 
 You can alter how a particular type displays, and ensure your own custom types
-display as you'd like, by implementing `asTP_tsh_pp` for your instances.
+display as you'd like, by implementing `asTP_sherpa_pp` for your instances.
 
+For example, enter this in a TDC input cell and hit [Shift-Return]:
+
+```js
+myObj = TP.hc('a', 1);
+myObj.defineMethod('asTP_sherpa_pp', function() {
+    return 'top secret';
+});
+myObj;
+```
+
+You'll see your hash output `top secret` rather than the typical display. You
+can use this approach to customize how the Sherpa/TDC display your particular
+types.
 
 <a name="keys" href="#"></a>
 ## Key Summary
