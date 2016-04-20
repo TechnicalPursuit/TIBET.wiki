@@ -110,7 +110,6 @@ the Inspector:
 <img alt="Sherpa Halo" src="./images/sherpa_halo.png"/>
 ---
 <div width="100%" align="center">Sherpa&trade; Halo</div><br/>
----
 
 You can customize the Inspector's behavior by overriding a common set of API
 methods the Sherpa uses to query objects for their inspection and editing tools.
