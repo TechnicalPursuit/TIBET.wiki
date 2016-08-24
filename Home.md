@@ -96,13 +96,13 @@ from dozens of disjoint modules:
 | <a target="_blank" href="TIBET-Devices">Devices</a> | - |
 | <a target="_blank" href="TIBET-Services">Services</a> | request.js |
 | <a target="_blank" href="TIBET-URIs">Data Models</a> | backbone \| angular
-| <a target="_blank" href="TIBET-Paths">Access Paths</a> | jquery + jsonpath + xpath.js
+| <a target="_blank" href="TIBET-Paths">Queries/Paths</a> | jquery + jsonpath + xpath.js
 | <a target="_blank" href="TIBET-Templating">Templating</a> | handlebars \| angular
 | <a target="_blank" href="TIBET-Data-Binding">Data Binding</a> | angular
 | <a target="_blank" href="TIBET-Routing">Routing & History</a> | director + history.js \| angular
 | <a target="_blank" href="TIBET-Tag-System">Custom Tags</a> | angular
 | <a target="_blank" href="TIBET-XControls">Widgets/Controls</a> | bootstrap \| react
-| <a target="_blank" href="TIBET-Permissions">Permissions</a> | - |
+| <a target="_blank" href="TIBET-Permissions">Users/Roles/Keys</a> | - |
 
 Additional TIBET modules cover a variety of enterprise standards you
 may require including JSON Schema, XML Schema, XSLT, XMPP, vCard, and
@@ -128,10 +128,10 @@ that passion.
 | TIBET Tool | À la carte Tool Alternative(s)
 |:-----------|------------------------------:
 | <a target="_blank" href="TIBET-Testing">Test Harness</a> | jasmine + sinon + webdriver
-| <a target="_blank" href="TIBET-Command-Line">TIBET CLI</a> | ( grunt \| gulp ) + shelljs
-| <a target="_blank" href="TIBET-Console">TIBET Console (TDC)</a> | Chrome DevTools |
-| <a target="_blank" href="TIBET-Shell">TIBET Shell (TSH)</a> | - |
-| <a target="_blank" href="TIBET-Sherpa">TIBET Sherpa&#8482;</a> | - |
+| <a target="_blank" href="TIBET-Command-Line">Command Line (CLI)</a> | ( grunt \| gulp ) + shelljs
+| <a target="_blank" href="TIBET-Console">Developer Console (TDC)</a> | Chrome DevTools |
+| <a target="_blank" href="TIBET-Shell">Client Shell (TSH)</a> | - |
+| <a target="_blank" href="TIBET-Sherpa">Sherpa&#8482;</a> | - |
 
 
 *Other than the CLI and Server (TDS) all of TIBET's tools run entirely
@@ -183,8 +183,8 @@ cross-platform desktop applications.
 Electron is a platform built from a combination of Node.js and Chrome, giving
 you access to the "server-side" functionality of Node.js and the "client-side"
 rendering capabilities of the Chrome browser. Electron applications run
-on MacOS, Windows, and Linux and aren't limited by the security restrictions
-associated with file-launched web applications.
+on Windows&#174;, Mac OS&#174;, and Linux&#174; and aren't restricted by the
+security limits associated with file-launched web applications.
 
 <a name="desktop" href="#"></a>
 
@@ -212,11 +212,11 @@ respectively.
 | <a target="_blank" href="TIBET-Tag-Store">Tag Store&#8482;</a> |
 | <a target="_blank" href="TIBET-Summit">TIBET Summit&#8482;</a> |
 
-The Tag Store is designed to provide you with an easy way to share custom tags
-across your internal projects and for tag authors to share tags publicly if they
+The Tag Store is designed to provide an easy way to share custom tags
+across your internal projects or with the public TIBET community if you
 wish.
 
-TIBET Summit will provide an integrated way for you to quickly publish CouchApps
+TIBET Summit will provide an integrated way for you to publish CouchApps
 built with TIBET to a hosted service specifically tuned for TIBET+CouchDB
 applications.
 
@@ -226,7 +226,7 @@ applications.
 #### Tutorials
 
 - <a href="TIBET-Quickstart-Guide"
-  target="_blank">Quickstart Guide</a> - Hello World! for TIBET developers.
+  target="_blank">TIBET Quickstart Guide</a> - Hello World! for TIBET developers.
 
 
 <a name="guidelines" href="#"></a>
