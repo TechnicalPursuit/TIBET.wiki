@@ -74,7 +74,7 @@ optimal.
 We built TIBET for enterprise applications, applications users run as their
 primary task, applications whose users depend on the keyboard and often
 disregard the mouse, applications in service for years, applications with dozens
-or hundreds of screens, applications targeting Desktops, laptops, and
+or hundreds of screens, applications targeting desktops, laptops, and
 Chromebook-class hardware.
 
 If all that sounds like your project we think TIBET is the best business

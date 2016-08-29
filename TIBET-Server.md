@@ -49,8 +49,8 @@ extensible, and supported**.
 #### [TDS Concepts](#concepts)
 - [Configuration](#config)
 - [Structure](#struct)
-- [Core Plugins](#coreplugs)
-- [Development Plugins](#devplugs)
+- [Core Plugins](#plugins)
+- [TDS Extentions](#extensions)
 
 ---
 
@@ -213,19 +213,12 @@ $ tibet config tds
     "tds.pouch.name": "tds",
     "tds.pouch.prefix": "./pouch/",
     "tds.pouch.route": "/db",
+    "tds.proxy.map": null,
     "tds.secret.key": "ThisIsNotSecureChangeIt",
     "tds.session.key": "T1B3TS3SS10N",
     "tds.session.store": "memory",
     "tds.stop_onerror": true,
-    "tds.use.cli": false,
-    "tds.use.couch": true,
     "tds.use.mocks": false,
-    "tds.use.patch": false,
-    "tds.use.pouch": false,
-    "tds.use.proxy": false,
-    "tds.use.tasks": false,
-    "tds.use.watch": true,
-    "tds.use.webdav": false,
     "tds.watch.event": "fileChange",
     "tds.watch.heartbeat": 10000,
     "tds.watch.ignore": ["node_modules","TIBET-INF/tibet"],
@@ -304,9 +297,24 @@ For brevity we'll skip the `tibet.json` file. Here's a sample `tds.json` file.
 {
     "default": {
         "port": 1407,
-        "pouch": "pouch"
+        "pouch": "pouch",
+        "plugins": {
+            "tds": [
+                "couch",
+                "tasks"
+            ]
+        }
     },
     "development": {
+        "plugins": {
+            "tds": [
+                "cli",
+                "couch",
+                "patch",
+                "tasks",
+                "watch"
+            ]
+        },
         "use": {
             "couch": true,
             "watch": true
@@ -329,7 +337,7 @@ The TDS is assembled as a collection of configurable plugins which cover feature
 including request parsing, logging, compression, security, session management,
 authentication, mocking, proxying, and error handling.
 
-<a name="coreplugs" href="#"></a>
+<a name="plugins" href="#"></a>
 #### Core Plugins
 
 The TDS is a highly modular server whose functionality is driven by a set of
@@ -344,37 +352,45 @@ prebuilt plugins you can adjust or replace to meet your needs:
 //  logger, authentication handler, etc.
 options = {app: app, argv: argv, env: env};
 
-require('./plugins/preload')(options);
-require('./plugins/body-parser')(options);
-require('./plugins/logger')(options);
-require('./plugins/compression')(options);
-require('./plugins/reconfig')(options);
-require('./plugins/public-static')(options);
-require('./plugins/session')(options);
-require('./plugins/security')(options);
-require('./plugins/view-engine')(options);
-require('./plugins/authenticate')(options);
-require('./plugins/private-static')(options);
-require('./plugins/mocks')(options);
-require('./plugins/routes')(options);
-require('./plugins/pouchdb')(options);
-require('./plugins/tds')(options);
-require('./plugins/proxy')(options);
-require('./plugins/fallback')(options);
-require('./plugins/errors')(options);
+plugins = TDS.getcfg('tds.plugins.core');
+if (!plugins) {
+    plugins = [
+        "preload",
+        "body-parser",
+        "logger",
+        "compression",
+        "reconfig",
+        "public-static",
+        "session",
+        "security",
+        "view-engine",
+        "authenticate",
+        "private-static",
+        "routes",
+        "pouchdb",
+        "tds",
+        "proxy",
+        "fallback",
+        "errors"
+    ];
+}
 ```
 
 Each TIBET project with a TDS component gets its own copy of these plugins,
 allowing you to adjust their behavior as you see fit.
 
-<a name="devplugs" href="#"></a>
-#### Development Plugins
+<a name="extentions" href="#"></a>
+#### TDS Extensions
 
 If you look at the prior list of plugins you'll see that there's a `tds` plugin
 in that list.
 
-The `tds` plugin provides access to a set of specific components
-which support TIBET development and TIBET workflow support:
+The `tds` plugin provides access to one or more "TDS extensions", a set of
+optional plugins which can be loaded to support things like proxying,
+pouchdb/couchdb, development file access, live-patching, and more.
+
+These extentions are part of the TIBET library, not part of your project, so
+their functionality is fixed. The can be found in ~lib/etc/tds/plugins:
 
 ```
 tds-cli.js
@@ -385,27 +401,22 @@ tds-watch.js
 tds-webdav.js
 ```
 
-All of these plugins are controlled by <a target="_blank"
-href="TIBET-Configuration">TIBET Configuration</a> settings.
+TDS plugins are controlled by <a target="_blank"
+href="TIBET-Configuration">TIBET Configuration</a> settings, in particular the
+overall `tds.plugins.tds` value.
 
-You can list them using `tibet config tds.use`:
+If the value for `tds.plugins.tds` is invalid or empty no TDS plugins are
+loaded. Using a value of `*` will cause all plugins to load. Otherwise the
+specific list should be provided as an array (usually in `tds.json`):
 
 ```
-$ tibet config tds.use
-    ...
-    "tds.use.cli": false,
-    "tds.use.couch": false,
-    "tds.use.patch": false,
-    "tds.use.tasks": false,
-    "tds.use.watch": false,
-    "tds.use.webdav": false,
-    ...
+"plugins": {
+    "tds": [
+        "couch",
+        "tasks"
+    ]
+}
 ```
-
-As you can see, by default all of these plugins are disabled but
-project-specific configuration files (esp. `development.xml`) will often
-activate one or more.
-
 
 ###### tds-cli
 
@@ -435,7 +446,7 @@ related workflow and task definitions.
 
 ###### tds-watch
 
-The `tds-watch` plugin provides the TDS with support for TIBET's 'live sourcing'
+The `tds-watch` plugin provides the TDS with support for TIBET's 'live patching'
 functionality as well as automatic push to CouchDB. When the watch plugin
 detects a change it notifies any connected TIBET clients and those clients can
 then optionally load the changes and refresh affected components. Full reloads

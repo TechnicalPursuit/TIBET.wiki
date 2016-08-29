@@ -341,7 +341,7 @@ Our first foray into TIBET development will be to alter that content.
 
 **Leave your TDS server running and your client browser open.**
 
-TIBET and the TDS support so-called "hot loading" (we call it _live sourcing_)
+TIBET and the TDS support so-called "hot loading" (we call it _live patching_)
 of code, style, and templates. Changes to these resources are automatically sent
 to the browser and the application and UI are patched without full page reloads.
 
@@ -383,7 +383,7 @@ There's our single line of code...or XHTML actually...to create Hello World!
 
 Our initial Hello World! application is complete and we didn't even have to reload.
 
-#### Live Sourcing
+#### Live Patching
 
 <img alt="F5 reload" src="./images/reload.jpg" height="30%" width="30%"/>
 
@@ -394,7 +394,7 @@ cycles.
 **With TIBET you can edit source code, template files, and style sheet content
 and TIBET will instantly integrate your changes _without reloading the page_.**
 
-TIBET's 'live sourcing' is a powerful improvement on live reload in that TIBET
+TIBET's 'live patching' is a powerful improvement on live reload in that TIBET
 never truly reloads the page, potentially flushing valuable context, data, etc.
 Instead TIBET patches your source code, templates, and style changes in-situ.
 

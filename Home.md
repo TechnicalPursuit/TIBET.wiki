@@ -30,28 +30,6 @@ our way of saying TIBET is a seamlessly integrated framework; one **focused on
 solving both the business and technical problems** associated with
 large-scale web development.
 
-##### Full Client Stack
-
-TIBET's <a href="https://github.com/TechnicalPursuit/TIBET/wiki#stack">client stack</a>
-combines best-of-breed technology with unmatched standards support in a
-comprehensive, vendor-supported stack that reduces technical risk.
-
-##### Fully Tooled
-
-TIBET's <a href="https://github.com/TechnicalPursuit/TIBET/wiki#tools">authoring tools</a>
-let your team focus on standards-compliant markup, not JavaScript coding,
-reducing the need for costly gurus, ninjas, and rock stars.
-
-##### Full-Stack Option
-
-<a
-href="https://github.com/TechnicalPursuit/TIBET/wiki#server-options">Optional server components</a>
-let you build and deploy collaborative Cloud applications based on a
-fully-supported Node.js server with lightweight workflow support.
-
-
-##### Fully Supported
-
 <a target="_blank" href="http://www.technicalpursuit.com/support.xhtml">Affordable vendor-backed support</a> and
 <a target="_blank" href="http://www.technicalpursuit.com/solutions.xhtml">development solutions</a> are available
 from Technical Pursuit Inc., the company behind TIBET since 1999.
@@ -66,44 +44,44 @@ from Technical Pursuit Inc., the company behind TIBET since 1999.
 
 ## The TIBET Client
 
-TIBET is primarily a client-side technology but it's not your typical
-web client.
+TIBET is primarily a client-side technology but it's not your typical web
+client.
 
 We built TIBET for enterprise applications, applications users run as their
-main task, applications whose users depend on the keyboard and often
+primary task, applications whose users depend on the keyboard and often
 disregard the mouse, applications in service for years, applications with dozens
-or hundreds of screens, applications you may be porting from VB, Delphi,
-PowerBuilder or an old mainframe.
+or hundreds of screens, applications targeting desktops, laptops, and
+Chromebook-class hardware.
 
-In the table below we've listed each layer of the TIBET client stack along with
-typical a la carte alternatives used in the creation of custom stacks. As
-you can see TIBET offers a comprehensive solution that would otherwise require
-costly assembly, maintenance, and in-house support of a custom framework
-from dozens of disjoint modules:
+The TIBET client stack is the result of lessons learned in our almost 20
+years of experience building complex back-office web applications for
+enterprise:
 
+<br/>
 <a name="stack" href="#"></a>
 
-| TIBET Layer | À la carte Stack Alternative(s)
-|:------------|--------------------------------:
-| <a target="_blank" href="TIBET-Configuration">Configuration</a> | - |
-| <a target="_blank" href="TIBET-Loader">Loading</a> | require.js \| browserify
-| <a target="_blank" href="TIBET-Logging">Logging</a> | log4javascript \| log4js
-| <a target="_blank" href="TIBET-Primitives">Primitives</a> | underscore + jquery
-| <a target="_blank" href="TIBET-OO">OO & Traits</a> | class.js + traits.js
-| <a target="_blank" href="TIBET-Signaling">Signaling</a> | backbone \| postal.js
-| <a target="_blank" href="TIBET-State-Management">State Management</a> | javascript-state-machine
-| <a target="_blank" href="TIBET-Localization">Localization/I18N</a> | angular |
-| <a target="_blank" href="TIBET-Devices">Devices</a> | - |
-| <a target="_blank" href="TIBET-Services">Services</a> | request.js |
-| <a target="_blank" href="TIBET-URIs">Data Models</a> | backbone \| angular
-| <a target="_blank" href="TIBET-Paths">Queries/Paths</a> | jquery + jsonpath + xpath.js
-| <a target="_blank" href="TIBET-Templating">Templating</a> | handlebars \| angular
-| <a target="_blank" href="TIBET-Data-Binding">Data Binding</a> | angular
-| <a target="_blank" href="TIBET-Routing">Routing & History</a> | director + history.js \| angular
-| <a target="_blank" href="TIBET-Tag-System">Custom Tags</a> | angular
-| <a target="_blank" href="TIBET-XControls">Widgets/Controls</a> | bootstrap \| react
-| <a target="_blank" href="TIBET-Permissions">Users/Roles/Keys</a> | - |
+| TIBET Layer | Description / Features |
+|:------------|:-----------------------|
+| <a target="_blank" href="TIBET-Configuration">Configuration</a> | Unified configuration system for client, server, CLI, and tools
+| <a target="_blank" href="TIBET-Loader">Loading</a> | Circular-reference-safe loader with shared metadata for tools
+| <a target="_blank" href="TIBET-Logging">Logging</a> | Extensible object-oriented Log4Java 2.0 API implementation
+| <a target="_blank" href="TIBET-Primitives">Primitives</a> | Portable browser isolation layer for JS, DOM, and CSS APIs
+| <a target="_blank" href="TIBET-OO">OO & Traits</a> | Smalltalk-inspired inheritance coupled with composable traits
+| <a target="_blank" href="TIBET-Signaling">Signals/Exceptions</a> | Multi-source, multi-observer signaling and exception handling
+| <a target="_blank" href="TIBET-State-Management">State Management</a> | Nestable state machine support with app controller integration
+| <a target="_blank" href="TIBET-Localization">Localization/I18N</a> | Locale types; Native boolean, number, date, string processing
+| <a target="_blank" href="TIBET-Devices">Devices</a> | Keyboard mapping, key sequences, mouse gestures, D&D
+| <a target="_blank" href="TIBET-Services">Services</a> | Request/Response processing for sync/async Service types
+| <a target="_blank" href="TIBET-Permissions">Users/Roles</a> | vCard-based user, role, unit, org support with client keyrings
+| <a target="_blank" href="TIBET-URIs">Models</a> | URI data model caching with integrated change notification
+| <a target="_blank" href="TIBET-Paths">Queries/Paths</a> | CSS queries, JSONPath, XPath, and xpointer() support
+| <a target="_blank" href="TIBET-Templating">Templating</a> | Full client-side templating with integrated data formatters
+| <a target="_blank" href="TIBET-Data-Binding">Data Binding</a> | Single and bi-directional binding with nested scopes/repeats
+| <a target="_blank" href="TIBET-Routing">Routing & History</a> | Signaling-based router with full browser history integration
+| <a target="_blank" href="TIBET-Tag-System">Custom Tags</a> | Type-driven multi-phase tag processing with nested tags
+| <a target="_blank" href="TIBET-XControls">Widgets/Controls</a> | XControls components, external UI library integrations
 
+<br/>
 Additional TIBET modules cover a variety of enterprise standards you
 may require including JSON Schema, XML Schema, XSLT, XMPP, vCard, and
 more.
@@ -117,23 +95,19 @@ to the Sherpa, TIBET's tools are also fully-integrated, leveraging TIBET's
 client-side logic, shared configuration system, and runtime metadata to optimize
 your workflow.
 
-We're passionate about browser-based development, particularly fine-grained
-context-sensitive development that lets you stay in the flow and avoid reloads,
-compile cycles, and anything else that lowers productivity. Our tools reflect
-that passion.
 
-
+<br/>
 <a name="tools" href="#"></a>
 
-| TIBET Tool | À la carte Tool Alternative(s)
-|:-----------|------------------------------:
-| <a target="_blank" href="TIBET-Testing">Test Harness</a> | jasmine + sinon + webdriver
-| <a target="_blank" href="TIBET-Command-Line">Command Line (CLI)</a> | ( grunt \| gulp ) + shelljs
-| <a target="_blank" href="TIBET-Console">Developer Console (TDC)</a> | Chrome DevTools |
-| <a target="_blank" href="TIBET-Shell">Client Shell (TSH)</a> | - |
-| <a target="_blank" href="TIBET-Sherpa">Sherpa&#8482;</a> | - |
+| TIBET Tool | Description / Features |
+|:-----------|:-----------------------|
+| <a target="_blank" href="TIBET-Testing">Test Harness</a> | Single test harness for units, modules, and applications
+| <a target="_blank" href="TIBET-Command-Line">Command Line (CLI)</a> | Full life-cycle support from clone to test to doc to deploy
+| <a target="_blank" href="TIBET-Console">Developer Console (TDC)</a> | Interactive console with full TSH and Sherpa integration
+| <a target="_blank" href="TIBET-Shell">Client Shell (TSH)</a> | Unix-inspired shell with pipes, redirects, and much more
+| <a target="_blank" href="TIBET-Sherpa">Sherpa&#8482;</a> | Smalltalk-inspired browse/inspect/edit-while-it-runs IDE
 
-
+<br/>
 *Other than the CLI and Server (TDS) all of TIBET's tools run entirely
 in the browser and are built with TIBET itself. The CLI and Server are built
 using Node.js.*
@@ -159,14 +133,17 @@ The TIBET client **works with any HTTP or WebDAV server** and includes expanded
 support for JSON and XML data including support for key standards like JSON
 Schema, XML Schema, JSON Path, and XPath. Got XML? Not a problem.
 
+
+<br/>
 <a name="servers" href="#"></a>
 
-| Server Option |
-|:--------------|
-| <a target="_blank" href="TIBET-Server">TIBET Data Server (TDS)</a> |
-| <a target="_blank" href="TIBET-CouchDB">TIBET + CouchDB</a> |
-| <a target="_blank" href="TIBET-Workflow">TIBET Workflow System (TWS)</a> |
+| Server Option | Description / Features |
+|:--------------|:-----------------------|
+| <a target="_blank" href="TIBET-Server">TIBET Data Server (TDS)</a> | Supported Node.js + Express-based TIBET server
+| <a target="_blank" href="TIBET-CouchDB">TIBET + CouchDB</a> | TIBET applications hosted directly from CouchDB
+| <a target="_blank" href="TIBET-Workflow">TIBET Workflow System (TWS)</a> | CouchDB change-driven micro-services engine
 
+<br/>
 Whatever your server, if it speaks HTTP or WebDAV it'll work with TIBET. Or skip
 the server entirely and build pure desktop applications in TIBET.
 
@@ -186,13 +163,16 @@ rendering capabilities of the Chrome browser. Electron applications run
 on Windows&#174;, Mac OS&#174;, and Linux&#174; and aren't restricted by the
 security limits associated with file-launched web applications.
 
+
+<br/>
 <a name="desktop" href="#"></a>
 
-| Desktop Option |
-|:---------------|
-| <a target="_blank" href="TIBET-Electron">TIBET + Electron</a> |
-| <a target="_blank" href="TIBET-Zero-Server">Zero Server</a> |
+| Desktop Option | Description / Features |
+|:---------------|:-----------------------|
+| <a target="_blank" href="TIBET-Electron">TIBET + Electron</a> | Desktop applications for Windows &#174;, Mac OS &#174;, and Linux &#174;
+| <a target="_blank" href="TIBET-Zero-Server">Zero Server</a> | Run TIBET without a server or host container of any kind
 
+<br/>
 Looking to migrate off the desktop and into the Cloud? We have a pair of
 Cloud-based services in the works that may interest you.
 
@@ -202,16 +182,18 @@ Cloud-based services in the works that may interest you.
 
 To streamline development and deployment of TIBET applications we have two Cloud
 services planned, the TIBET Tag Store&#8482; and TIBET Summit&#8482;, a
-TIBET-specific tag-sharing service and hosted TIBET+CouchDB service
-respectively.
+TIBET-specific tag-sharing service and hosted full-stack TIBET service respectively.
 
+
+<br/>
 <a name="services" href="#"></a>
 
-| TIBET Cloud Service |
-|:--------------------|
-| <a target="_blank" href="TIBET-Tag-Store">Tag Store&#8482;</a> |
-| <a target="_blank" href="TIBET-Summit">TIBET Summit&#8482;</a> |
+| TIBET Cloud Service | Description / Features |
+|:--------------------|:-----------------------|
+| <a target="_blank" href="TIBET-Tag-Store">Tag Store&#8482;</a> | Think 'npm' for TIBET-related tags and components
+| <a target="_blank" href="TIBET-Summit">TIBET Summit&#8482;</a> | Hosted TIBET+CouchDB and/or TIBET+TDS service
 
+<br/>
 The Tag Store is designed to provide an easy way to share custom tags
 across your internal projects or with the public TIBET community if you
 wish.
@@ -275,7 +257,7 @@ information.
 
 #### Your Docs
 
-**`tibet reflect` and `tibet apropos` can work on your code as well.**
+**`tibet reflect` and `tibet apropos` work on your code as well.**
 
 TIBET's tools use runtime metadata and their knowledge of your code to produce
 documentation for both the library and your application code. All you need to do

@@ -61,6 +61,7 @@ href="TIBET-Workflow">TIBET Workflow System (TWS)</a>.
 - [Freezing TIBET Library Code](#freeze)
 - [Thawing TIBET Library Code](#thaw)
 - [Adding Workflow Support](#workflow)
+- [Adding CORS Support](#cors)
 
 #### [Summary](#summ)
 
@@ -357,6 +358,11 @@ Either model will work.
 See the documentation on the <a target="_blank" href="TIBET-Workflow">TIBET
 Workflow System (TWS)</a> for details.
 
+
+<a name="cors" href="#"></a>
+##### Adding CORS Support
+
+See `https://github.com/pouchdb/add-cors-to-couchdb`
 
 <a name="summ" href="#"></a>
 ## Summary

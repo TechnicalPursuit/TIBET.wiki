@@ -1,40 +1,97 @@
-# NOTE: This document needs review and may contain old concepts, commands, syntax and capabilities!
-
-## Introduction
-
 As developers we've always found it invaluable to have an interactive command
-line we could use to support debugging and experimentation with whatever
-language we were using - a 'workspace' in Smalltalk terms.
+line we could use for debugging and experimentation - a 'workspace' in Smalltalk
+terms.
 
-One of the first things we built for TIBET was an interactive console for
-evaluating JavaScript. Simply eval'ing JS is pretty limited though, so over time
-we added features like aliases, history, variables, substitutions, pipes,
-and redirection to make it easier to interact with live applications directly
-from the console. These are features that you might expect in an operating
-system shell.
+One of the first things we built in JavaScript was an interactive console for
+evaluating JavaScript; nothing else existed circa 1997 ;). Simply eval'ing JS is
+pretty limited though, so over the intervening years we added features like
+history, aliases, variables, etc.
 
-Pretty soon we found ourselves wanting a way to extend this shell's command set.
+Eventually we found ourselves wanting a way to extend the shell's command set.
 By that point we were starting to view tags as macros and we realized the
 entire system could be unified via smart tags. The modern TSH was born.
 
-### Shell Goals
+What started out as a simple JavaScript evaluator has evolved into a powerful
+way to script applications. Since TSH commands are just tags you can embed them
+in applications, trigger them from your UI or code, and add your own commands.
 
-The goals of the TSH are to support:
+TSH recognizes URLs as first-class objects and includes pipe and redirection
+support that handles async operations seamlessly. Imagine telling your
+application to load a table with employee data as simply as:
 
-- interactive development and debugging of live applications,
-- type-driven tag processing aligned with web components, and
-- embedded expression processing for data binding, etc.
+```
+~/api/employee.json .| $_.sort() .| 'html:table' .> #empTable
+```
 
-### Interactive Development
+Welcome to TSH.
 
-Interactive use of the TSH is enabled through the
-[TIBET CLI](TIBET-Command-Line) and its client-side counterpart the
-[TIBET Console](TIBET-Console).
 
-The concrete user interface of the CLI and Console differs due to platform
-differences however in both environments the UI provides a
-[REPL](http://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop)
-interface allowing you to interact directly with the shell.
+### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
+
+<a name="wins" href="#"></a>
+## wins
+
+- Powerful object-oriented scripting with a constrained command set via tags.
+- Access data via URL, pipe it, filter it, transform it, and redirect it to UI.
+- Seamless integration with application code by embedding command tags.
+- Fully-integrated with the <a target="_blank" href="TIBET-Command-Line">TIBET
+  CLI</a>. Access TSH from CLI and vice versa.
+- Easily extensible using a common development paradigm -- custom tags.
+
+---
+
+<a name="toc" href="#"></a>
+## Contents
+
+#### [tl;dr](#tl)
+
+#### [Subject Cookbook](#cookbook)
+
+---
+
+<a name="tl" href="#"></a>
+## tl;dr
+
+Summary...
+
+---
+<img alt="TIBET {{title}}" src="./images/{{title}}_overview.png"/>
+---
+<div width="100%" align="center">{{title}} Overview</div><br/>
+
+Restate advantages
+
+---
+
+<a name="cookbook" href="#"></a>
+## Subject Cookbook
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+================================================================================
+
+================================================================================
+
+
+
+# NOTE: This document needs review and may contain old concepts, commands, syntax and capabilities!
+
+## TSH Concepts
+
 
 The shell operates on XML but, like most developers, we don't like typing angle
 brackets and quotes much. TSH provides for sugared input much like LESS,

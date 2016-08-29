@@ -19,7 +19,7 @@ dynamically at runtime. You are in control.
 ## wins
 
 - Explicit control over package configuration and load conditions.
-- Single-page optimized with live sourcing without flushing data.
+- Single-page optimized with live patching without flushing data.
 - No module boilerplate in source code. No cyclic dependencies.
 - Fully-integrated metadata shared across app, tools, and CLI.
 - Full reflection data; all types, methods, attributes know load path.
