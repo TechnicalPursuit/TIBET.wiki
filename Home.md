@@ -55,7 +55,12 @@ Chromebook-class hardware.
 
 The TIBET client stack is the result of lessons learned in our almost 20
 years of experience building complex back-office web applications for
-enterprise:
+the enterprise.
+
+Additional TIBET modules cover a variety of enterprise standards you
+may require including JSON Schema, XML Schema, XSLT, XMPP, vCard, and
+more.
+
 
 <br/>
 <a name="stack" href="#"></a>
@@ -81,19 +86,18 @@ enterprise:
 | <a target="_blank" href="TIBET-Tag-System">Custom Tags</a> | Type-driven multi-phase tag processing with nested tags
 | <a target="_blank" href="TIBET-XControls">Widgets/Controls</a> | XControls components, external UI library integrations
 
-<br/>
-Additional TIBET modules cover a variety of enterprise standards you
-may require including JSON Schema, XML Schema, XSLT, XMPP, vCard, and
-more.
-
 ---
 
 ## TIBET Tools
 
-TIBET's integration focus doesn't stop with the client-side stack. From the CLI
+Our seamless integration focus doesn't stop with the client-side stack. From the CLI
 to the Sherpa, TIBET's tools are also fully-integrated, leveraging TIBET's
 client-side logic, shared configuration system, and runtime metadata to optimize
 your workflow.
+
+*Other than the CLI and Server (TDS) all of TIBET's tools run entirely
+in the browser and are built with TIBET itself. The CLI and Server are built
+using Node.js.*
 
 
 <br/>
@@ -107,11 +111,6 @@ your workflow.
 | <a target="_blank" href="TIBET-Shell">Client Shell (TSH)</a> | Unix-inspired shell with pipes, redirects, and much more
 | <a target="_blank" href="TIBET-Sherpa">Sherpa&#8482;</a> | Smalltalk-inspired browse/inspect/edit-while-it-runs IDE
 
-<br/>
-*Other than the CLI and Server (TDS) all of TIBET's tools run entirely
-in the browser and are built with TIBET itself. The CLI and Server are built
-using Node.js.*
-
 ---
 
 ## Server Options
@@ -119,15 +118,15 @@ using Node.js.*
 For projects without an existing investment in a server technology or those
 looking to migrate to a Node.js-based solution we provide the <a
 target="_blank" href="TIBET-Server">TIBET Data Server (TDS)</a>, a server specifically
-designed to leverage the TIBET client and support our development tools.
+designed to support the TIBET client and our development tools.
 
 For applications suited to a NoSQL database <a href="TIBET-CouchDB"
 target="_blank">TIBET+CouchDB</a> is a compelling solution. CouchDB's
 native HTTP and JSON support make it a perfect complement to TIBET,
-one we leverage for turn-key client/server, <a href="TIBET-Workflow"
+one we leverage for turnkey client/server, <a href="TIBET-Workflow"
 target="_blank">workflow</a>, and collaboration solutions.
 
-**The TDS and CouchDB are entirely optional, TIBET is 100% server-agnostic.**
+**NOTE: The TDS and CouchDB are optional, TIBET is 100% server-agnostic.**
 
 The TIBET client **works with any HTTP or WebDAV server** and includes expanded
 support for JSON and XML data including support for key standards like JSON
@@ -143,9 +142,7 @@ Schema, XML Schema, JSON Path, and XPath. Got XML? Not a problem.
 | <a target="_blank" href="TIBET-CouchDB">TIBET + CouchDB</a> | TIBET applications hosted directly from CouchDB
 | <a target="_blank" href="TIBET-Workflow">TIBET Workflow System (TWS)</a> | CouchDB change-driven micro-services engine
 
-<br/>
-Whatever your server, if it speaks HTTP or WebDAV it'll work with TIBET. Or skip
-the server entirely and build pure desktop applications in TIBET.
+---
 
 ## Desktop Apps
 
@@ -172,10 +169,6 @@ security limits associated with file-launched web applications.
 | <a target="_blank" href="TIBET-Electron">TIBET + Electron</a> | Desktop applications for Windows &#174;, Mac OS &#174;, and Linux &#174;
 | <a target="_blank" href="TIBET-Zero-Server">Zero Server</a> | Run TIBET without a server or host container of any kind
 
-<br/>
-Looking to migrate off the desktop and into the Cloud? We have a pair of
-Cloud-based services in the works that may interest you.
-
 ---
 
 ## Cloud Services (Coming Soon)
@@ -183,6 +176,14 @@ Cloud-based services in the works that may interest you.
 To streamline development and deployment of TIBET applications we have two Cloud
 services planned, the TIBET Tag Store&#8482; and TIBET Summit&#8482;, a
 TIBET-specific tag-sharing service and hosted full-stack TIBET service respectively.
+
+The Tag Store is designed to provide an easy way to share custom tags
+across your internal projects or with the public TIBET community if you
+wish.
+
+TIBET Summit will provide an integrated way for you to publish CouchApps
+built with TIBET to a hosted service specifically tuned for TIBET+CouchDB
+applications.
 
 
 <br/>
@@ -193,14 +194,7 @@ TIBET-specific tag-sharing service and hosted full-stack TIBET service respectiv
 | <a target="_blank" href="TIBET-Tag-Store">Tag Store&#8482;</a> | Think 'npm' for TIBET-related tags and components
 | <a target="_blank" href="TIBET-Summit">TIBET Summit&#8482;</a> | Hosted TIBET+CouchDB and/or TIBET+TDS service
 
-<br/>
-The Tag Store is designed to provide an easy way to share custom tags
-across your internal projects or with the public TIBET community if you
-wish.
-
-TIBET Summit will provide an integrated way for you to publish CouchApps
-built with TIBET to a hosted service specifically tuned for TIBET+CouchDB
-applications.
+---
 
 ## Additional Reading
 
@@ -264,6 +258,8 @@ documentation for both the library and your application code. All you need to do
 is use jsdoc3 comment syntax and place your comments inside the method body.
 
 See TIBET source code for examples on how to author for live runtime docs.
+
+---
 
 ## License
 
