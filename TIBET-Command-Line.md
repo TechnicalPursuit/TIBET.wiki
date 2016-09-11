@@ -86,13 +86,13 @@ on your project configuration and your specific customizations.
 
 <command> built-ins include:
 
-    apropos cache clone config context doclint echo freeze
+    appcache apropos clone config context doclint echo freeze
     help init lint make package quickstart reflect release
-    resources rollup start tag test thaw tsh user version
+    resource rollup start tag test thaw tsh user version
 
 makefile.js targets include:
 
-    build checkup clean resources rollup
+    build checkup clean resource rollup
 
 <options> always include:
 
@@ -165,11 +165,11 @@ on your project configuration and your specific customizations.
 
     apropos cache clone config context doclint echo freeze
     help init lint make package quickstart reflect release
-    resources rollup start tag test thaw tsh user version
+    resource rollup start tag test thaw tsh user version
 
 makefile.js targets include:
 
-    build checkup clean resources rollup
+    build checkup clean resource rollup
 
 <options> always include:
 
@@ -473,7 +473,7 @@ The current command list for `tibet` is listed below. To get detailed
 information on a specific command use `tibet help <command>`:
 
 - apropos     - lists TIBET types, methods, etc. related to a topic.
-- cache       - manages application cache manifest content.
+- appcache    - manages application cache manifest content.
 - clone       - clones project DNA to create a new project.
 - config      - manages the TIBET configuration data for a project.
 - context     - prints the current TIBET project/library context info.
@@ -488,7 +488,7 @@ information on a specific command use `tibet help <command>`:
 - quickstart  - prints help output for getting up and running quickly.
 - reflect     - prints reflection data for the TIBET system or your app.
 - release     - produces a release package with appropriate versioning.
-- resources   - lists and optionally builds inline resource files.
+- resource    - lists and optionally builds inline resource files.
 - rollup      - outputs rolled-up (concatenated) application packages.
 - start       - starts the TIBET Data Server (TDS).
 - tag         - creates a new TIBET tag and its associated resources.
@@ -599,7 +599,7 @@ Here's a sample project `makefile.js` file:
         make.log('building app...');
 
         targets.clean().then(
-            //targets.resources).then(
+            //targets.resource).then(
             targets.rollup).then(
             function() {
                 targets.build.resolve();
@@ -656,7 +656,7 @@ Here's a sample project `makefile.js` file:
 
     /**
      */
-    targets.resources = function(make) {
+    targets.resource = function(make) {
         var dir;
 
         make.log('inlining resources...');
@@ -665,10 +665,10 @@ Here's a sample project `makefile.js` file:
 
         }).then(
         function() {
-            targets.resources.resolve();
+            targets.resource.resolve();
         },
         function() {
-            targets.resources.reject();
+            targets.resource.reject();
         });
     };
 
