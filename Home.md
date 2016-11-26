@@ -29,8 +29,7 @@ solving both the business and technical problems** associated with
 large-scale web development.
 
 <a target="_blank" href="http://www.technicalpursuit.com/support.xhtml">Affordable vendor-backed support</a> and
-<a target="_blank" href="http://www.technicalpursuit.com/solutions.xhtml">development solutions</a> are available
-from Technical Pursuit Inc., the company behind TIBET since 1999.
+<a target="_blank" href="http://www.technicalpursuit.com/solutions.xhtml">development solutions</a> are available from Technical Pursuit Inc., the company behind TIBET.
 
 ---
 
@@ -51,14 +50,13 @@ disregard the mouse, applications in service for years, applications with dozens
 or hundreds of screens, applications targeting desktops, laptops, and
 Chromebook-class hardware.
 
+<img alt="Client Core" src="./images/primitives_overview.png" height="80%" width="80%"/>
+---
+<div width="100%" align="center">Client Overview</div><br/>
+
 The TIBET client stack is the result of lessons learned in our almost 20
 years of experience building complex back-office web applications for
 the enterprise.
-
-Additional TIBET modules cover a variety of enterprise standards you
-may require including JSON Schema, XML Schema, XSLT, XMPP, vCard, and
-more.
-
 
 <br/>
 <a name="stack" href="#"></a>
@@ -68,7 +66,7 @@ more.
 | <a target="_blank" href="TIBET-Configuration">Configuration</a> | Unified configuration system for client, server, CLI, and tools
 | <a target="_blank" href="TIBET-Loader">Loading</a> | Circular-reference-safe loader with shared metadata for tools
 | <a target="_blank" href="TIBET-Logging">Logging</a> | Extensible object-oriented Log4Java 2.0 API implementation
-| <a target="_blank" href="TIBET-Primitives">Primitives</a> | Portable browser isolation layer for JS, DOM, and CSS APIs
+| <a target="_blank" href="TIBET-Primitives">Primitives</a> | Portable browser isolation layer for JS, DOM, CSS, and XML
 | <a target="_blank" href="TIBET-OO">OO & Traits</a> | Smalltalk-inspired inheritance coupled with composable traits
 | <a target="_blank" href="TIBET-Signaling">Signals/Exceptions</a> | Multi-source, multi-observer signaling and exception handling
 | <a target="_blank" href="TIBET-State-Management">State Management</a> | Nestable state machine support with app controller integration
@@ -76,13 +74,20 @@ more.
 | <a target="_blank" href="TIBET-Devices">Devices</a> | Keyboard mapping, key sequences, mouse gestures, D&D
 | <a target="_blank" href="TIBET-Services">Services</a> | Request/Response processing for sync/async Service types
 | <a target="_blank" href="TIBET-Permissions">Users/Roles</a> | vCard-based user, role, unit, org support with client keyrings
-| <a target="_blank" href="TIBET-URIs">Models</a> | URI data model caching with integrated change notification
+| <a target="_blank" href="TIBET-URIs">URIs/Models</a> | URI data model caching with integrated change notification
 | <a target="_blank" href="TIBET-Paths">Queries/Paths</a> | CSS queries, JSONPath, XPath, and xpointer() support
 | <a target="_blank" href="TIBET-Templating">Templating</a> | Full client-side templating with integrated data formatters
 | <a target="_blank" href="TIBET-Data-Binding">Data Binding</a> | Single and bi-directional binding with nested scopes/repeats
 | <a target="_blank" href="TIBET-Routing">Routing & History</a> | Signaling-based router with full browser history integration
-| <a target="_blank" href="TIBET-Tag-System">Custom Tags</a> | Type-driven multi-phase tag processing with nested tags
-| <a target="_blank" href="TIBET-XControls">Widgets/Controls</a> | XControls components, external UI library integrations
+| <a target="_blank" href="TIBET-Tag-System">Custom Tags</a> | Type-driven multi-phase tag processing with XML support
+| <a target="_blank" href="TIBET-Forms">Forms</a> | Accessible fields, groups, shortcuts, formatters, and validators
+| <a target="_blank" href="TIBET-XControls">Widgets/Controls</a> | XControls components and external UI library integrations
+
+
+Additional TIBET modules cover a variety of enterprise standards you
+may require including JSON Schema, XML Schema, XSLT, XMPP, vCard, and
+more.
+
 
 ---
 
@@ -92,6 +97,14 @@ Our seamless integration focus doesn't stop with the client-side stack. From the
 to the Sherpa, TIBET's tools are also fully-integrated, leveraging TIBET's
 client-side logic, shared configuration system, and runtime metadata to optimize
 your workflow.
+
+<img alt="CLI Overview" src="./images/cli_overview.png"/>
+---
+<div width="100%" align="center">CLI Overview</div><br/>
+
+<img alt="Sherpa Overview" src="./images/sherpa_overview.png"/>
+---
+<div width="100%" align="center">Sherpa Overview</div><br/>
 
 *Other than the CLI and Server (TDS) all of TIBET's tools run entirely
 in the browser and are built with TIBET itself. The CLI and Server are built
@@ -130,6 +143,9 @@ The TIBET client **works with any HTTP or WebDAV server** and includes expanded
 support for JSON and XML data including support for key standards like JSON
 Schema, XML Schema, JSON Path, and XPath. Got XML? Not a problem.
 
+<img alt="TDS Startup" src="./images/tds_startup.png"/>
+---
+<div width="100%" align="center">TDS Startup</div><br/>
 
 <br/>
 <a name="servers" href="#"></a>
@@ -158,6 +174,9 @@ rendering capabilities of the Chrome browser. Electron applications run
 on Windows&#174;, Mac OS&#174;, and Linux&#174; and aren't restricted by the
 security limits associated with file-launched web applications.
 
+<img alt="Electron Overview" src="./images/electron_overview.png"/>
+---
+<div width="100%" align="center">Electron Overview</div><br/>
 
 <br/>
 <a name="desktop" href="#"></a>
@@ -270,3 +289,9 @@ Technical Pursuit Inc., the company behind TIBET, offers privacy waivers which
 allow you to keep your source code private while helping to fund further TIBET
 development. Read more about privacy waivers at <a target="_blank"
 href="http://www.technicalpursuit.com/license.xhtml">http://www.technicalpursuit.com/license.xhtml</a>.
+
+---
+
+<img alt="The Pup" src="./images/thepup.jpg" width="20%" height="20%"/>
+
+<a href="mailto:tibet@technicalpursuit.com?subject=TIBET&amp;body=Hi,%0A%0APlease%20contact%20me%20regarding%20a%20possible%20TIBET%20project.%0A%0A%0AThanks!%0A%0A">Contact us</a> for more information, or to discuss how we can assist you.

@@ -19,8 +19,8 @@ We'll try to get you an anwser as quickly as possible.
 ## Contents
 
 ##### [Decisions, Decisions](#decisions)
-- [Is TIBET right for my project?](#rightforme)
 - [Why TIBET? Why not {{some\_other\_framework}}?](#whytibet)
+- [Is TIBET right for my project?](#rightforme)
 - [How fast does TIBET load?](#howfast)
 - [What browsers does TIBET support?](#browsers)
 - [Does TIBET integrate with other libs?](#otherlibs)
@@ -59,28 +59,6 @@ We'll try to get you an anwser as quickly as possible.
 <a name="decisions" href="#"></a>
 ## Decisions, Decisions
 
-<a name="rightforme" href="#"></a>
-#### Is TIBET right for my project?
-
-Is the first page of your application a login page? Would you have built it
-in VB, Delphi, PowerBuilder etc. ten years ago? Is it a mission-critical
-application? Is it a "single-page" application?  These are the kinds of projects
-TIBET was built to excel at.
-
-On the other hand, if you're building something with a few application-like
-features, something that's more consumer-web focused, TIBET may not be
-optimal.
-
-We built TIBET for enterprise applications, applications users run as their
-primary task, applications whose users depend on the keyboard and often
-disregard the mouse, applications in service for years, applications with dozens
-or hundreds of screens, applications targeting desktops, laptops, and
-Chromebook-class hardware.
-
-If all that sounds like your project we think TIBET is the best business
-solution.
-
-
 <a name="whytibet" href="#"></a>
 #### Why TIBET? Why not {{some\_other\_framework}}?
 
@@ -91,8 +69,8 @@ central argument for "Why TIBET?". **TIBET is a business solution.**
 
 TIBET <a
 href="http://ajaxian.com/archives/ajax-experience-day-2-keynote-from-scott-dietzen-zimbra">solves "the
-hardest AJAX problem"</a>, namely finding, hiring, and retaining skilled
-JavaScript developers, by dramatically reducing the need for JavaScript coding.
+hardest AJAX problem"</a> (finding, hiring, and retaining skilled
+JavaScript developers) by dramatically reducing the need for complex JavaScript coding.
 
 First, TIBET provides the <a
 href="https://github.com/TechnicalPursuit/TIBET/wiki#stack">full client stack</a>,
@@ -117,14 +95,39 @@ in-the-trenches experience building web applications for <a target="_blank"
 href="http://www.technicalpursuit.com/experience.xhtml">business and
 government</a>.
 
+<a name="rightforme" href="#"></a>
+#### Is TIBET right for my project?
+
+Is the first page of your application a login page? Would you have built it
+in VB, Delphi, PowerBuilder etc. before the web? Is it a back-office
+application? Is it a single-page application?  These are the kinds of projects
+TIBET was built to excel at.
+
+On the other hand, if you're targeting the consumer web, or mobile phones, TIBET
+may not be optimal. That doesn't mean it won't work, just that it may be
+overkill.
+
+We built TIBET for enterprise applications, applications users run as their
+primary task, applications whose users depend on the keyboard and often
+disregard the mouse, applications in service for years, applications with dozens
+or hundreds of screens, applications targeting desktops, laptops, and
+Chromebook-class hardware.
+
+If that sounds like your project we think **TIBET is by far the best business
+solution.**
+
+
 <a name="howfast" href="#"></a>
 #### How fast does TIBET load?
 
-1-2 seconds for production packages, 3-5 seconds for development packages.
+1-2 seconds for production packages, 3-5 seconds for development packages
+depending on browser. Safari loads subsecond. Chrome typically takes less
+that 2 seconds.
 
 For applications with a login page TIBET uses a unique two-phase approach which
-loads TIBET code in the background and your application-specific code on login
-success. The result is user-perceived startup times in the 1 second range.
+loads TIBET code from appcache in the background and your application-specific
+code on login success. The result is user-perceived startup times in the 1
+second range.
 
 When launching without a login page TIBET's library code typically loads
 from application cache, limiting HTTP traffic to just what's needed to load your
@@ -148,15 +151,17 @@ We've re-engineered TIBET 5.x to focus exclusively on modern HTML5 browsers:
 
 TIBET also boots in PhantomJS 2.0.0 in support of the CLI and test harness.
 
-Note that, as of this writing (2015-11-15) TIBET has not yet been ported to
-Microsoft Edge for Windows 10.
+**As of this writing (2016-11-25) TIBET has not been ported to Microsoft Edge.**
+
+Early releases of TIBET Sherpa are not supported in any version of IE although
+we do plan an eventual release on Microsoft Edge once that platform stabilizes.
 
 <a name="otherlibs" href="#"></a>
 #### Does TIBET integrate with other libs?
 
 Yes, but it's largely unnecessary.
 
-TIBET already embeds jquery's Sizzle engine and several other leading
+TIBET embeds jquery's Sizzle engine and several other leading
 libraries such as bluebird, d3, forge, sinon, and syn while maintaining API
 isolation so we can update, evolve, and integrate new modules without impacting
 your development APIs.
@@ -271,7 +276,7 @@ Built-in change notification via the CouchDB changes feed lets us support
 collaborative real-time applications through TIBET's built-in signaling and data
 binding features.
 
-No other storage product offers us that level of power and flexibility.
+No other storage product currently offers us that level of power and flexibility.
 
 <a name="otherdbs" href="#"></a>
 #### Can I use TIBET with {{xyz}} instead of CouchDB?
@@ -318,6 +323,9 @@ allow you to keep your source code private while helping to fund further TIBET
 development. Read more about privacy waivers at <a target="_blank"
 href="http://www.technicalpursuit.com/license.xhtml">http://www.technicalpursuit.com/license.xhtml</a>.
 
+If your company or project is unable to use the RPL for any reason please
+contact us. We also offer a commercial license for projects that require it.
+
 <a name="opensource" href="#"></a>
 #### Is TIBET Open Source?
 
@@ -338,26 +346,23 @@ purchase a privacy waiver. See <a target="_blank" href="http://www.technicalpurs
 <a name="supportypes" href="#"></a>
 #### What kind of support do you offer?
 
-We offer work-week support and 24x7 production support.
+We offer support for the TIBET Client as well as a Full Stack option which
+includes support for the TDS and TWS components of TIBET.
 
-Work-week support covers 7am-7pm MST and is available in standard or
-accelerated response formats. Standard response is 36 hours (next day).
-Accelerated response is 12 hours (same day). In both cases initial ticket
-notification is done by logging an issue with our issue tracker and initial
-response is via email.
+Support plans focus entirely on response time, there are no off-hours or
+incident limits.
 
-Production support is 24x7x52 with a 2-hour time to first response. Initial
-ticket notification is done by logging an issue. Production support relies on
-chat, video conference, and phone interaction to ensure you get the result you
-need.
+Support is initiated by filing an issue using any GitHub account associated with
+a support contract. When you sign up for TIBET Support just supply an
+appropriate GitHub ID and use that account to file issues. The clock starts when
+your issue is filed.
 
 <a name="phone" href="#"></a>
 #### Is there phone support?
 
-Production support escalates to chat and/or phone as needed. All other support
-formats rely primarily on email and our issue tracker although we will escalate
-to chat at our discretion to ensure your issue gets resolved as quickly and
-efficiently as possible.
+All our support starts with email triggered via the GitHub issue tracker. We
+escalate to chat and phone at our discretion to ensure your issue gets resolved
+as quickly and efficiently as possible.
 
 <a name="supportticket" href="#"></a>
 #### How do I file a support ticket?
