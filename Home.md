@@ -50,7 +50,7 @@ disregard the mouse, applications in service for years, applications with dozens
 or hundreds of screens, applications targeting desktops, laptops, and
 Chromebook-class hardware.
 
-<img alt="Client Core" src="./images/primitives_overview.png" height="80%" width="80%"/>
+<img alt="Client Core" src="./wiki/images/primitives_overview.png" height="80%" width="80%"/>
 ---
 <div width="100%" align="center">Client Overview</div><br/>
 
@@ -98,11 +98,11 @@ to the Sherpa, TIBET's tools are also fully-integrated, leveraging TIBET's
 client-side logic, shared configuration system, and runtime metadata to optimize
 your workflow.
 
-<img alt="CLI Overview" src="./images/cli_overview.png"/>
+<img alt="CLI Overview" src="./wiki/images/cli_overview.png"/>
 ---
 <div width="100%" align="center">CLI Overview</div><br/>
 
-<img alt="Sherpa Overview" src="./images/sherpa_overview.png"/>
+<img alt="Sherpa Overview" src="./wiki/images/sherpa_overview.png"/>
 ---
 <div width="100%" align="center">Sherpa Overview</div><br/>
 
@@ -143,7 +143,7 @@ The TIBET client **works with any HTTP or WebDAV server** and includes expanded
 support for JSON and XML data including support for key standards like JSON
 Schema, XML Schema, JSON Path, and XPath. Got XML? Not a problem.
 
-<img alt="TDS Startup" src="./images/tds_startup.png"/>
+<img alt="TDS Startup" src="./wiki/images/tds_startup.png"/>
 ---
 <div width="100%" align="center">TDS Startup</div><br/>
 
@@ -174,7 +174,7 @@ rendering capabilities of the Chrome browser. Electron applications run
 on Windows&#174;, Mac OS&#174;, and Linux&#174; and aren't restricted by the
 security limits associated with file-launched web applications.
 
-<img alt="Electron Overview" src="./images/electron_overview.png"/>
+<img alt="Electron Overview" src="./wiki/images/electron_overview.png"/>
 ---
 <div width="100%" align="center">Electron Overview</div><br/>
 
@@ -292,6 +292,6 @@ href="http://www.technicalpursuit.com/license.xhtml">http://www.technicalpursuit
 
 ---
 
-<img alt="The Pup" src="./images/thepup.jpg" width="20%" height="20%"/>
+<img alt="The Pup" src="./wiki/images/thepup.jpg" width="20%" height="20%"/>
 
 <a href="mailto:tibet@technicalpursuit.com?subject=TIBET&amp;body=Hi,%0A%0APlease%20contact%20me%20regarding%20a%20possible%20TIBET%20project.%0A%0A%0AThanks!%0A%0A">Contact us</a> for more information, or to discuss how we can assist you.
