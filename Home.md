@@ -33,6 +33,17 @@ with a single-vendor solution that's <a target="_blank"
 href="http://www.technicalpursuit.com/support.xhtml">fully supported</a> from
 client to server, CLI to IDE.**
 
+We built TIBET for enterprise applications, applications users run as their
+primary task, applications whose users depend on the keyboard and often
+disregard the mouse, applications in service for years, applications with dozens
+or hundreds of screens, applications targeting desktops, laptops, and
+Chromebook-class hardware.
+
+If you're building a true application, a call center, an HR app, a back-office
+app, the kind of application you might have formerly built in VisualBasic,
+Delphi, or PowerBuilder, using the web as your development and deployment
+platform we built TIBET for you.
+
 ---
 
 #### See TIBET in action on the <a target="_blank" href="https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A">TIBET JavaScript Channel</a>.
@@ -46,24 +57,17 @@ client to server, CLI to IDE.**
 TIBET is primarily a client-side technology but it's not your typical web
 client.
 
-We built TIBET for enterprise applications, applications users run as their
-primary task, applications whose users depend on the keyboard and often
-disregard the mouse, applications in service for years, applications with dozens
-or hundreds of screens, applications targeting desktops, laptops, and
-Chromebook-class hardware.
-
-If you're building a true application, a call center, an HR app, a back-office
-app, the kind of application you might have formerly built in VisualBasic,
-Delphi, or PowerBuilder, using the web as your development/deployment
-platform we built TIBET for you.
-
-The TIBET client stack is the result of lessons learned in our almost 20
-years of experience building complex back-office web applications for
-the enterprise.
+Fully-integrated, fully-tooled, fully-supported, object-oriented, XML-friendly.
+TIBET is built for Enterprise and Government web development projects that need
+a turnkey solution.
 
 <img alt="Client Core" src="./wiki/images/primitives_overview.png" height="80%" width="80%"/>
 ---
 <div width="100%" align="center">Client Overview</div><br/>
+
+The TIBET client stack is the result of lessons learned in our almost 20
+years of experience building complex back-office web applications for
+the enterprise.
 
 <br/>
 <a name="stack" href="#"></a>
