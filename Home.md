@@ -52,13 +52,18 @@ disregard the mouse, applications in service for years, applications with dozens
 or hundreds of screens, applications targeting desktops, laptops, and
 Chromebook-class hardware.
 
-<img alt="Client Core" src="./wiki/images/primitives_overview.png" height="80%" width="80%"/>
----
-<div width="100%" align="center">Client Overview</div><br/>
+If you're building a true application, a call center, an HR app, a back-office
+app, the kind of application you might have formerly built in VisualBasic,
+Delphi, or PowerBuilder, using the web as your development/deployment
+platform we built TIBET for you.
 
 The TIBET client stack is the result of lessons learned in our almost 20
 years of experience building complex back-office web applications for
 the enterprise.
+
+<img alt="Client Core" src="./wiki/images/primitives_overview.png" height="80%" width="80%"/>
+---
+<div width="100%" align="center">Client Overview</div><br/>
 
 <br/>
 <a name="stack" href="#"></a>
