@@ -109,13 +109,20 @@ to the Sherpa, TIBET's tools are also fully-integrated, leveraging TIBET's
 client-side logic, shared configuration system, and runtime metadata to optimize
 your workflow.
 
+The `tibet` command gives you access to administration tools covering everything
+from project creation through project deployment:
+
 <img alt="CLI Overview" src="./wiki/images/cli_overview.png"/>
 ---
 <div width="100%" align="center">CLI Overview</div><br/>
 
+TIBET Sherpa&#8482; provides an immersive development experience that eliminates
+reloads and streamlines development with a revolutionary prototype-to-production
+workflow:
+
 <img alt="Sherpa Overview" src="./wiki/images/sherpa_overview.png"/>
 ---
-<div width="100%" align="center">Sherpa Overview</div><br/>
+<div width="100%" align="center">Sherpa&#8482; Overview</div><br/>
 
 *Other than the CLI and Server (TDS) all of TIBET's tools run entirely
 in the browser and are built with TIBET itself. The CLI and Server are built
