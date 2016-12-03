@@ -1,23 +1,26 @@
-If you're having problems with TIBET this guide may help. We keep it updated
-with the latest information about common issues and workarounds.
-
-If you don't see an answer to your problem here be sure to take advantage of the
-following support resources:
+If you're having problems with TIBET this guide may help. If you don't see an
+answer to your problem here, you can also take advantage of the following
+support resources:
 
 - search the <a target="_blank" href="https://groups.google.com/forum/#!forum/tibetjs">tibetjs group</a>,<br/>
 - scan the <a href="https://github.com/TechnicalPursuit/TIBET/issues">TIBET issue list</a>,<br/>
 - message us <a target="_blank" href="https://twitter.com/tibetjs">@tibetjs</a>,<br/>
 - contact us via <a href="mailto:tibet@technicalpursuit.com?subject=TIBET&amp;body=Hi%2C%0A%0AI%20have%20a%20question%20about%20TIBET...%0A%0A%0AThanks!%0A%0A">email</a>.
 
-We'll try to get you an anwser as quickly as possible.
+We'll try to get you an answer as quickly as possible.
 
 ---
 
 <a name="toc" href="#"></a>
-## Contents
+## In Depth
 
 #### [Installation](#install)
 - [Installing From Git](#gitinstall)
+
+#### [CSS](#css1)
+- [Custom Tag Rule Does Not Apply](#cssnoapply)
+- [Custom Tag Does Not Style](#cssnodisplay)
+- [Custom Tag Ignoring Class](#cssnoclass)
 
 #### [Packager](#pkgr)
 - [Packager Fails To Complete](#pkgfail)
@@ -38,6 +41,72 @@ installation and `npm` installation can conflict. The solution is to be sure to
 uninstall any `npm` version of TIBET you've installed, then install following
 the <a target="_blank"
  href="https://github.com/TechnicalPursuit/TIBET#gitinstall">instructions for Git installation</a>.
+
+<a name="css1" href="#"></a>
+## CSS
+
+<a name="cssnoapply" href="#"></a>
+#### Custom Tag Rule Does Not Apply
+
+If you're using custom tags in TIBET there are two variations to deal with:
+leaving the tag in XML form, and converting it to an XHTML tag with a tibet:tag
+attribute. Each requires a specific syntax for CSS rules to apply correctly
+
+##### XHTML tags must include a `[tibet|tag="{{ns:tagname}}"]` qualifier:
+
+In the sample here we assume a project name of `hello`. This rule will apply to
+a `div` element containing the `tibet:tag` value identifying it as the
+`hello:app` tag:
+
+```
+div[tibet|tag="hello:app"] {
+```
+
+##### XML tags must have an associated `@namespace` declaration:
+
+For tags you leave in their XML form your style sheet(s) must include
+a matching `@namespace` CSS directive. For example, if you have tags in the
+`hello` namespace you need a directive similar to:
+
+```
+@namespace hello url(urn:app:hello);
+```
+
+Note that you can use any valid URI here at long as it's consistent with any
+other registrations you may use for that particular namespace. TIBET defaults to
+using a simple URN of the form `urn:app:{{namespace}}` at project creation.
+
+<a name="cssnodisplay" href="#"></a>
+#### Custom Tag Does Not Display
+
+##### XML tags require a 'display' declaration
+
+By default your XML tags do not have a default `display` value such as `block`,
+`inline`, etc. like XHTML tags do. To get your tags to display correctly be sure
+that each tag has at least one related rule that will assign a `display` value:
+
+```
+hello|app {
+    ...
+    display: block;
+    ...
+}
+```
+
+<a name="cssnoclass" href="#"></a>
+#### Custom Tag Ignoring Class
+
+##### Use [class~=classname] for XML tag class rules
+
+XML tags treat `class` as just another attribute so use attribute selector
+syntax rather than the standard HTML sugar. NOTE that it's best to use the
+"contains" syntax via `~=`:
+
+```
+hello|button[class~="active"] {
+    border: 1px solid red;
+}
+```
 
 
 <a name="pkgr" href="#"></a>

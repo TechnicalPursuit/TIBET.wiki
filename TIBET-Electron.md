@@ -6,15 +6,21 @@ designed as an application platform, porting apps from historical platforms such
 as PowerBuilder, Delphi, Visual Basic, etc. to the web is a direct response to
 the cross-platform problem.
 
-The <a target="_blank" href="http://electron.atom.io/">Electron platform</a>, a
-combination of Node.js and the Chrome browser, is an emerging platform that
+<a target="_blank" href="http://electron.atom.io/">Electron</a>, a pairing
+of Node.js with the Chrome browser, is an emerging solution that
 makes building cross-platform desktop applications possible using web
 technology, one leveraged by popular desktop apps like <a target="_blank"
-href="https://slack.com">Slack</a>.
+href="https://slack.com">Slack</a> product.
 
-TIBET, a framework with a sizeable library and powerful <a target="_blank"
-href="TIBET-OO">Object-Oriented foundation</a>, a framework built entirely
-offline, is the perfect framework for leveraging Electron.
+---
+<img alt="TIBET+Electron" src="./images/electron_overview.png"/>
+---
+<div width="100%" align="center">TIBET+Electron</div><br/>
+
+TIBET, which combines an offline-first mindset with a powerful OO foundation, is
+the perfect framework for creating true desktop applications via the web.
+
+---
 
 ### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
 
@@ -26,12 +32,41 @@ offline, is the perfect framework for leveraging Electron.
 - Use interactive development tools for faster desktop app development.
 - Fully supported as part of the overall TIBET ecosystem.
 
+<a name="tl" href="#"></a>
+## tl;dr
+
+TIBET lets you build cross-platform desktop applications via the Electron
+platform while leveraging all the functionality of the TIBET platform.
+
+You need to ensure you have Electron installed. You can do that with `npm`:
+
+```
+npm install -g electron-prebuilt
+```
+
+Create a new TIBET+Electron project via `tibet clone`:
+
+```
+tibet clone {{appname}} --dna electron
+```
+
+Once your application is initialized, launch Electron using:
+
+```
+tibet start
+```
+
+
+All of TIBET's functionality is available within your Electron applications,
+including TIBET's interactive development tools and the `tibet` command line.
+
+With it's powerful OO infrastructure and extensive class library TIBET may well
+be the perfect framework for building large-scale applications on Electron.
+
 ---
 
 <a name="toc" href="#"></a>
-## Contents
-
-#### [tl;dr](#tl)
+## In Depth
 
 #### [TIBET+Electron Cookbook](#cookbook)
 
@@ -44,27 +79,6 @@ offline, is the perfect framework for leveraging Electron.
 - [Developing For The `main` Process](#main)
 - [Developing For The `renderer` Process](#renderer)
 - [Testing Your Electron App](#test)
-
-##### [Summary](#summ)
-
----
-
-<a name="tl" href="#"></a>
-## tl;dr
-
-TIBET lets you build cross-platform desktop applications via the Electron
-platform. You can create a new Electron project via `tibet clone {{appname}} --dna electron`.
-
-All of TIBET's functionality is available within your Electron applications,
-including TIBET's interactive development tools and the `tibet` command line.
-
----
-<img alt="TIBET+Electron" src="./images/electron_overview.png"/>
----
-<div width="100%" align="center">Electron Overview</div><br/>
-
-With it's powerful OO infrastructure and extensive class library TIBET may well
-be the perfect framework for building large-scale applications on Electron.
 
 ---
 
@@ -221,18 +235,3 @@ ok - Has an app tag.
 # PASS: 3 total, 3 pass, 0 fail, 0 error, 0 skip, 0 todo, 0 only.
 # Finished in 3375 ms w/TSH exec time of 84 ms.
 ```
-
-<a name="summ" href="#"></a>
-## Summary
-
-TIBET+Electron is a perfect platform for building cross-platform desktop
-applications.
-
-Electron provides a cross-platform foundation based on Node.js and
-Chrome while TIBET provides a framework perfectly suited to building
-large-scale desktop applications.
-
-All of TIBET's tools, from the IDE to the CLI are available to you when you
-build with Electron, it's just Node.js and Chrome after all.
-
-

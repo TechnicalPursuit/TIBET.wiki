@@ -13,6 +13,14 @@ conditions to each resource. Resources can load conditionally based on browser,
 user language, user role, etc. and do so during application launch or
 dynamically at runtime. You are in control.
 
+---
+<img alt="TIBET Loader" src="./images/loader_overview.png"/>
+---
+<div width="100%" align="center">Loader Overview</div><br/>
+
+
+---
+
 ### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
 
 <a name="wins" href="#"></a>
@@ -24,12 +32,59 @@ dynamically at runtime. You are in control.
 - Fully-integrated metadata shared across app, tools, and CLI.
 - Full reflection data; all types, methods, attributes know load path.
 
+<a name="tl" href="#"></a>
+## tl;dr
+
+The TIBET Loader (`tibet_loader.js`) reads TIBET package definition files
+(`main.xml`, `tibet.xml`, and `{{appname}}`.xml by default) and loads
+your resources into `top`. Boot progress is displayed in `UIBOOT` and your
+application UI in `UIROOT`. Using `iframe` elements for UI lets you redraw
+entire screens without flushing code or shared data. Package metadata is also
+available to the <a href="TIBET-Command-Line">TIBET Command Line</a>, Grunt,
+Gulp, etc.
+
+#### `tibet_loader.min.js`
+
+The TIBET Loader is found in the `tibet_loader.min.js` file. This file is
+automatically included in the head of TIBET project `index.html` and
+`index.handlebars` files. It must be included in the page used to launch TIBET.
+
+```html
+<script src="./TIBET-INF/tibet/lib/src/tibet_loader.min.js"></script>
+```
+
+#### `TP.boot.launch`
+
+The loader is activated by invoking the `TP.boot.launch` method with optional
+configuration arguments. This function is invoked in the `index.html` and
+`index.handlebars` files of standard TIBET projects.
+
+```js
+<body onload="init()">
+//<![CDATA[
+function init() {
+    TP.boot.launch({ boot: { nourlargs: true }});
+}
+//]]>
+</script>
+```
+
+##### URL arguments
+
+The Loader reads your application URL and splits off the fragment portion. This
+fragment is then further split into route and parameter portions by finding the
+first `?` in the fragment content. Data in front of the fragment's `?` is
+processed by TIBET's routing logic while parameters are leveraged by the
+Loader.
+
+The Loader focuses on `boot.*` parameters which define which profile,
+configuration, logging, visualization, and other options you wish to configure.
+See the full list produced by `tibet config boot` for the full list.
+
 ---
 
 <a name="toc" href="#"></a>
-## Contents
-
-#### [tl;dr](#tl)
+## In Depth
 
 #### [Loader Cookbook](#cookbook)
 - [Show The Boot Log On Launch](#showonlaunch)
@@ -88,63 +143,6 @@ dynamically at runtime. You are in control.
 #### [Loader Configuration](#configuration)
 
 #### [Loader Integration](#integration)
-
-
----
-
-<a name="tl" href="#"></a>
-## tl;dr
-
-The TIBET Loader (`tibet_loader.js`) reads TIBET package definition files
-(`main.xml`, `tibet.xml`, and `{{appname}}`.xml by default) and loads
-your resources into `top`. Boot progress is displayed in `UIBOOT` and your
-application UI in `UIROOT`. Using `iframe` elements for UI lets you redraw
-entire screens without flushing code or shared data. Package metadata is also
-available to the <a href="TIBET-Command-Line">TIBET Command Line</a>, Grunt,
-Gulp, etc.
-
----
-<img alt="TIBET Loader" src="./images/loader_overview.png"/>
----
-<div width="100%" align="center">Loader Overview</div><br/>
-
-#### `tibet_loader.min.js`
-
-The TIBET Loader is found in the `tibet_loader.min.js` file. This file is
-automatically included in the head of TIBET project `index.html` and
-`index.handlebars` files. It must be included in the page used to launch TIBET.
-
-```html
-<script src="./TIBET-INF/tibet/lib/src/tibet_loader.min.js"></script>
-```
-
-#### `TP.boot.launch`
-
-The loader is activated by invoking the `TP.boot.launch` method with optional
-configuration arguments. This function is invoked in the `index.html` and
-`index.handlebars` files of standard TIBET projects.
-
-```js
-<body onload="init()">
-//<![CDATA[
-function init() {
-    TP.boot.launch({ boot: { nourlargs: true }});
-}
-//]]>
-</script>
-```
-
-#### URL arguments
-
-The Loader reads your application URL and splits off the fragment portion. This
-fragment is then further split into route and parameter portions by finding the
-first `?` in the fragment content. Data in front of the fragment's `?` is
-processed by TIBET's routing logic while parameters are leveraged by the
-Loader.
-
-The Loader focuses on `boot.*` parameters which define which profile,
-configuration, logging, visualization, and other options you wish to configure.
-See the full list produced by `tibet config boot` for the full list.
 
 ---
 

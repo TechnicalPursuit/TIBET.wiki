@@ -5,10 +5,18 @@ To unify interactions with these elements while maintaining loose coupling
 between application components TIBET relies on an integrated signaling subsystem.
 
 Via TIBET signaling you can trigger semantic events, respond to UI events,
-handle data from a web socket, communicate with a worker thread, `Request`
-services from a TIBET `Service`, handle TIBET `Exceptions`, respond to
+handle input from a web socket, communicate with a worker thread, `Request`
+services from a TIBET `Service`, raise or handle TIBET `Exceptions`, respond to
 Route, State, or object change notifications, leverage data binding, and much
 more.
+
+---
+<img alt="TIBET Signaling" src="./images/signaling_overview.png"/>
+---
+<div width="100%" align="center">Signaling Overview</div><br/>
+
+
+---
 
 ### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
 
@@ -22,12 +30,72 @@ more.
   Binding](TIBET-Data-Binding).
 - Recoverable error handling via TIBET `Exception` signal types.
 
+<a name="tl" href="#"></a>
+## tl;dr
+
+TIBET signaling focuses on finding/invoking handlers for `TP.sig.Signal`
+instances.
+
+Explicit registrations via `TP.observe` are kept in
+`TP.sig.SignalMap.INTERESTS`. Component registrations via `defineHandler` are
+stored as `handle*` methods.
+
+When a signal triggers via `TP.signal()` or `TP.raise()` a signal-specific
+firing policy is used to find and invoke handlers. All policies check the
+explicit interest map, non-DOM policies also check for handlers along the
+signal origin's responder chain.
+
+<a name="unified" href="#"></a>
+##### Unified Approach
+
+TIBET provides APIs that allow you to register handlers explicitly
+(`TP.observe`) or by component (`defineHandler`). Once registered your
+handler will be invoked in response to signals based on each signal's
+firing policy. For W3C compatibility TIBET `DOM*` signals only check explicit
+registrations. We recommend using `ResponderSignal` observations instead as
+these signals also check responder chain registrations.
+
+<a name="semanticfiring" href="#"></a>
+##### Semantic DOM Firing
+
+DOM Events are generic, providing little or no semantic value; a click
+is a click is a click. TIBET allows you to change this via `on:` attributes. For
+example, you can alter a native DOM click to be a `SaveEmployee` signal using
+`on:click` as shown here:
+
+```html
+<button on:click="SaveEmployee">Save</button>
+```
+
+<a name="responderfiring" href="#"></a>
+##### Responder Firing
+
+Events remapped via `on:` as well as most signal instances generated
+by TIBET use what we call responder firing. This approach checks a signal's
+potential responders such as tag types and controllers. Responder signal
+handlers are normally registered implicitly via `defineHandler`,
+eliminating the need for properly paired `observe` and `ignore` calls.
+
+<a name="changenote" href="#"></a>
+##### Change Notification
+
+All TIBET types as well as native Array objects can signal `Change` in
+response to updates via `set` or other mutators. Observing `Change` is
+a central aspect of `MVC` and a central feature of TIBET. Change notification
+from URIs/URNs drives [TIBET Data Binding](TIBET-Data-Binding).
+
+<a name="recoverable" href="#"></a>
+##### Recoverable Exceptions
+
+Native `try/catch` logic can be too final for many application errors since it
+alters the call stack. TIBET's `TP.sig.Exception` is a Signal type used by
+`TP.raise()` to signal a potentially recoverable error. Signaling does not
+flush the call stack like `try/catch`.
+
 ---
 
 <a name="toc" href="#"></a>
-## Contents
-
-#### [tl;dr](#tl)
+## In Depth
 
 #### [Signaling Cookbook](#cookbook)
 ##### [Triggering](#triggers)
@@ -82,75 +150,6 @@ more.
 - [Inheritance-Based Dispatch](#inheritance)
 - [ValueHolders](#holders)
 - [Change Notification Recap](#chgnoterecap)
-
----
-
-<a name="tl" href="#"></a>
-## tl;dr
-
-TIBET signaling focuses on finding/invoking handlers for `TP.sig.Signal`
-instances.
-
-Explicit handler registrations via `TP.observe` are kept in
-`TP.sig.SignalMap.INTERESTS`. Component registrations via `defineHandler` are
-stored as `handle*` methods.
-
-When a signal triggers via `TP.signal()` or `TP.raise()` a signal-specific
-firing policy is used to find and invoke handlers. All policies check the
-explicit interest map, non-DOM policies also check for handlers along the
-signal origin's responder chain.
-
----
-<img alt="TIBET Signaling" src="./images/signaling_overview.png"/>
----
-<div width="100%" align="center">Signaling Overview</div><br/>
-
-<a name="unified" href="#"></a>
-##### Unified Approach
-
-TIBET provides APIs that allow you to register handlers explicitly
-(`TP.observe`) or by component (`defineHandler`). Once registered your
-handler will be invoked in response to signals based on each signal's
-firing policy. For W3C compatibility TIBET `DOM*` signals only check explicit
-registrations. We recommend using `ResponderSignal` observations instead as
-these signals also check responder chain registrations.
-
-<a name="semanticfiring" href="#"></a>
-##### Semantic DOM Firing
-
-DOM Events are generic, providing little or no semantic value; a click
-is a click is a click. TIBET allows you to change this via `on:` attributes. For
-example, you can alter a native DOM click to be a `SaveEmployee` signal using
-`on:click` as shown here:
-
-```html
-<button on:click="SaveEmployee">Save</button>
-```
-
-<a name="responderfiring" href="#"></a>
-##### Responder Firing
-
-Events remapped via `on:` as well as most signal instances generated
-by TIBET use what we call responder firing. This approach checks a signal's
-potential responders such as tag types and controllers. Responder signal
-handlers are often registered once via `defineHandler` and by component,
-eliminating the need for repetitive `observe` calls.
-
-<a name="changenote" href="#"></a>
-##### Change Notification
-
-All TIBET types as well as native Array objects can signal `Change` in
-response to updates via `set` or other mutators. Observing `Change` is
-a central aspect of `MVC` and a central feature of TIBET. Change notification
-from URIs/URNs drives [TIBET Data Binding](TIBET-Data-Binding).
-
-<a name="recoverable" href="#"></a>
-##### Recoverable Exceptions
-
-Native `try/catch` logic can be too final for many application errors since it
-alters the call stack. TIBET's `TP.sig.Exception` is a Signal type used by
-`TP.raise()` to signal a potentially recoverable error. Signaling does not
-flush the call stack like `try/catch`.
 
 ---
 

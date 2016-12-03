@@ -1,23 +1,28 @@
-TIBET is at its heart a client-side framework, so much so it can run without a
+TIBET is a client-side framework at heart, so much so that it can run without a
 server of any kind, launching directly from the file system, Electron, or a
 sandboxed environment where server-side code development either isn't required
 or is perhaps unsupported.
 
-That said, there are good reasons to provide an optional full-stack server:
+That said, there are good reasons for TIBET to include an optional server:
 
 - Browser security limitations severely restrict file-launched applications.
-- Traditional web servers are often encumbered by heavy templating engines.
+- Traditional web servers are often designed for server-heavy processing.
 - Department-level applications and sales demos don't need a heavy server.
-- Our goals for interactive development benefit from Client/Server integration.
+- TIBET's interactive development benefits from more Server integration.
+- Offering a full-stack solution allows you to get a fully-supported stack.
 
-The TIBET Data Server (TDS) is our response; a production-ready Node.js
+The TIBET Data Server (TDS) is our response; a production-ready Node.js/Express
 server optimized for use with a powerful, offline-capable client like TIBET.
 
-The TDS is an **optional** part of TIBET's ecosystem. **TIBET is 100% server-agnostic**.
+<img alt="TDS Startup" src="./images/tds_startup.png"/>
+---
+<div width="100%" align="center">TDS Startup</div><br/>
 
 We use the TDS in our daily development and as the default server for our
 Enterprise clients. **It might be optional but it's powerful,
 extensible, and supported**.
+
+---
 
 ### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
 
@@ -27,15 +32,45 @@ extensible, and supported**.
 - Powerful Node.js/Express server with modular, plugin-based architecture.
 - Pre-configured plugins for security, authentication, logging, and more.
 - Specialized plugins supporting interactive development via TIBET Sherpa.
-- Fully integrated with CouchDB, allowing for easy "full stack" development.
+- Fully integrated with CouchDB for a full TIBET+Express+Couch (TEC) stack.
 - Fully supported as part of the overall TIBET ecosystem.
+
+<a name="tl" href="#"></a>
+## tl;dr
+
+The TDS is an **optional** part of TIBET's ecosystem. **TIBET is 100% server-agnostic**.
+
+To use the TDS with your project use one of the `tibet clone` dna values which
+includes a server component: `default`, `couch`, etc.
+
+```bash
+tibet clone {{appname}}
+cd {{appname}}
+tibet init
+```
+
+From an initialized project, start the server using the `tibet start` command:
+
+```bash
+tibet start
+```
+
+You can adjust the startup port using the --port flag:
+
+```
+tibet start --port 1234
+```
+
+Use the `tibet config` command to view/adjust TDS configuration parameters:
+
+```
+tibet config tds.port=1234
+```
 
 ---
 
 <a name="toc" href="#"></a>
-## Contents
-
-#### [tl;dr](#tl)
+## In Depth
 
 #### [TDS Cookbook](#cookbook)
 
@@ -54,41 +89,6 @@ extensible, and supported**.
 
 ---
 
-<a name="tl" href="#"></a>
-## tl;dr
-
----
-
-```bash
-$ tibet start
-
-                                 ,`
-                           __,~//`
-  ,///,_            .~////////'`
- '///////,       //////''`
-        '//,   ///'`
-           '/_/'
-             `
-   ////////////////////     ///////////////////  ////
-   `//'````````````///      `//'```````````````  '''
-    /`              //       /'
-   /                //      '/
-  ,/____             /'    ,/_____
- ////////;,,,_       //   ,//////////;,_
-            '`'/,_   '/              `'///,_
-                `'/,_ /                   '//,
-                   '/,/,                    '/_
-                     `/,                     `/,
-                       '                      `/
-                                              '/
-                                               /
-                                               '
-
-info: hello 0.1.0 (development) running on TIBET at http://127.0.0.1:1407
-```
-
----
-
 <a name="cookbook" href="#"></a>
 ## TDS Cookbook
 
@@ -100,7 +100,7 @@ Use the `tibet start` command to start the TDS.
 You can use `tibet start --help` to get the current set of options:
 
 ```text
-$ tibet start --help
+tibet start --help
 
 TIBET-START(1)                                                                            TIBET-START(1)
 
@@ -136,7 +136,7 @@ By default the TDS uses port `1407` and will output the current application
 name, version, and 'environment' (env), along with the launch URL:
 
 ```
-$ tibet start
+tibet start
 
 ...snipped...
 
@@ -150,7 +150,7 @@ The server doens't require any special process to stop it. You can use `^C` or
 whatever is appropriate for your particular platform:
 
 ```bash
-$ ^C
+^C
 ```
 
 <a name="tdscfg" href="#"></a>
@@ -163,7 +163,7 @@ Use the `tibet config` command to query or configure TDS settings.
 Supply a single value to the `tibet config` command:
 
 ```
-$ tibet config tds.port
+tibet config tds.port
 1407
 ```
 
@@ -176,7 +176,7 @@ block.
 Querying for all TDS settings via `tibet config tds`:
 
 ```
-$ tibet config tds
+tibet config tds
 {
     "tds.auth.strategy": "tds",
     "tds.cli.uri": "/_tds/cli",
@@ -234,7 +234,7 @@ $ tibet config tds
 
 Set a value using `tibet config {{param}}={{value}}`:
 ```
-$ tibet config tds.port=2345
+tibet config tds.port=2345
 2345
 ```
 
@@ -254,13 +254,13 @@ access to this file.
 You can change the port for one-time startup using the --tds.port option:
 
 ```
-$ tibet start --tds.port 3456
+tibet start --tds.port 3456
 ```
 
 To change the port for a project permanently use the `tibet config` command:
 
 ```
-$ tibet config tds.port=3456
+tibet config tds.port=3456
 ```
 
 <a name="level" href="#"></a>
@@ -269,13 +269,13 @@ $ tibet config tds.port=3456
 To change the logging level for a single session use the --tds.log.level flag:
 
 ```
-$ tibet start --tds.log.level DEBUG
+tibet start --tds.log.level DEBUG
 ```
 
 To change the level for a project permanently use the `tibet config` command:
 
 ```
-$ tibet config tds.log.level=DEBUG
+tibet config tds.log.level=DEBUG
 ```
 
 ---
@@ -455,18 +455,4 @@ are _never_ done.
 ###### tds-webdav
 
 The `tds-webdav` plugin provides simple WebDAV support. It's currently disabled.
-
-<a name="summ" href="#"></a>
-## Summary
-
-While TIBET is primarily a client-side technology there are good reasons to
-provide an optional full-stack server:
-
-- Browser security limitations severely restrict file-launched applications.
-- Traditional web servers are often encumbered by heavy templating engines.
-- Department-level applications and sales demos don't need a heavy server.
-- Our goals for interactive development benefit from Client/Server integration.
-
-The TIBET Data Server (TDS) is our response; a production-ready Node.js
-server optimized for use with a powerful, offline-capable client like TIBET.
 

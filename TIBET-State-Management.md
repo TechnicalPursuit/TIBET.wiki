@@ -13,9 +13,16 @@ target="_blank" href="TIBET-Signaling">TIBET Signaling</a>. Signaling in TIBET
 is state-aware meaning application state is used during handler lookup, a key
 feature that lets you organize and specialize handlers by state.
 
-Signal and state integration extends to TIBET's routing infrastructure,
+Signal and state integration also extends to TIBET's routing infrastructure,
 allowing your application to synchronize its current state with the
 current client-side route.
+
+---
+<img alt="TIBET State Machine Overview" src="./images/statemachine_overview.png"/>
+---
+<div width="100%" align="center">TIBET State Machine Overview</div><br/>
+
+---
 
 ### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
 
@@ -28,12 +35,44 @@ current client-side route.
 - Handler-driven transition guards and transition execution functions.
 - Integrated with URI Router to manage routes and states consistently.
 
+<a name="tl" href="#"></a>
+## tl;dr
+
+TIBET lets you create `TP.core.StateMachine` instances and define their states,
+triggers, transitions, and guard functions. As a state machine receives input
+it signals various events such as `StateEnter` and `StateExit`. The
+`TP.core.StateResponder` trait can be mixed in to any type to help it process
+these signals easily and effectively.
+
+For convenience, the `TP.core.Controller` type, `TP.core.Application`'s
+supertype, mixes in `TP.core.StateResponder`, allowing controllers and the
+application instance to function effectively with state machines. TIBET
+applications integrate route change notification with matching state names to
+synchronize your current route and state.
+
+A viable state machine requires a start state and a final state. Most state
+machines will include a number of other "normal" states which can cycle during
+application operation indefinitely. Each potential transition can be guarded
+implicitly by defining specific trigger requirements for that transition or
+explicitly via a guard function.
+
+Triggers (TIBET Signals) are observed by `TP.core.StateMachine` and used to
+cause re-evaluation of the current machine state. If a signal doesn't cause a
+transition it is provided as 'state input' allowing state responders to be fed
+trigger-related activity.
+
+Changes in the URL bar (triggered by `TP.sys.setRoute` or the user) trigger
+activation of the URIRouter. `RouteChange` signals are observed by the
+`TP.core.Application` and used to update the current application state machine
+if one is defined.
+
+Other examples of state machines in TIBET can be found in the Sherpa/TDC
+keyboard handler logic and in TIBET's drag-and-drop code.
+
 ---
 
 <a name="toc" href="#"></a>
-## Contents
-
-#### [tl;dr](#tl)
+## In Depth
 
 #### [State Management Cookbook](#cookbook)
 
@@ -54,48 +93,6 @@ current client-side route.
 - [Constructing A Responder Instance](#responderinit)
 
 ##### [State Signals](#statesigs)
-
-
----
-
-<a name="tl" href="#"></a>
-## tl;dr
-
-TIBET lets you create `TP.core.StateMachine` instances and define their states,
-triggers, transitions, and guard functions. As a state machine receives input
-it signals various events such as `StateEnter` and `StateExit`. The
-`TP.core.StateResponder` trait can be mixed in to any type to help it process
-these signals easily and effectively.
-
-For convenience, the `TP.core.Controller` type, `TP.core.Application`'s
-supertype, mixes in `TP.core.StateResponder`, allowing controllers and the
-application instance to function effectively with state machines. TIBET
-applications integrate route change notification with matching state names to
-synchronize your current route and state.
-
----
-<img alt="TIBET State Machine Overview" src="./images/statemachine_overview.png"/>
----
-<div width="100%" align="center">TIBET State Machine Overview</div><br/>
-
-A viable state machine requires a start state and a final state. Most state
-machines will include a number of other "normal" states which can cycle during
-application operation indefinitely. Each potential transition can be guarded
-implicitly by defining specific trigger requirements for that transition or
-explicitly via a guard function.
-
-Triggers (TIBET Signals) are observed by `TP.core.StateMachine` and used to
-cause re-evaluation of the current machine state. If a signal doesn't cause a
-transition it is provided as 'state input' allowing state responders to be fed
-trigger-related activity.
-
-Changes in the URL bar (triggered by `TP.sys.setRoute` or the user) trigger
-activation of the URIRouter. `RouteChange` signals are observed by the
-`TP.core.Application` and used to update the current application state machine
-if one is defined.
-
-Other examples of state machines in TIBET can be found in the Sherpa/TDC
-keyboard handler logic and in TIBET's drag-and-drop code.
 
 ---
 
@@ -446,8 +443,4 @@ sections below.
 
 ##### TP.sig.StateTransition
 
-
-
-<a name="summ" href="#"></a>
-## Summary
 

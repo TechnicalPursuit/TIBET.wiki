@@ -1,47 +1,90 @@
-Before the advent of the web enterprise applications were built largely with a
-two-tier architecture referred to as Client/Server. The servers? Relational
-databases like Oracle, Ingres, and DB2. The clients? Desktop applications built
-with tools like PowerBuilder, Delphi, Visual C++, etc. On the wire? Just data
-sent on transactional boundaries.
+Before the advent of the web, enterprise applications were built largely with a
+two-tier architecture known as Client/Server. The servers? Relational databases
+like Oracle, Ingres, and DB2. The clients? Desktop applications built with tools
+like PowerBuilder, Delphi, Visual C++, etc. On the wire? Just data sent on
+transactional boundaries.
 
 Today's terminology of microservices, REST APIs, and NoSQL tend to obscure it,
-but the web is returning to this classical Client/Server model, one where
-powerful clients (HTML5 browsers) access [micro]services (via REST) and the
-content on the wire is data (XML or JSON documents) sent on transactional
-boundaries.
+but the web is slowly returning to a version of the Client/Server model, one
+where powerful clients (HTML5 browsers) access stored procedures (RESTful
+microservices) and the content on the wire (XML or JSON documents) is data sent
+on transactional boundaries.
 
-CouchDB was designed specifically for this post-web Client/Server era. It's a
+CouchDB was designed specifically for this Web Client/Server era. It's a
 NoSQL database that communicates via HTTP and JSON. A database with built-in
 replication, versioning, and change notification. A database whose views,
 queries, and procedures are written in JavaScript. A database that can host
 web applications itself.
 
-Combining TIBET with CouchDB makes good technical and business sense.
+---
+<img alt="TIBET+CouchDB" src="./images/couchdb_launch.png"/>
+---
+<div width="100%" align="center">TIBET+CouchDB Example</div><br/>
 
-With fewer moving parts your development, deployment, and production operation
-are simplified. With a classical Client/Server architecture you get increased
-scalability, increased fault tolerance, faster development, and lower total cost
-of ownership. With TIBET's development approach you can progress seamlessly from
-prototype to production, from demo app to department app to Cloud app.
+The screen above shows a typical TIBET project startup page but a closer look
+shows this application launched directly from CouchDB, with no application
+server or other components required. TIBET handles the client load, CouchDB
+handles the session, storage, sharding, and scaling. Add in an nginx
+reverse proxy and you're good to go.
+
+---
 
 ### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
 
 <a name="wins" href="#"></a>
 ## wins
 
-- Pure Client/Server architecture which eliminates complexity and overhead.
+- Web Client/Server architecture which eliminates complexity and overhead.
 - Cluster-capable server with built-in conflict detection and replication.
 - Standalone-capable client with ability to run offline and sync when online.
 - Integrated lightweight workflow via the <a target="_blank"
 href="TIBET-Workflow">TIBET Workflow System (TWS)</a>.
 - Fully supported as part of the overall TIBET ecosystem.
 
+<a name="tl" href="#"></a>
+## tl;dr
+
+**Combining TIBET with CouchDB makes good technical and business sense.**
+
+TIBET+CouchDB provides a pure Client/Server approach to modern web development.
+CouchDB provides clustering, versioning, replication, and change notification.
+TIBET provides client-side storage, offline operation, online sync'ing, and a
+framework powerful enough to build Client/Server web applications from scratch.
+
+You can launch TIBET applications directly from CouchDB, eliminating
+the application server entirely. By leveraging NGINX for reverse proxying
+and caching you get a simple, secure, scalable, web solution with minimum
+complexity and maximum utility.
+
+With fewer moving parts your development, deployment, and production operation
+are simplified. With a more distributed architecture you get increased
+scalability, increased fault tolerance, faster development, and lower total cost
+of ownership. With TIBET's development approach you can progress seamlessly from
+prototype to production, from demo app to department app to Cloud app.
+
+Creating a TIBET+CouchDB project is as easy as:
+
+```
+tibet clone {{appname}} --dna couch
+cd {{appname}}
+tibet init
+```
+
+TIBET makefile targets provide support for creating, updating, and removing your
+database as needed:
+
+```
+tibet createdb
+
+tibet pushdb
+
+tibet removedb
+```
+
 ---
 
 <a name="toc" href="#"></a>
-## Contents
-
-#### [tl;dr](#tl)
+## In Depth
 
 #### [TIBET+CouchDB Cookbook](#cookbook)
 
@@ -64,30 +107,6 @@ href="TIBET-Workflow">TIBET Workflow System (TWS)</a>.
 - [Adding CORS Support](#cors)
 
 #### [Summary](#summ)
-
----
-
-<a name="tl" href="#"></a>
-## tl;dr
-
-TIBET+CouchDB provides a pure Client/Server approach to modern web development.
-CouchDB provides clustering, versioning, replication, and change notification.
-TIBET provides client-side storage, offline operation, online sync'ing, and a
-framework powerful enough to build Client/Server web applications from scratch.
-
-You can launch TIBET applications directly from CouchDB, eliminating
-the application server entirely. By leveraging NGINX for reverse proxying
-and caching you get a simple, secure, scalable, web solution with minimum
-complexity and maximum utility.
-
----
-<img alt="TIBET+CouchDB" src="./images/couchdb_launch.png"/>
----
-<div width="100%" align="center">TIBET+CouchDB Example</div><br/>
-
-If you look closely above you'll notice we've launched this TIBET application
-directly from the CouchDB database...an example of what's often referred to as
-a 'CouchApp'.
 
 ---
 
@@ -363,18 +382,4 @@ Workflow System (TWS)</a> for details.
 ##### Adding CORS Support
 
 See `https://github.com/pouchdb/add-cors-to-couchdb`
-
-<a name="summ" href="#"></a>
-## Summary
-
-TIBET+CouchDB provides a pure Client/Server approach to modern web development.
-CouchDB provides clustering, versioning, replication, and change notification.
-TIBET provides client-side storage, offline operation, online sync'ing, and a
-framework powerful enough to build Client/Server web applications from scratch.
-
-Combining TIBET with CouchDB makes good technical and business sense. With fewer
-moving parts development, deployment, and production operation are simplified.
-With a classical Client/Server architecture you get increased scalability,
-increased fault tolerance, faster development, and lower total cost of
-ownership.
 

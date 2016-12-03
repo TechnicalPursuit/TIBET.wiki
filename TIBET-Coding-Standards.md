@@ -1,20 +1,28 @@
-The great thing about web technologies is that they're universally dynamic,
-flexible languages with a lot of expressive power. The down side is they demand
-discipline.
-
-Unlike languages where a compiler can save you from yourself early on,
-JavaScript, HTML, and CSS offer little or no support and the browsers don't
-help. In fact, you'd almost swear everything involved in web development is
-conspiring against you and introducing subtle bugs while you're not
-looking...hence the discipline requirement.
+The great thing about the core web languages is that they're dynamic, flexible
+languages with a lot of expressive power. The down side is they demand
+discipline if you're going to avoid some of the common bugs and inconsistencies
+they contain.
 
 This document lists the coding standards we've arrived at over our almost 20
 years developing software for the web, standards that helped TIBET survive
-17 years of browser and web standards evolution with minimal impact.
+two decades of browser and web standard evolution with minimal impact.
 
-Like any set of coding standards these will undoubtedly cause heated discussion
+Reading these you might consider some of these archaic or unnecessary, and with
+some of them you'd be right with respect to modern browsers. Some of these rules
+arose from our work porting TIBET from everything from IE4 to Edge and simply
+put, they work.
+
+<img alt="Coding Sample" src="./images/coding_sample.png"/>
+---
+<div width="100%" align="center">Sample TIBETan JS</div><br/>
+
+Like any set of coding standards ours will undoubtedly cause heated discussion
 and dissent in some cases. That's fine, they're _our_ standards not yours. Take
 them or leave them, if you "use the source" you'll see them in TIBET.
+
+---
+
+### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
 
 <a name="wins" href="#"></a>
 ## wins
@@ -22,17 +30,39 @@ them or leave them, if you "use the source" you'll see them in TIBET.
 - Minimize errors due to JavaScript's unique idiosyncrasies.
 - Minimize errors from browser quirks or markup glitches.
 - Minimize code by leveraging modern CSS to the fullest.
-- Maximize use of tools to actually _enforce_ chosen standards.
+- Maximize use of tools to enforce chosen coding standards.
 - Write code maintainable by large-scale development teams.
+
+<a name="tl" href="#"></a>
+## tl;dr
+
+Your coding standard is the one your tools enforce. Here are ours :).
+
+##### JavaScript (ESLint)
+
+For our JavaScript standard see
+[TIBET's `.eslintrc` file](https://github.com/TechnicalPursuit/TIBET/blob/develop/.eslintrc).
+
+##### XHTML (xmllint, Xerces)
+
+Yes, XHTML, emphasis on the X. TIBET is an XML platform in part so we can verify
+markup using XML tools including well-formed checks and XMLSchema if desired.
+Using XML also allows us to integrate common XML formats like RSS, KML, XMPP,
+XBRL, etc. without using templating, speeding performance and enhancing
+interoperability.
+
+##### CSS (less, CSSLint)
+
+We use `less` for authoring (and support it client-side in the Sherpa). We also
+optionally run CSSLint (which is frankly not up to the ESLint level and needs to
+be).
 
 ---
 
 <a name="toc" href="#"></a>
-## Contents
+## In Depth
 
-#### [tl;dr](#tl)
-
-#### [Cookbook](#cookbook)
+#### [Coding Cookbook](#cookbook)
 
 ##### [JavaScript](#javascript1)
 
@@ -88,30 +118,8 @@ them or leave them, if you "use the source" you'll see them in TIBET.
 
 ---
 
-<a name="tl" href="#"></a>
-## tl;dr
-
-Your coding standard is the one your tools enforce. Here are ours.
-
-##### JavaScript (ESLint)
-
-For our JavaScript standard see
-[TIBET's `.eslintrc` file](https://github.com/TechnicalPursuit/TIBET/blob/develop/.eslintrc).
-
-##### XHTML (xmllint, Xerces)
-
-Yes, XHTML, emphasis on the X. TIBET is an XML platform in part so we can verify
-markup using XML tools including well-formed checks and XMLSchema if desired.
-
-##### CSS (less, CSSLint)
-
-We use `less` for authoring in most cases, but we also optionally run
-CSSLint (which is frankly not up to the ESLint level and needs to be).
-
----
-
 <a name="cookbook" href="#"></a>
-## Cookbook
+## Coding Cookbook
 
 <a name="javascript1" href="#"></a>
 ### JavaScript
@@ -284,9 +292,8 @@ if (TP.isValid(param)) {
 Not this:
 
 ```js
-// NO!
-if (param) {
-    //  You can end up here if param is 0, "", or a number of other 'falsey' values.
+if (param === null || param === undefined) {
+    ...
 }
 ```
 
@@ -368,7 +375,7 @@ Not this:
 
 ```js
 if (array1 == array2) {
-  ... // This will _never_ be invoked.
+  ... // This will never be invoked.
 }
 ```
 
@@ -470,7 +477,8 @@ future TIBET lint checks are planned which will allow you verify conformance.
 
 ###### Namespaces
 
-Namespaces should be lowercase and descend from the top-level `TP` or `APP` global.
+Namespaces should be lowercase and descend from the top-level `TP` or `APP`
+global provided by the core TIBET framework.
 
 This:
 
@@ -492,7 +500,7 @@ NOTE: The `TP` global is reserved for use by the TIBET library For your projects
 you should be using the `APP` global:
 
 ```js
-APP.mycorp
+APP.mycorp.*
 ```
 
 ###### Types
@@ -547,7 +555,7 @@ myObject.atPut(someIndex, someValue);   // TIBET
 <a name="gettersetter" href="#"></a>
 ##### Using get('foo') and set('foo').
 
-Best practice in TIBET development is to access object attributes by calling
+TIBET development accesses object attributes by calling
 `get()` or `set()` rather than doing a direct slot access.
 
 This:
@@ -579,8 +587,8 @@ employee.lastname = 'Smith';
 In the former case TIBET's `get()` call will optimize access to the attribute
 while offering some level of encapsulation.
 
-In the later case TIBET will ensure that the value is actually changing and if s
-will automatically signal a Change to any observers.
+In the later case TIBET will ensure that the value is actually changing and if
+so will automatically send a `Change` signal to any observers.
 
 <a name="get" href="#"></a>
 ##### Using `get()` vs. `$get()`.
@@ -623,8 +631,9 @@ call a fully-formed accessor method from within the type itself. This allows the
 type to leverage the accessor without imposing an API dependency.
 
 If you're concerned about performance don't be. Firstly, function calls of this
-type are exceptionally fast. Secondly, a simple pass through a processor could
-easily expand `get('foo')` calls into `getFoo()` for production code deployment.
+type are exceptionally fast. Secondly, a simple pass through a (future)
+pre-processor can easily expand `get('foo')` calls into `getFoo()` for
+production code deployment.
 
 For more information about a variety of differences between regular JS and
 TIBET, see [TIBET For Javascript Programmers](TIBET-For-JavaScript-Programmers).
@@ -665,7 +674,7 @@ In short:
 - element and attribute names should be lowercase,
 - attribute values should always be quoted,
 - non-empty elements require end tags: `<foo>stuff</foo>`,
-- empty elements also require end tags: `<foo/>` or `<foo></foo>`.
+- empty elements also require end tags: `<foo/>` or `<foo></foo>` as needed.
 
 <a name="508" href="#"></a>
 ##### Target Section 508 and other accessibility standards.
@@ -765,7 +774,7 @@ Always check using a node’s `.nodeType` to ensure it's type 1
 (`Node.ELEMENT_NODE`).
 
 <a name="namespaces" href="#"></a>
-##### Don’t assume namespace handling is correct.
+##### Don’t assume JS namespace handling is correct.
 
 At the time of this writing XML namespace support in the various browsers was
 spotty and error prone. Moreover it is inconsistent between the major browsers.
@@ -777,8 +786,8 @@ functions to help ensure namespaces are properly dealt with.
 <a name="domiter" href="#"></a>
 ##### Don’t manipulate the DOM while iterating over childNodes.
 
-Certain DOM collections (for instance, the `.childNodes` nodelist for an
-element) is mutable and can cause problems if you alter an element’s structure
+Certain DOM collections (e.g. the `.childNodes` nodelist for an
+element) are mutable and cause problems if you alter an element’s structure
 while iterating. The best approach is to either make a copy of the list or use
 traversal tied to a query such as `.nextSibling`.
 
@@ -789,8 +798,8 @@ Performance is significantly higher when avoiding UI reflow due to constant
 `.appendChild` calls. When using the DOM to construct UI elements, build them
 offscreen in a document fragment created for that purpose and append once.
 
-NOTE that in some cases it’s even faster to use `.innerHTML`, although that’s not
-officially a standardized DOM call. It is supported in most major browser
+NOTE that in some cases it’s even faster to use `.innerHTML`, although that’s
+not officially a standardized DOM call. It is supported in most major browser
 platforms now, though.
 
 <a name="xslt" href="#"></a>
@@ -798,7 +807,7 @@ platforms now, though.
 
 Processing XML (or XHTML for that matter) is significantly faster using XSLT
 than native JavaScript. Whenever possible you should try to leverage XSLT,
-particularly for larger data sets.
+particularly for larger data sets. TIBET has full support for XSLT v1 built-in.
 
 <a name="domwrappers" href="#"></a>
 ##### Encapsulate, encapsulate, encapsulate.
@@ -881,7 +890,7 @@ Not this:
 width: 10;
 ```
 
-When the value is `0` you can leave of the units.
+When the value is `0` you can leave off the units.
 
 <a name="cellspacing" href="#"></a>
 ##### Use `cellspacing="0"` on `<table>` and CSS for the rest.

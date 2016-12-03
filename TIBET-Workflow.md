@@ -7,6 +7,24 @@ HTTP support, change notification, etc.) with features of the
 TDS and TIBET to create a scalable and fault-tolerant foundation for
 workflow-driven web services.
 
+---
+<img alt="TIBET Workflow" src="./images/workflow_overview.png"/>
+---
+<div width="100%" align="center">Workflow Overview</div><br/>
+
+CouchDB provides the data storage and change notification features which drive
+TWS operation. Storage of a new job document triggers flow activation. As each
+task completes and updates the database a new change notification is generated
+which triggers activation of the next task. All operation is done in response to
+changes to persistent state in CouchDB so task and workflow state are never
+lost.
+
+Scripting together individual task (microservice) plugins in the form of
+workflows allows you to leverage services in a highly-configurable and
+composable fashion.
+
+---
+
 #### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
 
 <a name="wins" href="#"></a>
@@ -18,12 +36,29 @@ workflow-driven web services.
 - Fully extensible via micro-services written in simple JS.
 - Fully supported as part of the overall TIBET ecosystem.
 
+<a name="tl" href="#"></a>
+## tl;dr
+
+The TIBET Workflow System (TWS) is a built-in feature of the TDS which supports
+micro-service workflows or `flows`. Individual flows are composed of one or more
+`tasks`. Tasks can take any form. Samples are sending email, storing data via
+AWS, or performing credit card transactions. Writing your own tasks is simple,
+letting you keep your server-side logic highly composable and customizable.
+
+Once you've created the proper `task` and `flow` documents in CouchDB and
+activated the TWS any new `job` document which is stored will trigger activation
+of the associated `flow` and its related `task` operations.
+
+Parameters can be passed in the `job` for individual `task` steps. Default
+parameters are drawn from the `task` and `flow` document templates.
+
+Each `job` gets a unique copy of the `task` and `flow` information so you have
+full audit trails for every `job`.
+
 ---
 
 <a name="toc" href="#"></a>
-## Contents
-
-#### [tl;dr](#tl)
+## In Depth
 
 #### [TWS Cookbook](#cookbook)
 
@@ -61,33 +96,6 @@ workflow-driven web services.
 - [Tasks](#internaltasks)
 - [Flows](#internalflows)
 - [Jobs](#internaljobs)
-
----
-
-<a name="tl" href="#"></a>
-## tl;dr
-
-The TIBET Workflow System (TWS) is a built-in feature of the TDS which supports
-micro-service workflows or `flows`. Individual flows are composed of one or more
-`tasks`. Tasks can take any form. Samples are sending email, storing data via
-AWS, or performing credit card transactions. Writing your own tasks is simple,
-letting you keep your server-side logic highly composable and customizable.
-
-CouchDB provides the data storage and change notification features which drive
-TWS operation. Storage of a new job document triggers flow activation. As each
-task completes and updates the database a new change notification is generated
-which triggers activation of the next task. All operation is done in response to
-changes to persistent state in CouchDB so task and workflow state are never
-lost.
-
----
-<img alt="TIBET Workflow" src="./images/workflow_overview.png"/>
----
-<div width="100%" align="center">Workflow Overview</div><br/>
-
-Scripting together individual task (microservice) plugins in the form of
-workflows allows you to leverage services in a highly-configurable and
-composable fashion.
 
 ---
 

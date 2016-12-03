@@ -1,9 +1,4 @@
-TIBET is at its heart a client-side framework, so much so it can run without a
-server of any kind, launching directly from the file system, Electron, or a
-sandboxed environment where server-side code development either isn't required
-or is perhaps unsupported.
-
-We've built TIBET by launching it from the file system rather than a web server,
+We built TIBET by launching it from the file system rather than a web server,
 in part to ensure we never became dependent on services or features that would
 be unavailable should the network fail. That approach also makes TIBET "zero
 server" capable.
@@ -11,6 +6,26 @@ server" capable.
 TIBET comes with three prebuilt project DNA templates supporting a zero-server
 approach to project or demo development: `electron`, `ghpages`, and `noserver`.
 
+The `electron` DNA lets you build desktop apps on top of the <a target="_blank"
+href="http://electron.atom.io/">Electron platform</a>, a powerful combination of
+Node.js and Chrome we highly recommend.
+
+---
+<img alt="TIBET+Electron" src="./images/electron_overview.png"/>
+---
+<div width="100%" align="center">TIBET+Electron Example</div><br/>
+
+Our `ghpages` (<a target="_blank" href="https://pages.github.com/">GitHub
+Pages</a>) DNA lets you build lightweight applications or demos that can deploy
+to and run from GitHub (an example of a sandboxed environment).
+
+The `noserver` DNA is a browser-only DNA that lets you run a local desktop
+application provided you adhere to the security restrictions of your particular
+browser.
+
+
+
+---
 
 ### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
 
@@ -23,12 +38,27 @@ approach to project or demo development: `electron`, `ghpages`, and `noserver`.
 - Use interactive development tools for faster desktop app development.
 - Fully supported as part of the overall TIBET ecosystem.
 
+<a name="tl" href="#"></a>
+## tl;dr
+
+TIBET applications are fully capable of running offline full time. In support of
+this functionality TIBET's `clone` command provides 3 'zero server' options for
+your project DNA: `electron`, `ghpages`, and `noserver`.
+
+Create your 'zero-server' application project using `tibet clone`:
+
+```
+tibet clone {{appname}} --dna [electron|ghpages|noserver]
+cd {{appname}}
+tibet init
+```
+
+Develop using TIBET as you normally would for any other project :).
+
 ---
 
 <a name="toc" href="#"></a>
-## Contents
-
-#### [tl;dr](#tl)
+## In Depth
 
 #### [Zero-Server Cookbook](#cookbook)
 
@@ -44,36 +74,6 @@ approach to project or demo development: `electron`, `ghpages`, and `noserver`.
 - [Testing Your Zero-Server App](#test)
 
 ##### [File-based Security](#security)
-
-##### [Summary](#summ)
-
----
-
-<a name="tl" href="#"></a>
-## tl;dr
-
-TIBET applications are fully capable of running offline full time. In support of
-this functionality TIBET's `clone` command provides 3 'zero server' options for
-your project DNA: `electron`, `ghpages`, and `noserver`.
-
-Electron DNA lets you build desktop apps on top of the <a target="_blank"
-href="http://electron.atom.io/">Electron platform</a>, a powerful combination of
-Node.js and Chrome supporting Windows, Mac, and Linux.
-
-Our `ghpages` (<a target="_blank" href="https://pages.github.com/">GitHub
-Pages</a>) DNA lets you build lightweight applications or demos that can deploy
-to and run from GitHub (an example of a sandboxed environment).
-
-The `noserver` DNA is a browser-only DNA that lets you run a local desktop
-application provided you adhere to the security restrictions of your particular
-browser.
-
----
-<img alt="TIBET+Electron" src="./images/electron_overview.png"/>
----
-<div width="100%" align="center">TIBET+Electron Example</div><br/>
-
-The sample above shows a TIBET application running in the Electron environment.
 
 ---
 
@@ -261,23 +261,4 @@ Chrome requires the following to allow file-system launching:
 
 NOTE that these options may change from version to version. You should confirm
 the requirements specific to the browser(s) you are targeting.
-
-<a name="summ" href="#"></a>
-## Summary
-
-TIBET applications are fully capable of running offline full time. In support of
-this functionality TIBET's `clone` command provides 3 'zero server' options for
-your project DNA: `electron`, `ghpages`, and `noserver`.
-
-Electron DNA lets you build desktop apps on top of the <a target="_blank"
-href="http://electron.atom.io/">Electron platform</a>, a powerful combination of
-Node.js and Chrome supporting Windows, Mac, and Linux.
-
-Our `ghpages` (<a target="_blank" href="https://pages.github.com/">GitHub
-Pages</a>) DNA lets you build lightweight applications or demos that can deploy
-to and run from GitHub (an example of a sandboxed environment).
-
-The `noserver` DNA is a browser-only DNA that lets you run a local desktop
-application provided you adhere to the security restrictions of your particular
-browser.
 

@@ -3,11 +3,14 @@ Smalltalk, Morphic, and similar environments. The goal of the Sherpa is to
 support an interactive, in-situ development flow that eliminates reload
 cycles and file-centric thinking.
 
-TIBET knows what file loaded each type and method, what template is responsible
-for each UI element, what CSS files affect each DOM element. The Sherpa
-leverages this information to streamline your workflow, letting you simply point
-to an element and instantly access, alter, and save changes to its template,
-style, and methods.
+The basic design of the Sherpa is modeled on the concept of a "heads-up display"
+or HUD. As you work the HUD display of your DOM, CSS, signaling, binds, etc.
+are updated in real-time, allowing you to edit in a fine-grained,
+context-sensitive fashion.
+
+<img alt="Sherpa Overview" src="./images/sherpa_overview.png"/>
+---
+<div width="100%" align="center">Sherpa Overview</div><br/>
 
 All edits you make in the client via the Sherpa can be applied temporarily to
 the client for review and testing, then pushed to the server for permanent
@@ -20,6 +23,7 @@ With the Sherpa you build your application interactively, from the top down,
 adding detail with each iteration, working with a running application the entire
 time.
 
+---
 
 ### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
 
@@ -31,17 +35,6 @@ time.
 - Add new tags, types, etc. without leaving your running application.
 - Source edits automatically sync between client and server without reload.
 - Extensible development framework supporting new inspectors, editors, etc.
-
----
-
-<a name="toc" href="#"></a>
-## Contents
-
-#### [tl;dr](#tl)
-
-#### [Sherpa&trade; Cookbook](#cookbook)
-
----
 
 <a name="tl" href="#"></a>
 ## tl;dr
@@ -58,10 +51,6 @@ to truly flow.
 Launch TIBET with a development profile to load the Sherpa and use Alt-Up to
 activate it. The Sherpa will slide in around your application, providing a kind
 of heads-up display for TIBET developers as the initial screen below shows:
-
-<img alt="TIBET Sherpa" src="./images/sherpa_overview.png"/>
----
-<div width="100%" align="center">Sherpa&trade; Overview</div><br/>
 
 Corner elements of the Sherpa house modal tools which slide out diagonally to
 expose functionality. In the sample below the About panel is open:
@@ -121,11 +110,14 @@ The best way to learn about the Sherpa is to [**see it in action**](https://www.
 
 ---
 
+<a name="toc" href="#"></a>
+## In Depth
+
+#### [Sherpa&trade; Cookbook](#cookbook)
+
+---
+
 <a name="cookbook" href="#"></a>
 ## Sherpa&trade; Cookbook
-
-
-
-
 
 

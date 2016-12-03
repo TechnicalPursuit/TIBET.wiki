@@ -1,5 +1,5 @@
 TIBET isn't JavaScript, it's just written in it. While that sounds extreme,
-it's better to start with this extreme standpoint and work our way
+it's better to start with this standpoint and work our way
 back to reality.
 
 In reality, TIBET _is_ just JavaScript, there's no TIBET compiler or
@@ -8,12 +8,18 @@ interpreter, no build or reload delays, no fussing with source maps. TIBET is
 ease of maintenance.
 
 That said, TIBET does require you to use APIs designed to support those goals,
-APIs that replace many of the standard JavaScript keywords with functions and
-methods that avoid common issues with authoring in standard JavaScript.
+APIs that replace many of the standard JavaScript keywords with methods that
+avoid common issues with authoring in standard JavaScript.
+
+<img alt="Coding Sample" src="./images/coding_sample.png"/>
+---
+<div width="100%" align="center">Sample TIBETan JS</div><br/>
 
 Over our almost 20 years developing enterprise-class applications for the web
 we've found these changes to be critical to maintaining, extending, and evolving
 the TIBET platform and its applications with a minimum of overhead.
+
+---
 
 <a name="wins" href="#"></a>
 ## wins
@@ -24,12 +30,41 @@ the TIBET platform and its applications with a minimum of overhead.
 - Avoid compiler and source map overhead and leverage HTML5 browsers.
 - Leverage common APIs for collections, comparisons, etc.
 
+<a name="tl" href="#"></a>
+## tl;dr
+
+In return for a significant increase in power, control, and maintainability,
+TIBET requires you to make some changes in your approach to JavaScript coding.
+
+In extreme form the quick summary of these changes is:
+
+- Don't use functions as types.
+- Don't use `typeof` or `instanceof`.
+- Don't use `new`.
+- Don't access a property directly.
+- Don't use `{}` as a hash/dictionary.
+- Don't use `for/in`.
+
+TIBET provides much more powerful replacements, namely:
+
+- `defineSubtype` and `addTraits`
+- `isType`, `isKindOf`, `isMemberOf`, etc.
+- `construct` (a pairing of `alloc` and `init`)
+- `get()` and `set()` methods with dynamic method lookup
+- `TP.core.Hash` (`TP.hc`) and its collection API support
+- TIBET's `perform`, `collect`, `select`, `detect`, `reject`, etc.
+
+By encapsulating keyword-based operations behind a method-based API TIBET is
+able to adjust to evolving standards, adapt to release-specific bugs, and
+capture critical metadata which supports advanced tooling and streamlined
+authoring.
+
+---
+
 <a name="toc" href="#"></a>
-## Contents
+## In Depth
 
-#### [tl;dr](#tl)
-
-#### [Cookbook](#cookbook)
+#### [JS Cookbook](#cookbook)
 
 ##### [Modules](#modules1)
 - [Don't use 'module' boilerplate in source files.](#boilerplate)
@@ -70,34 +105,8 @@ the TIBET platform and its applications with a minimum of overhead.
 
 ---
 
-<a name="tl" href="#"></a>
-## tl;dr
-
-In return for a significant increase in power, control, and maintainability,
-TIBET requires you to make some changes in your approach to JavaScript coding.
-
-In extreme form the quick summary of these changes is:
-
-- Don't use functions as types.
-- Don't use `typeof` or `instanceof`.
-- Don't use `new`.
-- Don't access a property directly.
-- Don't use `{}` as a hash/dictionary.
-- Don't use `for/in`.
-
-TIBET provides much more powerful replacements, namely:
-
-- `defineSubtype` and `addTraits`
-- `isType`, `isKindOf`, `isMemberOf`, etc.
-- `construct` (a pairing of `alloc` and `init`)
-- `get()` and `set()` methods with dynamic method lookup
-- `TP.core.Hash` (`TP.hc`) and its collection API support
-- TIBET's `perform`, `collect`, `select`, `detect`, `reject`, etc.
-
----
-
 <a name="cookbook" href="#"></a>
-## Cookbook
+## JS Cookbook
 
 <a name="modules1" href="#"></a>
 #### Modules

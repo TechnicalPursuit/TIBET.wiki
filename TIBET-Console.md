@@ -5,13 +5,24 @@ primary one being the <a target="_blank" href="TIBET-Shell">TIBET Shell
 (TSH)</a>.
 
 The TDC's primary purpose is to provide I/O interfaces in support of interactive
-shell usage. Visually the TDC consists of an input cell and one or more output cells.
+TSH usage. Visually the TDC consists of an input cell and one or more output cells.
 The TDC is essentially a "deconstructed" terminal with separate input and output
 rendering.
+
+---
+<img alt="TDC URL-to-XML pipe" src="./images/tdc_urlxmlpipe.png"/>
+---
+<div width="100%" align="center">TDC Overview</div><br/>
+
+The TDC can be used in an open or closed format. When open you can resize
+the input cell to meet your needs. When closed the input cell automatically
+resizes to fit the input.
 
 Keyboard shortcuts allow you to quickly focus the input cell, toggle features
 like autocomplete, provide for easy clearing of the input and output areas, and
 more.
+
+---
 
 ### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
 
@@ -24,12 +35,40 @@ more.
 - Multiple output modes including `growl` mode, `single cell`, and `log`.
 - Common command set including clear, history, alias, and more.
 
+<a name="tl" href="#"></a>
+## tl;dr
+
+TIBET's tooling includes a powerful cross-browser development console with
+multi-line input, multiple output modes, and access to TIBET's
+`TP.core.Shell` subtypes.
+
+The TDC input cell is found at the bottom of the TIBET Sherpa's UI. Output cells
+position themselves above the input cell in either "growl", "single-cell", or
+"log" modes.
+
+The screenshot below shows a simple multi-line JavaScript snippet. Output is
+written to a unique cell with access to history, the first line of text, and the
+datatype of the output.
+
+---
+<img alt="TIBET Developer Console (TDC)" src="./images/tdc_overview.png"/>
+---
+<div width="100%" align="center">TDC Overview</div><br/>
+
+Operation of the TDC is simple. You enter text in the input cell and
+use `Shift-Return` (or the run button) to send the text to the current shell for
+evaluation.
+
+Use `:help` to get output on TSH and TDC options from within the command cell.
+
+This document covers the I/O interfaces provided by the TDC. To understand the
+full value of the TDC you should also review the documentation on
+the <a target="_blank" href="TIBET-Shell">TIBET Shell (TSH)</a>.
+
 ---
 
 <a name="toc" href="#"></a>
-## Contents
-
-#### [tl;dr](#tl)
+## In Depth
 
 #### [TDC Cookbook](#cookbook)
 
@@ -50,35 +89,6 @@ more.
 #### [Output Formatting](#formatting)
 
 #### [Key Summary](#keys)
-
----
-
-<a name="tl" href="#"></a>
-## tl;dr
-
-TIBET's tooling includes a powerful cross-browser development console with
-multi-line input, multiple output modes, and access to TIBET's
-`TP.core.Shell` subtypes.
-
-The TDC input cell is found at the bottom of the TIBET Sherpa's UI. The
-screenshot below shows a single output cell and the TDC input cell with its
-default `tsh >` prompt:
-
----
-<img alt="TIBET Developer Console (TDC)" src="./images/tdc_overview.png"/>
----
-<div width="100%" align="center">TDC Overview</div><br/>
-
-Operation of the TDC is simple. You enter text in the multi-line input area and
-use `Shift-Return` (or a remapped key) to send the text to the current shell for
-evaluation. Results are displayed in output cell(s) whose display is
-configurable.
-
-This document covers the I/O interfaces provided by the TDC. To understand the
-full value of the TDC you should also review the documentation on
-the <a target="_blank" href="TIBET-Shell">TIBET Shell (TSH)</a>. The TSH
-interprets your input, recognizing entities such as URLs, Nodes, etc. and allows
-the TDC to function as much more than a simple JavaScript evaluator.
 
 ---
 
@@ -203,7 +213,7 @@ In log mode each response gets a unique output cell and all output cells are
 shown until you issue a `:clear` command or [Ctrl-K]. Here's a sample:
 
 ---
-<img alt="TDC Log Mode" src="./images/tdc_multilineeval.png"/>
+<img alt="TDC Log Mode" src="./images/tdc_logmode.png"/>
 ---
 <div width="100%" align="center">TDC Log Mode</div><br/>
 

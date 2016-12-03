@@ -9,8 +9,10 @@ codebases and it led to a very brittle inheritance and message-overriding model.
 As we continued to develop in JavaScript we found ourselves needing a much
 better way of managing inheritance and the things which naturally follow
 including reflection, invoking or overriding supertype methods, etc. The result
-is the TIBET OO subsystem, an OO layer that exceeds the functionality of current
-frameworks and proposed JS standards.
+is the TIBET OO subsystem, an OO layer that provides classical inhertance and
+trait-based composition in a unified framework.
+
+---
 
 ### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
 
@@ -23,12 +25,74 @@ frameworks and proposed JS standards.
 - Full runtime reflection data on types, subtypes, methods, attributes, etc.
 - Runs entirely in JS 1.5, no compiler, transpiler, or ES6 support needed.
 
+<a name="tl" href="#"></a>
+## tl;dr
+
+TIBET is a classical, type-based, object-oriented platform with a full
+metaobject system supporting reflection, delegation, traits, and more.
+Most importantly it's all implemented as 100% pure JavaScript 1.5, requiring
+no compilation or browser enhancement.
+
+Read the [TIBET For JavaScript Programmers](TIBET-For-JavaScript-Programmers)
+guide for a full discussion of TIBET's meta-methods and other changes you need
+to make to write effective TIBET code.
+
+##### Inheritance & Traits
+
+TIBET implements a unique "dual track" approach to JavaScript OO. Type objects
+in TIBET are not instances of `Function` and don't respond to `new`. Instead
+TIBET types and instances inherit via `.Type` and `.Inst` chains managed by
+TIBET's type system.
+
+---
+<img alt="TIBET OO" src="./images/oo_overview.png"/>
+---
+<div width="100%" align="center">TIBET OO Overview</div><br/>
+
+A full implementation of traits allows you to `addTraits` and `resolveTraits` to
+compose behavior across types, providing a controllable way to manage
+multiple inheritance.
+
+##### Method Methods
+
+TIBET uses definition functions, what Douglas Crockford refers to as `method
+methods` in `JavaScript: The Good Parts`, rather than commonly used JavaScript
+keywords and idioms, You can think of these methods as an opinionated dialect of
+JavaScript.
+
+Define new types, methods, attributes, constants, and handlers using
+`defineSubtype`, `defineMethod`, `defineAttribute`, `defineConstant`, and
+`defineHandler` respectively.
+
+Create new instances use `.construct()` rather than the `new` keyword to
+maintain control over instance `$alloc()` and `init()` invocation. Override
+these methods as needed.
+
+##### `callNextMethod` (aka call super)
+
+Invoke inherited functionality _on both types and instances_ using the
+`callNextMethod` routine, which automatically resolves correctly even when using
+TIBET traits or accessing objects with local methods (methods unique to that
+object).
+
+##### Encapsulation (set/get)
+
+Use `get` and `set` methods to manage encapsulation and support dynamic method
+lookup, automatic change notification, and more. All TIBET objects inherit a
+suite of common methods for managing encapsulation and Change signaling.
+
+##### Reflection And Metadata
+
+Type objects in TIBET inherit a standard meta-object protocol or MOP from the
+root of the TIBET type chain. This set of methods includes a full suite of
+reflection methods including `getSubtypes`, `getSupertypes`, `getInterface`, and
+more.
+
+
 ---
 
 <a name="toc" href="#"></a>
-## Contents
-
-#### [tl;dr](#tl)
+## In Depth
 
 #### [OO Definitions](#definitions)
 - [Messaging](#messaging)
@@ -69,71 +133,6 @@ frameworks and proposed JS standards.
 - [Override A Constructor (advanced)](#overrideconstruct)
 
 #### [Summary](#summary)
-
----
-
-<a name="tl" href="#"></a>
-## tl;dr
-
-TIBET is a classical, type-based, object-oriented platform with a full
-metaobject system supporting reflection, delegation, traits, and more.
-Most importantly it's all implemented as 100% pure JavaScript 1.5, requiring
-no compilation or browser enhancement.
-
-Read the [TIBET For JavaScript Programmers](TIBET-For-JavaScript-Programmers)
-guide for a full discussion of TIBET's meta-methods and other changes you need
-to make to write effective TIBET code.
-
----
-<img alt="TIBET OO" src="./images/oo_overview.png"/>
----
-<div width="100%" align="center">TIBET OO Overview</div><br/>
-
-##### Inheritance & Traits
-
-TIBET implements a unique "dual track" approach to JavaScript OO. Type objects
-in TIBET are not instances of `Function` and don't respond to `new`. Instead
-TIBET types and instances inherit via `.Type` and `.Inst` chains managed by
-TIBET's type system.
-
-A full implementation of traits allows you to `addTraits` and `resolveTraits` to
-compose behavior across types, providing a controllable way to manage
-multiple inheritance.
-
-##### Method Methods
-
-TIBET uses definition functions, what Douglas Crockford refers to as `method
-methods` in `JavaScript: The Good Parts`, rather than commonly used JavaScript
-keywords and idioms, You can think of these methods as an opinionated dialect of
-JavaScript.
-
-Define new types, methods, attributes, constants, and handlers using
-`defineSubtype`, `defineMethod`, `defineAttribute`, `defineConstant`, and
-`defineHandler` respectively.
-
-Create new instances use `.construct()` rather than the `new` keyword to
-maintain control over instance `$alloc()` and `init()` invocation. Override
-these methods as needed.
-
-##### `callNextMethod` (aka call super)
-
-Invoke inherited functionality _on both types and instances_ using the
-`callNextMethod` routine, which automatically resolves correctly even when using
-TIBET traits or accessing objects with local methods (methods unique to that
-object).
-
-##### Encapsulation (set/get)
-
-Use `get` and `set` methods to manage encapsulation and support dynamic method
-lookup, automatic change notification, and more. All TIBET objects inherit a
-suite of common methods for managing encapsulation and Change signaling.
-
-##### Reflection And Metadata
-
-Type objects in TIBET inherit a standard meta-object protocol or MOP from the
-root of the TIBET type chain. This set of methods includes a full suite of
-reflection methods including `getSubtypes`, `getSupertypes`, `getInterface`, and
-more.
 
 ---
 

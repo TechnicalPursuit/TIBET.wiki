@@ -1,18 +1,29 @@
-With any application development process there are inevitable administrative
-tasks to perform. You need to create your application, you need to configure
-its components, you need to test it, you need to deploy it into production.
+With any application development process there are administrative tasks to
+perform. You need to create your application, you need to configure its
+components, you need to test it, you need to deploy it into production. A
+well-organized process is key.
 
-The `tibet` command provides you with an interface to perform all the common
-tasks involved in creating, testing, packaging, and deploying your application.
+The `tibet` command provides a fully-supported set of commands to perform all
+the common tasks involved in creating, testing, packaging, and deploying
+applications.
 
-Task runners such as Grunt or Gulp provide support for a lot of these common
-tasks, and you're welcome to use them with TIBET, but we prefer the `tibet`
-command.
+<img alt="CLI Overview" src="./images/cli_overview.png"/>
+---
+<div width="100%" align="center">CLI Overview</div><br/>
+
 
 Unlike a typical task runner, the `tibet` command provides access
 to runtime information from your application including the
 types, methods, and resources your application uses. This metadata is
 leveraged by `tibet` commands to optimize your workflow.
+
+If you require functionality that isn't supported by the `tibet` command you can
+extend it using TIBET `makefile` targets, TIBET custom commands, Grunt, or Gulp.
+We encourage you to <a target="_blank"
+href="https://github.com/TechnicalPursuit/TIBET/issues/new">submit a feature
+request</a> if you think we overlooked something useful.
+
+---
 
 ### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
 
@@ -25,47 +36,6 @@ leveraged by `tibet` commands to optimize your workflow.
 - Extensible via custom commands, 'tibet make', Grunt, or Gulp.
 - Fully supported as part of the overall TIBET ecosystem.
 
----
-
-<a name="toc" href="#"></a>
-## Contents
-
-#### [tl;dr](#tl)
-
-#### [CLI Cookbook](#cookbook)
-
-##### [Installation](#install)
-- [Installing `tibet`](#installtibet)
-- [PhantomJS](#installphantom)
-
-##### [Command Help](#commandhelp)
-- [List All Commands](#listall)
-- [Specific Command Help](#specifichelp)
-
-##### [Application Basics](#appcreation)
-- [Create A Project](#cookbookclone)
-- [Initialize A Project](#cookbookinit)
-- [Start The Server](#cookbookstart)
-
-##### [Application Development](#appdevelopment)
-- [Creating A Tag](#cookbooktag)
-- [Creating A Type](#cookbooktype)
-- [Linting Your Code](#cookbooklint)
-
-##### [Application Testing](#apptesting)
-- [Testing With PhantomJS](#phantomtesting)
-- [Testing With Karma](#karmatesting)
-
-#### [Command Reference](#commands)
-
-#### [Extending The CLI](#extending)
-- [Creating A Command](#customcmds)
-- [Using `tibet make`](#make)
-- [Integrating Grunt](#grunt)
-- [Integrating Gulp](#gulp)
-
----
-
 <a name="tl" href="#"></a>
 ## tl;dr
 
@@ -75,7 +45,7 @@ package, and deploy your applications out of the box. For certain
 reflection-driven commands the `tibet` command relies on PhantomJS. No other
 dependencies are required.
 
-```
+```bash
 $ tibet
 
 Usage: tibet <command> <options>
@@ -116,6 +86,43 @@ Take advantage of:
 
 ---
 
+<a name="toc" href="#"></a>
+## In Depth
+
+#### [CLI Cookbook](#cookbook)
+
+##### [Installation](#install)
+- [Installing `tibet`](#installtibet)
+- [PhantomJS](#installphantom)
+
+##### [Command Help](#commandhelp)
+- [List All Commands](#listall)
+- [Specific Command Help](#specifichelp)
+
+##### [Application Basics](#appcreation)
+- [Create A Project](#cookbookclone)
+- [Initialize A Project](#cookbookinit)
+- [Start The Server](#cookbookstart)
+
+##### [Application Development](#appdevelopment)
+- [Creating A Tag](#cookbooktag)
+- [Creating A Type](#cookbooktype)
+- [Linting Your Code](#cookbooklint)
+
+##### [Application Testing](#apptesting)
+- [Testing With PhantomJS](#phantomtesting)
+- [Testing With Karma](#karmatesting)
+
+#### [Extending The CLI](#extending)
+- [Creating A Command](#customcmds)
+- [Using `tibet make`](#make)
+- [Integrating Grunt](#grunt)
+- [Integrating Gulp](#gulp)
+
+#### [Command Reference](#commands)
+
+---
+
 <a name="cookbook" href="#"></a>
 ## CLI Cookbook
 
@@ -152,7 +159,7 @@ target="_blank" href="http://phantomjs.org">http://phantomjs.org</a>.
 To list all available built-in commands, `tibet make` targets, and custom
 commands within a project use the `tibet` command alone or `tibet help`:
 
-```
+```bash
 $ tibet [help]
 
 Usage: tibet <command> <options>
@@ -198,7 +205,7 @@ apropos` command.
 
 TIBET's CLI commands produce UNIX-style man pages for their help output:
 
-```
+<pre>
 $ tibet help apropos
 
 TIBET-APROPOS(1)                                                                                                  TIBET-APROPOS(1)
@@ -302,7 +309,7 @@ SEE ALSO
        o reflect(1)
 
                                                             April 2016                                            TIBET-APROPOS(1)
-```
+</pre>
 
 <a name="appcreation" href="#"></a>
 #### Application Basics
@@ -465,39 +472,6 @@ ok - Is a templated tag.
 TIBET also supports testing via the `karma` package.
 
 See the instructions at <a target="_blank" href="https://github.com/TechnicalPursuit/karma-tibet">https://github.com/TechnicalPursuit/karma-tibet</a> for more.
-
-<a href="commands" href="#"></a>
-## Command Reference
-
-The current command list for `tibet` is listed below. To get detailed
-information on a specific command use `tibet help <command>`:
-
-- apropos     - lists TIBET types, methods, etc. related to a topic.
-- appcache    - manages application cache manifest content.
-- clone       - clones project DNA to create a new project.
-- config      - manages the TIBET configuration data for a project.
-- context     - prints the current TIBET project/library context info.
-- doclint     - runs documentation comment lint on your application code.
-- echo        - echoes command line arguments. useful an an example command.
-- freeze      - freezes a copy of the TIBET library in a project directory.
-- help        - produces help on the tibet command set or a specific command.
-- init        - initializes a new TIBET project after cloning has been done.
-- lint        - runs ESLint on project assets as determined by package data.
-- make        - runs a TIBET makefile.js target such as clean, build, etc.
-- package     - outputs TIBET loader package information for a project.
-- quickstart  - prints help output for getting up and running quickly.
-- reflect     - prints reflection data for the TIBET system or your app.
-- release     - produces a release package with appropriate versioning.
-- resource    - lists and optionally builds inline resource files.
-- rollup      - outputs rolled-up (concatenated) application packages.
-- start       - starts the TIBET Data Server (TDS).
-- tag         - creates a new TIBET tag and its associated resources.
-- test        - runs the TIBET test harness to test your application.
-- thaw        - thaws a previously frozen application.
-- tsh         - runs a TIBET Shell (TSH) command via PhantomJS + TIBET.
-- user        - configures simple TDS user accounts / passwords.
-- version     - displays application and library version information.
-
 
 <a href="extending" href="#"></a>
 ## Extending The CLI
@@ -799,36 +773,38 @@ module.exports = function(grunt) {
     grunt.loadNpmTasks('grunt-eslint');
 
     grunt.registerTask('linty', ['eslint']);
-};
-```
+}
 
-<a name="gulp" href="#"></a>
-### Integrating Gulp
+<a href="commands" href="#"></a>
+## Command Reference
 
-You can integrate `Gulp` by including a standard `gulpfile.js` in your project.
-The `tibet` command will automatically defer to `Gulp` for unknown commands.
-Integrating with TIBET package data is similar to the `Grunt` example. Simply
-`require('tibet')` and process the package data as needed.
+The current command list for `tibet` is listed below. To get detailed
+information on a specific command use `tibet help <command>`:
 
-```
-/**
- * Sample gulpfile.js
- *
- * TIBET's cli will fall back to Gulp if you add 'gulp' and the gulp task
- * modules appropriate to your tasks to package.json and npm install them.
- */
-
-var gulp = require('gulp');
-
-// Canonical default task.
-gulp.task('default', function() {
-  console.log('TIBET gulp fallback active.');
-});
-
-// 'tibet gulp' runs this :)
-gulp.task('gulp', ['default']);
-```
-
-
+- apropos     - lists TIBET types, methods, etc. related to a topic.
+- appcache    - manages application cache manifest content.
+- clone       - clones project DNA to create a new project.
+- config      - manages the TIBET configuration data for a project.
+- context     - prints the current TIBET project/library context info.
+- doclint     - runs documentation comment lint on your application code.
+- echo        - echoes command line arguments. useful an an example command.
+- freeze      - freezes a copy of the TIBET library in a project directory.
+- help        - produces help on the tibet command set or a specific command.
+- init        - initializes a new TIBET project after cloning has been done.
+- lint        - runs ESLint on project assets as determined by package data.
+- make        - runs a TIBET makefile.js target such as clean, build, etc.
+- package     - outputs TIBET loader package information for a project.
+- quickstart  - prints help output for getting up and running quickly.
+- reflect     - prints reflection data for the TIBET system or your app.
+- release     - produces a release package with appropriate versioning.
+- resource    - lists and optionally builds inline resource files.
+- rollup      - outputs rolled-up (concatenated) application packages.
+- start       - starts the TIBET Data Server (TDS).
+- tag         - creates a new TIBET tag and its associated resources.
+- test        - runs the TIBET test harness to test your application.
+- thaw        - thaws a previously frozen application.
+- tsh         - runs a TIBET Shell (TSH) command via PhantomJS + TIBET.
+- user        - configures simple TDS user accounts / passwords.
+- version     - displays application and library version information.
 
 
