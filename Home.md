@@ -65,6 +65,7 @@ The TIBET client stack is the result of lessons learned in our almost 20
 years of experience building complex back-office web applications for
 the enterprise.
 
+<br/>
 <a name="stack" href="#"></a>
 
 | TIBET Layer | Description / Features |
@@ -104,6 +105,7 @@ to the Sherpa, TIBET's tools are also fully-integrated, leveraging TIBET's
 client-side logic, shared configuration system, and runtime metadata to optimize
 your workflow.
 
+<br/>
 <a name="tools" href="#"></a>
 
 | TIBET Tool | Description / Features |
