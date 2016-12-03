@@ -57,9 +57,9 @@ platform we built TIBET for you.
 TIBET is primarily a client-side technology but it's not your typical web
 client.
 
-Fully-integrated, fully-tooled, fully-supported, object-oriented, XML-friendly.
-TIBET is built for Enterprise and Government web development projects that need
-a turnkey solution.
+**Fully-integrated, fully-tooled, fully-supported, object-oriented, XML-friendly.
+TIBET is built for business web development projects that need a turnkey
+solution.**
 
 The TIBET client stack is the result of lessons learned in our almost 20
 years of experience building complex back-office web applications for
