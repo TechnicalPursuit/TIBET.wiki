@@ -1101,7 +1101,6 @@ uc
 uri
 win
 wrap
-xhr
 xpc
 ```
 
