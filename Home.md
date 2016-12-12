@@ -28,8 +28,10 @@ our way of saying TIBET is a seamlessly integrated solution; a platform
 **focused on solving both the business and technical problems** facing
 large-scale web projects.
 
-**TIBET reduces technical complexity, improves tooling, and simplifies hiring
-with a single-vendor solution that's <a target="_blank"
+**TIBET reduces <a target="_blank"
+href="https://hackernoon.com/how-it-feels-to-learn-javascript-in-2016-d3a717dd577f#.qdk718ex5">technical
+complexity</a>, improves tooling, and lowers costs with a single-vendor
+solution that's <a target="_blank"
 href="http://www.technicalpursuit.com/support.xhtml">fully supported</a> from
 client to server, CLI to IDE.**
 
