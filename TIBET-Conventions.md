@@ -3,10 +3,9 @@ of what it means to be a framework rather than a library. You can call
 frameworks with strong conventions "opinionated" if you like. We prefer the term
 "organizing".
 
-Large applications and applications with long life-spans (we've worked on
-several with a 5-10 year deployment target) will, in the absense of strong
-organizing principles, become difficult or impossible to maintain over time.
-Good conventions provide those organizing principles, helping you to build
+Large applications and applications with long life-spans will, in the absence of
+strong organizing principles, become difficult or impossible to maintain over
+time. Good conventions provide those organizing principles, helping you to build
 maintainable code naturally.
 
 TIBET defines a number of conventions whose primary goal is to provide a set
