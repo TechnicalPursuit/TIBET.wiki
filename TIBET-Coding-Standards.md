@@ -9,12 +9,15 @@ two decades of browser and web standard evolution with minimal impact.
 
 Reading these you might consider some of these archaic or unnecessary, and with
 some of them you'd be right with respect to modern browsers. Some of these rules
-arose from our work porting TIBET from everything from IE4 to Edge and simply
-put, they work.
+arose from early work bringing TIBET to IE4 and Nav4. Since then they've helped
+us port TIBET to modern HTML5 browsers with minimal change. Simply put, they
+work.
+
+The source code below demonstrates some common TIBET coding conventions:
 
 <img alt="Coding Sample" src="./images/coding_sample.png"/>
 ---
-<div width="100%" align="center">Sample TIBETan JS</div><br/>
+<div width="100%" align="center">Sample TIBET Source</div><br/>
 
 Like any set of coding standards ours will undoubtedly cause heated discussion
 and dissent in some cases. That's fine, they're _our_ standards not yours. Take
@@ -29,7 +32,6 @@ them or leave them, if you "use the source" you'll see them in TIBET.
 
 - Minimize errors due to JavaScript's unique idiosyncrasies.
 - Minimize errors from browser quirks or markup glitches.
-- Minimize code by leveraging modern CSS to the fullest.
 - Maximize use of tools to enforce chosen coding standards.
 - Write code maintainable by large-scale development teams.
 
@@ -54,8 +56,7 @@ interoperability.
 ##### CSS (less, CSSLint)
 
 We use `less` for authoring (and support it client-side in the Sherpa). We also
-optionally run CSSLint (which is frankly not up to the ESLint level and needs to
-be).
+optionally run CSSLint to provide hints about possible cleanups.
 
 ---
 

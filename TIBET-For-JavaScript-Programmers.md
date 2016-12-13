@@ -1,5 +1,5 @@
-TIBET isn't JavaScript, it's just written in it. While that sounds extreme,
-it's better to start with this standpoint and work our way
+We sometimes joke that "TIBET isn't JavaScript, it's just written in it". While
+that sounds extreme, it's better to start with this standpoint and work our way
 back to reality.
 
 In reality, TIBET _is_ just JavaScript, there's no TIBET compiler or
@@ -7,13 +7,15 @@ interpreter, no build or reload delays, no fussing with source maps. TIBET is
 "100% Pure JavaScript" optimized for ease of development, ease of tooling, and
 ease of maintenance.
 
-That said, TIBET does require you to use APIs designed to support those goals,
-APIs that replace many of the standard JavaScript keywords with methods that
-avoid common issues with authoring in standard JavaScript.
+To achieve its goals of easier, faster development, TIBET relies on a set of
+APIs that replace many of the standard JavaScript keywords with object methods.
+These APIs are specifically designed to avoid common issues with authoring in
+standard JavaScript.
+
 
 <img alt="Coding Sample" src="./images/coding_sample.png"/>
 ---
-<div width="100%" align="center">Sample TIBETan JS</div><br/>
+<div width="100%" align="center">Sample TIBET Source</div><br/>
 
 Over our almost 20 years developing enterprise-class applications for the web
 we've found these changes to be critical to maintaining, extending, and evolving
@@ -25,10 +27,10 @@ the TIBET platform and its applications with a minimum of overhead.
 ## wins
 
 - Avoid problems with JS/DOM changes, browser bugs, etc. via common APIs.
-- Avoid clumsy syntax for modules, types, and other declarations.
+- Avoid limited, clumsy syntax for modules, types, and other declarations.
 - Avoid common pitfalls due to type conversion, poor reflection, etc.
 - Avoid compiler and source map overhead and leverage HTML5 browsers.
-- Leverage common APIs for collections, comparisons, etc.
+- Leverage "standard library" APIs for collections, comparisons, etc.
 
 <a name="tl" href="#"></a>
 ## tl;dr

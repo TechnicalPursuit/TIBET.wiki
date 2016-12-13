@@ -1,8 +1,18 @@
-#### Coming Late 2017
+#### Coming In 2017
 
-TIBET Summit&trade; is our planned hosted <a target="_blank"
-href="TIBET-CouchDB">TIBET+CouchDB</a> solution which allows
-you to leverage the power of TIBET and CouchDB directly from the cloud.
+TIBET Summit&trade; is our planned Cloud-hosted <a target="_blank"
+href="TIBET-CouchDB">TIBET+CouchDB</a> application service.
+
+Imagine launching the Sherpa&#8482; directly from the Cloud, editing your
+application's source code, markup, style, and data sets directly, then saving
+them back to CouchDB.
+
+Imagine adjusting your application's database cluster configuration, your
+application's micro-task configuration, and more... all from the Sherpa&#8482;.
+
+Imagine deploying applications to QA, stage, and production via CouchDB replication.
+
+That's the power of TIBET Summit&#8482;.
 
 ---
 

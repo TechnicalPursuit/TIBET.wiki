@@ -16,7 +16,7 @@ We'll try to get you an anwser as quickly as possible.
 ---
 
 <a name="toc" href="#"></a>
-## Contents
+## In Depth
 
 ##### [Decisions, Decisions](#decisions)
 - [Why TIBET? Why not {{some\_other\_framework}}?](#whytibet)
@@ -65,7 +65,8 @@ We'll try to get you an anwser as quickly as possible.
 TIBET is _seamless_ and _supported_.
 
 Those aren't technical features, they're business features and they're the
-central argument for "Why TIBET?". **TIBET is a business solution.**
+central argument for "Why TIBET?". **TIBET is a business solution.** A solution
+specifically designed to save you from <a target="_blank" href="https://hackernoon.com/how-it-feels-to-learn-javascript-in-2016-d3a717dd577f#.qdk718ex5">the insanity of à la carte JavaScript development</a>.
 
 TIBET <a
 href="http://ajaxian.com/archives/ajax-experience-day-2-keynote-from-scott-dietzen-zimbra">solves "the
@@ -87,10 +88,10 @@ href="https://github.com/TechnicalPursuit/TIBET/wiki#tools">integrated tools</a>
 support a dynamic, top-down, prototype-to-production development cycle fully
 backed by interactive, browser-based testing.
 
-Finally, TIBET is <a target="_blank"
+Most importantly, TIBET is <a target="_blank"
 href="http://www.technicalpursuit.com/support.xhtml"> fully supported by the
 vendor who built it</a>, Technical Pursuit Inc. Our _only_ business is
-enterprise web development and TIBET is the product of 19 years of
+enterprise web development and TIBET is the product of ~20 years of
 in-the-trenches experience building web applications for <a target="_blank"
 href="http://www.technicalpursuit.com/experience.xhtml">business and
 government</a>.
@@ -113,30 +114,31 @@ disregard the mouse, applications in service for years, applications with dozens
 or hundreds of screens, applications targeting desktops, laptops, and
 Chromebook-class hardware.
 
-If that sounds like your project we think **TIBET is by far the best business
+If that sounds like your project we think **TIBET is the best business
 solution.**
 
 
 <a name="howfast" href="#"></a>
 #### How fast does TIBET load?
 
-1-2 seconds for production packages, 3-5 seconds for development packages
-depending on browser. Safari loads subsecond. Chrome typically takes less
-that 2 seconds.
-
-For applications with a login page TIBET uses a unique two-phase approach which
+For applications with a login page **TIBET uses a unique two-phase approach which
 loads TIBET code from appcache in the background and your application-specific
-code on login success. The result is user-perceived startup times in the 1
+code on login success**. The result is user-perceived startup times in the 1
 second range.
 
 When launching without a login page TIBET's library code typically loads
 from application cache, limiting HTTP traffic to just what's needed to load your
-application-specific code. In such cases startup is generally in the 2 second
+application-specific code. In such cases startup is generally in the 1-2 second
 range.
+
+TIBET virtually eliminates reload, so these times are seen once, at startup.
+**Subsequent operations including full page redraws never reload the library or
+application code**.
 
 At the other end of the scale, if you're working as a developer and loading the
 entire TIBET library, IDE, and test suite you may see startup times in the 3-5
-second range.
+second range; times that are as fast or faster than most other IDE startup
+times.
 
 <a name="browsers" href="#"></a>
 #### What browsers does TIBET support?
@@ -168,7 +170,7 @@ your development APIs.
 
 TIBET includes hundreds of function primitives and object-oriented types
 which work together in a fully-integrated client-side stack, eliminating the
-need for reverting to a costly and time-consuming a la carte approach to your
+need for reverting to a costly and time-consuming à la carte approach to your
 development.
 
 If you feel there's a missing feature we'd encourage you to

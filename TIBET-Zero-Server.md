@@ -1,4 +1,4 @@
-We built TIBET by launching it from the file system rather than a web server,
+We built TIBET by launching it from the file system rather than a web server
 in part to ensure we never became dependent on services or features that would
 be unavailable should the network fail. That approach also makes TIBET "zero
 server" capable.
@@ -21,9 +21,8 @@ to and run from GitHub (an example of a sandboxed environment).
 
 The `noserver` DNA is a browser-only DNA that lets you run a local desktop
 application provided you adhere to the security restrictions of your particular
-browser.
-
-
+browser. This latter option is provided more for historical reasons. These days
+we recommend Electron.
 
 ---
 
