@@ -5,7 +5,7 @@ they contain.
 
 This document lists the coding standards we've arrived at over our almost 20
 years developing software for the web, standards that helped TIBET survive
-two decades of browser and web standard evolution with minimal impact.
+almost two decades of browser and web standard evolution with minimal impact.
 
 Reading these you might consider some of these archaic or unnecessary, and with
 some of them you'd be right with respect to modern browsers. Some of these rules
@@ -24,8 +24,6 @@ and dissent in some cases. That's fine, they're _our_ standards not yours. Take
 them or leave them, if you "use the source" you'll see them in TIBET.
 
 ---
-
-### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
 
 <a name="wins" href="#"></a>
 ## wins
@@ -80,6 +78,7 @@ optionally run CSSLint to provide hints about possible cleanups.
 - [Run a linter.](#linter)
 - [Pick a standard and enforce it.](#pickone)
 - [Write comments. Seriously.](#comment)
+- [Comment inside functions](#commentinside)
 - [Follow naming conventions.](#conventions)
 - [Using get('foo') and set('foo')](#gettersetter)
 - [Using `get()` vs. `$get()`](#get)
@@ -469,6 +468,27 @@ be under pressure to fix a bug. Kind of like your project's next developer may
 be ;).
 
 We write comments and documentation accordingly. You should too.
+
+<a name="commentinside" href="#"></a>
+##### Comment inside functions
+
+TIBET is tooled for live, interactive, development. As a result we often reflect
+on objects and methods within a live running application. During development
+this application code isn't stripped of comments and whitespace for debugging
+purposes.
+
+By placing your method comments inside the function they describe you make it
+possible to view the comment in any browser whenever you display the function
+source.
+
+<img alt="Coding Sample" src="./images/tdc_functionout.png"/>
+---
+<div width="100%" align="center">Sample Function Comment</div><br/>
+
+TIBET's `doclint` command is also built to scan your application's live code and
+to extract method comments from the function body rather than assuming a comment
+is associated by mere position rather than actual containment.
+
 
 <a name="conventions" href="#"></a>
 ##### Follow naming conventions.

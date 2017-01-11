@@ -1,8 +1,10 @@
 The TIBET Developer Console (TDC) is a central tool in the <a target="_blank"
-href="TIBET-Sherpa">TIBET Sherpa</a>, TIBET's browser-based IDE. Unlike a simple
-JavaScript evaluator the TDC provides access to one or more "shells", the
-primary one being the <a target="_blank" href="TIBET-Shell">TIBET Shell
-(TSH)</a>.
+href="TIBET-Sherpa">TIBET Sherpa</a>, TIBET's browser-based IDE. Via the TDC you
+can interact with TIBET and your application.
+
+Unlike a simple JavaScript evaluator, the TDC provides access to one or more
+"shells", the primary one being the <a target="_blank" href="TIBET-Shell">TIBET
+Shell (TSH)</a>, our revolutionary web shell.
 
 The TDC's primary purpose is to provide I/O interfaces in support of interactive
 TSH usage. Visually the TDC consists of an input cell and one or more output cells.

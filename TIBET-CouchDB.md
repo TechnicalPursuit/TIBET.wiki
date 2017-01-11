@@ -6,7 +6,7 @@ transactional boundaries.
 
 Today's terminology of microservices, REST APIs, and NoSQL tend to obscure it,
 but the web is slowly returning to a version of the Client/Server model, one
-where powerful clients (HTML5 browsers) access stored procedures (RESTful
+where powerful clients (HTML5 browsers) access server-side logic (RESTful
 microservices) and the content on the wire (XML or JSON documents) is data sent
 on transactional boundaries.
 
@@ -16,6 +16,12 @@ replication, versioning, and change notification. A database whose views,
 queries, and procedures are written in JavaScript. A database that can host
 web applications itself.
 
+Now we're not suggesting that every web application is a suitable target for
+this approach, but a surprising number of small business and department-level
+applications formerly built using VisualBasic, Delphi, etc. are suitable
+targets for TIBET+CouchDB running behind NGINX to provide secure proxying and
+load balancing...no app server needed.
+
 ---
 <img alt="TIBET+CouchDB" src="./images/couchdb_launch.png"/>
 ---
@@ -23,9 +29,9 @@ web applications itself.
 
 The screen above shows a typical TIBET project startup page but a closer look
 shows this application launched directly from CouchDB, with no application
-server or other components required. TIBET handles the client load, CouchDB
-handles the session, storage, sharding, and scaling. Add in an nginx
-reverse proxy and you're good to go.
+server or other components required. TIBET handles the client logic, including
+running offline if needed. CouchDB handles the session, storage, clustering, and
+replication. Add in an NGINX reverse proxy and you're good to go.
 
 ---
 

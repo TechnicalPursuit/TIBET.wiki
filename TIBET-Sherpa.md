@@ -4,8 +4,8 @@ support an interactive, in-situ development flow that eliminates reload
 cycles and file-centric thinking.
 
 The basic design of the Sherpa is modeled on the concept of a "heads-up display"
-or HUD. As you work the HUD display of your DOM, CSS, signaling, binds, etc.
-are updated in real-time, allowing you to edit in a fine-grained,
+or HUD. As you work, the HUD reflects updates to your DOM, CSS, signaling,
+binds, etc. in real-time, allowing you to edit in a fine-grained,
 context-sensitive fashion.
 
 <img alt="Sherpa Overview" src="./images/sherpa_overview.png"/>
@@ -50,7 +50,7 @@ to truly flow.
 
 Launch TIBET with a development profile to load the Sherpa and use Alt-Up to
 activate it. The Sherpa will slide in around your application, providing a kind
-of heads-up display for TIBET developers as the initial screen below shows:
+of heads-up display for TIBET developers as the initial screen.
 
 Corner elements of the Sherpa house modal tools which slide out diagonally to
 expose functionality. In the sample below the About panel is open:
@@ -120,4 +120,4 @@ The best way to learn about the Sherpa is to [**see it in action**](https://www.
 <a name="cookbook" href="#"></a>
 ## Sherpa&trade; Cookbook
 
-
+Coming soon...

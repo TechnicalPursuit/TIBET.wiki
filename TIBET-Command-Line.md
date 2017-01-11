@@ -7,15 +7,15 @@ The `tibet` command provides a fully-supported set of commands to perform all
 the common tasks involved in creating, testing, packaging, and deploying
 applications.
 
+Unlike a typical task runner, the `tibet` command accesses
+live runtime information from your application including the
+types, methods, and resources your application uses. This metadata is
+leveraged by `tibet` commands to optimize your workflow.
+
 <img alt="CLI Overview" src="./images/cli_overview.png"/>
 ---
 <div width="100%" align="center">CLI Overview</div><br/>
 
-
-Unlike a typical task runner, the `tibet` command provides access
-to runtime information from your application including the
-types, methods, and resources your application uses. This metadata is
-leveraged by `tibet` commands to optimize your workflow.
 
 If you require functionality that isn't supported by the `tibet` command you can
 extend it using TIBET `makefile` targets, TIBET custom commands, Grunt, or Gulp.
@@ -781,30 +781,79 @@ module.exports = function(grunt) {
 The current command list for `tibet` is listed below. To get detailed
 information on a specific command use `tibet help <command>`:
 
+<a name="apropos" href="#"></a>
 - apropos     - lists TIBET types, methods, etc. related to a topic.
+
+<a name="appcache" href="#"></a>
 - appcache    - manages application cache manifest content.
+
+<a name="clone" href="#"></a>
 - clone       - clones project DNA to create a new project.
+
+<a name="config" href="#"></a>
 - config      - manages the TIBET configuration data for a project.
+
+<a name="context" href="#"></a>
 - context     - prints the current TIBET project/library context info.
+
+<a name="doclint" href="#"></a>
 - doclint     - runs documentation comment lint on your application code.
+
+<a name="echo" href="#"></a>
 - echo        - echoes command line arguments. useful an an example command.
+
+<a name="freeze" href="#"></a>
 - freeze      - freezes a copy of the TIBET library in a project directory.
+
+<a name="help" href="#"></a>
 - help        - produces help on the tibet command set or a specific command.
+
+<a name="init" href="#"></a>
 - init        - initializes a new TIBET project after cloning has been done.
+
+<a name="lint" href="#"></a>
 - lint        - runs ESLint on project assets as determined by package data.
+
+<a name="make" href="#"></a>
 - make        - runs a TIBET makefile.js target such as clean, build, etc.
+
+<a name="package" href="#"></a>
 - package     - outputs TIBET loader package information for a project.
+
+<a name="quickstart" href="#"></a>
 - quickstart  - prints help output for getting up and running quickly.
+
+<a name="reflect" href="#"></a>
 - reflect     - prints reflection data for the TIBET system or your app.
+
+<a name="release" href="#"></a>
 - release     - produces a release package with appropriate versioning.
+
+<a name="resource" href="#"></a>
 - resource    - lists and optionally builds inline resource files.
+
+<a name="rollup" href="#"></a>
 - rollup      - outputs rolled-up (concatenated) application packages.
+
+<a name="start" href="#"></a>
 - start       - starts the TIBET Data Server (TDS).
-- tag         - creates a new TIBET tag and its associated resources.
+
+<a name="test" href="#"></a>
 - test        - runs the TIBET test harness to test your application.
+
+<a name="thaw" href="#"></a>
 - thaw        - thaws a previously frozen application.
+
+<a name="tsh" href="#"></a>
 - tsh         - runs a TIBET Shell (TSH) command via PhantomJS + TIBET.
+
+<a name="type" href="#"></a>
+- type        - creates a new type (or tag type) and updates manifest.
+
+<a name="user" href="#"></a>
 - user        - configures simple TDS user accounts / passwords.
+
+<a name="version" href="#"></a>
 - version     - displays application and library version information.
 
 
