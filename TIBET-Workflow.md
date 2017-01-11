@@ -1,11 +1,12 @@
-The TIBET Workflow System (TWS) is a unique and powerful feature of the [TIBET
-Data Server (TDS)](TIBET-Server) supporting construction and choreography of
-micro-service workflows.
+The TIBET Workflow System (TWS) couples unique features of the [TIBET Data
+Server (TDS)](TIBET-Server) and [CouchDB](TIBET-CouchDB) (native HTTP support,
+change notification, etc.) to create a scalable and fault-tolerant foundation
+for workflow-driven web services.
 
-The TWS couples unique features of [CouchDB](TIBET-CouchDB) (native
-HTTP support, change notification, etc.) with features of the
-TDS and TIBET to create a scalable and fault-tolerant foundation for
-workflow-driven web services.
+Using the TWS you create simple pluggable "tasks" such as sending email,
+storing data in AWS, querying a remote service, or charging a credit card, and
+connect them into "flows" with retry and error handling support and
+fully-persistent job state.
 
 ---
 <img alt="TIBET Workflow" src="./images/workflow_overview.png"/>
@@ -63,18 +64,20 @@ full audit trails for every `job`.
 #### [TWS Cookbook](#cookbook)
 
 ##### Preliminaries
-- [Create/init a TDS-enabled project](#createproj)
-- [Enable the TDS tasks plugin](#enabletws)
-- [Install task plugin dependencies](#installdeps)
 - [Install CouchDB](#installcouch)
-- [Confirm TDS parameters for CouchDB](#confirmparams)
 - [Make sure CouchDB is running](#confirmcouch)
-- [Create the task engine database](#createprojdb)
-- [Create the task engine views](#createengineviews)
+- [Clone/init a TWS-capable project](#createproj)
+- [Activate the TWS 'tasks' plugin](#enabletws)
+- [Install task plugin dependencies](#installdeps)
+- [Confirm configuration values for CouchDB](#confirmparams)
+- [Confirm environment variables for CouchDB](#confirmenv)
+- [Initialize the TWS task engine database](#inittws)
 - [Start the TIBET Data Server](#starttds)
 
-##### Tasks & Workflows
+##### Tasks
 - [Define a Task](#definetask)
+
+##### Workflows
 - [Define a Workflow](#defineflow)
 
 ##### Jobs
@@ -102,12 +105,42 @@ full audit trails for every `job`.
 <a name="cookbook" href="#"></a>
 ## TWS Cookbook
 
-#### Preliminaries
+### Preliminaries
+
+<a name="installcouch" href="#"></a>
+#### Install CouchDB
+
+If you don't have a copy of CouchDB running (or a cloud-based instance available
+from Cloudant or a similar hosting service) you need to install CouchDB.
+
+Follow the instructions at http://couchdb.apache.org/ to install and configure
+CouchDB, or the instructions at the cloud-based hosting service of your choice.
+
+<a name="confirmcouch" href="#"></a>
+#### Make sure CouchDB is running
+
+Access your CouchDB instance via the administration page
+(http://127.0.0.1:5984/\_utils/) or use `curl` or a
+similar command to confirm CouchDB is accessible:
+
+```bash
+$ curl -X GET http://127.0.0.1:5984
+
+{"couchdb":"Welcome","uuid":"7fc1109a1e23ff100270f46ee4afb887","version":"1.6.0","vendor":{"version":"1.6.0","name":"The
+Apache Software Foundation"}}
+```
+
+If your CouchDB installation isn't running/accessible you'll want to get that
+sorted out before moving forward.
+
 
 <a name="createproj" href="#"></a>
-##### Create/init a TDS-enabled project
+#### Clone/init a TWS-capable project using `default` or `couch` dna
 
-Create a TDS-enabled TIBET project using the typical steps:
+The TWS relies on the TDS so you need to create a project using either the
+`default` or `couch` dna to get a project set up with a server.
+
+For example, we create and initialize a `default` project in the example below:
 
 ```bash
 $ tibet clone {{appname}}
@@ -115,7 +148,7 @@ $ cd {{appname}}
 $ tibet init
 ```
 
-Alternatively you can create a CouchDB-focused project via:
+Alternatively you can create a CouchDB-focused project via `--dna couch`:
 
 ```bash
 $ tibet clone {{appname}} --dna couch
@@ -124,21 +157,22 @@ $ tibet init
 ```
 
 <a name="enabletws" href="#"></a>
-##### Enable the TDS tasks plugin
+#### Activate the TDS tasks plugin
 
-With your project initialized, enable the TDS `tasks` plugin:
+With your project initialized, enable the TDS `tasks` plugin by setting the
+`tds.use_tasks` configuration flag to true:
 
 ```bash
 $ tibet config tds.use_tasks=true
 ```
 
 <a name="installdeps" href="#"></a>
-##### Install task plugin dependencies
+#### Install task plugin dependencies
 
 Depending on the tasks you intend to use you will need to add certain package
 dependencies to your project.
 
-###### mail-smtp
+##### mail-smtp
 
 The built-in `mail-smtp` task uses `nodemailer` to send mail via an SMTP host.
 If you want to use that task in your workflows install the dependencies via:
@@ -147,7 +181,7 @@ If you want to use that task in your workflows install the dependencies via:
 npm install --save nodemailer
 ```
 
-###### s3-upload
+##### s3-upload
 
 The built-in 's3-upload' task uses `aws-sdk` (Amazon AWS NodeJS) to communicate
 with S3. Install that package using:
@@ -156,26 +190,57 @@ with S3. Install that package using:
 npm install --save aws-sdk
 ```
 
-<a name="installcouch" href="#"></a>
-##### Install CouchDB
-
-If you don't have a copy of CouchDB running (or a cloud-based instance available
-from Cloudant or a similar hosting service) you need to install CouchDB first.
-
-Follow the instructions at http://couchdb.apache.org/ to install and configure
-CouchDB, or the instructions at the cloud-based hosting service of your choice.
-
 <a name="confirmparams" href="#"></a>
-##### Confirm TDS parameters for CouchDB are set
+#### Confirm configuration values for CouchDB
 
 The TWS relies on a CouchDB database to store flow, task, and job documents and
 their associated views. CouchDB connection and database information is specified
 by TIBET configuration parameters and/or environment variables.
 
-There are 4 commonly used environment variables which override any settings
-found in the TIBET configuration values.
+If you're running a local instance that doesn't require authentication data you
+can rely entirely on TIBET configuration values. These include:
 
-NOTE: Environment variables are recommended for anything involving a username or
+
+```
+//  tds.couch params are for couch-based TIBET applications
+TDS.getcfg('tds.couch.scheme') || 'http'
+TDS.getcfg('tds.couch.host') || '127.0.0.1';
+TDS.getcfg('tds.couch.port') || 5984;
+
+//  tds.tasks params are for TWS operation (including separate DB)
+TDS.getcfg('tds.tasks.db_name') || TDS.getcfg('tds.couch.db_name') || TDS.getcfg('npm.name');
+TDS.getcfg('tds.tasks.db_app') || TDS.getcfg('tds.couch.db_app') || 'tibet';
+```
+
+You can list (and adjust) the various settings using `tibet config`:
+
+```bash
+$ tibet config tds.tasks
+{
+    "tds.tasks.db_app": "tws",
+    "tds.tasks.db_name": "taskdb",
+    ...snipped...
+}
+
+$ tibet config tds.couch
+{
+    "tds.couch.db_app": "tibet",
+    "tds.couch.host": "127.0.0.1",
+    "tds.couch.port": "5984",
+    "tds.couch.scheme": "http",
+    ...snipped...
+}
+```
+
+Use the `tibet config` command to adjust these values to meet your needs.
+
+<a name="confirmenv" href="#"></a>
+#### Confirm environment variables for CouchDB
+
+There are several commonly used environment variables which override any
+settings found in the TIBET configuration values.
+
+Environment variables are recommended for anything involving a username or
 password since they are less likely to be checked in to a repository
 inadvertently.
 
@@ -190,117 +255,70 @@ COUCH_DATABASE  //  the name of the database to connect to
 COUCH_APPNAME   //  TIBET-specific. What _design/{{application name}} ?
 ```
 
-If you're running a local instance that doesn't require authentication data you
-can rely entirely on TIBET configuration values. These include:
+**If your CouchDB server is configured to required a username/password to log in
+ensure the `COUCH_USER` and `COUCH_PASS` environment variables are set.**
 
-
-```
-TDS.getcfg('tds.couch.scheme') || 'http'
-TDS.getcfg('tds.couch.host') || '127.0.0.1';
-TDS.getcfg('tds.couch.port') || 5984;
-
-TDS.getcfg('tws.db_name') || TDS.getcfg('tds.couch.db_name') || TDS.getcfg('npm.name');
-TDS.getcfg('tws.db_app') || TDS.getcfg('tds.couch.db_app') || 'tibet';
-```
-
-You can list (and adjust) the various settings using `tibet config`:
-
-```bash
-$ tibet config tws
-{
-    "tws.db_app": "tws",
-    "tws.db_name": "taskdb",
-    ...snipped...
-}
-
-$ tibet config tds.couch
-{
-    "tds.couch.db_app": "tibet",
-    "tds.couch.host": "127.0.0.1",
-    "tds.couch.port": "5984",
-    "tds.couch.scheme": "http",
-    ...snipped...
-}
-```
-
-<a name="confirmcouch" href="#"></a>
-##### Make sure CouchDB is running
-
-Use `curl` or a similar command to confirm CouchDB is accessible:
-
-```bash
-$ curl -X GET http://127.0.0.1:5984
-
-{"couchdb":"Welcome","uuid":"7fc1109a1e23ff100270f46ee4afb887","version":"1.6.0","vendor":{"version":"1.6.0","name":"The
-Apache Software Foundation"}}
-```
-
-<a name="createprojdb" href="#"></a>
-##### Create the task engine database
-
-If you're comfortable with `curl` you can use a simple command to create your
-database. Just substitute your scheme://host:port/etc below:
+For example, you might use the following lines, with admin/password set to their
+proper values for your CouchDB installation:
 
 ```
-curl -X PUT http://127.0.0.1:5984/{{task_db_name}}
+export COUCH_USER=admin
+export COUCH_PASS=password
 ```
 
-If you are in a TIBET CouchDB-enabled project (--dna couch) you can
-use the `tibet createdb` command to construct the target database.
+NOTE: Error messages including `You are not a server admin` mean you need
+to export or otherwise ensure that the proper `COUCH_USER` and `COUCH_PASS`
+environment variables are set to match a valid CouchDB admin account.
 
-For a project where you'll use different databases for your application and the
-task engine (recommended) you will run this command once for each database:
-
-```bash
+```
 $ tibet createdb
 Delegating to 'tibet make createdb'
 CouchDB base [http://127.0.0.1:5984] ?
 using base url 'http://127.0.0.1:5984'.
-Database name [{{appname}}] ?
-creating database: http://127.0.0.1:5984/{{appname}}
-database ready at http://127.0.0.1:5984/{{appname}}
-Task success: 7400ms.
+Database name [dbtest] ?
+creating database: http://127.0.0.1:5984/dbtest
+You are not a server admin.
+Task failure: 2901ms.
 ```
 
-If you get an error stating that `You are not a server admin.` you'll need to
-adjust your parameter values to include a valid username/password combination
-for a CouchDB administrator. We've used 'admin' and 'admin' below:
+
+<a name="inittws" href="#"></a>
+#### Initialize the TWS task engine database
+
+The TWS relies on a CouchDB database instance with specific infrastructure.
+initialize the database and core view structures run the `tibet tws --init`
+command.
 
 ```bash
-$ tibet createdb
-Delegating to 'tibet make createdb'
-CouchDB base [http://127.0.0.1:5984] ? http://admin:admin@127.0.0.1:5984
-using base url 'http://admin:admin@127.0.0.1:5984'.
-Database name [{{appname}}] ?
-creating database: http://127.0.0.1:5984/{{appname}}
-database ready at http://127.0.0.1:5984/{{appname}}
-Task success: 7400ms.
+$ tibet tws --init
+confirming TWS database
+creating TWS database
+confirming TWS design doc
+inserting TWS design doc
+confirming TWS views
+inserting TWS view block
+TWS initialized
 ```
-
-<a name="createengineviews" href="#"></a>
-##### Create the task engine views
-
-For proper operation you need to ensure that your target CouchDB database
-includes definitions for the [Views](#views) described in the
-[Internals](#internals) section.
-
-Take a moment and confirm that you have the simple views for querying `jobs`,
-`tasks`, and `flows` or create them as defined in the interals section.
-
-_NOTE that a future release will include TIBET CLI/makefile support for managing
-the initial database creation and configuration for the TWS._
 
 <a name="starttds" href="#"></a>
-##### Start the TIBET Data Server:
+#### Start the TIBET Data Server:
 
 ```bash
-$tibet start
+$ tibet start
 ```
 
-#### Tasks & Workflows
+### Tasks
+
+Tasks are the smallest unit of workflow in the TWS. You can think of the
+individual tasks as micro-services...small, composable units of work.
+
+A task definition is a JSON document which provides a unique identifier and
+parameters for how to invoke a TWS task plugin such as the built-in `mail-smtp`
+or `s3-upload` task. While TIBET includes some pre-built tasks it's fully
+expected that you will create and compose your own tasks and workflows.
 
 <a name="definetask" href="#"></a>
-##### Define a Task:
+#### Define a Task:
 
 Tasks are JSON documents stored in CouchDB and used as steps in a Flow.
 
@@ -319,19 +337,41 @@ Tasks are JSON documents stored in CouchDB and used as steps in a Flow.
 
 Each concrete task must include a `type` of `task`, and a unique `name`.
 
-Each task `name` must match a TWS plugin from the project's `tasks` directory.
-Use `plugin` to reference a different TWS plugin to process this task type.
-Built-in tasks include 'mail-smtp' and 's3-upload' among others.
+```
+{
+    "type": "task",
+    "name": "mail-smtp"
+}
+```
 
-###### mail-smtp
+Each task `name` must either match a TWS plugin from the project's `tasks` directory or
+the task must include a `plugin` slot to reference a different TWS plugin to
+process this task type. Here we're using `mailer` as the name and pointing that
+task name to the `mail-smtp` plugin for actual operation.
+
+```
+{
+    "type": "task",
+    "name": "mailer",
+    "plugin": "mail-smtp"
+}
+```
+
+In addition to `type`, `name`, and `plugin`, you can define parameters for the
+task which serve as defaults for all instances of that task as shown below.
+
+
+##### mail-smtp
 
 As a concrete example, here's a task definition for the built-in `mail-smtp`
-plugin:
+plugin.
+
+Note we've included parameters for the task including an HTML template with
+embedded substitution syntax. The `mail-smtp` plugin will use this template to
+merge actual values with the template at runtime:
 
 ```json
 {
-    "_id": "a01afc4bf5eb289e82d543331e000874",
-    "_rev": "6-3e0f637833a3f1042c19f4c4fc744012",
     "type": "task",
     "name": "mail",
     "plugin": "mail-smtp",
@@ -349,9 +389,8 @@ plugin:
 }
 ```
 
-Using Futon or Fauxton to create a new document you can cut/paste the content of
-the above document, leaving out the `_id` and `_rev` portions and adjusting the
-specifics to match your particular SMTP server requirements.
+Using Futon/Fauxton you can cut/paste the content of the above document,
+adjusting the specifics to match your particular SMTP server requirements.
 
 Be sure to _save the document_.
 
@@ -369,14 +408,12 @@ Common alterations would be to change the `service` or use a specific `host` and
 `port`.
 
 
-###### s3-upload
+##### s3-upload
 
 Another concrete example for the built-in `s3-upload` plugin is shown below:
 
 ```json
 {
-   "_id": "a01afc4bf5eb289e82d543331e010506",
-   "_rev": "3-5eb48f250eeebe057b351bb666e20921",
    "type": "task",
    "name": "s3",
    "plugin": "s3-upload",
@@ -398,8 +435,9 @@ parameters used by the `s3-upload` task including the region, bucket name, key,
 and body (which can be a handlebars template which will be merged with the task
 parameter data).
 
-As with the `mail-smtp` plugin the auth values shown here for `id` and `secret`
-are the result of running `tibet encrypt` on your actual S3 credential values.
+NOTE: As with the `mail-smtp` example the auth values shown here for `id` and
+`secret` are the result of running `tibet encrypt` on your actual S3 credential
+values.
 
 **NEVER STORE UNENCRYPTED CREDENTIALS IN COUCHDB.**
 
@@ -408,8 +446,18 @@ See the <a href="#tasks">full Tasks documentation</a> for more details on task
 documents.
 
 
+### Workflows
+
+Workflows are, quite simply, a set of configured tasks.
+
+As with tasks, the TWS stores a workflow as a JSON document in CouchDB.
+
+At the present time the `structure` of a workflow is limited to sequences of
+tasks, however since each task can have its own error handling and retry logic
+you can still handle most common operations with that simple structure.
+
 <a name="defineflow" href="#"></a>
-##### Define a Workflow:
+#### Define a Workflow:
 
 Workflows (flows) are CouchDB documents defining one or more tasks to be run
 when a job referencing that workflow is initiated.
@@ -433,6 +481,15 @@ which combine to form a unique composite key for job triggering. The owner value
 is often correlated to unique client IDs in environments which support multiple
 clients.
 
+```json
+{
+    "type": "flow",
+    "name": "mailtest",
+    "owner": "Team TIBET",
+    ...
+}
+```
+
 In addition to the composite key values each flow requires a `tasks` object
 defining a `structure` and associated task configuration.
 
@@ -441,37 +498,37 @@ list of tasks. Future releases will support additional structure types allowing
 you to create AND, OR, and JOIN conditions for more complex choreography.
 
 As a concrete example, here's a flow definition which will test our previously
-defined `mail` task:
+defined `mailer` task:
 
 ```json
 {
-   "_id": "a01afc4bf5eb289e82d543331e00231b",
-   "_rev": "3-a51bac441850ff8ea665f3cf4dbb658d",
    "type": "flow",
    "name": "mailtest",
    "owner": "Team TIBET",
    "tasks": {
        "structure": "sequence",
        "sequence": [
-           "mail"
+           "mailer"
        ]
    }
 }
 ```
 
 As with our previous example, you can simply cut/paste the content here into a
-new document using Futon/Fauxton, skipping the `_id`, and `_rev` portions.
+new document using Futon/Fauxton.
 
 Be sure to _save the document_.
 
-See the <a href="#flows">full Flows documentation</a> for more details on
+See the <a href="#flows">Flows section</a> for more details on
 flow documents.
 
 
 #### Jobs
 
-Actual processing of tasks via workflows is done by creating a "job" by creating
-a document whose `type` is `job`.
+Workflows and tasks define how something should be accomplished; what plugins
+are involved, what parameters are used, what options exist for error handling.
+
+To trigger actual processing you save a `job` document to the TWS database.
 
 ```json
 {
@@ -482,29 +539,51 @@ a document whose `type` is `job`.
 }
 ```
 
-Each job must include a `flow` name and `owner` value which match a known
-workflow name and owner combination. If no matching flow/owner is found the job
-will fail.
+Each job document must include a `flow` name and `owner` value which match a
+known workflow name/owner combination.
 
 An optional `params` block can also be provided to pass parameters to the
 various tasks in the workflow. For flows with unique task names you can simply
 provide the name. For flows with multiple invocations of a task you can qualify
 the name with an index number as in `{{task-N}}` as the examples below show.
 
-NOTE you should adjust the `to` value and `taskdb` database name to match your
-configuration:
+Here we're passing a simple set of parameters to the `mailer` task within the
+`mailtest` workflow:
+
+```json
+{
+    "type": "job",
+    "flow": "mailtest",
+    "owner": "Team TIBET",
+    "params": {
+        "mailer": {
+            "to": "your@email.here",
+            "subject": "TWS mail check"
+        }
+    }
+}
+```
+
+For command-line testing store a job document using a tool like `curl`:
 
 ```json
 curl -X POST \
      -H 'Content-Type: application/json' \
-     -d '{"type":"job", "flow":"mailtest","owner":"Team TIBET","params": "mail": {"to": "your@email.here", "subject": "TWS mail check"}}}' \
+     -d '{"type":"job", "flow":"mailtest","owner":"Team TIBET","params": { "mail": {"to": "your@email.here", "subject": "TWS mail check"}}}' \
      http://127.0.0.1:5984/taskdb
 
 curl -X POST \
      -H 'Content-Type: application/json' \
-     -d '{"type":"job", "flow":"mailtest","owner":"Team TIBET","params": "mail-0": {"to": "your@email.here", "subject": "TWS mail check"}}}' \
+     -d '{"type":"job", "flow":"mailtest","owner":"Team TIBET","params": { "mail-0": {"to": "your@email.here", "subject": "TWS mail check"}}}' \
      http://127.0.0.1:5984/taskdb
 ```
+
+For testing from a client-side application `POST` to the TWS job endpoint
+defined by `tds.tasks.job.uri` (which defaults to `_tws/jobs`).
+
+NOTE: the TWS must be active meaning that the `tasks` plugin is loaded in the
+server and `tds.use_tasks` is true.
+
 
 ---
 
@@ -1030,29 +1109,8 @@ The TWS interacts with CouchDB by manipulating documents and querying the
 document store for information. **The queries used by the TWS rely on a small
 set of CouchDB view definitions which must exist in the target database.**
 
-To create each view we'll use the Futon application which comes built in to
-CouchDB.
+You can initialize these views using `tibet tws --init`.
 
-Navigate to the task engine database (`tasker` in our example here`) and select
-'Temporary View...' from the View: menu as shown below.
-
----
-<img alt="Futon View Creation" src="./images/task_futon_views.png"/>
----
-<div width="100%" align="center">Futon View Creation</div><br/>
-
-Using the JavaScript source in each of the sections below as the 'Map
-Function' copy and paste each view's definition into place and use the 'Save
-As...' button to Save each view using the name provided in each section. Note
-you need to use `app` as the 'Design Document' name as shown in the screenshot
-below:
-
----
-<img alt="Futon Save View As" src="./images/task_view_saveas.png"/>
----
-<div width="100%" align="center">Futon Save View As...</div><br/>
-
-<a href="#" name="internaltasks"></a>
 #### Tasks
 
 A view on the 'app' design document named 'tasks' for task name filtering:
@@ -1089,4 +1147,5 @@ function(doc) {
     }
 }
 ```
+
 
