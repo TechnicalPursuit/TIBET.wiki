@@ -108,7 +108,7 @@ On the other hand, if you're targeting the consumer web, or mobile phones, TIBET
 may not be optimal. That doesn't mean it won't work, just that it may be
 overkill.
 
-We built TIBET for enterprise applications, applications users run as their
+We built TIBET for business applications, applications users run as their
 primary task, applications whose users depend on the keyboard and often
 disregard the mouse, applications in service for years, applications with dozens
 or hundreds of screens, applications targeting desktops, laptops, and

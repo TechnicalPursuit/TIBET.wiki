@@ -5,7 +5,7 @@ for workflow-driven web services.
 
 Using the TWS you create simple pluggable "tasks" such as sending email,
 storing data in AWS, querying a remote service, or charging a credit card, and
-connect them into "flows", task sequences with retry and error handling support
+connect them into "flows", task configurations supporting retry, error handling,
 and fully-persistent job state.
 
 ---
@@ -13,16 +13,15 @@ and fully-persistent job state.
 ---
 <div width="100%" align="center">Workflow Overview</div><br/>
 
-CouchDB provides the unique data storage and change notification features which
-drive TWS operation. Storage of a new job document triggers flow activation. As
-each task completes and updates the database a new change notification is
-generated which triggers activation of the next task. All operation is done in
-response to changes to persistent state in CouchDB so task and workflow state
-are never lost.
+CouchDB provides the data storage and notification features which drive the TWS.
 
-Scripting together individual task (microservice) plugins in the form of
-workflows allows you to leverage services in a highly-configurable and
-composable fashion.
+The TWS responds to CouchDB change notifications by taking the appropriate next
+step, either to start a job, cancel a job, complete a step, etc. Each operation
+results in a document update in CouchDB which triggers the next step until the
+job is complete.
+
+The TWS's design supports multiple task workers, asynchronous step
+execution, and a fully-persistent audit trail for all workflow operations.
 
 ---
 
@@ -296,31 +295,29 @@ export COUCH_PASS=password
 to export or otherwise ensure that the proper `COUCH_USER` and `COUCH_PASS`
 environment variables are set to match a valid CouchDB admin account.*
 
-```
-$ tibet createdb
-Delegating to 'tibet make createdb'
-CouchDB base [http://127.0.0.1:5984] ?
-using base url 'http://127.0.0.1:5984'.
-Database name [dbtest] ?
-creating database: http://127.0.0.1:5984/dbtest
-You are not a server admin.
-Task failure: 2901ms.
-```
-
 
 <a name="inittws" href="#"></a>
 #### Initialize the TWS database
 
 Before you can use the TWS you need to initialize the task engine database using
-the `tibet tws --init` command. This command will check for the TWS database,
+the `tibet tws init` command. This command will check for the TWS database,
 the appropriate design document, and the baseline view configuration required
 for the engine to operate correctly.
 
-NOTE that `tibet tws --init` is idempotent so running it on an existing database
+NOTE that `tibet tws init` is idempotent so running it on an existing database
 won't harm anything, it will simply insert any missing views as needed.
 
+Be aware that when running the `tibet tws init` command you will be prompted to
+confirm the current CouchDB parameters as determined by the current
+configuration and environment settings. When these prompts appear any username
+and password information is automatically hidden.
+
 ```bash
-$ tibet tws --init
+$ tibet tws init
+CouchDB base [http://127.0.0.1:5984] ?
+using base url 'http://127.0.0.1:5984'.
+Database name [{{appname}}_tasks] ?
+Application name [tws] ?
 confirming TWS database
 creating TWS database
 confirming TWS design doc
@@ -335,13 +332,15 @@ TWS initialized
 
 When you create a new `default` or `couch` project your application folder will
 include a root `couch` directory containing at least one subdirectory named
-`tws`.
+`tws`. The `couch/tws` directory contains the template files used by the `tibet
+tws` command when initializing and pushing data to CouchDB.
 
-The `couch/tws` directory will contain `flows`, `tasks`, and `jobs` directories,
-each of which contains sample JSON documents for each object type.
+In particular, the `couch/tws` directory will contain `flows`, `tasks`, and
+`jobs` directories, each of which contains sample JSON documents for each object
+type.
 
-The `tibet tws` command has subcommands for tasks, flows, and jobs which allow
-you to list and push (insert/update) documents from each of the tws
+The `tibet tws` command has subcommands for `list`, `push`, `view` et. al. which
+allow you to list and push (insert/update) documents from each of the tws
 subdirectories found in your project's `couch` directory.
 
 ##### Pushing Tasks/Flows/Jobs
@@ -352,15 +351,53 @@ review the sample JSON documents and adjust them to contain the proper names and
 parameters you'd like for your particular configuration.
 
 Once you have updated each JSON file to meet your needs you can push them
-individually using the `tibet tws` command.
+using the `tibet tws` command.
+
+To push all the flow and task definitions use `tibet tws push --map`
+
+```bash
+$ tibet tws push --map --no-confirm
+updating: /Users/ss/temporary/dbtest/couch/tws/tasks/mailer.json
+skipping: /Users/ss/temporary/dbtest/couch/tws/flows/_sample_flow.json
+updating: /Users/ss/temporary/dbtest/couch/tws/flows/mailtest.json
+updating: /Users/ss/temporary/dbtest/couch/tws/flows/mailtwo.json
+/Users/ss/temporary/dbtest/couch/tws/tasks/mailer.json =>
+{
+    "ok": true,
+    "id": "e52b072b50c597298c310ea9c8005852",
+    "rev": "6-fe94b4637b5d66320583f8ff0e63910d"
+}
+/Users/ss/temporary/dbtest/couch/tws/flows/mailtwo.json =>
+{
+    "ok": true,
+    "id": "e52b072b50c597298c310ea9c80050b2",
+    "rev": "5-fe65ba812451a632a0b2a17756816f44"
+}
+/Users/ss/temporary/dbtest/couch/tws/flows/mailtest.json =>
+{
+    "ok": true,
+    "id": "31ee427eac51b94470bdfd14da00715e",
+    "rev": "14-f3644ec1c48ce27336ec5915dc83f356"
+}
+```
+
+To push a single file just reference that file directly. The TIBET command line
+can resolve TIBET virtual paths and the value `~tws` references the root of all
+TWS templates. This allows you to use paths of the form `~tws/tasks/{{file}}` or
+`~tws/flows/{{file}}` to refer to individual templates.
 
 To push the current definition for the task named `s3`, for example, use:
 
+As with most `tibet tws` commands you will be prompted to confirm the current
+CouchDB parameters. If you want to skip these prompts add `--no-confirm` to your
+command line.
+
+
 ```bash
-tws task s3 --push
+$ tibet tws push '~tws/tasks/s3.json'
 CouchDB base [http://127.0.0.1:5984] ?
 using base url 'http://127.0.0.1:5984'.
-Database name [dbtest_tasks] ?
+Database name [{{appname}}_tasks] ?
 Application name [tws] ?
 {
     "ok": true,
@@ -376,16 +413,16 @@ output above that would be `e52b072b50c597298c310ea9c80033a7`. This approach
 allows the system to coordinate JSON documents on disk with their counterparts
 in CouchDB, avoiding duplication with multiple `push` operations.
 
-Use the `tibet tws flow|task {{name}}  --push` approach to upload and adjust
+Use the `tibet tws push {{name}}` approach to upload and adjust
 your task and flow definitions as needed to configure your TWS engine.
 
 ##### Listing Existing Tasks/Flows/Jobs
 
-At any time you can list the existing tasks, flows, and jobs by using the
+You can list the existing tasks, flows, and jobs by using the
 `--list` flag on the `tibet tws` command.
 
 ```bash
-$ tibet tws task --list
+$ tibet tws list --tasks
 mail => mail-smtp (31ee427eac51b94470bdfd14da0050cd)
 s3 => s3-upload (e52b072b50c597298c310ea9c80033a7)
 ```
@@ -393,7 +430,7 @@ s3 => s3-upload (e52b072b50c597298c310ea9c80033a7)
 Add the `--verbose` flag to see entire documents:
 
 ```bash
-$ tibet tws task --list --verbose
+$ tibet tws list --tasks --verbose
 [{
     "_id": "31ee427eac51b94470bdfd14da0050cd",
     "_rev": "4-da2d9b9650e08b4b715f99b4baaa16ea",
@@ -461,12 +498,12 @@ Tasks are JSON documents stored in CouchDB and used as steps in a Flow.
 {
     "type": "task",
     "name": string,
-    "params": [JSON],
-    "error": [string],
-    "timeout": [number=15000],
-    "retry": [number=0],
-    "flow": [string],
-    "plugin": [string]
+    "params": JSON,
+    "error": string,
+    "timeout": number=15000,
+    "retry": number=0,
+    "flow": string,
+    "plugin": string
 }
 ```
 
@@ -479,10 +516,10 @@ Each concrete task must include a `type` of `task`, and a unique `name`.
 }
 ```
 
-Each task `name` must either match a TWS plugin from the project's `tasks` directory or
-the task must include a `plugin` slot to reference a different TWS plugin to
-process this task type. Here we're using `mailer` as the name and pointing that
-task name to the `mail-smtp` plugin for actual operation.
+Each task `name` must either match a TWS plugin from the project's `tasks`
+directory or the task must include a `plugin` slot to reference a different TWS
+plugin to process this task type. Here we're using `mailer` as the name and
+pointing that task name to the `mail-smtp` plugin for actual operation.
 
 ```
 {
@@ -603,11 +640,11 @@ when a job referencing that workflow is initiated.
     "name":  string,
     "owner": string,
     "tasks": JSON,
-    "params": [JSON],
-    "error": [string],
-    "timeout": [number=60000],
-    "retry": [number=0],
-    "enabled": [boolean=true]
+    "params": JSON,
+    "error": string,
+    "timeout": number=60000,
+    "retry": number=0,
+    "enabled": boolean=true
 }
 ```
 
@@ -670,7 +707,7 @@ To trigger actual processing you save a `job` document to the TWS database.
     "type": "job",
     "flow": string,
     "owner": string,
-    "params": [JSON]
+    "params": JSON
 }
 ```
 
@@ -756,12 +793,12 @@ form:
 {
     "type": "task",
     "name": string,
-    "params": [JSON],
-    "error": [string],
-    "timeout": [number=15000],
-    "retry": [number=0],
-    "flow": [string],
-    "plugin": [string]
+    "params": JSON,
+    "error": string,
+    "timeout": number=15000,
+    "retry": number=0,
+    "flow": string,
+    "plugin": string
 }
 ```
 
@@ -836,11 +873,11 @@ executed in response to Job requests. A flow is defined as follows:
     "name":  string,
     "owner": string,
     "tasks": JSON,
-    "params": [JSON],
-    "error": [string],
-    "timeout": [number=60000],
-    "retry": [number=0],
-    "enabled": [boolean=true]
+    "params": JSON,
+    "error": string,
+    "timeout": number=60000,
+    "retry": number=0,
+    "enabled": boolean=true
 }
 ```
 
@@ -947,7 +984,7 @@ initial job request includes:
     "type": "job",
     "flow": string,
     "owner": string,
-    "params": [JSON]
+    "params": JSON
 }
 ```
 
@@ -1244,7 +1281,7 @@ The TWS interacts with CouchDB by manipulating documents and querying the
 document store for information. **The queries used by the TWS rely on a small
 set of CouchDB view definitions which must exist in the target database.**
 
-You can initialize these views using `tibet tws --init`.
+You can initialize these views using `tibet tws init`.
 
 #### Tasks
 
