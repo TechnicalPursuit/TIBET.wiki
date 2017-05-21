@@ -775,6 +775,12 @@ module.exports = function(grunt) {
     grunt.registerTask('linty', ['eslint']);
 }
 
+<a name="gulp" href="#"></a>
+#### Integrating Gulp
+
+Coming soon...
+
+
 <a href="commands" href="#"></a>
 ## Command Reference
 

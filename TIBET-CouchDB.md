@@ -12,9 +12,9 @@ on transactional boundaries.
 
 CouchDB was designed specifically for this Web Client/Server era. It's a
 NoSQL database that communicates via HTTP and JSON. A database with built-in
-replication, versioning, and change notification. A database whose views,
-queries, and procedures are written in JavaScript. A database that can host
-web applications itself.
+replication, version-based conflict detection, and change notification. A
+database whose views, queries, and procedures are written in JavaScript. A
+database that can host web applications itself.
 
 Now we're not suggesting that every web application is a suitable target for
 this approach, but a surprising number of small business and department-level

@@ -1,27 +1,31 @@
-The TIBET Workflow System (TWS) couples unique features of the [TIBET Data
-Server (TDS)](TIBET-Server) and [CouchDB](TIBET-CouchDB) (native HTTP support,
-change notification, etc.) to create a scalable and fault-tolerant foundation
-for workflow-driven web services.
+The TIBET Workflow System (TWS) is a scalable, fault-tolerant micro-service
+engine which couples unique features of the [TIBET Data Server
+(TDS)](TIBET-Server) and [CouchDB](TIBET-CouchDB) (native HTTP APIs, change
+notification, etc.) to provide composable workflow task execution.
 
-Using the TWS you create simple pluggable "tasks" such as sending email,
-storing data in AWS, querying a remote service, or charging a credit card, and
-connect them into "flows", task configurations supporting retry, error handling,
-and fully-persistent job state.
+Individual `flows` are composed of one or more `tasks`. Sample tasks include
+sending email, storing data via AWS, or performing credit card transactions.
+Writing your own tasks is straightforward, letting you keep your server-side
+logic highly composable.
 
 ---
 <img alt="TIBET Workflow" src="./images/workflow_overview.png"/>
 ---
 <div width="100%" align="center">Workflow Overview</div><br/>
 
-CouchDB provides the data storage and notification features which drive the TWS.
+Each concrete task relies on a corresponding `task` definition stored in
+CouchDB. Tasks are combined by virtue of `flow` documents which serve
+as blueprints for how to execute a sequence of tasks, including any default
+parameters for the flow and its tasks.
 
-The TWS responds to CouchDB change notifications by taking the appropriate next
-step, either to start a job, cancel a job, complete a step, etc. Each operation
-results in a document update in CouchDB which triggers the next step until the
-job is complete.
+Execution of a `flow` is triggered by storage of a `job` document. In response,
+the TWS will look up the job's referenced `flow` and use it as a template for
+executing the various tasks for that job. All flow/task transitions are
+responses to document updates.
 
-The TWS's design supports multiple task workers, asynchronous step
-execution, and a fully-persistent audit trail for all workflow operations.
+Each `job` gets a unique copy of the `task` and `flow` information so you have
+full audit trails for every `job` specific to the flow definition at the time
+the job ran.
 
 ---
 
@@ -35,29 +39,6 @@ execution, and a fully-persistent audit trail for all workflow operations.
 - Event-driven task and job transitions via change feed.
 - Fully extensible via micro-services written in simple JS.
 - Fully supported as part of the overall TIBET ecosystem.
-
-<a name="tl" href="#"></a>
-## tl;dr
-
-The TIBET Workflow System (TWS) is a built-in feature of the TIBET Data Server
-(TDS)  which supports micro-service workflows or `flows`. Individual flows are
-composed of one or more `tasks`. Tasks can take any form. Samples are sending
-email, storing data via AWS, or performing credit card transactions. Writing
-your own tasks is simple, letting you keep your server-side logic highly
-composable and customizable.
-
-Each concrete task plugin relies on a corresponding `task` document in CouchDB.
-Tasks are coordinated by creating `flow` documents which serve as blueprints for
-how to execute a particular job. Storage of a `job` document causes the
-associated `flow` to be looked up and used to begin execution of specific task
-steps.
-
-Parameters can be passed in the `job` for individual `task` steps. Default
-parameters are drawn from the `task` and `flow` document templates.
-
-Each `job` gets a unique copy of the `task` and `flow` information so you have
-full audit trails for every `job` specific to the flow definition at the time
-the job ran.
 
 ---
 
@@ -124,8 +105,8 @@ CouchDB, or the instructions at the cloud-based hosting service of your choice.
 #### Make sure CouchDB is running
 
 Access your CouchDB instance via the administration page
-(http://127.0.0.1:5984/\_utils/) or use `curl` or a
-similar command to confirm CouchDB is accessible:
+(<a href="http://127.0.0.1:5984/_utils/">http://127.0.0.1:5984/_utils</a>) or
+use `curl` or a similar command to confirm CouchDB is accessible:
 
 ```bash
 $ curl -X GET http://127.0.0.1:5984
@@ -920,7 +901,7 @@ array of task names. Future versions will support other `structure` values.
 
 ##### params
 
-(FUTURE) The optional `params` field should contain JSON-formatted data for
+The optional `params` field should contain JSON-formatted data for
 default values. As with `task` parameters a flow's `params` field contains
 default values for the tasks it contains. To pass parameters from a
 flow to a task you can use keys matching the step names. Step names follow a
