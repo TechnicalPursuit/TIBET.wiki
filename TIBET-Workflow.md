@@ -1271,7 +1271,7 @@ A view on the 'app' design document named 'tasks' for task name filtering:
 ```js
 function(doc) {
     if (doc.type === 'task') {
-        emit(doc.name, doc);
+        emit(doc.name + '::' + doc.owner, doc);
     }
 }
 ```
