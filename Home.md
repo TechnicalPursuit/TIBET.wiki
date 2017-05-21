@@ -60,6 +60,12 @@ The TIBET client stack is the result of lessons learned in our almost 20
 years of experience building complex back-office web applications for
 the enterprise.
 
+Over the years we've seen project after project start simply only to see them
+falter as requirements grow, functionality expands, and the necessary
+infrastructure to support a larger project is nowhere to be found. The layers of
+the TIBET client provide infrastructure _every_ large-scale application we've
+been a part of building has eventually required.
+
 <br/>
 <a name="stack" href="#"></a>
 
@@ -112,13 +118,16 @@ your workflow.
 | <a target="_blank" href="TIBET-Testing">Test Harness</a> | Single test harness for units, modules, and applications
 
 <br/>
+
 ##### TIBET CLI
 
 The `tibet` command gives you access to administration tools covering everything
 from project creation through project deployment:
 
 <img alt="CLI Overview" src="./wiki/images/cli_overview.png"/>
+
 ---
+
 <div width="100%" align="center">CLI Overview</div><br/>
 
 ##### Sherpa&#8482;
@@ -128,7 +137,9 @@ reloads and streamlines development with a revolutionary prototype-to-production
 workflow:
 
 <img alt="Sherpa Overview" src="./wiki/images/sherpa_overview.png"/>
+
 ---
+
 <div width="100%" align="center">Sherpa&#8482; Overview</div><br/>
 
 *Other than the CLI and Server (TDS) all of TIBET's tools run entirely
@@ -138,7 +149,7 @@ using Node.js.*
 
 ---
 
-## Server Options
+## TIBET Server Options
 
 **TIBET server components are optional, TIBET is 100% server-agnostic.**
 
@@ -164,7 +175,9 @@ target="_blank" href="TIBET-Server">TIBET Data Server (TDS)</a>, a server specif
 designed to support the TIBET client and our development tools.
 
 <img alt="TDS Startup" src="./wiki/images/tds_startup.png"/>
+
 ---
+
 <div width="100%" align="center">TDS Startup</div><br/>
 
 ##### TIBET+CouchDB
@@ -177,7 +190,7 @@ target="_blank">workflow</a>, and collaboration solutions.
 
 ---
 
-## Desktop Apps
+## TIBET Desktop Apps
 
 We build TIBET by launching it from the file system in part to ensure we never
 become dependent on services or features that would be unavailable should the
@@ -204,12 +217,14 @@ on Windows&#174;, Mac OS&#174;, and Linux&#174; and aren't restricted by the
 security limits associated with file-launched web applications.
 
 <img alt="Electron Overview" src="./wiki/images/electron_overview.png"/>
+
 ---
+
 <div width="100%" align="center">Electron Overview</div><br/>
 
 ---
 
-## Cloud Services (Coming Soon)
+## TIBET Cloud Services (Coming Soon)
 
 To streamline development and deployment of TIBET applications we have two Cloud
 services planned, the TIBET Tag Store&#8482; and TIBET Summit&#8482;, a
