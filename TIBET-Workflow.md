@@ -111,8 +111,7 @@ use `curl` or a similar command to confirm CouchDB is accessible:
 ```bash
 $ curl -X GET http://127.0.0.1:5984
 
-{"couchdb":"Welcome","uuid":"7fc1109a1e23ff100270f46ee4afb887","version":"1.6.0","vendor":{"version":"1.6.0","name":"The
-Apache Software Foundation"}}
+{"couchdb":"Welcome","version":"2.0.0","vendor":{"name":"The Apache Software Foundation"}}
 ```
 
 If your CouchDB installation isn't running/accessible you'll want to get that
@@ -1300,5 +1299,4 @@ function(doc) {
     }
 }
 ```
-
 
