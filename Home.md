@@ -63,7 +63,7 @@ the enterprise.
 Over the years we've seen project after project start simply only to see them
 falter as requirements grow, functionality expands, and the necessary
 infrastructure to support a larger project is nowhere to be found. The layers of
-the TIBET client provide infrastructure _every_ large-scale application we've
+the TIBET client provide infrastructure every large-scale application we've
 been a part of building has eventually required.
 
 <br/>
@@ -192,9 +192,10 @@ target="_blank">workflow</a>, and collaboration solutions.
 
 ## TIBET Desktop Apps
 
-We build TIBET by launching it from the file system in part to ensure we never
-become dependent on services or features that would be unavailable should the
-network fail.
+We build TIBET by launching it from the file system rather than an HTTP server
+in part to ensure we never become dependent on services or features that would
+be unavailable should the network fail. TIBET is not just server agnostic, it's
+server independent.
 
 TIBET's server independence makes it a perfect option for desktop applications.
 
