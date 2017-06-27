@@ -93,7 +93,6 @@ See the full list produced by `tibet config boot` for the full list.
 - [Pause After Loading/Before Starting](#pauseonload)
 - [Disable URL Argument Parsing](#disableurl)
 - [Load Unminified Code](#unminified)
-- [Load Unpackaged ("live") Code](#unpackaged)
 - [Reflect on Load Path](#loadpath)
 
 #### [Loader Activation](#activation)
@@ -154,16 +153,16 @@ Below are a few common things you may want to try out:
 <a name="showonlaunch" href="#"></a>
 ##### Show The Boot Log On Launch
 
-Set `boot.showlog` to true:
+Set `boot.show_log` to true:
 
 ```
-http://127.0.0.1:1407#?boot.showlog
+http://127.0.0.1:1407#?boot.show_log
 ```
 
 ---
-<img alt="TIBET boot.showlog=true" src="./images/boot.showlog_info.png"/>
+<img alt="TIBET boot.show_log=true" src="./images/boot.showlog_info.png"/>
 ---
-<div width="100%" align="center">#boot.showlog</div><br/>
+<div width="100%" align="center">#boot.show_log</div><br/>
 
 By default the boot log will display messages output at the `TP.SYSTEM` level, a
 level reserved for system messages from TIBET.
@@ -194,9 +193,9 @@ http://127.0.0.1:1407#?boot.level=trace
 ```
 
 ---
-<img alt="TIBET boot.showlog=true" src="./images/boot.showlog_trace.png"/>
+<img alt="TIBET boot.show_log=true" src="./images/boot.showlog_trace.png"/>
 ---
-<div width="100%" align="center">#boot.showlog&boot.level=trace</div><br/>
+<div width="100%" align="center">#boot.show_log&boot.level=trace</div><br/>
 
 When logging at `TP.TRACE` level the boot log will show you each file and inline
 script it loads, in order.
@@ -230,9 +229,9 @@ http://127.0.0.1:1407#?boot.pause
 ```
 
 ---
-<img alt="TIBET boot.showlog=true" src="./images/boot.pause.png"/>
+<img alt="TIBET boot.pause=true" src="./images/boot.pause.png"/>
 ---
-<div width="100%" align="center">#boot.showlog</div><br/>
+<div width="100%" align="center">#boot.pause</div><br/>
 
 Boot with your debugger closed so you don't wait too long, then open it, set
 your breakpoints, get yourself set, and then yes, just click the play/pause
@@ -272,19 +271,10 @@ function init() {
 <a name="unminified" href="#"></a>
 ##### Load Unminified Code
 
-Set `boot.unminified` to true:
+Set `boot.minified` to false (with a development profile):
 
 ```js
-http://127.0.0.1:1407#?boot.unminified
-```
-
-<a name="unpackaged" href="#"></a>
-##### Load Unpackaged ("live") Code
-
-Set `boot.unpackaged` to true:
-
-```js
-http://127.0.0.1:1407#?boot.unpackaged
+http://127.0.0.1:1407#?boot.minified=false&boot.profile=development
 ```
 
 <a name="loadpath" href="#"></a>
@@ -1154,7 +1144,6 @@ Here's a current list of boot-prefixed configuration values:
     "boot.uisubsection": "--------------------------------------------------------------------------------",
     "boot.unminified": false,
     "boot.unminified_lib": false,
-    "boot.unpackaged": false,
     "boot.unresourced": false,
     "boot.use_login": false
 }
