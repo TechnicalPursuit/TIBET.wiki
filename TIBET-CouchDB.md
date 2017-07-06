@@ -20,7 +20,7 @@ Now we're not suggesting that every web application is a suitable target for
 this approach, but a surprising number of small business and department-level
 applications formerly built using VisualBasic, Delphi, etc. are suitable
 targets for TIBET+CouchDB running behind NGINX to provide secure proxying and
-load balancing...no app server needed.
+load balancing as needed.
 
 ---
 <img alt="TIBET+CouchDB" src="./images/couchdb_launch.png"/>
@@ -32,6 +32,10 @@ shows this application launched directly from CouchDB, with no application
 server or other components required. TIBET handles the client logic, including
 running offline if needed. CouchDB handles the session, storage, clustering, and
 replication. Add in an NGINX reverse proxy and you're good to go.
+
+CouchDB's change feed can be leveraged to take the data managed via CouchDB and
+pass it to backend services, legacy reporting databases, or anything else you
+need to integrate with your larger ecosystem.
 
 ---
 

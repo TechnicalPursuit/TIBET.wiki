@@ -3,7 +3,7 @@
 TIBET Summit&trade; is our planned Cloud-hosted <a target="_blank"
 href="TIBET-CouchDB">TIBET+CouchDB</a> application service.
 
-Imagine launching the Sherpa&#8482; directly from the Cloud, editing your
+Imagine launching the <a target="_blank" href="TIBET-Sherpa">Sherpa&#8482;</a> directly from the Cloud, editing your
 application's source code, markup, style, and data sets directly, then saving
 them back to CouchDB.
 

@@ -8,7 +8,6 @@ If you don't see what you need here:
   href="https://github.com/TechnicalPursuit/TIBET/wiki">home page</a>,<br/>
 - search the <a target="_blank"
 href="https://groups.google.com/forum/#!forum/tibetjs">tibetjs group</a>,<br/>
-- message us <a target="_blank" href="https://twitter.com/tibetjs">@tibetjs</a>,<br/>
 - contact us via <a href="mailto:tibet@technicalpursuit.com?subject=TIBET&amp;body=Hi%2C%0A%0AI%20have%20a%20question%20about%20TIBET...%0A%0A%0AThanks!%0A%0A">email</a>.
 
 We'll try to get you an anwser as quickly as possible.

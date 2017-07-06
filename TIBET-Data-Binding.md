@@ -70,7 +70,7 @@ URIs](https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-URIs)
 manage their data content including being able to snapshot data
 for undo processing. A specific URI subtype, `TP.core.URN`, provides a way to
 give any data a public name and a URI reference, allowing you to bind to any
-object. TIBET URNs make great value holders.
+object.
 
 
 ---
