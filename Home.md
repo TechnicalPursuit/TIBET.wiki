@@ -23,35 +23,32 @@
 
 ### The Sum Of The Parts, Not Some Of The Parts&#8482;
 
-We like to say TIBET is The Sum Of The Parts, Not Some Of The Parts&#8482;,
-our way of saying TIBET is a seamlessly integrated solution, not an à la carte
-mashup.
+**TIBET is a seamlessly integrated web platform, not an à la carte
+mashup**, a solution offering **<a href="#stack">the most comprehensive
+client stack available</a>** coupled with **<a href="#tools">revolutionary
+tooling</a>**.
 
-**TIBET reduces <a target="_blank"
+**TIBET is built for projects that need a turnkey <a href="#stack">client</a> or
+<a href="#server">full-stack</a> web
+platform** and the confidence that comes from using **a <a target="_blank"
+href="http://www.technicalpursuit.com/support.xhtml">fully supported</a>
+single-vendor solution**.
+
+**TIBET is built for business, reducing **<a target="_blank"
 href="https://hackernoon.com/how-it-feels-to-learn-javascript-in-2016-d3a717dd577f#.qdk718ex5">technical
-complexity</a>, improves tooling, and lowers costs** with a single-vendor
-stack that's <a target="_blank"
-href="http://www.technicalpursuit.com/support.xhtml">fully supported</a> from
-client to server, CLI to IDE.
+complexity</a>,** improving tooling, and lowering costs** so you get more done in
+less time with a smaller and more efficient team.
 
-**Fully-integrated, fully-tooled, fully-supported;** TIBET is built for business
-and government web application projects that need a turnkey solution.
-
-**If you're building a true application**, a call center, an HR app, a
-back-office app, the kind of application you'd have formerly built in
-VisualBasic, Delphi, or PowerBuilder, and using the web as your
-development/deployment platform, **we built TIBET for you**.
+#### **Building a desktop-class web application? We built TIBET for you**.
 
 
 ---
 
-## Get your hands dirty: <a href="TIBET-Quickstart-Guide" target="_blank">TIBET Quickstart Guide</a>
+### Experience TIBET yourself: <a href="TIBET-Quickstart-Guide" target="_blank">TIBET Quickstart Guide</a>
 
-## See TIBET in action:
+### See TIBET in action on the <a target="_blank" href="https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A">TIBET JavaScript Channel</a>
 
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=64HDd-1cNBo" target="_blank"><img src="./wiki/images/splash_video_thumbnail.png" alt="TIBET In Action" width="448" height="252" border="10" /></a>
-
-### Check out more video on the <a target="_blank" href="https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A">TIBET JavaScript Channel</a>
 
 ---
 
@@ -60,15 +57,17 @@ development/deployment platform, **we built TIBET for you**.
 TIBET is primarily a client-side technology but it's not your typical web
 client.
 
-The TIBET client stack is the result of lessons learned in our almost 20
-years of experience building complex back-office web applications for
-the enterprise.
+The TIBET client stack is the result of lessons learned in our 20
+years of experience building complex back-office web applications and web
+frameworks for enterprise and government clients.
 
-Over the years we've seen project after project start simply only to see them
-falter as requirements grow, functionality expands, and the necessary
-infrastructure to support a larger project is nowhere to be found. The layers of
-the TIBET client provide infrastructure every large-scale application we've
-been a part of building has eventually required.
+Over the years we've seen project after project start off "light and simple"
+only to see them falter as requirements grow, functionality expands, and the
+necessary infrastructure to support the final product is nowhere to be found.
+
+**TIBET provides the infrastructure every large-scale web
+application we've been a part of building has eventually required**. Trust us,
+you _are_ going to need it.
 
 <br/>
 <a name="stack" href="#"></a>
@@ -105,21 +104,24 @@ more.
 
 ## TIBET Tools
 
-Our seamless integration focus doesn't stop with the client-side stack. From the CLI
-to the Sherpa, TIBET's tools are also fully-integrated, leveraging TIBET's
-client-side logic, shared configuration system, and runtime metadata to optimize
-your workflow.
+From the TIBET CLI to TIBET Sherpa&#8482;, TIBET's tools are fully-integrated,
+leveraging TIBET's shared configuration system and reflection metadata to
+optimize your workflow.
+
+TIBET's tools support every stage of development, every core development task,
+and do it all with a focus on ease of use and eliminating anything that
+interrupts your development flow.
 
 <br/>
 <a name="tools" href="#"></a>
 
 | TIBET Tool | Description / Features |
 |:-----------|:-----------------------|
-| <a target="_blank" href="TIBET-Command-Line">Command Line (CLI)</a> | Full life-cycle support from clone to test to doc to deploy
+| <a target="_blank" href="TIBET-Command-Line">Command Line (CLI)</a> | More than a task runner, a TIBET command interface
 | <a target="_blank" href="TIBET-Sherpa">TIBET Sherpa&#8482;</a> | Smalltalk-inspired browse/inspect/edit-while-it-runs IDE
-| <a target="_blank" href="TIBET-Console">Developer Console (TDC)</a> | Interactive console with full TSH and Sherpa integration
-| <a target="_blank" href="TIBET-Shell">Client Shell (TSH)</a> | Unix-inspired shell with pipes, redirects, and much more
-| <a target="_blank" href="TIBET-Testing">Test Harness</a> | Single test harness for units, modules, and applications
+| <a target="_blank" href="TIBET-Console">Developer Console (TDC)</a> | Interactive client console enhanced with TIBET Shell
+| <a target="_blank" href="TIBET-Shell">TIBET Shell (TSH)</a> | Unix-inspired shell with pipes, redirects, and much more
+| <a target="_blank" href="TIBET-Testing">TIBET Test Harness</a> | Single test harness for units, modules, and applications
 
 <br/>
 
@@ -154,6 +156,7 @@ using Node.js.*
 ---
 
 ## TIBET Server Options
+<a name="server" href="#"></a>
 
 **TIBET server components are optional, TIBET is 100% server-agnostic.**
 
