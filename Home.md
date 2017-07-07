@@ -36,7 +36,7 @@ single-vendor solution**.
 **TIBET is built for business, reducing **<a target="_blank"
 href="https://hackernoon.com/how-it-feels-to-learn-javascript-in-2016-d3a717dd577f#.qdk718ex5">technical
 complexity</a>,** improving tooling, and lowering costs** so you get more done in
-less time with a smaller and more efficient team.
+less time with a smaller more efficient team.
 
 #### **Building a desktop-class web application? We built TIBET for you**.
 
@@ -103,13 +103,16 @@ more.
 
 ## TIBET Tools
 
-From the TIBET CLI to TIBET Sherpa&#8482;, TIBET's tools are fully-integrated,
-leveraging TIBET's shared configuration system and reflection metadata to
-optimize your workflow.
-
 TIBET's tools support every stage of development, every core development task,
 and do it all with a focus on ease of use and eliminating anything that
-interrupts your development flow.
+interrupts flow.
+
+From the TIBET CLI to TIBET Sherpa&#8482;, TIBET's tools are fully-integrated,
+leveraging TIBET's configuration system and reflection metadata to
+optimize your workflow.
+
+TIBET's client-side tools (Sherpa, TSH, TDC, Test Harness) run in the browser
+and are built with TIBET itself. The CLI is built on top of Node.js.
 
 <br/>
 <a name="tools" href="#"></a>
@@ -127,19 +130,40 @@ interrupts your development flow.
 ##### TIBET CLI
 
 The `tibet` command gives you access to administration tools covering everything
-from project creation through project deployment:
+from project creation through project deployment via an extensible command set:
 
 <img alt="CLI Overview" src="./wiki/images/cli_overview.png"/>
 
----
-
 <div width="100%" align="center">CLI Overview</div><br/>
+
+Unlike common task runners, the `tibet` command interacts with your running
+application, allowing it to leverage reflection and other TIBET logic to
+optimize your development. For example, the `tibet test` command loads your
+application and runs the same client-side tests you run from the Sherpa:
+
+<img alt="tibet test" src="./wiki/images/cli_test.png"/>
+
+<div width="100%" align="center">tibet test</div><br/>
+
+Similarly, the `tibet reflect` command loads your application and produces
+information from the TIBET OO subsystem's reflection APIs:
+
+<img alt="tibet reflect" src="./wiki/images/cli_reflect.png"/>
+
+<div width="100%" align="center">tibet reflect</div><br/>
+
+---
 
 ##### Sherpa&#8482;
 
 TIBET Sherpa&#8482; provides an immersive development experience that eliminates
 reloads and streamlines development with a revolutionary prototype-to-production
-workflow:
+workflow.
+
+With a UI designed around the concept of a heads-up display or HUD, the Sherpa
+lets you interact with your application while it runs, adding new tags,
+constructing tags out of existing markup, adding data bindings, event handlers,
+and much more...all without ever reloading or losing context.
 
 <img alt="Sherpa Overview" src="./wiki/images/sherpa_overview.png"/>
 
@@ -147,10 +171,9 @@ workflow:
 
 <div width="100%" align="center">Sherpa&#8482; Overview</div><br/>
 
-*Other than the CLI and Server (TDS) all of TIBET's tools run entirely
-in the browser and are built with TIBET itself. The CLI and Server are built
-using Node.js.*
-
+There's far too much functionality in the Sherpa to go into here. See the full
+<a href="TIBET-Sherpa">Sherpa documentation</a> for an introduction to the major features of this
+revolutionary development tool.
 
 ---
 
