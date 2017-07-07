@@ -21,6 +21,8 @@
 
 ---
 
+<br/>
+
 ### The Sum Of The Parts, Not Some Of The Parts&#8482;
 
 **TIBET is a seamlessly integrated web platform, not an à la carte
@@ -40,6 +42,7 @@ less time with a smaller more efficient team.
 
 #### **Building a desktop-class web application? We built TIBET for you**.
 
+<br/>
 
 ---
 
@@ -51,21 +54,23 @@ less time with a smaller more efficient team.
 
 ---
 
+<br/>
+
 ## The TIBET Client
 
 TIBET is primarily a client-side technology but it's not your typical web
 client.
 
-The TIBET client stack is the result of lessons learned in our 20
-years of experience building complex back-office web applications and web
+The TIBET client stack embodies lessons we've learned over 20
+years building complex back-office web applications and web
 frameworks for enterprise and government clients.
 
-Over the years we've seen project after project start off "light and simple"
+Since 1997 we've seen project after project start off "light and simple"
 only to see them falter as requirements grow, functionality expands, and the
 necessary infrastructure to support the final product is nowhere to be found.
 
 **TIBET provides the infrastructure every large-scale web
-application we've been a part of building has eventually required**. Trust us,
+application we've experienced has eventually required**. Trust us,
 you _are_ going to need it.
 
 <br/>
@@ -100,6 +105,8 @@ more.
 
 
 ---
+
+<br/>
 
 ## TIBET Tools
 
@@ -201,8 +208,6 @@ context.
 
 <img alt="Sherpa Overview" src="./wiki/images/sherpa_overview.png"/>
 
----
-
 <div width="100%" align="center">Sherpa&#8482; Overview</div><br/>
 
 ###### Fine-Grained
@@ -219,8 +224,6 @@ reload-free focus, inspect, edit cycle applies to everything in the Sherpa.
 
 <img alt="Sherpa Style Edit" src="./wiki/images/sherpa_style_edit.png"/>
 
----
-
 <div width="100%" align="center">Sherpa&#8482; Editing</div><br/>
 
 ###### Powerful
@@ -233,8 +236,6 @@ sequence via the TSH `:test` command:
 
 <img alt="Sherpa Testing" src="./wiki/images/sherpa_testing.png"/>
 
----
-
 <div width="100%" align="center">Sherpa&#8482; testing</div><br/>
 
 This is just a sample of the Sherpa's real power. See the full
@@ -242,6 +243,8 @@ This is just a sample of the Sherpa's real power. See the full
 major features of this revolutionary tool.
 
 ---
+
+<br/>
 
 ## TIBET Server Options
 <a name="server" href="#"></a>
@@ -251,6 +254,11 @@ major features of this revolutionary tool.
 The TIBET client **works with any HTTP or WebDAV server** and includes expanded
 support for JSON and XML data including support for key standards like JSON
 Schema, XML Schema, JSON Path, and XPath. Got XML? Not a problem.
+
+That said, TIBET comes with a powerful set of server-side options that can do
+everything from making your development process run more efficiently to
+providing you with a complete full-stack solution including micro-service
+execution. The choice is yours.
 
 <br/>
 <a name="servers" href="#"></a>
@@ -274,19 +282,17 @@ designed to support the TIBET client and our development tools.
 The TDS is a pluggable server with pre-built middleware covering logging,
 compression, session management, security, authentication, and much more. With
 automatic route and mock generation the TDS can quickly load JSON or XML data
-and provide it behind public or private route or mock route handlers,
+and provide it behind public or private route or mock handlers,
 eliminating boilerplate for serving secure static data.
 
 <img alt="TDS Startup" src="./wiki/images/tds_startup.png"/>
 
----
-
 <div width="100%" align="center">TDS Startup</div><br/>
 
-TIBET-specific plugins can also be leveraged to support advanced functionality
-in the Sherpa. Pre-built handlers support bi-directional change management,
-administrative features, TIBET CLI invocation, TIBET Workflow System features,
-and more.
+TIBET-specific TDS plugins can be leveraged to support advanced
+functionality in the Sherpa. Pre-built handlers support bi-directional change
+management, TIBET CLI invocation, TIBET Workflow System
+features, administrative APIs, and more.
 
 
 ##### TIBET+CouchDB
@@ -301,9 +307,17 @@ TIBET's server-independence and full-client capability allow it to run directly
 from CouchDB with no application server needed, an approach that's both
 lightweight and highly-scalable.
 
-<img alt="TIBET+CouchDB" src="./wiki/images/couchdb_launch.png"/>
+The TIBET CLI provides commands (`couch` and `tws`) which let you interact with
+CouchDB directly from the command line. With TIBET you can quickly update
+CouchDB to support loading your TIBET-based application directly from the
+database.
 
----
+TIBET+CouchDB isn't a "couchapp" per se, there are no show or list
+functions involved; this is pure client/server with TIBET handling logic and
+CouchDB handling data:
+
+
+<img alt="TIBET+CouchDB" src="./wiki/images/couchdb_launch.png"/>
 
 <div width="100%" align="center">TIBET+CouchDB</div><br/>
 
@@ -312,10 +326,10 @@ highly scalable form data-capture and other features with minimal development
 effort. Once your data is captured CouchDB's change feed can be used to move
 processing to backend servers.
 
-The TIBET Data Server integrates seamlessly with CouchDB so you can use CouchDB
-as a front store, a backing store, or a peer service provider. When coupled with
-the TDS's `tasks` plugin the combination of TIBET+CouchDB yields what we call
-the TIBET Workflow System.
+The TIBET Data Server integrates seamlessly with CouchDB so you can
+use CouchDB as a front store, a backing store, or a peer service provider. When
+coupled with the TDS's `tasks` plugin the combination of TIBET+CouchDB yields
+what we call the TIBET Workflow System.
 
 
 ##### TIBET Workflow System (TWS)
@@ -329,19 +343,27 @@ CouchDB documents hold the definitions of your workflows, their tasks, and job
 requests. Submitting a job document triggers the engine and activates the tasks
 associated with the job's target workflow.
 
-In the screenshot below we show a job document targeting the `sample`
-workflow (which has a single task...send an email). The parameters for the email
-use TIBET binding syntax (double square braces) which the TIBET
-CLI will prompt for if you submit the job manually as on the right:
+###### Job Submission
+
+Below we show a `sample.json` document targeting the `sample` workflow (which
+has a single task, send an email). The parameters for the email shown on the
+left use TIBET binding syntax (double square braces) which the `tibet tws
+submit` command will prompt for:
 
 <img alt="TWS Job Submission" src="./wiki/images/tws_submit.png"/>
 
----
-
 <div width="100%" align="center">TWS Job Submission</div><br/>
 
+Submitting jobs can be done via any HTTP interface from `curl` to the TIBET
+client, to the TIBET CLI. If it can PUT a JSON document to an HTTP REST API it
+can submit a TWS job.
+
+###### Job Activation
+
 In response to storage of a job document CouchDB's changes feed notifies
-observers and the TDS tasks plugin takes over, triggering job execution.
+observers and the TDS `tasks` plugin takes over, triggering job execution. The
+actual work is performed by loadable modules in the TDS so the scope of a task
+is only limited by what you can do from Node.js.
 
 The output below shows the TDS startup sequence and output from the TWS specific
 to execution of a `sample` workflow. Each step in the task updates the job
@@ -349,15 +371,16 @@ document so no job state is ever lost.
 
 <img alt="TIBET Workflow System" src="./wiki/images/tws_intro.png"/>
 
----
-
 <div width="100%" align="center">TIBET Workflow System</div><br/>
 
 The TIBET Workflow System reflects the real power of TIBET+CouchDB integration
-as well as the power of TIBET's CLI and other components. With the TWS you can
-be up and running with a scalable task execution solution in minutes.
+as well as the power of integration between TIBET's CLI and other components.
+With the TWS you can be up and running with a scalable task execution solution
+in minutes.
 
 ---
+
+<br/>
 
 ## TIBET Desktop Apps
 
@@ -389,17 +412,21 @@ security limits associated with file-launched web applications.
 
 <img alt="Electron Overview" src="./wiki/images/electron_overview.png"/>
 
----
-
 <div width="100%" align="center">Electron Overview</div><br/>
 
+TIBET's Electron support is preliminary, but stable. We plan to add much more
+support to the Sherpa to make TIBET+Electron development even more enjoyable in
+the future.
+
 ---
+
+<br/>
 
 ## TIBET Cloud Services (Coming Soon)
 
 To streamline development and deployment of TIBET applications we have two Cloud
-services planned, the TIBET Tag Store&#8482; and TIBET Summit&#8482;, a
-TIBET-specific tag-sharing service and hosted full-stack TIBET service respectively.
+services planned for release in late 2017/early 2018, the TIBET Tag Store&#8482;
+and TIBET Summit&#8482;.
 
 <br/>
 <a name="services" href="#"></a>
@@ -413,18 +440,22 @@ TIBET-specific tag-sharing service and hosted full-stack TIBET service respectiv
 
 ##### The Tag Store&#8482;
 
-The Tag Store is designed to provide an easy way to share custom tags
-across your internal projects or with the public TIBET community if you
-wish.
+The Tag Store&#8482; will provide an easy way to share tags across your
+internal projects or with the public TIBET community. The Tag Store
+will further extend TIBET's CouchDB integration and provide both Sherpa and CLI
+access to project tags and other resources.
 
 ##### TIBET Summit&#8482;
 
-TIBET Summit will provide an integrated way for you to publish your TIBET
-applications to a hosted service specifically tuned for TIBET+CouchDB
-applications.
+TIBET Summit&#8482; will let you deploy your full-stack TIBET applications
+(TIBET+TDS+CouchDB) directly to a set of hosted servers configured specifically
+for TIBET. With Summit you'll also be able to leverage the Sherpa to develop and
+deploy changes directly from the Cloud.
 
 
 ---
+
+<br/>
 
 ## Additional Reading
 
@@ -490,6 +521,8 @@ is use jsdoc3 comment syntax and place your comments inside the method body.
 See TIBET source code for examples on how to author for live runtime docs.
 
 ---
+
+<br/>
 
 ## License
 
