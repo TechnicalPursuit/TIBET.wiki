@@ -261,7 +261,9 @@ Schema, XML Schema, JSON Path, and XPath. Got XML? Not a problem.
 | <a target="_blank" href="TIBET-CouchDB">TIBET + CouchDB</a> | TIBET applications hosted directly from CouchDB
 | <a target="_blank" href="TIBET-Workflow">TIBET Workflow System (TWS)</a> | CouchDB change-driven micro-services engine
 
+
 <br/>
+
 ##### TIBET Data Server (TDS)
 
 For projects without an existing investment in a server technology or those
@@ -269,11 +271,23 @@ looking to migrate to a Node.js-based solution we provide the <a
 target="_blank" href="TIBET-Server">TIBET Data Server (TDS)</a>, a server specifically
 designed to support the TIBET client and our development tools.
 
+The TDS is a pluggable server with pre-built middleware covering logging,
+compression, session management, security, authentication, and much more. With
+automatic route and mock generation the TDS can quickly load JSON or XML data
+and provide it behind public or private route or mock route handlers,
+eliminating boilerplate for serving secure static data.
+
 <img alt="TDS Startup" src="./wiki/images/tds_startup.png"/>
 
 ---
 
 <div width="100%" align="center">TDS Startup</div><br/>
+
+TIBET-specific plugins can also be leveraged to support advanced functionality
+in the Sherpa. Pre-built handlers support bi-directional change management,
+administrative features, TIBET CLI invocation, TIBET Workflow System features,
+and more.
+
 
 ##### TIBET+CouchDB
 
@@ -282,6 +296,66 @@ target="_blank">TIBET+CouchDB</a> is a compelling solution. CouchDB's
 native HTTP and JSON support make it a perfect complement to TIBET,
 one we leverage for turnkey client/server, <a href="TIBET-Workflow"
 target="_blank">workflow</a>, and collaboration solutions.
+
+TIBET's server-independence and full-client capability allow it to run directly
+from CouchDB with no application server needed, an approach that's both
+lightweight and highly-scalable.
+
+<img alt="TIBET+CouchDB" src="./wiki/images/couchdb_launch.png"/>
+
+---
+
+<div width="100%" align="center">TIBET+CouchDB</div><br/>
+
+For more complex applications using TIBET+CouchDB as a front-end layer provides
+highly scalable form data-capture and other features with minimal development
+effort. Once your data is captured CouchDB's change feed can be used to move
+processing to backend servers.
+
+The TIBET Data Server integrates seamlessly with CouchDB so you can use CouchDB
+as a front store, a backing store, or a peer service provider. When coupled with
+the TDS's `tasks` plugin the combination of TIBET+CouchDB yields what we call
+the TIBET Workflow System.
+
+
+##### TIBET Workflow System (TWS)
+
+The <a target="_blank"
+href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Workflow">TIBET
+Workflow System (TWS)</a> is a micro-service execution subsystem that leverages
+the TDS and CouchDB to provide simple, scalable task execution out of the box.
+
+CouchDB documents hold the definitions of your workflows, their tasks, and job
+requests. Submitting a job document triggers the engine and activates the tasks
+associated with the job's target workflow.
+
+In the screenshot below we show a job document targeting the `sample`
+workflow (which has a single task...send an email). The parameters for the email
+use TIBET binding syntax (double square braces) which the TIBET
+CLI will prompt for if you submit the job manually as on the right:
+
+<img alt="TWS Job Submission" src="./wiki/images/tws_submit.png"/>
+
+---
+
+<div width="100%" align="center">TWS Job Submission</div><br/>
+
+In response to storage of a job document CouchDB's changes feed notifies
+observers and the TDS tasks plugin takes over, triggering job execution.
+
+The output below shows the TDS startup sequence and output from the TWS specific
+to execution of a `sample` workflow. Each step in the task updates the job
+document so no job state is ever lost.
+
+<img alt="TIBET Workflow System" src="./wiki/images/tws_intro.png"/>
+
+---
+
+<div width="100%" align="center">TIBET Workflow System</div><br/>
+
+The TIBET Workflow System reflects the real power of TIBET+CouchDB integration
+as well as the power of TIBET's CLI and other components. With the TWS you can
+be up and running with a scalable task execution solution in minutes.
 
 ---
 
@@ -292,7 +366,7 @@ in part to ensure we never become dependent on services or features that would
 be unavailable should the network fail. TIBET is not just server agnostic, it's
 server independent.
 
-TIBET's server independence makes it a perfect option for desktop applications.
+**TIBET's server independence makes it perfect for desktop applications**.
 
 <br/>
 <a name="desktop" href="#"></a>
@@ -304,6 +378,7 @@ TIBET's server independence makes it a perfect option for desktop applications.
 
 
 <br/>
+
 ##### TIBET+Electron
 
 Electron is a platform built from a combination of Node.js and Chrome, giving
@@ -335,6 +410,7 @@ TIBET-specific tag-sharing service and hosted full-stack TIBET service respectiv
 | <a target="_blank" href="TIBET-Summit">TIBET Summit&#8482;</a> | Hosted TIBET+CouchDB and/or TIBET+TDS service
 
 <br/>
+
 ##### The Tag Store&#8482;
 
 The Tag Store is designed to provide an easy way to share custom tags
