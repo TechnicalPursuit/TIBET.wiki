@@ -24,8 +24,7 @@
 ### The Sum Of The Parts, Not Some Of The Parts&#8482;
 
 **TIBET is a seamlessly integrated web platform, not an à la carte
-mashup**, a solution offering **<a href="#stack">the most comprehensive
-client stack available</a>** coupled with **<a href="#tools">revolutionary
+mashup**, a solution offering **<a href="#stack">the ultimate client stack</a>** coupled with **<a href="#tools">revolutionary
 tooling</a>**.
 
 **TIBET is built for projects that need a turnkey <a href="#stack">client</a> or
