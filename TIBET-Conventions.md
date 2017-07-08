@@ -1,37 +1,49 @@
-Convention over configuration. It's what set Rails apart and it's a central part
-of what it means to be a framework rather than a library. You can call
-frameworks with strong conventions "opinionated" if you like. We prefer to think
-in terms of "organizing".
+<a name="tl" href="#"></a>
+## tl;dr
 
-Large applications and applications with long life-spans will, in the absence of
-strong organizing principles, become difficult to maintain over time. Good
-conventions provide those organizing principles, helping you to build
-maintainable code naturally.
+TIBET uses a number of conventions and coding standards that are specifically
+designed to speed development, enhance maintainability, and improve tooling.
 
-TIBET's conventions center around a few key principles:
+**You should be familiar with TIBET's coding standards as outlined in these
+documents**:
 
-- **Separate library and application concerns.** TIBET treats library code and
-  application code separately including rooting them on `TP` vs.
-  `APP`.
-- **Names matter.** If two things are the same they should have the same name.
-  If they're similar they should have similar names. If they're different they
-  should have different names. Nothing is more confusing than poor or
-  inconsistent names.
-- **Patterns matter.** Names should follow predictable patterns so
-  programmers and tools have a good chance of guessing and/or generating them.
-  When you can guess what something will be called the result is a framework you
-  think of as "intuitive".
-- **Late bind all the things.** Alan Kay, who coined the term Object-Oriented,
-  <a target="_blank" href="http://userpage.fu-berlin.de/~ram/pub/pub_jf47ht81Ht/doc_kay_oop_en">said it consisted of three things</a>: messaging, encapsulation, and "extreme late
-  binding of all things". Much of TIBET is designed to help support the
-  latter dictum.
-- **Metadata -> Metaprogramming.** Lastly, TIBET focuses heavily on capturing
-  metadata for use in reflection, method dispatch, and tooling. Many of TIBET's
-  conventions and/or APIs are a direct result of capturing or using metadata.
+- [TIBET-For-JavaScript-Programmers](https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-For-JavaScript-Programmers)<br/>
+- [TIBET-Coding-Standards](https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Coding-Standards)
 
-<img alt="LateBindAllTheThings" src="./wiki/images/latebindallthethings.png"/>
+**You should follow TIBET-For-JavaScript-Programmers guidelines without exception**:
+
+- Don't use functions as types.
+- Don't use `typeof` or `instanceof`.
+- Don't use `new`.
+- Don't access a property directly.
+- Don't use `{}` as a hash/dictionary.
+- Don't use `for/in`.
+
+TIBET provides more powerful and necessary replacements, namely:
+
+- `defineSubtype` and `addTraits`
+- `isType`, `isKindOf`, `isMemberOf`, etc.
+- `construct` (a pairing of `alloc` and `init`)
+- `get()` and `set()` methods with dynamic method lookup
+- `TP.core.Hash` (`TP.hc`) and its collection API support
+- TIBET's `perform`, `collect`, `select`, `detect`, `reject`, etc.
+
+**You should be familiar with TIBET Signaling and Routing as outlined here**:
+
+- [TIBET-Signaling](https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Signaling) (particularly responders and the responder chain)<br/>
+- [TIBET-Routing](https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Routing) (especially controller stack and state machine bits)
+
+**You should also read <a target="_blank"
+href="https://www.technicalpursuit.com/docs/TheZenOfTIBET.pdf">The Zen Of
+TIBET</a>** which discusses TIBET's design principles.
+
+Other conventions and patterns we've found useful in creating maintainable code
+are outlined below. You should conform to these conventions if you want to be a
+successful TIBET developer.
 
 ---
+
+<br/>
 
 <a name="wins" href="#"></a>
 ## wins
@@ -42,36 +54,52 @@ TIBET's conventions center around a few key principles:
 - Smarter development tools can be created.
 - Support can be more focused and effective.
 
-<a name="tl" href="#"></a>
-## tl;dr
+---
 
-TIBET uses a number of conventions and coding standards that are specifically
-designed to speed development, enhance maintainability, and improve tooling.
+<br/>
 
-Two documents contain a detailed discussion of TIBET's coding standards:
+<a name="overview" href="#"></a>
+## Overview
 
-- [TIBET-For-JavaScript-Programmers](https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-For-JavaScript-Programmers)<br/>
-- [TIBET-Coding-Standards](https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Coding-Standards)
+Convention over configuration. It's what set Rails apart and a central
+difference between frameworks and libraries (the other being
+frameworks tend to call your code, not the other way around).
 
-You should be familiar with both documents, and **you should follow the
-recommendations in TIBET-For-JavaScript-Programmers without exception**.
+Frameworks with strong conventions are often referred to as "opinionated". We
+prefer to think in terms of "organizing".
 
-For a peek inside the minds responsible for TIBET **you should also read our
-<a href="Home#whitepapers">whitepapers</a>, in particular <a target="_blank"
-href="https://www.technicalpursuit.com/docs/TheZenOfTIBET.pdf">The Zen Of
-TIBET</a>** which discusses our design principles and priorties for TIBET.
+Large applications and long-lived applications will, in the absence of
+strong organizing principles, become difficult to maintain over time. Good
+conventions provide a set of organizing principles, helping you build
+maintainable code naturally.
 
+<img alt="LateBindAllTheThings" src="./wiki/images/latebindallthethings.png"/>
 
-Other conventions and patterns we've found useful in creating maintainable code
-are outlined below. Become familiar with these conventions if you want to be a
-successful TIBET developer.
+TIBET's conventions center around a few key principles:
 
-Finally, be aware that TIBET's tools both enforce and rely on many of these
-conventions. If you use the TIBET CLI and TIBET Sherpa in particular, many of
-these conventions are automatically followed, making it easy to create good,
-clean, maintainable code.
+- **Separate library and application concerns.** TIBET treats library code and
+  application code separately including rooting them on `TP` vs.
+  `APP` and loading them in separate phases.
+- **Names matter.** If two things are the same they should have the same name.
+  If they're similar they should have similar names. If they're different they
+  should have different names. Nothing is more confusing than poor or
+  inconsistent names.
+- **Patterns matter.** Names should follow predictable patterns so
+  programmers and tools have a good chance of guessing and/or generating them.
+  When you can guess what something will be named the result is a framework you
+  think of as "intuitive".
+- **Late bind all the things.** Alan Kay, who coined the term Object-Oriented,
+  <a target="_blank" href="http://userpage.fu-berlin.de/~ram/pub/pub_jf47ht81Ht/doc_kay_oop_en">said it consisted of three things</a>: messaging, encapsulation, and "extreme late
+  binding of all things". TIBET is heavily biased toward dynamic lookup patterns
+  which help support API level "late binding".
+- **Metadata -> Metaprogramming.** Lastly, TIBET focuses heavily on capturing
+  metadata for use in reflection, method dispatch, and tooling. Many of TIBET's
+  conventions and/or APIs are a direct result of a desire to capture or leverage
+  metadata.
 
 ---
+
+<br/>
 
 <a name="toc" href="#"></a>
 ## In Depth
@@ -97,6 +125,8 @@ clean, maintainable code.
 - [Use `defineHandler` to simplify event handing](#usehandlers)
 
 ---
+
+<br/>
 
 <a name="cookbook" href="#"></a>
 ## Conventions Cookbook
@@ -144,13 +174,15 @@ directory.
 ##### Use the source :)
 
 The full TIBET library with all extensions, addons, and optional namespaces,
-comprises roughly 300,000 lines of heavily commented code. It's roughly a 55/45
-code to comment ratio. That's a lot of source text to draw upon for existing
-patterns, and names.
+comprises over 330k lines of heavily commented code (a 55/45 code-to-comment
+ratio). That's a lot of source text to draw upon for existing patterns, and
+names.
 
 If you're creating new code and not sure what to name something check the
 existing TIBET source code. There's a lot of existing effort behind naming in
 the TIBET code. If at all possible try to leverage that when creating new code.
+
+`tibet reflect` and `tibet apropos` are particularly useful for this purpose.
 
 <a name="namemethods" href="#"></a>
 ##### Use TIBET's method name pattern

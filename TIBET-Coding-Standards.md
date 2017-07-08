@@ -1,3 +1,65 @@
+<a name="tl" href="#"></a>
+## tl;dr
+
+Your coding standard is the one your tools enforce. Here are ours (tools and
+standards that is :)).
+
+#### Running The Linters
+
+`tibet lint` acts as a front-end to multiple linters such as `eslint`,
+`stylelint`, and `xmllint`. It also leverages configuration and package data to
+focus its efforts on files your project actually uses.
+
+##### To lint your JavaScript, JSON, CSS, Less, XHTML, XML:
+
+```
+tibet lint [--help]
+```
+
+##### To lint your JavaScript comments...you wrote comments right? :
+
+```
+tibet doclint   # :doclint
+```
+
+
+#### JavaScript/JSON (ESLint)
+
+We use `eslint` to enforce JavaScript standards. See [TIBET's `.eslintrc`
+file](https://github.com/TechnicalPursuit/TIBET/blob/develop/.eslintrc) for
+details.
+
+#### XHTML/XML (xmllint, Xerces)
+
+The `tibet lint` command checks all XML is well-formed. No validation is done.
+
+#### CSS/Less (stylelint)
+
+We use `less` for CSS authoring since it runs both server and client-side,
+allowing you to author in `less` directly in the Sherpa.
+
+We run `stylelint` to keep our styles clean. See [TIBET's `.stylelintrc` file](https://github.com/TechnicalPursuit/TIBET/blob/develop/.stylelintrc) for details.
+
+---
+
+<br/>
+
+<a name="wins" href="#"></a>
+## wins
+
+- Minimize errors due to JavaScript's unique idiosyncrasies.
+- Minimize errors from browser quirks or markup glitches.
+- Maximize use of tools to enforce chosen coding standards.
+- Write code maintainable by large-scale development teams.
+- Isolate TIBET and TIBET consumers from browser evolution.
+
+---
+
+<br/>
+
+<a name="overview" href="#"></a>
+## Overview
+
 The great thing about the core web languages (JavaScript, CSS, HTML) is that
 they're dynamic, flexible languages with a lot of expressive power. The down
 side is they demand discipline if you're going to avoid some of the common bugs
@@ -23,42 +85,7 @@ them or leave them, if you "use the source" you'll see them in TIBET.
 
 ---
 
-<a name="wins" href="#"></a>
-## wins
-
-- Minimize errors due to JavaScript's unique idiosyncrasies.
-- Minimize errors from browser quirks or markup glitches.
-- Maximize use of tools to enforce chosen coding standards.
-- Write code maintainable by large-scale development teams.
-- Isolate TIBET and TIBET consumers from browser evolution.
-
-<a name="tl" href="#"></a>
-## tl;dr
-
-Your coding standard is the one your tools enforce. Here are ours :).
-
-##### JavaScript (ESLint)
-
-For our JavaScript standard see
-[TIBET's `.eslintrc` file](https://github.com/TechnicalPursuit/TIBET/blob/develop/.eslintrc).
-
-##### XHTML (xmllint, Xerces)
-
-Yes, XHTML, emphasis on the X.
-
-TIBET is an XML platform in part so we can verify markup using XML tools
-including well-formed checks and XMLSchema if desired. Using XML also allows us
-to seamlessly integrate common XML formats like RSS, KML, XMPP, XBRL, and other
-business and government standards.
-
-##### CSS (less, stylelint)
-
-We use `less` for CSS authoring since it runs both server and client-side,
-allowing you to author in `less` directly in the Sherpa.
-
-We run `stylelint` to keep our styles clean. See [TIBET's `.stylelintrc` file](https://github.com/TechnicalPursuit/TIBET/blob/develop/.stylelintrc) for details.
-
----
+<br/>
 
 <a name="toc" href="#"></a>
 ## In Depth
@@ -119,6 +146,8 @@ We run `stylelint` to keep our styles clean. See [TIBET's `.stylelintrc` file](h
 - [Read great books on modern CSS3 techniques.](#read)
 
 ---
+
+<br/>
 
 <a name="cookbook" href="#"></a>
 ## Coding Cookbook
@@ -481,7 +510,7 @@ purposes.
 
 By placing your method comments inside the function they describe you make it
 possible to view the comment in any browser whenever you display the function
-source.
+instance.
 
 <img alt="Coding Sample" src="./images/tdc_functionout.png"/>
 ---
@@ -663,6 +692,11 @@ TIBET, see [TIBET For Javascript Programmers](TIBET-For-JavaScript-Programmers).
 
 <a name="xhtml1" href="#"></a>
 ### (X)HTML
+
+TIBET is an XML platform in part so we can verify markup using XML tools
+including well-formed checks and XMLSchema if desired. Using XML also allows us
+to seamlessly integrate common XML formats like RSS, KML, XMPP, XBRL, and other
+business and government standards.
 
 #### XHTML Standards
 

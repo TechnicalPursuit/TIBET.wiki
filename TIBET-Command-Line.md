@@ -1,44 +1,10 @@
-With any application development process there are administrative tasks to
-perform. You need to create your application, you need to configure its
-components, you need to test it, you need to deploy it into production. A
-consistent, well-maintained toolchain is key.
-
-The `tibet` command provides a fully-supported set of commands to perform all
-the common tasks involved in creating, testing, packaging, and deploying
-applications.
-
-Unlike a typical task runner, the `tibet` command accesses
-live runtime information from your application including the
-types, methods, and resources your application uses. This metadata is
-leveraged by `tibet` commands to optimize your workflow.
-
-<img alt="CLI Overview" src="./images/cli_overview.png"/>
----
-<div width="100%" align="center">CLI Overview</div><br/>
-
-
-If you require functionality that isn't supported by the `tibet` command you can
-extend it using `tibet make` targets, custom TIBET commands, Grunt, or Gulp.
-We encourage you to <a target="_blank"
-href="https://github.com/TechnicalPursuit/TIBET/issues/new">submit a feature
-request</a> if you think we overlooked something useful.
-
----
-
-<a name="wins" href="#"></a>
-## wins
-
-- No installation of additional components, packages, or modules.
-- Fully integrated with the TIBET client and server (TDS).
-- Full access to runtime metadata and TIBET Shell commands.
-- Extensible via custom commands, `tibet make`, Grunt, or Gulp.
-- Fully supported as part of the overall TIBET ecosystem.
-
 <a name="tl" href="#"></a>
 ## tl;dr
 
 The `tibet` command installs with TIBET and is a fully-supported element of
 the TIBET ecosystem.
+
+#### `tibet [help]`
 
 Use `tibet` or `tibet help` to see available command options:
 
@@ -77,13 +43,54 @@ Configure default parameters via 'tibet config'.
 demo@0.1.0 /Users/ss/.nvm/v6.9.5/bin/tibet
 ```
 
-Take advantage of:
+---
 
-- `tibet help {{command}}` for details on each specific command.
-- `tibet reflect` to view TIBET library types, methods, etc.
-- `tibet apropos` to search for types/methods related to a topic.
+<br/>
+
+<a name="wins" href="#"></a>
+## wins
+
+- No installation of additional components, packages, or modules.
+- Fully integrated with the TIBET client and server (TDS).
+- Full access to runtime metadata and TIBET Shell commands.
+- Extensible via custom commands, `tibet make`, Grunt, or Gulp.
+- Fully supported as part of the overall TIBET ecosystem.
 
 ---
+
+<br/>
+
+<a name="overview" href="#"></a>
+## Overview
+
+With any application development process there are administrative tasks to
+perform. You need to create your application, you need to configure its
+components, you need to test it, you need to deploy it into production. A
+consistent, well-maintained toolchain is key.
+
+The `tibet` command provides a fully-supported set of commands to perform all
+the common tasks involved in creating, testing, packaging, and deploying
+applications.
+
+Unlike a typical task runner, the `tibet` command accesses
+live runtime information from your application including the
+types, methods, and resources your application uses. This metadata is
+leveraged by `tibet` commands to optimize your workflow.
+
+<img alt="CLI Overview" src="./images/cli_overview.png"/>
+---
+<div width="100%" align="center">CLI Overview</div><br/>
+
+
+If you require functionality that isn't supported by the `tibet` command you can
+extend it using `tibet make` targets, custom TIBET commands, Grunt, or Gulp.
+We encourage you to <a target="_blank"
+href="https://github.com/TechnicalPursuit/TIBET/issues/new">submit a feature
+request</a> if you think we overlooked something useful.
+
+---
+
+<br/>
 
 <a name="toc" href="#"></a>
 ## In Depth
@@ -120,6 +127,8 @@ Take advantage of:
 #### [Command Reference](#commands)
 
 ---
+
+<br/>
 
 <a name="cookbook" href="#"></a>
 ## CLI Cookbook

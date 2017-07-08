@@ -47,7 +47,7 @@ In extreme form the quick summary of these changes is:
 - Don't use `{}` as a hash/dictionary.
 - Don't use `for/in`.
 
-TIBET provides much more powerful replacements, namely:
+TIBET provides more powerful and necessary replacements, namely:
 
 - `defineSubtype` and `addTraits`
 - `isType`, `isKindOf`, `isMemberOf`, etc.

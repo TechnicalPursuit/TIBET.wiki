@@ -1,3 +1,57 @@
+<a name="tl" href="#"></a>
+## tl;dr
+
+TIBET's tooling includes a powerful cross-browser development console with
+multi-line input, multiple output modes, and access to TIBET's
+`TP.core.Shell` subtypes.
+
+The TDC input cell is found at the bottom of the TIBET Sherpa's UI. Output cells
+position themselves above the input cell in either "growl", "single-cell", or
+"log" modes.
+
+The screenshot below shows a simple multi-line JavaScript snippet. Output is
+written to a unique cell with access to history, the first line of text, and the
+datatype of the output.
+
+---
+<img alt="TIBET Developer Console (TDC)" src="./images/tdc_overview.png"/>
+---
+<div width="100%" align="center">TDC Overview</div><br/>
+
+#### Execute (Shift-Return)
+
+Operation of the TDC is simple. You enter text in the input cell and
+use `Shift-Return` (or the run button) to send the text to the current shell for
+evaluation.
+
+#### Help
+
+Use `?` or `:help` to get TSH and TDC options from within the command cell.
+
+This document covers the I/O interfaces provided by the TDC. To understand the
+full value of the TDC you should also review the documentation on
+the <a target="_blank" href="TIBET-Shell">TIBET Shell (TSH)</a>.
+
+---
+
+<br/>
+
+<a name="wins" href="#"></a>
+## wins
+
+- Cross-browser development console with access to multiple "shells".
+- Multi-line input cell with auto-sizing, making code/markup entry easy.
+- Object-oriented input and output including type-specialized pretty-printers.
+- Multiple output modes including `growl` mode, `single cell`, and `log`.
+- Common command set including clear, history, alias, and more.
+
+---
+
+<br/>
+
+<a name="overview" href="#"></a>
+## Overview
+
 The TIBET Developer Console (TDC) is a central tool in the <a target="_blank"
 href="TIBET-Sherpa">TIBET Sherpa</a>, TIBET's browser-based IDE. Via the TDC you
 can interact with TIBET and your application.
@@ -26,46 +80,7 @@ more.
 
 ---
 
-<a name="wins" href="#"></a>
-## wins
-
-- Cross-browser development console with access to multiple "shells".
-- Multi-line input cell with auto-sizing, making code/markup entry easy.
-- Object-oriented input and output including type-specialized pretty-printers.
-- Multiple output modes including `growl` mode, `single cell`, and `log`.
-- Common command set including clear, history, alias, and more.
-
-<a name="tl" href="#"></a>
-## tl;dr
-
-TIBET's tooling includes a powerful cross-browser development console with
-multi-line input, multiple output modes, and access to TIBET's
-`TP.core.Shell` subtypes.
-
-The TDC input cell is found at the bottom of the TIBET Sherpa's UI. Output cells
-position themselves above the input cell in either "growl", "single-cell", or
-"log" modes.
-
-The screenshot below shows a simple multi-line JavaScript snippet. Output is
-written to a unique cell with access to history, the first line of text, and the
-datatype of the output.
-
----
-<img alt="TIBET Developer Console (TDC)" src="./images/tdc_overview.png"/>
----
-<div width="100%" align="center">TDC Overview</div><br/>
-
-Operation of the TDC is simple. You enter text in the input cell and
-use `Shift-Return` (or the run button) to send the text to the current shell for
-evaluation.
-
-Use `:help` to get output on TSH and TDC options from within the command cell.
-
-This document covers the I/O interfaces provided by the TDC. To understand the
-full value of the TDC you should also review the documentation on
-the <a target="_blank" href="TIBET-Shell">TIBET Shell (TSH)</a>.
-
----
+<br/>
 
 <a name="toc" href="#"></a>
 ## In Depth
@@ -91,6 +106,8 @@ the <a target="_blank" href="TIBET-Shell">TIBET Shell (TSH)</a>.
 #### [Keyboard Shortcuts](#keys)
 
 ---
+
+<br/>
 
 <a name="cookbook" href="#"></a>
 ## TDC Cookbook

@@ -1,3 +1,74 @@
+<a name="tl" href="#"></a>
+## tl;dr
+
+TIBET provides a unified configuration system shared by the client, server, and
+command line tools.
+
+Project-specific values can be set in each project's `tibet.json`, `tds.json`
+and <a href="TIBET-Loader#packagefiles">loader package files</a>. Default values
+are kept in the library's `tibet_cfg.js` file.
+
+#### From the CLI
+
+Use `tibet config` to set/get configuration data from the CLI.
+
+```
+tibet config {name}[={value}]
+```
+
+#### From the Client
+
+Use `TP.sys.[get]cfg` and `TP.sys.setcfg` to access client-side configuration
+data.
+
+```
+top.console.log(TP.sys.cfg('boot.profile'));
+// or
+TP.sys.setcfg('feature.newstuff', true);
+```
+
+#### From the Server
+
+Use `TDS.getcfg` and `TDS.setcfg` in TDS mocks, routes, or plugins.
+
+#### From the URL
+
+Use the URL fragment "query" portion to set client-side configuration
+parameters. The format mirrors that of the server-side portion of a URL
+(`#[/routepath]?param&param&...`):
+
+```
+http://127.0.0.1:1407#/?boot.unminified&boot.unpackaged
+```
+
+#### From a TIBET package
+
+Use a `property` tag in a TIBET package file to set properties in load packages.
+
+```xml
+    <property name="log.level" value="DEBUG"/>
+```
+
+---
+
+<br/>
+
+<a name="wins" href="#"></a>
+## wins
+
+- Single unified configuration system for client, server, and CLI.
+- Separate server-only configuration file for improved security.
+- URL access to alter client-side configuration on startup.
+- Can disable URL parameter reads for more security.
+- Command-line access to set/get configuration values.
+
+---
+
+<br/>
+
+<a name="overview" href="#"></a>
+## Overview
+
 Large applications benefit from configurability. From adjusting logging levels
 to enabling or disabling features and modules, being able to configure your
 application is a fundamental requirement for managing large-scale development
@@ -17,59 +88,9 @@ to configuration data along with the `tibet config` command:
 ---
 <div width="100%" align="center">Configuration Overview</div><br/>
 
-
 ---
 
-### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
-
-<a name="wins" href="#"></a>
-## wins
-
-- Single unified configuration system for client, server, and CLI.
-- Separate server-only configuration file for improved security.
-- URL access to alter client-side configuration on startup.
-- Can disable URL parameter reads for more security.
-- Command-line access to set/get configuration values.
-
-<a name="tl" href="#"></a>
-## tl;dr
-
-TIBET provides a unified configuration system that's shared by the client, the
-server, and command line tools.
-
-Default values are kept in TIBET's `tibet_cfg.js` file. Project values can be
-set in each project's `tibet.json`, `tds.json` and <a
-href="TIBET-Loader#packagefiles">loader package files</a>.
-
-##### From the CLI
-
-Use `tibet config` to set/get configuration data from the CLI. Use the
-CLI's `--help` flag (`tibet --help config`) for details.
-
-##### From the Client
-
-Use `TP.sys.getcfg` and `TP.sys.setcfg` to access client-side configuration
-data.
-
-##### From the Server
-
-Use `TDS.getcfg` and `TDS.setcfg` in TDS mocks, routes, or plugins.
-
-##### From the URL
-
-Use the URL fragment "query" portion to set client-side configuration
-parameters. The format mirrors that of the server-side portion of a URL
-(`#/route?param&param&...`):
-
-```
-http://127.0.0.1:1407#/?boot.unminified&boot.unpackaged
-```
-
-##### From a TIBET package
-
-Use a `property` tag in a TIBET package file to set properties in load packages.
-
----
+<br/>
 
 <a name="toc" href="#"></a>
 ## In Depth
@@ -114,6 +135,8 @@ Use a `property` tag in a TIBET package file to set properties in load packages.
 #### [Configuration Keys](#configkeys)
 
 ---
+
+<br/>
 
 <a name="cookbook" href="#"></a>
 ## Configuration Cookbook

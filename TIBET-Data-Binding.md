@@ -1,31 +1,33 @@
-Data binding is the common term used to describe mapping attributes of one or
-more Model objects to one or more View objects in the user interface. As such,
-data binding is a central feature MV\*C architectures and hence most modern web
-frameworks.
+In the context of web applications, data binding is the common term used to
+describe mapping attributes of one or more Model objects to one or more View
+objects in a user interface. As such, data binding is a central feature MV\*C
+architectures and hence most modern web frameworks.
 
-In TIBET, data binding is essentially syntactic sugar for setting up
-observations of `Change` signals coming from an underlying Model. For a two-way
-bind there's a second layer of sugaring which maps a `Change` to a View to a
-`set()` on the bound Model.
+In TIBET, data binding is syntactic sugar for setting up observations of
+`Change` signals coming from a source object. For a two-way bind there's a
+second layer of sugaring which maps a `Change` in a View to a `set()` on a
+target object. All binds are ultimately implemented via <a
+href="TIBET-Signaling">Signals</a>.
 
 TIBET implements one-way and bi-directional data binding via
 attributes in the TIBET-specific `bind:` namespace. You can also create
-binds using double-brackets `[[ ]]`. This approach allows you to
-define binds in markup for faster, more maintainable authoring.
-
-Here's a simple example showing both a `bind:scope` and `[[ ]]` syntax:
+binds using double-brackets `[[ ]]` within markup, particularly within attribute
+values. For example, this markup uses both a `bind:scope` and `[[ ]]` syntax:
 
 ```xhtml
 <input type="text" bind:scope="urn:tibet:currentEmployee" value="[[lname]]"/>
 ```
 
-Data binding in TIBET is also fully tooled. When you're using the Sherpa your
-current bind information is automatically displayed in the Sherpa's HUD display
-for easy reference.
+All `bind:` sources and sinks are represented by <a href="TIBET-URIs">TIBET
+URIs</a>, a standard way to refer to resources in the web and in TIBET. All
+specific references use standards-based <a href="TIBET-Paths">TIBET Paths</a>
+such as JSONPath or XPath depending on the source data format.
+
+Data binding in TIBET is fully tooled. When you're using the Sherpa your current
+bind information is automatically displayed in the Sherpa's HUD display for easy
+reference and manipulation.
 
 ---
-
-### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
 
 <a name="wins" href="#"></a>
 ## wins
@@ -34,7 +36,7 @@ for easy reference.
 - Bind references use standardized URI and Path syntax.
 - ValueHolders for dynamic data are easy to create and manage.
 - Signal-driven operation makes for easy testing and mocking.
-- Clear syntax differentiating binds from templating logic
+- Clear syntax differentiates binds from templating logic.
 
 <a name="tl" href="#"></a>
 ## tl;dr
@@ -44,7 +46,7 @@ along with more advanced options such as `bind:repeat`, you can quickly and
 easily bind data to your UI regardless of whether it is JSON, XML, or a random
 object.
 
-To target specific aspects of your underlying Model object, TIBET allows
+To target specific aspects of your source or sink TIBET allows
 you to use an appropriate query syntax for the data in question such as
 JSONPath, CSS Queries, XPath, or expanded TIBET path syntax (see
 [TIBET-Paths](https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Paths) for
@@ -53,7 +55,7 @@ details).
 For attribute values such as `class=` you can use a double-bracket syntax `[[
 ]]` to create binds. You can also use this syntax within element content. We
 use `[[ ]]` for binds to avoid conflicts with `{{ }}` syntax which is used for
-[TIBET templating](https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Templating).
+[TIBET Templating](https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Templating).
 
 ```xhtml
 <span bind:scope="urn:tibet:currentEmployee">[[lname]]</span>
@@ -87,3 +89,14 @@ object.
 ## Binding Cookbook
 
 Coming soon...
+
+In the meantime, see <a target="_blank" href="https://github.com/TechnicalPursuit/TIBET/blob/develop/test/src/bind/TP.bind_Tests.js">TIBET's binding tests</a> for numerous examples of TIBET binding.
+
+Each test will typically ensure a data source, a markup template, and test
+criteria. The markup template will show you the particular bind syntax being
+used while the data source will help you analyze how the bind paths are
+accessing the data.
+
+*NOTE that the bind attribute parsing tests are not particularly helpful in
+understanding how to construct or use binds*.
+

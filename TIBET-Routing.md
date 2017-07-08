@@ -29,3 +29,10 @@
 <a name="cookbook" href="#"></a>
 ## Routing Cookbook
 
+reroute    => route name
+redirect   => url
+deeproot => boolean
+signal       => signame
+content   => string/tagname/url
+target      => canvas path
+controller => type name
