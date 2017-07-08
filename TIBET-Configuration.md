@@ -5,8 +5,12 @@ and deployment.
 
 TIBET uses an integrated configuration subsystem that shares configuration data
 between the command line tools, client stack, TIBET Data Server, and
-TIBET shell. Every component in TIBET is able to access and update common
-configuration data.
+TIBET shell.
+
+The `tibet_cfg.js` file provides library-level defaults. Your project's
+`tibet.json` file provides client settings and the optional `tds.json` file
+provides server settings. Common `setcfg` and `getcfg` routines provide access
+to configuration data along with the `tibet config` command:
 
 ---
 <img alt="TIBET Configuration" src="./images/configuration_overview.png"/>
@@ -34,12 +38,8 @@ TIBET provides a unified configuration system that's shared by the client, the
 server, and command line tools.
 
 Default values are kept in TIBET's `tibet_cfg.js` file. Project values can be
-set in each project's `tibet.json`, `tds.json` and loader package files.
-
-The `tibet config` command lets you access and alter `tibet.json` and `tds.json`
-values from the command line. You can also set temporary client configuration
-values via the URL fragment for non-production launches.
-
+set in each project's `tibet.json`, `tds.json` and <a
+href="TIBET-Loader#packagefiles">loader package files</a>.
 
 ##### From the CLI
 
@@ -57,8 +57,9 @@ Use `TDS.getcfg` and `TDS.setcfg` in TDS mocks, routes, or plugins.
 
 ##### From the URL
 
-Use the URL fragment to set client-side configuration parameters. The format
-mirrors that of the server-side portion of a URL (`#route/path?param&param&...`):
+Use the URL fragment "query" portion to set client-side configuration
+parameters. The format mirrors that of the server-side portion of a URL
+(`#/route?param&param&...`):
 
 ```
 http://127.0.0.1:1407#/?boot.unminified&boot.unpackaged

@@ -1,7 +1,7 @@
-The great thing about the core web languages is that they're dynamic, flexible
-languages with a lot of expressive power. The down side is they demand
-discipline if you're going to avoid some of the common bugs and inconsistencies
-they contain.
+The great thing about the core web languages (JavaScript, CSS, HTML) is that
+they're dynamic, flexible languages with a lot of expressive power. The down
+side is they demand discipline if you're going to avoid some of the common bugs
+and inconsistencies they contain.
 
 This document lists the coding standards we've arrived at over our almost 20
 years developing software for the web, standards that helped TIBET survive
@@ -13,10 +13,8 @@ arose from early work bringing TIBET to IE4 and Nav4. Since then they've helped
 us port TIBET to modern HTML5 browsers with minimal change. Simply put, they
 work.
 
-The source code below demonstrates some common TIBET coding conventions:
-
 <img alt="Coding Sample" src="./images/coding_sample.png"/>
----
+
 <div width="100%" align="center">Sample TIBET Source</div><br/>
 
 Like any set of coding standards ours will undoubtedly cause heated discussion
@@ -32,6 +30,7 @@ them or leave them, if you "use the source" you'll see them in TIBET.
 - Minimize errors from browser quirks or markup glitches.
 - Maximize use of tools to enforce chosen coding standards.
 - Write code maintainable by large-scale development teams.
+- Isolate TIBET and TIBET consumers from browser evolution.
 
 <a name="tl" href="#"></a>
 ## tl;dr
@@ -45,16 +44,19 @@ For our JavaScript standard see
 
 ##### XHTML (xmllint, Xerces)
 
-Yes, XHTML, emphasis on the X. TIBET is an XML platform in part so we can verify
-markup using XML tools including well-formed checks and XMLSchema if desired.
-Using XML also allows us to integrate common XML formats like RSS, KML, XMPP,
-XBRL, etc. without using templating, speeding performance and enhancing
-interoperability.
+Yes, XHTML, emphasis on the X.
 
-##### CSS (less, CSSLint)
+TIBET is an XML platform in part so we can verify markup using XML tools
+including well-formed checks and XMLSchema if desired. Using XML also allows us
+to seamlessly integrate common XML formats like RSS, KML, XMPP, XBRL, and other
+business and government standards.
 
-We use `less` for authoring (and support it client-side in the Sherpa). We also
-optionally run CSSLint to provide hints about possible cleanups.
+##### CSS (less, stylelint)
+
+We use `less` for CSS authoring since it runs both server and client-side,
+allowing you to author in `less` directly in the Sherpa.
+
+We run `stylelint` to keep our styles clean. See [TIBET's `.stylelintrc` file](https://github.com/TechnicalPursuit/TIBET/blob/develop/.stylelintrc) for details.
 
 ---
 

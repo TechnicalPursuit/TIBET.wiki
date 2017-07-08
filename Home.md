@@ -48,9 +48,24 @@ less time with a smaller more efficient team.
 
 ### Experience TIBET yourself: <a href="TIBET-Quickstart-Guide" target="_blank">TIBET Quickstart Guide</a>
 
+<br/>
+
 ### See TIBET in action on the <a target="_blank" href="https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A">TIBET JavaScript Channel</a>
 
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=64HDd-1cNBo" target="_blank"><img src="./wiki/images/splash_video_thumbnail.png" alt="TIBET In Action" width="448" height="252" border="10" /></a>
+
+<br/>
+### Contents
+
+| TIBET Solutions / Services | Description / Features |
+|:---------------------------|:-----------------------|
+| <a href="#stack">Client Stack</a> | The most comprehensive client-side web stack available |
+| <a href="#tools">Power Tools</a> | Immersive tooling built to keep you in the flow full-time |
+| <a href="#server">Server-Side</a> | Optional full-stack server and micro-service components |
+| <a href="#desktop">Desktop Development</a> | Desktop application options for zero server deployments |
+| <a href="#cloud">Cloud Services</a> | Cloud-based services for components and applications |
+| <a href="#reading">Additional Reading</a> | Tutorials, white papers, and much more... |
+| <a href="#license">License</a> | TIBET license terms and conditions |
 
 ---
 
@@ -67,7 +82,7 @@ frameworks for enterprise and government clients.
 
 Since 1997 we've seen project after project start off "light and simple"
 only to see them falter as requirements grow, functionality expands, and the
-necessary infrastructure to support the final product is nowhere to be found.
+foundation necessary to support the final product is nowhere to be found.
 
 **TIBET provides the infrastructure every large-scale web
 application we've experienced has eventually required**. Trust us,
@@ -122,10 +137,10 @@ TIBET's client-side tools (Sherpa, TSH, TDC, Test Harness) run in the browser
 and are built with TIBET itself, allowing them to leverage all of TIBET's
 functionality.
 
-For example, TIBET's client-side tools can interact with the TIBET
-CLI if you are running the TIBET Data Server, allowing you to run authorized
-TIBET CLI commands such as `build` or `deploy` directly from the client, a
-feature designed to let TIBET work in a pure Cloud environment.
+For example, TIBET's tools can interact with the TIBET CLI via the TIBET Data
+Server, allowing you to run authorized CLI commands such as `build` or
+`deploy` directly from the client, a feature designed to let TIBET work in a
+pure Cloud environment.
 
 <br/>
 <a name="tools" href="#"></a>
@@ -142,8 +157,8 @@ feature designed to let TIBET work in a pure Cloud environment.
 
 ##### TIBET CLI
 
-The `tibet` command gives you access to administration tools covering everything
-from project creation through project deployment via an extensible command set:
+The `tibet` command gives you access to development tools covering everything
+from project creation through project deployment via an extensible command set.
 
 ###### tibet help
 
@@ -173,11 +188,13 @@ information from the TIBET OO subsystem's reflection APIs:
 
 ###### tibet apropos
 
-The TIBET CLI also helps you learn and develop more quickly. Perhaps you want to
-know what TIBET or application operations are available relative to element
-visibility. The `tibet apropos` command loads TIBET and your application and
-scans their doc comments, providing you a list of possible options. You can then
-use `tibet reflect` on the output to learn more.
+The TIBET CLI also helps you learn and develop more quickly.
+
+Say you need to know what operations are available relative to element
+visibility. The `tibet apropos` command loads both TIBET and your application
+and reflects on their comments, providing you a list of possible options.
+
+Output from `tibet apropos` can be provided to `tibet reflect` to learn more:
 
 <img alt="tibet apropos" src="./wiki/images/cli_apropos.png"/>
 
@@ -423,6 +440,7 @@ the future.
 <br/>
 
 ## TIBET Cloud Services (Coming Soon)
+<a name="cloud" href="#"></a>
 
 To streamline development and deployment of TIBET applications we have two Cloud
 services planned for release in late 2017/early 2018, the TIBET Tag Store&#8482;
@@ -458,6 +476,7 @@ deploy changes directly from the Cloud.
 <br/>
 
 ## Additional Reading
+<a name="reading" href="#"></a>
 
 <a name="tutorials" href="#"></a>
 #### Tutorials
@@ -525,15 +544,18 @@ See TIBET source code for examples on how to author for live runtime docs.
 <br/>
 
 ## License
+<a name="license" href="#"></a>
 
 TIBET is Open Source under the OSI-approved <a target="_blank" href="http://opensource.org/licenses/RPL-1.5">Reciprocal Public License (RPL)</a>.
 
 You should read the license but, in short, the RPL requires those who deploy
-applications incorporating RPL'd code to reciprocate by open sourcing their code.
+applications incorporating RPL'd code to reciprocate by open sourcing their code
+under the RPL.
 
-Technical Pursuit Inc., the company behind TIBET, offers privacy waivers which
-allow you to keep your source code private while helping to fund further TIBET
-development. Read more about privacy waivers at <a target="_blank"
+If you are unable to open source your TIBET-related code you can purchase a
+privacy waiver which allows you to keep your source code private while helping
+fund further TIBET development. Read more about privacy waivers at <a
+target="_blank"
 href="http://www.technicalpursuit.com/license.xhtml">http://www.technicalpursuit.com/license.xhtml</a>.
 
 ---

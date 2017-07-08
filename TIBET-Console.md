@@ -18,15 +18,13 @@ rendering.
 
 The TDC can be used in an open or closed format. When open you can resize
 the input cell to meet your needs. When closed the input cell automatically
-resizes to fit the input.
+expands/contracts to fit your input.
 
 Keyboard shortcuts allow you to quickly focus the input cell, toggle features
 like autocomplete, provide for easy clearing of the input and output areas, and
 more.
 
 ---
-
-### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
 
 <a name="wins" href="#"></a>
 ## wins
@@ -90,7 +88,7 @@ the <a target="_blank" href="TIBET-Shell">TIBET Shell (TSH)</a>.
 
 #### [Output Formatting](#formatting)
 
-#### [Key Summary](#keys)
+#### [Keyboard Shortcuts](#keys)
 
 ---
 
@@ -261,9 +259,9 @@ To display your results effectively TIBET relies on a combination of polymorphic
 messaging and a general purpose "pretty printer" to produce output.
 
 Functions, for example, will display their source text. TIBET's
-coding standard places the JSDoc-style comments inside the function body so
-TIBET function display shows both code and comments (in unminified code at any
-rate):
+<a href="TIBET-Coding-Standards">coding standard</a> dictates placing
+JSDoc-style comments inside the function body so TIBET function display shows
+both code and comments (in unminified code at any rate):
 
 ---
 <img alt="TDC Function Display" src="./images/tdc_functionout.png"/>
@@ -287,6 +285,8 @@ For example, enter this in a TDC input cell and hit [Shift-Return]:
 
 ```js
 myObj = TP.hc('a', 1);
+
+// Note no '.Inst' here...this method is only for myObj
 myObj.defineMethod('asTP_sherpa_pp', function() {
     return 'top secret';
 });
@@ -298,7 +298,7 @@ can use this approach to customize how the Sherpa/TDC display your particular
 types.
 
 <a name="keys" href="#"></a>
-## Key Summary
+## Keyboard Shortcuts
 
 The TDC uses a number of keyboard sequences to support common operations.
 

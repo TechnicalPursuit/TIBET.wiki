@@ -11,23 +11,25 @@ maintainable code naturally.
 TIBET's conventions center around a few key principles:
 
 - **Separate library and application concerns.** TIBET treats library code and
-  application code as having their own root and requirements. `TP` vs.
+  application code separately including rooting them on `TP` vs.
   `APP`.
 - **Names matter.** If two things are the same they should have the same name.
   If they're similar they should have similar names. If they're different they
-  should have different names. Nothing is more confusing that poor or
+  should have different names. Nothing is more confusing than poor or
   inconsistent names.
 - **Patterns matter.** Names should follow predictable patterns so
   programmers and tools have a good chance of guessing and/or generating them.
   When you can guess what something will be called the result is a framework you
   think of as "intuitive".
 - **Late bind all the things.** Alan Kay, who coined the term Object-Oriented,
-  said it consisted of three things: messaging, encapsulation, and "extreme late
+  <a target="_blank" href="http://userpage.fu-berlin.de/~ram/pub/pub_jf47ht81Ht/doc_kay_oop_en">said it consisted of three things</a>: messaging, encapsulation, and "extreme late
   binding of all things". Much of TIBET is designed to help support the
   latter dictum.
 - **Metadata -> Metaprogramming.** Lastly, TIBET focuses heavily on capturing
   metadata for use in reflection, method dispatch, and tooling. Many of TIBET's
   conventions and/or APIs are a direct result of capturing or using metadata.
+
+<img alt="LateBindAllTheThings" src="./wiki/images/latebindallthethings.png"/>
 
 ---
 
@@ -51,12 +53,18 @@ Two documents contain a detailed discussion of TIBET's coding standards:
 - [TIBET-For-JavaScript-Programmers](https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-For-JavaScript-Programmers)<br/>
 - [TIBET-Coding-Standards](https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Coding-Standards)
 
-You should be familiar with both documents, and you should follow the
-recommendations in TIBET-For-JavaScript-Programmers without exception.
+You should be familiar with both documents, and **you should follow the
+recommendations in TIBET-For-JavaScript-Programmers without exception**.
 
-The remainder of this document covers other conventions and patterns we've found
-are useful in creating maintainable code. It's critical that you become
-familiar with these conventions if you want to be a successful TIBET developer.
+For a peek inside the minds responsible for TIBET **you should also read our
+<a href="Home#whitepapers">whitepapers</a>, in particular <a target="_blank"
+href="https://www.technicalpursuit.com/docs/TheZenOfTIBET.pdf">The Zen Of
+TIBET</a>** which discusses our design principles and priorties for TIBET.
+
+
+Other conventions and patterns we've found useful in creating maintainable code
+are outlined below. Become familiar with these conventions if you want to be a
+successful TIBET developer.
 
 Finally, be aware that TIBET's tools both enforce and rely on many of these
 conventions. If you use the TIBET CLI and TIBET Sherpa in particular, many of

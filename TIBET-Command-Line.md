@@ -1,7 +1,7 @@
 With any application development process there are administrative tasks to
 perform. You need to create your application, you need to configure its
 components, you need to test it, you need to deploy it into production. A
-well-organized process is key.
+consistent, well-maintained toolchain is key.
 
 The `tibet` command provides a fully-supported set of commands to perform all
 the common tasks involved in creating, testing, packaging, and deploying
@@ -18,14 +18,12 @@ leveraged by `tibet` commands to optimize your workflow.
 
 
 If you require functionality that isn't supported by the `tibet` command you can
-extend it using TIBET `makefile` targets, TIBET custom commands, Grunt, or Gulp.
+extend it using `tibet make` targets, custom TIBET commands, Grunt, or Gulp.
 We encourage you to <a target="_blank"
 href="https://github.com/TechnicalPursuit/TIBET/issues/new">submit a feature
 request</a> if you think we overlooked something useful.
 
 ---
-
-### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
 
 <a name="wins" href="#"></a>
 ## wins
@@ -33,17 +31,16 @@ request</a> if you think we overlooked something useful.
 - No installation of additional components, packages, or modules.
 - Fully integrated with the TIBET client and server (TDS).
 - Full access to runtime metadata and TIBET Shell commands.
-- Extensible via custom commands, 'tibet make', Grunt, or Gulp.
+- Extensible via custom commands, `tibet make`, Grunt, or Gulp.
 - Fully supported as part of the overall TIBET ecosystem.
 
 <a name="tl" href="#"></a>
 ## tl;dr
 
-The `tibet` command is installed with TIBET and is a fully-supported element of
-the TIBET ecosystem. With the `tibet` command you can create, configure, test,
-package, and deploy your applications out of the box. For certain
-reflection-driven commands the `tibet` command relies on PhantomJS. No other
-dependencies are required.
+The `tibet` command installs with TIBET and is a fully-supported element of
+the TIBET ecosystem.
+
+Use `tibet` or `tibet help` to see available command options:
 
 ```bash
 $ tibet
@@ -51,18 +48,20 @@ $ tibet
 Usage: tibet <command> <options>
 
 The tibet command can invoke TIBET built-ins, custom commands,
-tibet makefile.js targets, grunt targets, or gulp targets based
-on your project configuration and your specific customizations.
+tibet make targets, grunt targets, or gulp targets based on your
+project configuration and your specific customizations.
 
 <command> built-ins include:
 
-    appcache apropos clone config context doclint echo freeze
-    help init lint make package quickstart reflect release
-    resource rollup start tag test thaw tsh user version
+    appcache apropos clone config context couch decrypt
+    deploy doclint echo encrypt freeze help init lint make
+    package path quickstart reflect release resource
+    rollup start tds test thaw tsh tws type user version
 
-makefile.js targets include:
+`tibet make` targets include:
 
-    build checkup clean resource rollup
+    build build_resources check_lint check_package
+    check_tests checkup clean
 
 <options> always include:
 
@@ -75,7 +74,7 @@ makefile.js targets include:
 
 Configure default parameters via 'tibet config'.
 
-demo@0.1.0 /Users/ss/.nvm/v0.10.36/bin/tibet
+demo@0.1.0 /Users/ss/.nvm/v6.9.5/bin/tibet
 ```
 
 Take advantage of:
@@ -93,7 +92,6 @@ Take advantage of:
 
 ##### [Installation](#install)
 - [Installing `tibet`](#installtibet)
-- [PhantomJS](#installphantom)
 
 ##### [Command Help](#commandhelp)
 - [List All Commands](#listall)
@@ -133,22 +131,12 @@ Take advantage of:
 ##### Installing `tibet`
 
 The `tibet` command is installed automatically when you install TIBET. If you
-haven't installed TIBET yet first make sure you've installed Node.js 0.10 or
-higher. With Node.js installed can use `npm install -g` to install TIBET:
+haven't installed TIBET yet first make sure you've installed Node.js. With
+Node.js installed can use `npm install -g` to install TIBET:
 
 ```bash
 npm install -g tibet
 ```
-
-<a name="installphantom" href="#"></a>
-##### Installing PhantomJS
-
-A few commands in the TIBET CLI rely on PhantomJS to operate properly (test,
-tsh, reflect). Commands that rely on PhantomJS will prompt you to install
-PhantomJS if you run them without PhantomJS installed.
-
-To install PhantomJS follow the instructions at <a
-target="_blank" href="http://phantomjs.org">http://phantomjs.org</a>.
 
 <a name="commandhelp" href="#"></a>
 #### Command Help
@@ -165,18 +153,20 @@ $ tibet [help]
 Usage: tibet <command> <options>
 
 The tibet command can invoke TIBET built-ins, custom commands,
-tibet makefile.js targets, grunt targets, or gulp targets based
-on your project configuration and your specific customizations.
+tibet make targets, grunt targets, or gulp targets based on your
+project configuration and your specific customizations.
 
 <command> built-ins include:
 
-    apropos cache clone config context doclint echo freeze
-    help init lint make package quickstart reflect release
-    resource rollup start tag test thaw tsh user version
+    appcache apropos clone config context couch decrypt
+    deploy doclint echo encrypt freeze help init lint make
+    package path quickstart reflect release resource
+    rollup start tds test thaw tsh tws type user version
 
-makefile.js targets include:
+`tibet make` targets include:
 
-    build checkup clean resource rollup
+    build build_resources check_lint check_package
+    check_tests checkup clean
 
 <options> always include:
 
@@ -189,7 +179,7 @@ makefile.js targets include:
 
 Configure default parameters via 'tibet config'.
 
-demo@0.1.0 /Users/ss/.nvm/v0.10.36/bin/tibet
+demo@0.1.0 /Users/ss/.nvm/v6.9.5/bin/tibet
 ```
 
 The output will show the current list of commands as well as any common command
@@ -354,7 +344,13 @@ Project initialized successfully.
 ```
 
 <a name="cookbookstart" href="#"></a>
-##### Start The Server
+##### Start The Server (or open the application)
+
+All TIBET project DNA supports a `tibet start` operation, even if the project in
+question doesn't include a server (ghpages, electron, noserver).
+
+If you are using `default` or `couch` DNA your project will include support for
+running the TIBET Data Server.
 
 Start the TDS by typing `tibet start`:
 
@@ -384,6 +380,10 @@ $ tibet start
 
 hello 0.1.0 (development) running on TIBET v5.0.0-dev.7 at http://127.0.0.1:1407
 ```
+
+For projects which do not include a server `tibet start` is roughly equivalent
+to invoking the `open` command on your platform to view the `index.html` file.
+In the case of an Electron project your application will load inside Electron.
 
 <a name="appdevelopment" href="#"></a>
 #### Application Development
@@ -473,7 +473,7 @@ TIBET also supports testing via the `karma` package.
 
 See the instructions at <a target="_blank" href="https://github.com/TechnicalPursuit/karma-tibet">https://github.com/TechnicalPursuit/karma-tibet</a> for more.
 
-<a href="extending" href="#"></a>
+<a name="extending" href="#"></a>
 ## Extending The CLI
 
 
@@ -540,7 +540,7 @@ Common targets include:
 - clean
 - checkup
 
-Here's a sample project `makefile.js` file:
+Here's a sample project make target, the `clean.js` file:
 
 ```js
 /**
@@ -642,7 +642,7 @@ module.exports = function(grunt) {
 Coming soon...
 
 
-<a href="commands" href="#"></a>
+<a name="commands" href="#"></a>
 ## Command Reference
 
 The current command list for `tibet` is listed below. To get detailed
