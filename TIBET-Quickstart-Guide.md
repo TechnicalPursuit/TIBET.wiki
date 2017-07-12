@@ -150,8 +150,7 @@ Because it depends on the public `npm` repository and download speed this step
 can take anywhere from a few seconds to a minute or two on a slow connection. Be
 patient :).
 
-**Initialize the new project via** `tibet init` (or `tibet init --link` for git
-installs):
+**Initialize the new project via** `tibet init`
 
 ```bash
 $ cd hello

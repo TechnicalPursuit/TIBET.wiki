@@ -58,7 +58,7 @@ less time with a smaller more efficient team.
 
 ---
 
-# Contents
+## Contents
 
 | TIBET Solutions / Services | Description / Features |
 |:---------------------------|:-----------------------|
@@ -75,6 +75,7 @@ less time with a smaller more efficient team.
 <br/>
 
 ## The TIBET Client
+<a name="client" href="#"></a>
 
 TIBET is primarily a client-side technology but it's not your typical web
 client.
@@ -87,7 +88,7 @@ Since 1997 we've seen project after project start off "light and simple"
 only to see them falter as requirements grow, functionality expands, and the
 foundation necessary to support the final product is nowhere to be found.
 
-**TIBET provides the infrastructure every large-scale web
+**TIBET provides the infrastructure every business web
 application we've experienced has eventually required**. Trust us,
 you _are_ going to need it.
 
@@ -127,6 +128,7 @@ more.
 <br/>
 
 ## TIBET Tools
+<a name="tools" href="#"></a>
 
 TIBET's tools support every stage of development, every core development task,
 and do it all with a focus on ease-of-use and eliminating anything that
@@ -146,7 +148,6 @@ Server, allowing you to run authorized CLI commands such as `build` or
 pure Cloud environment.
 
 <br/>
-<a name="tools" href="#"></a>
 
 | TIBET Tool | Description / Features |
 |:-----------|:-----------------------|
@@ -281,7 +282,6 @@ providing you with a complete full-stack solution including micro-service
 execution. The choice is yours.
 
 <br/>
-<a name="servers" href="#"></a>
 
 | Server Option | Description / Features |
 |:--------------|:-----------------------|
@@ -403,8 +403,9 @@ in minutes.
 <br/>
 
 ## TIBET Desktop Apps
+<a name="desktop" href="#"></a>
 
-We build TIBET by launching it from the file system rather than an HTTP server
+We built TIBET by launching it from the file system rather than an HTTP server
 in part to ensure we never become dependent on services or features that would
 be unavailable should the network fail. TIBET is not just server agnostic, it's
 server independent.
@@ -412,7 +413,6 @@ server independent.
 **TIBET's server independence makes it perfect for desktop applications**.
 
 <br/>
-<a name="desktop" href="#"></a>
 
 | Desktop Option | Description / Features |
 |:---------------|:-----------------------|
@@ -426,17 +426,16 @@ server independent.
 
 Electron is a platform built from a combination of Node.js and Chrome, giving
 you access to the "server-side" functionality of Node.js and the "client-side"
-rendering capabilities of the Chrome browser. Electron applications run
-on Windows&#174;, Mac OS&#174;, and Linux&#174; and aren't restricted by the
-security limits associated with file-launched web applications.
+rendering capabilities of Chrome.
+
+Electron applications run on Windows&#174;, Mac OS&#174;, and Linux&#174; making
+them a powerful option for building cross-platform desktop applications. TIBET
+gives you a framework uniquely qualified to take maximum advantage of the
+Electron platform.
 
 <img alt="Electron Overview" src="./wiki/images/electron_overview.png"/>
 
 <div width="100%" align="center">Electron Overview</div><br/>
-
-TIBET's Electron support is preliminary, but stable. We plan to add much more
-support to the Sherpa to make TIBET+Electron development even more enjoyable in
-the future.
 
 ---
 
@@ -478,7 +477,7 @@ deploy changes directly from the Cloud.
 
 <br/>
 
-# Additional Reading
+## Additional Reading
 <a name="reading" href="#"></a>
 
 #### Concepts
@@ -565,22 +564,22 @@ See TIBET source code for examples on how to author for live runtime docs.
 
 <br/>
 
-# Feedback
+## Feedback
 
 The best way to communicate an issue, feature request, or code-related
 concern is to use the GitHub-based <a
 href="https://github.com/TechnicalPursuit/TIBET/issues?milestone=1&page=1&state=open"
 target="_blank">issues list</a> for TIBET.
 
-Additional contact info is provided on the <a href="http://www.technicalpursuit.com/community.xhtml"
-target="_blank">community page</a> at <a
+Additional contact info is provided on the <a href="http://www.technicalpursuit.com/contact.xhtml"
+target="_blank">contact page</a> at <a
 href="http://www.technicalpursuit.com">www.technicalpursuit.com</a>.
 
 ---
 
 <br/>
 
-# License
+## License
 <a name="license" href="#"></a>
 
 TIBET is Open Source under the OSI-approved <a target="_blank" href="http://opensource.org/licenses/RPL-1.5">Reciprocal Public License (RPL)</a>.
