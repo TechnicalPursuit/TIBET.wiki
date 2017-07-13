@@ -1,3 +1,38 @@
+<a name="wins" href="#"></a>
+# wins
+
+- Single unified configuration system for client, server, and CLI.
+- Separate server-only configuration file for improved security.
+- URL access to alter client-side configuration on startup.
+- Can disable URL parameter reads for more security.
+- Command-line access to set/get configuration values.
+
+---
+
+<a name="intro" href="#"></a>
+# intro
+
+Large applications benefit from configurability. From adjusting logging levels
+to enabling or disabling features and modules, being able to configure your
+application is a fundamental requirement for managing large-scale development
+and deployment.
+
+TIBET uses an integrated configuration subsystem that shares configuration data
+between the command line tools, client stack, TIBET Data Server, and
+TIBET shell.
+
+The `tibet_cfg.js` file provides library-level defaults. Your project's
+`tibet.json` file provides client settings and the optional `tds.json` file
+provides server settings. Common `setcfg` and `getcfg` routines provide access
+to configuration data along with the `tibet config` command:
+
+---
+<img alt="TIBET Configuration" src="./images/configuration_overview.png"/>
+---
+<div width="100%" align="center">Configuration Overview</div><br/>
+
+---
+
 <a name="tl" href="#"></a>
 ## tl;dr
 
@@ -51,49 +86,8 @@ Use a `property` tag in a TIBET package file to set properties in load packages.
 
 ---
 
-<br/>
-
-<a name="wins" href="#"></a>
-## wins
-
-- Single unified configuration system for client, server, and CLI.
-- Separate server-only configuration file for improved security.
-- URL access to alter client-side configuration on startup.
-- Can disable URL parameter reads for more security.
-- Command-line access to set/get configuration values.
-
----
-
-<br/>
-
-<a name="overview" href="#"></a>
-## Overview
-
-Large applications benefit from configurability. From adjusting logging levels
-to enabling or disabling features and modules, being able to configure your
-application is a fundamental requirement for managing large-scale development
-and deployment.
-
-TIBET uses an integrated configuration subsystem that shares configuration data
-between the command line tools, client stack, TIBET Data Server, and
-TIBET shell.
-
-The `tibet_cfg.js` file provides library-level defaults. Your project's
-`tibet.json` file provides client settings and the optional `tds.json` file
-provides server settings. Common `setcfg` and `getcfg` routines provide access
-to configuration data along with the `tibet config` command:
-
----
-<img alt="TIBET Configuration" src="./images/configuration_overview.png"/>
----
-<div width="100%" align="center">Configuration Overview</div><br/>
-
----
-
-<br/>
-
-<a name="toc" href="#"></a>
-## In Depth
+<a name="details" href="#"></a>
+# details
 
 #### [Configuration Cookbook](#cookbook)
 
@@ -136,10 +130,8 @@ to configuration data along with the `tibet config` command:
 
 ---
 
-<br/>
-
 <a name="cookbook" href="#"></a>
-## Configuration Cookbook
+# cookbook
 
 <a name="commandline" href="#"></a>
 #### CLI Access

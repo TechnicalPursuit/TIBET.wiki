@@ -278,10 +278,13 @@ Next we'll start modifying our application to create our Hello World! demo.
 
 ## <s>Turtles</s> Tags All The Way Down
 
-&lt;turtle/&gt;<br/>
-&lt;turtle/&gt;<br/>
-&lt;turtle/&gt;<br/>
-...
+```
+<turtle>
+    <turtle>
+        <turtle>...</turtle>
+    </turtle>
+</turtle>
+```
 
 ---
 

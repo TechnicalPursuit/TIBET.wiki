@@ -29,7 +29,7 @@
 mashup**, a solution offering **<a href="#stack">the ultimate client stack</a>** coupled with **<a href="#tools">revolutionary
 tooling</a>**.
 
-**TIBET is built for projects that need a turnkey <a href="#stack">client</a> or
+**TIBET is built for projects that need a <a href="#stack">turnkey client</a> OR
 <a href="#server">full-stack</a> web
 platform** and the confidence that comes from using **a <a target="_blank"
 href="http://www.technicalpursuit.com/support.xhtml">fully supported</a>

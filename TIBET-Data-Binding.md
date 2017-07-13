@@ -1,3 +1,17 @@
+<a name="wins" href="#"></a>
+# wins
+
+- Bind authoring happens almost entirely in markup.
+- Bind references use standardized URI and Path syntax.
+- ValueHolders for dynamic data are easy to create and manage.
+- Signal-driven operation makes for easy testing and mocking.
+- Clear syntax differentiates binds from templating logic.
+
+---
+
+<a name="intro" href="#"></a>
+# intro
+
 In the context of web applications, data binding is the common term used to
 describe mapping attributes of one or more Model objects to one or more View
 objects in a user interface. As such, data binding is a central feature MV\*C
@@ -22,24 +36,6 @@ All `bind:` sources and sinks are represented by <a href="TIBET-URIs">TIBET
 URIs</a>, a standard way to refer to resources in the web and in TIBET. All
 specific references use standards-based <a href="TIBET-Paths">TIBET Paths</a>
 such as JSONPath or XPath depending on the source data format.
-
-Data binding in TIBET is fully tooled. When you're using the Sherpa your current
-bind information is automatically displayed in the Sherpa's HUD display for easy
-reference and manipulation.
-
----
-
-<a name="wins" href="#"></a>
-## wins
-
-- Bind authoring happens almost entirely in markup.
-- Bind references use standardized URI and Path syntax.
-- ValueHolders for dynamic data are easy to create and manage.
-- Signal-driven operation makes for easy testing and mocking.
-- Clear syntax differentiates binds from templating logic.
-
-<a name="tl" href="#"></a>
-## tl;dr
 
 Using TIBET's `bind:scope`, `bind:in`, `bind:out`, and `bind:io` attributes
 along with more advanced options such as `bind:repeat`, you can quickly and
@@ -74,21 +70,16 @@ for undo processing. A specific URI subtype, `TP.core.URN`, provides a way to
 give any data a public name and a URI reference, allowing you to bind to any
 object.
 
+Data binding in TIBET is fully tooled. When you're using the Sherpa your current
+bind information is automatically displayed in the Sherpa's HUD display for easy
+reference and manipulation.
 
 ---
 
-<a name="toc" href="#"></a>
-## In Depth
+<a name="tl" href="#"></a>
+# tl;dr
 
-#### [Binding Cookbook](#cookbook)
-
-
----
-
-<a name="cookbook" href="#"></a>
-## Binding Cookbook
-
-Coming soon...
+coming soon...
 
 In the meantime, see <a target="_blank" href="https://github.com/TechnicalPursuit/TIBET/blob/develop/test/src/bind/TP.bind_Tests.js">TIBET's binding tests</a> for numerous examples of TIBET binding.
 
@@ -99,4 +90,21 @@ accessing the data.
 
 *NOTE that the bind attribute parsing tests are not particularly helpful in
 understanding how to construct or use binds*.
+
+
+---
+
+<a name="details" href="#"></a>
+# details
+
+#### [Binding Cookbook](#cookbook)
+
+coming soon...
+
+---
+
+<a name="cookbook" href="#"></a>
+# cookbook
+
+Coming soon...
 

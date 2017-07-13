@@ -1,5 +1,16 @@
-<a name="tl" href="#"></a>
-## tl;dr
+<a name="wins" href="#"></a>
+# wins
+
+- True type inheritance allowing types to inherit methods and attributes.
+- Fully integrated traits implementation for controllable composition.
+- Solid call-super semantics including support for traits and local methods.
+- Full runtime reflection data on types, subtypes, methods, attributes, etc.
+- Runs entirely in JS 1.5, no compiler, transpiler, or ES6 support needed.
+
+---
+
+<a name="intro" href="#"></a>
+# intro
 
 Deep breath...TIBET is a classical, type-based, object-oriented platform with a
 full meta-object system supporting reflection, delegation, traits, and more.
@@ -55,24 +66,20 @@ root of the TIBET type chain. This set of methods includes a full suite of
 reflection methods including `getSubtypes`, `getSupertypes`, `getInterface`, and
 more.
 
+---
+
+<a name="tl" href="#"></a>
+# tl;dr
+
 **No other library or JavaScript language variant matches TIBET's OO feature
 set**.
 
----
-
-<a name="wins" href="#"></a>
-## wins
-
-- True type inheritance allowing types to inherit methods and attributes.
-- Fully integrated traits implementation for controllable composition.
-- Solid call super semantics including support for traits and local methods.
-- Full runtime reflection data on types, subtypes, methods, attributes, etc.
-- Runs entirely in JS 1.5, no compiler, transpiler, or ES6 support needed.
+coming soon...
 
 ---
 
-<a name="toc" href="#"></a>
-## In Depth
+<a name="details" href="#"></a>
+# details
 
 #### [OO Definitions](#definitions)
 - [Messaging](#messaging)
@@ -108,16 +115,16 @@ set**.
 - [Define A Type Initializer](#typeinit)
 - [Define An Instance Initializer](#instinit)
 
-##### [Overrides](#overrides)
+##### [Overrides](#overridetop)
 - [Override A Supertype Method](#overridesuper)
 - [Override A Constructor (advanced)](#overrideconstruct)
 
-#### [Summary](#summary)
+#### [Summary](#outro)
 
 ---
 
 <a name="definitions" href="#"></a>
-## OO Definitions
+# definitions
 
 Ask 100 programmers what object-orientation is and you're likely to get 100
 distinct answers. It's an unfortunate reality of our industry that terms are
@@ -251,7 +258,7 @@ believe the result is the most powerful system for factoring
 and reusing functionality in JavaScript applications.
 
 <a name="cookbook" href="#"></a>
-## OO/Traits Cookbook
+# cookbook
 
 <a name="types" href="#"></a>
 ### Type Definition
@@ -777,7 +784,7 @@ Instance initializers should return the object which will serve as the new
 instance. Note that this actually doesn't have to be the `this` reference,
 although it typically is.
 
-<a name="overrides" href="#"></a>
+<a name="overridetop" href="#"></a>
 ### Overrides
 
 Using inheritance implies you'll often need to alter how a subtype responds to
@@ -838,8 +845,8 @@ the allocator.
 });
 ```
 
-<a name="summary" href="#"></a>
-## Summary
+<a name="outro" href="#"></a>
+# summary
 
 Our experience shows that while a functional programming model is effective,
 particularly for smaller applications, it often fails to stay manageable as

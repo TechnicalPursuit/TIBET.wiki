@@ -1,5 +1,44 @@
+<a name="wins" href="#"></a>
+# wins
+
+- Minimize errors due to JavaScript's unique idiosyncrasies.
+- Minimize errors from browser quirks or markup glitches.
+- Maximize use of tools to enforce chosen coding standards.
+- Write code maintainable by large-scale development teams.
+- Isolate TIBET and TIBET consumers from browser evolution.
+
+---
+
+<a name="intro" href="#"></a>
+# intro
+
+The great thing about the core web languages (JavaScript, CSS, HTML) is that
+they're dynamic, flexible languages with a lot of expressive power. The down
+side is they demand discipline if you're going to avoid some of the common bugs
+and inconsistencies they contain.
+
+This document lists the coding standards we've arrived at over our almost 20
+years developing software for the web, standards that helped TIBET survive
+almost two decades of browser and web standard evolution with minimal impact.
+
+Reading these you might consider some of these archaic or unnecessary, and with
+some of them you'd be right with respect to modern browsers. Some of these rules
+arose from early work bringing TIBET to IE4 and Nav4. Since then they've helped
+us port TIBET to modern HTML5 browsers with minimal change. Simply put, they
+work.
+
+<img alt="Coding Sample" src="./images/coding_sample.png"/>
+
+<div width="100%" align="center">Sample TIBET Source</div><br/>
+
+Like any set of coding standards ours will undoubtedly cause heated discussion
+and dissent in some cases. That's fine, they're _our_ standards not yours. Take
+them or leave them, if you "use the source" you'll see them in TIBET.
+
+---
+
 <a name="tl" href="#"></a>
-## tl;dr
+# tl;dr
 
 Your coding standard is the one your tools enforce. Here are ours (tools and
 standards that is :)).
@@ -42,53 +81,8 @@ We run `stylelint` to keep our styles clean. See [TIBET's `.stylelintrc` file](h
 
 ---
 
-<br/>
-
-<a name="wins" href="#"></a>
-## wins
-
-- Minimize errors due to JavaScript's unique idiosyncrasies.
-- Minimize errors from browser quirks or markup glitches.
-- Maximize use of tools to enforce chosen coding standards.
-- Write code maintainable by large-scale development teams.
-- Isolate TIBET and TIBET consumers from browser evolution.
-
----
-
-<br/>
-
-<a name="overview" href="#"></a>
-## Overview
-
-The great thing about the core web languages (JavaScript, CSS, HTML) is that
-they're dynamic, flexible languages with a lot of expressive power. The down
-side is they demand discipline if you're going to avoid some of the common bugs
-and inconsistencies they contain.
-
-This document lists the coding standards we've arrived at over our almost 20
-years developing software for the web, standards that helped TIBET survive
-almost two decades of browser and web standard evolution with minimal impact.
-
-Reading these you might consider some of these archaic or unnecessary, and with
-some of them you'd be right with respect to modern browsers. Some of these rules
-arose from early work bringing TIBET to IE4 and Nav4. Since then they've helped
-us port TIBET to modern HTML5 browsers with minimal change. Simply put, they
-work.
-
-<img alt="Coding Sample" src="./images/coding_sample.png"/>
-
-<div width="100%" align="center">Sample TIBET Source</div><br/>
-
-Like any set of coding standards ours will undoubtedly cause heated discussion
-and dissent in some cases. That's fine, they're _our_ standards not yours. Take
-them or leave them, if you "use the source" you'll see them in TIBET.
-
----
-
-<br/>
-
-<a name="toc" href="#"></a>
-## In Depth
+<a name="details" href="#"></a>
+# details
 
 #### [Coding Cookbook](#cookbook)
 
@@ -150,7 +144,7 @@ them or leave them, if you "use the source" you'll see them in TIBET.
 <br/>
 
 <a name="cookbook" href="#"></a>
-## Coding Cookbook
+# cookbook
 
 <a name="javascript1" href="#"></a>
 ### JavaScript

@@ -1,5 +1,68 @@
+<a name="wins" href="#"></a>
+# wins
+
+- Client/Server architecture reduces application complexity and overhead.
+- Cluster-capable server with built-in conflict detection and replication.
+- Standalone-capable client with ability to run offline and sync when online.
+- Integrated lightweight workflow via the <a target="_blank"
+href="TIBET-Workflow">TIBET Workflow System (TWS)</a>.
+- Fully supported as part of the overall TIBET ecosystem.
+
+---
+
+<a name="intro" href="#"></a>
+# intro
+
+Before the advent of the web most enterprise applications were built with a
+Client/Server architecture. The servers? Relational databases like Oracle,
+Sybase, and DB2. The clients? Desktop applications built with PowerBuilder,
+Delphi, Visual C++, et. al. On the wire? Pure data sent on transactional
+boundaries.
+
+Today's terminology of microservices, REST APIs, and NoSQL tends to obscure it
+but the web is returning to that Client/Server model, one where powerful clients
+(HTML5 browsers) access server-side logic (RESTful microservices) and the
+content on the wire (XML or JSON documents) is pure data sent on transactional
+boundaries.
+
+CouchDB was designed specifically for this Web Client/Server era. It's a
+NoSQL database that communicates via HTTP and JSON. A database with built-in
+replication, version-based conflict detection, and change notification. A
+database whose views, queries, and procedures are written in JavaScript. A
+database that can host web applications itself.
+
+Now we're not suggesting that every web application is a suitable target for
+this approach, but a surprising number of small business and department-level
+applications formerly built using VisualBasic, Delphi, etc. are suitable
+targets for TIBET+CouchDB in a lightweight Client/Server configuration.
+
+---
+<img alt="TIBET+CouchDB" src="./images/couchdb_launch.png"/>
+---
+<div width="100%" align="center">TIBET+CouchDB Example</div><br/>
+
+The screen above shows a default TIBET project startup page but a closer look
+shows this application launched directly from CouchDB with no application
+server or other components required. TIBET handles the client logic, including
+running offline if needed. CouchDB handles the session, storage, clustering, and
+replication. Put it behind NGINX as a reverse proxy and you're good to go.
+
+**Combining TIBET with CouchDB makes good technical and business sense.**
+
+CouchDB provides scalability, clustering, versioning, replication, and change
+notification. TIBET provides a framework powerful enough to build pure
+Client/Server web applications.
+
+With fewer moving parts your development, deployment, and production operation
+are simplified. With a more distributed architecture you get increased
+scalability, increased fault tolerance, faster development, and lower total cost
+of ownership. With TIBET's development approach you can progress seamlessly from
+prototype to production, from demo app to department app to Cloud app.
+
+---
+
 <a name="tl" href="#"></a>
-## tl;dr
+# tl;dr
 
 TIBET provides out-of-the-box support for <a target="_blank"
 href="http://couchdb.apache.org/">CouchDB</a>, making it easy to create
@@ -56,77 +119,8 @@ application ready at http://127.0.0.1:5984/{{db_name}}/_design/{{appname}}/index
 
 ---
 
-<br/>
-
-<a name="wins" href="#"></a>
-## wins
-
-- Client/Server architecture reduces application complexity and overhead.
-- Cluster-capable server with built-in conflict detection and replication.
-- Standalone-capable client with ability to run offline and sync when online.
-- Integrated lightweight workflow via the <a target="_blank"
-href="TIBET-Workflow">TIBET Workflow System (TWS)</a>.
-- Fully supported as part of the overall TIBET ecosystem.
-
----
-
-<br/>
-
-<a name="overview" href="#"></a>
-## Overview
-
-Before the advent of the web most enterprise applications were built with a
-Client/Server architecture. The servers? Relational databases like Oracle,
-Sybase, and DB2. The clients? Desktop applications built with PowerBuilder,
-Delphi, Visual C++, et. al. On the wire? Pure data sent on transactional
-boundaries.
-
-Today's terminology of microservices, REST APIs, and NoSQL tends to obscure it
-but the web is returning to that Client/Server model, one where powerful clients
-(HTML5 browsers) access server-side logic (RESTful microservices) and the
-content on the wire (XML or JSON documents) is pure data sent on transactional
-boundaries.
-
-CouchDB was designed specifically for this Web Client/Server era. It's a
-NoSQL database that communicates via HTTP and JSON. A database with built-in
-replication, version-based conflict detection, and change notification. A
-database whose views, queries, and procedures are written in JavaScript. A
-database that can host web applications itself.
-
-Now we're not suggesting that every web application is a suitable target for
-this approach, but a surprising number of small business and department-level
-applications formerly built using VisualBasic, Delphi, etc. are suitable
-targets for TIBET+CouchDB in a lightweight Client/Server configuration.
-
----
-<img alt="TIBET+CouchDB" src="./images/couchdb_launch.png"/>
----
-<div width="100%" align="center">TIBET+CouchDB Example</div><br/>
-
-The screen above shows a default TIBET project startup page but a closer look
-shows this application launched directly from CouchDB with no application
-server or other components required. TIBET handles the client logic, including
-running offline if needed. CouchDB handles the session, storage, clustering, and
-replication. Put it behind NGINX as a reverse proxy and you're good to go.
-
-**Combining TIBET with CouchDB makes good technical and business sense.**
-
-CouchDB provides scalability, clustering, versioning, replication, and change
-notification. TIBET provides a framework powerful enough to build pure
-Client/Server web applications.
-
-With fewer moving parts your development, deployment, and production operation
-are simplified. With a more distributed architecture you get increased
-scalability, increased fault tolerance, faster development, and lower total cost
-of ownership. With TIBET's development approach you can progress seamlessly from
-prototype to production, from demo app to department app to Cloud app.
-
----
-
-<br/>
-
-<a name="toc" href="#"></a>
-## In Depth
+<a name="details" href="#"></a>
+# details
 
 #### [TIBET+CouchDB Cookbook](#cookbook)
 
@@ -150,10 +144,8 @@ prototype to production, from demo app to department app to Cloud app.
 
 ---
 
-<br/>
-
 <a name="cookbook" href="#"></a>
-## TIBET+CouchDB Cookbook
+# cookbook
 
 <a name="starting" href="#"></a>
 #### Getting Started

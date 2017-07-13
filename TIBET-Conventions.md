@@ -1,5 +1,57 @@
+---
+
+<a name="wins" href="#"></a>
+# wins
+
+- Create working code more quickly.
+- Create maintainable code more naturally.
+- New developers can be onboarded faster.
+- Smarter development tools can be created.
+- Support can be more focused and effective.
+
+---
+
+<a name="intro" href="#"></a>
+# intro
+
+Convention over configuration. It's what set Rails apart and a central
+difference between frameworks and libraries (the other being
+frameworks tend to call your code, not the other way around).
+
+Frameworks with strong conventions are often referred to as "opinionated". We
+prefer to think in terms of "organizing".
+
+Large applications and long-lived applications will, in the absence of
+strong organizing principles, become difficult to maintain over time. Good
+conventions provide a set of organizing principles, helping you build
+maintainable code naturally.
+
+<img alt="LateBindAllTheThings" src="./wiki/images/latebindallthethings.png"/>
+
+TIBET's conventions center around a few key principles:
+
+- **Separate library and application concerns.** TIBET treats library code and
+  application code separately including rooting them on `TP` vs.
+  `APP` and loading them in separate phases.
+- **Names matter.** If two things are the same they should have the same name.
+  If they're similar they should have similar names. If they're different they
+  should have different names. Nothing is more confusing than poor or
+  inconsistent names.
+- **Patterns matter.** Names should follow predictable patterns so
+  programmers and tools have a good chance of guessing and/or generating them.
+  When you can guess what something will be named the result is a framework you
+  think of as "intuitive".
+- **Late bind all the things.** Alan Kay, who coined the term Object-Oriented,
+  <a target="_blank" href="http://userpage.fu-berlin.de/~ram/pub/pub_jf47ht81Ht/doc_kay_oop_en">said it consisted of three things</a>: messaging, encapsulation, and "extreme late
+  binding of all things". TIBET is heavily biased toward dynamic lookup patterns
+  which help support API level "late binding".
+- **Metadata -> Metaprogramming.** Lastly, TIBET focuses heavily on capturing
+  metadata for use in reflection, method dispatch, and tooling. Many of TIBET's
+  conventions and/or APIs are a direct result of a desire to capture or leverage
+  metadata.
+
 <a name="tl" href="#"></a>
-## tl;dr
+# tl;dr
 
 TIBET uses a number of conventions and coding standards that are specifically
 designed to speed development, enhance maintainability, and improve tooling.
@@ -43,66 +95,8 @@ successful TIBET developer.
 
 ---
 
-<br/>
-
-<a name="wins" href="#"></a>
-## wins
-
-- Create working code more quickly.
-- Create maintainable code more naturally.
-- New developers can be onboarded faster.
-- Smarter development tools can be created.
-- Support can be more focused and effective.
-
----
-
-<br/>
-
-<a name="overview" href="#"></a>
-## Overview
-
-Convention over configuration. It's what set Rails apart and a central
-difference between frameworks and libraries (the other being
-frameworks tend to call your code, not the other way around).
-
-Frameworks with strong conventions are often referred to as "opinionated". We
-prefer to think in terms of "organizing".
-
-Large applications and long-lived applications will, in the absence of
-strong organizing principles, become difficult to maintain over time. Good
-conventions provide a set of organizing principles, helping you build
-maintainable code naturally.
-
-<img alt="LateBindAllTheThings" src="./wiki/images/latebindallthethings.png"/>
-
-TIBET's conventions center around a few key principles:
-
-- **Separate library and application concerns.** TIBET treats library code and
-  application code separately including rooting them on `TP` vs.
-  `APP` and loading them in separate phases.
-- **Names matter.** If two things are the same they should have the same name.
-  If they're similar they should have similar names. If they're different they
-  should have different names. Nothing is more confusing than poor or
-  inconsistent names.
-- **Patterns matter.** Names should follow predictable patterns so
-  programmers and tools have a good chance of guessing and/or generating them.
-  When you can guess what something will be named the result is a framework you
-  think of as "intuitive".
-- **Late bind all the things.** Alan Kay, who coined the term Object-Oriented,
-  <a target="_blank" href="http://userpage.fu-berlin.de/~ram/pub/pub_jf47ht81Ht/doc_kay_oop_en">said it consisted of three things</a>: messaging, encapsulation, and "extreme late
-  binding of all things". TIBET is heavily biased toward dynamic lookup patterns
-  which help support API level "late binding".
-- **Metadata -> Metaprogramming.** Lastly, TIBET focuses heavily on capturing
-  metadata for use in reflection, method dispatch, and tooling. Many of TIBET's
-  conventions and/or APIs are a direct result of a desire to capture or leverage
-  metadata.
-
----
-
-<br/>
-
-<a name="toc" href="#"></a>
-## In Depth
+<a name="details" href="#"></a>
+## details
 
 #### [Conventions Cookbook](#cookbook)
 
@@ -126,10 +120,8 @@ TIBET's conventions center around a few key principles:
 
 ---
 
-<br/>
-
 <a name="cookbook" href="#"></a>
-## Conventions Cookbook
+# cookbook
 
 <a name="files1" href="#"></a>
 #### Files

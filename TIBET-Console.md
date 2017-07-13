@@ -1,3 +1,45 @@
+<a name="wins" href="#"></a>
+# wins
+
+- Cross-browser development console with access to multiple "shells".
+- Multi-line input cell with auto-sizing, making code/markup entry easy.
+- Object-oriented input and output including type-specialized pretty-printers.
+- Multiple output modes including `growl` mode, `single cell`, and `log`.
+- Common command set including clear, history, alias, and more.
+
+---
+
+<a name="intro" href="#"></a>
+# intro
+
+The TIBET Developer Console (TDC) is a central tool in the <a target="_blank"
+href="TIBET-Sherpa">TIBET Sherpa</a>, TIBET's browser-based IDE. Via the TDC you
+can interact with TIBET and your application.
+
+Unlike a simple JavaScript evaluator, the TDC provides access to one or more
+"shells", the primary one being the <a target="_blank" href="TIBET-Shell">TIBET
+Shell (TSH)</a>, our revolutionary web shell.
+
+The TDC's primary purpose is to provide I/O interfaces in support of interactive
+TSH usage. Visually the TDC consists of an input cell and one or more output cells.
+The TDC is essentially a "deconstructed" terminal with separate input and output
+rendering.
+
+---
+<img alt="TDC URL-to-XML pipe" src="./images/tdc_urlxmlpipe.png"/>
+---
+<div width="100%" align="center">TDC Overview</div><br/>
+
+The TDC can be used in an open or closed format. When open you can resize
+the input cell to meet your needs. When closed the input cell automatically
+expands/contracts to fit your input.
+
+Keyboard shortcuts allow you to quickly focus the input cell, toggle features
+like autocomplete, provide for easy clearing of the input and output areas, and
+more.
+
+---
+
 <a name="tl" href="#"></a>
 ## tl;dr
 
@@ -34,56 +76,8 @@ the <a target="_blank" href="TIBET-Shell">TIBET Shell (TSH)</a>.
 
 ---
 
-<br/>
-
-<a name="wins" href="#"></a>
-## wins
-
-- Cross-browser development console with access to multiple "shells".
-- Multi-line input cell with auto-sizing, making code/markup entry easy.
-- Object-oriented input and output including type-specialized pretty-printers.
-- Multiple output modes including `growl` mode, `single cell`, and `log`.
-- Common command set including clear, history, alias, and more.
-
----
-
-<br/>
-
-<a name="overview" href="#"></a>
-## Overview
-
-The TIBET Developer Console (TDC) is a central tool in the <a target="_blank"
-href="TIBET-Sherpa">TIBET Sherpa</a>, TIBET's browser-based IDE. Via the TDC you
-can interact with TIBET and your application.
-
-Unlike a simple JavaScript evaluator, the TDC provides access to one or more
-"shells", the primary one being the <a target="_blank" href="TIBET-Shell">TIBET
-Shell (TSH)</a>, our revolutionary web shell.
-
-The TDC's primary purpose is to provide I/O interfaces in support of interactive
-TSH usage. Visually the TDC consists of an input cell and one or more output cells.
-The TDC is essentially a "deconstructed" terminal with separate input and output
-rendering.
-
----
-<img alt="TDC URL-to-XML pipe" src="./images/tdc_urlxmlpipe.png"/>
----
-<div width="100%" align="center">TDC Overview</div><br/>
-
-The TDC can be used in an open or closed format. When open you can resize
-the input cell to meet your needs. When closed the input cell automatically
-expands/contracts to fit your input.
-
-Keyboard shortcuts allow you to quickly focus the input cell, toggle features
-like autocomplete, provide for easy clearing of the input and output areas, and
-more.
-
----
-
-<br/>
-
-<a name="toc" href="#"></a>
-## In Depth
+<a name="details" href="#"></a>
+# details
 
 #### [TDC Cookbook](#cookbook)
 
@@ -107,10 +101,8 @@ more.
 
 ---
 
-<br/>
-
 <a name="cookbook" href="#"></a>
-## TDC Cookbook
+# cookbook
 
 <a name="inputcell" href="#"></a>
 #### The Input Cell
