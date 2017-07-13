@@ -98,7 +98,7 @@ using 'tibet start' without any parameters:
 
     $ tibet start
     ...
-    1498043782937 [7] TDS hello 0.1.0 @ http://127.0.0.1:1407#?boot.config=developer (sherpa)
+    1498043782937 [7] TDS hello 0.1.0 @ http://127.0.0.1:1407#?boot.profile=development (sherpa)
 
 Congratulations! Your new TIBET project is running. Open the web address
 for your project in an HTML5 browser and you should see text directing you
@@ -203,13 +203,12 @@ $ tibet start
                                                '/
                                                 /
 
-hello 0.1.0 (development) running on TIBET v5.0.0-dev.7 at http://127.0.0.1:1407
 ```
 
-The TDS outputs the project name, version, environment and TIBET version your
-project is running on as well as the URL you can use to launch the application
-from the client. Once you see that information your server is ready to handle
-requests.
+The TDS outputs the TIBET version, the list of middleware modules that service
+TDS functions, your project name and version your project is running on as well
+as the URL you can use to launch the application from the client. Once you see
+that information your server is ready to handle requests.
 
 ## Project Launch
 
@@ -230,7 +229,7 @@ then your application code.
 
 Let's boot our new `hello` application and see the loader in action.
 
-**Load the url `http://127.0.0.1:1407` in a supported browser:**
+**Load the url `http://127.0.0.1:1407#?boot.profile=development` in a supported browser:**
 
 ---
 <img alt="Project Startup" src="./images/hello_launch.png"/>
@@ -297,7 +296,8 @@ to assemble applications and to reuse their components across projects.
 
 _For maximum power and toolability TIBET is a strict XHTML5 framework, one that
 requires XHTML syntax. When we say tag we mean XML/XHTML tag. For most authoring
-that simply means closing tags and quoting attributes. TIBET handles the rest._
+that simply means closing tags and quoting attributes. TIBET handles the rest
+(like worrying about XML namespacing)._
 
 #### Pages vs Tags
 
@@ -354,8 +354,8 @@ of code, style, and templates. Changes to these resources are automatically sent
 to the browser and the application and UI are patched without full page reloads.
 
 **Everything we edit during the rest of this tutorial will automatically be
-reflected in the browser without requiring reloads and without losing any
-client-side state.**
+reflected in the browser without requiring reloads *and without losing any
+client-side state.* **
 
 
 ## Tag Authoring
@@ -373,7 +373,7 @@ By default TIBET application tags are template-driven so for our `hello:app` tag
 we see the content of `public/src/tags/APP.hello.app.xhtml`, our tag's template
 file.
 
-**Edit `public/src/tags/APP.hello.app.xhtml` to contain this markup:**
+**Edit `public/src/tags/APP.hello.app.xhtml` to contain only this markup:**
 
 ```
 <h1 tibet:tag="hello:app">Hello World!</h1>
@@ -475,21 +475,24 @@ tag library.
 We're going to create a new custom tag, a `<hello:world/>` tag, which will
 render 'Hello World!' anywhere we use it, then leverage that from our app tag.
 
-**Create a new templated tag using the `tibet tag` command:**
+**Create a new templated tag by using `--dna templatedtag` with the `tibet
+type` command:**
 
 ``` bash
-$ tibet tag hello:world
+$ tibet type --dna templatedtag hello:world
 ```
 
 Running this command within our project will create a new tag type and
 associated template file and ensure they'll load when TIBET launches our
-application.
+application. Note that, due to live patching, the new `hello:world` tag type and
+it's attendant code have just been live patched into your running application.
 
 To get our new tag to render the desired content we want to edit the
 newly-created template file `public/src/tags/APP.hello.world.xhtml` to contain
 our target text.
 
-**Edit the new tag's template `public/src/tags/APP.hello.world.xhtml` to:**
+**Edit the new tag's template `public/src/tags/APP.hello.world.xhtml` to contain
+only:**
 
 ```
 <h1 tibet:tag="hello:world">Hello World!</h1>
@@ -532,10 +535,10 @@ Just use `div` in your template content._
 
 #### Recap
 
-Using the `tibet tag` command we created a new custom tag. We then updated that
-reusable component to produce `Hello World!`, then used our new reusable tag
-within our application's main tag template to display `Hello World!` multiple
-times.
+Using the `tibet type` command (with a `--dna templatedtag` option) we created
+a new custom tag. We then updated that reusable component to produce `Hello
+World!`, then used our new reusable tag within our application's main tag
+template to display `Hello World!` multiple times.
 
 Imagine doing the same sequence with a common application header, a common
 footer, navigation, menus, etc. and you start to glimpse the real power of
@@ -557,10 +560,11 @@ outputs the current date/time when it renders. We'll call this tag
 _We could do this task using handlebars-style substitution syntax in a templated
 tag but for purposes of this tutorial we'll create a compiled tag instead._
 
-**Create a compiled tag by adding `--compiled` to the `tibet tag` command:**
+**Create a new compiled tag by using `--dna compiledtag` with the `tibet type`
+command:**
 
 ```bash
-$ tibet tag --compiled hello:now
+$ tibet type --dna compiledtag hello:now
 ```
 
 In response to this command TIBET will automatically generate a tag type and
@@ -596,7 +600,7 @@ doing any other work_ we get a link identifying the tag location in our UI.
 
 We didn't reload the page, but somehow our new tag showed up. How?
 
-**When using the TDS, TIBET automatically loads tags created via `tibet tag`.**
+**When using the TDS, TIBET automatically loads types created via `tibet type`.**
 
 The TDS and TIBET Loader combination allows TIBET to determine if there are
 new project assets that haven't been loaded. Based on our configuration settings
@@ -845,7 +849,7 @@ Success!
 
 #### Recap
 
-Using the `tibet tag` command with a `--compiled` flag we've created
+Using the `tibet type` command (with a `--dna compiledtag` option) we've created
 a new tag that renders based on a JavaScript method on the tag type, the
 `tagCompile` method.
 
@@ -887,7 +891,7 @@ automatically included as the last stylesheet in each default `xhtml` page so
 you can use rules in that style sheet to override the look of any screen
 elements you desire.
 
-**Open your application style sheet `styles/app.css` in your editor:**
+**Open your application style sheet `public/styles/app.css` in your editor:**
 
 ```css
 /*
@@ -903,10 +907,10 @@ content. For this tutorial we'll leave it in place, just know it's entirely
 optional in your applications.
 
 To see our application-level style sheet in action, let's update
-`styles/app.css` to include a rule to create a margin that will move our content
-off the window edge.
+`public/styles/app.css` to include a rule to create a margin that will move our
+content off the window edge.
 
-**Edit `styles/app.css` to include a rule for `body` elements similar to:**
+**Edit `public/styles/app.css` to include a rule for `body` elements similar to:**
 
 ```css
 /*
@@ -919,7 +923,7 @@ body {
     margin: 50px;
 }
 ```
-<div width="100%" align="center">styles/app.css</div><br/>
+<div width="100%" align="center">public/styles/app.css</div><br/>
 
 **Save this change and you should see the content shift noticeably:**
 
@@ -989,7 +993,7 @@ Let's take a look at the default style sheet created for our `hello:world` tag:
  * the page similar to <div tibet:tag="hello:app"/> place your
  * style in rules with the following root form:
  */
-*[tibet|tag="hello:app"] {
+*[tibet|tag="hello:world"] {
     /* style here for xhtml converted tags */
 }
 
@@ -998,7 +1002,7 @@ Let's take a look at the default style sheet created for our `hello:world` tag:
  * <hello:app/> form) comment out the prior block and use rules
  * with the following root form:
  */
-hello|app {
+hello|world {
 }
 ```
 <div width="100%" align="center">public/src/tags/APP.hello.world.css</div><br/>
@@ -1084,7 +1088,8 @@ auto-attached.
 To see auto-attachment in action let's refactor our `app.css` rule for `<h1/>`
 tags and instead make use of our `<hello:world/>` tag sheet.
 
-**Remove the `h1` rule from `styles/app.css` so it has just our `body` rule:**
+**Remove the `h1` rule from `public/styles/app.css` so it has just our `body`
+rule:**
 
 ```css
 body {
