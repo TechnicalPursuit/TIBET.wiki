@@ -212,8 +212,7 @@ that information your server is ready to handle requests.
 
 ## Project Launch
 
-<img alt="Supported Browsers" src="./images/browsers.png" height="128"
-width="128"/>
+<img alt="Supported Browsers" src="./images/chrome.png" height="128" width="128"/>
 
 ---
 
@@ -223,13 +222,17 @@ times you redraw your UI.
 
 The TIBET Loader is responsible for loading the TIBET library and your
 application code, which it does in two phases. First the TIBET library loads,
-then your application code.
+then your application code. This two-phase process supports two powerful
+features. First, TIBET can be cached via the `application cache` independently
+of your application code. Second, TIBET can load while your user is viewing or
+interacting with a login screen. Both features make perceived load time for
+production TIBET packages approach zero.
 
 #### Booting 'hello'
 
 Let's boot our new `hello` application and see the loader in action.
 
-**Load the url `http://127.0.0.1:1407#?boot.profile=development` in a supported browser:**
+**Load the url `http://127.0.0.1:1407#?boot.profile=development` in Chrome or Safari** (*other browsers will run the TIBET library but not the Sherpa at the current time*):
 
 ---
 <img alt="Project Startup" src="./images/hello_launch.png"/>
@@ -272,6 +275,44 @@ with a simple Node.js server and TIBET's client-side framework loaded and ready
 for development.
 
 Next we'll start modifying our application to create our Hello World! demo.
+
+## Test Ready
+
+Now is a good time to mention testing.
+
+All TIBET projects start out with a handful of pre-built tests which provide a
+starting point for you to work in a test-driven, or at least test-backed,
+fashion.
+
+The TIBET CLI includes a `test` command. Let's run it and see what happens...
+
+**Enter `tibet test` at the command line:**
+
+```bash
+$ tibet test
+# Loading TIBET via PhantomJS 2.1.1 at July 15, 2017 at 15:43:30 MDT
+# TIBET loaded in 4986 ms. Starting execution.
+# TIBET starting test run
+# 2 suite(s) found.
+1..3
+#
+# tibet test APP --suite='APP suite'
+ok - Has a namespace.
+ok - Has an application type.
+# pass: 2 total, 2 pass, 0 fail, 0 error, 0 skip, 0 todo, 0 only.
+#
+# tibet test APP.hello.app.Type --suite='APP.hello:app suite'
+ok - Is a templated tag.
+# pass: 1 total, 1 pass, 0 fail, 0 error, 0 skip, 0 todo, 0 only.
+#
+# PASS: 3 total, 3 pass, 0 fail, 0 error, 0 skip, 0 todo, 0 only.
+
+# Finished in 5194 ms w/TSH exec time of 208 ms.
+```
+
+Without adding any additional components we've already got running tests. Suite!
+
+On with the tour...
 
 ---
 
@@ -482,12 +523,12 @@ type` command:**
 $ tibet type --dna templatedtag hello:world
 ```
 
-Running this command within our project will create a new tag type and
-associated template file and ensure they'll load when TIBET launches our
-application. Note that, due to live patching, the new `hello:world` tag type and
-it's attendant code have just been live patched into your running application.
+Running this command within our project will create a new tag type, a
+template, and a test file. Note that, due to live patching, our new
+`hello:world` tag type and it's attendant template and test stub will
+immediately be live patched into your running application.
 
-To get our new tag to render the desired content we want to edit the
+To get our new tag to render the desired content we want to edit its
 newly-created template file `public/src/tags/APP.hello.world.xhtml` to contain
 our target text.
 
@@ -500,20 +541,55 @@ only:**
 <div width="100%" align="center">public/src/tags/APP.hello.world.xhtml</div><br/>
 
 Note this is almost identical to our earlier edits for the `hello:app` tag
-but we've now set the `tibet:tag` attribute to point to our `hello:world` type.
+but we've set the `tibet:tag` attribute to point to our `hello:world` type
+as the backing type for this tag.
+
+Hey...let's test!
+
+**Enter `tibet test` at the command line:**
+
+```bash
+$ tibet test
+# Loading TIBET via PhantomJS 2.1.1 at July 15, 2017 at 16:05:16 MDT
+# TIBET loaded in 4165 ms. Starting execution.
+# TIBET starting test run
+# 3 suite(s) found.
+1..4
+#
+# tibet test APP --suite='APP suite'
+ok - Has a namespace.
+ok - Has an application type.
+# pass: 2 total, 2 pass, 0 fail, 0 error, 0 skip, 0 todo, 0 only.
+#
+# tibet test APP.hello.app.Type --suite='APP.hello:app suite'
+ok - Is a templated tag.
+# pass: 1 total, 1 pass, 0 fail, 0 error, 0 skip, 0 todo, 0 only.
+#
+# tibet test APP.hello.world.Type --suite='APP.hello:world suite'
+ok - Is a TP.core.TemplatedTag tag.
+# pass: 1 total, 1 pass, 0 fail, 0 error, 0 skip, 0 todo, 0 only.
+#
+# PASS: 4 total, 4 pass, 0 fail, 0 error, 0 skip, 0 todo, 0 only.
+
+# Finished in 4357 ms w/TSH exec time of 192 ms.
+```
+
+As we can see, there's a 4th test suite now, the `APP.hello:world suite`, thanks
+to the `tibet type` command. So far so good.
+
 
 #### hello:app
 
-Once we have our `<hello:world/>` tag ready we can edit our `<hello:app/>`
-template file `public/src/tags/APP.hello.app.xhtml` and tell it to render our
-new custom tag.
+Once we have our `<hello:world/>` tag ready  we can change our `<hello:app/>`
+template `public/src/tags/APP.hello.app.xhtml` and tell it to render our
+new custom tag instead of hard-coded content.
 
 In the example below we use more than one, just for fun :).
 
-_NOTE: to work around a Github markdown rendering issue `html:div` is shown here.
-Just use `div` in your template content._
 
-**Edit the app tag template `APP.hello.app.xhtml` to use our new tag:**
+**Edit the app tag template `APP.hello.app.xhtml` to use our new tag. NOTE: to
+work around a Github rendering issue `html:div` is shown here. Just use
+`div` in your template content.**
 
 ```xml
 <html:div tibet:tag="hello:app">
@@ -532,6 +608,13 @@ Just use `div` in your template content._
 <img alt="hello:world tags" src="./images/hello_alot.png"/>
 ---
 <div width="100%" align="center">Hello World!!!!!</div><br/>
+
+With that simple change we can already start to see the real power of TIBET's
+implementation of tag-based programming...
+
+**A small team of coders producing reusable tags for your enterprise can support a
+much larger team building applications using those tags...and a LOT LESS
+JavaScript.**
 
 #### Recap
 
@@ -553,12 +636,13 @@ templating TIBET offers another approach, what we refer to as 'compiled tags'.
 
 #### hello:now
 
-To create a simple example let's build another custom tag, this time one that
-outputs the current date/time when it renders. We'll call this tag
-`<hello:now/>`.
+To create a simple example of a compiled tag let's build another custom tag,
+this time one that outputs the current date/time when it renders. We'll call
+this tag `<hello:now/>`.
 
-_We could do this task using handlebars-style substitution syntax in a templated
-tag but for purposes of this tutorial we'll create a compiled tag instead._
+_Sure, we could do this task using handlebars-style substitution syntax in a
+templated tag but for purposes of this tutorial we'll create a compiled tag
+instead._
 
 **Create a new compiled tag by using `--dna compiledtag` with the `tibet type`
 command:**
@@ -567,13 +651,18 @@ command:**
 $ tibet type --dna compiledtag hello:now
 ```
 
-In response to this command TIBET will automatically generate a tag type and
-ensure it loads with our application, but no template file will be created.
+In response to this command TIBET will again generate a tag type and associated
+test file, hot patching them into our application. No template file will be
+created since we're using compiled tag dna.
 
-To keep things simple let's add our new tag to the `<hello:app/>` template so we
-get both `<hello:world/>` and `<hello:now/>` output in our home page.
+To keep things simple let's add our new tag to the `<hello:app/>` template,
+adjusting it so we get both `<hello:world/>` and `<hello:now/>` output in our
+home page.
 
-**Edit the `APP.hello.app.xhtml` template to include the new tag:**
+**Edit the `APP.hello.app.xhtml` template to say hello once and tell the time.
+As noted earlier, `html:div` is shown here. Just use `div` in your template
+content.**
+
 
 ```xml
 <html:div tibet:tag="hello:app">
@@ -582,9 +671,6 @@ get both `<hello:world/>` and `<hello:now/>` output in our home page.
 </html:div>
 ```
 <div width="100%" align="center">public/src/tags/APP.hello.app.xhtml</div><br/>
-
-_NOTE: As earlier, `html:div` is shown here. Just use `div` in your template
-content._
 
 **Save your template with the new `hello:now` tag and you should see:**
 
@@ -595,19 +681,10 @@ content._
 
 What just happened?
 
-We created a new compiled tag, added it to our app tag template, and _without
-doing any other work_ we get a link identifying the tag location in our UI.
-
-We didn't reload the page, but somehow our new tag showed up. How?
-
-**When using the TDS, TIBET automatically loads types created via `tibet type`.**
-
-The TDS and TIBET Loader combination allows TIBET to determine if there are
-new project assets that haven't been loaded. Based on our configuration settings
-if new tags are added TIBET can automatically make them available for use
-without reloading.
-
-Back to iterating on our `hello:now` tag implementation.
+We created a new compiled tag, added it to our app tag template, and we get a
+link identifying the tag location in our UI. That link is an indication our new
+type is working as expected. What we're seeing is the default implementation of
+a compiled tag's `tagCompile` method.
 
 **Click that `<hello:now/>` link:**.
 
@@ -627,7 +704,7 @@ way around. The `tagCompile` method is a perfect example.
 
 When TIBET processes tags it invokes a number of methods on the types which
 support those tags. The `tagCompile` method is perhaps the most commonly used of
-those since it's the method responsible for providing rendered output.
+those since it's the method responsible for providing content to render.
 
 We'll start our implementation by taking a look at the `tagCompile` stub
 generated by `tibet tag` in the source file `public/src/tags/APP.hello.now.js`.
@@ -731,8 +808,8 @@ _If you're used to C++, Java, or other JS libraries that statement should give
 you pause._
 
 In many OO languages types don't really have inheritance, they have 'static
-methods' which work more like 'local methods' in TIBET. That's true for most
-JavaScript-based OO implementations as well, but not TIBET.
+methods' which work more like 'local methods' on types in TIBET. That's true for
+most JavaScript-based OO implementations as well, but not TIBET.
 
 TIBET's OO infrastructure is modeled on Smalltalk, with a dash of Traits thrown
 in to support multiple inheritance in a predictable, controllable fashion. The
@@ -751,7 +828,7 @@ Close method body, close `defineMethod` parameter list, end statement.
 
 Done.
 
-With a review of the stub implementation complete our task is to create a
+With our review of the stub implementation complete our next task is to create a
 real one.
 
 #### tagCompile v2
@@ -780,14 +857,19 @@ function(aRequest) {
         return;
     }
 
-    // Create the replacement element.
-    newElem = TP.xhtmlnode(
-        '<span tibet:tag="' + this.getCanonicalName() + '">' +
-            new Date() +
-        '</span>');
+    //  If elem is already a generated instance just return it.
+    if (this.generatedNode(elem)) {
+        return elem;
+    }
 
-    // Perform the replacement...AND RETURN THE NEW ELEMENT.
-    return TP.elementReplaceWith(elem, newElem);
+    //  Create a new element (an xhtml span) to hold our time display.
+    newElem = TP.elementBecome(elem, 'span');
+
+    // Append a node that stamps in the date.
+    TP.nodeAppendChild(newElem, TP.xhtmlnode(new Date().toString()));
+
+    //  Return the element we want rendered.
+    return newElem;
 });
 ```
 <div width="100%" align="center">public/src/tags/APP.hello.now.js</div><br/>
@@ -808,34 +890,41 @@ if (!TP.isElement(elem = aRequest.at('node'))) {
 }
 ```
 
-##### Create the replacement element
+##### Return any previously generated instances
 
-Next we create an XHTML5 element to use as a replacement for the original. We
-use the TIBET primitive `TP.xhtmlnode()` for this step and leverage the
-receiver's `getCanonicalName()` method to fill in `tibet:tag` without
-hard-coding type names.
+If we're handed an element that's already an instance we don't want to
+re-process it here so we just return it.
 
 ```javascript
-// Create the replacement element.
-newElem = TP.xhtmlnode(
-    '<span tibet:tag="' + this.getCanonicalName() + '">' +
-    new Date() +
-    '</span>');
+//  If elem is already a generated instance just return it.
+if (this.generatedNode(elem)) {
+    return elem;
+}
 ```
 
-_NOTE: TIBET requires the `tibet:tag` attribute to map to the proper tag type so
-we include this attribute in any templates or `tagCompile` implementations
-we create._
+##### Create the replacement element
 
-
-##### Perform the replacement
-
-The final step is to replace the old element with the new one. The TIBET
-primitive `TP.elementReplaceWith()` is perfect for this job:
+Next we create an XHTML5 element to use as a replacement for the original. This
+is easy to do via `TP.elementBecome`, a built-in TIBET function for generating
+new elements from existing ones, particularly during tag processing. We then
+append a new XHTML node with the current date in string form.
 
 ```javascript
-// Perform the replacement...AND RETURN THE NEW ELEMENT.
-return TP.elementReplaceWith(elem, newElem);
+//  Create a new element (an xhtml span) to hold our time display.
+newElem = TP.elementBecome(elem, 'span');
+
+// Append a node that stamps in the date.
+TP.nodeAppendChild(newElem, TP.xhtmlnode(new Date().toString()));
+```
+
+##### Return the element to be rendered.
+
+Finally, we return the element to render in place of the original node which
+triggered this activity.
+
+```javascript
+//  Return the element we want rendered.
+return newElem;
 ```
 
 **Save these changes and our screen should now display:**
@@ -855,6 +944,46 @@ a new tag that renders based on a JavaScript method on the tag type, the
 
 Our current implementation simply outputs the current `Date.now()` value but
 complex logic is easy to support using this approach.
+
+Let's test!!! This time however, let's just test our new tag...
+
+**Enter `tibet test APP.hello.now` at the command line:**
+
+```bash
+$ tibet test APP.hello.now
+# Loading TIBET via PhantomJS 2.1.1 at July 15, 2017 at 16:44:18 MDT
+# TIBET loaded in 4066 ms. Starting execution.
+# Running Type tests for APP.hello.now
+# TIBET starting test run
+# 1 suite(s) found
+1..1
+#
+# tibet test APP.hello.now.Type --suite='APP.hello:now suite'
+ok - Is a TP.core.CompiledTag tag.
+# pass: 1 total, 1 pass, 0 fail, 0 error, 0 skip, 0 todo, 0 only.
+#
+# PASS: 1 total, 1 pass, 0 fail, 0 error, 0 skip, 0 todo, 0 only.
+# Running Inst tests for APP.hello.now
+# TIBET starting test run
+0..0
+# PASS: 0 pass, 0 fail, 0 error, 0 skip, 0 todo.
+# Running Local tests for APP.hello.now
+# TIBET starting test run
+0..0
+# PASS: 0 pass, 0 fail, 0 error, 0 skip, 0 todo.
+
+# Finished in 4270 ms w/TSH exec time of 204 ms.
+```
+
+Wow. That worked. But how?
+
+TIBET's test harness isn't page-based...it's object-based. In TIBET all tests
+are associated with an object. The tests TIBET generates when we create a new
+type are associated with that type. When we run `tibet test {typename}` TIBET
+loads that type and runs any Type, Inst, or local tests it finds. By associating
+tests with objects you can keep your testing focused.
+
+Let's move on.
 
 With both templated and compiled tags under our belt it's time to look at
 styling our tags so they match our visual expectations.
@@ -1261,25 +1390,34 @@ With our project in place we altered our application tag template, first to
 output 'Hello World!', then to make use of a custom `hello:world` tag for that
 purpose.
 
+We adjusted the style of our custom elements without having to worry about
+attaching style or link elements to our page, and we were able to edit our style
+and see it reflected instantly.
+
 Next we added a new custom `hello:now` tag to output the current date and
 time and added behavior to our `hello:now` tag to update its display on
 activation (click).
 
-**We did all that with 0 Reloads.**
+Throughout our development process we were able to run tests, both across our
+entire application, and specifically for one type...helping to introduce a more
+test-backed development cycle.
+
+**And we worked through this entire guide with 0 Reloads.**
 
 There's a _lot_ more to TIBET but hopefully this gives you a sense of some of
 the primary ways TIBET development differs from working with a typical
-Javascript library, namely a heavy emphasis on developing reusable components in
-markup form coupled with a dramatic reduction in boilerplate code and
-near-elimination of Reload cycles.
+Javascript library:
 
-## More...
+- a heavy emphasis on developing reusable components in markup,
+- a strong focus on testing everything from units to UI,
+- a dramatic reduction in boilerplate code, and
+- near-elimination of Reload cycles.
 
-Visit the <a href="https://github.com/TechnicalPursuit/TIBET/wiki"
+We invite you to visit the <a href="https://github.com/TechnicalPursuit/TIBET/wiki"
 target="_blank">TIBET Wiki</a> for additional developer documentation and
 tutorials.
 
-For information on TIBET-related services see <a href="http://www.technicalpursuit.com" target="_blank">www.technicalpursuit.com</a>.
+For information on TIBET-related services please contact us at <a href="http://www.technicalpursuit.com" target="_blank">www.technicalpursuit.com</a>.
 
 <img alt="The Pup" src="./images/thepup.jpg" height="15%" width="15%"/>
 ---
