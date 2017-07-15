@@ -5,7 +5,7 @@
 - Fully integrated traits implementation for controllable composition.
 - Solid call-super semantics including support for traits and local methods.
 - Full runtime reflection data on types, subtypes, methods, attributes, etc.
-- Runs entirely in JS 1.5, no compiler, transpiler, or ES6 support needed.
+- Runs entirely in JS 1.5, no compiler, transpiler, or ES6 overhead.
 
 ---
 
@@ -73,8 +73,6 @@ more.
 
 **No other library or JavaScript language variant matches TIBET's OO feature
 set**.
-
-coming soon...
 
 ---
 

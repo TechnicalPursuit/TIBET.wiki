@@ -23,7 +23,9 @@
 
 <br/>
 
-### The Sum Of The Parts, Not Some Of The Parts&#8482;
+### TIBET: The Sum Of The Parts, Not Some Of The Parts&#8482;
+
+#### **Building a desktop-class web application? We built TIBET for you.**
 
 **TIBET is a seamlessly integrated web platform, not an à la carte
 mashup**, a solution offering **<a href="#stack">the ultimate client stack</a>** coupled with **<a href="#tools">revolutionary
@@ -33,69 +35,77 @@ tooling</a>**.
 <a href="#server">full-stack</a> web
 platform** and the confidence that comes from using **a <a target="_blank"
 href="http://www.technicalpursuit.com/support.xhtml">fully supported</a>
-single-vendor solution**.
+open source solution**.
 
 **TIBET is built for business, reducing **<a target="_blank"
 href="https://hackernoon.com/how-it-feels-to-learn-javascript-in-2016-d3a717dd577f#.qdk718ex5">technical
 complexity</a>,** improving tooling, and lowering costs** so you get more done in
 less time with a smaller more efficient team.
 
-#### **Building a desktop-class web application? We built TIBET for you**
+---
+
+<img alt="First Steps" src="./wiki/images/first_steps.png" width="128px" height="128px"/>
 
 <br/>
 
----
+### Tour the web's best development platform for business:
+
+| TIBET Solutions | Description / Features |
+|:----------------|:-----------------------|
+| <a href="#client">Client Stack</a> | The components every desktop-class application needs |
+| <a href="#tools">Power Tools</a> | Immersive tooling built to keep you in the flow full-time |
+| <a href="#server">Server-Side</a> | Optional full-stack server and micro-service components |
+| <a href="#desktop">Desktop Apps</a> | Desktop application options for zero server deployments |
+| <a href="#cloud">Cloud Services</a> | Cloud-based services to offload application administration |
+
+<br/>
 
 ### Explore TIBET's unique design goals: <a href="https://www.technicalpursuit.com/docs/TheZenOfTIBET.pdf" target="_blank">The Zen Of TIBET</a>
 
 ### Experience TIBET for yourself: <a href="TIBET-Quickstart-Guide" target="_blank">TIBET Quickstart Guide</a>
 
-### Learn TIBET coding with the <a target="_blank" href="https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A">TIBET JavaScript Channel</a>
+### See TIBET in action on the <a target="_blank" href="https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A">TIBET JavaScript Channel</a>
 
-<a href="http://www.youtube.com/watch?feature=player_embedded&v=64HDd-1cNBo" target="_blank"><img src="./wiki/images/splash_video_thumbnail.png" alt="TIBET In Action" width="448" height="252" border="10" /></a>
+<!-- a href="http://www.youtube.com/watch?feature=player_embedded&v=64HDd-1cNBo" target="_blank"><img src="./wiki/images/splash_video_thumbnail.png" alt="TIBET In Action" width="448" height="252" border="10" /></a -->
 
 <br/>
 
 ---
 
-## Contents
+<img alt="TIBET Client" src="./wiki/images/pawn_to_queen.png" width="128px" height="128px"/>
 
-| TIBET Solutions / Services | Description / Features |
-|:---------------------------|:-----------------------|
-| <a href="#stack">Client Stack</a> | The most comprehensive client-side web stack available |
-| <a href="#tools">Power Tools</a> | Immersive tooling built to keep you in the flow full-time |
-| <a href="#server">Server-Side</a> | Optional full-stack server and micro-service components |
-| <a href="#desktop">Desktop Development</a> | Desktop application options for zero server deployments |
-| <a href="#cloud">Cloud Services</a> | Cloud-based services for components and applications |
-| <a href="#reading">Additional Reading</a> | Tutorials, white papers, and much more... |
-| <a href="#license">License</a> | TIBET license terms and conditions |
-
----
-
-<br/>
-
-## The TIBET Client
 <a name="client" href="#"></a>
+## The TIBET Client
 
-TIBET is primarily a client-side technology but it's not your typical web
-client.
+TIBET started out as a client-side platform but it's not your typical web
+client. In fact, **we'd venture that TIBET is unlike any other client platform
+you've experienced**...and that's a good thing.
 
-The TIBET client stack embodies lessons we've learned over 20
-years building complex back-office web applications and web
-frameworks for enterprise and government clients.
+While many of the terms we might use to describe TIBET would sound familar, MVC,
+MVVC, OO, Event-driven, etc. **TIBET's implementation goes far beyond the
+typical definitions**. For example, *<a href="TIBET-OO">TIBET's OO
+implementation</a> is more powerful and flexible than TypeScript or ECMA6*.
+Explore our layer-specific documentation and see for yourself...TIBET is
+different...in a good way.
 
-Since 1997 we've seen project after project start off "light and simple"
-only to see them falter as requirements grow, functionality expands, and the
-foundation necessary to support the final product is nowhere to be found.
+You'll find that **TIBET's client stack includes functionality not found in
+other products**, functionality that embodies lessons we've learned the
+hard way during 20 years spent building complex back-office web applications and
+frameworks for our consulting clients.
+
+Since 1997 **we've seen project after project start off "light and simple"
+only to see them falter** as requirements grow, functionality expands, and the
+foundation necessary to support the final product is nowhere to be found. Fast
+is good but functional is better.
 
 **TIBET provides the infrastructure every business web
-application we've experienced has eventually required**. Trust us,
+application we've encountered has eventually required**. Trust us,
 you _are_ going to need it.
 
 <br/>
 <a name="stack" href="#"></a>
 
-| TIBET Layer | Description / Features |
+| Client Layer | Description / Features |
 |:------------|:-----------------------|
 | <a target="_blank" href="TIBET-Configuration">Configuration</a> | Unified configuration system for client, server, CLI, and tools
 | <a target="_blank" href="TIBET-Loader">Loading</a> | Circular-reference-safe loader with shared metadata for tools
@@ -115,37 +125,52 @@ you _are_ going to need it.
 | <a target="_blank" href="TIBET-Routing">Routing & History</a> | Signaling-based router with full browser history integration
 | <a target="_blank" href="TIBET-Tag-System">Custom Tags</a> | Type-driven multi-phase tag processing with XML support
 | <a target="_blank" href="TIBET-Forms">Forms</a> | Accessible fields, groups, shortcuts, formatters, and validators
-| <a target="_blank" href="TIBET-XControls">Widgets/Controls</a> | XControls components and external UI library integrations
+| <a target="_blank" href="TIBET-XControls">Widgets/Controls</a> | tag-based components with d3, SVG, and other UI integrations
 
 
-Additional TIBET modules cover a variety of enterprise standards you
-may require including JSON Schema, XML Schema, XSLT, XMPP, vCard, and
+Additional TIBET modules cover a variety of enterprise standards your projects
+may require including JSON Schema, XML Schema, XSLT, XMPP (chat), vCard, and
 more.
 
+##### Every layer of the TIBET Client is fully-integrated and <a target="_blank" href="https://www.technicalpursuit.com/support.xhtml">fully-supported</a> by Team TIBET&#8482;
 
 ---
 
-<br/>
+<img alt="TIBET Power Tools" src="./wiki/images/power_tools.png" width="128px" height="128px"/>
 
-## TIBET Tools
 <a name="tools" href="#"></a>
+## TIBET Tools
 
-TIBET's tools support every stage of development, every core development task,
-and do it all with a focus on ease-of-use and eliminating anything that
-interrupts flow.
+**TIBET's tools support every core development task and phase** with a focus on
+ease-of-use and eliminating anything that interrupts flow. We know they work, **we
+use them daily to develop both TIBET and the TIBET-based solutions we
+create for clients**.
 
-From the TIBET CLI to TIBET Sherpa&#8482;, TIBET's tools are fully-integrated,
-leveraging TIBET's configuration system and reflection metadata to
+**You may be thinking you've seen tools like these before...but take another look ;)**.
+
+The <a href="TIBET-Command-Line">TIBET CLI</a> doesn't just run tasks...it runs
+your application and reflects on it, tests it, _interacts with it while it
+runs_, to provide **functionality you can't get from a simple task runner**.
+
+The <a href="TIBET-Sherpa">Sherpa&#8482;</a> isn't yet another file-centric
+editor that runs in a browser, it's a fine-grained, tag-centric development
+environment inspired by Smalltalk's unmatched ability to develop your
+application while it runs. **There's no "preview" button in the Sherpa...your
+app is already running.**
+
+From the <a href="TIBET-Command-Line">TIBET CLI</a> to <a href="TIBET-Sherpa">TIBET Sherpa&#8482;</a>, TIBET's tools are fully-integrated,
+leveraging TIBET's configuration system, reflection metadata, and each other, to
 optimize your workflow.
 
-TIBET's client-side tools (Sherpa, TSH, TDC, Test Harness) run in the browser
-and are built with TIBET itself, allowing them to leverage all of TIBET's
-functionality.
+**TIBET's client-side tools interact with the TIBET CLI via the TIBET Data
+Server**, allowing you to run authorized CLI commands such as `build` or
+`deploy` directly from the client, **a feature designed to let TIBET work in a
+pure Cloud environment** like <a href="TIBET-Summit">Summit&#8482;</a>.
 
-For example, TIBET's tools can interact with the TIBET CLI via the TIBET Data
-Server, allowing you to run authorized CLI commands such as `build` or
-`deploy` directly from the client, a feature designed to let TIBET work in a
-pure Cloud environment.
+**TIBET's client-side tools are also built with TIBET itself**, allowing them to
+run in the browser and leverage all of TIBET's functionality, particularly
+TIBET's <a href="TIBET-Testing">integrated test harness</a>, documentation
+linter, and other quality-control tools.
 
 <br/>
 
@@ -157,20 +182,24 @@ pure Cloud environment.
 | <a target="_blank" href="TIBET-Shell">TIBET Shell (TSH)</a> | Unix-inspired shell with pipes, redirects, and much more
 | <a target="_blank" href="TIBET-Testing">TIBET Test Harness</a> | Single test harness for units, modules, and applications
 
+---
+
 <br/>
 
-##### TIBET CLI
+#### TIBET CLI
 
 The `tibet` command gives you access to development tools covering everything
 from project creation through project deployment via an extensible command set.
 
-###### tibet help
+A brief overview of some of the more interesting commands helps illustrate.
+
+##### tibet help
 
 <img alt="tibet help" src="./wiki/images/cli_overview.png"/>
 
 <div width="100%" align="center">tibet help</div><br/>
 
-###### tibet test
+##### tibet test
 
 Unlike common task runners, the `tibet` command interacts with your running
 application, allowing it to leverage reflection and other TIBET logic to
@@ -181,22 +210,32 @@ application and runs the same client-side tests you run from the Sherpa:
 
 <div width="100%" align="center">tibet test</div><br/>
 
-###### tibet reflect
+Each test suite's command line is output directly above its tests so you can
+quickly re-run a suite that has failures without running the entire set. Take
+the same line and change the leading `tibet test` to `:test` and you can run the
+same tests client-side via the <a href="TIBET-Console">TIBET Developer Console
+(TDC)</a>.
+
+##### tibet reflect
 
 Similarly, the `tibet reflect` command loads your application and produces
-information from the TIBET OO subsystem's reflection APIs:
+information from the TIBET OO subsystem's reflection APIs. **`tibet reflect`
+also reports on your application code**, allowing you to reflect on your
+applicaion's types, methods, and documentation just as easily:
 
 <img alt="tibet reflect" src="./wiki/images/cli_reflect.png"/>
 
 <div width="100%" align="center">tibet reflect</div><br/>
 
-###### tibet apropos
+##### tibet apropos
 
-The TIBET CLI also helps you learn and develop more quickly.
+The TIBET CLI also helps you learn, develop, and onboard developers more
+quickly.
 
 Say you need to know what operations are available relative to element
-visibility. The `tibet apropos` command loads both TIBET and your application
-and reflects on their comments, providing you a list of possible options.
+visibility. The `tibet apropos` command loads both TIBET *and your application*
+and reflects on their code and comments, providing you a list of possible
+options.
 
 Output from `tibet apropos` can be provided to `tibet reflect` to learn more:
 
@@ -210,31 +249,51 @@ application code.
 
 ---
 
-##### Sherpa&#8482;
+<br/>
+
+#### Sherpa&#8482;
 
 TIBET Sherpa&#8482; provides an immersive development experience that eliminates
 reloads and streamlines development with a revolutionary prototype-to-production
 workflow.
 
-###### Cloud-Focused
+##### In-Browser
+
+When you launch your application using a development profile the Sherpa will
+load and activate your application, indicating its presence with a small
+TIBET icon in the lower right corner:
+
+<img alt="Sherpa Inactive" src="./wiki/images/sherpa_inactive.png"/>
+
+<div width="100%" align="center">Sherpa&#8482; (inactive)</div><br/>
+
+Clicking the TIBET icon or using the keyboard shortcut `Alt-UpArrow` will toggle
+the Sherpa. You can toggle the Sherpa's HUD display in/out as needed so you can
+quickly review your application without visual clutter. The Sherpa's color
+scheme is also intentionally gray-scale to avoid distration.
+
+
+##### Immersive
 
 With a UI designed around the concept of a heads-up display or HUD, the Sherpa
 lets you interact with your application while it runs, adding tags, types, data
 bindings, event handlers, and much more...all without reloading or losing
 context.
 
-In short, the Sherpa is designed for fully-functional operation in a pure Cloud
-context.
-
-
 <img alt="Sherpa Overview" src="./wiki/images/sherpa_overview.png"/>
 
 <div width="100%" align="center">Sherpa&#8482; Overview</div><br/>
 
-###### Fine-Grained
+Combined with the TIBET Data Server which provides filtered file watch
+capabilities the Sherpa allows you to observe and optionally process any
+server-side changes you make from your favorite file editor. (We're not giving
+up `vim` any time soon :)).
+
+
+##### Fine-Grained
 
 Sherpa&#8482; revolutionizes your workflow by eliminating file-centric
-operations and focusing you on fine-grained editing specific to the task at
+thinking and focusing you on fine-grained editing specific to the task at
 hand.
 
 When you focus on a tag (`t2:app` below) the Sherpa automatically displays
@@ -247,39 +306,91 @@ reload-free focus, inspect, edit cycle applies to everything in the Sherpa.
 
 <div width="100%" align="center">Sherpa&#8482; Editing</div><br/>
 
-###### Powerful
+Change management is bi-directional in the Sherpa. You can edit on either side
+of the wire and TIBET will simply track those changes if you desire without
+actually processing them. You can then choose to ingest server-side changes,
+push client-side changes, or discard them as you see fit.
 
-The Sherpa is a powerful UI whose underlying functionality is provided by the
-TIBET Shell, our Unix-inspired command language for TIBET. The TIBET Developer
-Console (TDC) at the bottom of the Sherpa HUD display lets you run any TSH
-command or pipe. In the example below we run a simple application-wide test
-sequence via the TSH `:test` command:
+##### Test-Centric
+
+Every new TIBET application comes with basic unit tests ready to run. As you add
+new components via TIBET's tools they automatically create test files to go
+along with your new tags and types.
+
+The <a href="TIBET-Testing">TIBET test harness</a> runs in the browser (and
+headless via the TIBET CLI), allowing you to create tests of any scope from
+unit to UI. The powerful `sinon` mock/spy library is integrated behind the
+scenes, allowing you to control test isolation as needed. A powerful event
+simulation library lets you simulate keyboard, mouse, and other events to drive
+UI testing.
+
+For CI integration you can run all of TIBET's test code via the Karma test
+framework by leveraging the fully-supported <a target="_blank"
+href="https://github.com/TechnicalPursuit/karma-tibet">karma-tibet</a> package.
+From there, integration with CI services such as Travis or Sauce Labs is
+easy...but we digress.
+
+Running tests from the Sherpa is easy, just click the test (stoplight) button in
+the TIBET toolbar, or use the TDC to run the `:test` command with more control:
 
 <img alt="Sherpa Testing" src="./wiki/images/sherpa_testing.png"/>
 
-<div width="100%" align="center">Sherpa&#8482; testing</div><br/>
+<div width="100%" align="center">Sherpa&#8482; Test Execution</div><br/>
+
+##### Powerful
+
+The Sherpa's underlying functionality is provided by the <a
+href="TIBET-Shell">TIBET Shell (TSH)</a>, our Unix-inspired command language for
+TIBET. The <a href="TIBET-Console">TIBET Developer Console (TDC)</a> (at the
+bottom of the Sherpa HUD display) lets you run any TSH command or pipe.
+
+TSH is more than simple JavaScript eval. In addition to handling asynchronous
+pipes and redirects, TSH recognizes common web constructs like URLs, allowing
+you to simply type them in.
+
+In the sample below we load the application's configuration file and run a
+simple pipe operation to access the 'data' slot of the URL's content object:
+
+<img alt="Sherpa TDC Pipe" src="./wiki/images/tsh_xml_pipe.png"/>
+
+<div width="100%" align="center">Sherpa&#8482; Data Access</div><br/>
+
+Data is formatted by a set of object-oriented pretty-printers and,
+like all of the Sherpa, you can create your own to make the TDC more effective
+for your particular project requirements.
 
 This is just a sample of the Sherpa's real power. See the full
 <a href="TIBET-Sherpa">Sherpa documentation</a> for a deeper introduction to the
-major features of this revolutionary tool.
+various features of this revolutionary tool.
 
 ---
 
-<br/>
+<img alt="Server Options" src="./wiki/images/tds.png" width="128px" height="128px"/>
 
-## TIBET Server Options
 <a name="server" href="#"></a>
+## TIBET Server Options
 
-#### **TIBET server components are optional, TIBET is 100% server-agnostic.**
+#### **TIBET server-side components are optional for production.**
 
-The TIBET client **works with any HTTP or WebDAV server** and includes expanded
-support for JSON and XML data including support for key standards like JSON
-Schema, XML Schema, JSON Path, and XPath. Got XML? Not a problem.
+If you're not in the market for server-side technology don't worry, the TIBET
+client **works with any HTTP or WebDAV server**. TIBET's server-side components
+are not required for production.
 
-That said, TIBET comes with a powerful set of server-side options that can do
-everything from making your development process run more efficiently to
-providing you with a complete full-stack solution including micro-service
-execution. The choice is yours.
+Some features of the TIBET Sherpa rely on the TDS (file watch, file patch,
+etc) but **the TDS's proxy plugin lets you direct all non-Sherpa REST calls
+to your target server**.
+
+Alternatively you can **use the TDS as a pure mock server for your client
+development team**, allowing your client and server development teams to work in a
+decoupled fashion.
+
+If you're looking for a full-stack solution then **TIBET offers you the most
+complete, integrated, and supported stack available**.
+
+
+including extended
+support for the CouchDB NoSQL database and our micro-service execution engine,
+the TIBET Workflow System.
 
 <br/>
 
@@ -289,10 +400,11 @@ execution. The choice is yours.
 | <a target="_blank" href="TIBET-CouchDB">TIBET + CouchDB</a> | TIBET applications hosted directly from CouchDB
 | <a target="_blank" href="TIBET-Workflow">TIBET Workflow System (TWS)</a> | CouchDB change-driven micro-services engine
 
+---
 
 <br/>
 
-##### TIBET Data Server (TDS)
+#### TIBET Data Server (TDS)
 
 For projects without an existing investment in a server technology or those
 looking to migrate to a Node.js-based solution we provide the <a
@@ -315,7 +427,7 @@ management, TIBET CLI invocation, TIBET Workflow System
 features, administrative APIs, and more.
 
 
-##### TIBET+CouchDB
+#### TIBET+CouchDB
 
 For applications suited to a NoSQL database <a href="TIBET-CouchDB"
 target="_blank">TIBET+CouchDB</a> is a compelling solution. CouchDB's
@@ -352,7 +464,7 @@ coupled with the TDS's `tasks` plugin the combination of TIBET+CouchDB yields
 what we call the TIBET Workflow System.
 
 
-##### TIBET Workflow System (TWS)
+#### TIBET Workflow System (TWS)
 
 The <a target="_blank"
 href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Workflow">TIBET
@@ -363,22 +475,7 @@ CouchDB documents hold the definitions of your workflows, their tasks, and job
 requests. Submitting a job document triggers the engine and activates the tasks
 associated with the job's target workflow.
 
-###### Job Submission
-
-Below we show a `sample.json` document targeting the `sample` workflow (which
-has a single task, send an email). The parameters for the email shown on the
-left use TIBET binding syntax (double square braces) which the `tibet tws
-submit` command will prompt for:
-
-<img alt="TWS Job Submission" src="./wiki/images/tws_submit.png"/>
-
-<div width="100%" align="center">TWS Job Submission</div><br/>
-
-Submitting jobs can be done via any HTTP interface from `curl` to the TIBET
-client, to the TIBET CLI. If it can PUT a JSON document to an HTTP REST API it
-can submit a TWS job.
-
-###### Job Activation
+##### Job Activation
 
 In response to storage of a job document CouchDB's changes feed notifies
 observers and the TDS `tasks` plugin takes over, triggering job execution. The
@@ -393,6 +490,21 @@ document so no job state is ever lost.
 
 <div width="100%" align="center">TIBET Workflow System</div><br/>
 
+##### Job Submission
+
+Below we show a `sample.json` document targeting the `sample` workflow (which
+has a single task, send an email). The parameters for the email shown on the
+left use TIBET binding syntax (double square braces) which the `tibet tws
+submit` command will prompt for:
+
+<img alt="TWS Job Submission" src="./wiki/images/tws_submit.png"/>
+
+<div width="100%" align="center">TWS Job Submission</div><br/>
+
+Submitting jobs can be done via any HTTP interface from `curl` to the TIBET
+client, to the TIBET CLI. If it can PUT a JSON document to an HTTP REST API it
+can submit a TWS job.
+
 The TIBET Workflow System reflects the real power of TIBET+CouchDB integration
 as well as the power of integration between TIBET's CLI and other components.
 With the TWS you can be up and running with a scalable task execution solution
@@ -400,10 +512,10 @@ in minutes.
 
 ---
 
-<br/>
+<img alt="Desktop Apps" src="./wiki/images/electron.png" width="128px" height="128px"/>
 
-## TIBET Desktop Apps
 <a name="desktop" href="#"></a>
+## TIBET Desktop Apps
 
 We built TIBET by launching it from the file system rather than an HTTP server
 in part to ensure we never become dependent on services or features that would
@@ -439,10 +551,10 @@ Electron platform.
 
 ---
 
-<br/>
+<img alt="Cloud Services" src="./wiki/images/tibet.png" width="128px" height="128px"/>
 
-## TIBET Cloud Services (Coming Soon)
 <a name="cloud" href="#"></a>
+## TIBET Cloud Services (Coming Soon)
 
 To streamline development and deployment of TIBET applications we have two Cloud
 services planned for release in late 2017/early 2018, the TIBET Tag Store&#8482;
@@ -475,10 +587,10 @@ deploy changes directly from the Cloud.
 
 ---
 
-<br/>
+<img alt="Additional Reading" src="./wiki/images/training.png" width="128px" height="128px"/>
 
-## Additional Reading
 <a name="reading" href="#"></a>
+## Additional Reading
 
 #### Concepts
 
@@ -562,7 +674,7 @@ See TIBET source code for examples on how to author for live runtime docs.
 
 ---
 
-<br/>
+<img alt="Feedback" src="./wiki/images/solutions.png" width="128px" height="128px"/>
 
 ## Feedback
 
@@ -579,8 +691,8 @@ href="http://www.technicalpursuit.com">www.technicalpursuit.com</a>.
 
 <br/>
 
-## License
 <a name="license" href="#"></a>
+## License
 
 TIBET is Open Source under the OSI-approved <a target="_blank" href="http://opensource.org/licenses/RPL-1.5">Reciprocal Public License (RPL)</a>.
 

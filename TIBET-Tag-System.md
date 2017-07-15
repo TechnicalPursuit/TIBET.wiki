@@ -2,9 +2,9 @@
 # wins
 
 - Componentize development with reusable smart tags
-- Integrate with business and government XML standards
 - Minimize amount of JavaScript coding required
 - Simplify onboarding and training of new developers
+- Integrate with business and government XML standards
 - Reduce development and maintenance costs
 
 ---
