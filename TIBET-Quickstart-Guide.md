@@ -980,8 +980,8 @@ Wow. That worked. But how?
 TIBET's test harness isn't page-based...it's object-based. In TIBET all tests
 are associated with an object. The tests TIBET generates when we create a new
 type are associated with that type. When we run `tibet test {typename}` TIBET
-loads that type and runs any Type, Inst, or local tests it finds. By associating
-tests with objects you can keep your testing focused.
+loads that type and, using reflection, runs any Type, Inst, or local tests it
+finds. By associating tests with objects you can keep your testing focused.
 
 Let's move on.
 
