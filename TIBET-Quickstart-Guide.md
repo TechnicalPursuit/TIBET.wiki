@@ -1414,12 +1414,11 @@ Javascript library:
 - near-elimination of Reload cycles.
 
 We invite you to visit the <a href="https://github.com/TechnicalPursuit/TIBET/wiki"
-target="_blank">TIBET Wiki</a> for additional developer documentation and
-tutorials.
+target="_blank">TIBET Wiki</a> for additional documentation and tutorials.
 
-For information on TIBET-related services please contact us at <a href="http://www.technicalpursuit.com" target="_blank">www.technicalpursuit.com</a>.
-
-<img alt="The Pup" src="./images/thepup.jpg" height="15%" width="15%"/>
 ---
 
+<img alt="The Pup" src="./images/thepup.jpg" height="15%" width="15%"/>
+
+For information on TIBET-related services please visit <a href="http://www.technicalpursuit.com" target="_blank">www.technicalpursuit.com</a>.
 
