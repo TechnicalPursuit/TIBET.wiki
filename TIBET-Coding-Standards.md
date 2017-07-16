@@ -1,3 +1,6 @@
+<img alt="Coding Standards" src="./images/precision.png" height="128px"
+width="128px"/>
+
 <a name="wins" href="#"></a>
 # wins
 
