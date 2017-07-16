@@ -427,7 +427,7 @@ since 1999 and we're still here, still keeping TIBET fresh, current, and powerfu
 We generate revenue in three ways: TIBET support contracts, TIBET privacy
 waivers, and custom TIBET development. As we bring our Cloud-based services, the
 Tag Store&#8482; and TIBET Summit&#8482;, online we also anticipate
-subscription-based revenues.
+revenues from those sources.
 
 Rest assured, we're here to stay.
 

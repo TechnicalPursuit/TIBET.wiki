@@ -1,30 +1,7 @@
-We sometimes joke that "TIBET isn't JavaScript, it's just written in it". While
-that sounds extreme, it's better to start with this standpoint and work our way
-back to reality.
-
-In reality, TIBET _is_ just JavaScript, there's no TIBET compiler or
-interpreter, no build or reload delays, no fussing with source maps. TIBET is
-"100% Pure JavaScript" optimized for ease of development, ease of tooling, and
-ease of maintenance.
-
-To achieve its goals of easier, faster development, TIBET relies on a set of
-APIs that replace many of the standard JavaScript keywords with object methods.
-These APIs are specifically designed to avoid common issues with authoring in
-standard JavaScript.
-
-
-<img alt="Coding Sample" src="./images/coding_sample.png"/>
----
-<div width="100%" align="center">Sample TIBET Source</div><br/>
-
-Over our almost 20 years developing enterprise-class applications for the web
-we've found these changes to be critical to maintaining, extending, and evolving
-the TIBET platform and its applications with a minimum of overhead.
-
----
+<img alt="TIBET-4-JS" src="./images/tibet4js.png" height="128px" width="128px"/>
 
 <a name="wins" href="#"></a>
-## wins
+# wins
 
 - Avoid problems with JS/DOM changes, browser bugs, etc. via common APIs.
 - Avoid limited, clumsy syntax for modules, types, and other declarations.
@@ -32,8 +9,8 @@ the TIBET platform and its applications with a minimum of overhead.
 - Avoid compiler and source map overhead and leverage HTML5 browsers.
 - Leverage "standard library" APIs for collections, comparisons, etc.
 
-<a name="tl" href="#"></a>
-## tl;dr
+<a name="tldr" href="#"></a>
+# tl;dr
 
 In return for a significant increase in power, control, and maintainability,
 TIBET requires you to make some changes in your approach to JavaScript coding.
@@ -64,15 +41,17 @@ authoring.
 ---
 
 <a name="toc" href="#"></a>
-## In Depth
+# contents
 
-#### [JS Cookbook](#cookbook)
+## [concepts](#intro)
 
-##### [Modules](#modules1)
+## [cookbook](#recipes)
+
+#### [Modules](#modules1)
 - [Don't use 'module' boilerplate in source files.](#boilerplate)
 - [Define modules in TIBET Loader package files.](#packages)
 
-##### [Types](#types1)
+#### [Types](#types1)
 - [Use `defineSubtype()`, not Function instance.](#defineSubtype)
 - [Use `defineAttribute()`, not constructor/prototype properties.](#defineAttribute)
 - [Use `defineMethod()`, not constructor/prototype properties.](#defineMethod)
@@ -80,7 +59,7 @@ authoring.
 - [Use `callNextMethod()`, not `HardCodedType.method.call()`.](#callNextMethod)
 - [Use `TP.isType()`, not `typeof === 'function'`.](#isType)
 
-##### [Instances](#instances1)
+#### [Instances](#instances1)
 - [Use `construct()`, not `new`, to create instances.](#construct)
 - [Use `get()` not `this.x`.](#get)
 - [Use `set()` not `this.x = y`.](#set)
@@ -88,30 +67,61 @@ authoring.
 - [Use `TP.isMemberOf()`, not `constructor` checks.](#isMemberOf)
 - [Use `TP.tname()`, not `typeof`.](#tname)
 
-##### [Collections](#collections1)
+#### [Collections](#collections1)
 - [Use `TP.hc()`, not `{}`, for dictionaries.](#hc)
 - [Use `perform()`, not `for/in`, to iterate.](#iterators)
 - [Use `remove\*()`, not `delete`.](#remove)
 
-##### [Comparisons](#comparisons1)
+#### [Comparisons](#comparisons1)
 - [Use `TP.isValid()` or `TP.notValid()` for boolean checks.](#isValid)
 - [Use `TP.isNull()` or `TP.notNull`.](#isNull)
 - [Use `TP.isDefined()` or `TP.notDefined`.](#isDefined)
 - [Use `TP.equal()`, not `==`.](#equal)
 - [Consider `TP.identical()` rather than `===`.](#identical)
 
-#### [Summary](#summary1)
+## [code](#coder)
+
+
+## [summary](#sumup)
 - [Keywords considered harmful. Avoid if possible.](#keywords)
 - [Prefer methods over operators where possible.](#operators)
 - [Raw objects aren't dictionaries. Don't use them as such.](#objects)
 
 ---
 
-<a name="cookbook" href="#"></a>
-## JS Cookbook
+<a name="intro" href="#"></a>
+# concepts
+
+We sometimes joke that "TIBET isn't JavaScript, it's just written in it". While
+that sounds extreme, it's better to start with this standpoint and work our way
+back to reality.
+
+In reality, TIBET _is_ just JavaScript, there's no TIBET compiler or
+interpreter, no build or reload delays, no fussing with source maps. TIBET is
+"100% Pure JavaScript" optimized for ease of development, ease of tooling, and
+ease of maintenance.
+
+To achieve its goals of easier, faster development, TIBET relies on a set of
+APIs that replace many of the standard JavaScript keywords with object methods.
+These APIs are specifically designed to avoid common issues with authoring in
+standard JavaScript.
+
+
+<img alt="Coding Sample" src="./images/coding_sample.png"/>
+---
+<div width="100%" align="center">Sample TIBET Source</div><br/>
+
+Over our almost 20 years developing enterprise-class applications for the web
+we've found these changes to be critical to maintaining, extending, and evolving
+the TIBET platform and its applications with a minimum of overhead.
+
+---
+
+<a name="recipes" href="#"></a>
+# cookbook
 
 <a name="modules1" href="#"></a>
-#### Modules
+### Modules
 
 TIBET doesn't implement a true module construct although it does have a strong
 sense of load packages, groups of resources you configure to meet your
@@ -129,7 +139,7 @@ source specific to a particular browser, language, user role, etc. You have
 fine-grained control over what loads for each individual user if necessary.
 
 <a name="boilerplate" href="#"></a>
-##### Don't use 'module' boilerplate in source files.
+#### Don't use 'module' boilerplate in source files.
 
 TIBET does not use constructs such as `define` or `require`. There's no
 boilerplate that must be placed in your TIBET source files. Just enter your
@@ -193,7 +203,7 @@ The only dependencies in typical TIBET source are that subtypes should be loaded
 after their supertype. That's an easy order to maintain in your package files.
 
 <a name="packages" href="#"></a>
-##### Define modules in TIBET Loader package files.
+#### Define modules in TIBET Loader package files.
 
 The [TIBET Loader](TIBET-Loader) uses external [package
 definitions](TIBET-Loader#packages) which allow you to control exactly how your
@@ -212,7 +222,7 @@ linting, testing, etc.
 See the `tibet package` and TIBET Loader documentation for more detail.
 
 <a name="types1" href="#"></a>
-#### Types
+### Types
 
 How you define your types, attributes, and methods has a huge impact on
 your results.
@@ -222,7 +232,7 @@ such a dramatic impact on functionality TIBET takes control of type definition
 via strict APIs.
 
 <a name="defineSubtype" href="#"></a>
-##### Use `defineSubtype()`, not Function instance.
+#### Use `defineSubtype()`, not Function instance.
 
 Typical JavaScript development creates new types as instances of Function but
 Function-based types don't inherit behavior, restricting inheritance to
@@ -248,7 +258,7 @@ The TIBET library has a number of others specific to controllers, models, and
 tags.
 
 <a name="defineAttribute" href="#"></a>
-##### Use `defineAttribute()`, not constructor/prototype properties.
+#### Use `defineAttribute()`, not constructor/prototype properties.
 
 Common JS practice defines properties on Function-based types by putting them
 inside the constructor function or via direct prototype assignment. Don't do
@@ -284,7 +294,7 @@ parameter or an object property descriptor. See the documentation on
 `defineAttribute` for more.
 
 <a name="defineMethod" href="#"></a>
-##### Use `defineMethod()`, not constructor/prototype properties.
+#### Use `defineMethod()`, not constructor/prototype properties.
 
 In common JS development methods are just attributes whose values happen to be
 functions. As with attributes, don't define methods as properies in TIBET.
@@ -319,7 +329,7 @@ where the method ends up and how it is inherited. TIBET's OO system supports
 inheritance of both type and instance behavior similar to Ruby or Smalltalk.
 
 
-##### Use `init()` not constructor function body.
+#### Use `init()` not constructor function body.
 
 If you're used to using functions as constructors you're probably used to
 putting constructor logic in the function body:
@@ -348,7 +358,7 @@ TP.demo.Demo.Inst.defineMethod('init', function(a, b) {
 });
 ```
 
-##### Use `callNextMethod()`, not `HardCodedType.method.call()`.
+#### Use `callNextMethod()`, not `HardCodedType.method.call()`.
 
 Many OO implementations in JavaScript require you to hard-code calls to
 supertype versions of overridden methods. In TIBET you simply call
@@ -379,7 +389,7 @@ Note that:
 - The "next method" may traverse a variety of types due to trait resolution.
 
 <a name="isType" href="#"></a>
-##### Use `TP.isType()`, not `typeof === 'function'`.
+#### Use `TP.isType()`, not `typeof === 'function'`.
 
 Using typeof === 'function' doesn't answer the real question since any function
 could be used as a constructor if you put `new` in front if it. While you might
@@ -402,7 +412,7 @@ TP.isType(obj);
 
 This method will return true if the `obj` serves as a TIBET ***or*** native type.
 
-##### Summary
+#### summary
 
 In short, inheritance and reflection in JavaScript are either limited or broken
 depending on your viewpoint. Trying to use native reflection with TIBET's
@@ -413,7 +423,7 @@ infrastructure you should use rather than native JS.
 See the documentation for [TIBET OO](TIBET-OO) for more examples.
 
 <a name="instances1" href="#"></a>
-#### Instances
+### Instances
 
 We've already seen some of the implications of using Function instances as
 types, and how they can negatively impact functionality and maintainability.
@@ -421,7 +431,7 @@ When it comes to instances of those Function-based types there are similar
 issues that can arise.
 
 <a name="construct" href="#"></a>
-##### Use `construct()`, not `new`, to create instances.
+#### Use `construct()`, not `new`, to create instances.
 
 As mentioned earlier, JavaScript "types" are simply instances of Function. To
 create a new instance of a classic JS type you use the `new` keyword. That won't
@@ -452,7 +462,7 @@ on the type. You can override any of these methods, `construct`, `alloc`, and
 `init`, to control how your types create new instances.
 
 <a name="get" href="#"></a>
-##### Use `get()` not `this.x`.
+#### Use `get()` not `this.x`.
 
 For the longest time JavaScript didn't support common
 getter/setter syntax. TIBET worked around this limitation by implementing
@@ -496,7 +506,7 @@ Each of these features is designed to improve maintenance by allowing you to
 remap how a particular property is accessed without changing the calling code.
 
 <a name="set" href="#"></a>
-##### Use `set()` not `this.x = y`.
+#### Use `set()` not `this.x = y`.
 
 The other half of encapsulation is protecting instance properties from being set
 to inappropriate or incorrect values. The `set()` call gives you a way to do
@@ -516,7 +526,7 @@ surface to the functionality of native setters, however since it's a method you
 get inherited behavior that can be very compelling...behavior like change
 notification.
 
-###### Automatic Change Notification
+##### Automatic Change Notification
 
 As you may have read elsewhere, TIBET is a _heavily_ event-driven system. One
 of the key aspects of signaling in TIBET is change notification. Through the
@@ -564,7 +574,7 @@ newInst.changed();
 ```
 
 <a name="isKindOf" href="#"></a>
-##### Use `TP.isKindOf()`, not `instanceof`.
+#### Use `TP.isKindOf()`, not `instanceof`.
 
 Because TIBET types aren't instances of Function the standard JavaScript
 'reflection' keywords don't work on instances of TIBET types.
@@ -585,7 +595,7 @@ You can use `TP.isKindOf()` on native objects and TIBET will do its best to
 provide an accurate answer.
 
 <a name="isMemberOf" href="#"></a>
-##### Use `TP.isMemberOf()`, not `constructor` checks.
+#### Use `TP.isMemberOf()`, not `constructor` checks.
 
 As with `instanceof` checks, `constructor` checks don't work on most TIBET
 objects. If you know TIBET internals you might make it work -- until we change
@@ -607,7 +617,7 @@ Like `TP.isKindOf()`, you can use `TP.isMemberOf()` on native JS objects as
 well.
 
 <a name="tname" href="#"></a>
-##### Use `TP.tname()`, not `typeof`.
+#### Use `TP.tname()`, not `typeof`.
 
 The native JavaScript `typeof` operator doesn't do what you want if what you
 want is to know what type of object you have in OO terms. Instead it tells you
@@ -660,7 +670,7 @@ As with virtually all of TIBET's reflection methods you can use `TP.tname()` on
 native JS objects and TIBET will try to 'do the right thing'.
 
 <a name="collections1" href="#"></a>
-#### Collections
+### Collections
 
 One of the more unfortunate oversights in the original design of JavaScript is
 the absence of a true Hash or Dictionary type. As a result it's common
@@ -672,7 +682,7 @@ copying slots onto objects 'works' for inheritance. It seems ok at the time,
 but it severely limits you and creates a lot of landmines to dodge at scale.
 
 <a name="hc" href="#"></a>
-##### Use `TP.hc()`, not `{}`, for dictionaries.
+#### Use `TP.hc()`, not `{}`, for dictionaries.
 
 The `TP.hc()` function creates an instance of `TP.lang.Hash`, a true dictionary
 type whose keys are not mixed with those of `Object.prototype`. With a
@@ -692,7 +702,7 @@ methods to get keys, values, pairs, counts, etc. Note that `TP.hc()` is just a
 shorthand for `TP.lang.Hash.construct()`... you didn't want to do all that
 typing anyway, right? ;-)
 
-###### Parameter Lists
+##### Parameter Lists
 
 A common practice in JavaScript is to pass raw objects as parameter lists.
 Unfortunately, while most JS developers have learned that you need to use
@@ -741,7 +751,7 @@ a performance boost.
 Encapsulation rocks, whether it's at the property or object level.
 
 <a name="iterators" href="#"></a>
-##### Use `perform()`, not `for/in`, to iterate.
+#### Use `perform()`, not `for/in`, to iterate.
 
 The `for/in` construct is a great way to iterate over an object, provided you
 verify all the keys are local keys. Unfortunately too many developers overlook
@@ -800,7 +810,7 @@ arr.perform(function(item, index) {
 ```
 
 <a name="remove" href="#"></a>
-##### Use `remove\*()`, not `delete`.
+#### Use `remove\*()`, not `delete`.
 
 The `delete` operator shouldn't be used with TIBET collections. And you're not
 going to be using raw objects as hashes, right? ;) Since TIBET's collections
@@ -822,14 +832,14 @@ value, remove all values, remove only particular key/value pairs, etc. It's a
 true collection, not an Object pressed into servitude as a poor substitute.
 
 <a name="comparisons1" href="#"></a>
-#### Comparisons
+### Comparisons
 
 Object comparisons in JavaScript are subject to a number of unpredictable
 quirks. Some are a natural side-effect of how JavaScript treats certain values
 or performs type conversion. But the real point is you need clear semantics.
 
 <a name="isValid" href="#"></a>
-##### Use `TP.isValid()` or `TP.notValid()` for boolean checks.
+#### Use `TP.isValid()` or `TP.notValid()` for boolean checks.
 
 Most JavaScript source is heavily sprinkled with conditionals which rely on the
 semantics of JavaScript Boolean type conversions. For the most part these tests
@@ -851,19 +861,19 @@ The `TP.isValid` call ensures the value is not `null`, not `undefined`, and not
 `NaN`. The result is your semantics are consistent and predictable.
 
 <a name="isNull" href="#"></a>
-##### Use `TP.isNull()` or `TP.notNull`.
+#### Use `TP.isNull()` or `TP.notNull`.
 
 Checking for null values, or the absence of a null, is a common operation, one
 common enough that we found it useful to create clear test functions.
 
 <a name="isDefined" href="#"></a>
-##### Use `TP.isDefined` or `TP.notDefined()`.
+#### Use `TP.isDefined` or `TP.notDefined()`.
 
 As with `null`, checking for `undefined` (or the absence of it) is clearer when
 using clearly named test functions.
 
 <a name="equal" href="#"></a>
-##### Use `TP.equal()`, not `==`.
+#### Use `TP.equal()`, not `==`.
 
 JavaScript's `==` operator does type conversion and as a result is subject to a
 number of quirks and unexpected results. As a result it's often recommended you
@@ -887,7 +897,7 @@ question of whether two objects are 'equal'. As new types are added to the
 system methods invoked by 'equal' can ensure they compare appropriately.
 
 <a name="identical" href="#"></a>
-##### Consider `TP.identical()` rather than `===`.
+#### Consider `TP.identical()` rather than `===`.
 
 For native object comparisons `===` is usually acceptable since an identity
 check is pretty straightforward. For locations in your code where you may want
@@ -902,8 +912,15 @@ if (TP.identical(a, b)) { ... };
 if (a === b) { ... };
 ```
 
-<a name="summary1" href="#"></a>
-## Summary
+---
+
+<a name="coder" href="#"></a>
+# code
+
+
+
+<a name="sumup" href="#"></a>
+# summary
 
 TIBET is the result of almost 20 years of hands-on experience building
 desktop-class applications in JavaScript; experience that led us to
@@ -916,7 +933,7 @@ fall into two basic camps: always use methods and avoid using raw objects as
 collections.
 
 <a name="keywords" href="#"></a>
-#### Keywords considered harmful. Avoid if possible.
+### Keywords considered harmful. Avoid if possible.
 
 As you may have noticed, TIBET essentially removes `new`, `typeof`,
 `instanceof`, `for/in`, and `delete` from your JavaScript lexicon. Don't use
@@ -937,7 +954,7 @@ export are things you can't test. We'd prefer to test everything and let a
 lint-like process check for things like violations of encapsulation.
 
 <a name="operators" href="#"></a>
-#### Prefer methods over operators where possible.
+### Prefer methods over operators where possible.
 
 The quirks inherent in JavaScript's implicit and explicit type conversions lead
 to confusion and hard-to-track bugs. We recommend focusing on semantic methods
@@ -945,7 +962,7 @@ that encapsulate that logic and give you the means to adapt to newly discovered
 quicks with a minimum of pain, methods like `TP.isValid()`, `TP.isType()`, etc.
 
 <a name="objects" href="#"></a>
-#### Raw objects aren't dictionaries. Don't use them as such.
+### Raw objects aren't dictionaries. Don't use them as such.
 
 There are times when, yes, it'd be nice to have sugar for hash as nice as `{}`.
 
@@ -956,7 +973,6 @@ both jobs poorly.
 Since our priority is on the overall platform and not sugar for a single type
 we went with providing a real Hash type and suitable collection APIs.
 
----
-
 For general coding guidelines see [TIBET-Coding-Standards](TIBET Coding
 Standards).
+
