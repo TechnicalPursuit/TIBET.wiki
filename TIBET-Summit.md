@@ -1,3 +1,15 @@
+<img alt="Summit" src="./images/everest.png" height="128px" width="128px"/>
+
+<a name="wins" href="#"></a>
+# wins
+
+- Highly-scalable client/server architecture leveraging NoSQL.
+- Seamless development and deployment directly to the Cloud.
+- Fully supported as part of the overall TIBET ecosystem.
+
+<a name="tldr" href="#"></a>
+# tl;dr
+
 #### Coming In 2017
 
 TIBET Summit&trade; is our planned Cloud-hosted <a target="_blank"
@@ -16,30 +28,27 @@ That's the power of TIBET Summit&#8482;.
 
 ---
 
-### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
-
-<a name="wins" href="#"></a>
-## wins
-
-- Highly-scalable client/server architecture leveraging NoSQL.
-- Seamless development and deployment directly to the Cloud.
-- Fully supported as part of the overall TIBET ecosystem.
-
-<a name="tl" href="#"></a>
-## tl;dr
-
-Stay tuned...
-
----
-
 <a name="toc" href="#"></a>
-## In Depth
+# contents
 
-#### [Summit Cookbook](#cookbook)
+## [concepts](#intro)
 
+## [cookbook](#recipes)
+
+## [code](#coder)
 
 ---
 
-<a name="cookbook" href="#"></a>
-## Summit Cookbook
+<a name="intro" href="#"></a>
+# concepts
+
+---
+
+<a name="recipes" href="#"></a>
+# cookbook
+
+---
+
+<a name="coder" href="#"></a>
+# code
 

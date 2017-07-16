@@ -1,21 +1,5 @@
-TIBET is a layered system whose functionality builds from the bottom up with
-increasing levels of abstraction as you go higher in the framework.
-
-At the lowest level are TIBET's primitives, functions that provide core
-functionality as well as a low-level interface to, and encapsulation of,
-native browser APIs.
-
-By building on a common set of primitives TIBET has been able to support
-browsers and their evolution since 1999, that's 17 years of evolution in the
-browser market without the need for anything but porting the primitive layer
-from browser to browser.
-
----
-
-### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
-
 <a name="wins" href="#"></a>
-## wins
+# wins
 
 - Time-tested isolation from browser bugs, differences, & evolution.
 - Unprecedented scope covering JS, DOM, XSLT, and other browser APIs.
@@ -23,8 +7,8 @@ from browser to browser.
 - Extensively documented and reviewable via `apropos` and `reflect`.
 - Leveraged throughout TIBET, serving as the underlying "VM".
 
-<a name="tl" href="#"></a>
-## tl;dr
+<a name="tldr" href="#"></a>
+# tl;dr
 
 You can think of TIBET's primitive layer as being somewhat similar to shim
 libraries such as underscore et.al, however TIBET's primitives cover a
@@ -45,7 +29,11 @@ TIBET docs.
 ---
 
 <a name="toc" href="#"></a>
-## In Depth
+# contents
+
+## [concepts](#intro)
+
+## [cookbook](#recipes)
 
 #### [The TP Object](#tp)
 - [TP Constants](#constants)
@@ -77,6 +65,26 @@ TIBET docs.
 - [Utility Primitives](#utility)
 
 ---
+
+<a name="intro" href="#"></a>
+# concepts
+
+TIBET is a layered system whose functionality builds from the bottom up with
+increasing levels of abstraction as you go higher in the framework.
+
+At the lowest level are TIBET's primitives, functions that provide core
+functionality as well as a low-level interface to, and encapsulation of,
+native browser APIs.
+
+By building on a common set of primitives TIBET has been able to support
+browsers and their evolution since 1999, that's 17 years of evolution in the
+browser market without the need for anything but porting the primitive layer
+from browser to browser.
+
+---
+
+<a name="recipes" href="#"></a>
+# cookbook
 
 <a name="tp" href="#"></a>
 ## The TP Object

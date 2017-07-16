@@ -1,3 +1,16 @@
+<img alt="TagStore" src="./images/tagstore.png" height="128px" width="128px"/>
+
+<a name="wins" href="#"></a>
+# wins
+
+- Simple TIBET CLI support via `pack`, `publish`, and `install`.
+- Built on the same NoSQL database behind `npm`: CouchDB.
+- Fully supported as part of the overall TIBET ecosystem.
+
+
+<a name="tldr" href="#"></a>
+# tl;dr
+
 #### Coming In 2017
 
 The TIBET Tag Store&trade; is our planned TIBET component warehousing solution.
@@ -12,31 +25,27 @@ That's the vision behind the TIBET Tag Store&#8482;.
 
 ---
 
-### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
-
-<a name="wins" href="#"></a>
-## wins
-
-- Simple TIBET CLI support via `pack`, `publish`, and `install`.
-- Built on the same NoSQL database behind `npm`: CouchDB.
-- Fully supported as part of the overall TIBET ecosystem.
-
-<a name="tl" href="#"></a>
-## tl;dr
-
-Stay tuned...
-
----
-
 <a name="toc" href="#"></a>
-## In Depth
+# contents
 
-#### [Device Cookbook](#cookbook)
+## [concepts](#intro)
 
+## [cookbook](#recipes)
+
+## [code](#coder)
 
 ---
 
-<a name="cookbook" href="#"></a>
-## Device Cookbook
+<a name="intro" href="#"></a>
+# concepts
 
+---
+
+<a name="recipes" href="#"></a>
+# cookbook
+
+---
+
+<a name="coder" href="#"></a>
+# code
 

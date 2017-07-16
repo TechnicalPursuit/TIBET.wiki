@@ -1,33 +1,3 @@
-As developers we've always found it invaluable to have an interactive command
-line we could use for debugging and experimentation - a 'workspace' in Smalltalk
-terms.
-
-One of the first things we built in JavaScript was an interactive console for
-evaluating JavaScript; nothing else existed circa 1997 ;). Simply eval'ing JS is
-pretty limited though, so over the intervening years we added features like
-history, aliases, variables, etc.
-
-Eventually we found ourselves wanting a way to extend the shell's command set.
-By that point we were starting to view tags as macros and we realized the
-entire system could be unified via smart tags. The modern TSH was born.
-
-What started out as a simple JavaScript evaluator has evolved into a powerful
-way to script applications. Since TSH commands are just tags you can embed them
-in applications, trigger them from your UI or code, and add your own commands.
-
-Imagine telling your application to load a table with sorted employee data as
-simply as:
-
-```
-~/api/employee.json .| $_.sort() .| 'html:table' .> #empTable
-```
-
-Welcome to TSH.
-
----
-
-### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
-
 <a name="wins" href="#"></a>
 ## wins
 
@@ -39,7 +9,7 @@ Welcome to TSH.
   CLI</a>. Access TSH from CLI and vice versa.
 - Easily extensible using a common development paradigm -- custom tags.
 
-<a name="tl" href="#"></a>
+<a name="tldr" href="#"></a>
 ## tl;dr
 
 TIBET Shell, aka TSH, is a command interpreter whose normalized input form is
@@ -77,16 +47,58 @@ default for interactive TSH, so the full names of the commands are `tsh:clear`,
 You can create your own commands simply by constructing one or more tags in your
 own namespace(s) and ensuring they implement common TSH execution methods.
 
+
+
 ---
 
 <a name="toc" href="#"></a>
-## In Depth
+# contents
 
-#### [TSH Cookbook](#cookbook)
+## [concepts](#intro)
+
+## [cookbook](#recipes)
+
+## [code](#coder)
 
 ---
 
-<a name="cookbook" href="#"></a>
-## TSH Cookbook
+<a name="intro" href="#"></a>
+# concepts
+
+As developers we've always found it invaluable to have an interactive command
+line we could use for debugging and experimentation - a 'workspace' in Smalltalk
+terms.
+
+One of the first things we built in JavaScript was an interactive console for
+evaluating JavaScript; nothing else existed circa 1997 ;). Simply eval'ing JS is
+pretty limited though, so over the intervening years we added features like
+history, aliases, variables, etc.
+
+Eventually we found ourselves wanting a way to extend the shell's command set.
+By that point we were starting to view tags as macros and we realized the
+entire system could be unified via smart tags. The modern TSH was born.
+
+What started out as a simple JavaScript evaluator has evolved into a powerful
+way to script applications. Since TSH commands are just tags you can embed them
+in applications, trigger them from your UI or code, and add your own commands.
+
+Imagine telling your application to load a table with sorted employee data as
+simply as:
+
+```
+~/api/employee.json .| $_.sort() .| 'html:table' .> #empTable
+```
+
+Welcome to TSH.
+
+---
+
+<a name="recipes" href="#"></a>
+# cookbook
 
 Coming soon...
+
+---
+
+<a name="coder" href="#"></a>
+# code

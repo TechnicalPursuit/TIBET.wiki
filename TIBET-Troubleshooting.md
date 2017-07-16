@@ -1,3 +1,5 @@
+
+
 If you're having problems with TIBET this guide may help. If you don't see an
 answer to your problem here, you can also take advantage of the following
 support resources:
@@ -12,20 +14,20 @@ We'll try to get you an answer as quickly as possible.
 ---
 
 <a name="toc" href="#"></a>
-## In Depth
+# contents
 
-#### [Installation](#install)
+### [Installation](#install)
 - [Installing From Git](#gitinstall)
 
-#### [CSS](#css1)
+### [CSS](#css1)
 - [Custom Tag Rule Does Not Apply](#cssnoapply)
 - [Custom Tag Does Not Style](#cssnodisplay)
 - [Custom Tag Ignoring Class](#cssnoclass)
 
-#### [Packager](#pkgr)
+### [Packager](#pkgr)
 - [Packager Fails To Complete](#pkgfail)
 
-#### [PhantomJS](#phantom)
+### [PhantomJS](#phantom)
 - [TypeError: undefined is not a constructor](#typeerror)
 
 ---

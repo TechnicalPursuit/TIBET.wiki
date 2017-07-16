@@ -1,34 +1,5 @@
-The TIBET Sherpa&trade; is a client-side development framework modeled on
-Smalltalk, Morphic, and similar environments. The goal of the Sherpa is to
-support an interactive, in-situ development flow that eliminates reload
-cycles and file-centric thinking.
-
-The basic design of the Sherpa is modeled on the concept of a "heads-up display"
-or HUD. As you work, the HUD reflects updates to your DOM, CSS, signaling,
-binds, etc. in real-time, allowing you to edit in a fine-grained,
-context-sensitive fashion.
-
-<img alt="Sherpa Overview" src="./images/sherpa_overview.png"/>
----
-<div width="100%" align="center">Sherpa Overview</div><br/>
-
-All edits you make in the client via the Sherpa can be applied temporarily to
-the client for review and testing, then pushed to the server for permanent
-storage.
-
-Likewise, edits you make on the server can propagate immedidately to the client
-and be applied without reloading the page or flushing client-side data.
-
-With the Sherpa you build your application interactively, from the top down,
-adding detail with each iteration, working with a running application the entire
-time.
-
----
-
-### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
-
 <a name="wins" href="#"></a>
-## wins
+# wins
 
 - Interactive, top-down development with zero reload/compilation downtime.
 - Extremely fine-grained editing focused on tags and their functionality.
@@ -36,8 +7,8 @@ time.
 - Source edits automatically sync between client and server without reload.
 - Extensible development framework supporting new inspectors, editors, etc.
 
-<a name="tl" href="#"></a>
-## tl;dr
+<a name="tldr" href="#"></a>
+# tl;dr
 
 TIBET Sherpa is a browser-based IDE modeled on Smalltalk, Morphic,
 and similar environments. Development is interactive, top-down, and extremely
@@ -111,13 +82,52 @@ The best way to learn about the Sherpa is to [**see it in action**](https://www.
 ---
 
 <a name="toc" href="#"></a>
-## In Depth
+# contents
 
-#### [Sherpa&trade; Cookbook](#cookbook)
+## [concepts](#intro)
+
+## [cookbook](#recipes)
+
+## [code](#coder)
 
 ---
 
-<a name="cookbook" href="#"></a>
-## Sherpa&trade; Cookbook
+<a name="intro" href="#"></a>
+# concepts
+
+The TIBET Sherpa&trade; is a client-side development framework modeled on
+Smalltalk, Morphic, and similar environments. The goal of the Sherpa is to
+support an interactive, in-situ development flow that eliminates reload
+cycles and file-centric thinking.
+
+The basic design of the Sherpa is modeled on the concept of a "heads-up display"
+or HUD. As you work, the HUD reflects updates to your DOM, CSS, signaling,
+binds, etc. in real-time, allowing you to edit in a fine-grained,
+context-sensitive fashion.
+
+<img alt="Sherpa Overview" src="./images/sherpa_overview.png"/>
+---
+<div width="100%" align="center">Sherpa Overview</div><br/>
+
+All edits you make in the client via the Sherpa can be applied temporarily to
+the client for review and testing, then pushed to the server for permanent
+storage.
+
+Likewise, edits you make on the server can propagate immedidately to the client
+and be applied without reloading the page or flushing client-side data.
+
+With the Sherpa you build your application interactively, from the top down,
+adding detail with each iteration, working with a running application the entire
+time.
+
+---
+
+<a name="recipes" href="#"></a>
+# cookbook
 
 Coming soon...
+
+---
+
+<a name="coder" href="#"></a>
+# code

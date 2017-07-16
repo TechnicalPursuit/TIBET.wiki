@@ -9,8 +9,65 @@
 
 ---
 
+<a name="tldr" href="#"></a>
+# tl;dr
+
+**No other library or JavaScript language variant matches TIBET's OO feature
+set**.
+
+---
+
+<a name="toc" href="#"></a>
+# contents
+
+## [concepts](#intro)
+
+#### [OO Definitions](#definitions)
+- [Messaging](#messaging)
+- [Encapsulation](#encapsulation)
+- [Polymorphism](#polymorphism)
+- [Inheritance](#inheritance)
+
+## [cookbook](#recipes)
+
+#### [Type Definition](#types)
+- [Define A Subtype](#subtype)
+- [Define A Namespaced Subtype](#nssubtype)
+- [Define a Custom Tag Type](#tagtype)
+
+#### [Trait Definition](#traits)
+- [Define a Trait](#definetrait)
+- [Mix in a Trait](#mixintrait)
+- [Resolving Traits](#resolvetrait)
+
+#### [Behavior Definition](#behavior)
+- [Define A Type Method (inherited by subtypes)](#typemethod)
+- [Define An Instance Method (inherited by subtype instances)](#instmethod)
+- [Define A Local Method (not inherited)](#localmethod)
+
+#### [Attribute Definition](#attributes)
+- [Define A Type Attribute (inherited by subtypes)](#typeattr)
+- [Define An Instance Attribute (inherited by subtype instances)](#instattr)
+- [Define A Local Attribute (not inherited)](#localattr)
+
+#### [Calling super (`callNextMethod()`)](#callsuper)
+
+#### [Initializers](#initializers)
+- [Define A Type Initializer](#typeinit)
+- [Define An Instance Initializer](#instinit)
+
+#### [Overrides](#overridetop)
+- [Override A Supertype Method](#overridesuper)
+- [Override A Constructor (advanced)](#overrideconstruct)
+
+## [code](#coder)
+
+## [summary](#sumup)
+
+---
+
 <a name="intro" href="#"></a>
-# intro
+# concepts
 
 Deep breath...TIBET is a classical, type-based, object-oriented platform with a
 full meta-object system supporting reflection, delegation, traits, and more.
@@ -23,7 +80,7 @@ What's that all mean? It means TIBET has the OO foundation necessary to
 develop large scale applications without imposing compiler delays or other
 limits on immersive development.
 
-##### Inheritance & Traits
+#### Inheritance & Traits
 
 TIBET implements a revolutionary "dual track" approach to JavaScript OO.
 TIBET types and instances inherit via `.Type` and `.Inst` object chains managed
@@ -33,7 +90,7 @@ TIBET's trait subsystem allows you to `addTraits` and `resolveTraits` to
 compose behavior across types, providing a predictable way to manage
 multiple inheritance.
 
-##### Method Methods
+#### Method Methods
 
 TIBET uses definition functions (what Douglas Crockford refers to as `method
 methods` in `JavaScript: The Good Parts`) rather than common JavaScript
@@ -47,82 +104,27 @@ Creating new instances is done via `.construct()` rather than `new`
 to maintain control over instance `$alloc()` and `init()`. Like all
 of TIBET, you can override `construct` as needed.
 
-##### `callNextMethod` (aka call super)
+#### `callNextMethod` (aka call super)
 
 You invoke inherited functionality _on both types and instances_ using the
 `callNextMethod` routine, which resolves correctly even when using TIBET traits
 or accessing objects with local methods (methods unique to that object).
 
-##### Encapsulation (set/get)
+#### Encapsulation (set/get)
 
 TIBET's `get` and `set` methods manage encapsulation and support dynamic method
 lookup, automatic change notification, and more. All TIBET objects inherit a
 suite of common methods for managing encapsulation and Change signaling.
 
-##### Reflection And Metadata
+#### Reflection And Metadata
 
 Type objects in TIBET inherit a standard meta-object protocol or MOP from the
 root of the TIBET type chain. This set of methods includes a full suite of
 reflection methods including `getSubtypes`, `getSupertypes`, `getInterface`, and
 more.
 
----
-
-<a name="tl" href="#"></a>
-# tl;dr
-
-**No other library or JavaScript language variant matches TIBET's OO feature
-set**.
-
----
-
-<a name="details" href="#"></a>
-# details
-
-#### [OO Definitions](#definitions)
-- [Messaging](#messaging)
-- [Encapsulation](#encapsulation)
-- [Polymorphism](#polymorphism)
-- [Inheritance](#inheritance)
-
-#### [OO/Traits Cookbook](#cookbook)
-
-##### [Type Definition](#types)
-- [Define A Subtype](#subtype)
-- [Define A Namespaced Subtype](#nssubtype)
-- [Define a Custom Tag Type](#tagtype)
-
-##### [Trait Definition](#traits)
-- [Define a Trait](#definetrait)
-- [Mix in a Trait](#mixintrait)
-- [Resolving Traits](#resolvetrait)
-
-##### [Behavior Definition](#behavior)
-- [Define A Type Method (inherited by subtypes)](#typemethod)
-- [Define An Instance Method (inherited by subtype instances)](#instmethod)
-- [Define A Local Method (not inherited)](#localmethod)
-
-##### [Attribute Definition](#attributes)
-- [Define A Type Attribute (inherited by subtypes)](#typeattr)
-- [Define An Instance Attribute (inherited by subtype instances)](#instattr)
-- [Define A Local Attribute (not inherited)](#localattr)
-
-##### [Calling super (`callNextMethod()`)](#callsuper)
-
-##### [Initializers](#initializers)
-- [Define A Type Initializer](#typeinit)
-- [Define An Instance Initializer](#instinit)
-
-##### [Overrides](#overridetop)
-- [Override A Supertype Method](#overridesuper)
-- [Override A Constructor (advanced)](#overrideconstruct)
-
-#### [Summary](#outro)
-
----
-
 <a name="definitions" href="#"></a>
-# definitions
+## Definitions
 
 Ask 100 programmers what object-orientation is and you're likely to get 100
 distinct answers. It's an unfortunate reality of our industry that terms are
@@ -843,7 +845,7 @@ the allocator.
 });
 ```
 
-<a name="outro" href="#"></a>
+<a name="sumup" href="#"></a>
 # summary
 
 Our experience shows that while a functional programming model is effective,

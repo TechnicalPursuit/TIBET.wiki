@@ -9,8 +9,26 @@
 
 ---
 
+<a name="tldr" href="#"></a>
+# tl;dr
+
+coming soon...
+
+---
+
+<a name="toc" href="#"></a>
+# contents
+
+## [concepts](#intro)
+
+## [cookbook](#recipes)
+
+## [code](#coder)
+
+---
+
 <a name="intro" href="#"></a>
-# intro
+# concepts
 
 We often say TIBET is 'tags all the way down'. We're not kidding. From the
 moment your application starts you're running a system whose focus
@@ -75,25 +93,13 @@ reload.
 
 ---
 
-<a name="tl" href="#"></a>
-# tl;dr
-
-coming soon...
-
----
-
-<a name="details" href="#"></a>
-# details
-
-#### [Tag Cookbook](#cookbook)
-
-coming soon...
-
----
-
 <a name="cookbook" href="#"></a>
 # cookbook
 
 coming soon...
 
+---
+
+<a name="coder" href="#"></a>
+# code
 

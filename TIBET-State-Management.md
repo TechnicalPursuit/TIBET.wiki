@@ -1,33 +1,5 @@
-The larger and more complex an application is the more it needs consistent
-organizing principles and framing that supports them. Organizing how your code
-reacts to different application states is central to keeping it loosely
-coupled, modular, and maintainable.
-
-TIBET's `TP.core.StateMachine` and `TP.core.StateResponder` let you define
-application states, their transitions, triggers, and guards in a modular way.
-TIBET's state machines can also be nested, letting you factor and reuse common
-subcomponent logic.
-
-TIBET's state management subsystem is tightly integrated with <a
-target="_blank" href="TIBET-Signaling">TIBET Signaling</a>. Signaling in TIBET
-is state-aware meaning application state is used during handler lookup, a key
-feature that lets you organize and specialize handlers by state.
-
-Signal and state integration also extends to TIBET's routing infrastructure,
-allowing your application to synchronize its current state with the
-current client-side route.
-
----
-<img alt="TIBET State Machine Overview" src="./images/statemachine_overview.png"/>
----
-<div width="100%" align="center">TIBET State Machine Overview</div><br/>
-
----
-
-### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
-
 <a name="wins" href="#"></a>
-## wins
+# wins
 
 - Built-in state machine implementation with nested state machine support.
 - Integrated with TIBET signaling system, simplifying conceptual overhead.
@@ -35,8 +7,8 @@ current client-side route.
 - Handler-driven transition guards and transition execution functions.
 - Integrated with URI Router to manage routes and states consistently.
 
-<a name="tl" href="#"></a>
-## tl;dr
+<a name="tldr" href="#"></a>
+# tl;dr
 
 TIBET lets you create `TP.core.StateMachine` instances and define their states,
 triggers, transitions, and guard functions. As a state machine receives input
@@ -72,11 +44,13 @@ keyboard handler logic and in TIBET's drag-and-drop code.
 ---
 
 <a name="toc" href="#"></a>
-## In Depth
+# contents
 
-#### [State Management Cookbook](#cookbook)
+## [concepts](#intro)
 
-##### [State Machines](#machines)
+## [cookbook](#recipes)
+
+#### [State Machines](#machines)
 - [Creating A State Machine](#machineconstruct)
 - [Defining A Start State](#startstate)
 - [Defining A Finish State](#finishstate)
@@ -88,19 +62,51 @@ keyboard handler logic and in TIBET's drag-and-drop code.
 - [Defining Machine-Level Guards](#methodguards)
 - [Creating A Nested State Machine](#nestedconstruct)
 
-##### [State Responders](#responders)
+#### [State Responders](#responders)
 - [Defining State Responder Types](#responderdef)
 - [Constructing A Responder Instance](#responderinit)
 
-##### [State Signals](#statesigs)
+#### [State Signals](#statesigs)
+
+## [code](#coder)
 
 ---
 
-<a name="cookbook" href="#"></a>
-## State Management Cookbook
+<a name="intro" href="#"></a>
+# concepts
+
+The larger and more complex an application is the more it needs consistent
+organizing principles and framing that supports them. Organizing how your code
+reacts to different application states is central to keeping it loosely
+coupled, modular, and maintainable.
+
+TIBET's `TP.core.StateMachine` and `TP.core.StateResponder` let you define
+application states, their transitions, triggers, and guards in a modular way.
+TIBET's state machines can also be nested, letting you factor and reuse common
+subcomponent logic.
+
+TIBET's state management subsystem is tightly integrated with <a
+target="_blank" href="TIBET-Signaling">TIBET Signaling</a>. Signaling in TIBET
+is state-aware meaning application state is used during handler lookup, a key
+feature that lets you organize and specialize handlers by state.
+
+Signal and state integration also extends to TIBET's routing infrastructure,
+allowing your application to synchronize its current state with the
+current client-side route.
+
+---
+<img alt="TIBET State Machine Overview" src="./images/statemachine_overview.png"/>
+---
+<div width="100%" align="center">TIBET State Machine Overview</div><br/>
+
+
+---
+
+<a name="recipes" href="#"></a>
+# cookbook
 
 <a name="machines" href="#"></a>
-#### State Machines
+### State Machines
 
 State machines in TIBET are configured as a set of current/next state pairs with
 optional transition details. The overall role of the state machine is to observe
@@ -112,7 +118,7 @@ the trigger does not cause a transition the data is signaled as 'StateInput'.
 
 
 <a name="machineconstruct" href="#"></a>
-##### Creating A State Machine
+#### Creating A State Machine
 
 Creating a state machine instance is a simple one-liner:
 
@@ -127,7 +133,7 @@ State names are normalized to title-case so it's helpful to define your states
 using the same format to help reinforce that naming convention.
 
 <a name="startstate" href="#"></a>
-##### Defining A Start State
+#### Defining A Start State
 
 To `activate` a state machine there must be least one 'start state', a state
 whose prior state is `null`. Start states are defined with syntax
@@ -147,7 +153,7 @@ With a start state in place the machine can be activated, but it's still not
 complete, it also needs at least one finish state.
 
 <a name="finishstate" href="#"></a>
-##### Defining A Finish State
+#### Defining A Finish State
 
 Finish states are states whose 'next state' is `null`:
 
@@ -165,7 +171,7 @@ can ensure that states that are final-able have at least one other potential
 transition.
 
 <a name="normalstate" href="#"></a>
-##### Defining A Standard State
+#### Defining A Standard State
 
 A 'normal' or 'standard' state is simply a state which is neither a start nor
 final state. Normal state definitions consist of a prior state and next state
@@ -204,7 +210,7 @@ that problem by defining transition details that include either unique triggers
 or guards.
 
 <a name="statetriggers" href="#"></a>
-##### Defining State Triggers
+#### Defining State Triggers
 
 A state trigger is an origin/signal pair which causes the state machine to see
 if it can transition from the current state to a potential target state.
@@ -235,7 +241,7 @@ machine.defineState('Start', 'Left',
 ```
 
 <a name="multitriggers" href="#"></a>
-##### Defining Multiple State Triggers
+#### Defining Multiple State Triggers
 
 You can define multiple triggers using the `triggers` key as shown below.
 NOTE that when using multiple triggers you _must_ provide each item as an
@@ -250,7 +256,7 @@ machine.defineState('Start', 'Left',
 ```
 
 <a name="generaltriggers" href="#"></a>
-##### Defining General Triggers
+#### Defining General Triggers
 
 In addition to providing state-specific triggers you can also assign one or more
 triggers to the state machine itself. Such triggers can be used in conjuction
@@ -273,7 +279,7 @@ up events to deactivate it, but which also uses mouse move events while in the
 dragging state as input data.
 
 <a name="stateguards" href="#"></a>
-##### Defining Anonymous State Guards
+#### Defining Anonymous State Guards
 
 When you need more logic to determine whether a particular transition should
 occur you can define a guard function. This can be done as part of the state's
@@ -297,7 +303,7 @@ Note that guard functions are passed the signal or dictionary which contains any
 triggering details related to the potential transition.
 
 <a name="methodguards" href="#"></a>
-##### Defining Machine-Level Guards
+#### Defining Machine-Level Guards
 
 Guard functions can be defined locally on the state machine using
 `defineMethod`.
@@ -320,7 +326,7 @@ Note that because we're invoking `defineMethod` on an instance of state machine
 the guard function is "local" to that machine and not used by other instances.
 
 <a name="nestedconstruct" href="#"></a>
-##### Creating A Nested State Machine
+#### Creating A Nested State Machine
 
 State machines can be nested by defining a `nested` property in the state
 definition details and providing the child state machine. Using this approach
@@ -352,7 +358,7 @@ unhandled events up to their parent and their notification of the parent when
 they finish/deactivate.
 
 <a name="responders" href="#"></a>
-#### State Responders
+### State Responders
 
 State responders in TIBET are simply objects with convenience methods which let
 them easily observe and ignore one or more state machines.
@@ -363,7 +369,7 @@ in response. State responders are designed to make observing and handling these
 state signals easy.
 
 <a name="responderdef" href="#"></a>
-##### Defining State Responder Types
+#### Defining State Responder Types
 
 `TP.core.StateResponder` is a type intended to be mixed in to other
 types using TIBET's `addTraits` machinery. Using a trait allows any type to be a
@@ -386,7 +392,7 @@ href="#statesigs">State Signals</a> for specific details on the various signal
 types and sequencing of TIBET's state signals.
 
 <a name="responderinit" href="#"></a>
-##### Constructing A Responder Instance
+#### Constructing A Responder Instance
 
 Once you have a responder-enabled type defined you use `construct` just as you
 normally would, then associate the responder with a `TP.core.StateMachine`:
@@ -410,7 +416,7 @@ Note that the state machine must receive an `activate` call to begin processing
 its triggers and sending out state signals to any responders.
 
 <a name="statesigs" href="#"></a>
-#### State Signals
+### State Signals
 
 State machines observe TIBET signals as triggers and fire a variety of signals
 themselves to notify potential responders of state-related events.
@@ -433,14 +439,18 @@ specific signals. Instead you'll implement handlers whose names include the
 names of the states in your application. See the examples in the specific
 sections below.
 
-##### TP.sig.StateSignal
+#### TP.sig.StateSignal
 
-##### TP.sig.StateEnter
+#### TP.sig.StateEnter
 
-##### TP.sig.StateInput
+#### TP.sig.StateInput
 
-##### TP.sig.StateExit
+#### TP.sig.StateExit
 
-##### TP.sig.StateTransition
+#### TP.sig.StateTransition
 
+---
+
+<a name="coder" href="#"></a>
+# code
 

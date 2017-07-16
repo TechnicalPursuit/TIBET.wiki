@@ -1,28 +1,7 @@
-Logging, like configuration, is an essential feature of large-scale
-applications.
-
-TIBET has two layers of logging. During loading all logging is handled by the
-[Loader's](TIBET-Loader) low-level logging facility aka "the boot log". After
-startup all logging transitions to the `TP.log` subsystem, a comprehensive
-logging facility based on <a target="_blank"
-href="http://logging.apache.org/log4j/2.x/">Log4J 2.0</a>.
-
----
-<img alt="TIBET Logging" src="./images/logging_overview.png"/>
----
-<div width="100%" align="center">Logging Overview</div><br/>
-
-Every component and layer of TIBET seamlessly integrates with both TIBET's
-configuration and logging subsystems, meaning you have access to detailed
-logs regarding TIBET operation, information you can control, capture, and
-leverage.
-
----
-
-### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
+<img alt="Logging" src="./images/logging.png" height="128px" width="128px"/>
 
 <a name="wins" href="#"></a>
-## wins
+# wins
 
 - Configurable logging during application loading and startup sequence.
 - Extensible Log4J 2.0-inspired logging after application startup.
@@ -30,8 +9,8 @@ leverage.
 - APP vs. LIB logger roots: TIBET (`TP`) and APP (`APP`) loggers.
 - Built via [TIBET OO](TIBET-OO) and fully extensible using TIBET types/traits.
 
-<a name="tl" href="#"></a>
-## tl;dr
+<a name="tldr" href="#"></a>
+# tl;dr
 
 TIBET has two logging subsystems: the "boot log" used by `tibet_loader.js` and
 the "system log" rooted on `TP.log`. Both loggers read config data to control
@@ -40,20 +19,20 @@ library code (`TP`) and one for application code (`APP`). You should use `APP`
 for your code. You can extend the logging system by creating custom Logger,
 Appender, Layout, Filter, and Marker types.
 
-##### Boot Log
+#### Boot Log
 
 The 'boot log' is used by the TIBET Loader during startup. Once the application
 has started you can view the boot log via `TP.sys.writeBootLog()` which will
 output to the JavaScript console by default. Once the system starts this log is
 not used.
 
-##### System Log
+#### System Log
 
 The main TIBET logging system is based on `log4j 2.0` and includes full support
 for appenders, loggers, and other components that let you customize logging to
 meet your specific needs. All primary TIBET components log using this system.
 
-##### APP vs. LIB (TP)
+#### APP vs. LIB (TP)
 
 TIBET library code uses `TP.*` methods which use a TIBET-specific logger. A
 second set of `APP.*` methods access an APP-specific logger. This approach keeps
@@ -83,16 +62,31 @@ to the value for `log.level` in the TIBET configuration system (INFO by default)
 ---
 
 <a name="toc" href="#"></a>
-## In Depth
+# contents
 
-#### [Logging Cookbook](#cookbook)
+## [concepts](#intro)
 
-##### The Boot Log
+#### [The Boot Log](#bootlog)
+
+#### [The System Log](#syslog)
+- [Prebuilt Logging](#prebuilt)
+- [Lib vs. App Logging](#libapp)
+- [Logging Primitives](#loggingprimitives)
+    - [varargs](#varargs")
+    - [Log Names](#lognames")
+    - [Markers](#markers")
+    - [Formatting (sprintf)](#sprintf")
+- [Branching Primitives](#branching)
+- [Built-in Logs](#builtins)
+
+## [cookbook](#recipes)
+
+#### The Boot Log
 - [Show The Boot Log On Launch](#showlog)
 - [Log At A Detailed Level During Boot](#loglevel)
 - [Log To The Browser Console](#logconsole)
 
-##### The System Log
+#### The System Log
 - [Getting A Logger](#gettinglogger)
 - [Testing For Logger Existence](#testingforlogger)
 - [Getting All Loggers](#getallloggers)
@@ -104,20 +98,7 @@ to the value for `log.level` in the TIBET configuration system (INFO by default)
 - [Clearing Filters](#clearfilter)
 - [Creating A Marker](#createmarker)
 
-#### [Logging Overview](#overview)
-
-##### [The Boot Log](#bootlog)
-
-##### [The System Log](#syslog)
-- [Prebuilt Logging](#prebuilt)
-- [Lib vs. App Logging](#libapp)
-- [Logging Primitives](#loggingprimitives)
-    - [varargs](#varargs")
-    - [Log Names](#lognames")
-    - [Markers](#markers")
-    - [Formatting (sprintf)](#sprintf")
-- [Branching Primitives](#branching)
-- [Built-in Logs](#builtins)
+## [code](#coder)
 
 #### [`TP.log` Types](#tplogtypes)
 
@@ -135,290 +116,31 @@ to the value for `log.level` in the TIBET configuration system (INFO by default)
 
 #### [`TP.log.Marker`](#tplogmarker)
 
-#### [Summary](#summary)
+## [summary](#sumup)
 
 ---
 
-<a name="cookbook" href="#"></a>
-## Logging Cookbook
+<a name="intro" href="#"></a>
+# concepts
 
-#### Boot Log
+Logging, like configuration, is an essential feature of large-scale
+applications.
 
-<a name="showlog" href="#"></a>
-##### Show The Boot Log On Launch
-
-Set `boot.show_log` to true:
-
-```
-http://127.0.0.1:1407#?boot.show_log
-```
+TIBET has two layers of logging. During loading all logging is handled by the
+[Loader's](TIBET-Loader) low-level logging facility aka "the boot log". After
+startup all logging transitions to the `TP.log` subsystem, a comprehensive
+logging facility based on <a target="_blank"
+href="http://logging.apache.org/log4j/2.x/">Log4J 2.0</a>.
 
 ---
-<img alt="TIBET boot.show_log=true" src="./images/boot.showlog_info.png"/>
+<img alt="TIBET Logging" src="./images/logging_overview.png"/>
 ---
-<div width="100%" align="center">#boot.show_log</div><br/>
-
-By default the boot log will display messages output at the `TP.SYSTEM` level, a
-level reserved for system messages from TIBET.
-
-
-<a name="loglevel" href="#"></a>
-##### Log At A Detailed Level During Boot
-
-Set `boot.level` to a specific value from the list:
-
-```
-TP.ALL = 'ALL';
-TP.TRACE = 'TRACE';
-TP.DEBUG = 'DEBUG';
-TP.INFO = 'INFO';
-TP.WARN = 'WARN';
-TP.ERROR = 'ERROR';
-TP.SEVERE = 'SEVERE';
-TP.FATAL = 'FATAL';
-TP.SYSTEM = 'SYSTEM';
-TP.OFF = 'OFF';
-```
-
-Note that you can use uppercase or lowercase level names:
-
-```
-http://127.0.0.1:1407#?boot.level=trace
-```
-
----
-<img alt="TIBET boot.showlog=true" src="./images/boot.showlog_trace.png"/>
----
-<div width="100%" align="center">#boot.showlog&boot.level=trace</div><br/>
-
-When logging at `TP.TRACE` level the boot log will show you each file and inline
-script it loads, in order.
-
-<a name="logconsole" href="#"></a>
-##### Log To The Browser Console
-
-Set `boot.console_log` to true, or use it on the URL:
-
-```
-http://127.0.0.1:1407#?boot.console_log
-```
-
----
-<img alt="TIBET boot.console_log=true" src="./images/boot.consolelog_trace.png"/>
----
-<div width="100%" align="center">#boot.console_log&boot.level=trace</div><br/>
-
-Console-directed logging can be extremely useful if you've modified the boot
-screens or made other changes to the default TIBET startup infrastructure.
-
-#### System Log
-
-<a name="gettinglogger" href="#"></a>
-##### Getting A Logger
-
-You can access a specific named logger using the getLogger method:
-
-``` javascript
-var logger = TP.log.Manager.getLogger(aName);
-```
-
-If a logger with the name provided doesn't exist a new Logger instance is
-created with that name. Note that since the name becomes part of the output in
-most default logger layouts you should use the name you're expecting to see in
-output.
-
-TIBET will also unique instances if you construct a logger directly:
-
-``` javascript
-var logger = TP.log.Manager.getLogger('Demo');
-...
-var logger2 = TP.log.Logger.construct('Demo');
-logger === logger2
-true
-```
-
-
-<a name="testingforlogger" href="#"></a>
-##### Testing For Logger Existence
-
-If you don't want to create a logger but want to know if one by a particular
-name exists use the `exists` method:
-
-``` javascript
-var lives = TP.log.Manager.exists(aName);
-```
-
-<a name="getallloggers" href="#"></a>
-##### Getting All Loggers
-
-You can get a list of the current logger names using the following snippet:
-
-``` javascript
-TP.log.Manager.get('loggers').getKeys().sort();
-["app", "change", "root", "test", "tp"]
-```
-
-The `root` log you see in this list is the common parent log for all logs in
-TIBET, including the `TP` and `APP` logs. It's logging name is `ROOT`.
-
-<a name="loggingmessage" href="#"></a>
-##### Logging A Message
-
-Once you have a logger instance you log by invoking any one of the
-level-specific logging methods such as `info`, `debug`, `trace`, `warn`,
-`error`, etc.
-
-``` javascript
-logger = TP.log.Manager.getLogger('Demo');
-logger.info('This is a test from our demo logger.');
-...
-20150510T14:49:09.562 - Demo INFO - This is a test from our demo logger.
-```
-
-Note the 'Demo INFO' portion of the text above. That's our logger name and
-logging level, which are output by default. When you're using the `TP` or `APP`
-primitives you'll typically see those values in place of `Demo` above.
-
-<a name="settingfilter" href="#"></a>
-##### Setting A Level Filter
-
-Loggers have essentially two kinds of filtering. The first and most obvious is
-that a logger won't log messages which don't pass its check for the logging
-level.
-
-As shown earlier in this document, logging levels run from "ALL" to "OFF". These
-logging endpoints essentially represent the "don't filter anything" and "filter
-everything" cases. All other levels fall into an order of sorts where the
-level will be logged if the logger/appender level filters are set to that level,
-or a more permissive one.
-
-``` javascript
-logger = TP.log.Manager.getLogger('Demo');
-logger.setLevel(TP.log.WARN);
-logger.info('This is a test from our demo logger.');
-```
-
-Notice that there's no output shown after our `logger.info` call above. The info
-level has been filtered out by setting our level to messages of TP.WARN or
-greater.
-
-<a name="configappender" href="#"></a>
-##### Configuring An Appender
-
-Defining an Appender for a Logger is a simple matter. In the sample below we see
-the relevant lines configuring the TIBET test log:
-
-``` javascript
-var logger = TP.log.Manager.getLogger(TP.TEST_LOG);
-var appender = TP.log.TestLogAppender.construct();
-logger.inheritsAppenders(false);
-logger.addAppender(appender);
-```
-
-First we get the logger by name. Next we construct an instance of the desired
-appender. Since we want this particular log to use only our specific appender we
-turn off appender inheritance and then add our appender instance.
-
-<a name="configlayout" href="#"></a>
-##### Configuring A Layout
-
-Layouts are associated with Appenders so our goal is to have Appenders which
-know what layout we want them to use. We can provide an Appender with layout
-information in several ways:
-
-- use setLayout() on the appender instance
-- define a specific layout instance on the appender type
-- define a layout type on the appender type
-
-Let's look at the first option.
-
-Assume we've built an APP.ConsoleLayout which does something special with Entry
-objects, something other than the default TP.log.ConsoleLayout does. We can make
-that the layout for a ConsoleAppender as follows:
-
-``` javascript
-var appender = TP.log.ConsoleAppender.construct();
-var layout = APP.ConsoleLayout.construct();
-appender.setLayout(layout);
-```
-
-If we want to map a particular layout to all instance of a particular Appender
-type we can use one of two options.
-
-Here's the "instance" version, which is useful for custom-configured layouts:
-
-```
-var layout = APP.ConsoleLayout.construct();
-TP.log.ConsoleAppender.set('defaultLayout', layout);
-```
-
-We can also simply specify the type to be constructed by default:
-
-``` javascript
-TP.log.ConsoleAppender.set('defaultLayoutType', APP.ConsoleLayout);
-```
-
-<a name="createfilter" href="#"></a>
-##### Creating A Filter
-
-As a simple example let's built a somewhat useless filter that only logs if the
-logging call includes more than one argument.
-
-``` javascript
-// Create a new filter type.
-TP.log.Filter.defineSubtype('APP.log.DemoFilter');
-
-// Define a filter method that only logs when there are multiple arguments:
-APP.log.DemoFilter.Inst.defineMethod('filter',
-function(anEntry) {
-    return anEntry.getArglist().getSize() > 1;
-});
-```
-
-With our logging filter built we can use it to filter logging:
-
-``` javascript
-TP.log.Manager.getLogger('APP').addFilter(APP.log.DemoFilter.construct());
-
-APP.info('blah');   // no output
-APP.info('blah', 'blah');
-20150510T18:40:39.823 - APP INFO - blah blah.
-```
-
-Not a recommended filter for obvious reasons, but the point is you can create
-filters that filter based on any criteria, from data in the Entry to current
-system state to any combination of the two, or anything else you need.
-
-Also note that while we focused our demo above on a Logger you can apply filters
-to Appenders as well, filtering at whichever point makes the most sense for your
-application.
-
-
-<a name="clearfilter" href="#"></a>
-##### Clearing Filters
-
-Clearing the filters for a Logger (or Appender) is a simple matter:
-
-``` javascript
-TP.log.Manager.getLogger('APP').clearFilters();
-```
-
-<a name="createmarker" href="#"></a>
-##### Creating Markers
-
-Markers let you produce annotated log entries which can then be filtered. In the
-sample below we create a 'demo.marker' which, when used as the first item in a
-logging call, causes `[demo.marker]` to appear in the log output.
-
-``` javascript
-var marker = TP.log.Marker.construct('demo.marker');
-logger.info('demo.marker', 'This is a marker-tagged output message.');
-20150511T17:36:21.063 - Demo INFO [demo.marker] - This is a marker-tagged output message.
-```
-
-
-<a name="overview" href="#"></a>
-## Logging Overview
+<div width="100%" align="center">Logging Overview</div><br/>
+
+Every component and layer of TIBET seamlessly integrates with both TIBET's
+configuration and logging subsystems, meaning you have access to detailed
+logs regarding TIBET operation, information you can control, capture, and
+leverage.
 
 <a name="bootlog" href="#"></a>
 ### The Boot Log
@@ -657,8 +379,293 @@ You don't normally interact with the built-in logs directly in your code, their
 use is automatic when you run tests or use the TIBET development tools for
 example.
 
+---
+
+<a name="recipes" href="#"></a>
+# cookbook
+
+### Boot Log
+
+<a name="showlog" href="#"></a>
+#### Show The Boot Log On Launch
+
+Set `boot.show_log` to true:
+
+```
+http://127.0.0.1:1407#?boot.show_log
+```
+
+---
+<img alt="TIBET boot.show_log=true" src="./images/boot.showlog_info.png"/>
+---
+<div width="100%" align="center">#boot.show_log</div><br/>
+
+By default the boot log will display messages output at the `TP.SYSTEM` level, a
+level reserved for system messages from TIBET.
+
+
+<a name="loglevel" href="#"></a>
+#### Log At A Detailed Level During Boot
+
+Set `boot.level` to a specific value from the list:
+
+```
+TP.ALL = 'ALL';
+TP.TRACE = 'TRACE';
+TP.DEBUG = 'DEBUG';
+TP.INFO = 'INFO';
+TP.WARN = 'WARN';
+TP.ERROR = 'ERROR';
+TP.SEVERE = 'SEVERE';
+TP.FATAL = 'FATAL';
+TP.SYSTEM = 'SYSTEM';
+TP.OFF = 'OFF';
+```
+
+Note that you can use uppercase or lowercase level names:
+
+```
+http://127.0.0.1:1407#?boot.level=trace
+```
+
+---
+<img alt="TIBET boot.showlog=true" src="./images/boot.showlog_trace.png"/>
+---
+<div width="100%" align="center">#boot.showlog&boot.level=trace</div><br/>
+
+When logging at `TP.TRACE` level the boot log will show you each file and inline
+script it loads, in order.
+
+<a name="logconsole" href="#"></a>
+#### Log To The Browser Console
+
+Set `boot.console_log` to true, or use it on the URL:
+
+```
+http://127.0.0.1:1407#?boot.console_log
+```
+
+---
+<img alt="TIBET boot.console_log=true" src="./images/boot.consolelog_trace.png"/>
+---
+<div width="100%" align="center">#boot.console_log&boot.level=trace</div><br/>
+
+Console-directed logging can be extremely useful if you've modified the boot
+screens or made other changes to the default TIBET startup infrastructure.
+
+### System Log
+
+<a name="gettinglogger" href="#"></a>
+#### Getting A Logger
+
+You can access a specific named logger using the getLogger method:
+
+``` javascript
+var logger = TP.log.Manager.getLogger(aName);
+```
+
+If a logger with the name provided doesn't exist a new Logger instance is
+created with that name. Note that since the name becomes part of the output in
+most default logger layouts you should use the name you're expecting to see in
+output.
+
+TIBET will also unique instances if you construct a logger directly:
+
+``` javascript
+var logger = TP.log.Manager.getLogger('Demo');
+...
+var logger2 = TP.log.Logger.construct('Demo');
+logger === logger2
+true
+```
+
+
+<a name="testingforlogger" href="#"></a>
+#### Testing For Logger Existence
+
+If you don't want to create a logger but want to know if one by a particular
+name exists use the `exists` method:
+
+``` javascript
+var lives = TP.log.Manager.exists(aName);
+```
+
+<a name="getallloggers" href="#"></a>
+#### Getting All Loggers
+
+You can get a list of the current logger names using the following snippet:
+
+``` javascript
+TP.log.Manager.get('loggers').getKeys().sort();
+["app", "change", "root", "test", "tp"]
+```
+
+The `root` log you see in this list is the common parent log for all logs in
+TIBET, including the `TP` and `APP` logs. It's logging name is `ROOT`.
+
+<a name="loggingmessage" href="#"></a>
+#### Logging A Message
+
+Once you have a logger instance you log by invoking any one of the
+level-specific logging methods such as `info`, `debug`, `trace`, `warn`,
+`error`, etc.
+
+``` javascript
+logger = TP.log.Manager.getLogger('Demo');
+logger.info('This is a test from our demo logger.');
+...
+20150510T14:49:09.562 - Demo INFO - This is a test from our demo logger.
+```
+
+Note the 'Demo INFO' portion of the text above. That's our logger name and
+logging level, which are output by default. When you're using the `TP` or `APP`
+primitives you'll typically see those values in place of `Demo` above.
+
+<a name="settingfilter" href="#"></a>
+#### Setting A Level Filter
+
+Loggers have essentially two kinds of filtering. The first and most obvious is
+that a logger won't log messages which don't pass its check for the logging
+level.
+
+As shown earlier in this document, logging levels run from "ALL" to "OFF". These
+logging endpoints essentially represent the "don't filter anything" and "filter
+everything" cases. All other levels fall into an order of sorts where the
+level will be logged if the logger/appender level filters are set to that level,
+or a more permissive one.
+
+``` javascript
+logger = TP.log.Manager.getLogger('Demo');
+logger.setLevel(TP.log.WARN);
+logger.info('This is a test from our demo logger.');
+```
+
+Notice that there's no output shown after our `logger.info` call above. The info
+level has been filtered out by setting our level to messages of TP.WARN or
+greater.
+
+<a name="configappender" href="#"></a>
+#### Configuring An Appender
+
+Defining an Appender for a Logger is a simple matter. In the sample below we see
+the relevant lines configuring the TIBET test log:
+
+``` javascript
+var logger = TP.log.Manager.getLogger(TP.TEST_LOG);
+var appender = TP.log.TestLogAppender.construct();
+logger.inheritsAppenders(false);
+logger.addAppender(appender);
+```
+
+First we get the logger by name. Next we construct an instance of the desired
+appender. Since we want this particular log to use only our specific appender we
+turn off appender inheritance and then add our appender instance.
+
+<a name="configlayout" href="#"></a>
+#### Configuring A Layout
+
+Layouts are associated with Appenders so our goal is to have Appenders which
+know what layout we want them to use. We can provide an Appender with layout
+information in several ways:
+
+- use setLayout() on the appender instance
+- define a specific layout instance on the appender type
+- define a layout type on the appender type
+
+Let's look at the first option.
+
+Assume we've built an APP.ConsoleLayout which does something special with Entry
+objects, something other than the default TP.log.ConsoleLayout does. We can make
+that the layout for a ConsoleAppender as follows:
+
+``` javascript
+var appender = TP.log.ConsoleAppender.construct();
+var layout = APP.ConsoleLayout.construct();
+appender.setLayout(layout);
+```
+
+If we want to map a particular layout to all instance of a particular Appender
+type we can use one of two options.
+
+Here's the "instance" version, which is useful for custom-configured layouts:
+
+```
+var layout = APP.ConsoleLayout.construct();
+TP.log.ConsoleAppender.set('defaultLayout', layout);
+```
+
+We can also simply specify the type to be constructed by default:
+
+``` javascript
+TP.log.ConsoleAppender.set('defaultLayoutType', APP.ConsoleLayout);
+```
+
+<a name="createfilter" href="#"></a>
+#### Creating A Filter
+
+As a simple example let's built a somewhat useless filter that only logs if the
+logging call includes more than one argument.
+
+``` javascript
+// Create a new filter type.
+TP.log.Filter.defineSubtype('APP.log.DemoFilter');
+
+// Define a filter method that only logs when there are multiple arguments:
+APP.log.DemoFilter.Inst.defineMethod('filter',
+function(anEntry) {
+    return anEntry.getArglist().getSize() > 1;
+});
+```
+
+With our logging filter built we can use it to filter logging:
+
+``` javascript
+TP.log.Manager.getLogger('APP').addFilter(APP.log.DemoFilter.construct());
+
+APP.info('blah');   // no output
+APP.info('blah', 'blah');
+20150510T18:40:39.823 - APP INFO - blah blah.
+```
+
+Not a recommended filter for obvious reasons, but the point is you can create
+filters that filter based on any criteria, from data in the Entry to current
+system state to any combination of the two, or anything else you need.
+
+Also note that while we focused our demo above on a Logger you can apply filters
+to Appenders as well, filtering at whichever point makes the most sense for your
+application.
+
+
+<a name="clearfilter" href="#"></a>
+#### Clearing Filters
+
+Clearing the filters for a Logger (or Appender) is a simple matter:
+
+``` javascript
+TP.log.Manager.getLogger('APP').clearFilters();
+```
+
+<a name="createmarker" href="#"></a>
+#### Creating Markers
+
+Markers let you produce annotated log entries which can then be filtered. In the
+sample below we create a 'demo.marker' which, when used as the first item in a
+logging call, causes `[demo.marker]` to appear in the log output.
+
+``` javascript
+var marker = TP.log.Marker.construct('demo.marker');
+logger.info('demo.marker', 'This is a marker-tagged output message.');
+20150511T17:36:21.063 - Demo INFO [demo.marker] - This is a marker-tagged output message.
+```
+
+
+---
+
+<a name="coder" href="#"></a>
+# code
+
 <a name="tplogtypes" href="#"></a>
-## `TP.log` Types
+### `TP.log` Types
 
 Logging functionality in the TIBET system is rooted on the `TP.log` namespace
 which contains the types which provide the core of the logging subsystem
@@ -972,8 +979,8 @@ Markers have to be configured/constructed prior to logging for them to be
 useful, but if you have specific "slices" of logging you wish to identify a set
 of predefined Markers in a hierarchy is a great option.
 
-<a name="summary" href="#"></a>
-## Summary
+<a name="sumup" href="#"></a>
+# summary
 
 There are a lot of powerful options to logging thanks to TP.log and the Log4J
 2.0 APIs it implements.

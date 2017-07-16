@@ -1,3 +1,72 @@
+<img alt="Workflow" src="./images/workflow.png" height="128px" width="128px"/>
+
+<a name="wins" href="#"></a>
+## wins
+
+- Powerful, micro-service engine running on Node.js.
+- Job state changes are persistent and trigger actions.
+- Event-driven task and job transitions via change feed.
+- Fully extensible via micro-services written in simple JS.
+- Fully supported as part of the overall TIBET ecosystem.
+
+---
+
+<a name="tldr" href="#"></a>
+# tl;dr
+
+---
+
+<a name="toc" href="#"></a>
+# contents
+
+## [concepts](#intro)
+
+- [Definition](#definition)
+    - [Tasks](#tasks)
+    - [Flows](#flows)
+- [Execution](#execution)
+    - [Job Requests](#jobrequests)
+    - [Job Updates](#jobupdates)
+    - [Job Initialization](#jobinitialization)
+    - [Task Execution](#taskexecution)
+
+## [cookbook](#recipes)
+
+#### Preliminaries
+- [Install CouchDB](#installcouch)
+- [Make sure CouchDB is running](#confirmcouch)
+- [Clone/init a TWS-capable project](#createproj)
+- [Activate the TWS 'tasks' plugin](#enabletws)
+- [Install task plugin dependencies](#installdeps)
+- [Confirm configuration values for CouchDB](#confirmparams)
+- [Confirm environment variables for CouchDB](#confirmenv)
+- [Initialize the TWS database](#inittws)
+- [Initialize TWS tasks and flows](#inittasksandflows)
+- [Start the TIBET Data Server](#starttds)
+
+#### Tasks
+- [Define a Task](#definetask)
+
+#### Workflows
+- [Define a Workflow](#defineflow)
+
+#### Jobs
+- [Submit a job via the TDS 'jobs' route](#submitviatds)
+- [Submit a job directly to CouchDB](#submitviacouch)
+
+## [code](#coder)
+
+#### [Internals](#internals)
+- [Views](#internalviews)
+- [Tasks](#internaltasks)
+- [Flows](#internalflows)
+- [Jobs](#internaljobs)
+
+---
+
+<a name="intro" href="#"></a>
+# concepts
+
 The TIBET Workflow System (TWS) is a scalable, fault-tolerant micro-service
 engine which couples unique features of the [TIBET Data Server
 (TDS)](TIBET-Server) and [CouchDB](TIBET-CouchDB) (native HTTP APIs, change
@@ -29,66 +98,8 @@ the job ran.
 
 ---
 
-#### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
-
-<a name="wins" href="#"></a>
-## wins
-
-- Powerful, micro-service engine running on Node.js.
-- Job state changes are persistent and trigger actions.
-- Event-driven task and job transitions via change feed.
-- Fully extensible via micro-services written in simple JS.
-- Fully supported as part of the overall TIBET ecosystem.
-
----
-
-<a name="toc" href="#"></a>
-## In Depth
-
-#### [TWS Cookbook](#cookbook)
-
-##### Preliminaries
-- [Install CouchDB](#installcouch)
-- [Make sure CouchDB is running](#confirmcouch)
-- [Clone/init a TWS-capable project](#createproj)
-- [Activate the TWS 'tasks' plugin](#enabletws)
-- [Install task plugin dependencies](#installdeps)
-- [Confirm configuration values for CouchDB](#confirmparams)
-- [Confirm environment variables for CouchDB](#confirmenv)
-- [Initialize the TWS database](#inittws)
-- [Initialize TWS tasks and flows](#inittasksandflows)
-- [Start the TIBET Data Server](#starttds)
-
-##### Tasks
-- [Define a Task](#definetask)
-
-##### Workflows
-- [Define a Workflow](#defineflow)
-
-##### Jobs
-- [Submit a job via the TDS 'jobs' route](#submitviatds)
-- [Submit a job directly to CouchDB](#submitviacouch)
-
-#### [Concepts](#concepts)
-- [Definition](#definition)
-    - [Tasks](#tasks)
-    - [Flows](#flows)
-- [Execution](#execution)
-    - [Job Requests](#jobrequests)
-    - [Job Updates](#jobupdates)
-    - [Job Initialization](#jobinitialization)
-    - [Task Execution](#taskexecution)
-
-#### [Internals](#internals)
-- [Views](#internalviews)
-- [Tasks](#internaltasks)
-- [Flows](#internalflows)
-- [Jobs](#internaljobs)
-
----
-
-<a name="cookbook" href="#"></a>
-## TWS Cookbook
+<a name="recipes" href="#"></a>
+# cookbook
 
 ### Preliminaries
 
@@ -1250,6 +1261,10 @@ resolution.
 
 If the job has more tasks to run this cycle will continue, with a TWS process
 accepting the next task, and the next, until the job completes in some fashion.
+
+
+<a href="#" name="coder"></a>
+# code
 
 <a href="#" name="internals"></a>
 ## Internals

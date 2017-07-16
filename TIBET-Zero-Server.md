@@ -1,3 +1,58 @@
+<a name="wins" href="#"></a>
+# wins
+
+- Avoid server overhead and complexity for sales demos and other offline apps.
+- Build cross-platform desktop and web applications with a single framework.
+- Leverage a large-scale framework built to run offline but fully HTTP-capable.
+- Use interactive development tools for faster desktop app development.
+- Fully supported as part of the overall TIBET ecosystem.
+
+<a name="tldr" href="#"></a>
+# tl;dr
+
+TIBET applications are fully capable of running offline full time. In support of
+this functionality TIBET's `clone` command provides 3 'zero server' options for
+your project DNA: `electron`, `ghpages`, and `noserver`.
+
+Create your 'zero-server' application project using `tibet clone`:
+
+```
+tibet clone {{appname}} --dna [electron|ghpages|noserver]
+cd {{appname}}
+tibet init
+```
+
+Develop using TIBET as you normally would for any other project :).
+
+---
+
+<a name="toc" href="#"></a>
+# contents
+
+## [concepts](#intro)
+
+## [cookbook](#recipes)
+
+#### [Getting Started](#starting)
+- [Creating An `electron` Project](#cloneelectron)
+- [Creating A `ghpages` Project](#cloneghpages)
+- [Creating A `noserver` Project](#clonenoserver)
+
+#### [Development](#dev)
+- [Running Your Electron App](#startelectron)
+- [Running A `ghpages` or `noserver` App](#startzero)
+- [Developing Your Zero-Server Application](#developing)
+- [Testing Your Zero-Server App](#test)
+
+#### [File-based Security](#security)
+
+## [code](#coder)
+
+---
+
+<a name="intro" href="#"></a>
+# concepts
+
 We built TIBET by launching it from the file system rather than a web server
 in part to ensure we never became dependent on services or features that would
 be unavailable should the network fail. That approach also makes TIBET "zero
@@ -26,64 +81,14 @@ we recommend Electron.
 
 ---
 
-### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
-
-<a name="wins" href="#"></a>
-## wins
-
-- Avoid server overhead and complexity for sales demos and other offline apps.
-- Build cross-platform desktop and web applications with a single framework.
-- Leverage a large-scale framework built to run offline but fully HTTP-capable.
-- Use interactive development tools for faster desktop app development.
-- Fully supported as part of the overall TIBET ecosystem.
-
-<a name="tl" href="#"></a>
-## tl;dr
-
-TIBET applications are fully capable of running offline full time. In support of
-this functionality TIBET's `clone` command provides 3 'zero server' options for
-your project DNA: `electron`, `ghpages`, and `noserver`.
-
-Create your 'zero-server' application project using `tibet clone`:
-
-```
-tibet clone {{appname}} --dna [electron|ghpages|noserver]
-cd {{appname}}
-tibet init
-```
-
-Develop using TIBET as you normally would for any other project :).
-
----
-
-<a name="toc" href="#"></a>
-## In Depth
-
-#### [Zero-Server Cookbook](#cookbook)
-
-##### [Getting Started](#starting)
-- [Creating An `electron` Project](#cloneelectron)
-- [Creating A `ghpages` Project](#cloneghpages)
-- [Creating A `noserver` Project](#clonenoserver)
-
-##### [Development](#dev)
-- [Running Your Electron App](#startelectron)
-- [Running A `ghpages` or `noserver` App](#startzero)
-- [Developing Your Zero-Server Application](#developing)
-- [Testing Your Zero-Server App](#test)
-
-##### [File-based Security](#security)
-
----
-
-<a name="cookbook" href="#"></a>
-## Zero-Server Cookbook
+<a name="recipes" href="#"></a>
+# cookbook
 
 <a name="starting" href="#"></a>
-#### Getting Started
+### Getting Started
 
 <a name="cloneelectron" href="#"></a>
-##### Creating An `electron` Project
+#### Creating An `electron` Project
 
 TIBET+Electron projects are built using TIBET's standard `tibet clone`/`tibet
 init` approach. Simply add `--dna electron` to get an Electron project:
@@ -95,7 +100,7 @@ $ tibet init
 ```
 
 <a name="cloneghpages" href="#"></a>
-##### Creating A `ghpages` Project
+#### Creating A `ghpages` Project
 
 The first step in creating a GitHub Pages project is to create the remote
 project on GitHub as described on the <a href="https://pages.github.com"
@@ -140,7 +145,7 @@ to be accessible. This is due to how GitHub Pages works and is not
 TIBET related.
 
 <a name="clonenoserver" href="#"></a>
-##### Creating A `noserver` Project
+#### Creating A `noserver` Project
 
 'No Server' projects are built using TIBET's `tibet clone`/`tibet
 init` approach. Simply add `--dna noserver` to get a browser-only project:
@@ -152,10 +157,10 @@ $ tibet init
 ```
 
 <a name="dev" href="#"></a>
-#### Development
+### Development
 
 <a name="startelectron" href="#"></a>
-##### Running An Electron App
+#### Running An Electron App
 
 How you launch your project depends on your Electron installation method and
 platform. If you installed the `electron-prebuilt` package you should be able to
@@ -172,7 +177,7 @@ Found electron.js. Launching Electron.
 <div width="100%" align="center">Electron Overview</div><br/>
 
 <a name="startzero" href="#"></a>
-##### Running A `ghpages` or `noserver` App
+#### Running A `ghpages` or `noserver` App
 
 To run the development copy of a `ghpages` or `noserver `application you need to
 use a browser which can support loading from the file system. At the time of
@@ -200,7 +205,7 @@ For a broader discussion see the <a href="#security">File-based Security</a>
 section.
 
 <a name="developing" href="#"></a>
-##### Developing Your Zero-Server Application
+#### Developing Your Zero-Server Application
 
 Developing for a zero-server TIBET application is roughly identical to working
 with an HTTP application thanks to a number of unique TIBET features.
@@ -216,7 +221,7 @@ All of TIBET's functionality is available to you, including all of TIBET's
 interactive development tools, the TIBET command line, etc.
 
 <a name="test" href="#"></a>
-##### Testing Your Zero-Server App
+#### Testing Your Zero-Server App
 
 Like any TIBET project, your TIBET zero-server project is testable right out of
 the box using the `tibet test` command:
@@ -240,7 +245,7 @@ ok - Has an app tag.
 ```
 
 <a name="security" href="#"></a>
-## File-based Security
+### File-based Security
 
 NOTE that some browsers have security constraints which may interfere
 with launching from the file system. Depending on your deployment
@@ -261,3 +266,5 @@ Chrome requires the following to allow file-system launching:
 NOTE that these options may change from version to version. You should confirm
 the requirements specific to the browser(s) you are targeting.
 
+<a name="coder" href="#"></a>
+# code

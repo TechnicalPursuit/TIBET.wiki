@@ -1,33 +1,5 @@
-TIBET is a client-side framework at heart, so much so that it can run without a
-server of any kind, launching directly from the file system, Electron, or a
-sandboxed environment where server-side code development either isn't required
-or is perhaps unsupported.
-
-That said, there are good reasons for TIBET to include an optional server:
-
-- Browser security limitations severely restrict file-launched applications.
-- Traditional web servers are often designed for server-heavy processing.
-- Department-level applications and sales demos don't need a heavy server.
-- TIBET's interactive development benefits from more Server integration.
-- Offering a full-stack solution allows you to get a fully-supported stack.
-
-The TIBET Data Server (TDS) is our response; a production-ready Node.js/Express
-server optimized for use with a powerful, offline-capable client like TIBET.
-
-<img alt="TDS Startup" src="./images/tds_startup.png"/>
----
-<div width="100%" align="center">TDS Startup</div><br/>
-
-We use the TDS in our daily development and as the default server for our
-Enterprise clients. **It might be optional but it's powerful,
-extensible, and supported**.
-
----
-
-### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
-
 <a name="wins" href="#"></a>
-## wins
+# wins
 
 - Powerful Node.js/Express server with modular, plugin-based architecture.
 - Pre-configured plugins for security, authentication, logging, and more.
@@ -35,8 +7,8 @@ extensible, and supported**.
 - Fully integrated with CouchDB for a full TIBET+Express+Couch (TEC) stack.
 - Fully supported as part of the overall TIBET ecosystem.
 
-<a name="tl" href="#"></a>
-## tl;dr
+<a name="tldr" href="#"></a>
+# tl;dr
 
 The TDS is an **optional** part of TIBET's ecosystem. **TIBET is 100% server-agnostic**.
 
@@ -70,218 +42,54 @@ tibet config tds.port=1234
 ---
 
 <a name="toc" href="#"></a>
-## In Depth
+# contents
 
-#### [TDS Cookbook](#cookbook)
+## [concepts](#intro)
 
-##### [Operation](#ops)
+- [Configuration](#config)
+- [Structure](#struct)
+- [Core Plugins](#plugins)
+- [TDS Extentions](#extensions)
+
+## [cookbook](#recipes)
+
+#### [Operation](#ops)
 - [Starting The TDS](#start)
 - [Stopping The TDS](#stop)
 - [Configuring The TDS](#tdscfg)
 - [Changing The Port](#port)
 - [Changing Logging Level](#level)
 
-#### [TDS Concepts](#concepts)
-- [Configuration](#config)
-- [Structure](#struct)
-- [Core Plugins](#plugins)
-- [TDS Extentions](#extensions)
+## [code](#coder)
 
 ---
 
-<a name="cookbook" href="#"></a>
-## TDS Cookbook
+<a name="intro" href="#"></a>
+## concepts
 
-<a name="start" href="#"></a>
-#### Starting The TDS
+TIBET is a client-side framework at heart, so much so that it can run without a
+server of any kind, launching directly from the file system, Electron, or a
+sandboxed environment where server-side code development either isn't required
+or is perhaps unsupported.
 
-Use the `tibet start` command to start the TDS.
+That said, there are good reasons for TIBET to include an optional server:
 
-You can use `tibet start --help` to get the current set of options:
+- Browser security limitations severely restrict file-launched applications.
+- Traditional web servers are often designed for server-heavy processing.
+- Department-level applications and sales demos don't need a heavy server.
+- TIBET's interactive development benefits from more Server integration.
+- Offering a full-stack solution allows you to get a fully-supported stack.
 
-```text
-tibet start --help
+The TIBET Data Server (TDS) is our response; a production-ready Node.js/Express
+server optimized for use with a powerful, offline-capable client like TIBET.
 
-TIBET-START(1)                                                                            TIBET-START(1)
-
-NAME
-       tibet-start - starts the project's TIBET Data Server
-
-SYNOPSIS
-         tibet start
-
-DESCRIPTION
-       Starts the project's TIBET Data Server, if available.
-
-       Many TIBET dna templates provide a simple Node.js-based server. If
-       the current project contains either a server.js file or can invoke
-       'npm start' this command will try to start that server.
-
-       The optional --env parameter lets you specify an environment setting
-       such as development or production. The default is development.
-       The current setting is announced in the server startup banner
-
-       The --tds.port parameter lets you specify a port other than
-       the registered TIBET Data Server port (which is port 1407).
-
-       If your server includes TDS features you can optionally add
-       command-line parameters to provide the various modules of the TDS
-       with config data. All values for the tds are supported. See the
-       output of tibet config tds for a list of current options.
-
-                                               April 2016                                 TIBET-START(1)
-```
-
-By default the TDS uses port `1407` and will output the current application
-name, version, and 'environment' (env), along with the launch URL:
-
-```
-tibet start
-
-...snipped...
-
-info: hello 0.1.0 (development) running on TIBET at http://127.0.0.1:1407
-```
-
-<a name="stop" href="#"></a>
-#### Stopping The TDS
-
-The server doens't require any special process to stop it. You can use `^C` or
-whatever is appropriate for your particular platform:
-
-```bash
-^C
-```
-
-<a name="tdscfg" href="#"></a>
-#### Configuring The TDS
-
-Use the `tibet config` command to query or configure TDS settings.
-
-##### Query A Value
-
-Supply a single value to the `tibet config` command:
-
-```
-tibet config tds.port
-1407
-```
-
-Use the `--env` flag of `tibet config` to specify a particular 'environment'
-block.
-
-
-##### Query All Values
-
-Querying for all TDS settings via `tibet config tds`:
-
-```
-tibet config tds
-{
-    "tds.auth.strategy": "tds",
-    "tds.cli.uri": "/_tds/cli",
-    "tds.color.alert": "yellow",
-    "tds.color.crit": "red",
-    "tds.color.data": "grey",
-    "tds.color.debug": "green",
-    "tds.color.emerg": "red",
-    "tds.color.error": "red",
-    "tds.color.help": "cyan",
-    "tds.color.info": "green",
-    "tds.color.input": "grey",
-    "tds.color.notice": "yellow",
-    "tds.color.prompt": "grey",
-    "tds.color.silly": "magenta",
-    "tds.color.verbose": "cyan",
-    "tds.color.warn": "yellow",
-    "tds.color.warning": "yellow",
-    "tds.cookie.key1": "T1B3TC00K13",
-    "tds.cookie.key2": "31K00CT3B1T",
-    "tds.https": false,
-    "tds.job.uri": "/_tds/jobs",
-    "tds.log.count": 5,
-    "tds.log.file": "~app_log/tds-{{env}}.log",
-    "tds.log.format": "dev",
-    "tds.log.level": "info",
-    "tds.log.routes": false,
-    "tds.log.size": 5242880,
-    "tds.max_bodysize": "5mb",
-    "tds.patch.root": "~",
-    "tds.patch.uri": "/_tds/patch",
-    "tds.port": 2345,
-    "tds.pouch": "pouch",
-    "tds.pouch.name": "tds",
-    "tds.pouch.prefix": "./pouch/",
-    "tds.pouch.route": "/db",
-    "tds.proxy.map": null,
-    "tds.secret.key": "ThisIsNotSecureChangeIt",
-    "tds.session.key": "T1B3TS3SS10N",
-    "tds.session.store": "memory",
-    "tds.stop_onerror": true,
-    "tds.use.mocks": false,
-    "tds.watch.event": "fileChange",
-    "tds.watch.heartbeat": 10000,
-    "tds.watch.ignore": ["node_modules","TIBET-INF/tibet"],
-    "tds.watch.root": "~app",
-    "tds.watch.uri": "/_tds/watch",
-    "tds.webdav.mount": "/",
-    "tds.webdav.root": "~app",
-    "tds.webdav.uri": "/_tds/webdav"
-}
-```
-
-##### Set A Value
-
-Set a value using `tibet config {{param}}={{value}}`:
-```
-tibet config tds.port=2345
-2345
-```
-
-Use the `--env` flag of `tibet config` to specify a particular 'environment'
-block. The default environment will be taken from your current shell.
-
-The value you set should be echo'd back to the command line. If you don't see
-the value echo properly it was not set for some reason.
-
-When you supply a value for a `tds`-prefixed setting that value will be stored
-in the `tds.json` file which is used only by the TDS. The client does not have
-access to this file.
-
-<a name="port" href="#"></a>
-#### Changing The Port
-
-You can change the port for one-time startup using the --tds.port option:
-
-```
-tibet start --tds.port 3456
-```
-
-To change the port for a project permanently use the `tibet config` command:
-
-```
-tibet config tds.port=3456
-```
-
-<a name="level" href="#"></a>
-#### Changing Logging Level
-
-To change the logging level for a single session use the --tds.log.level flag:
-
-```
-tibet start --tds.log.level DEBUG
-```
-
-To change the level for a project permanently use the `tibet config` command:
-
-```
-tibet config tds.log.level=DEBUG
-```
-
+<img alt="TDS Startup" src="./images/tds_startup.png"/>
 ---
+<div width="100%" align="center">TDS Startup</div><br/>
 
-<a name="concepts" href="#"></a>
-## TDS Concepts
+We use the TDS in our daily development and as the default server for our
+Enterprise clients. **It might be optional but it's powerful,
+extensible, and supported**.
 
 <a name="config" href="#"></a>
 #### Configuration
@@ -379,8 +187,199 @@ if (!plugins) {
 Each TIBET project with a TDS component gets its own copy of these plugins,
 allowing you to adjust their behavior as you see fit.
 
-<a name="extentions" href="#"></a>
-#### TDS Extensions
+---
+
+<a name="recipes" href="#"></a>
+# cookbook
+
+<a name="start" href="#"></a>
+### Starting The TDS
+
+Use the `tibet start` command to start the TDS.
+
+You can use `tibet start --help` to get the current set of options:
+
+```text
+tibet start --help
+
+TIBET-START(1)                                                                            TIBET-START(1)
+
+NAME
+       tibet-start - starts the project's TIBET Data Server
+
+SYNOPSIS
+         tibet start
+
+DESCRIPTION
+       Starts the project's TIBET Data Server, if available.
+
+       Many TIBET dna templates provide a simple Node.js-based server. If
+       the current project contains either a server.js file or can invoke
+       'npm start' this command will try to start that server.
+
+       The optional --env parameter lets you specify an environment setting
+       such as development or production. The default is development.
+       The current setting is announced in the server startup banner
+
+       The --tds.port parameter lets you specify a port other than
+       the registered TIBET Data Server port (which is port 1407).
+
+       If your server includes TDS features you can optionally add
+       command-line parameters to provide the various modules of the TDS
+       with config data. All values for the tds are supported. See the
+       output of tibet config tds for a list of current options.
+
+                                               April 2016                                 TIBET-START(1)
+```
+
+By default the TDS uses port `1407` and will output the current application
+name, version, and 'environment' (env), along with the launch URL:
+
+```
+tibet start
+
+...snipped...
+
+info: hello 0.1.0 (development) running on TIBET at http://127.0.0.1:1407
+```
+
+<a name="stop" href="#"></a>
+### Stopping The TDS
+
+The server doens't require any special process to stop it. You can use `^C` or
+whatever is appropriate for your particular platform:
+
+```bash
+^C
+```
+
+<a name="tdscfg" href="#"></a>
+### Configuring The TDS
+
+Use the `tibet config` command to query or configure TDS settings.
+
+#### Query A Value
+
+Supply a single value to the `tibet config` command:
+
+```
+tibet config tds.port
+1407
+```
+
+Use the `--env` flag of `tibet config` to specify a particular 'environment'
+block.
+
+
+#### Query All Values
+
+Querying for all TDS settings via `tibet config tds`:
+
+```
+tibet config tds
+{
+    "tds.auth.strategy": "tds",
+    "tds.cli.uri": "/_tds/cli",
+    "tds.color.alert": "yellow",
+    "tds.color.crit": "red",
+    "tds.color.data": "grey",
+    "tds.color.debug": "green",
+    "tds.color.emerg": "red",
+    "tds.color.error": "red",
+    "tds.color.help": "cyan",
+    "tds.color.info": "green",
+    "tds.color.input": "grey",
+    "tds.color.notice": "yellow",
+    "tds.color.prompt": "grey",
+    "tds.color.silly": "magenta",
+    "tds.color.verbose": "cyan",
+    "tds.color.warn": "yellow",
+    "tds.color.warning": "yellow",
+    "tds.cookie.key1": "T1B3TC00K13",
+    "tds.cookie.key2": "31K00CT3B1T",
+    "tds.https": false,
+    "tds.job.uri": "/_tds/jobs",
+    "tds.log.count": 5,
+    "tds.log.file": "~app_log/tds-{{env}}.log",
+    "tds.log.format": "dev",
+    "tds.log.level": "info",
+    "tds.log.routes": false,
+    "tds.log.size": 5242880,
+    "tds.max_bodysize": "5mb",
+    "tds.patch.root": "~",
+    "tds.patch.uri": "/_tds/patch",
+    "tds.port": 2345,
+    "tds.pouch": "pouch",
+    "tds.pouch.name": "tds",
+    "tds.pouch.prefix": "./pouch/",
+    "tds.pouch.route": "/db",
+    "tds.proxy.map": null,
+    "tds.secret.key": "ThisIsNotSecureChangeIt",
+    "tds.session.key": "T1B3TS3SS10N",
+    "tds.session.store": "memory",
+    "tds.stop_onerror": true,
+    "tds.use.mocks": false,
+    "tds.watch.event": "fileChange",
+    "tds.watch.heartbeat": 10000,
+    "tds.watch.ignore": ["node_modules","TIBET-INF/tibet"],
+    "tds.watch.root": "~app",
+    "tds.watch.uri": "/_tds/watch",
+    "tds.webdav.mount": "/",
+    "tds.webdav.root": "~app",
+    "tds.webdav.uri": "/_tds/webdav"
+}
+```
+
+#### Set A Value
+
+Set a value using `tibet config {{param}}={{value}}`:
+```
+tibet config tds.port=2345
+2345
+```
+
+Use the `--env` flag of `tibet config` to specify a particular 'environment'
+block. The default environment will be taken from your current shell.
+
+The value you set should be echo'd back to the command line. If you don't see
+the value echo properly it was not set for some reason.
+
+When you supply a value for a `tds`-prefixed setting that value will be stored
+in the `tds.json` file which is used only by the TDS. The client does not have
+access to this file.
+
+<a name="port" href="#"></a>
+### Changing The Port
+
+You can change the port for one-time startup using the --tds.port option:
+
+```
+tibet start --tds.port 3456
+```
+
+To change the port for a project permanently use the `tibet config` command:
+
+```
+tibet config tds.port=3456
+```
+
+<a name="level" href="#"></a>
+### Changing Logging Level
+
+To change the logging level for a single session use the --tds.log.level flag:
+
+```
+tibet start --tds.log.level DEBUG
+```
+
+To change the level for a project permanently use the `tibet config` command:
+
+```
+tibet config tds.log.level=DEBUG
+```
+
+<a name="coder" href="#"></a>
+# code
 
 If you look at the prior list of plugins you'll see that there's a `tds` plugin
 in that list.

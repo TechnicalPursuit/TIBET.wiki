@@ -1,30 +1,5 @@
-TIBET applications launch and load via the TIBET Loader, a powerful,
-configuration-driven resource loader capable of loading components
-from the file system, Electron, or any HTTP-compliant server, including
-HTTP-aware DBMS's like CouchDB.
-
-TIBET loading occurs in a sequence which allows you to integrate login-triggered
-loading, visualize load progress, pause after load, track load paths, and
-much more.
-
-The TIBET Loader reads and processes package definitions to load resources.
-This approach allows you to define resource packages explicitly and apply
-conditions to each resource. Resources can load conditionally based on browser,
-user language, user role, etc. and do so during application launch or
-dynamically at runtime. You are in control.
-
----
-<img alt="TIBET Loader" src="./images/loader_overview.png"/>
----
-<div width="100%" align="center">Loader Overview</div><br/>
-
-
----
-
-### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
-
 <a name="wins" href="#"></a>
-## wins
+# wins
 
 - Explicit control over package configuration and load conditions.
 - Single-page optimized with live patching without flushing data.
@@ -32,8 +7,8 @@ dynamically at runtime. You are in control.
 - Fully-integrated metadata shared across app, tools, and CLI.
 - Full reflection data; all types, methods, attributes know load path.
 
-<a name="tl" href="#"></a>
-## tl;dr
+<a name="tldr" href="#"></a>
+# tl;dr
 
 The TIBET Loader (`tibet_loader.js`) reads TIBET package definition files
 (`main.xml`, `tibet.xml`, and `{{appname}}`.xml by default) and loads
@@ -69,7 +44,7 @@ function init() {
 </script>
 ```
 
-##### URL arguments
+#### URL arguments
 
 The Loader reads your application URL and splits off the fragment portion. This
 fragment is then further split into route and parameter portions by finding the
@@ -81,12 +56,17 @@ The Loader focuses on `boot.*` parameters which define which profile,
 configuration, logging, visualization, and other options you wish to configure.
 See the full list produced by `tibet config boot` for the full list.
 
+
+
 ---
 
 <a name="toc" href="#"></a>
-## In Depth
+# contents
 
-#### [Loader Cookbook](#cookbook)
+## [concepts](#intro)
+
+## [cookbook](#recipes)
+
 - [Show The Boot Log On Launch](#showonlaunch)
 - [Log At A Detailed Level During Boot](#loglevel)
 - [Log To The Browser Console](#logconsole)
@@ -143,15 +123,42 @@ See the full list produced by `tibet config boot` for the full list.
 
 #### [Loader Integration](#integration)
 
+## [code](#coder)
+
 ---
 
-<a name="cookbook" href="#"></a>
-## Loader Cookbook
+<a name="intro" href="#"></a>
+# concepts
+
+TIBET applications launch and load via the TIBET Loader, a powerful,
+configuration-driven resource loader capable of loading components
+from the file system, Electron, or any HTTP-compliant server, including
+HTTP-aware DBMS's like CouchDB.
+
+TIBET loading occurs in a sequence which allows you to integrate login-triggered
+loading, visualize load progress, pause after load, track load paths, and
+much more.
+
+The TIBET Loader reads and processes package definitions to load resources.
+This approach allows you to define resource packages explicitly and apply
+conditions to each resource. Resources can load conditionally based on browser,
+user language, user role, etc. and do so during application launch or
+dynamically at runtime. You are in control.
+
+---
+<img alt="TIBET Loader" src="./images/loader_overview.png"/>
+---
+<div width="100%" align="center">Loader Overview</div><br/>
+
+---
+
+<a name="recipes" href="#"></a>
+# cookbook
 
 Below are a few common things you may want to try out:
 
 <a name="showonlaunch" href="#"></a>
-##### Show The Boot Log On Launch
+#### Show The Boot Log On Launch
 
 Set `boot.show_log` to true:
 
@@ -169,7 +176,7 @@ level reserved for system messages from TIBET.
 
 
 <a name="loglevel" href="#"></a>
-##### Log At A Detailed Level During Boot
+#### Log At A Detailed Level During Boot
 
 Set `boot.level` to a specific value from the list:
 
@@ -202,7 +209,7 @@ script it loads, in order.
 
 
 <a name="logconsole" href="#"></a>
-##### Log To The Browser Console
+#### Log To The Browser Console
 
 Set `boot.console_log` to true, or use it on the URL:
 
@@ -220,7 +227,7 @@ screens or made other changes to the default TIBET startup infrastructure.
 
 
 <a name="pauseonload" href="#"></a>
-##### Pause After Loading/Before Starting
+#### Pause After Loading/Before Starting
 
 Set `boot.pause` to true, or use it on the URL:
 
@@ -239,7 +246,7 @@ button :).
 
 
 <a name="disableurl" href="#"></a>
-##### Disable URL Argument Parsing
+#### Disable URL Argument Parsing
 
 Set `boot.nourlargs` to true via `tibet config` or `TP.sys.launch`:
 
@@ -269,7 +276,7 @@ function init() {
 ```
 
 <a name="unminified" href="#"></a>
-##### Load Unminified Code
+#### Load Unminified Code
 
 Set `boot.minified` to false (with a development profile):
 
@@ -278,7 +285,7 @@ http://127.0.0.1:1407#?boot.minified=false&boot.profile=development
 ```
 
 <a name="loadpath" href="#"></a>
-##### Reflect on Load Path
+#### Reflect on Load Path
 
 Query any TIBET type, method, etc. via the `TP.objectGetLoadPath` primitive:
 
@@ -321,7 +328,7 @@ script or a minified version of it and trigger `TP.boot.launch` once the page
 has loaded.
 
 <a name="loadstate" href="#"></a>
-#### Load State
+### Load State
 
 Once the `TP.boot.launch` sequence is triggered TIBET will begin loading
 resources. TIBET library resources load during phase one, your application
@@ -346,7 +353,7 @@ has finished loading all resources, that it has initialized all types with an
 startup sequence.
 
 <a name="startup" href="#"></a>
-#### Startup Sequence
+### Startup Sequence
 
 Once the system has loaded a sequence of methods and signals are invoked which
 provide you with multiple hook points into system activation. The rough sequence
@@ -410,7 +417,7 @@ framing to isolate code and data for single-page applications and reduce reload
 overhead.
 
 <a name="indexhtml" href="#"></a>
-#### The `index.html` file
+### The `index.html` file
 
 Here's the relevant UI framing from the default `index.html` file:
 
@@ -436,7 +443,7 @@ application code has loaded your project's root page loads and the `UIROOT`
 `<iframe>` becomes active.
 
 <a name="codeframe" href="#"></a>
-#### The Code Frame
+### The Code Frame
 
 We mentioned `UIBOOT` and `UIROOT`, the two `<iframe>` elements TIBET uses to
 manage the user interface during startup and application operation.
@@ -477,7 +484,7 @@ Here's the complete list of stages, in order, along with their general role:
 ```
 
 <a name="prelaunch" href="#"></a>
-##### Prelaunch
+#### Prelaunch
 
 The `prelaunch` stage verifies the current browser environment is supported.
 Verification involves a combination of feature detection and browser version
@@ -485,7 +492,7 @@ checks. If the application cannot be run the launch is halted and an
 error message is displayed.
 
 <a name="configuring" href="#"></a>
-##### Configuring
+#### Configuring
 
 TIBET is an integrated system and the Loader is no exception.
 
@@ -495,7 +502,7 @@ loading configuration data, checking launch options, parsing url arguments, and
 ensuring the system is configured.
 
 <a name="expanding" href="#"></a>
-##### Expanding
+#### Expanding
 
 Loader profiles are essentially file names which point to TIBET package files
 and configurations within those packages. During the `expanding` phase the
@@ -505,7 +512,7 @@ loading.
 Production profiles normally reference a flat manifest to minimize overhead.
 
 <a name="phaseone" href="#"></a>
-##### Import (Phase One)
+#### Import (Phase One)
 
 The TIBET framework operates in terms of two logical packages: lib and app.
 
@@ -520,7 +527,7 @@ packages and uses `import_phase_one` to load static/shared library code.
 While in this phase the configuration parameter `boot.phaseone` is true.
 
 <a name="importpaused" href="#"></a>
-##### Import (Paused)
+#### Import (Paused)
 
 Perception is 9/10ths of reality and perceived performance is a key perception
 to manage for large applications which might otherwise seem slow to load.
@@ -535,7 +542,7 @@ application wants to load shared code early, perhaps from the HTML5 cache, and
 only load the remaining code once a proper response from the server is received.
 
 <a name="phasetwo" href="#"></a>
-##### Import (Phase Two)
+#### Import (Phase Two)
 
 The `import_phase_two` stage is typically used to load application-specific
 resources which might change more frequently than the framework code they rely
@@ -548,7 +555,7 @@ get the latest stable release of library code.
 While in this phase the configuration parameter `boot.phase_two` is true.
 
 <a name="paused" href="#"></a>
-##### Paused
+#### Paused
 
 Once all application code has finished loading the Loader will check the
 `boot.pause` configuration flag. If that flag is set the load sequence will
@@ -559,7 +566,7 @@ cause dramatically slower load times.
 Click the default boot UI's "play/pause" icon to complete the startup sequence.
 
 <a name="activating" href="#"></a>
-##### Activating
+#### Activating
 
 The `activating` phase configures onunload hooks to ensure the user is prompted
 before unloading all the code we just loaded, and then calls `TP.sys.activate`,
@@ -568,7 +575,7 @@ the TIBET framework's startup routine.
 At this point control actually moves from the Loader into the TIBET framework.
 
 <a name="initializing" href="#"></a>
-##### Initializing
+#### Initializing
 
 TIBET is a heavily object-oriented framework with hundreds of types. Before
 triggering your application class to `start()` all types with an `initialize`
@@ -576,7 +583,7 @@ method have that method run so they can do any post-loading/pre-start
 initialization required.
 
 <a name="rendering" href="#"></a>
-##### Rendering
+#### Rendering
 
 The `rendering` phase is responsible for getting your application's UI ready for
 use.
@@ -584,7 +591,7 @@ use.
 To render your application UI on startup TIBET leverages the values of two
 configuration variables: `project.rootpage` and `project.homepage`.
 
-###### The Root Page
+##### The Root Page
 
 The first configuration setting, `project.rootpage`, defines the URL to load
 into `UIROOT` once all code has loaded. This value defaults to `UIROOT.xhtml`, a
@@ -604,7 +611,7 @@ Not much there, just a single custom tag: `<tibet:root/>`; what we call the "roo
 see there's a lot of power in that tag and the [TIBET Tag
 System](TIBET-Tag-System) that supports it.
 
-###### The Home Page
+##### The Home Page
 
 We mentioned there were two configuration variables driving your UI on startup.
 The second of those values, `project.homepage`, is used by `<tibet:root/>`.
@@ -644,7 +651,7 @@ application tag is.
 
 
 <a name="liftoff" href="#"></a>
-##### Liftoff
+#### Liftoff
 
 This is the final stage, which performs no processing but is simply a way of
 signifying to other system components that the application has started.
@@ -654,7 +661,7 @@ application has finished running its `start()` method. For more on the framework
 startup sequence see the documentation for the `TP.core.Application` type.
 
 <a name="stopped" href="#"></a>
-##### Stopped
+#### Stopped
 
 There's one other stage the loader can find itself in...which hopefully you'll
 avoid :)
@@ -678,7 +685,7 @@ what to load and how to load it. The most important of these Loader-centric
 configuration settings are the `boot.profile` and `boot.config` values.
 
 <a name="bootprofile" href="#"></a>
-#### boot.profile
+### boot.profile
 
 The `boot.profile` setting tells the Loader which TIBET package file to read.
 
@@ -704,7 +711,7 @@ extension to arrive at `~app_cfg/development.xml`.
 This value defaults to `main` and hence `~app_cfg/main.xml`.
 
 <a name="bootconfig" href="#"></a>
-#### boot.config
+### boot.config
 
 Along with the `boot.profile` the Loader needs a value for `boot.config` which
 defines the config ID in the package to load, literally a config element ID.
@@ -735,7 +742,7 @@ The `boot.config` value defaults to the value of the `default` attribute on the
 ## Loader Packages
 
 <a name="packagefiles" href="#"></a>
-#### Package Files
+### Package Files
 
 A package file is an XML file containing at least one root `<package/>` tag and
 one child `<config/>` tag used to define load scripts, resources, and
@@ -782,7 +789,7 @@ As you can see from this package file the lib vs. app pattern is very clear. The
 `{{appname}}.xml` packages provide configurations of your application code.
 
 <a name="packagetags" href="#"></a>
-#### `<package/>` Tags
+### `<package/>` Tags
 
 A root `<package/>` tag provides information about the package such as the
 package name, the default config ID to load in the absence of a `boot.config`
@@ -808,7 +815,7 @@ The following entry refers to the `{{appname}}.xml` package's `tests` config:
 ```
 
 <a name="configtags" href="#"></a>
-#### `<config/>` Tags
+### `<config/>` Tags
 
 A TIBET `<config/>` tag defines a specific set of resources to load and any
 properties which should be defined during the `configuring` stage of the load
@@ -854,7 +861,7 @@ elements which reference source code residing in the application's source
 directory (referenced here as `~app_src`, another path configuration value).
 
 <a name="scripttags" href="#"></a>
-#### `<script/>` Tags
+### `<script/>` Tags
 
 Loader `<script/>` tags are similar to typical script tags with the exception
 that they are never processed in an HTML context. As a result they serve only as
@@ -901,7 +908,7 @@ module used by the TIBET test harness to load it properly:
 ```
 
 <a name="propertytags" href="#"></a>
-#### `<property/>` Tags
+### `<property/>` Tags
 
 The `<property/>` tag gives you a way of setting [TIBET
 Configuration](TIBET-Configuration) values specific to a `<config/>`. A common
@@ -933,7 +940,7 @@ configure them to be run in phase one and as the first part of a larger config:
 ```
 
 <a name="echotags" href="#"></a>
-#### `<echo/>` Tags
+### `<echo/>` Tags
 
 An `<echo/>` tag gives you a simple way to inject your own messages into the
 log:
@@ -945,7 +952,7 @@ log:
 You can use the `level` attribute to set a TIBET log level for the message.
 
 <a name="packageexamples" href="#"></a>
-#### Package Examples
+### Package Examples
 
 For more examples of usage see the package files in an application's
 TIBET-INF/cfg directory or in the TIBET library's lib/cfg directory.
@@ -1025,7 +1032,7 @@ display a default load screen and interactive progress bar during loading:
 <div width="100%" align="center">TIBET Launch</div><br/>
 
 <a name="bootpage" href="#"></a>
-#### The Boot Page
+### The Boot Page
 
 What you see while you boot is controlled by a variety of factors but the most
 important is simply the file which is placed in the `UIBOOT` frame.
@@ -1036,7 +1043,7 @@ point to any other page is a simple way to change your application's boot
 screen.
 
 <a name="bootpagecss" href="#"></a>
-#### Boot Page CSS
+### Boot Page CSS
 
 Rather than altering the page you could simply manipulate the CSS which affects
 it. Your project's `app.css` file, typically found in `styles/app.css`, is
@@ -1064,7 +1071,7 @@ Obviously you can use this approach to change images, alter colors, fonts, etc.
 to meet the needs of your project.
 
 <a name="missingui" href="#"></a>
-#### Missing Boot UI
+### Missing Boot UI
 
 The boot parameters which define IDs for UI elements help the loader find those
 elements in the `UIBOOT` frame. If the elements aren't found the Loader simply
@@ -1199,3 +1206,9 @@ context.
 
 These are just a few examples of the value of having consistent, easily managed
 descriptions of your application resources and configurations.
+
+---
+
+<a name="coder" href="#"></a>
+# code
+

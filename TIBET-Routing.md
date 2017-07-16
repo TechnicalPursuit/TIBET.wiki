@@ -1,34 +1,38 @@
-...coming soon...
-
+<a name="wins" href="#"></a>
+# wins
 
 ---
 
-### [See It In Action](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A)
-
-<a name="wins" href="#"></a>
-## wins
-
--
--
--
--
--
-
-<a name="tl" href="#"></a>
-## tl;dr
+<a name="tldr" href="#"></a>
+# tl;dr
 
 ---
 
 <a name="toc" href="#"></a>
-## In Depth
+# contents
 
-#### [Routing Cookbook](#cookbook)
+## [concepts](#intro)
+
+## [cookbook](#recipes)
+
+## [code](#coder)
 
 ---
 
-<a name="cookbook" href="#"></a>
-## Routing Cookbook
+<a name="intro" href="#"></a>
+## concepts
 
+---
+
+<a name="recipes" href="#"></a>
+## cookbook
+
+---
+
+<a name="coder" href="#"></a>
+## code
+
+```
 reroute    => route name
 redirect   => url
 deeproot => boolean
@@ -36,3 +40,4 @@ signal       => signame
 content   => string/tagname/url
 target      => canvas path
 controller => type name
+```
