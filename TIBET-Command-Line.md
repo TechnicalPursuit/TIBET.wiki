@@ -1,3 +1,5 @@
+<img alt="Command Line" src="./images/cli.png" height="128px" width="128px"/>
+
 <a name="wins" href="#"></a>
 # wins
 
@@ -9,37 +11,7 @@
 
 ---
 
-<a name="intro" href="#"></a>
-# intro
-
-With any application development process there are administrative tasks to
-perform. You need to create your application, you need to configure its
-components, you need to test it, you need to deploy it into production. A
-consistent, well-maintained toolchain is key.
-
-The `tibet` command provides a fully-supported set of commands to perform all
-the common tasks involved in creating, testing, packaging, and deploying
-applications.
-
-Unlike a typical task runner, the `tibet` command accesses
-live runtime information from your application including the
-types, methods, and resources your application uses. This metadata is
-leveraged by `tibet` commands to optimize your workflow.
-
-<img alt="CLI Overview" src="./images/cli_overview.png"/>
----
-<div width="100%" align="center">CLI Overview</div><br/>
-
-
-If you require functionality that isn't supported by the `tibet` command you can
-extend it using `tibet make` targets, custom TIBET commands, Grunt, or Gulp.
-We encourage you to <a target="_blank"
-href="https://github.com/TechnicalPursuit/TIBET/issues/new">submit a feature
-request</a> if you think we overlooked something useful.
-
----
-
-<a name="tl" href="#"></a>
+<a name="tldr" href="#"></a>
 # tl;dr
 
 The `tibet` command installs with TIBET and is a fully-supported element of
@@ -86,29 +58,31 @@ demo@0.1.0 /Users/ss/.nvm/v6.9.5/bin/tibet
 
 ---
 
-<a name="details" href="#"></a>
-# details
+<a name="toc" href="#"></a>
+# contents
 
-#### [CLI Cookbook](#cookbook)
+## [concepts](#intro)
 
-##### [Installation](#install)
+## [cookbook](#recipes)
+
+#### [Installation](#install)
 - [Installing `tibet`](#installtibet)
 
-##### [Command Help](#commandhelp)
+#### [Command Help](#commandhelp)
 - [List All Commands](#listall)
 - [Specific Command Help](#specifichelp)
 
-##### [Application Basics](#appcreation)
+#### [Application Basics](#appcreation)
 - [Create A Project](#cookbookclone)
 - [Initialize A Project](#cookbookinit)
 - [Start The Server](#cookbookstart)
 
-##### [Application Development](#appdevelopment)
+#### [Application Development](#appdevelopment)
 - [Creating A Tag](#cookbooktag)
 - [Creating A Type](#cookbooktype)
 - [Linting Your Code](#cookbooklint)
 
-##### [Application Testing](#apptesting)
+#### [Application Testing](#apptesting)
 - [Testing With PhantomJS](#phantomtesting)
 - [Testing With Karma](#karmatesting)
 
@@ -118,18 +92,50 @@ demo@0.1.0 /Users/ss/.nvm/v6.9.5/bin/tibet
 - [Integrating Grunt](#grunt)
 - [Integrating Gulp](#gulp)
 
-#### [Command Reference](#commands)
+## [reference](#commands)
+
+## [code](#coder)
 
 ---
 
-<a name="cookbook" href="#"></a>
+<a name="intro" href="#"></a>
+# concepts
+
+With any application development process there are administrative tasks to
+perform. You need to create your application, you need to configure its
+components, you need to test it, you need to deploy it into production. A
+consistent, well-maintained toolchain is key.
+
+The `tibet` command provides a fully-supported set of commands to perform all
+the common tasks involved in creating, testing, packaging, and deploying
+applications.
+
+Unlike a typical task runner, the `tibet` command accesses
+live runtime information from your application including the
+types, methods, and resources your application uses. This metadata is
+leveraged by `tibet` commands to optimize your workflow.
+
+<img alt="CLI Overview" src="./images/cli_overview.png"/>
+---
+<div width="100%" align="center">CLI Overview</div><br/>
+
+
+If you require functionality that isn't supported by the `tibet` command you can
+extend it using `tibet make` targets, custom TIBET commands, Grunt, or Gulp.
+We encourage you to <a target="_blank"
+href="https://github.com/TechnicalPursuit/TIBET/issues/new">submit a feature
+request</a> if you think we overlooked something useful.
+
+---
+
+<a name="recipes" href="#"></a>
 # cookbook
 
 <a name="install" href="#"></a>
-#### Installation
+### Installation
 
 <a name="installtibet" href="#"></a>
-##### Installing `tibet`
+#### Installing `tibet`
 
 The `tibet` command is installed automatically when you install TIBET. If you
 haven't installed TIBET yet first make sure you've installed Node.js. With
@@ -140,10 +146,10 @@ npm install -g tibet
 ```
 
 <a name="commandhelp" href="#"></a>
-#### Command Help
+### Command Help
 
 <a name="listall" href="#"></a>
-##### List All Commands
+#### List All Commands
 
 To list all available built-in commands, `tibet make` targets, and custom
 commands within a project use the `tibet` command alone or `tibet help`:
@@ -188,7 +194,7 @@ options and the version of TIBET you're currently running.
 
 
 <a name="specifichelp" href="#"></a>
-##### Specific Command Help
+#### Specific Command Help
 
 To get help on a specific command use either `tibet help <command>` or `tibet
 <command> --help`. In the sample below we're displaying help for the `tibet
@@ -303,10 +309,10 @@ SEE ALSO
 </pre>
 
 <a name="appcreation" href="#"></a>
-#### Application Basics
+### Application Basics
 
 <a name="cookbookclone" href="#"></a>
-##### Create A Project
+#### Create A Project
 
 To create a new application you use `tibet clone`:
 
@@ -331,7 +337,7 @@ noserver
 ```
 
 <a name="cookbookinit" href="#"></a>
-##### Initialize A Project
+#### Initialize A Project
 
 Once a project has been created you need to initialize it to install the various
 `npm` packages and dependencies for that particular project type.
@@ -345,7 +351,7 @@ Project initialized successfully.
 ```
 
 <a name="cookbookstart" href="#"></a>
-##### Start The Server (or open the application)
+#### Start The Server (or open the application)
 
 All TIBET project DNA supports a `tibet start` operation, even if the project in
 question doesn't include a server (ghpages, electron, noserver).
@@ -387,10 +393,10 @@ to invoking the `open` command on your platform to view the `index.html` file.
 In the case of an Electron project your application will load inside Electron.
 
 <a name="appdevelopment" href="#"></a>
-#### Application Development
+### Application Development
 
 <a name="cookbooktag" href="#"></a>
-##### Creating A New Tag
+#### Creating A New Tag
 
 TIBET development is largely about creating, refining, and leveraging tags. For
 example, you can create a new `hello:world` tag using:
@@ -406,7 +412,7 @@ and includes a controller, template, style sheet, and test file by default. Tags
 normally use <a href="TIBET-Data-Binding">Data Binding</a> for model data.
 
 <a name="cookbooktype" href="#"></a>
-##### Creating A New Type
+#### Creating A New Type
 
 For types which are not tags you can use the `tibet type` command:
 
@@ -420,7 +426,7 @@ specify a supertype.
 
 
 <a name="cookbooklint" href="#"></a>
-##### Linting Your Code
+#### Linting Your Code
 
 TIBET projects include a `.eslintrc` file adhering to
 <a target="_blank" href="TIBET-Coding-Standards">TIBET Coding Standards</a>. You
@@ -436,10 +442,10 @@ $ tibet lint
 ```
 
 <a name="apptesting" href="#"></a>
-#### Application Testing
+### Application Testing
 
 <a name="phantomtesting" href="#"></a>
-##### Testing With PhantomJS
+#### Testing With PhantomJS
 
 TIBET projects come ready to test. The `tibet test` command will test your
 project by launching and running it within PhantomJS.
@@ -468,14 +474,14 @@ ok - Is a templated tag.
 ```
 
 <a name="karmatesting" href="#"></a>
-##### Testing With Karma
+#### Testing With Karma
 
 TIBET also supports testing via the `karma` package.
 
 See the instructions at <a target="_blank" href="https://github.com/TechnicalPursuit/karma-tibet">https://github.com/TechnicalPursuit/karma-tibet</a> for more.
 
 <a name="extending" href="#"></a>
-## Extending The CLI
+### Extending The CLI
 
 
 <a name="customcmds" href="#"></a>
@@ -724,4 +730,8 @@ information on a specific command use `tibet help <command>`:
 <a name="version" href="#"></a>
 - version     - displays application and library version information.
 
+---
+
+<a name="coder" href="#"></a>
+# code
 
