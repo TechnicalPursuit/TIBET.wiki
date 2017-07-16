@@ -1,3 +1,5 @@
+<img alt="CouchDB" src="./images/tibet_couchdb.png" height="128px" width="128px"/>
+
 <a name="wins" href="#"></a>
 # wins
 
@@ -10,58 +12,7 @@ href="TIBET-Workflow">TIBET Workflow System (TWS)</a>.
 
 ---
 
-<a name="intro" href="#"></a>
-# intro
-
-Before the advent of the web most enterprise applications were built with a
-Client/Server architecture. The servers? Relational databases like Oracle,
-Sybase, and DB2. The clients? Desktop applications built with PowerBuilder,
-Delphi, Visual C++, et. al. On the wire? Pure data sent on transactional
-boundaries.
-
-Today's terminology of microservices, REST APIs, and NoSQL tends to obscure it
-but the web is returning to that Client/Server model, one where powerful clients
-(HTML5 browsers) access server-side logic (RESTful microservices) and the
-content on the wire (XML or JSON documents) is pure data sent on transactional
-boundaries.
-
-CouchDB was designed specifically for this Web Client/Server era. It's a
-NoSQL database that communicates via HTTP and JSON. A database with built-in
-replication, version-based conflict detection, and change notification. A
-database whose views, queries, and procedures are written in JavaScript. A
-database that can host web applications itself.
-
-Now we're not suggesting that every web application is a suitable target for
-this approach, but a surprising number of small business and department-level
-applications formerly built using VisualBasic, Delphi, etc. are suitable
-targets for TIBET+CouchDB in a lightweight Client/Server configuration.
-
----
-<img alt="TIBET+CouchDB" src="./images/couchdb_launch.png"/>
----
-<div width="100%" align="center">TIBET+CouchDB Example</div><br/>
-
-The screen above shows a default TIBET project startup page but a closer look
-shows this application launched directly from CouchDB with no application
-server or other components required. TIBET handles the client logic, including
-running offline if needed. CouchDB handles the session, storage, clustering, and
-replication. Put it behind NGINX as a reverse proxy and you're good to go.
-
-**Combining TIBET with CouchDB makes good technical and business sense.**
-
-CouchDB provides scalability, clustering, versioning, replication, and change
-notification. TIBET provides a framework powerful enough to build pure
-Client/Server web applications.
-
-With fewer moving parts your development, deployment, and production operation
-are simplified. With a more distributed architecture you get increased
-scalability, increased fault tolerance, faster development, and lower total cost
-of ownership. With TIBET's development approach you can progress seamlessly from
-prototype to production, from demo app to department app to Cloud app.
-
----
-
-<a name="tl" href="#"></a>
+<a name="tldr" href="#"></a>
 # tl;dr
 
 TIBET provides out-of-the-box support for <a target="_blank"
@@ -119,39 +70,92 @@ application ready at http://127.0.0.1:5984/{{db_name}}/_design/{{appname}}/index
 
 ---
 
-<a name="details" href="#"></a>
-# details
+<a name="toc" href="#"></a>
+# contents
 
-#### [TIBET+CouchDB Cookbook](#cookbook)
+## [concepts](#intro)
 
-##### [Getting Started](#starting)
+## [cookbook](#recipes)
+
+#### [Getting Started](#starting)
 - [Installing CouchDB](#install)
 - [Creating A TIBET+CouchDB Project](#clone)
 
-##### [Database Operations](#db)
+#### [Database Operations](#db)
 - [Confirm CouchDB Is Running](#confirmcouch)
 - [Creating A Project Database](#createprojdb)
 - [Pushing Your App To CouchDB](#pushapp)
 - [Removing Your Project Database](#removedb)
 - [Viewing Your App In CouchDB](#appincouch)
 
-##### [Development](#dev)
+#### [Development](#dev)
 - [Running Your CouchDB App](#start)
 - [Freezing TIBET Library Code](#freeze)
 - [Thawing TIBET Library Code](#thaw)
 - [Adding Workflow Support](#workflow)
 - [Adding CORS Support](#cors)
 
+## [code](#coder)
+
 ---
 
-<a name="cookbook" href="#"></a>
+<a name="intro" href="#"></a>
+# concepts
+
+Before the advent of the web most enterprise applications were built with a
+Client/Server architecture. The servers? Relational databases like Oracle,
+Sybase, and DB2. The clients? Desktop applications built with PowerBuilder,
+Delphi, Visual C++, et. al. On the wire? Pure data sent on transactional
+boundaries.
+
+Today's terminology of microservices, REST APIs, and NoSQL tends to obscure it
+but the web is returning to that Client/Server model, one where powerful clients
+(HTML5 browsers) access server-side logic (RESTful microservices) and the
+content on the wire (XML or JSON documents) is pure data sent on transactional
+boundaries.
+
+CouchDB was designed specifically for this Web Client/Server era. It's a
+NoSQL database that communicates via HTTP and JSON. A database with built-in
+replication, version-based conflict detection, and change notification. A
+database whose views, queries, and procedures are written in JavaScript. A
+database that can host web applications itself.
+
+Now we're not suggesting that every web application is a suitable target for
+this approach, but a surprising number of small business and department-level
+applications formerly built using VisualBasic, Delphi, etc. are suitable
+targets for TIBET+CouchDB in a lightweight Client/Server configuration.
+
+---
+<img alt="TIBET+CouchDB" src="./images/couchdb_launch.png"/>
+---
+<div width="100%" align="center">TIBET+CouchDB Example</div><br/>
+
+The screen above shows a default TIBET project startup page but a closer look
+shows this application launched directly from CouchDB with no application
+server or other components required. TIBET handles the client logic, including
+running offline if needed. CouchDB handles the session, storage, clustering, and
+replication. Put it behind NGINX as a reverse proxy and you're good to go.
+
+**Combining TIBET with CouchDB makes good technical and business sense.**
+
+CouchDB provides scalability, clustering, versioning, replication, and change
+notification. TIBET provides a framework powerful enough to build pure
+Client/Server web applications.
+
+With fewer moving parts your development, deployment, and production operation
+are simplified. With a more distributed architecture you get increased
+scalability, increased fault tolerance, faster development, and lower total cost
+of ownership. With TIBET's development approach you can progress seamlessly from
+prototype to production, from demo app to department app to Cloud app.
+
+<a name="recipes" href="#"></a>
 # cookbook
 
 <a name="starting" href="#"></a>
-#### Getting Started
+### Getting Started
 
 <a name="install" href="#"></a>
-##### Installing CouchDB
+#### Installing CouchDB
 
 For local development purposes you can install the latest CouchDB for your
 platform by following the instructions at the <a target="_blank"
@@ -167,7 +171,7 @@ $ curl -X GET http://127.0.0.1:5984
 ```
 
 <a name="clone" href="#"></a>
-##### Creating A TIBET+CouchDB (CouchDB-bootable) Project
+#### Creating A TIBET+CouchDB (CouchDB-bootable) Project
 
 TIBET+CouchDB projects are built using TIBET's standard `tibet clone`/`tibet
 init` approach. Simply add `--dna couch` to get a CouchDB-bootable project:
@@ -184,10 +188,10 @@ $ tibet init
 
 
 <a name="db" href="#"></a>
-#### Database Operations
+### Database Operations
 
 <a name="confirmcouch" href="#"></a>
-##### Confirming CouchDB Is Running
+#### Confirming CouchDB Is Running
 
 Use `curl` or a similar command to confirm CouchDB is accessible:
 
@@ -198,7 +202,7 @@ $ curl -X GET http://127.0.0.1:5984
 ```
 
 <a name="createprojdb" href="#"></a>
-##### Creating A Project Database
+#### Creating A Project Database
 
 Use the `tibet couch createdb` command to construct the project database.
 Replace `{{appname}}` with your application name or whatever you want as the
@@ -236,13 +240,13 @@ export COUCH_PASS={password}
 
 
 <a name="pushapp" href="#"></a>
-##### Pushing Your App To CouchDB
+#### Pushing Your App To CouchDB
 
 To store your application code in CouchDB for execution you need to push your
 application to the database. Before you can push and successfully launch your
 application however you need to marshal the various resources necessary.
 
-###### Application Resources
+##### Application Resources
 
 If you'll be launching out of CouchDB using a production (build) profile you'll
 need to do a `tibet build` of your application to create the proper packages.
@@ -251,7 +255,7 @@ need to do a `tibet build` of your application to create the proper packages.
 tibet build
 ```
 
-###### Library Resources
+##### Library Resources
 
 To ensure all the various library packages are available for use by your
 application you need to use `tibet freeze` to ensure a copy of the
@@ -275,7 +279,7 @@ application loaded at http://127.0.0.1:5984/{{db_name}}/_design/{{appname}}
 ```
 
 <a name="removedb" href="#"></a>
-##### Removing Your Project Database
+#### Removing Your Project Database
 
 Before proceeding...are you SURE?
 
@@ -295,7 +299,7 @@ database removed.
 
 
 <a name="appincouch" href="#"></a>
-##### Viewing The CouchDB Design Document
+#### Viewing The CouchDB Design Document
 
 When you push your application code to CouchDB it is stored in the form of a
 CouchDB design document. You can view this document by navigating to a URL of
@@ -314,24 +318,24 @@ lifting for you.
 
 
 <a name="dev" href="#"></a>
-#### Development
+### Development
 
 <a name="start" href="#"></a>
-##### Running Your CouchDB App
+#### Running Your CouchDB App
 
 There are actually three (3) ways to run your application: from the file system,
 via the TDS, and via CouchDB. The easiest during development is to leverage the
 TDS and then push to your CouchDB database for testing but we'll cover all
 three here.
 
-###### File Launch
+##### File Launch
 
 To run from the file system you'll need to follow the instructions found in the
 <a target="_blank" href="TIBET-Zero-Server#startzero">Zero Server</a> document.
 Your CouchDB project can be run (subject to JSON data access) from the file
 system provided you are using TIBET's virtual URIs.
 
-###### CouchDB Launch
+##### CouchDB Launch
 
 Launching your application directly from CouchDB is a simple matter of accessing
 `http://127.0.0.1:5984/{{db_name}}/_design/{{appname}}/index.html` from a
@@ -342,7 +346,7 @@ store a copy in the project database.
 ---
 <div width="100%" align="center">TIBET+CouchDB Example</div><br/>
 
-###### TIBET Data Server (TDS) Launch
+##### TIBET Data Server (TDS) Launch
 
 While TIBET can be configured to automatically push new changes on the file
 system into the database we think it's a better idea to develop
@@ -384,7 +388,7 @@ info: {{appname}} 0.1.0 (development) running on TIBET at http://127.0.0.1:1407
 
 
 <a name="freeze" href="#"></a>
-##### Freezing TIBET Library Code
+#### Freezing TIBET Library Code
 
 Normally you develop with TIBET being pulled into your application via a link to
 the standard `node_modules` directory. Pushing all of this directory into your
@@ -406,7 +410,7 @@ updating project lib_root setting...
 ```
 
 <a name="thaw" href="#"></a>
-##### Thawing TIBET Library Code
+#### Thawing TIBET Library Code
 
 If you want to return your project to working with a dynamic version of TIBET
 you can `thaw` it via the `tibet thaw` command. Note that because it removes
@@ -420,7 +424,7 @@ Application thawed. TIBET now boots from node_modules.
 ```
 
 <a name="workflow" href="#"></a>
-##### Adding Workflow Support
+#### Adding Workflow Support
 
 TIBET's CouchDB integration also includes a lightweight workflow engine as part
 of the <a target="_blank" href="TIBET-Server">TIBET Data Server (TDS)</a> known
@@ -438,7 +442,12 @@ Workflow System (TWS)</a> for details.
 
 
 <a name="cors" href="#"></a>
-##### Adding CORS Support
+#### Adding CORS Support
 
 See `https://github.com/pouchdb/add-cors-to-couchdb`
+
+---
+
+<a name="coder" href="#"></a>
+# code
 
