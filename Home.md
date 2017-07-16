@@ -186,20 +186,20 @@ linter, and other quality-control tools.
 
 <br/>
 
-### TIBET CLI
+## TIBET CLI
 
 The `tibet` command gives you access to development tools covering everything
 from project creation through project deployment via an extensible command set.
 
 A brief overview of some of the more interesting commands helps illustrate.
 
-#### tibet help
+### tibet help
 
 <img alt="tibet help" src="./wiki/images/cli_overview.png"/>
 
 <div width="100%" align="center">tibet help</div><br/>
 
-#### tibet test
+### tibet test
 
 Unlike common task runners, the `tibet` command interacts with your running
 application, allowing it to leverage reflection and other TIBET logic to
@@ -216,7 +216,7 @@ the same line and change the leading `tibet test` to `:test` and you can run the
 same tests client-side via the <a href="TIBET-Console">TIBET Developer Console
 (TDC)</a>.
 
-#### tibet reflect
+### tibet reflect
 
 Similarly, the `tibet reflect` command loads your application and produces
 information from the TIBET OO subsystem's reflection APIs. **`tibet reflect`
@@ -227,7 +227,7 @@ applicaion's types, methods, and documentation just as easily:
 
 <div width="100%" align="center">tibet reflect</div><br/>
 
-#### tibet apropos
+### tibet apropos
 
 The TIBET CLI also helps you learn, develop, and onboard developers more
 quickly.
@@ -251,13 +251,13 @@ application code.
 
 <br/>
 
-### Sherpa&#8482;
+## Sherpa&#8482;
 
 TIBET Sherpa&#8482; provides an immersive development experience that eliminates
 reloads and streamlines development with a revolutionary prototype-to-production
 workflow.
 
-#### In-Browser
+### In-Browser
 
 When you launch your application using a development profile the Sherpa will
 load and activate your application, indicating its presence with a small
@@ -273,7 +273,7 @@ quickly review your application without visual clutter. The Sherpa's color
 scheme is also intentionally gray-scale to avoid distration.
 
 
-#### Immersive
+### Immersive
 
 With a UI designed around the concept of a heads-up display or HUD, the Sherpa
 lets you interact with your application while it runs, adding tags, types, data
@@ -290,7 +290,7 @@ server-side changes you make from your favorite file editor. (We're not giving
 up `vim` any time soon :)).
 
 
-#### Fine-Grained
+### Fine-Grained
 
 Sherpa&#8482; revolutionizes your workflow by eliminating file-centric
 thinking and focusing you on fine-grained editing specific to the task at
@@ -311,7 +311,7 @@ of the wire and TIBET will simply track those changes if you desire without
 actually processing them. You can then choose to ingest server-side changes,
 push client-side changes, or discard them as you see fit.
 
-#### Test-Centric
+### Test-Centric
 
 Every new TIBET application comes with basic unit tests ready to run. As you add
 new components via TIBET's tools they automatically create test files to go
@@ -337,7 +337,7 @@ the TIBET toolbar, or use the TDC to run the `:test` command with more control:
 
 <div width="100%" align="center">Sherpa&#8482; Test Execution</div><br/>
 
-#### Powerful
+### Powerful
 
 The Sherpa's underlying functionality is provided by the <a
 href="TIBET-Shell">TIBET Shell (TSH)</a>, our Unix-inspired command language for
@@ -404,7 +404,7 @@ the TIBET Workflow System.
 
 <br/>
 
-### TIBET Data Server (TDS)
+## TIBET Data Server (TDS)
 
 For projects without an existing investment in a server technology or those
 looking to migrate to a Node.js-based solution we provide the <a
@@ -427,7 +427,7 @@ management, TIBET CLI invocation, TIBET Workflow System
 features, administrative APIs, and more.
 
 
-### TIBET+CouchDB
+## TIBET+CouchDB
 
 For applications suited to a NoSQL database <a href="TIBET-CouchDB"
 target="_blank">TIBET+CouchDB</a> is a compelling solution. CouchDB's
@@ -464,7 +464,7 @@ coupled with the TDS's `tasks` plugin the combination of TIBET+CouchDB yields
 what we call the TIBET Workflow System.
 
 
-### TIBET Workflow System (TWS)
+## TIBET Workflow System (TWS)
 
 The <a target="_blank"
 href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Workflow">TIBET
@@ -475,7 +475,7 @@ CouchDB documents hold the definitions of your workflows, their tasks, and job
 requests. Submitting a job document triggers the engine and activates the tasks
 associated with the job's target workflow.
 
-#### Job Activation
+### Job Activation
 
 In response to storage of a job document CouchDB's changes feed notifies
 observers and the TDS `tasks` plugin takes over, triggering job execution. The
@@ -490,7 +490,7 @@ document so no job state is ever lost.
 
 <div width="100%" align="center">TIBET Workflow System</div><br/>
 
-#### Job Submission
+### Job Submission
 
 Below we show a `sample.json` document targeting the `sample` workflow (which
 has a single task, send an email). The parameters for the email shown on the
@@ -534,7 +534,7 @@ server independent.
 
 <br/>
 
-#### TIBET+Electron
+## TIBET+Electron
 
 Electron is a platform built from a combination of Node.js and Chrome, giving
 you access to the "server-side" functionality of Node.js and the "client-side"
@@ -570,14 +570,14 @@ and TIBET Summit&#8482;.
 
 <br/>
 
-#### The Tag Store&#8482;
+## The Tag Store&#8482;
 
 The Tag Store&#8482; will provide an easy way to share tags across your
 internal projects or with the public TIBET community. The Tag Store
 will further extend TIBET's CouchDB integration and provide both Sherpa and CLI
 access to project tags and other resources.
 
-#### TIBET Summit&#8482;
+## TIBET Summit&#8482;
 
 TIBET Summit&#8482; will let you deploy your full-stack TIBET applications
 (TIBET+TDS+CouchDB) directly to a set of hosted servers configured specifically
@@ -592,7 +592,7 @@ deploy changes directly from the Cloud.
 <a name="reading" href="#"></a>
 # Additional Reading
 
-### Concepts
+## Concepts
 
 The <a href="https://github.com/TechnicalPursuit/TIBET/wiki"
 target="_blank">TIBET Wiki</a> provides extensive tutorials,
@@ -600,14 +600,14 @@ whitepapers, and other conceptual and design documentation. We strongly
 recommend you take a few minutes to scan it.
 
 <a name="tutorials" href="#"></a>
-### Tutorials
+## Tutorials
 
 - <a href="TIBET-Quickstart-Guide"
   target="_blank">TIBET Quickstart Guide</a> - Hello World! for TIBET developers.
 
 
 <a name="guidelines" href="#"></a>
-### Guidelines
+## Guidelines
 
 - <a href="TIBET-FAQ" target="_blank">TIBET FAQ</a> - Answers to common
   TIBET-related questions.
@@ -621,7 +621,7 @@ TIBET source.
   Solutions to keep you developing smoothly.
 
 <a name="whitepapers" href="#"></a>
-### White Papers
+## White Papers
 
 - <a href="http://www.technicalpursuit.com/docs/TheZenOfTIBET.pdf"
   target="_blank">The Zen Of TIBET</a> - The problems, principles, and
@@ -634,16 +634,16 @@ target="_blank">The Axes Of TIBET</a> - Comparing web architecture and authoring
 target="_blank">The Origins Of TIBET</a> - The evolution of TIBET from 1997 to
 the present.
 
-### Command Line
+## Command Line
 
 Use `tibet help` for more information on the TIBET CLI and the available command
 set for your version, or check out the full <a
 href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Command-Line"
 target="_blank">TIBET CLI</a> documentation on the wiki.
 
-### API Docs
+## API Docs
 
-#### `tibet reflect`
+### `tibet reflect`
 
 API documentation is generated for your TIBET version via `tibet reflect` at
 the command line and via `:reflect` from within the <a
@@ -651,7 +651,7 @@ href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Shell"
 target="_blank">TIBET Shell</a>. TIBET's `reflect` options can output type
 lists, method lists, or individual object documentation.
 
-#### `tibet apropos`
+### `tibet apropos`
 
 To explore TIBET functionality use the `tibet apropos` command
 or `:apropos` from the <a
@@ -660,7 +660,7 @@ target="_blank">TIBET Shell</a>. The `apropos` feature scans method names and
 comments for matching terms, letting you search TIBET for functionality that
 relates to a topic.
 
-### Your Docs
+## Your Docs
 
 **`tibet reflect` and `tibet apropos` work on your code as well.**
 
