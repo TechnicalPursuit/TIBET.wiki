@@ -1,4 +1,4 @@
----
+<img alt="Conventions" src="./images/framing.png" height="128px" width="128px"/>
 
 <a name="wins" href="#"></a>
 # wins
@@ -9,48 +9,7 @@
 - Smarter development tools can be created.
 - Support can be more focused and effective.
 
----
-
-<a name="intro" href="#"></a>
-# intro
-
-Convention over configuration. It's what set Rails apart and a central
-difference between frameworks and libraries (the other being
-frameworks tend to call your code, not the other way around).
-
-Frameworks with strong conventions are often referred to as "opinionated". We
-prefer to think in terms of "organizing".
-
-Large applications and long-lived applications will, in the absence of
-strong organizing principles, become difficult to maintain over time. Good
-conventions provide a set of organizing principles, helping you build
-maintainable code naturally.
-
-<img alt="LateBindAllTheThings" src="./wiki/images/latebindallthethings.png"/>
-
-TIBET's conventions center around a few key principles:
-
-- **Separate library and application concerns.** TIBET treats library code and
-  application code separately including rooting them on `TP` vs.
-  `APP` and loading them in separate phases.
-- **Names matter.** If two things are the same they should have the same name.
-  If they're similar they should have similar names. If they're different they
-  should have different names. Nothing is more confusing than poor or
-  inconsistent names.
-- **Patterns matter.** Names should follow predictable patterns so
-  programmers and tools have a good chance of guessing and/or generating them.
-  When you can guess what something will be named the result is a framework you
-  think of as "intuitive".
-- **Late bind all the things.** Alan Kay, who coined the term Object-Oriented,
-  <a target="_blank" href="http://userpage.fu-berlin.de/~ram/pub/pub_jf47ht81Ht/doc_kay_oop_en">said it consisted of three things</a>: messaging, encapsulation, and "extreme late
-  binding of all things". TIBET is heavily biased toward dynamic lookup patterns
-  which help support API level "late binding".
-- **Metadata -> Metaprogramming.** Lastly, TIBET focuses heavily on capturing
-  metadata for use in reflection, method dispatch, and tooling. Many of TIBET's
-  conventions and/or APIs are a direct result of a desire to capture or leverage
-  metadata.
-
-<a name="tl" href="#"></a>
+<a name="tldr" href="#"></a>
 # tl;dr
 
 TIBET uses a number of conventions and coding standards that are specifically
@@ -95,39 +54,82 @@ successful TIBET developer.
 
 ---
 
-<a name="details" href="#"></a>
-## details
+<a name="toc" href="#"></a>
+## contents
 
-#### [Conventions Cookbook](#cookbook)
+## [concepts](#intro)
 
-##### [Files](#files1)
+## [cookbook](#recipes)
+
+#### [Files](#files1)
 - [Keep types in their own file](#typefiles)
 - [Keep type CSS in its own file](#cssfiles)
 - [Consider using "component bundles"](#tagbundles)
 
-##### [Names](#naming1)
+#### [Names](#naming1)
 - [Use the source :)](#usesource)
 - [Use TIBET's method name pattern](#namemethods)
 - [Use TIBET's primitive name pattern](#nameprimitives)
 
-##### [Coding](#coding1)
+#### [Coding](#coding1)
 - [Use the source (part deux)](#usesource2)
 - [Use TIBET coding standards](#codingstds)
 
-##### [Simplifying](#simplifying1)
+#### [Simplifying](#simplifying1)
 - [Use the `APP` root to separate application code](#useapp)
 - [Use `defineHandler` to simplify event handing](#usehandlers)
 
+## [code](#coder)
+
 ---
 
-<a name="cookbook" href="#"></a>
+<a name="intro" href="#"></a>
+# concepts
+
+Convention over configuration. It's what set Rails apart and a central
+difference between frameworks and libraries (the other being
+frameworks tend to call your code, not the other way around).
+
+Frameworks with strong conventions are often referred to as "opinionated". We
+prefer to think in terms of "organizing".
+
+Large applications and long-lived applications will, in the absence of
+strong organizing principles, become difficult to maintain over time. Good
+conventions provide a set of organizing principles, helping you build
+maintainable code naturally.
+
+<img alt="LateBindAllTheThings" src="./wiki/images/latebindallthethings.png"/>
+
+TIBET's conventions center around a few key principles:
+
+- **Separate library and application concerns.** TIBET treats library code and
+  application code separately including rooting them on `TP` vs.
+  `APP` and loading them in separate phases.
+- **Names matter.** If two things are the same they should have the same name.
+  If they're similar they should have similar names. If they're different they
+  should have different names. Nothing is more confusing than poor or
+  inconsistent names.
+- **Patterns matter.** Names should follow predictable patterns so
+  programmers and tools have a good chance of guessing and/or generating them.
+  When you can guess what something will be named the result is a framework you
+  think of as "intuitive".
+- **Late bind all the things.** Alan Kay, who coined the term Object-Oriented,
+  <a target="_blank" href="http://userpage.fu-berlin.de/~ram/pub/pub_jf47ht81Ht/doc_kay_oop_en">said it consisted of three things</a>: messaging, encapsulation, and "extreme late
+  binding of all things". TIBET is heavily biased toward dynamic lookup patterns
+  which help support API level "late binding".
+- **Metadata -> Metaprogramming.** Lastly, TIBET focuses heavily on capturing
+  metadata for use in reflection, method dispatch, and tooling. Many of TIBET's
+  conventions and/or APIs are a direct result of a desire to capture or leverage
+  metadata.
+
+<a name="recipes" href="#"></a>
 # cookbook
 
 <a name="files1" href="#"></a>
-#### Files
+### Files
 
 <a name="typefiles" href="#"></a>
-##### Keep types in their own file
+#### Keep types in their own file
 
 While not required, TIBET will work more effectively if you avoid having more
 than one type per file. The TIBET CLI commands such as `tibet type` will
@@ -139,7 +141,7 @@ avoid any extra HTTP overhead that might otherwise occur from having numerous
 type files.
 
 <a name="cssfiles" href="#"></a>
-##### Keep type CSS in its own file
+#### Keep type CSS in its own file
 
 For easier authoring it's better to keep CSS specific to a particular tag type
 in a unique file named to match the type. As with many other file-level
@@ -151,7 +153,7 @@ files and/or inline them to eliminate any HTTP overhead that might otherwise
 occur as a result of keeping your type's CSS in a separate file.
 
 <a name="tagbundles" href="#"></a>
-##### Consider using "component bundles"
+#### Consider using "component bundles"
 
 To help with potentially sharing tags and other components across projects via
 the `tibet publish` and `tibet install` commands, consider keeping all assets
@@ -160,10 +162,10 @@ directory.
 
 
 <a name="naming1" href="#"></a>
-#### Names
+### Names
 
 <a name="usesource" href="#"></a>
-##### Use the source :)
+#### Use the source :)
 
 The full TIBET library with all extensions, addons, and optional namespaces,
 comprises over 330k lines of heavily commented code (a 55/45 code-to-comment
@@ -177,7 +179,7 @@ the TIBET code. If at all possible try to leverage that when creating new code.
 `tibet reflect` and `tibet apropos` are particularly useful for this purpose.
 
 <a name="namemethods" href="#"></a>
-##### Use TIBET's method name pattern
+#### Use TIBET's method name pattern
 
 TIBET uses a common pattern for naming functions and methods, one largely
 inspired by Smalltalk and Objective-C, languages which provide for reasonably
@@ -211,7 +213,7 @@ Just invert the process. If you split `atPut` on word boundaries you arrive back
 at `at: x put: y`, which makes it easy to remember where `index` and `value` go.
 
 <a name="nameprimitives" href="#"></a>
-##### Use TIBET's primitive name pattern
+#### Use TIBET's primitive name pattern
 
 The TIBET platform uses several hundred lower-level functions to create an
 insulating layer between TIBET and the underlying browsers in which it runs. We
@@ -232,10 +234,10 @@ any APP-level primitives you create we recommend following a similar convention.
 
 
 <a name="coding1" href="#"></a>
-#### Coding
+### Coding
 
 <a name="usesource2" href="#"></a>
-##### Use the source (part deux)
+#### Use the source (part deux)
 
 One of the central tenets of TIBET is that the library should provide 80% of
 your functionality and you should provide the 20% specific to your application.
@@ -249,7 +251,7 @@ the library for objects, methods, and primitives that may already do what you
 need.
 
 <a name="codingstds" href="#"></a>
-##### Use TIBET coding standards
+#### Use TIBET coding standards
 
 See
 [TIBET-For-JavaScript-Programmers](https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-For-JavaScript-Programmers)
@@ -280,10 +282,10 @@ Additional standards such as placing your method comments for better reflection
 and tooling and numerous other hints are also described in those documents.
 
 <a name="simplyfing1" href="#"></a>
-#### Simplifying
+### Simplifying
 
 <a name="usetools" href="#"></a>
-##### Use TIBET's tools to simplify development
+#### Use TIBET's tools to simplify development
 
 As a full-stack solution that includes both a full suite of command line tools
 and a browser-based IDE, TIBET provides you with a lot of tooling to help
@@ -303,7 +305,7 @@ command is run for you and the new assets are automatically patched into your
 running application.
 
 <a name="useapp" href="#"></a>
-##### Use the `APP` root to separate application code
+#### Use the `APP` root to separate application code
 
 Unlike other libraries or frameworks, TIBET relies on a strong separation
 between framework code and application code. This separation is leveraged in
@@ -327,7 +329,7 @@ reload of TIBET framework code, dramatically reducing load times and network
 overhead.
 
 <a name="usehandlers" href="#"></a>
-##### Use `defineHandler` to simplify event handling
+#### Use `defineHandler` to simplify event handling
 
 One of the more powerful features of TIBET is what we call the "responder
 chain", the set of implicit event handlers in place for any signal which occurs.
@@ -344,7 +346,7 @@ event, and the current application state. This is all handled automatically, you
 never have to explicitly observe or ignore individual UI elements.
 
 <a name="usepatterns" href="#"></a>
-##### Use TIBET patterns to simplify code
+#### Use TIBET patterns to simplify code
 
 From `get` and `set` to `callNextMethod` and `callBestMethod`, TIBET is full of
 prebuilt patterns and method lookups that can dramatically simplify coding.
@@ -362,3 +364,9 @@ TIBET pattern methods cover a wide range of functionality, usually in pairs:
 
 Leveraging these and other common TIBET methods allow your objects to fit
 quickly into the overall TIBET ecosystem.
+
+---
+
+<a name="coder" href="#"></a>
+# code
+
