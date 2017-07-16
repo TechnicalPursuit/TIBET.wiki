@@ -14,8 +14,7 @@
 <a name="tldr" href="#"></a>
 # tl;dr
 
-Your coding standard is the one your tools enforce. Here are ours (tools and
-standards that is :)).
+Your coding standard is the one your tools enforce. Here are ours.
 
 ### Running The Linters
 
@@ -60,11 +59,11 @@ We run `stylelint` to keep our styles clean. See [TIBET's `.stylelintrc` file](h
 <a name="toc" href="#"></a>
 # contents
 
-### [concepts](#intro)
+## [concepts](#intro)
 
-### [cookbook](#recipes)
+## [cookbook](#recipes)
 
-#### [JavaScript](#javascript1)
+### [JavaScript](#javascript1)
 
 - [Write fully-bracketed code.](#brackets)
 - [Terminate every line with a semi-colon.](#semicolons)
@@ -85,7 +84,7 @@ We run `stylelint` to keep our styles clean. See [TIBET's `.stylelintrc` file](h
 - [Using `get()` vs. `$get()`](#get)
 - [Using get('lastname') vs. getLastname()](#getexpanded)
 
-#### [XHTML](#xhtml1)
+### [XHTML](#xhtml1)
 
 - [Use an HTML5 DOCTYPE.](#doctype)
 - [Use well-formed XHTML.](#wellformed)
@@ -99,7 +98,7 @@ We run `stylelint` to keep our styles clean. See [TIBET's `.stylelintrc` file](h
 - [Namespace-qualify your extensions.](#nsqualify)
 - [Use a well-formed checker.](#checker)
 
-#### [DOM](#dom1)
+### [DOM](#dom1)
 
 - [Don’t assume a node is an element.](#nodes)
 - [Don’t assume namespace handling is correct.](#namespaces)
@@ -108,7 +107,7 @@ We run `stylelint` to keep our styles clean. See [TIBET's `.stylelintrc` file](h
 - [Leverage XSLT.](#xslt)
 - [Encapsulate, encapsulate, encapsulate.](#domwrappers)
 
-#### [CSS](#css1)
+### [CSS](#css1)
 
 - [Use a CSS "reset" baseline.](#cssreset)
 - [Don’t rely on traditional CSS "hacks/filters" based on bugs.](#nohacks)
@@ -117,7 +116,7 @@ We run `stylelint` to keep our styles clean. See [TIBET's `.stylelintrc` file](h
 - [Use `cellspacing="0"` on `<table>` and CSS for the rest.](#cellspacing)
 - [Read great books on modern CSS3 techniques.](#read)
 
-### [code](#coder)
+## [code](#coder)
 
 ---
 
