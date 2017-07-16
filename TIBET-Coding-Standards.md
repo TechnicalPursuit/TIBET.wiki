@@ -1,5 +1,4 @@
-<img alt="Coding Standards" src="./images/precision.png" height="128px"
-width="128px"/>
+<img alt="Coding Standards" src="./images/precision.png" height="128px" width="128px"/>
 
 <a name="wins" href="#"></a>
 # wins
@@ -18,41 +17,41 @@ width="128px"/>
 Your coding standard is the one your tools enforce. Here are ours (tools and
 standards that is :)).
 
-#### Running The Linters
+### Running The Linters
 
 `tibet lint` acts as a front-end to multiple linters such as `eslint` and
 `stylelint`. It also leverages configuration and package data to
 focus its efforts on files your project actually uses (use `--scan` to force a
 full scan of your project directory).
 
-##### To lint your JavaScript, JSON, CSS, Less, XHTML, XML:
+#### To lint your JavaScript, JSON, CSS, Less, XHTML, XML:
 
 ```
 tibet lint [--scan]
 ```
 
-##### To lint your JavaScript comments...you wrote comments right? :
+#### To lint your JavaScript comments...you wrote comments right? :
 
 ```
 tibet doclint   # :doclint
 ```
 
 
-#### JavaScript (ESLint)
+### JavaScript (ESLint)
 
 We use `eslint` to enforce JavaScript standards. See [TIBET's `.eslintrc`
 file](https://github.com/TechnicalPursuit/TIBET/blob/develop/.eslintrc) for
 details.
 
-#### JSON (require/JSON.parse)
+### JSON (require/JSON.parse)
 
 The `tibet lint` command loads/parses JSON files to ensure they're well-formed.
 
-#### XHTML/XML (xmllint, Xerces)
+### XHTML/XML (xmllint, Xerces)
 
 The `tibet lint` command checks all XML is well-formed. No validation is done.
 
-#### CSS/Less (stylelint)
+### CSS/Less (stylelint)
 
 We run `stylelint` to keep our styles clean. See [TIBET's `.stylelintrc` file](https://github.com/TechnicalPursuit/TIBET/blob/develop/.stylelintrc) for details.
 
@@ -61,13 +60,11 @@ We run `stylelint` to keep our styles clean. See [TIBET's `.stylelintrc` file](h
 <a name="toc" href="#"></a>
 # contents
 
-#### [code](#coder)
+### [concepts](#intro)
 
-#### [concepts](#intro)
+### [cookbook](#recipes)
 
-#### [cookbook](#recipes)
-
-##### [JavaScript](#javascript1)
+#### [JavaScript](#javascript1)
 
 - [Write fully-bracketed code.](#brackets)
 - [Terminate every line with a semi-colon.](#semicolons)
@@ -88,7 +85,7 @@ We run `stylelint` to keep our styles clean. See [TIBET's `.stylelintrc` file](h
 - [Using `get()` vs. `$get()`](#get)
 - [Using get('lastname') vs. getLastname()](#getexpanded)
 
-##### [XHTML](#xhtml1)
+#### [XHTML](#xhtml1)
 
 - [Use an HTML5 DOCTYPE.](#doctype)
 - [Use well-formed XHTML.](#wellformed)
@@ -102,7 +99,7 @@ We run `stylelint` to keep our styles clean. See [TIBET's `.stylelintrc` file](h
 - [Namespace-qualify your extensions.](#nsqualify)
 - [Use a well-formed checker.](#checker)
 
-##### [DOM](#dom1)
+#### [DOM](#dom1)
 
 - [Don’t assume a node is an element.](#nodes)
 - [Don’t assume namespace handling is correct.](#namespaces)
@@ -111,7 +108,7 @@ We run `stylelint` to keep our styles clean. See [TIBET's `.stylelintrc` file](h
 - [Leverage XSLT.](#xslt)
 - [Encapsulate, encapsulate, encapsulate.](#domwrappers)
 
-##### [CSS](#css1)
+#### [CSS](#css1)
 
 - [Use a CSS "reset" baseline.](#cssreset)
 - [Don’t rely on traditional CSS "hacks/filters" based on bugs.](#nohacks)
@@ -120,35 +117,7 @@ We run `stylelint` to keep our styles clean. See [TIBET's `.stylelintrc` file](h
 - [Use `cellspacing="0"` on `<table>` and CSS for the rest.](#cellspacing)
 - [Read great books on modern CSS3 techniques.](#read)
 
----
-
-<a name="coder" href="#"></a>
-# code
-
-All code in TIBET conforms to the standard enforced by the tools leveraged by
-`tibet lint`. That said, a few representative files include:
-
-- `~lib/cmd/make/build.js`                  (tibet make cmd)
-- `~lib/dna/default/plugins/proxy.js`       (TDS plugin)
-- `~lib/src/tibet/kernel/TIBETLogging.js`   (kernel file)
-
-#### JavaScript (ESLint)
-
-We use `eslint` to enforce JavaScript standards. See [TIBET's `.eslintrc`
-file](https://github.com/TechnicalPursuit/TIBET/blob/develop/.eslintrc) for
-details.
-
-#### JSON (require/JSON.parse)
-
-The `tibet lint` command loads/parses JSON files to ensure they're well-formed.
-
-#### XHTML/XML (xmllint, Xerces)
-
-The `tibet lint` command checks all XML is well-formed. No validation is done.
-
-#### CSS/Less (stylelint)
-
-We run `stylelint` to keep our styles clean. See [TIBET's `.stylelintrc` file](https://github.com/TechnicalPursuit/TIBET/blob/develop/.stylelintrc) for details.
+### [code](#coder)
 
 ---
 
@@ -184,9 +153,9 @@ them or leave them, if you "use the source" you'll see them in TIBET.
 # cookbook
 
 <a name="javascript1" href="#"></a>
-### JavaScript
+## JavaScript
 
-#### Bug Avoidance
+### Bug Avoidance
 
 This first section of standards is strongly recommended since they focus on
 habits that will help you avoid a number of common JavaScript coding traps.
@@ -197,7 +166,7 @@ requirements. Write JavaScript like it was some other language and you’ll pay
 the price.
 
 <a name="brackets" href="#"></a>
-##### Write fully-bracketed code.
+#### Write fully-bracketed code.
 
 One of the frequent errors when using C-style languages is adding statements to
 an `if` or `while` statement when that statement has not been fully bracketed.
@@ -220,7 +189,7 @@ if (foo.equalTo(bar))
 ```
 
 <a name="semicolons" href="#"></a>
-##### Terminate every line with a semi-colon.
+#### Terminate every line with a semi-colon.
 
 JavaScript’s automatic semicolon insertion feature can cause hard-to-find bugs.
 Modern compression and obfuscation tools strip whitespace, including newlines,
@@ -237,7 +206,7 @@ var myFunc = function () {
 ```
 
 <a name="vars" href="#"></a>
-##### Declare local variables explicitly.
+#### Declare local variables explicitly.
 
 Variables in JavaScript are scoped at either the function or global level. If a
 variable is declared it will be functionally scoped. Undeclared variable
@@ -260,7 +229,7 @@ count = 1;
 Your goal should be to have zero global variables leaking from your code.
 
 <a name="vartop" href="#"></a>
-##### Place 'var' statements at the top of each function.
+#### Place 'var' statements at the top of each function.
 
 One of the common misconceptions about JavaScript is that because its syntax
 is very C-like its behavior is as well. This is not the case. The following
@@ -297,7 +266,7 @@ function myFunc() {
 Our recommendation is write the code the way the JavaScript engine will run it.
 
 <a name="lvalues" href="#"></a>
-##### Don't use parameters as LVALUEs.
+#### Don't use parameters as LVALUEs.
 
 Older browsers can exhibit serious problems when a non-null parameter value is
 an LVALUE. You should always create a separate `var` for any parameter whose
@@ -326,7 +295,7 @@ var myFunction = function (paramA, paramB) {
 ```
 
 <a name="testfuncs" href="#"></a>
-##### Use test functions for null, undefined, and isNaN.
+#### Use test functions for null, undefined, and isNaN.
 
 JavaScript's automatic type conversions can cause problems when tests are done
 with non-Boolean values, values like `[]`, `0`, `''`, (but not `{}`) which
@@ -360,7 +329,7 @@ if (param === null || param === undefined) {
 ```
 
 <a name="identity" href="#"></a>
-##### Don't test equality when identity will work.
+#### Don't test equality when identity will work.
 
 Using `==` will trigger automatic type conversion in JavaScript, and the results
 are often unexpected. Use `===` whenever possible.
@@ -410,7 +379,7 @@ if (x == y) {
 ```
 
 <a name="equality" href="#"></a>
-##### Use test functions for equality checks.
+#### Use test functions for equality checks.
 
 JavaScript's `==` and `===` operators don't always operate as you might expect.
 
@@ -447,7 +416,7 @@ proxy objects which we've found to be invaluable in certain designs. Use it as
 needed.
 
 <a name="singlequot" href="#"></a>
-##### Use single quotes for JavaScript strings.
+#### Use single quotes for JavaScript strings.
 
 HTML and XHTML use double quotes for attribute values. Since markup generation
 is a common task you should make it easier by using single quotes for
@@ -471,7 +440,7 @@ var theString = "Hi there.";
 ```
 
 <a name="nevertrust" href="#"></a>
-##### Never trust the browser: encapsulate.
+#### Never trust the browser: encapsulate.
 
 We wish we could say calling native browser functions or accessing native
 properties directly was a solid, robust approach to client-side
@@ -498,7 +467,7 @@ A function call is the cheapest insurance policy you
 can buy to protect your code's future.
 
 <a name="linter" href="#"></a>
-##### Run a linter.
+#### Run a linter.
 
 Catching a missing var declaration, or a property assignment to a keyword you
 overlooked, or a window method (status is a common one), etc. can save you a
@@ -510,10 +479,10 @@ fact, TIBET's project templates all have prebuilt ESLint configuration files
 that reflect TIBET's style.
 
 <a name="styleformat" href="#"></a>
-#### Style & Format
+### Style & Format
 
 <a name="pickone" href="#"></a>
-##### Pick a standard and enforce it.
+#### Pick a standard and enforce it.
 
 Programmers can argue about whitespace and code formatting all day long. These
 arguments are not particularly useful. What _is_ useful is picking a single
@@ -522,7 +491,7 @@ strategy and _enforcing it_ via automated tools your team can't avoid using.
 We highly recommend that coding standards be enforced 'organizationally' :-).
 
 <a name="comment" href="#"></a>
-##### Write comments. Seriously.
+#### Write comments. Seriously.
 
 TIBET code is commented as if the next developer to work on it will a) be less
 experienced with the project, b) have no access to the original authors, c)
@@ -532,7 +501,7 @@ be ;).
 We write comments and documentation accordingly. You should too.
 
 <a name="commentinside" href="#"></a>
-##### Comment inside functions
+#### Comment inside functions
 
 TIBET is tooled for live, interactive, development. As a result we often reflect
 on objects and methods within a live running application. During development
@@ -553,12 +522,12 @@ is associated by mere position rather than actual containment.
 
 
 <a name="conventions" href="#"></a>
-##### Follow naming conventions.
+#### Follow naming conventions.
 
 Note, none of the conventions which follow are _currently_ enforced, however
 future TIBET lint checks are planned which will allow you verify conformance.
 
-###### Namespaces
+##### Namespaces
 
 Namespaces should be lowercase and descend from the top-level `TP` or `APP`
 global provided by the core TIBET framework.
@@ -586,15 +555,15 @@ you should be using the `APP` global:
 APP.mycorp.*
 ```
 
-###### Types
+##### Types
 
 Types should be named using CamelCaseNames with an initial capital letter.
 
-###### Constants
+##### Constants
 
 Constants should be named using ALL\_UPPERCASE names with underscores.
 
-###### Attributes
+##### Attributes
 
 If a property is private prefix it with a single dollar sign (`$`). Private means
 only the object/type in question should really be using that property or method.
@@ -612,7 +581,7 @@ access.
 TIBET further reserves a double dollar-sign (`$$`) prefix for internal variables.
 Use these at your own risk - they're never guaranteed between releases.
 
-###### Methods/Functions
+##### Methods/Functions
 
 Assume the function had a Smalltalk or Objective-C syntax where each parameter
 is named as in:
@@ -633,10 +602,10 @@ myObject.atPut(someIndex, someValue);   // TIBET
 ```
 
 <a name="tibetjs" href="#"></a>
-#### TIBET Specifics
+### TIBET Specifics
 
 <a name="gettersetter" href="#"></a>
-##### Using get('foo') and set('foo').
+#### Using get('foo') and set('foo').
 
 TIBET development accesses object attributes by calling
 `get()` or `set()` rather than doing a direct slot access.
@@ -674,7 +643,7 @@ In the later case TIBET will ensure that the value is actually changing and if
 so will automatically send a `Change` signal to any observers.
 
 <a name="get" href="#"></a>
-##### Using `get()` vs. `$get()`.
+#### Using `get()` vs. `$get()`.
 
 TIBET's `get()` and `set()` calls both take a first step of looking for a
 matching method which provides encapsulated access to the property in question.
@@ -707,7 +676,7 @@ The same approach should be used for setters. Within a setter call `$set()` to
 perform the actual slot update while retaining change notification support.
 
 <a name="getexpanded" href="#"></a>
-##### Using get('lastname') vs. getLastname().
+#### Using get('lastname') vs. getLastname().
 
 From a best-practice perspective TIBET coding standards suggest that you only
 call a fully-formed accessor method from within the type itself. This allows the
@@ -722,14 +691,14 @@ For more information about a variety of differences between regular JS and
 TIBET, see [TIBET For Javascript Programmers](TIBET-For-JavaScript-Programmers).
 
 <a name="xhtml1" href="#"></a>
-### (X)HTML
+## (X)HTML
 
 TIBET is an XML platform in part so we can verify markup using XML tools
 including well-formed checks and XMLSchema if desired. Using XML also allows us
 to seamlessly integrate common XML formats like RSS, KML, XMPP, XBRL, and other
 business and government standards.
 
-#### XHTML Standards
+### XHTML Standards
 
 As mentioned earlier and elsewhere, TIBET is an XHTML5 platform, not an HTML5
 one. That means our authoring standards for markup are grounded in writing
@@ -739,7 +708,7 @@ The markup standards provided here should help you keep your markup-related
 issues to a minimum and your applications running faster and more efficiently.
 
 <a name="doctype" href="#"></a>
-##### Use an HTML5 DOCTYPE.
+#### Use an HTML5 DOCTYPE.
 
 All HTML files should include a DOCTYPE which identifies their content accurately
 to the browser and ensures that you’re not running in "quirks mode". You should
@@ -751,7 +720,7 @@ you to use the Transitional entry:
 ```
 
 <a name="wellformed" href="#"></a>
-##### Use well-formed XHTML.
+#### Use well-formed XHTML.
 
 For your TIBET markup you must enforce an XHTML standard regarding markup
 structure. In other words, make your files well-formed XML with properly
@@ -765,20 +734,20 @@ In short:
 - empty elements also require end tags: `<foo/>` or `<foo></foo>` as needed.
 
 <a name="508" href="#"></a>
-##### Target Section 508 and other accessibility standards.
+#### Target Section 508 and other accessibility standards.
 
 Craft your markup to be as accessible as possible – even if you’re not currently
 working toward compliance with a particular accessibility standard.
 
 <a name="semantic" href="#"></a>
-##### Use semantic markup.
+#### Use semantic markup.
 
 There are almost 100 unique element types in the XHTML specification. Use the one
 that most closely matches the intended use. For example, use H1 thru H6 for
 heading-like content whenever possible, styling with CSS as needed.
 
 <a name="displaymode" href="#"></a>
-##### Use markup with the right display mode.
+#### Use markup with the right display mode.
 
 If you are going to use a more generic element, such as a `<div>` or `<span>`,
 use the one with the display mode closest to your requirements. In other word,
@@ -786,7 +755,7 @@ use `<div>` when you need block-level and `<span>` when you need inline
 rendering.
 
 <a name="datastructure" href="#"></a>
-##### Use markup with the right data structure.
+#### Use markup with the right data structure.
 
 * If you have tabular data by all means use a `<table>`.<br/>
 * If you have a list of values use a list of some form, either `<ul>` or `<ol>`.<br/>
@@ -795,21 +764,21 @@ rendering.
 Match the data structure of your model to markup suited to that structure.
 
 <a name="background" href="#"></a>
-##### Use a background `<div>`.
+#### Use a background `<div>`.
 
 Experience shows it’s a valuable technique to put all of your page content in an
 enclosing `<div>` element rather than having multiple children on the `<body>`
 element. The extra control you get seems to far outweight the cost.
 
 <a name="tbody" href="#"></a>
-##### Use a `<tbody>` in your `<table>` elements.
+#### Use a `<tbody>` in your `<table>` elements.
 
 Certain browsers exhibit subtle CSS bugs when you leave out the `<tbody>` in
 XHTML. If you’re going to use a `<table>` then use at least one `<tbody>` to
 contain its content.
 
 <a name="nocss" href="#"></a>
-##### Test your markup without CSS.
+#### Test your markup without CSS.
 
 When laying out the structure of your page you should test early/often with
 little or no CSS, allowing the markup’s natural structure to render into the
@@ -818,7 +787,7 @@ linearly down the page. This is not only a good test for keeping the markup
 semantically clear; it’s a great first-cut accessibility test.
 
 <a name="nsqualify" href="#"></a>
-##### Namespace-qualify your extensions.
+#### Namespace-qualify your extensions.
 
 If you’re going to extend the markup with additional elements or attributes be
 a good XML citizen and use a proper namespace declaration and qualifiers:
@@ -832,13 +801,13 @@ a good XML citizen and use a proper namespace declaration and qualifiers:
 ```
 
 <a name="checker" href="#"></a>
-##### Use a well-formed checker.
+#### Use a well-formed checker.
 
 Ensuring your markup is well-formed XHTML is key. Integrate a well-formed
 checker into your CI system or build process.
 
 <a name="dom1" href="#"></a>
-### DOM
+## DOM
 
 The XHTML you write defines a structure reflected in the Document Object Model
 or DOM. This structure is often a key player in the JavaScript you write, but
@@ -846,7 +815,7 @@ failing to follow a few simple coding standards here can cause you untold hours
 of debugging.
 
 <a name="nodes" href="#"></a>
-##### Don’t assume a node is an element.
+#### Don’t assume a node is an element.
 
 Perhaps the biggest source of bugs in DOM-related code comes from assuming that
 all nodes in the `.childNode` list for an element are themselves Elements. This
@@ -862,7 +831,7 @@ Always check using a node’s `.nodeType` to ensure it's type 1
 (`Node.ELEMENT_NODE`).
 
 <a name="namespaces" href="#"></a>
-##### Don’t assume JS namespace handling is correct.
+#### Don’t assume JS namespace handling is correct.
 
 At the time of this writing XML namespace support in the various browsers was
 spotty and error prone. Moreover it is inconsistent between the major browsers.
@@ -872,7 +841,7 @@ proprietary extensions to the XHTML you write, we recommend using wrapper
 functions to help ensure namespaces are properly dealt with.
 
 <a name="domiter" href="#"></a>
-##### Don’t manipulate the DOM while iterating over childNodes.
+#### Don’t manipulate the DOM while iterating over childNodes.
 
 Certain DOM collections (e.g. the `.childNodes` nodelist for an
 element) are mutable and cause problems if you alter an element’s structure
@@ -880,7 +849,7 @@ while iterating. The best approach is to either make a copy of the list or use
 traversal tied to a query such as `.nextSibling`.
 
 <a name="fragments" href="#"></a>
-##### Build UI in a non-windowed document and append once.
+#### Build UI in a non-windowed document and append once.
 
 Performance is significantly higher when avoiding UI reflow due to constant
 `.appendChild` calls. When using the DOM to construct UI elements, build them
@@ -891,14 +860,14 @@ not officially a standardized DOM call. It is supported in most major browser
 platforms now, though.
 
 <a name="xslt" href="#"></a>
-##### Leverage XSLT.
+#### Leverage XSLT.
 
 Processing XML (or XHTML for that matter) is significantly faster using XSLT
 than native JavaScript. Whenever possible you should try to leverage XSLT,
 particularly for larger data sets. TIBET has full support for XSLT v1 built-in.
 
 <a name="domwrappers" href="#"></a>
-##### Encapsulate, encapsulate, encapsulate.
+#### Encapsulate, encapsulate, encapsulate.
 
 As mentioned in the section on JavaScript standards, experience has shown that
 encapsulation is your friend. This is particularly true around the W3C DOM APIs
@@ -906,23 +875,23 @@ in modern browsers.
 
 
 <a name="css1" href="#"></a>
-### CSS
+## CSS
 
-#### CSS Standards
+### CSS Standards
 
 While your XHTML may define the structure of your documents, it’s CSS that
 defines how it all looks and where different elements reside in the visual
 landscape of the page.
 
 <a name="cssreset" href="#"></a>
-##### Use a CSS "reset" baseline.
+#### Use a CSS "reset" baseline.
 
 For a number of reasons you should always include a CSS 'reset' which ensures
 that the values set by each user-agent stylesheet are normalized for your
 applications.
 
 <a name="nohacks" href="#"></a>
-##### Don’t rely on traditional CSS "hacks/filters" based on bugs.
+#### Don’t rely on traditional CSS "hacks/filters" based on bugs.
 
 The first thing to do to help ensure you’re future-proofed in your CSS
 development is to stop using "hacks" relying on parser bugs or other issues in
@@ -950,7 +919,7 @@ share a common sheet, and then load their own "overrides" as needed.
 ```
 
 <a name="noinline" href="#"></a>
-##### Do not use inline style attributes.
+#### Do not use inline style attributes.
 
 As mentioned in the HTML standards section you should leverage `class` and `id`
 attributes. Don’t use the `style` attribute -- it’s bad form to inline style
@@ -962,7 +931,7 @@ leveraging either attribute selectors (in supporting browsers) or by managing
 the class attribute on the fly.
 
 <a name="units" href="#"></a>
-##### Don’t default unit specifications.
+#### Don’t default unit specifications.
 
 If you are going to use specific unit designations always specify the unit.
 
@@ -981,18 +950,48 @@ width: 10;
 When the value is `0` you can leave off the units.
 
 <a name="cellspacing" href="#"></a>
-##### Use `cellspacing="0"` on `<table>` and CSS for the rest.
+#### Use `cellspacing="0"` on `<table>` and CSS for the rest.
 
 Use CSS to style your tables, but retain the `cellspacing` attribute to turn off
 extra spacing of cells. Don’t place `width`, `border`, `cellpadding`, or other
 attributes on your table elements - use their CSS equivalents.
 
 <a name="read" href="#"></a>
-##### Read great books on modern CSS3 techniques.
+#### Read great books on modern CSS3 techniques.
 
 There are too many specific CSS tricks, traps, and workarounds to cover in this
 document, but reading great books on modern CSS design (remember that TIBET only
 runs in environments that are CSS3 compliant) while keeping the previous rules in
 mind – particularly those regarding hacks -- will give you the best foundation
 possible.
+
+---
+
+<a name="coder" href="#"></a>
+# code
+
+All code in TIBET conforms to the standard enforced by the tools leveraged by
+`tibet lint`. That said, a few representative files include:
+
+- `~lib/cmd/make/build.js`                  (tibet make cmd)
+- `~lib/dna/default/plugins/proxy.js`       (TDS plugin)
+- `~lib/src/tibet/kernel/TIBETLogging.js`   (kernel file)
+
+### JavaScript (ESLint)
+
+We use `eslint` to enforce JavaScript standards. See [TIBET's `.eslintrc`
+file](https://github.com/TechnicalPursuit/TIBET/blob/develop/.eslintrc) for
+details.
+
+### JSON (require/JSON.parse)
+
+The `tibet lint` command loads/parses JSON files to ensure they're well-formed.
+
+### XHTML/XML (xmllint, Xerces)
+
+The `tibet lint` command checks all XML is well-formed. No validation is done.
+
+### CSS/Less (stylelint)
+
+We run `stylelint` to keep our styles clean. See [TIBET's `.stylelintrc` file](https://github.com/TechnicalPursuit/TIBET/blob/develop/.stylelintrc) for details.
 
