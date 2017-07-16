@@ -1,3 +1,5 @@
+<img alt="URIs" src="./images/authoring.png" height="128px" width="128px"/>
+
 <a name="wins" href="#"></a>
 # wins
 

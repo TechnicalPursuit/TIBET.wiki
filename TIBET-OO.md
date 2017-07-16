@@ -1,3 +1,5 @@
+<img alt="OO" src="./images/oo.png" height="128px" width="128px"/>
+
 <a name="wins" href="#"></a>
 # wins
 

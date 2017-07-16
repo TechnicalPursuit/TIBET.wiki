@@ -1,4 +1,3 @@
-<img alt="Live Patching" src="./images/disk.png" height="128px" width="128px"/>
 
 <a name="wins" href="#"></a>
 # wins

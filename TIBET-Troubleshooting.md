@@ -1,4 +1,4 @@
-
+<img alt="Troubleshooting" src="./images/alert.png" height="128px" width="128px"/>
 
 If you're having problems with TIBET this guide may help. If you don't see an
 answer to your problem here, you can also take advantage of the following

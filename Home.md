@@ -78,25 +78,25 @@ less time with a smaller more efficient team.
 # The TIBET Client
 
 TIBET started out as a client-side platform but it's not your typical web
-client. In fact, **we'd venture that TIBET is unlike any other client platform
+client. In fact, **we'd venture to say TIBET is unlike any other client platform
 you've experienced**...and that's a good thing.
 
-While many of the terms we might use to describe TIBET would sound familar, MVC,
-MVVC, OO, Event-driven, etc. **TIBET's implementation goes far beyond the
-typical definitions**. For example, *<a href="TIBET-OO">TIBET's OO
+While many of the terms we might use to describe TIBET sound familar:
+tag-based, MVVC, OO, Event-driven; in each case **TIBET's implementation goes
+far beyond the typical definition**. For example, *<a href="TIBET-OO">TIBET's OO
 implementation</a> is more powerful and flexible than TypeScript or ECMA6*.
-Explore our layer-specific documentation and see for yourself...TIBET is
-different...in a good way.
+Explore the rest of TIBET's <a href="#stack">client stack</a> and you'll see
+similar "wins" at almost every level.
 
-You'll find that **TIBET's client stack includes functionality not found in
-other products**, functionality that embodies lessons we've learned the
-hard way during 20 years spent building complex back-office web applications and
-frameworks for our consulting clients.
+You'll find that **TIBET's client stack often includes functionality not found
+in other products**, functionality that embodies lessons we've learned the hard
+way during 20 years spent building complex back-office web applications and
+frameworks.
 
 Since 1997 **we've seen project after project start off "light and simple"
 only to see them falter** as requirements grow, functionality expands, and the
-foundation necessary to support the final product is nowhere to be found. Fast
-is good but functional is better.
+foundation necessary to support the final product is nowhere to be found. **Fast
+is good; foundational is better**.
 
 **TIBET provides the infrastructure every business web
 application we've encountered has eventually required**. Trust us,
@@ -132,7 +132,7 @@ Additional TIBET modules cover a variety of enterprise standards your projects
 may require including JSON Schema, XML Schema, XSLT, XMPP (chat), vCard, and
 more.
 
-#### Every layer of the TIBET Client is fully-integrated and <a target="_blank" href="https://www.technicalpursuit.com/support.xhtml">fully-supported</a> by Team TIBET&#8482;
+#### Every layer of the TIBET Client is <a target="_blank" href="https://www.technicalpursuit.com/support.xhtml">fully-supported</a> by Team TIBET&#8482;
 
 ---
 

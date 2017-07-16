@@ -1,4 +1,3 @@
-<img alt="TagStore" src="./images/tagstore.png" height="128px" width="128px"/>
 
 <a name="wins" href="#"></a>
 # wins

@@ -1,4 +1,3 @@
-<img alt="Binding" src="./images/observation.png" height="128px" width="128px"/>
 
 <a name="wins" href="#"></a>
 # wins
