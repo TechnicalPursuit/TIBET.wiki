@@ -1,3 +1,5 @@
+<img alt="Binding" src="./images/observation.png" height="128px" width="128px"/>
+
 <a name="wins" href="#"></a>
 # wins
 
@@ -9,11 +11,40 @@
 
 ---
 
+<a name="tldr" href="#"></a>
+# tl;dr
+
+coming soon...
+
+In the meantime, see <a target="_blank" href="https://github.com/TechnicalPursuit/TIBET/blob/develop/test/src/bind/TP.bind_Tests.js">TIBET's binding tests</a> for numerous examples of TIBET binding.
+
+Each test will typically ensure a data source, a markup template, and test
+criteria. The markup template will show you the particular bind syntax being
+used while the data source will help you analyze how the bind paths are
+accessing the data.
+
+*NOTE that the bind attribute parsing tests are not particularly helpful in
+understanding how to construct or use binds*.
+
+
+---
+
+<a name="toc" href="#"></a>
+# contents
+
+## [concepts](#intro)
+
+## [cookbook](#recipes)
+
+## [code](#coder)
+
+---
+
 <a name="intro" href="#"></a>
-# intro
+# concepts
 
 In the context of web applications, data binding is the common term used to
-describe mapping attributes of one or more Model objects to one or more View
+describe observation of changes to one or more Model objects by one or more View
 objects in a user interface. As such, data binding is a central feature MV\*C
 architectures and hence most modern web frameworks.
 
@@ -76,35 +107,13 @@ reference and manipulation.
 
 ---
 
-<a name="tl" href="#"></a>
-# tl;dr
-
-coming soon...
-
-In the meantime, see <a target="_blank" href="https://github.com/TechnicalPursuit/TIBET/blob/develop/test/src/bind/TP.bind_Tests.js">TIBET's binding tests</a> for numerous examples of TIBET binding.
-
-Each test will typically ensure a data source, a markup template, and test
-criteria. The markup template will show you the particular bind syntax being
-used while the data source will help you analyze how the bind paths are
-accessing the data.
-
-*NOTE that the bind attribute parsing tests are not particularly helpful in
-understanding how to construct or use binds*.
-
-
----
-
-<a name="details" href="#"></a>
-# details
-
-#### [Binding Cookbook](#cookbook)
-
-coming soon...
-
----
-
-<a name="cookbook" href="#"></a>
+<a name="recipes" href="#"></a>
 # cookbook
 
 Coming soon...
+
+---
+
+<a name="coder" href="#"></a>
+# code
 
