@@ -1,3 +1,5 @@
+<img alt="Console" src="./images/console.png" height="128px" width="128px"/>
+
 <a name="wins" href="#"></a>
 # wins
 
@@ -9,8 +11,73 @@
 
 ---
 
+<a name="tldr" href="#"></a>
+# tl;dr
+
+TIBET's tooling includes a powerful cross-browser development console with
+multi-line input, multiple output modes, and access to TIBET's
+`TP.core.Shell` subtypes.
+
+The TDC input cell is found at the bottom of the TIBET Sherpa's UI. Output cells
+position themselves above the input cell in either "growl", "single-cell", or
+"log" modes.
+
+The screenshot below shows a simple multi-line JavaScript snippet. Output is
+written to a unique cell with access to history, the first line of text, and the
+datatype of the output.
+
+---
+<img alt="TIBET Developer Console (TDC)" src="./images/tdc_overview.png"/>
+---
+<div width="100%" align="center">TDC Overview</div><br/>
+
+### Execute (Shift-Return)
+
+Operation of the TDC is simple. You enter text in the input cell and
+use `Shift-Return` (or the run button) to send the text to the current shell for
+evaluation.
+
+### Help
+
+Use `?` or `:help` to get TSH and TDC options from within the command cell.
+
+This document covers the I/O interfaces provided by the TDC. To understand the
+full value of the TDC you should also review the documentation on
+the <a target="_blank" href="TIBET-Shell">TIBET Shell (TSH)</a>.
+
+---
+
+<a name="toc" href="#"></a>
+# contents
+
+## [concepts](#intro)
+
+## [cookbook](#recipes)
+
+#### [The Input Cell](#inputcell)
+- [Entering Text](#entering)
+- [Evaluating Input](#evaluating)
+- [Clearing Input](#clearing)
+- [Accessing History](#history)
+- [Focusing the Input Cell](#focusing)
+- [Activating Auto-Complete](#autocomplete)
+- [Cancelling an Input Request](#cancelling)
+
+#### [The Output Cell(s)](#outputcells)
+- [Setting Display Mode](#setmode)
+- [Pausing A Growl Mode Fadeout](#pausing)
+- [Toggling Growl Cell Display](#toggling)
+
+#### [Output Formatting](#formatting)
+
+## [shortcuts](#keys)
+
+## [code](#coder)
+
+---
+
 <a name="intro" href="#"></a>
-# intro
+# concepts
 
 The TIBET Developer Console (TDC) is a central tool in the <a target="_blank"
 href="TIBET-Sherpa">TIBET Sherpa</a>, TIBET's browser-based IDE. Via the TDC you
@@ -40,75 +107,14 @@ more.
 
 ---
 
-<a name="tl" href="#"></a>
-## tl;dr
-
-TIBET's tooling includes a powerful cross-browser development console with
-multi-line input, multiple output modes, and access to TIBET's
-`TP.core.Shell` subtypes.
-
-The TDC input cell is found at the bottom of the TIBET Sherpa's UI. Output cells
-position themselves above the input cell in either "growl", "single-cell", or
-"log" modes.
-
-The screenshot below shows a simple multi-line JavaScript snippet. Output is
-written to a unique cell with access to history, the first line of text, and the
-datatype of the output.
-
----
-<img alt="TIBET Developer Console (TDC)" src="./images/tdc_overview.png"/>
----
-<div width="100%" align="center">TDC Overview</div><br/>
-
-#### Execute (Shift-Return)
-
-Operation of the TDC is simple. You enter text in the input cell and
-use `Shift-Return` (or the run button) to send the text to the current shell for
-evaluation.
-
-#### Help
-
-Use `?` or `:help` to get TSH and TDC options from within the command cell.
-
-This document covers the I/O interfaces provided by the TDC. To understand the
-full value of the TDC you should also review the documentation on
-the <a target="_blank" href="TIBET-Shell">TIBET Shell (TSH)</a>.
-
----
-
-<a name="details" href="#"></a>
-# details
-
-#### [TDC Cookbook](#cookbook)
-
-##### [The Input Cell](#inputcell)
-- [Entering Text](#entering)
-- [Evaluating Input](#evaluating)
-- [Clearing Input](#clearing)
-- [Accessing History](#history)
-- [Focusing the Input Cell](#focusing)
-- [Activating Auto-Complete](#autocomplete)
-- [Cancelling an Input Request](#cancelling)
-
-##### [The Output Cell(s)](#outputcells)
-- [Setting Display Mode](#setmode)
-- [Pausing A Growl Mode Fadeout](#pausing)
-- [Toggling Growl Cell Display](#toggling)
-
-#### [Output Formatting](#formatting)
-
-#### [Keyboard Shortcuts](#keys)
-
----
-
-<a name="cookbook" href="#"></a>
+<a name="recipes" href="#"></a>
 # cookbook
 
 <a name="inputcell" href="#"></a>
-#### The Input Cell
+### The Input Cell
 
 <a name="entering" href="#"></a>
-##### Entering Text
+#### Entering Text
 
 The TDC’s input cell is dynamic and will grow to fit your input as you
 type. Just use the [Return] key as you would in a standard text editor and the
@@ -127,7 +133,7 @@ personal preference for text alignment. You can also use standard keys such as
 Home, End, and the various arrow keys to maneuver.
 
 <a name="evaluating" href="#"></a>
-##### Evaluating Input
+#### Evaluating Input
 
 Entering [Shift-Return] sends the input cell text to the current shell for
 processing.
@@ -142,14 +148,14 @@ returns to a single-line height and your result is displayed in an output cell
 (more on these shortly).
 
 <a name="clearing" href="#"></a>
-##### Clearing the Input Cell
+#### Clearing the Input Cell
 
 The [Ctrl-U] sequence lets you clear the input cell with a simple
 command sequence, much like the Ctrl-U sequence in a UNIX command line
 environment.
 
 <a name="history" href="#"></a>
-##### Accessing History
+#### Accessing History
 
 [Shift-Up] and [Shift-Down] mirror the Up/Down arrow key sequences most command
 environments support for moving through your command history.
@@ -160,14 +166,14 @@ entry is placed in the input cell so you can edit it as needed. Use
 [Shift-Return] to (re)run it.
 
 <a name="focusing" href="#"></a>
-##### Focusing the Input Cell
+#### Focusing the Input Cell
 
 When the TDC is open but unfocused you can focus it via [Shift-Shift]. This is a
 useful shortcut when you're working on your UI so the focus has shifted away
 from the input cell and you want to enter a new command.
 
 <a name="autocomplete" href="#"></a>
-##### Activating Auto-Complete
+#### Activating Auto-Complete
 
 To activate auto-completion processing on your input you can use [Ctrl-A]. A
 small indicator will show next to the prompt indicating auto-complete is active:
@@ -191,7 +197,7 @@ input. You can move within the list using the arrow keys, cancel it via
 <div width="100%" align="center">TDC Auto-Complete</div><br/>
 
 <a name="cancelling" href="#"></a>
-##### Cancelling an Input Request
+#### Cancelling an Input Request
 
 When a shell needs input from the user (you) it makes a UserInputRequest,
 literally signaling via TIBET’s event system that it needs data from the user to
@@ -209,7 +215,7 @@ in. [Shift-Escape] cancels the current input request, returning control to the
 shell so you can resume your tasks.
 
 <a name="outputcells" href="#"></a>
-#### The Output Cell(s)
+### The Output Cell(s)
 
 TDC output comes in three 'modes': growl, single-cell, and log.
 
@@ -234,7 +240,7 @@ shells are Object-Oriented shells. They accept and return objects, not strings
 
 
 <a name="setmode" href="#"></a>
-##### Setting Display Mode
+#### Setting Display Mode
 
 By default the TDC starts in 'growl mode', meaning that each output cell will
 display and then fade after a few seconds, leaving you with a clear view of your
@@ -244,21 +250,21 @@ You can change the display mode using the [Ctrl-Up] and [Ctrl-Down] keys which
 cycle through the three current modes: growl, single-cell, and log.
 
 <a name="pausing" href="#"></a>
-##### Pausing A Growl Mode Fadeout
+#### Pausing A Growl Mode Fadeout
 
 If you are in growl mode and want to look at the output cell longer simply hit
 [Space]. The fade of the output cell will pause. The cell will hide once you
 execute the next command, returning you to normal growl mode.
 
 <a name="toggling" href="#"></a>
-##### Toggling Growl Cell Display
+#### Toggling Growl Cell Display
 
 If you realize you want to look back at the last growl mode cell you can access
 it via [Shift-Space]. This sequence can be used to toggle viewing of the cell
 from that point forward.
 
 <a name="formatting" href="#"></a>
-## Output Formatting
+### Output Formatting
 
 As mentioned earlier the TIBET shells are object shells, meaning they work
 primarily with objects rather than strings like a typical Unix shell. As a
@@ -307,7 +313,7 @@ can use this approach to customize how the Sherpa/TDC display your particular
 types.
 
 <a name="keys" href="#"></a>
-## Keyboard Shortcuts
+# shortcuts
 
 The TDC uses a number of keyboard sequences to support common operations.
 
@@ -368,4 +374,9 @@ Escape          Cancel auto-complete mode.
 ```
 
 <center>Table 1-1 (common key sequences)</center>
+
+---
+
+<a name="coder" href="#"></a>
+# code
 
