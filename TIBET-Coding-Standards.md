@@ -12,35 +12,7 @@ width="128px"/>
 
 ---
 
-<a name="intro" href="#"></a>
-# intro
-
-The great thing about the core web languages (JavaScript, CSS, HTML) is that
-they're dynamic, flexible languages with a lot of expressive power. The down
-side is they demand discipline if you're going to avoid some of the common bugs
-and inconsistencies they contain.
-
-This document lists the coding standards we've arrived at over our almost 20
-years developing software for the web, standards that helped TIBET survive
-almost two decades of browser and web standard evolution with minimal impact.
-
-Reading these you might consider some of these archaic or unnecessary, and with
-some of them you'd be right with respect to modern browsers. Some of these rules
-arose from early work bringing TIBET to IE4 and Nav4. Since then they've helped
-us port TIBET to modern HTML5 browsers with minimal change. Simply put, they
-work.
-
-<img alt="Coding Sample" src="./images/coding_sample.png"/>
-
-<div width="100%" align="center">Sample TIBET Source</div><br/>
-
-Like any set of coding standards ours will undoubtedly cause heated discussion
-and dissent in some cases. That's fine, they're _our_ standards not yours. Take
-them or leave them, if you "use the source" you'll see them in TIBET.
-
----
-
-<a name="tl" href="#"></a>
+<a name="tldr" href="#"></a>
 # tl;dr
 
 Your coding standard is the one your tools enforce. Here are ours (tools and
@@ -48,14 +20,15 @@ standards that is :)).
 
 #### Running The Linters
 
-`tibet lint` acts as a front-end to multiple linters such as `eslint`,
-`stylelint`, and `xmllint`. It also leverages configuration and package data to
-focus its efforts on files your project actually uses.
+`tibet lint` acts as a front-end to multiple linters such as `eslint` and
+`stylelint`. It also leverages configuration and package data to
+focus its efforts on files your project actually uses (use `--scan` to force a
+full scan of your project directory).
 
 ##### To lint your JavaScript, JSON, CSS, Less, XHTML, XML:
 
 ```
-tibet lint [--help]
+tibet lint [--scan]
 ```
 
 ##### To lint your JavaScript comments...you wrote comments right? :
@@ -65,11 +38,15 @@ tibet doclint   # :doclint
 ```
 
 
-#### JavaScript/JSON (ESLint)
+#### JavaScript (ESLint)
 
 We use `eslint` to enforce JavaScript standards. See [TIBET's `.eslintrc`
 file](https://github.com/TechnicalPursuit/TIBET/blob/develop/.eslintrc) for
 details.
+
+#### JSON (require/JSON.parse)
+
+The `tibet lint` command loads/parses JSON files to ensure they're well-formed.
 
 #### XHTML/XML (xmllint, Xerces)
 
@@ -77,17 +54,18 @@ The `tibet lint` command checks all XML is well-formed. No validation is done.
 
 #### CSS/Less (stylelint)
 
-We use `less` for CSS authoring since it runs both server and client-side,
-allowing you to author in `less` directly in the Sherpa.
-
 We run `stylelint` to keep our styles clean. See [TIBET's `.stylelintrc` file](https://github.com/TechnicalPursuit/TIBET/blob/develop/.stylelintrc) for details.
 
 ---
 
-<a name="details" href="#"></a>
-# details
+<a name="toc" href="#"></a>
+# contents
 
-#### [Coding Cookbook](#cookbook)
+#### [code](#coder)
+
+#### [concepts](#intro)
+
+#### [cookbook](#recipes)
 
 ##### [JavaScript](#javascript1)
 
@@ -144,9 +122,65 @@ We run `stylelint` to keep our styles clean. See [TIBET's `.stylelintrc` file](h
 
 ---
 
-<br/>
+<a name="coder" href="#"></a>
+# code
 
-<a name="cookbook" href="#"></a>
+All code in TIBET conforms to the standard enforced by the tools leveraged by
+`tibet lint`. That said, a few representative files include:
+
+- `~lib/cmd/make/build.js`                  (tibet make cmd)
+- `~lib/dna/default/plugins/proxy.js`       (TDS plugin)
+- `~lib/src/tibet/kernel/TIBETLogging.js`   (kernel file)
+
+#### JavaScript (ESLint)
+
+We use `eslint` to enforce JavaScript standards. See [TIBET's `.eslintrc`
+file](https://github.com/TechnicalPursuit/TIBET/blob/develop/.eslintrc) for
+details.
+
+#### JSON (require/JSON.parse)
+
+The `tibet lint` command loads/parses JSON files to ensure they're well-formed.
+
+#### XHTML/XML (xmllint, Xerces)
+
+The `tibet lint` command checks all XML is well-formed. No validation is done.
+
+#### CSS/Less (stylelint)
+
+We run `stylelint` to keep our styles clean. See [TIBET's `.stylelintrc` file](https://github.com/TechnicalPursuit/TIBET/blob/develop/.stylelintrc) for details.
+
+---
+
+<a name="intro" href="#"></a>
+# concepts
+
+The great thing about the core web languages (JavaScript, CSS, HTML) is that
+they're dynamic, flexible languages with a lot of expressive power. The down
+side is they demand discipline if you're going to avoid some of the common bugs
+and inconsistencies they contain.
+
+This document lists the coding standards we've arrived at over our almost 20
+years developing software for the web, standards that helped TIBET survive
+almost two decades of browser and web standard evolution with minimal impact.
+
+Reading these you might consider some of these archaic or unnecessary, and with
+some of them you'd be right with respect to modern browsers. Some of these rules
+arose from early work bringing TIBET to IE4 and Nav4. Since then they've helped
+us port TIBET to modern HTML5 browsers with minimal change. Simply put, they
+work.
+
+<img alt="Coding Sample" src="./images/coding_sample.png"/>
+
+<div width="100%" align="center">Sample TIBET Source</div><br/>
+
+Like any set of coding standards ours will undoubtedly cause heated discussion
+and dissent in some cases. That's fine, they're _our_ standards not yours. Take
+them or leave them, if you "use the source" you'll see them in TIBET.
+
+---
+
+<a name="recipes" href="#"></a>
 # cookbook
 
 <a name="javascript1" href="#"></a>
