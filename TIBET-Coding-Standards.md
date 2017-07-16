@@ -976,21 +976,9 @@ All code in TIBET conforms to the standard enforced by the tools leveraged by
 - `~lib/dna/default/plugins/proxy.js`       (TDS plugin)
 - `~lib/src/tibet/kernel/TIBETLogging.js`   (kernel file)
 
-### JavaScript (ESLint)
-
-We use `eslint` to enforce JavaScript standards. See [TIBET's `.eslintrc`
+See [TIBET's `.eslintrc`
 file](https://github.com/TechnicalPursuit/TIBET/blob/develop/.eslintrc) for
-details.
+our current standard for JS.
 
-### JSON (require/JSON.parse)
-
-The `tibet lint` command loads/parses JSON files to ensure they're well-formed.
-
-### XHTML/XML (xmllint, Xerces)
-
-The `tibet lint` command checks all XML is well-formed. No validation is done.
-
-### CSS/Less (stylelint)
-
-We run `stylelint` to keep our styles clean. See [TIBET's `.stylelintrc` file](https://github.com/TechnicalPursuit/TIBET/blob/develop/.stylelintrc) for details.
+See [TIBET's `.stylelintrc` file](https://github.com/TechnicalPursuit/TIBET/blob/develop/.stylelintrc) for our current CSS rules.
 
