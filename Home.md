@@ -643,7 +643,7 @@ target="_blank">TIBET CLI</a> documentation on the wiki.
 
 ## API Docs
 
-### `tibet reflect`
+#### `tibet reflect`
 
 API documentation is generated for your TIBET version via `tibet reflect` at
 the command line and via `:reflect` from within the <a
@@ -651,7 +651,7 @@ href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Shell"
 target="_blank">TIBET Shell</a>. TIBET's `reflect` options can output type
 lists, method lists, or individual object documentation.
 
-### `tibet apropos`
+#### `tibet apropos`
 
 To explore TIBET functionality use the `tibet apropos` command
 or `:apropos` from the <a
