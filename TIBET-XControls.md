@@ -1,3 +1,4 @@
+<img alt="XControls" src="./images/xctrls.png" height="128px" width="128px"/>
 
 <a name="wins" href="#"></a>
 # wins
