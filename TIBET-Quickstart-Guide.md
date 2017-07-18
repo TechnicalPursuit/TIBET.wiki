@@ -232,7 +232,7 @@ production TIBET packages approach zero.
 
 Let's boot our new `hello` application and see the loader in action.
 
-**Load the url `http://127.0.0.1:1407#?boot.profile=development` in Chrome or Safari** (*other browsers will run the TIBET library but not the Sherpa at the current time*):
+**Load the url `http://127.0.0.1:1407#?boot.profile=development` in Chrome, Firefox or Safari**:
 
 ---
 <img alt="Project Startup" src="./images/hello_launch.png"/>
