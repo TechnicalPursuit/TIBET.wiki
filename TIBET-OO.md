@@ -7,7 +7,7 @@
 - Fully integrated traits implementation for controllable composition.
 - Solid call-super semantics including support for traits and local methods.
 - Full runtime reflection data on types, subtypes, methods, attributes, etc.
-- Runs entirely in JS 1.5, no compiler, transpiler, or ES6 overhead.
+- Runs entirely in ECMAScript 5, no compiler, transpiler, or ES6 overhead.
 
 ---
 
@@ -74,9 +74,9 @@ set**.
 Deep breath...TIBET is a classical, type-based, object-oriented platform with a
 full meta-object system supporting reflection, delegation, traits, and more.
 
-TIBET's OO subsytem is 100% pure JavaScript 1.5, requiring no compilation or
-browser enhancement. It's also **the most powerful JavaScript OO implementation
-available**.
+TIBET's OO subsytem is 100% pure JavaScript (ECMAScript 5), requiring no
+compilation or browser enhancement. It's also **the most powerful JavaScript OO
+implementation available**.
 
 What's that all mean? It means TIBET has the OO foundation necessary to
 develop large scale applications without imposing compiler delays or other
@@ -800,7 +800,7 @@ The first step to overriding is simply to define the method in a subtype:
 
 ```js
 <TypeRef>.Inst.defineMethod('doX', function() {
-    // Do this to invoke the supertype verion...
+    // Do this to invoke the supertype verison...
     this.callNextMethod();
 
     // Add your custom stuff here...
