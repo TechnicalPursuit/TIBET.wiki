@@ -385,11 +385,6 @@ decoupled fashion.
 If you're looking for a full-stack solution then **TIBET offers you the most
 complete, integrated, and supported stack available**.
 
-
-including extended
-support for the CouchDB NoSQL database and our micro-service execution engine,
-the TIBET Workflow System.
-
 <br/>
 
 | Server Option | Description / Features |
