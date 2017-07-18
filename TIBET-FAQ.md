@@ -77,7 +77,7 @@ href="https://hackernoon.com/how-it-feels-to-learn-javascript-in-2016-d3a717dd57
 Don't get us wrong, a lot of projects have been successful using an  à la carte development approach. However, selecting, blending, and managing a custom client stack requires time, effort, and a skilled development team. Which brings us to the real issue....
 
 **TIBET <a
-href="http://ajaxian.com/archives/ajax-experience-day-2-keynote-from-scott-dietzen-zimbra">solves "the hardest AJAX problem"</a> (finding, hiring, and retaining skilled
+href="http://ajaxian.com/archives/ajax-experience-day-2-keynote-from-scott-dietzen-zimbra">addresses "the hardest AJAX problem"</a> (hiring and retaining skilled
 JS developers).**
 
 - TIBET provides the <a
@@ -85,15 +85,15 @@ JS developers).**
 stack</a>, eliminating costly in-house stack creation and the need for skilled
 developers to maintain that custom stack over time. A full suite of <a href="https://github.com/TechnicalPursuit/TIBET/wiki#server">server
 components</a> is also available.
-- TIBET development centers on <a href="TIBET-Tag-System">tag-based authoring</a> further reduces the need for large teams of JS coders. By using <a href="TIBET-OO">classical OO</a> coupled with a powerful traits subsystem TIBET supports smart, reusable tags.
+- TIBET development centers on <a href="TIBET-Tag-System">tag-based authoring</a> further reducing the need for large teams of JS coders. By using <a href="TIBET-OO">classical OO</a> TIBET is also easier to adopt and extend.
 - TIBET's groundbreaking <a
   href="https://github.com/TechnicalPursuit/TIBET/wiki#tools">immersive
 tools</a> support a dynamic, top-down, prototype-to-production development cycle
 fully backed by interactive, browser-based testing.
 
 Without reservation, we believe TIBET is the most powerful, productive, and
-comprehensive business web development platform available. And then there's the
-support....
+comprehensive business web development platform available. We also believe TIBET
+best addresses the real problem facing most serious web projects...staffing.
 
 **With respect to _supported_, TIBET is <a target="_blank"
 href="http://www.technicalpursuit.com/support.xhtml"> fully supported by the
