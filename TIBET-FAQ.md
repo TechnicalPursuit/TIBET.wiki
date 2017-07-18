@@ -23,7 +23,7 @@ We'll try to get you an anwser as quickly as possible.
 - [Why TIBET? Why not {{some\_other\_framework}}?](#whytibet)
 - [Is TIBET right for my project?](#rightforme)
 - [How fast does TIBET load?](#howfast)
-- [What browsers does TIBET support?](#browsers)
+- [What platforms does TIBET support?](#platforms)
 - [Does TIBET integrate with other libs?](#otherlibs)
 - [Does TIBET run on mobile devices?](#mobile)
 - [Does TIBET require plugins (Flash etc)?](#plugins)
@@ -156,7 +156,7 @@ entire TIBET library, IDE, and test suite you may see startup times in the 5-10
 second range; times that are as fast or faster than most other IDE startup
 times.
 
-<a name="browsers" href="#"></a>
+<a name="platforms" href="#"></a>
 ### What platforms does TIBET support?
 
 #### TIBET Client:

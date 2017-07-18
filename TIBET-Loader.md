@@ -1,5 +1,3 @@
-<img alt="TIBET Loader" src="./images/loader.png" height="128px" width="128px"/>
-
 <a name="wins" href="#"></a>
 # wins
 

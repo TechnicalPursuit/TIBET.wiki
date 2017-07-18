@@ -1,5 +1,3 @@
-<img alt="Standards" src="./images/measure.png" height="128px" width="128px"/>
-
 <a name="wins" href="#"></a>
 # wins
 

@@ -1,4 +1,4 @@
-<img alt="Building Blocks" src="./images/blocks.png" height="128px" width="128px"/>
+<img alt="Building Blocks" src="./images/authoring.png" height="128px" width="128px"/>
 
 <a name="wins" href="#"></a>
 # wins
