@@ -76,9 +76,9 @@ unsupported frameworks each do it in different ways but they all increase demand
 for skilled JavaScript coders, increasing your hiring challenge and your
 risk.
 
-If you're detail-oriented and focus on TIBET's individual features you'll see a
+If you're detail-oriented and focus on TIBET's technical features you'll see a
 tag-centric IDE,  a tag-based object shell, a nested tag-processing system. Look
-deeper and you'll see unified event handling and routing, classical OO,
+deeper and you'll see unified routing and event handling, classical OO, traits,
 portable function primitives. If you zoom out however, what you're
 really seeing are the layers of TIBET's authoring pyramid, a
 consciously designed solution to <a
@@ -95,22 +95,55 @@ biggest AJAX problem"</a>...staffing.
 <a name="markupfirst" href="#"></a>
 ### Markup First
 
-At last count there were between 45-50 billion-with-a-b web pages. Imagine that,
-literally Billions of pages. Now imagine instead of using HTML
-they all had to be authored by writing JavaScript with property
-descriptors or embedded templates? How fast do you think the web would have
-grown? Would it even be the web we know today?
+At last count there were between 45-50 billion-with-a-b web pages. Imagine that;
+in the last 20 years humanity has collectively authored literally Billions of
+pages. Now imagine instead of using HTML they all had to be authored by writing
+JavaScript with property descriptors and embedded templates? How fast do you
+think the web would have grown? Would it even be the web we know today?
 
 Now think about the millions of applications running all over the
-world. Back-office applications written in VB, Delphi, PowerBuilder etc., each
-needing to find its way onto the web. Is it "scalable" to plan to do all that
-work relying on, no, _requiring_ JavaScript coding? Putting JavaScript first?
+world. Front-office and back-office applications written in VB, Delphi,
+PowerBuilder, C++, Java; each needing to find its way onto the web. Is it
+"scalable" to do that work relying on, no, _requiring_ JavaScript
+coding? Putting JavaScript first? We don't think so.
 
-TIBET is markup-first because it addresses a fundamental issue facing web
+TIBET is markup-first in part to answer a fundamental question facing web
 developers: how are we going to build all those applications? Those literally
-millions of applications? We think it will only happen via smart markup.
+millions of applications? In JavaScript? Or in markup?
 
+What does markup-first mean in concrete terms?
 
+It means your application looks more like this:
+
+```
+<app:header>
+    <app:toolbar>
+        <app:editctrls/>
+        <app:accountinfo/>
+        <app:support/>
+    </app:toolbar>
+</app:header>
+...
+```
+
+And less like this:
+
+```
+/* @flow */
+"use strict"
+
+const _ = require("lodash")
+const path = require("path")
+
+module.exports = function doSomething(
+  proj/*: proj$internalApi*/,
+  options/*: {
+    code?: string,
+  }*/
+)/*: Promise<Object>*/ {
+  options = options || {}
+...
+```
 
 
 <br/>
