@@ -40,9 +40,10 @@ JavaScript coding</a>, the book we wish we'd had back in 1997.
 ### The Authoring Pyramid
 
 Over the years we've spoken with dozens of development leads and decision
-makers about the issues they face with their web development projects. The funny
-thing is, they never mention things like "callbacks are complicated", "we need
-better vararg syntax", or "everything would be fine if we had modules".
+makers about the issues they face with their web development projects. In
+discussing their challenges not one has mentioned things like "callbacks are
+complicated", "we need better vararg syntax", or "everything would be fine if
+JavaScript just had modules".
 
 In fact, without exception they almost never mention _technical_ issues at
 all. On the other hand, _every single one_ has said one thing loud and clear:
@@ -52,36 +53,37 @@ At first we just shook our head in sympathy and kept building TIBET v1 through
 v3, frameworks that required, you guessed it, skilled JavaScript developers
 to use. And then we face-palmed and started work on TIBET 5.
 
-Everything about TIBET, from the CLI to the IDE, supports what we call the
-"authoring pyramid".
+Every aspect of TIBET, from the CLI to client to Sherpa, supports what we call
+the "authoring pyramid".
 
-The idea behind the authoring pyramid is simple....
+The idea behind the authoring pyramid is simple: align the skill requirements
+for TIBET development with the natural distribution of HTML/CSS, application,
+and framework developers in the web. In other words, make it so 80% of the work
+is done in markup, 80% of what's left by component builders, and the final
+4% by framework coders.
 
-At the bottom of this inverted pyramid is a very small team of framework
-developers (Team TIBET). This framework team supports small teams of tag
-developers within your enterprise who are responsible for custom component
-creation. These small component teams support larger teams of what we
-call "markup-first" developers.
+The authoring pyramid scales development and reduces risk by acknowledging a
+simple fact: there aren't enough skilled JavaScript developers to build
+everything using JS...and there never will be.
 
-Properly equipped, your markup-first developers should be able to construct
-roughly 80% of your application using markup first. When they need a new markup
-component they call on your tag/service developers. When your tag/service
-developers need support they call on Team TIBET for framework-level
-customizations.
+If a framework choice focuses all your hiring effort on finding
+scalable numbers of JavaScript developers that choice will actually _add risk_
+to your projects over time. Staffing is getting harder, not easier.
 
-The authoring pyramid scales development by acknowledging a simple
-fact: there simply aren't enough skilled JavaScript developers to build
-everything using JS. We need a markup-first strategy.
+Frameworks that form part of an à la carte strategy, frameworks that focus
+development on JavaScript as the primary authoring language, and
+unsupported frameworks each do it in different ways but they all increase demand
+for skilled JavaScript coders, increasing your hiring challenge and your
+risk.
 
-In short, if a framework focuses your hiring effort on finding unobtainable
-resources that choice won't help you. If a framework is unsupported it increases
-your need for skilled developers. If a framework doesn't align its authoring
-model with an available, affordable hiring pool its feature set hardly matters,
-you can't hire for it.
-
-These are the problems TIBET addresses. Our solution?
-
-The authoring pyramid, a consciously designed approach to solving <a href="http://ajaxian.com/archives/ajax-experience-day-2-keynote-from-scott-dietzen-zimbra">"the biggest AJAX problem"</a>.
+If you're detail-oriented and focus on TIBET's individual features you'll see a
+tag-centric IDE,  a tag-based object shell, a nested tag-processing system. Look
+deeper and you'll see unified event handling and routing, classical OO,
+portable function primitives. If you zoom out however, what you're
+really seeing are the layers of TIBET's authoring pyramid, a
+consciously designed solution to <a
+href="http://ajaxian.com/archives/ajax-experience-day-2-keynote-from-scott-dietzen-zimbra">"the
+biggest AJAX problem"</a>...staffing.
 
 
 <br/>
