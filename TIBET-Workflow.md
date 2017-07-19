@@ -1,4 +1,4 @@
-<img alt="Workflow" src="./images/workflow.png" height="128px" width="128px"/>
+<img alt="Workflow" src="./images/flowchart.png" height="128px" width="128px"/>
 
 <a name="wins" href="#"></a>
 ## wins

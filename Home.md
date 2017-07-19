@@ -1,5 +1,7 @@
 # TIBET
 
+## The Sum Of The Parts, Not Some Of The Parts&#8482;
+
                                      ,`
                               __,~//`
            ,///,_       .~///////'`
@@ -23,30 +25,28 @@
 
 <br/>
 
-## TIBET: The Sum Of The Parts, Not Some Of The Parts&#8482;
-
-### **Building a desktop-class web application? We built TIBET for you.**
+### **A scalable <a href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Good-Parts#pyramid">authoring pyramid</a> is just one of <a href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Good-Parts">TIBET's Good Parts</a>.**
 
 **TIBET is a seamlessly integrated web platform, not an à la carte
 mashup**, a solution offering **<a href="#stack">the ultimate client stack</a>** coupled with **<a href="#tools">revolutionary
 tooling</a>**.
 
-**TIBET is built for projects that need a <a href="#stack">turnkey client</a> OR
+**TIBET is built for projects that need a turnkey <a href="#stack">client</a> OR
 <a href="#server">full-stack</a> web
 platform** and the confidence that comes from using **a <a target="_blank"
 href="http://www.technicalpursuit.com/support.xhtml">fully supported</a>
 open source solution**.
 
-**TIBET is built for business, reducing **<a target="_blank"
-href="https://hackernoon.com/how-it-feels-to-learn-javascript-in-2016-d3a717dd577f#.qdk718ex5">technical
-complexity</a>,** improving tooling, and lowering costs** so you get more done in
-less time with a smaller more efficient team.
+**TIBET is easy to use, reducing **<a target="_blank" href="https://hackernoon.com/how-it-feels-to-learn-javascript-in-2016-d3a717dd577f#.qdk718ex5">technical complexity</a> and costly dependence on jedis, gurus, ninjas, rockstars, superheros, wizards, warlords, and other forms of unobtainium.
+
+### **Building a desktop-class web application? We built TIBET for you.**
+
+<br/>
 
 ---
 
 <img alt="First Steps" src="./wiki/images/first_steps.png" width="128px" height="128px"/>
 
-<br/>
 
 ## Tour the web's best development platform for business:
 

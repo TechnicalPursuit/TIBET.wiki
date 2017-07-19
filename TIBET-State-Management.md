@@ -1,5 +1,3 @@
-<img alt="State Machines" src="./images/flowchart.png" height="128px" width="128px"/>
-
 <a name="wins" href="#"></a>
 # wins
 

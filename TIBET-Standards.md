@@ -1,3 +1,5 @@
+<img alt="W3C" src="./images/w3c_home_nb.png" /><img alt="web" src="./images/modern_web_logos.png" height="25%" width="25%"/>
+
 <a name="wins" href="#"></a>
 # wins
 
