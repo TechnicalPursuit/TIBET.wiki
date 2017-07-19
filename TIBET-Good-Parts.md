@@ -49,12 +49,12 @@ In fact, without exception they almost never mention _technical_ issues at
 all. On the other hand, _every single one_ has said one thing loud and clear:
 "Hiring good JavaScript programmers is impossible".
 
-At first we just shook our head in sympathy and kept building TIBET v1 through
+At first we just nodded in sympathy and kept building TIBET v1 through
 v3, frameworks that required, you guessed it, skilled JavaScript developers
 to use. And then we face-palmed and started work on TIBET 5.
 
-Every aspect of TIBET, from the CLI to client to Sherpa, supports what we call
-the "authoring pyramid".
+Today every aspect of TIBET, from the CLI to client to Sherpa, supports what we
+call the "authoring pyramid".
 
 The idea behind the authoring pyramid is simple: align the skill requirements
 for TIBET development with the natural distribution of HTML/CSS, application,
