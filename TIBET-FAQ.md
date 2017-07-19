@@ -77,7 +77,7 @@ href="https://hackernoon.com/how-it-feels-to-learn-javascript-in-2016-d3a717dd57
 Don't get us wrong, a lot of projects have been successful using an  à la carte development approach. However, selecting, blending, and managing a custom client stack requires time, effort, and a skilled development team. Which brings us to the real issue....
 
 **TIBET <a
-href="http://ajaxian.com/archives/ajax-experience-day-2-keynote-from-scott-dietzen-zimbra">addresses "the hardest AJAX problem"</a> (hiring and retaining skilled
+href="http://ajaxian.com/archives/ajax-experience-day-2-keynote-from-scott-dietzen-zimbra">addresses "the biggest AJAX problem"</a> (hiring and retaining skilled
 JS developers).**
 
 - TIBET provides the <a

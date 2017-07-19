@@ -39,7 +39,50 @@ JavaScript coding</a>, the book we wish we'd had back in 1997.
 <a name="pyramid" href="#"></a>
 ### The Authoring Pyramid
 
-coming soon...
+Over the years we've spoken with dozens of development leads and decision
+makers about the issues they face with their web development projects. The funny
+thing is, they never mention things like "callbacks are complicated", "we need
+better vararg syntax", or "everything would be fine if we had modules".
+
+In fact, without exception they almost never mention _technical_ issues at
+all. On the other hand, _every single one_ has said one thing loud and clear:
+"Hiring good JavaScript programmers is impossible".
+
+At first we just shook our head in sympathy and kept building TIBET v1 through
+v3, frameworks that required, you guessed it, skilled JavaScript developers
+to use. And then we face-palmed and started work on TIBET 5.
+
+Everything about TIBET, from the CLI to the IDE, supports what we call the
+"authoring pyramid".
+
+The idea behind the authoring pyramid is simple....
+
+At the bottom of this inverted pyramid is a very small team of framework
+developers (Team TIBET). This framework team supports small teams of tag
+developers within your enterprise who are responsible for custom component
+creation. These small component teams support larger teams of what we
+call "markup-first" developers.
+
+Properly equipped, your markup-first developers should be able to construct
+roughly 80% of your application using markup first. When they need a new markup
+component they call on your tag/service developers. When your tag/service
+developers need support they call on Team TIBET for framework-level
+customizations.
+
+The authoring pyramid scales development by acknowledging a simple
+fact: there simply aren't enough skilled JavaScript developers to build
+everything using JS. We need a markup-first strategy.
+
+In short, if a framework focuses your hiring effort on finding unobtainable
+resources that choice won't help you. If a framework is unsupported it increases
+your need for skilled developers. If a framework doesn't align its authoring
+model with an available, affordable hiring pool its feature set hardly matters,
+you can't hire for it.
+
+These are the problems TIBET addresses. Our solution?
+
+The authoring pyramid, a consciously designed approach to solving <a href="http://ajaxian.com/archives/ajax-experience-day-2-keynote-from-scott-dietzen-zimbra">"the biggest AJAX problem"</a>.
+
 
 <br/>
 
@@ -50,11 +93,25 @@ coming soon...
 <a name="markupfirst" href="#"></a>
 ### Markup First
 
-coming soon...
+At last count there were between 45-50 billion-with-a-b web pages. Imagine that,
+literally Billions of pages. Now imagine instead of using HTML
+they all had to be authored by writing JavaScript with property
+descriptors or embedded templates? How fast do you think the web would have
+grown? Would it even be the web we know today?
+
+Now think about the millions of applications running all over the
+world. Back-office applications written in VB, Delphi, PowerBuilder etc., each
+needing to find its way onto the web. Is it "scalable" to plan to do all that
+work relying on, no, _requiring_ JavaScript coding? Putting JavaScript first?
+
+TIBET is markup-first because it addresses a fundamental issue facing web
+developers: how are we going to build all those applications? Those literally
+millions of applications? We think it will only happen via smart markup.
+
+
+
 
 <br/>
-
-
 
 ---
 
