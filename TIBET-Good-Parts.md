@@ -95,11 +95,12 @@ biggest AJAX problem"</a>...staffing.
 <a name="markupfirst" href="#"></a>
 ### Markup First
 
-At last count there were between 45-50 billion-with-a-b web pages. Imagine that;
-in the last 20 years humanity has collectively authored literally Billions of
-pages. Now imagine instead of using HTML they all had to be authored by writing
-JavaScript with property descriptors and embedded templates? How fast do you
-think the web would have grown? Would it even be the web we know today?
+At last count there were between 45 and 50 billion-with-a-b web pages. Imagine
+that; in the last 25 years humanity has collectively authored literally Billions
+of pages. Imagine if, instead of using HTML, they all had to be authored by
+writing JavaScript with modules, classes, descriptors, inline templates. How
+fast do you think the web would have grown? Would it even be the web we know
+today?
 
 Now think about the millions of applications running all over the
 world. Front-office and back-office applications written in VB, Delphi,
@@ -145,6 +146,7 @@ module.exports = function doSomething(
 ...
 ```
 
+Shifting the emphasis from coding to combining is what markup-first is all about.
 
 <br/>
 
@@ -155,7 +157,40 @@ module.exports = function doSomething(
 <a name="separated" href="#"></a>
 ### APP vs. LIB
 
-coming soon...
+Unless you're building your entire application from scratch there are at
+least two codebases making up your final deliverable. There's the code you write
+(APP) and the code you get from outside sources (LIB).
+
+These two codebases have a lot of differentiating attributes. APP code is
+changing with every edit your developers make. LIB code changes only when you
+decide to upgrade. APP code has potentially sensitive information in it such as
+REST endpoints. LIB code has no connection to your organization. APP code is
+supported internally, has to conform to your coding standards, has to pass your
+test suite, and so on.
+
+TIBET is designed to both support and leverage the differences between
+APP and LIB code. A concrete example is how TIBET approaches loading your
+application.
+
+Because LIB code is public there's little risk in loading LIB before your users
+successfully log in. Because LIB code rarely changes it can use browser
+application cache more effectively. To take advantage of these unique features
+of LIB code TIBET's loader uses a "two phase" approach.
+
+TIBET's phase one process loads LIB. Phase two loads APP. Because LIB code is
+often large and relatively static TIBET lets you put it in application cache via
+`tibet appcache`. Because LIB is rarely private TIBET also allows you to specify
+"parallel booting" where phase one loads while the user is being presented with
+your login page. Phase two only loads with a successful login.
+
+The result of two-phased parallel loading is that users load LIB in the
+background from appcache, making perceived LIB load times approach 0. When the
+user logs in the only code they "wait" for is APP, a much smaller and more
+dynamic set of code that's harder to cache effectively in any case.
+
+This is just one example of the value of recognizing, and leveraging, the unique
+differences between APP and LIB code, and it's one more example of something
+entirely unique to TIBET.
 
 <br/>
 
