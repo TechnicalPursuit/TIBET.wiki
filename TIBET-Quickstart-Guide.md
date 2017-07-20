@@ -50,6 +50,9 @@ full installation instructions in the <a target="_blank"
 href="http://github.com/TechnicalPursuit/TIBET#installation">TIBET
 README</a>, then return here when the installation is complete.
 
+Note that the tooling output that you will see may vary slightly from what is in
+this guide, depending on the version you are running.
+
 #### tibet quickstart
 
 Once TIBET is installed the `tibet` command gives us access to a wide
@@ -77,6 +80,7 @@ Type 'tibet clone {appname}', replacing {appname} with your project name:
     $ tibet clone hello
     ...
     Application DNA 'default' cloned to ./hello as 'hello'.
+    ...
 
 INITIALIZE THE PROJECT
 
@@ -88,6 +92,7 @@ Navigate to your project and then type 'tibet init' to initialize it:
     $ tibet init
     ...
     project initialized successfully.
+    ...
 
 START THE SERVER
 
@@ -98,11 +103,11 @@ using 'tibet start' without any parameters:
 
     $ tibet start
     ...
-    1498043782937 [7] TDS hello 0.1.0 @ http://127.0.0.1:1407#?boot.profile=development (sherpa)
+    1498043782937 [7] TDS hello 0.1.0 @ http://127.0.0.1:1407#?boot.profile=development (dev)
 
 Congratulations! Your new TIBET project is running. Open the web address
-for your project in an HTML5 browser and you should see text directing you
-on how to take the next step in your TIBET journey.
+for your project in a supported HTML5 browser and you'll see text directing
+you on how to take the next step in your TIBET journey.
 
 For more info visit http://github.com/TechnicalPursuit/TIBET/wiki.
 </pre>
@@ -139,7 +144,9 @@ $ cd ~/tmp
 
 ```bash
 $ tibet clone hello
-TIBET dna 'default' cloned to hello as app 'hello'.
+...
+Application DNA 'default' cloned to ./hello as 'hello'.
+...
 ```
 
 #### tibet init
@@ -155,9 +162,9 @@ patient :).
 ```bash
 $ cd hello
 $ tibet init
-Initializing new default project...
-installing project dependencies via 'npm install', be patient.
-Project initialized successfully.
+...
+project initialized successfully.
+...
 ```
 
 **Once the project has initialized we've got a runnable TIBET application.**
@@ -223,10 +230,10 @@ times you redraw your UI.
 The TIBET Loader is responsible for loading the TIBET library and your
 application code, which it does in two phases. First the TIBET library loads,
 then your application code. This two-phase process supports two powerful
-features. First, TIBET can be cached via the `application cache` independently
-of your application code. Second, TIBET can load while your user is viewing or
-interacting with a login screen. Both features make perceived load time for
-production TIBET packages approach zero.
+features. First, the TIBET library can be cached via the `application cache`
+independently of your application code. Second, TIBET can load while your user
+is viewing or interacting with a login screen. Both features make perceived load
+time for production TIBET packages approach zero.
 
 #### Booting 'hello'
 
@@ -286,7 +293,7 @@ fashion.
 
 The TIBET CLI includes a `test` command. Let's run it and see what happens...
 
-**Enter `tibet test` at the command line:**
+**Open a new terminal window, navigate to your project's directory and enter `tibet test` at the command line:**
 
 ```bash
 $ tibet test
@@ -310,7 +317,7 @@ ok - Is a templated tag.
 # Finished in 5194 ms w/TSH exec time of 208 ms.
 ```
 
-Without adding any additional components we've already got running tests. Suite!
+Without adding any additional components we've already got running tests. Sweet!
 
 On with the tour...
 
@@ -388,6 +395,27 @@ page.
 
 Our first foray into TIBET development will be to alter that content.
 
+**A quick note about the structure of TIBET types and file names.**
+
+You may be looking at the file names above and wonder about the structure of
+TIBET types and therefore those file names. It's easy if you read the type name
+/ file name "backwards" from right to left:
+
+`APP.hello.app.js`
+
+Every TIBET application has a root `app` type.
+
+This is placed in the "namespace" of the project (in this case, `hello`).
+
+All application-level code is put into a top-level `APP` (the TIBET library is
+put into the top-level `TP` namespace).
+
+Note that TIBET does *not* require you to name your files the same as your type
+names. In fact, TIBET has a separate loading & packaging system that allows you
+to put code pretty much anywhere, naming your files however you'd like. This is
+merely a convention we recommend for ease of finding your code when using
+file-based tools, such as Git.
+
 **Leave your TDS server running and your client browser open.**
 
 TIBET and the TDS support so-called "hot loading" (we call it _live patching_)
@@ -414,7 +442,7 @@ By default TIBET application tags are template-driven so for our `hello:app` tag
 we see the content of `public/src/tags/APP.hello.app.xhtml`, our tag's template
 file.
 
-**Edit `public/src/tags/APP.hello.app.xhtml` to contain only this markup:**
+**Open your favorite editor on `public/src/tags/APP.hello.app.xhtml` to contain only this markup:**
 
 ```
 <h1 tibet:tag="hello:app">Hello World!</h1>
@@ -520,7 +548,7 @@ render 'Hello World!' anywhere we use it, then leverage that from our app tag.
 type` command:**
 
 ``` bash
-$ tibet type --dna templatedtag hello:world
+$ tibet type hello:world --dna templatedtag
 ```
 
 Running this command within our project will create a new tag type, a
@@ -546,7 +574,7 @@ as the backing type for this tag.
 
 Hey...let's test!
 
-**Enter `tibet test` at the command line:**
+**Change to your terminal where you're running TIBET tests and enter `tibet test` at the command line:**
 
 ```bash
 $ tibet test
@@ -648,7 +676,7 @@ instead._
 command:**
 
 ```bash
-$ tibet type --dna compiledtag hello:now
+$ tibet type hello:now --dna compiledtag
 ```
 
 In response to this command TIBET will again generate a tag type and associated
@@ -947,7 +975,7 @@ complex logic is easy to support using this approach.
 
 Let's test!!! This time however, let's just test our new tag...
 
-**Enter `tibet test APP.hello.now` at the command line:**
+**Change to your terminal where you're running TIBET tests and enter `tibet test` at the command line:**
 
 ```bash
 $ tibet test APP.hello.now
