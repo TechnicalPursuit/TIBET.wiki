@@ -22,6 +22,7 @@ We'll try to get you an anwser as quickly as possible.
 #### [Decisions, Decisions](#decisions)
 - [Why TIBET? Why not {{some\_other\_framework}}?](#whytibet)
 - [Is TIBET right for my project?](#rightforme)
+- [How big is TIBET?](#howbig)
 - [How fast does TIBET load?](#howfast)
 - [What platforms does TIBET support?](#platforms)
 - [Does TIBET integrate with other libs?](#otherlibs)
@@ -105,7 +106,7 @@ Our business is enterprise web development, a business we've focused on
 
 With TIBET we've distilled the knowledge we gained in our <a href="http://www.technicalpursuit.com/experience.xhtml">20 years of in-the-trenches experience</a> building desktop-class web applications into a single, unified, supported platform...so you don't have to.
 
-Oh, **<a href="Home">TIBET has some amazing technical features as well...</a> ;)**
+Oh, **<a href="TIBET-Good-Parts">TIBET has some serious good parts as well...</a> ;)**
 
 <a name="rightforme" href="#"></a>
 ### Is TIBET right for my project?
@@ -132,29 +133,61 @@ Chromebook-class hardware or modern tablets.
 If that sounds like your project we think **TIBET is your best business
 solution.**
 
+<a name="howbig" href="#"></a>
+### How big is TIBET?
+
+Why do you ask? ;)
+
+One of the things that's accepted web dogma is that the size of a JS library
+directly impacts load time. Bigger -> Slower -> Worse. But what if it didn't?
+
+What if there were approaches you could use that would essentially eliminate
+end user network overhead for the library and reduce user-perceived load times
+for that portion of your application to essentially 0?
+
+If the size of the library didn't impact user-perceived startup times at all,
+would you still think smaller is better? Or would you start to consider that
+perhaps a larger more powerful toolkit could help you build applications much
+faster, with more common code, and even better, code supported by the vendor
+instead of your internal team.
+
+Likewise, if you're building an Electron desktop application, is bigger still
+worse? Or does that extra framework functionality become an asset?
+
+What if not only the library code but your application code could load with
+essentially zero network overhead? What then?
+
+Think that's all impossible? We made it work.
 
 <a name="howfast" href="#"></a>
 ### How fast does TIBET load?
 
-For applications with a login page **TIBET uses a unique two-phase approach which
-loads TIBET code from appcache in the background and your application-specific
-code on login success**. The result is user-perceived startup times for the
-library which approach zero. Most application code, when properly packaged, can
-load sub-second.
+On aspect of TIBET's unique design is that **TIBET uses a unique two-phase
+loader. TIBET library code loads from appcache in the background and your
+application-specific code loads on login success**. The result is user-perceived
+startup times for the library which approach zero.
 
-When launching without a login page TIBET's library code typically loads
-from application cache, limiting HTTP traffic to just what's needed to load your
-application-specific code. In such cases startup is generally in the 1-2 second
-range with very little variance other than client CPU and disk speed.
+Most application code, when properly packaged, loads sub-second. We have work
+underway to load application resources from local storage which would
+essentially elminate network load for both the library and application at
+startup.
 
-TIBET virtually eliminates reload, so these times are seen once, at startup.
-**Subsequent operations including full page redraws never reload the library or
-application code**.
+Without the upcoming application code launch optimizations load/startup time is
+currently just below 1 second on Safari, in the 1.5 second range on Chrome, and
+somewhat higher on Firefox.
 
-At the other end of the scale, if you're working as a developer and loading the
-entire TIBET library, IDE, and test suite you may see startup times in the 5-10
-second range; times that are as fast or faster than most other IDE startup
-times.
+TIBET's unique code frame design means code loads and parses a single time
+during application startup regardless of how many times you redraw the UI
+frame. All times mentioned here are part of a one-time startup sequence.
+
+**Thanks to TIBET's design, page redraws never reload or reparse library or
+app code**.
+
+If you're working as a developer and loading the entire TIBET library, Sherpa,
+and test suite you may see startup times in the 5-10 second range. Keep in mind
+that a good portion of this is due to the fact that you're a) loading every
+available type and tag to support dynamic development, b) loading a full IDE and
+all its code and resources, c) running your application _inside_ that IDE.
 
 <a name="platforms" href="#"></a>
 ### What platforms does TIBET support?
@@ -211,11 +244,16 @@ fully-integrated and supported module.
 <a name="mobile" href="#"></a>
 ### Does TIBET run on mobile devices?
 
-TIBET is pure JavaScript so the short answer is "yes" provided the device has a
-fully compliant HTML5 browser implementation. That said, TIBET was built
-primarily for enterprise applications and our focus has been on desktops,
-laptops, and Chromebook-class hardware, hardware optimized for data entry, not
-data consumption.
+The short answer is "yes" provided the device has a compliant HTML5 browser
+implementation. That said, we've done no testing or tuning to create a TIBET
+"lite" or anything else mobile-specific.
+
+TIBET was built primarily for enterprise applications and our focus has been on
+desktops, laptops, and Chromebook-class hardware, hardware optimized for data
+entry, not data consumption.
+
+While we believe TIBET can serve modern tablet-based applications effectively we
+don't think it will ever be the right tool for phone-centric applications.
 
 <a name="plugins" href="#"></a>
 ### Does TIBET require plugins (Flash etc)?
@@ -259,21 +297,21 @@ More tutorial documentation is available from the <a href="http://github.com/Tec
 
 API documentation for TIBET is generated on-the-fly by the TIBET runtime system.
 This up-to-the-minute documentation is accessible via both the TIBET CLI and
-Sherpa.
+Sherpa. TIBET's tools will also generate API documentation for your application
+code provided you follow TIBET's coding standards with respect to comment
+placement and format.
 
-The `tibet apropos` and `:apropos` commands let you query TIBET for
-functionality related to one or more terms. These are a good starting point.
+The `tibet apropos` and `:apropos` commands let you query for functionality
+related to one or more terms. These are a good starting point.
+```
+tibet apropos <topic>
+```
 
-From the CLI you can access API docs via the `tibet reflect` command:
-<pre>
-    tibet reflect
-</pre>
-
-From the Sherpa you can access API documentation using the Sherpa's TSH prompt
-via the `:reflect` command:
-<pre>
-    :reflect
-</pre>
+The `tibet reflect` and `:reflect` commands let you focus on a particular
+object or method, or reflect across the currently loaded code.
+```
+tibet reflect [<target>]
+```
 
 <a name="couchdb" href="#"></a>
 # CouchDB
@@ -324,9 +362,10 @@ integration with other storage servers easier to manage.
 
 Type the following, replacing {{appname}} with your desired project name:
 
-<pre>
-    tibet clone {{appname}} --dna couch
-</pre>
+```
+tibet clone {{appname}} --dna couch
+```
+
 <br/>
 See the <a
 target="_blank" href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-CouchDB">TIBET+CouchDB</a> guide for a complete overview of TIBET+CouchDB.

@@ -30,6 +30,8 @@ JavaScript coding</a>, the book we wish we'd had back in 1997.
 
 <br/>
 
+
+
 ---
 # Business
 ---
@@ -84,7 +86,6 @@ really seeing are the layers of TIBET's authoring pyramid, a
 consciously designed solution to <a
 href="http://ajaxian.com/archives/ajax-experience-day-2-keynote-from-scott-dietzen-zimbra">"the
 biggest AJAX problem"</a>...staffing.
-
 
 <br/>
 
@@ -158,15 +159,14 @@ Shifting the emphasis from coding to combining is what markup-first is all about
 ### APP vs. LIB
 
 Unless you're building your entire application from scratch there are at
-least two codebases making up your final deliverable. There's the code you write
-(APP) and the code you get from outside sources (LIB).
+least two codebases making up your final deliverable: code you write
+(APP), and code you get from outside sources (LIB).
 
-These two codebases have a lot of differentiating attributes. APP code is
-changing with every edit your developers make. LIB code changes only when you
-decide to upgrade. APP code has potentially sensitive information in it such as
-REST endpoints. LIB code has no connection to your organization. APP code is
-supported internally, has to conform to your coding standards, has to pass your
-test suite, and so on.
+These two codebases have a lot of differentiating attributes. APP code changes
+with every edit your developers make. LIB code changes only when you
+upgrade. APP code has potentially sensitive information in it such as
+REST endpoints. LIB code has no connection to your organization. APP code
+has to conform to your coding standards, pass your test suite, and so on.
 
 TIBET is designed to both support and leverage the differences between
 APP and LIB code. A concrete example is how TIBET approaches loading your
@@ -177,24 +177,21 @@ successfully log in. Because LIB code rarely changes it can use browser
 application cache more effectively. To take advantage of these unique features
 of LIB code TIBET's loader uses a "two phase" approach.
 
-TIBET's phase one process loads LIB. Phase two loads APP. Because LIB code is
-often large and relatively static TIBET lets you put it in application cache via
-`tibet appcache`. Because LIB is rarely private TIBET also allows you to specify
+TIBET's phase one process loads LIB. Phase two loads APP. Because LIB is
+relatively static TIBET lets you put it in application cache via `tibet
+appcache`. Because LIB is rarely private TIBET also allows you to specify
 "parallel booting" where phase one loads while the user is being presented with
-your login page. Phase two only loads with a successful login.
+your login or splash page. Phase two only loads with a successful login.
 
 The result of two-phased parallel loading is that users load LIB in the
-background from appcache, making perceived LIB load times approach 0. When the
-user logs in the only code they "wait" for is APP, a much smaller and more
-dynamic set of code that's harder to cache effectively in any case.
+background from appcache, dramatically reducing network load and making
+perceived LIB load times approach 0. When the user logs in the only code they
+"wait" for is APP, a much smaller package.
 
-This is just one example of the value of recognizing, and leveraging, the unique
-differences between APP and LIB code, and it's one more example of something
-entirely unique to TIBET.
+This is just one example of the value of recognizing and leveraging the unique
+differences between APP and LIB code, a mindset we believe is unique to TIBET.
 
 <br/>
-
-
 
 ---
 
@@ -207,8 +204,6 @@ coming soon...
 
 <br/>
 
-
-
 ---
 
 <img alt="Supported" src="./images/support.png" height="128px" width="128px"/>
@@ -216,10 +211,22 @@ coming soon...
 <a name="supported" href="#"></a>
 ### Supported Open Source
 
-coming soon...
+There's no shortage of open source frameworks, libraries, and modules competing
+for attention in the JavaScript market. The `npm` site claims there are over
+500,000 unique packages. With all that apparent choice it's surprising how
+little real choice there is in terms of _supported_ packages.
+
+As a company that has spent almost 20 years building enterprise web applications
+we know how important SLA-backed support can be for mission-critical projects.
+
+We're proud to offer support packages for TIBET that have no incident limits,
+tokens, credits, off-hours, or other limitations. The only choice you have to
+make is what response time to you need, anything from a 72-hour safety net
+package to a 1-hour production response package.
+
+Whatever your project, if you're using TIBET we've got your back.
 
 <br/>
-
 
 ---
 # Technical
@@ -256,8 +263,6 @@ coming soon...
 
 <br/>
 
-
-
 ---
 
 <img alt="Responders" src="./images/responders.png" height="128px" width="128px"/>
@@ -269,8 +274,6 @@ coming soon...
 
 <br/>
 
-
-
 ---
 
 <img alt="Testing" src="./images/precision.png" height="128px" width="128px"/>
@@ -281,9 +284,4 @@ coming soon...
 coming soon...
 
 <br/>
-
-
-
-
-
 

@@ -531,7 +531,7 @@ across enterprise projects.
 
 ## Tag Refactoring
 
-<img alt="Components" src="./images/components.jpg" height="128" width="128"/>
+<img alt="Refactoring" src="./images/tag_refactoring.png" height="128" width="128"/>
 
 ---
 

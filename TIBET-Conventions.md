@@ -98,7 +98,7 @@ strong organizing principles, become difficult to maintain over time. Good
 conventions provide a set of organizing principles, helping you build
 maintainable code naturally.
 
-<img alt="LateBindAllTheThings" src="./wiki/images/latebindallthethings.png"/>
+<img alt="LateBindAllTheThings" src="./images/latebindallthethings.png"/>
 
 TIBET's conventions center around a few key principles:
 
