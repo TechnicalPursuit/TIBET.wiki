@@ -31,7 +31,6 @@ JavaScript coding</a>, the book we wish we'd had back in 1997.
 <br/>
 
 
-
 ---
 # Business
 ---
@@ -43,49 +42,38 @@ JavaScript coding</a>, the book we wish we'd had back in 1997.
 
 Over the years we've spoken with dozens of development leads and decision
 makers about the issues they face with their web development projects. In
-discussing their challenges not one has mentioned things like "callbacks are
-complicated", "we need better vararg syntax", or "everything would be fine if
-JavaScript just had modules".
+discussing their challenges they never tend to focus on things like "callbacks
+are complicated", "we need better vararg syntax", or "everything would be fine
+if JavaScript just had modules".
 
 In fact, without exception they almost never mention _technical_ issues at
-all. On the other hand, _every single one_ has said one thing loud and clear:
-"Hiring good JavaScript programmers is impossible".
+all. On the other hand, they almost universally complain in various ways about
+a single consistent issue: "Hiring good JavaScript programmers is impossible".
 
-At first we just nodded in sympathy and kept building TIBET v1 through
-v3, frameworks that required, you guessed it, skilled JavaScript developers
-to use. And then we face-palmed and started work on TIBET 5.
+At first we just nodded in sympathy and kept building versions of TIBET that,
+you guessed it, required skilled JavaScript developers to use. And then we
+face-palmed and started work on TIBET 5.
 
-Today every aspect of TIBET, from the CLI to client to Sherpa, supports what we
-call the "authoring pyramid".
+TIBET 5, from the CLI to Client to Sherpa, is designed to support an "authoring
+pyramid".
 
-The idea behind the authoring pyramid is simple: align the skill requirements
+The idea behind the authoring pyramid is simple: *align the skill requirements
 for TIBET development with the natural distribution of HTML/CSS, application,
-and framework developers in the web. In other words, make it so 80% of the work
-is done in markup, 80% of what's left by component builders, and the final
-4% by framework coders.
+and framework-level skills in the web*.
 
-The authoring pyramid scales development and reduces risk by acknowledging a
-simple fact: there aren't enough skilled JavaScript developers to build
-everything using JS...and there never will be.
-
-If a framework choice focuses all your hiring effort on finding
-scalable numbers of JavaScript developers that choice will actually _add risk_
-to your projects over time. Staffing is getting harder, not easier.
-
-Frameworks that form part of an à la carte strategy, frameworks that focus
-development on JavaScript as the primary authoring language, and
-unsupported frameworks each do it in different ways but they all increase demand
-for skilled JavaScript coders, increasing your hiring challenge and your
-risk.
+In concrete terms TIBET is designed to support teams of application assemblers
+who work primarily in markup via TIBET's tag-based component system. Those teams
+are backed up by a much smaller team building out components for your needs.
+Your component developers are in turn supported by the developers behind TIBET,
+the team maintaining and evolving the framework layer to meet your needs.
 
 If you're detail-oriented and focus on TIBET's technical features you'll see a
-tag-centric IDE,  a tag-based object shell, a nested tag-processing system. Look
-deeper and you'll see unified routing and event handling, classical OO, traits,
-portable function primitives. If you zoom out however, what you're
-really seeing are the layers of TIBET's authoring pyramid, a
+tag-focused IDE,  a tag-based object shell, a nested tag-processing system. Look
+deeper and you'll see unified routing and event handling, classical OO, traits.
+Below that hundreds of portable function primitives. If you zoom out however,
+what you're really seeing are the layers of TIBET's authoring pyramid, a
 consciously designed solution to <a
-href="http://ajaxian.com/archives/ajax-experience-day-2-keynote-from-scott-dietzen-zimbra">"the
-biggest AJAX problem"</a>...staffing.
+href="http://ajaxian.com/archives/ajax-experience-day-2-keynote-from-scott-dietzen-zimbra">"the biggest AJAX problem"</a>...staffing.
 
 <br/>
 
@@ -98,20 +86,18 @@ biggest AJAX problem"</a>...staffing.
 
 At last count there were between 45 and 50 billion-with-a-b web pages. Imagine
 that; in the last 25 years humanity has collectively authored literally Billions
-of pages. Imagine if, instead of using HTML, they all had to be authored by
-writing JavaScript with modules, classes, descriptors, inline templates. How
-fast do you think the web would have grown? Would it even be the web we know
-today?
+of pages. But imagine if, instead of using HTML, all of it had required
+authoring in JavaScript with modules, classes, fat-arrow functions, and JSX. How
+fast do you think the web would have grown?
 
 Now think about the millions of applications running all over the
 world. Front-office and back-office applications written in VB, Delphi,
-PowerBuilder, C++, Java; each needing to find its way onto the web. Is it
-"scalable" to do that work relying on, no, _requiring_ JavaScript
-coding? Putting JavaScript first? We don't think so.
+PowerBuilder, C++, Java; each trying to find its way onto the web. Is it
+"scalable" to plan that work relying entirely on a JavaScript-centric approach?
 
-TIBET is markup-first in part to answer a fundamental question facing web
-developers: how are we going to build all those applications? Those literally
-millions of applications? In JavaScript? Or in markup?
+We think the only scalable solution to the problem of web application
+development puts markup first, just as the web intended. Markup _augmented_ by
+JavaScript, not authored in it.
 
 What does markup-first mean in concrete terms?
 
@@ -147,7 +133,9 @@ module.exports = function doSomething(
 ...
 ```
 
-Shifting the emphasis from coding to combining is what markup-first is all about.
+Eliminating JavaScript as the primary authoring language for applications and replacing it with markup-based components you compose and combine is what we mean by markup-first.
+
+After all, as we like to say, **"We write JavaScript so you don't have to&#8482;."**
 
 <br/>
 
@@ -166,7 +154,9 @@ These two codebases have a lot of differentiating attributes. APP code changes
 with every edit your developers make. LIB code changes only when you
 upgrade. APP code has potentially sensitive information in it such as
 REST endpoints. LIB code has no connection to your organization. APP code
-has to conform to your coding standards, pass your test suite, and so on.
+has to conform to your coding standards, pass your test suite. LIB
+code has its own standards, its own build requirements. These differences
+present both challenges and opportunities.
 
 TIBET is designed to both support and leverage the differences between
 APP and LIB code. A concrete example is how TIBET approaches loading your
@@ -174,19 +164,19 @@ application.
 
 Because LIB code is public there's little risk in loading LIB before your users
 successfully log in. Because LIB code rarely changes it can use browser
-application cache more effectively. To take advantage of these unique features
-of LIB code TIBET's loader uses a "two phase" approach.
+application cache more effectively. To take advantage of the unique features
+of LIB code TIBET's packager builds separate APP and LIB bundles, TIBET's
+`appcache` command focuses on LIB code, and TIBET's loader works in two phases.
 
-TIBET's phase one process loads LIB. Phase two loads APP. Because LIB is
-relatively static TIBET lets you put it in application cache via `tibet
-appcache`. Because LIB is rarely private TIBET also allows you to specify
-"parallel booting" where phase one loads while the user is being presented with
-your login or splash page. Phase two only loads with a successful login.
+During phase one TIBET loads LIB from appcache while the user is entering their
+username and password. There's virtually no network overhead and no appearance
+to the user of waiting. Once the user has logged in the loader fetches and
+loads the APP bundle. Current versions do this over the wire. Future releases
+will support pinning APP in local storage to eliminate network overhead.
 
-The result of two-phased parallel loading is that users load LIB in the
-background from appcache, dramatically reducing network load and making
-perceived LIB load times approach 0. When the user logs in the only code they
-"wait" for is APP, a much smaller package.
+Looking at APP and LIB code separately and tooling for that has allowed TIBET to
+load relatively large code and resource bundles with virtually no perceived wait
+time by the end user.
 
 This is just one example of the value of recognizing and leveraging the unique
 differences between APP and LIB code, a mindset we believe is unique to TIBET.
@@ -200,7 +190,34 @@ differences between APP and LIB code, a mindset we believe is unique to TIBET.
 <a name="immersive" href="#"></a>
 ### Immersive & Immediate
 
-coming soon...
+Web browsers natively understand three core "languages": markup (HTML/XML), CSS,
+and JavaScript. Each of these technologies is interpreted by the browser on the
+fly and capable of being manipulated in real time. In other words, they're all
+capable of supporting immediate editing and adjustment.
+
+Drawing inspiration from the immersive world of Smalltalk development we created
+our IDE, the Sherpa&#8482;, using TIBET itself. The Sherpa is specifically
+designed to take advantage of the dynamic nature of HTML/XML, CSS, and
+JavaScript as well as TIBET reflection to speed development.
+
+Unlike the trend in recent frameworks toward technologies you have to wait to
+compile and reload (TypeScript, JSX, etc.) the Sherpa lets you edit, apply,
+revert, refresh, or save changes you make on either side of the wire without
+compiling, reloading, or losing your development context.
+
+Instead of writing code, compiling it, loading it, and only then seeing it for
+the first time, TIBET you build top-down, from the markup in, literally letting
+you create new tags out of thin air, adding structure, style, and behavior
+without a single pause or interruption of your flow.
+
+Want to create a new component out of markup already in the page? Select it in
+the Sherpa and ask TIBET to create a new tag from the selection. It's that
+simple.
+
+With the Sherpa you work top-down, markup-first, from prototype-to-production.
+It's an unprecedented level of productivity. No compilers. No build chains. No
+reloads. Just results.
+
 
 <br/>
 
