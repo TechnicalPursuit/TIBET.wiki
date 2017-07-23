@@ -1,4 +1,4 @@
-<img alt="W3C" src="./images/w3c_home_nb.png" /><img alt="web" src="./images/modern_web_logos.png" height="25%" width="25%"/>
+<a href="https://www.w3.org"><img alt="W3C" src="./images/w3c_icon.svg" height="70px" width="108px"/></a><img alt="web" src="./images/modern_web_logos.png" height="25%" width="25%"/>
 
 <a name="wins" href="#"></a>
 # wins
