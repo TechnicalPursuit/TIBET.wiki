@@ -37,10 +37,6 @@
 - SOAP
 - Log4J 2.0
 - WebDriver
-- Karma
-- Sinon
-- Grunt
-- Gulp
 
 ---
 
@@ -74,13 +70,14 @@ patterns in the UI and to perform validations on input via JSON Schema.
 **For Enterprise/Government customers TIBET has unparalleled support for XML.**
 
 TIBET is an XHTML5 framework, meaning TIBET applications are authored in XHTML.
-This design choice allows you embed XML content directly in your UI. ATOM feeds,
-RosettaNet EDI documents, SOAP responses, XMPP conversations. Regardless of the
-XML you can transform it with TIBET's XSLT support, style it, or use it as a raw
-data source for bi-directional data binding without changing any back-end code.
+This design choice allows you to embed XML content directly in your UI. ATOM
+feeds, RosettaNet EDI documents, SOAP responses, XMPP conversations. Regardless
+of the XML you can transform it with TIBET's XSLT support, style it, or use it
+as a raw data source for bi-directional data binding without changing any
+back-end code.
 
 As part of our commitment to XML as a core data format, TIBET includes
-implementations of XMLSchema and XPath 1.0, allowing you to validate and format
+implementations of XML Schema and XPath 1.0, allowing you to validate and format
 data based on XML Schema and to access and bind data via XPath.
 
 ---

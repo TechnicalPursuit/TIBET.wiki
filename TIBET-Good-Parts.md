@@ -5,13 +5,12 @@
 With a product as unique and <a
 href="https://github.com/TechnicalPursuit/TIBET/wiki#stack">comprehensive</a> as
 TIBET it can be easy to miss the forest for the trees, to overlook the
-big picture view that makes TIBET truly compelling.
+big picture view of what makes TIBET truly compelling.
 
 With that in mind, we
 present "TIBET: The Good Parts&#8482;", a nod to <a target="_blank"
 href="http://shop.oreilly.com/product/9780596517748.do">the unofficial bible of
-JavaScript</a>, the book we wish we'd had back in 1997, and a summary of
-what we believe helps set TIBET apart.
+JavaScript</a>, and a summary of what we believe helps set TIBET apart.
 
 ##### From a business perspective TIBET:
 
@@ -38,8 +37,8 @@ We strongly believe TIBET is the best choice for enterprise-class web
 development.
 
 A lot of web frameworks have arisen because some coder needed to scratch a
-technical itch, but great technology doesn't necessarily translate into being
-good for business.
+technical itch, but great technology alone doesn't guarantee being
+good for your business.
 
 We built TIBET to solve the business problems we ran into during our now
 20-year-long journey building desktop-class web applications. Yes, TIBET has
@@ -69,30 +68,33 @@ started work on TIBET 5.
 
 To help address <a
 href="http://ajaxian.com/archives/ajax-experience-day-2-keynote-from-scott-dietzen-zimbra">"the
-biggest AJAX problem"</a> (staffing), TIBET is designed around the concept of an
+biggest AJAX problem"</a>, staffing, TIBET is designed around the concept of an
 "authoring pyramid".
 
 The idea behind TIBET's authoring pyramid is simple: *align the skill
 requirements for TIBET projects with the distribution of HTML/CSS,
 application, and framework skills in the web*.
 
-If there are ~100 HTML/CSS developers for every ~20 application-level JS
-coders for every individual framework-level JS coder then TIBET projects
-should require the same distribution of skills: ~82.5% markup, 16.5% application
-coder, 1% framework coder.
+If there are ~100 UI-level developers for every ~20 application-level developers
+for every 1 framework-level developer then TIBET projects should require the
+same distribution of skills: ~82.5% UI (markup), ~16.5% application coder, ~1%
+framework coder.
 
 If you can hire 80% of your team from a pool with solid markup/CSS and a
-bit of JS thrown in and only need 20% to be hard-core JavaScript developers
-you've solved one of the biggest issues facing most web projects. That's the
-problem TIBET solves.
+bit of JS thrown in and the rest need to be component developers but not gurus,
+ninjas, or rockstars you've just reduced the #1 risk to your projects -- the
+inability to staff them.
 
 If you're detail-oriented and focus on TIBET's technical features you'll see a
-tag-focused IDE,  a tag-based object shell, a nested-tag subsystem. Look
-deeper and you'll see unified routing and signal handling, classical OO, traits.
-Below that you'll see hundreds of portable function primitives. Zoom out and
-you'll find what you're really seeing are aspects of three distinct authoring
-layers: markup, component, and primitive, that make up one expression of TIBET's
-authoring pyramid design.
+tag-driven IDE,  a tag-based object shell, a nested-tag subsystem, full XML
+support. Look deeper and you'll see signal-driven routing, signal-driven state
+machines, signal-driven exception handling, classical OO. Even deeper you'll see
+hundreds of function "primitives" providing platform isolation and API
+consistency. These things may appear separate, but they're not.
+
+At a macro level you're seeing the individual parts of a set of consciously
+designed layers of tags, objects, and functions; distinct levels of
+authoring abstraction in TIBET's authoring pyramid.
 
 <br/>
 
@@ -159,16 +161,18 @@ After all, as we like to say, **"We write JavaScript so you don't have to&#8482;
 
 Why XML? Well, first of all, there are a lot of existing standards expressed in
 XML. A lot of legacy services that could potentially be used as-is either for
-direct rendering or data binding without having to alter them in any way.
+direct rendering or data binding without having to alter them in any way. That
+saves precious time and resources.
 
-A little-known fact is that modern HTML5 browsers support XML rendering. That
-means you can take XML and place it directly in the visual DOM and style it with
-CSS. So if that's possible why convert it to JSON, send it over the wire, and
-template it back into...right...markup, just not XML, HTML. Seemed like an awful
-waste of resources to us.
+A little-known fact is that modern browsers support rendering XML, meaning
+you can take XML, inject it into the page, and style it with CSS. So if that's
+possible why convert it to JSON, send it over the wire, and template it back
+into...uh...markup. Seemed like an awful waste of resources to us. If you have
+XML services why rebuild them? Why not just call on them and either directly
+render their results or use them as-is to bind to your UI.
 
 TIBET is, to our knowledge, the _only_ web framework that fully supports XML,
-including fully-namespaced XML and standards like XPath, XML Schema, and XMPP.
+including namespaces and XML-based standards like XPath, XML Schema, and XMPP.
 
 What business value does that serve?
 
@@ -177,7 +181,10 @@ What business value does that serve?
 - XML Schema can validate your templates, user input, or client/server protocol.
 - XMPP lets you build live chat and cross-client distributed event notification.
 
-If you're going to do markup-first it should be _standards-based_ markup.
+If you're going to do markup-first it should be _standards-based_ markup. With
+that in mind TIBET supports an unmatched set of <a
+href="TIBET-Standards">industry standards</a>.
+
 
 <br/>
 
