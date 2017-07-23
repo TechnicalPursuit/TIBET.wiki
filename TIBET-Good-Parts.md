@@ -330,7 +330,7 @@ See also: <a href="TIBET-OO">TIBET OO</a>
 
 ---
 
-<a href="https://www.w3.org"><img alt="W3C" src="./images/w3c_icon.svg" height="84px" width="130px"/></a>
+<a href="https://www.w3.org"><img alt="W3C" src="./images/w3c.png" height="110px" width="150px"/></a>
 
 <a name="uris" href="#"></a>
 ### URIs
