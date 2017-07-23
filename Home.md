@@ -320,7 +320,7 @@ For CI integration you can run all of TIBET's test code via the Karma test
 framework by leveraging the fully-supported <a target="_blank"
 href="https://github.com/TechnicalPursuit/karma-tibet">karma-tibet</a> package.
 From there, integration with CI services such as Travis or Sauce Labs is
-easy...but we digress.
+easy.
 
 Running tests from the Sherpa is easy, just click the test (stoplight) button in
 the TIBET toolbar, or use the TDC to run the `:test` command with more control:

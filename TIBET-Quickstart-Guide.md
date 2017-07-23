@@ -920,7 +920,7 @@ if (!TP.isElement(elem = aRequest.at('node'))) {
 
 ##### Return any previously generated instances
 
-If we're handed an element that's already an instance we don't want to
+If we're handed an element that's generated we don't want to
 re-process it here so we just return it.
 
 ```javascript

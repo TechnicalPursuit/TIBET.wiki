@@ -64,68 +64,74 @@ We'll try to get you an anwser as quickly as possible.
 <a name="whytibet" href="#"></a>
 ### Why TIBET? Why not {{some\_other\_framework}}?
 
-#### <a href="TIBET-Good-Parts">TIBET has some truly unique Good Parts...</a> ;)
+<a href="TIBET-Good-Parts">TIBET has some truly unique Good
+Parts...</a>particularly for business applications.
 
-Most frameworks miss the mark because they ultimately don't address the
-_business problems_ associated with large-scale web development: **staffing,
-stability, and support**.
+Most frameworks miss the mark because they don't focus on the _business
+problems_ associated with large-scale web development: **staffing, stability,
+and support**.
 
-**TIBET directly addresses <a
-href="http://ajaxian.com/archives/ajax-experience-day-2-keynote-from-scott-dietzen-zimbra">"the biggest AJAX problem"</a> (staffing):**
+##### TIBET directly addresses <a href="http://ajaxian.com/archives/ajax-experience-day-2-keynote-from-scott-dietzen-zimbra">"the biggest AJAX problem"</a> (staffing):
 
-- TIBET's <a href="TIBET-Good-Parts#pyramid">authoring pyramid</a> helps align the skill requirements for TIBET development with the natural distribution of HTML/CSS, application, and framework skills in the web.
+- TIBET's <a href="TIBET-Good-Parts#pyramid">authoring pyramid</a> helps align the skill requirements for TIBET development with the natural distribution of UI, application, and framework skills in the web.
 
-- TIBET's <a href="TIBET-Tag-System">tag-based authoring</a> approach supports an 80%-20% markup-to-code balance.
+- TIBET's <a href="TIBET-Tag-System">tag-based authoring</a> supports an 80%-20% markup-to-code balance.
 
 - TIBET's <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki#tools">immersive
-tools</a> provide graphical, top-down, tag-centric development cycle.
+  href="https://github.com/TechnicalPursuit/TIBET/wiki#sherpa">immersive
+IDE</a> enables graphical, top-down, tag-centric development.
 
-Each of these elements work to reduce your reliance on large teams of skilled
-JavaScript developers, a resource which time has shown will remain...elusive.
+Each of these elements work to reduce your reliance on large teams of JavaScript
+developers, a resource which time has shown will remain...elusive.
 
-**TIBET saves you from <a target="_blank"
-href="https://hackernoon.com/how-it-feels-to-learn-javascript-in-2016-d3a717dd577f#.qdk718ex5">the pain of à la carte JavaScript development</a> (stability)**:
+##### TIBET saves you from <a target="_blank" href="https://hackernoon.com/how-it-feels-to-learn-javascript-in-2016-d3a717dd577f#.qdk718ex5">the pain of à la carte JavaScript development</a> (stability):
 
 Selecting, blending, and managing a custom client stack requires time, effort,
 and a skilled development team; something that creates staffing pressure. But à
-la carte development also contributes to another business problem...instability.
+la carte development also contributes to another business problem...platform
+instability.
 
-- TIBET provides the <a
-  href="https://github.com/TechnicalPursuit/TIBET/wiki#stack">full client
-stack</a>, eliminating in-house custom stack creation and the need to maintain
-that stack over time.
+- TIBET provides <a
+  href="https://github.com/TechnicalPursuit/TIBET/wiki#stack">the web's most
+comprehensive client stack</a>, eliminating in-house custom stack creation and
+the requirement to maintain that stack over time.
 
 - A <a href="https://github.com/TechnicalPursuit/TIBET/wiki#server">full suite
-  of server components</a> supports projects open to a Node.js solution.
+  of server components</a> supports projects open to a Node.js solution and
+further simplifies your overall stack requirements.
 
-- The <a href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Command-Line">`tibet` command</a> handles reflection, testing, building, deploying, and more.
+- The <a href="https://github.com/TechnicalPursuit/TIBET/wiki/TIBET-Command-Line">`tibet` command</a> handles reflection, testing, building, deploying, and more, giving you a powerful tool chain that will remain stable over time.
 
-With TIBET you have a platform designed specifically to provide stable APIs and
-tools _over time_; a platform whose APIs originated in the IE4/Nav4 era and
-still run today. That's stability.
+With TIBET you have a platform specifically designed to provide a stable
+foundation _over time_; a platform that originated in the IE4/Nav4 era and
+still runs today. That's stability.
 
-**TIBET is open source and <a target="_blank"
-href="http://www.technicalpursuit.com/support.xhtml"> fully supported by the
-vendor who built it</a> (support)**:
+##### TIBET is open source and <a target="_blank" href="http://www.technicalpursuit.com/support.xhtml"> fully supported by the vendor who built it</a> (support):
 
-Many of today's prominent frameworks, while technically amazing, are
-unsupported. A lot of projects have been successful using them, but there's a
-hidden cost. Choosing one of these frameworks almost guarantees you'll be
-self-supporting that framework a few years down the road.
+Many of today's prominent frameworks are, quite simply, unsupported. They're
+technically powerful and "backed by" some big names, but there's a hidden cost.
+Choosing one of these frameworks almost guarantees you'll be self-supporting it
+a few years down the road.
 
 Yahoo! walked away from YUI and Mojito. Google has gone through GWT, Closure,
 Dart, Polymer, Angular and Angular2. There'll be more. The bottom line is the
-core business for these companies is not web frameworks. Ours is. The first
-version of TIBET shipped in 2001 and, while TIBET 5 has new tags and tools, the
-underlying APIs remain virtually unchanged since that first release.
+core business for these companies is not frameworks. As a result they're
+free to abandon them, and you. A perfect example is the Angular1 to Angular2
+"transition" which effectively stranded Angular1 projects on a framework that
+will now only fade over time.
+
+Technical Pursuit Inc., the company behind TIBET, is different. Our only
+business since 1997 has been the design and development of business web
+applications and tools.
+
+The first version of TIBET shipped in 2001 and, while TIBET 5 has new tags and
+tools, the underlying APIs remain virtually unchanged since that first release.
 
 We're proud to offer <a target="_blank"
 href="http://www.technicalpursuit.com/support.xhtml">support packages</a> for
-TIBET that have no incident limits, tokens, credits, off-hours, or other
-limitations. The only choice you have to make is what response time to you need,
-anything from a 72-hour safety net package to a 1-hour production response
-package.
+TIBET with no incident limits, credits, or off-hours. The only choice you have
+to make is what response time you need, anything from a 72-hour safety net
+package to a 1-hour production response package.
 
 Whatever your project, if you're using TIBET we've got your back.
 
@@ -133,23 +139,24 @@ Whatever your project, if you're using TIBET we've got your back.
 ### Is TIBET right for my project?
 
 Is the first page of your application a login page? Would you have built it
-in VB, Delphi, PowerBuilder etc. before the web? Is it a back-office
-application? A single-page application? A desktop-class application?
+in C++, Java, VB, Delphi, PowerBuilder or a similar product before the advent of
+the web? Is it a back-office application? A single-page application? A
+desktop-class application?
 
 If you answered 'yes' to one or more of those questions we invite you to <a
-href="https://github.com/TechnicalPursuit/TIBET#installation">install TIBET</a>,
-apply it to a pilot project, and <a
-href="http://www.technicalpursuit.com/contact.xhtml">tell us what you think</a>.
+href="https://github.com/TechnicalPursuit/TIBET#installation">install TIBET</a>
+and apply it to a pilot project. We think you'll love it.
 
-On the other hand, if you're targeting a consumer-facing web site or phones
-TIBET may not be optimal. That doesn't mean it won't work, just that it may be
-overkill.
+If you're targeting phones or building a consumer-facing web site rather than an
+application we'd recommend you consider frameworks that are focused more on
+those target platforms and application types. We'd hate for you to try to force
+TIBET to be something it's not and end up unhappy with the result.
 
 We built TIBET for business applications, applications users run as their
 primary task, applications whose users depend on the keyboard and often
 disregard the mouse, applications in service for years, applications with dozens
-or hundreds of screens, applications targeting desktops, laptops, and
-Chromebook-class hardware or modern tablets.
+or hundreds of screens, applications targeting desktops, laptops, Chromebooks,
+and modern tablets.
 
 If that sounds like your project we think **TIBET is your best business
 solution.**
@@ -159,34 +166,34 @@ solution.**
 
 Why do you ask? ;)
 
-Accepted web dogma holds that the larger a framework is the worse the user
-experience is on startup. Bigger -> Slower -> Worse. But what if it
+Accepted web dogma holds that the larger the framework, the worse the user
+experience on startup. Bigger -> Slower -> Worse. But what if it
 wasn't?
 
-What if there were approaches that would essentially eliminate end user network
-overhead for the library and reduce user-perceived load times for that portion
-of your application to 0?
+When designing TIBET we decided to "question the question".
 
-If the size of the library didn't impact user-perceived startup times at all,
-would you still think smaller is better? Or would you start to consider that
-perhaps a larger more powerful toolkit could help you build applications much
-faster, with more common code, more code supported by the vendor?
+Why is "smaller" important?
 
-Likewise, if you're building an Electron desktop application is bigger still
-worse? Or does that extra framework functionality become an asset? A way to
-build complex desktop-class applications with minimal effort and maximum
-support?
+What we realized was that "smaller" is only considered better in the context of
+the web, and that consideration is almost universally associated with initial
+load time. Few people complain that the Java library is too big or the Ruby
+standard library has too much functionality. Only in JavaScript do people limit
+the amount of code they don't have to reinvent and write themselves by choosing
+small...because...load time.
 
-But wait...there's more! What if not only the library code but your application
-code could load with essentially zero network overhead? And what if both the
-library and application code were parsed a single time, on startup, not
-repeatedly with every new page refresh? What then?
+So we solved the load time problem.
 
-Yeah, we made that work.
+We came up with approaches that reduce user-perceived load times for the library
+portion of your application to effectively 0. We've got work underway to do
+something similar for the application-specific code and resources in your
+project. Problem solved.
 
-How big is TIBET? Big enough to solve real business problems :).
+Here's the right question in our minds...
 
-
+Now that you know the size of the library doesn't have to impact user-perceived
+startup times much, if at all, do you still think smaller is better? Or do you
+think a larger more powerful toolkit could help you work through your
+development backlog much faster?
 
 <a name="howfast" href="#"></a>
 ### How fast does TIBET load?
@@ -195,10 +202,10 @@ How big is TIBET? Big enough to solve real business problems :).
 in the background and your application-specific code loads on login success**.
 The result is user-perceived load times for the library which approach zero.
 
-Work is underway on TIBET's loader to fetch application resources from local
-storage which will virtually eliminate any network delay at startup.
+Work is underway to optimize application-specific resource loading in a similar
+fashion, further reducing user-perceived startup time.
 
-TIBET's unique code frame design means **code loads and parses a single time
+TIBET's unique design also means **code loads and parses a single time
 during application startup regardless of how many times you redraw the UI
 frame**.
 
@@ -207,9 +214,8 @@ and test suite you may see startup times in the 5-10 second range. Keep in mind
 that in this scenario you're a) loading every available type and tag in
 uncompressed and fully-commented form to support dynamic development, b) loading
 a full IDE and all its code and resources, c) loading your application _inside_
-that IDE. In this scenario it's more apples-to-apples to compare TIBET startup
-times to those for other IDEs with graphical authoring tools and an
-embedded web preview option than to a typical web application.
+that IDE. In this case it's more apples-to-apples to compare TIBET startup
+times to those for other IDEs, not those of web applications.
 
 <a name="platforms" href="#"></a>
 ### What platforms does TIBET support?
@@ -240,7 +246,7 @@ We have no plans to port the Sherpa to Opera, IE, or Edge.
 
 The TDS, TWS, and CLI are supported on MacOS and common Linux variants.
 
-TIBET's server components and CLI are currently unsupported on Windows.
+TIBET's server components and CLI are currently being ported for Windows.
 
 
 <a name="otherlibs" href="#"></a>

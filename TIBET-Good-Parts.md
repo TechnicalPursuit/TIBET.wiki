@@ -2,15 +2,16 @@
 
 ---
 
-With a product as <a
+With a product as unique and <a
 href="https://github.com/TechnicalPursuit/TIBET/wiki#stack">comprehensive</a> as
-TIBET it can be easy to lose sight of the forest for the trees, to miss the
-larger picture of what makes TIBET truly compelling.
+TIBET it can be easy to miss the forest for the trees, to overlook the
+big picture view that makes TIBET truly compelling.
 
 With that in mind, we
-present "TIBET: The Good Parts&#8482;", our nod to <a target="_blank"
+present "TIBET: The Good Parts&#8482;", a nod to <a target="_blank"
 href="http://shop.oreilly.com/product/9780596517748.do">the unofficial bible of
-JavaScript coding</a>, the book we wish we'd had back in 1997.
+JavaScript</a>, the book we wish we'd had back in 1997, and a summary of
+what we believe helps set TIBET apart.
 
 ##### From a business perspective TIBET:
 
@@ -30,9 +31,21 @@ JavaScript coding</a>, the book we wish we'd had back in 1997.
 
 <br/>
 
-
 ---
-# Business
+# Business Good Parts
+
+We strongly believe TIBET is the best choice for enterprise-class web
+development.
+
+A lot of web frameworks have arisen because some coder needed to scratch a
+technical itch, but great technology doesn't necessarily translate into being
+good for business.
+
+We built TIBET to solve the business problems we ran into during our now
+20-year-long journey building desktop-class web applications. Yes, TIBET has
+some cool technology, but that technology was created in service to the
+five business-focused ideas below.
+
 ---
 
 <img alt="Authoring Pyramid" src="./images/pyramid.png" height="128px" width="128px"/>
@@ -42,7 +55,7 @@ JavaScript coding</a>, the book we wish we'd had back in 1997.
 
 Over the years we've spoken with dozens of development leads and decision
 makers about the issues they face with their web development projects. In
-discussing their challenges they never tend to focus on things like "callbacks
+discussing their challenges they never focus on things like "callbacks
 are complicated", "we need better vararg syntax", or "everything would be fine
 if JavaScript just had modules".
 
@@ -51,29 +64,35 @@ all. On the other hand, they almost universally complain in various ways about
 a single consistent issue: "Hiring good JavaScript programmers is impossible".
 
 At first we just nodded in sympathy and kept building versions of TIBET that,
-you guessed it, required skilled JavaScript developers to use. And then we
-face-palmed and started work on TIBET 5.
+you guessed it, required skilled JavaScript coders. Then we face-palmed and
+started work on TIBET 5.
 
-TIBET 5, from the CLI to Client to Sherpa, is designed to support an "authoring
-pyramid".
+To help address <a
+href="http://ajaxian.com/archives/ajax-experience-day-2-keynote-from-scott-dietzen-zimbra">"the
+biggest AJAX problem"</a> (staffing), TIBET is designed around the concept of an
+"authoring pyramid".
 
-The idea behind the authoring pyramid is simple: *align the skill requirements
-for TIBET development with the natural distribution of HTML/CSS, application,
-and framework-level skills in the web*.
+The idea behind TIBET's authoring pyramid is simple: *align the skill
+requirements for TIBET projects with the distribution of HTML/CSS,
+application, and framework skills in the web*.
 
-In concrete terms TIBET is designed to support teams of application assemblers
-who work primarily in markup via TIBET's tag-based component system. Those teams
-are backed up by a much smaller team building out components for your needs.
-Your component developers are in turn supported by the developers behind TIBET,
-the team maintaining and evolving the framework layer to meet your needs.
+If there are ~100 HTML/CSS developers for every ~20 application-level JS
+coders for every individual framework-level JS coder then TIBET projects
+should require the same distribution of skills: ~82.5% markup, 16.5% application
+coder, 1% framework coder.
+
+If you can hire 80% of your team from a pool with solid markup/CSS and a
+bit of JS thrown in and only need 20% to be hard-core JavaScript developers
+you've solved one of the biggest issues facing most web projects. That's the
+problem TIBET solves.
 
 If you're detail-oriented and focus on TIBET's technical features you'll see a
-tag-focused IDE,  a tag-based object shell, a nested tag-processing system. Look
-deeper and you'll see unified routing and event handling, classical OO, traits.
-Below that hundreds of portable function primitives. If you zoom out however,
-what you're really seeing are the layers of TIBET's authoring pyramid, a
-consciously designed solution to <a
-href="http://ajaxian.com/archives/ajax-experience-day-2-keynote-from-scott-dietzen-zimbra">"the biggest AJAX problem"</a>...staffing.
+tag-focused IDE,  a tag-based object shell, a nested-tag subsystem. Look
+deeper and you'll see unified routing and signal handling, classical OO, traits.
+Below that you'll see hundreds of portable function primitives. Zoom out and
+you'll find what you're really seeing are aspects of three distinct authoring
+layers: markup, component, and primitive, that make up one expression of TIBET's
+authoring pyramid design.
 
 <br/>
 
@@ -85,7 +104,7 @@ href="http://ajaxian.com/archives/ajax-experience-day-2-keynote-from-scott-dietz
 ### Markup First
 
 At last count there were between 45 and 50 billion-with-a-b web pages. Imagine
-that; in the last 25 years humanity has collectively authored literally Billions
+that. In the last 25 years humanity has collectively authored literally Billions
 of pages. But imagine if, instead of using HTML, all of it had required
 authoring in JavaScript with modules, classes, fat-arrow functions, and JSX. How
 fast do you think the web would have grown?
@@ -93,11 +112,11 @@ fast do you think the web would have grown?
 Now think about the millions of applications running all over the
 world. Front-office and back-office applications written in VB, Delphi,
 PowerBuilder, C++, Java; each trying to find its way onto the web. Is it
-"scalable" to plan that work relying entirely on a JavaScript-centric approach?
+"scalable" to plan that work with a JavaScript-centric approach?
 
-We think the only scalable solution to the problem of web application
-development puts markup first, just as the web intended. Markup _augmented_ by
-JavaScript, not authored in it.
+We think the only scalable solution to the problem of web development puts
+markup first, just as the web intended. Markup _augmented_ by JavaScript, not
+authored in it.
 
 What does markup-first mean in concrete terms?
 
@@ -133,9 +152,32 @@ module.exports = function doSomething(
 ...
 ```
 
-Eliminating JavaScript as the primary authoring language for applications and replacing it with markup-based components you compose and combine is what we mean by markup-first.
+Eliminating JavaScript as the primary authoring language and replacing it with
+markup-based components you compose and combine is what we mean by markup-first.
 
 After all, as we like to say, **"We write JavaScript so you don't have to&#8482;."**
+
+Why XML? Well, first of all, there are a lot of existing standards expressed in
+XML. A lot of legacy services that could potentially be used as-is either for
+direct rendering or data binding without having to alter them in any way.
+
+A little-known fact is that modern HTML5 browsers support XML rendering. That
+means you can take XML and place it directly in the visual DOM and style it with
+CSS. So if that's possible why convert it to JSON, send it over the wire, and
+template it back into...right...markup, just not XML, HTML. Seemed like an awful
+waste of resources to us.
+
+TIBET is, to our knowledge, the _only_ web framework that fully supports XML,
+including fully-namespaced XML and standards like XPath, XML Schema, and XMPP.
+
+What business value does that serve?
+
+- TIBET's markup-based authoring is namespaced so you avoid naming conflicts.
+- XPath binds your UI directly to XML nodes, eliminating JSON data conversion.
+- XML Schema can validate your templates, user input, or client/server protocol.
+- XMPP lets you build live chat and cross-client distributed event notification.
+
+If you're going to do markup-first it should be _standards-based_ markup.
 
 <br/>
 
@@ -164,9 +206,9 @@ application.
 
 Because LIB code is public there's little risk in loading LIB before your users
 successfully log in. Because LIB code rarely changes it can use browser
-application cache more effectively. To take advantage of the unique features
-of LIB code TIBET's packager builds separate APP and LIB bundles, TIBET's
-`appcache` command focuses on LIB code, and TIBET's loader works in two phases.
+application cache effectively. To leverage these differences TIBET's
+packager builds separate APP and LIB bundles, TIBET's `appcache` command focuses
+on LIB code, and TIBET's loader works in two phases.
 
 During phase one TIBET loads LIB from appcache while the user is entering their
 username and password. There's virtually no network overhead and no appearance
@@ -175,8 +217,8 @@ loads the APP bundle. Current versions do this over the wire. Future releases
 will support pinning APP in local storage to eliminate network overhead.
 
 Looking at APP and LIB code separately and tooling for that has allowed TIBET to
-load relatively large code and resource bundles with virtually no perceived wait
-time by the end user.
+load relatively large code and resource bundles with virtually no perceived
+wait time.
 
 This is just one example of the value of recognizing and leveraging the unique
 differences between APP and LIB code, a mindset we believe is unique to TIBET.
@@ -198,26 +240,26 @@ capable of supporting immediate editing and adjustment.
 Drawing inspiration from the immersive world of Smalltalk development we created
 our IDE, the Sherpa&#8482;, using TIBET itself. The Sherpa is specifically
 designed to take advantage of the dynamic nature of HTML/XML, CSS, and
-JavaScript as well as TIBET reflection to speed development.
+JavaScript as well as TIBET's reflection features to speed up your development.
 
 Unlike the trend in recent frameworks toward technologies you have to wait to
 compile and reload (TypeScript, JSX, etc.) the Sherpa lets you edit, apply,
 revert, refresh, or save changes you make on either side of the wire without
-compiling, reloading, or losing your development context.
+compiling, reloading, or losing your development context. You can also create
+and run new unit and UI tests in-situ.
 
 Instead of writing code, compiling it, loading it, and only then seeing it for
 the first time, TIBET you build top-down, from the markup in, literally letting
 you create new tags out of thin air, adding structure, style, and behavior
-without a single pause or interruption of your flow.
+without a single pause or interruption.
 
 Want to create a new component out of markup already in the page? Select it in
 the Sherpa and ask TIBET to create a new tag from the selection. It's that
 simple.
 
-With the Sherpa you work top-down, markup-first, from prototype-to-production.
-It's an unprecedented level of productivity. No compilers. No build chains. No
-reloads. Just results.
-
+With the Sherpa you work top-down, markup-first, from prototype-to-production
+with an unprecedented level of productivity. No compilers. No reloads. Just
+results.
 
 <br/>
 
@@ -228,33 +270,48 @@ reloads. Just results.
 <a name="supported" href="#"></a>
 ### Supported Open Source
 
-There's no shortage of open source frameworks, libraries, and modules competing
-for attention in the JavaScript market. The `npm` site claims there are over
-500,000 unique packages. With all that apparent choice it's surprising how
-little real choice there is in terms of _supported_ packages.
+As you probably know, there are a number of open source web frameworks, a
+handful of supported web frameworks, and not much overlap between those sets.
 
-As a company that has spent almost 20 years building enterprise web applications
-we know how important SLA-backed support can be for mission-critical projects.
+We're proud to say TIBET is part of a very exclusive club: Supported Open Source.
 
-We're proud to offer support packages for TIBET that have no incident limits,
-tokens, credits, off-hours, or other limitations. The only choice you have to
-make is what response time to you need, anything from a 72-hour safety net
-package to a 1-hour production response package.
+As a company that has spent almost 20 years building web applications for large
+enterprises and government entities we know how important things like source
+code escrow and SLA-backed support can be for mission-critical projects.
+
+All of TIBET's source code is licensed under an OSI-approved Open Source
+license.
+
+In addition, we're proud to offer support packages for TIBET that have no
+incident limits, credits, or off-hours. The only choice you have to make is what
+response time you need, anything from a 72-hour safety net package to a
+1-hour production response package.
 
 Whatever your project, if you're using TIBET we've got your back.
 
 <br/>
 
 ---
-# Technical
+# Technical Good Parts
+
+TIBET breaks new ground in a lot of areas, the most visible of which is probably
+TIBET's immersive development environment, the Sherpa. We could spend an entire
+book on the Sherpa's current features...and another on the features we have
+planned for it over the coming year...but those are topics for another time.
+
+Here we outline five of the less visible technologies in TIBET, a few of the
+hidden gems which truly differentiate TIBET from all other web frameworks.
+
 ---
 
-<img alt="Code Frame" src="./images/hook_file.png" height="128px" width="128px"/>
+<img alt="Loader" src="./images/hook_file.png" height="128px" width="128px"/>
 
-<a name="codeframe" href="#"></a>
-### Code Frame
+<a name="loader" href="#"></a>
+### The Loader
 
 coming soon...
+
+See also: <a href="TIBET-Loader">The TIBET Loader</a>
 
 <br/>
 
@@ -267,16 +324,20 @@ coming soon...
 
 coming soon...
 
+See also: <a href="TIBET-OO">TIBET OO</a>
+
 <br/>
 
 ---
 
-<img alt="Tags and URLs" src="./images/blocks.png" height="128px" width="128px"/>
+<img alt="URIs" src="./images/blocks.png" height="128px" width="128px"/>
 
-<a name="semantics" href="#"></a>
-### Tags & URLs
+<a name="uris" href="#"></a>
+### URIs
 
 coming soon...
+
+See also: <a href="TIBET-URIs">TIBET URIs</a>
 
 <br/>
 
@@ -289,6 +350,8 @@ coming soon...
 
 coming soon...
 
+See also: <a href="TIBET-Signaling#responderoverview">TIBET Signaling</a>
+
 <br/>
 
 ---
@@ -299,6 +362,8 @@ coming soon...
 ### Object Testing
 
 coming soon...
+
+See also: <a href="TIBET-Testing">TIBET Testing</a>
 
 <br/>
 
