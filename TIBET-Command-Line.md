@@ -3,21 +3,18 @@
 <a name="wins" href="#"></a>
 # wins
 
-- No installation of additional components, packages, or modules.
-- Fully integrated with the TIBET client and server (TDS).
-- Full access to runtime metadata and TIBET Shell commands.
-- Extensible via custom commands, `tibet make`, Grunt, or Gulp.
-- Fully supported as part of the overall TIBET ecosystem.
+- Handle tasks from app creation to testing, building, and deploying.
+- Uses application and library metadata for smarter command operation.
+- Fully integrated with TIBET Shell (TSH) and the TIBET Data Server (TDS).
+- Includes commands for the TIBET Workflow System (TWS) and CouchDB.
+- Easily extended via custom command plugins, `tibet make`, Grunt, or Gulp.
 
 ---
 
 <a name="tldr" href="#"></a>
 # tl;dr
 
-The `tibet` command installs with TIBET and is a fully-supported element of
-the TIBET ecosystem.
-
-#### `tibet [help]`
+The `tibet` command installs with TIBET and supports every phase of devlelopment.
 
 Use `tibet` or `tibet help` to see available command options:
 
@@ -54,6 +51,14 @@ project configuration and your specific customizations.
 Configure default parameters via 'tibet config'.
 
 demo@0.1.0 /Users/ss/.nvm/v6.9.5/bin/tibet
+```
+
+Use `tibet help <command>` to view specific help on a command:
+
+```
+$ tibet help reflect
+
+
 ```
 
 ---
@@ -652,83 +657,70 @@ Coming soon...
 <a name="commands" href="#"></a>
 # reference
 
-The current command list for `tibet` is listed below. To get detailed
-information on a specific command use `tibet help <command>`:
-
-<a name="apropos" href="#"></a>
-- apropos     - lists TIBET types, methods, etc. related to a topic.
-
-<a name="appcache" href="#"></a>
-- appcache    - manages application cache manifest content.
-
-<a name="clone" href="#"></a>
-- clone       - clones project DNA to create a new project.
-
-<a name="config" href="#"></a>
-- config      - manages the TIBET configuration data for a project.
-
-<a name="context" href="#"></a>
-- context     - prints the current TIBET project/library context info.
-
-<a name="doclint" href="#"></a>
-- doclint     - runs documentation comment lint on your application code.
-
-<a name="echo" href="#"></a>
-- echo        - echoes command line arguments. useful an an example command.
-
-<a name="freeze" href="#"></a>
-- freeze      - freezes a copy of the TIBET library in a project directory.
-
-<a name="help" href="#"></a>
-- help        - produces help on the tibet command set or a specific command.
-
-<a name="init" href="#"></a>
-- init        - initializes a new TIBET project after cloning has been done.
-
-<a name="lint" href="#"></a>
-- lint        - runs ESLint on project assets as determined by package data.
-
-<a name="make" href="#"></a>
-- make        - runs a TIBET makefile.js target such as clean, build, etc.
-
-<a name="package" href="#"></a>
-- package     - outputs TIBET loader package information for a project.
-
-<a name="quickstart" href="#"></a>
-- quickstart  - prints help output for getting up and running quickly.
-
-<a name="reflect" href="#"></a>
-- reflect     - prints reflection data for the TIBET system or your app.
-
-<a name="release" href="#"></a>
-- release     - produces a release package with appropriate versioning.
-
-<a name="resource" href="#"></a>
-- resource    - lists and optionally builds inline resource files.
-
-<a name="rollup" href="#"></a>
-- rollup      - outputs rolled-up (concatenated) application packages.
-
-<a name="start" href="#"></a>
-- start       - starts the TIBET Data Server (TDS).
-
-<a name="test" href="#"></a>
-- test        - runs the TIBET test harness to test your application.
-
-<a name="thaw" href="#"></a>
-- thaw        - thaws a previously frozen application.
-
-<a name="tsh" href="#"></a>
-- tsh         - runs a TIBET Shell (TSH) command via PhantomJS + TIBET.
-
-<a name="type" href="#"></a>
-- type        - creates a new type (or tag type) and updates manifest.
-
-<a name="user" href="#"></a>
-- user        - configures simple TDS user accounts / passwords.
-
-<a name="version" href="#"></a>
-- version     - displays application and library version information.
+<dl class="toc">
+<dt><a class="toc" href="./tibet-clone.1.html">clone(1) </a></dt>
+<dd>--  clones a project from a template directory</dd>
+<dt><a class="toc" href="./tibet-config.1.html">config(1) </a></dt>
+<dd>--  manages and displays TIBET configuration data</dd>
+<dt><a class="toc" href="./tibet-context.1.html">context(1) </a></dt>
+<dd>--  outputs current context information to stdout</dd>
+<dt><a class="toc" href="./tibet-couch.1.html">couch(1) </a></dt>
+<dd>--  manage CouchDB databases and applications</dd>
+<dt><a class="toc" href="./tibet-decrypt.1.html">decrypt(1) </a></dt>
+<dd>--  decrypt a string using the TDS.decrypt approach</dd>
+<dt><a class="toc" href="./tibet-deploy.1.html">deploy(1) </a></dt>
+<dd>--  deploys an application via `shipit` or `tibet make`</dd>
+<dt><a class="toc" href="./tibet-doclint.1.html">doclint(1) </a></dt>
+<dd>--  validates method comment content</dd>
+<dt><a class="toc" href="./tibet-echo.1.html">echo(1) </a></dt>
+<dd>--  echo command line arguments to stdout</dd>
+<dt><a class="toc" href="./tibet-encrypt.1.html">encrypt(1) </a></dt>
+<dd>--  encrypt a string using the TDS.encrypt approach</dd>
+<dt><a class="toc" href="./tibet-freeze.1.html">freeze(1) </a></dt>
+<dd>--  freezes the current project's TIBET library</dd>
+<dt><a class="toc" href="./tibet-help.1.html">help(1) </a></dt>
+<dd>--  displays help specific to TIBET</dd>
+<dt><a class="toc" href="./tibet-init.1.html">init(1) </a></dt>
+<dd>--  initialize a TIBET project</dd>
+<dt><a class="toc" href="./tibet-lint.1.html">lint(1) </a></dt>
+<dd>--  runs various lint tools on package files</dd>
+<dt><a class="toc" href="./tibet-make.1.html">make(1) </a></dt>
+<dd>--  runs a TIBET makefile.js target</dd>
+<dt><a class="toc" href="./tibet-package.1.html">package(1) </a></dt>
+<dd>--  list package assets either as asset paths or nodes</dd>
+<dt><a class="toc" href="./tibet-path.1.html">path(1) </a></dt>
+<dd>--  resolve and print expanded virtual path value</dd>
+<dt><a class="toc" href="./tibet-phantomtsh.1.html">phantomtsh(1) </a></dt>
+<dd>--  runs a TIBET Shell (TSH) expression in PhantomJS</dd>
+<dt><a class="toc" href="./tibet-quickstart.1.html">quickstart(1) </a></dt>
+<dd>--  outputs first steps for new TIBET users</dd>
+<dt><a class="toc" href="./tibet-reflect.1.html">reflect(1) </a></dt>
+<dd>--  reflects on TIBET objects and methods</dd>
+<dt><a class="toc" href="./tibet-release.1.html">release(1) </a></dt>
+<dd>--  prep and tag a release of TIBET</dd>
+<dt><a class="toc" href="./tibet-resource.1.html">resource(1) </a></dt>
+<dd>--  builds template/css/resource files and config entries</dd>
+<dt><a class="toc" href="./tibet-rollup.1.html">rollup(1) </a></dt>
+<dd>--  concatenates a package#config's resources</dd>
+<dt><a class="toc" href="./tibet-start.1.html">start(1) </a></dt>
+<dd>--  starts the project's TIBET Data Server</dd>
+<dt><a class="toc" href="./tibet-tds.1.html">tds(1) </a></dt>
+<dd>--  starts the project's TIBET Data Server</dd>
+<dt><a class="toc" href="./tibet-test.1.html">test(1) </a></dt>
+<dd>--  runs unit/functional tests on your application</dd>
+<dt><a class="toc" href="./tibet-thaw.1.html">thaw(1) </a></dt>
+<dd>--  thaws a frozen project's TIBET library reference</dd>
+<dt><a class="toc" href="./tibet-tsh.1.html">tsh(1) </a></dt>
+<dd>--  runs a TIBET Shell (TSH) expression</dd>
+<dt><a class="toc" href="./tibet-tws.1.html">tws(1) </a></dt>
+<dd>--  manage CouchDB databases and applications</dd>
+<dt><a class="toc" href="./tibet-type.1.html">type(1) </a></dt>
+<dd>--  creates a new TIBET type</dd>
+<dt><a class="toc" href="./tibet-user.1.html">user(1) </a></dt>
+<dd>--  adds/updates user configuration data</dd>
+<dt><a class="toc" href="./tibet-version.1.html">version(1) </a></dt>
+<dd>--  displays the current project and TIBET version</dd>
+</dl>
 
 ---
 
