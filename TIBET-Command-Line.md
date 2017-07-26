@@ -659,97 +659,97 @@ Coming soon...
 
 <dl class="toc">
 <dt><a class="toc"
-href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/clone.1.html">clone(1) </a></dt>
+href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/tibet-clone.1.html">clone(1) </a></dt>
 <dd>--  clones a project from a template directory</dd>
 <dt><a class="toc"
-href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/config.1.html">config(1) </a></dt>
+href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/tibet-config.1.html">config(1) </a></dt>
 <dd>--  manages and displays TIBET configuration data</dd>
 <dt><a class="toc"
-href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/context.1.html">context(1) </a></dt>
+href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/tibet-context.1.html">context(1) </a></dt>
 <dd>--  outputs current context information to stdout</dd>
 <dt><a class="toc"
-href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/couch.1.html">couch(1) </a></dt>
+href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/tibet-couch.1.html">couch(1) </a></dt>
 <dd>--  manage CouchDB databases and applications</dd>
 <dt><a class="toc"
-href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/decrypt.1.html">decrypt(1) </a></dt>
+href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/tibet-decrypt.1.html">decrypt(1) </a></dt>
 <dd>--  decrypt a string using the TDS.decrypt approach</dd>
 <dt><a class="toc"
-href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/deploy.1.html">deploy(1) </a></dt>
+href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/tibet-deploy.1.html">deploy(1) </a></dt>
 <dd>--  deploys an application via `shipit` or `tibet make`</dd>
 <dt><a class="toc"
-href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/doclint.1.html">doclint(1) </a></dt>
+href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/tibet-doclint.1.html">doclint(1) </a></dt>
 <dd>--  validates method comment content</dd>
 <dt><a class="toc"
-href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/echo.1.html">echo(1) </a></dt>
+href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/tibet-echo.1.html">echo(1) </a></dt>
 <dd>--  echo command line arguments to stdout</dd>
 <dt><a class="toc"
-href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/encrypt.1.html">encrypt(1) </a></dt>
+href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/tibet-encrypt.1.html">encrypt(1) </a></dt>
 <dd>--  encrypt a string using the TDS.encrypt approach</dd>
 <dt><a class="toc"
-href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/freeze.1.html">freeze(1) </a></dt>
+href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/tibet-freeze.1.html">freeze(1) </a></dt>
 <dd>--  freezes the current project's TIBET library</dd>
 <dt><a class="toc"
-href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/help.1.html">help(1) </a></dt>
+href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/tibet-help.1.html">help(1) </a></dt>
 <dd>--  displays help specific to TIBET</dd>
 <dt><a class="toc"
-href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/init.1.html">init(1) </a></dt>
+href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/tibet-init.1.html">init(1) </a></dt>
 <dd>--  initialize a TIBET project</dd>
 <dt><a class="toc"
-href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/lint.1.html">lint(1) </a></dt>
+href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/tibet-lint.1.html">lint(1) </a></dt>
 <dd>--  runs various lint tools on package files</dd>
 <dt><a class="toc"
-href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/make.1.html">make(1) </a></dt>
+href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/tibet-make.1.html">make(1) </a></dt>
 <dd>--  runs a TIBET makefile.js target</dd>
 <dt><a class="toc"
-href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/package.1.html">package(1) </a></dt>
+href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/tibet-package.1.html">package(1) </a></dt>
 <dd>--  list package assets either as asset paths or nodes</dd>
 <dt><a class="toc"
-href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/path.1.html">path(1) </a></dt>
+href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/tibet-path.1.html">path(1) </a></dt>
 <dd>--  resolve and print expanded virtual path value</dd>
 <dt><a class="toc"
-href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/phantomtsh.1.html">phantomtsh(1) </a></dt>
+href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/tibet-phantomtsh.1.html">phantomtsh(1) </a></dt>
 <dd>--  runs a TIBET Shell (TSH) expression in PhantomJS</dd>
 <dt><a class="toc"
-href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/quickstart.1.html">quickstart(1) </a></dt>
+href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/tibet-quickstart.1.html">quickstart(1) </a></dt>
 <dd>--  outputs first steps for new TIBET users</dd>
 <dt><a class="toc"
-href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/reflect.1.html">reflect(1) </a></dt>
+href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/tibet-reflect.1.html">reflect(1) </a></dt>
 <dd>--  reflects on TIBET objects and methods</dd>
 <dt><a class="toc"
-href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/release.1.html">release(1) </a></dt>
+href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/tibet-release.1.html">release(1) </a></dt>
 <dd>--  prep and tag a release of TIBET</dd>
 <dt><a class="toc"
-href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/resource.1.html">resource(1) </a></dt>
+href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/tibet-resource.1.html">resource(1) </a></dt>
 <dd>--  builds template/css/resource files and config entries</dd>
 <dt><a class="toc"
-href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/rollup.1.html">rollup(1) </a></dt>
+href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/tibet-rollup.1.html">rollup(1) </a></dt>
 <dd>--  concatenates a package#config's resources</dd>
 <dt><a class="toc"
-href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/start.1.html">start(1) </a></dt>
+href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/tibet-start.1.html">start(1) </a></dt>
 <dd>--  starts the project's TIBET Data Server</dd>
 <dt><a class="toc"
-href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/tds.1.html">tds(1) </a></dt>
+href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/tibet-tds.1.html">tds(1) </a></dt>
 <dd>--  starts the project's TIBET Data Server</dd>
 <dt><a class="toc"
-href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/test.1.html">test(1) </a></dt>
+href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/tibet-test.1.html">test(1) </a></dt>
 <dd>--  runs unit/functional tests on your application</dd>
 <dt><a class="toc"
-href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/thaw.1.html">thaw(1) </a></dt>
+href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/tibet-thaw.1.html">thaw(1) </a></dt>
 <dd>--  thaws a frozen project's TIBET library reference</dd>
 <dt><a class="toc"
-href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/tsh.1.html">tsh(1) </a></dt>
+href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/tibet-tsh.1.html">tsh(1) </a></dt>
 <dd>--  runs a TIBET Shell (TSH) expression</dd>
 <dt><a class="toc"
-href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/tws.1.html">tws(1) </a></dt>
+href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/tibet-tws.1.html">tws(1) </a></dt>
 <dd>--  manage CouchDB databases and applications</dd>
 <dt><a class="toc"
-href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/type.1.html">type(1) </a></dt>
+href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/tibet-type.1.html">type(1) </a></dt>
 <dd>--  creates a new TIBET type</dd>
 <dt><a class="toc"
-href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/user.1.html">user(1) </a></dt>
+href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/tibet-user.1.html">user(1) </a></dt>
 <dd>--  adds/updates user configuration data</dd>
 <dt><a class="toc"
-href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/version.1.html">version(1) </a></dt>
+href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/tibet-version.1.html">version(1) </a></dt>
 <dd>--  displays the current project and TIBET version</dd>
 </dl>
 
