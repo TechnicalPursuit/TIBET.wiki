@@ -50,8 +50,8 @@ full installation instructions in the <a target="_blank"
 href="http://github.com/TechnicalPursuit/TIBET#installation">TIBET
 README</a>, then return here when the installation is complete.
 
-Note that the tooling output that you will see may vary slightly from what is in
-this guide, depending on the version you are running.
+_Note that screenshots and output in this document may vary slightly from your
+output based on version._
 
 #### tibet quickstart
 
