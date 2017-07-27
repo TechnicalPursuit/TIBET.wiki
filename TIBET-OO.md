@@ -3,32 +3,72 @@
 <a name="wins" href="#"></a>
 # wins
 
-- True type inheritance allowing types to inherit methods and attributes.
-- Fully integrated traits implementation for controllable composition.
-- Solid call-super semantics including support for traits and local methods.
+- Unmatched inheritance model simplifies and organizes application code.
+- Fully integrated traits implementation for controllable type composition.
+- Method calling semantics supporting inheritance, traits, and local methods.
 - Full runtime reflection data on types, subtypes, methods, attributes, etc.
-- Runs entirely in ECMAScript 5, no compiler, transpiler, or ES6 overhead.
+- Runs entirely in ECMAScript 5, no compiler, transpiler, or ES6 needed.
 
 ---
 
 <a name="tldr" href="#"></a>
 # tl;dr
 
-Our experience shows that while a functional programming model is effective,
-particularly for smaller applications, it often fails to stay manageable as
-application size grows. Strict discipline is required to avoid issues.
+Deep breath...TIBET is a classical, type-based, object-oriented platform with a
+full meta-object system supporting reflection, delegation, traits, and more.
 
-With a classical OO structure the code tends to be more self-organizing and
-predictable for new developers joining a team. This is consistent with what
-we've seen with other convention-over-configuration frameworks like Rails.
+TIBET's OO subsytem is 100% pure JavaScript (ECMAScript 5), requiring no
+compilation or browser enhancement. It's also **the most powerful JavaScript OO
+implementation available**, exceeding the capabilities of ECMA6 and TypeScript.
 
-With TIBET we've taken what we believe are the most important features of
-classical OO and added a few innovative twists to support composition and
-"multiple inheritance" without losing control or creating long-term maintenance
-issues.
+What's that all mean? It means TIBET has the OO foundation necessary to
+develop large scale applications without imposing compiler delays or other
+limits on immersive development.
 
-**No other library or JavaScript language variant matches TIBET's OO feature
-set**.
+#### Inheritance & Traits
+
+TIBET implements a revolutionary "dual track" approach to JavaScript OO.
+TIBET types and instances inherit via `.Type` and `.Inst` object chains managed
+by TIBET's type system.
+
+TIBET's trait subsystem allows you to `addTraits` and `resolveTraits` to
+compose behavior across types, providing a predictable way to manage
+multiple inheritance.
+
+#### Method Methods
+
+TIBET uses definition functions (what Douglas Crockford refers to as `method
+methods` in `JavaScript: The Good Parts`) rather than common JavaScript
+keywords and idioms.
+
+Defining new types, methods, attributes, constants, and handlers is done via
+`defineSubtype`, `defineMethod`, `defineAttribute`, `defineConstant`, and
+`defineHandler` respectively.
+
+Creating new instances is done via `.construct()` rather than `new`
+to maintain control over instance `$alloc()` and `init()`. Like all
+of TIBET, you can override `construct` too.
+
+#### `callNextMethod` (aka call super)
+
+Inherited functionality _on both types and instances_ is invoked using
+`callNextMethod`. Unlike 'statics', TIBET type methods are fully
+inherited by subtypes. Invocation is also correct
+in the face of traited types and locally-modified instances, the latter calling
+their immediate type's implementation before traversing up the inheritance chain.
+
+#### Encapsulation (set/get)
+
+TIBET's `get` and `set` methods manage encapsulation and support dynamic method
+lookup, automatic change notification, and more. All TIBET objects inherit a
+suite of common methods for managing encapsulation and Change signaling.
+
+#### Reflection And Metadata
+
+Type objects in TIBET inherit a standard meta-object protocol or MOP from the
+root of the TIBET type chain. This set of methods includes a full suite of
+reflection methods including `getSubtypes`, `getSupertypes`, `getInterface`, and
+more.
 
 ---
 
@@ -36,10 +76,8 @@ set**.
 # contents
 
 ## [concepts](#intro)
-
-#### [OO Definitions](#definitions)
-- [Messaging](#messaging)
 - [Encapsulation](#encapsulation)
+- [Messaging](#messaging)
 - [Polymorphism](#polymorphism)
 - [Inheritance](#inheritance)
 
@@ -82,63 +120,6 @@ set**.
 <a name="intro" href="#"></a>
 # concepts
 
-Deep breath...TIBET is a classical, type-based, object-oriented platform with a
-full meta-object system supporting reflection, delegation, traits, and more.
-
-TIBET's OO subsytem is 100% pure JavaScript (ECMAScript 5), requiring no
-compilation or browser enhancement. It's also **the most powerful JavaScript OO
-implementation available**.
-
-What's that all mean? It means TIBET has the OO foundation necessary to
-develop large scale applications without imposing compiler delays or other
-limits on immersive development.
-
-#### Inheritance & Traits
-
-TIBET implements a revolutionary "dual track" approach to JavaScript OO.
-TIBET types and instances inherit via `.Type` and `.Inst` object chains managed
-by TIBET's type system.
-
-TIBET's trait subsystem allows you to `addTraits` and `resolveTraits` to
-compose behavior across types, providing a predictable way to manage
-multiple inheritance.
-
-#### Method Methods
-
-TIBET uses definition functions (what Douglas Crockford refers to as `method
-methods` in `JavaScript: The Good Parts`) rather than common JavaScript
-keywords and idioms.
-
-Defining new types, methods, attributes, constants, and handlers is done via
-`defineSubtype`, `defineMethod`, `defineAttribute`, `defineConstant`, and
-`defineHandler` respectively.
-
-Creating new instances is done via `.construct()` rather than `new`
-to maintain control over instance `$alloc()` and `init()`. Like all
-of TIBET, you can override `construct` as needed.
-
-#### `callNextMethod` (aka call super)
-
-You invoke inherited functionality _on both types and instances_ using the
-`callNextMethod` routine, which resolves correctly even when using TIBET traits
-or accessing objects with local methods (methods unique to that object).
-
-#### Encapsulation (set/get)
-
-TIBET's `get` and `set` methods manage encapsulation and support dynamic method
-lookup, automatic change notification, and more. All TIBET objects inherit a
-suite of common methods for managing encapsulation and Change signaling.
-
-#### Reflection And Metadata
-
-Type objects in TIBET inherit a standard meta-object protocol or MOP from the
-root of the TIBET type chain. This set of methods includes a full suite of
-reflection methods including `getSubtypes`, `getSupertypes`, `getInterface`, and
-more.
-
-<a name="definitions" href="#"></a>
-## Definitions
-
 Ask 100 programmers what object-orientation is and you're likely to get 100
 distinct answers. It's an unfortunate reality of our industry that terms are
 often twisted or co-opted until they start to lose their clarity and their
@@ -160,9 +141,12 @@ and behavior -- particularly integration such that the state can't be corrupted.
 Encapsulation is what protects programmers from corrupting data by manipulating
 it directly rather than protecting it via API. You'd never do that, right? ;-)
 
-To support encapsulation to the greatest extent possible, TIBET implements a
-standard `set()`/`get()` method pair that offers a lot of power without some of
-the limitations of native setter/getter functions.
+Without a lot of syntactic gymnastics JavaScript doesn't support true
+encapsulation.
+
+To support encapsulation through a more convention-based approach, TIBET
+implements a standard `set()`/`get()` method pair that offers a lot of power
+without some of the limitations of native setter/getter functions.
 
 Let's say we want to access the lastname of a new instance of Person:
 
@@ -262,7 +246,8 @@ supertypes.
 
 TIBET uses the term `type` rather than class specifically to avoid confusion
 with the reserved `class` keyword in JavaScript.  TIBET types are _not_
-JavaScript classes, nor is it likely they ever will be.
+JavaScript classes, nor is it likely they ever will be given that such a change
+would actually remove functionality.
 
 When descendants can inherit from multiple parents that's known as multiple
 inheritance. This approach is supported in TIBET through the use of traits which
