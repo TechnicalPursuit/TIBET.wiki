@@ -878,30 +878,18 @@ it return whatever element(s) form the replacement content._
 ```javascript
 APP.hello.now.Type.defineMethod('tagCompile',
 function(aRequest) {
-    var elem,
-        newElem;
+    var elem;
 
     //  Get the initiating element.
     if (!TP.isElement(elem = aRequest.at('node'))) {
         return;
     }
 
-    //  If elem is already a generated instance just return it.
-    if (this.generatedNode(elem)) {
-        return elem;
-    }
+    //  Set its content to the date.
+    TP.nodeSetContent(elem, (new Date()).toString());
 
-    //  Create a new element (an xhtml span) to hold our time display.
-    newElem = TP.elementBecome(elem, 'span');
-
-    //  Empty the current content
-    TP.nodeEmptyContent(elem);
-
-    //  Append a node that stamps in the date.
-    TP.nodeAppendChild(newElem, TP.xhtmlnode(new Date().toString()));
-
-    //  Return the element we want rendered.
-    return newElem;
+    //  Return the element.
+    return elem;
 });
 ```
 <div width="100%" align="center">public/src/tags/APP.hello.now.js</div><br/>
@@ -922,47 +910,26 @@ if (!TP.isElement(elem = aRequest.at('node'))) {
 }
 ```
 
-##### Return any previously generated instances
+##### Set the content of the element
 
-If we're handed an element that's generated we don't want to
-re-process it here so we just return it.
-
-```javascript
-//  If elem is already a generated instance just return it.
-if (this.generatedNode(elem)) {
-    return elem;
-}
-```
-
-##### Create the replacement element
-
-Next we create an XHTML5 element to use as a replacement for the original. This
-is easy to do via `TP.elementBecome`, a built-in TIBET function for generating
-new elements from existing ones, particularly during tag processing. Also, note
-that we need to empty the content so that the original escaped `hello:now`
-template doesn't get included in the final product. The `TP.elementBecome()`
-method below will copy all of the original element's child content. Finally, we
-append a new XHTML node with the current date in string form.
+Next we set the content of the element to be the String representation of a new
+Date:
 
 ```javascript
-//  Create a new element (an xhtml span) to hold our time display.
-newElem = TP.elementBecome(elem, 'span');
-
-//  Empty the current content
-TP.nodeEmptyContent(elem);
-
-// Append a node that stamps in the date.
-TP.nodeAppendChild(newElem, TP.xhtmlnode(new Date().toString()));
+// Set its content to the date.
+TP.nodeSetContent(elem, (new Date()).toString());
 ```
 
 ##### Return the element to be rendered.
 
-Finally, we return the element to render in place of the original node which
-triggered this activity.
+Finally, we return the original node which triggered this activity. Returning
+this will be important in more sophisticated scenarios where we're replacing the
+element itself, instead of just setting its content. Therefore, we *always*
+return the new element.
 
 ```javascript
-//  Return the element we want rendered.
-return newElem;
+//  Return the element.
+return elem;
 ```
 
 **Save these changes and our screen should now display:**
