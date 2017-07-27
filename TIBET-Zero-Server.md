@@ -271,3 +271,7 @@ the requirements specific to the browser(s) you are targeting.
 
 <a name="coder" href="#"></a>
 # code
+
+The primary code-based support for running TIBET zero-server (other than the
+Client itself) is provided by the components of the TIBET Loader. These can be
+found in `~lib/src/tibet/boot`.

@@ -1,3 +1,4 @@
+<img alt="Signaling" src="./images/signaling.png" height="128px" width="128px"/>
 
 <a name="wins" href="#"></a>
 # wins
@@ -119,8 +120,8 @@ TIBET provides APIs that allow you to register handlers explicitly
 (`TP.observe`) or by component (`defineHandler`). Once registered your
 handler will be invoked in response to signals based on each signal's
 firing policy. For W3C compatibility TIBET `DOM*` signals only check explicit
-registrations. We recommend using `ResponderSignal` observations instead as
-these signals also check responder chain registrations.
+registrations. We recommend using `ResponderSignal` observations for most UI
+work since these signals also check responder chain registrations.
 
 <a name="semanticfiring" href="#"></a>
 #### Semantic DOM Firing
@@ -1459,3 +1460,6 @@ and isolation since no direct object references ever exist between components.
 <a name="coder" href="#"></a>
 ## code
 
+`~lib/src/tibet/kernel/TIBETNotification.js` contains the core signaling logic.
+
+Individual signal types can be found throughout the TIBET codebase.

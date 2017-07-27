@@ -6,7 +6,6 @@
 - Build cross-platform desktop and web applications with a single framework.
 - Leverage a large-scale framework built to run offline but fully HTTP-capable.
 - Use interactive development tools for faster desktop app development.
-- Fully supported as part of the overall TIBET ecosystem.
 
 <a name="tldr" href="#"></a>
 # tl;dr
@@ -248,4 +247,12 @@ ok - Has an app tag.
 
 <a name="coder" href="#"></a>
 # code
+
+At the present time there's no Electron-specific code in the TIBET client. In
+some sense that's a testament to both the Electron platform and TIBET's
+offline-first design.
+
+That said, we do have plans for tighter integration with Electron's Node.js
+foundation so you have TIBET-supported APIs for interacting with the file system
+and with other services.
 

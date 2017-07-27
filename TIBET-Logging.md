@@ -986,7 +986,7 @@ There are a lot of powerful options to logging thanks to TP.log and the Log4J
 2.0 APIs it implements.
 
 For examples of logger, appender, and layout construction you may want to look
-at the TIBET source file TIBETLogging.js found in the TIBET kernel. That file
+at the TIBET source file `TIBETLogging.js` found in the TIBET kernel. That file
 creates the ConsoleLogger/ConsoleAppender pair as well as pairs for both the
 TIBET change log and test log. The source code there should help you get started
 with customing logging to meet your specific needs.

@@ -5,9 +5,9 @@
 
 - Create working code more quickly.
 - Create maintainable code more naturally.
-- New developers can be onboarded faster.
-- Smarter development tools can be created.
-- Support can be more focused and effective.
+- Onboard new developers and other team members faster.
+- Support creation of smarter development tools.
+- Help support to be more focused and effective.
 
 <a name="tldr" href="#"></a>
 # tl;dr
@@ -49,8 +49,8 @@ href="https://www.technicalpursuit.com/docs/TheZenOfTIBET.pdf">The Zen Of
 TIBET</a>** which discusses TIBET's design principles.
 
 Other conventions and patterns we've found useful in creating maintainable code
-are outlined below. You should conform to these conventions if you want to be a
-successful TIBET developer.
+are outlined below. You should conform to these conventions to be successful
+with TIBET.
 
 ---
 
@@ -370,3 +370,4 @@ quickly into the overall TIBET ecosystem.
 <a name="coder" href="#"></a>
 # code
 
+Look for examples of TIBET's conventions throughout the codebase.

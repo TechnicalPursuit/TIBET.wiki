@@ -30,20 +30,22 @@ JavaScript</a>, and a summary of what we believe helps set TIBET apart.
 
 <br/>
 
+<a name="business" href="#"></a>
+
 ---
 # Business Good Parts
 
-We strongly believe TIBET is the best choice for enterprise-class web
+We strongly believe TIBET is your best choice for enterprise-class web
 development.
 
-A lot of web frameworks have arisen because some coder needed to scratch a
-technical itch, but great technology alone doesn't guarantee being
+A lot of web frameworks have arisen because someone needed to scratch a
+technical itch, but having great technology doesn't guarantee being
 good for your business.
 
 We built TIBET to solve the business problems we ran into during our now
 20-year-long journey building desktop-class web applications. Yes, TIBET has
-some cool technology, but that technology was created in service to the
-five business-focused ideas below.
+some <a href="#technical">cool technology</a>, but that technology was created in
+service to the five business-focused ideas below.
 
 ---
 
@@ -183,7 +185,7 @@ What business value does that serve?
 
 If you're going to do markup-first it should be _standards-based_ markup. With
 that in mind TIBET supports an unmatched set of <a
-href="TIBET-Standards">industry standards</a>.
+href="TIBET-Standards">industry standards</a> for web development.
 
 
 <br/>
@@ -280,7 +282,7 @@ results.
 As you probably know, there are a number of open source web frameworks, a
 handful of supported web frameworks, and not much overlap between those sets.
 
-We're proud to say TIBET is part of a very exclusive club: Supported Open Source.
+We're proud to say TIBET is part of a very exclusive club: supported Open Source.
 
 As a company that has spent almost 20 years building web applications for large
 enterprises and government entities we know how important things like source
@@ -297,6 +299,8 @@ response time you need, anything from a 72-hour safety net package to a
 Whatever your project, if you're using TIBET we've got your back.
 
 <br/>
+
+<a name="technical" href="#"></a>
 
 ---
 # Technical Good Parts

@@ -758,3 +758,13 @@ href="https://rawgit.com/wiki/TechnicalPursuit/TIBET/doc/html/tibet-version.1.ht
 <a name="coder" href="#"></a>
 # code
 
+Implementation of the TIBET CLI is handled through a relatively small set of
+files across different parts of the library. Key files include:
+
+- `~lib/tibet.js`                           (tibet command itself)
+- `~lib/src/tibet/cli/_cli.js`              (Shared CLI root object)
+- `~lib/src/tibet/cli/_cmd.js`              (Common command supertype)
+- `~lib/src/tibet/cli/make.js`              (The TIBET `make` command)
+
+Several helper files are found in the `~lib/etc/common` and `~lib/etc/helpers`
+directories as well which are included by `tibet.js`.

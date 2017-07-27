@@ -1,3 +1,5 @@
+<img alt="TIBET Console" src="./images/console.png" height="128px" width="128px"/>
+
 <a name="wins" href="#"></a>
 # wins
 
@@ -5,7 +7,7 @@
 - Multi-line input cell with auto-sizing, making code/markup entry easy.
 - Object-oriented input and output including type-specialized pretty-printers.
 - Multiple output modes including `growl` mode, `single cell`, and `log`.
-- Common command set including clear, history, alias, and more.
+- Common command set including `:clear`, `:history`, `:help`, and more.
 
 ---
 
@@ -172,6 +174,8 @@ from the input cell and you want to enter a new command.
 
 <a name="autocomplete" href="#"></a>
 #### Activating Auto-Complete
+
+** NOTE: Auto-complete is currently disabled while we tune the implementation.**
 
 To activate auto-completion processing on your input you can use [Ctrl-A]. A
 small indicator will show next to the prompt indicating auto-complete is active:
@@ -378,3 +382,6 @@ Escape          Cancel auto-complete mode.
 <a name="coder" href="#"></a>
 # code
 
+Implementation of the TDC is handled primarily by the `sherpa:console` type and
+its related `sherpa:consoleoutput` component. Files for these and related
+templates etc. can be found in the `~lib/src/tibet/tools/sherpa` directory.

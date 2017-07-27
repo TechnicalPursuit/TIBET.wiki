@@ -1,3 +1,5 @@
+<img alt="TIBET Loader" src="./images/loader.png" height="128px" width="auto"/>
+
 <a name="wins" href="#"></a>
 # wins
 
@@ -1212,3 +1214,5 @@ descriptions of your application resources and configurations.
 <a name="coder" href="#"></a>
 # code
 
+The TIBET loader code is found in `~lib/src/tibet/boot`. Additional components
+expected by the Loader are found in projects under the `TIBET-INF` directory.

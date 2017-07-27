@@ -3,19 +3,19 @@
 <a name="wins" href="#"></a>
 # wins
 
-- Client/Server architecture reduces application complexity and overhead.
-- Cluster-capable server with built-in conflict detection and replication.
-- Standalone-capable client with ability to run offline and sync when online.
+- Turnkey NoSQL application architecture combining TIBET and CouchDB.
+- Highly-scalable server with built-in conflict detection and replication.
+- Offline operation with online syncing thanks to PouchDB integration.
 - Integrated lightweight workflow via the <a target="_blank"
 href="TIBET-Workflow">TIBET Workflow System (TWS)</a>.
-- Fully supported as part of the overall TIBET ecosystem.
+- Command-line support via `tibet couch` and `tibet tws` commands.
 
 ---
 
 <a name="tldr" href="#"></a>
 # tl;dr
 
-TIBET provides out-of-the-box support for <a target="_blank"
+TIBET provides turnkey support for <a target="_blank"
 href="http://couchdb.apache.org/">CouchDB</a>, making it easy to create
 NoSQL-backed applications, including applications which boot directly from
 CouchDB.
@@ -44,17 +44,19 @@ Use `tibet couch createdb` to prompt you and create a project database:
 
 ```bash
 tibet couch createdb
+...
 ```
 
 #### Marshal Project Resources
 
-All library and application resources need to be ready for launching, which
-means you need to do a `build` (to create application bundles) and a `freeze` to
-snapshot library resources for upload:
+All library and application resources need to be ready to launch so do a `build`
+(to create application bundles) and a `freeze` to snapshot resources for upload:
 
 ```bash
 tibet build                     # build application packages
+...
 tibet freeze --raw --force      # snapshot library resources
+...
 ```
 
 #### Populate/Update Database
@@ -109,21 +111,21 @@ Delphi, Visual C++, et. al. On the wire? Pure data sent on transactional
 boundaries.
 
 Today's terminology of microservices, REST APIs, and NoSQL tends to obscure it
-but the web is returning to that Client/Server model, one where powerful clients
-(HTML5 browsers) access server-side logic (RESTful microservices) and the
-content on the wire (XML or JSON documents) is pure data sent on transactional
-boundaries.
+but in many ways the web is returning to that Client/Server model, one where
+powerful clients (HTML5 browsers) access server-side logic (RESTful
+microservices) and the content on the wire (XML or JSON documents) is pure data
+sent on transactional boundaries.
 
-CouchDB was designed specifically for this Web Client/Server era. It's a
+CouchDB was designed specifically for this "Web Client/Server" era. It's a
 NoSQL database that communicates via HTTP and JSON. A database with built-in
 replication, version-based conflict detection, and change notification. A
 database whose views, queries, and procedures are written in JavaScript. A
 database that can host web applications itself.
 
-Now we're not suggesting that every web application is a suitable target for
+We're not suggesting that every web application is a suitable target for
 this approach, but a surprising number of small business and department-level
-applications formerly built using VisualBasic, Delphi, etc. are suitable
-targets for TIBET+CouchDB in a lightweight Client/Server configuration.
+applications formerly built using VisualBasic, Delphi, etc. are perfect
+targets for TIBET+CouchDB.
 
 ---
 <img alt="TIBET+CouchDB" src="./images/couchdb_launch.png"/>
@@ -134,7 +136,8 @@ The screen above shows a default TIBET project startup page but a closer look
 shows this application launched directly from CouchDB with no application
 server or other components required. TIBET handles the client logic, including
 running offline if needed. CouchDB handles the session, storage, clustering, and
-replication. Put it behind NGINX as a reverse proxy and you're good to go.
+replication. For customer-facing versions put it all behind <a target="_blank"
+class="external" href="http://www.nginx.com">nginx</a> and you're good to go.
 
 **Combining TIBET with CouchDB makes good technical and business sense.**
 
@@ -145,8 +148,10 @@ Client/Server web applications.
 With fewer moving parts your development, deployment, and production operation
 are simplified. With a more distributed architecture you get increased
 scalability, increased fault tolerance, faster development, and lower total cost
-of ownership. With TIBET's development approach you can progress seamlessly from
-prototype to production, from demo app to department app to Cloud app.
+of ownership.
+
+With TIBET+CouchDB you can progress seamlessly from prototype to production,
+from demo app to department app to Cloud app.
 
 <a name="recipes" href="#"></a>
 # cookbook
@@ -451,3 +456,24 @@ See `https://github.com/pouchdb/add-cors-to-couchdb`
 <a name="coder" href="#"></a>
 # code
 
+There are a number of areas of integration between TIBET and CouchDB.
+
+The TIBET CLI commands `tibet couch` and `tibet tws` provide command line access
+to general CouchDB functionality and TWS functionality respectively. You'll find
+these commands in `~lib/src/tibet/cli`.
+
+The TIBET Workflow System (TWS) is a combination of command line tools, TIBET
+Data Server (TDS) plugins, and prebuilt template files.
+
+The TDS plugin most responsible for TWS operation is the `tasks.js` plugin found
+in `~lib/tds/plugins`. There's also a `couch.js` plugin for the TDS which
+handles CouchDB change feed monitoring and other operations not directly
+associated with the TDS.
+
+TIBET's TDS plugins and CLI commands make heavy use of the helpers
+found in `~lib/etc/helpers/couch_helpers.js`.
+
+Template files for both "couchapps" and the TWS can be found in the library DNA
+directories for couch and default projects in `~lib/dna` under the `couch`
+directories for each DNA type. In a TIBET project you'll find this `couch`
+directory at the top level.

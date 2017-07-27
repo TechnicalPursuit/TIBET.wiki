@@ -3,7 +3,7 @@
 <a name="wins" href="#"></a>
 # wins
 
-- Minimize errors due to JavaScript's unique idiosyncrasies.
+- Minimize coding errors due to JavaScript idiosyncrasies.
 - Minimize errors from browser quirks or markup glitches.
 - Maximize use of tools to enforce chosen coding standards.
 - Write code maintainable by large-scale development teams.

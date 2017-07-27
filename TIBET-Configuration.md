@@ -4,16 +4,16 @@
 # wins
 
 - Single unified configuration system for client, server, and CLI.
-- Separate server-only configuration file for improved security.
-- URL access to alter client-side configuration on startup.
-- Can disable URL parameter reads for more security.
-- Command-line access to set/get configuration values.
+- Command-line access to set or get system configuration values.
+- Separate server-only configuration file with environment support.
+- Package-controllable to support environment-specific config values.
+- URL-accessible to alter client-side configuration for development.
 
 <a name="tldr" href="#"></a>
 # tl;dr
 
-TIBET provides a unified configuration system shared by the client, server, and
-command line tools.
+TIBET provides a unified configuration system for its client, server, and
+command line.
 
 Project-specific values can be set in each project's `tibet.json`, `tds.json`
 and <a href="TIBET-Loader#packagefiles">loader package files</a>. Default values
@@ -642,5 +642,20 @@ the `tibet_cfg.js` file for more information.
 
 <a name="coder" href="#"></a>
 # code
+
+The configuration subsystem involves a common set of files for default values as
+well as the code supporting the various setcfg/getcfg APIs in TIBET.
+
+`~lib/src/tibet/boot/tds_loader_pre_template.js` and `~lib/tds/tds_base.js`
+contain the core `setcfg` and `getcfg` methods used by the client and server.
+
+Common configuration values are maintained in:
+
+- `~lib/src/tibet/boot/tibet_cfg.js`      (TIBET client configuration)
+- `~lib/tds/tds_cfg.js`                   (TDS configuration baseline)
+
+Your project's loader configuration files, found in `~app_cfg` (for example the
+`development.xml` file) often contain `<property>` tags for configuration
+settings per boot config.
 
 

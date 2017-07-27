@@ -13,7 +13,8 @@
 # tl;dr
 
 In return for a significant increase in power, control, and maintainability,
-TIBET requires you to make some changes in your approach to JavaScript coding.
+TIBET requires you to make some simple changes in your approach to JavaScript
+coding.
 
 In extreme form the quick summary of these changes is:
 

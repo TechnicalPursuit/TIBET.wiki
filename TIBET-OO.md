@@ -14,6 +14,19 @@
 <a name="tldr" href="#"></a>
 # tl;dr
 
+Our experience shows that while a functional programming model is effective,
+particularly for smaller applications, it often fails to stay manageable as
+application size grows. Strict discipline is required to avoid issues.
+
+With a classical OO structure the code tends to be more self-organizing and
+predictable for new developers joining a team. This is consistent with what
+we've seen with other convention-over-configuration frameworks like Rails.
+
+With TIBET we've taken what we believe are the most important features of
+classical OO and added a few innovative twists to support composition and
+"multiple inheritance" without losing control or creating long-term maintenance
+issues.
+
 **No other library or JavaScript language variant matches TIBET's OO feature
 set**.
 
@@ -63,8 +76,6 @@ set**.
 - [Override A Constructor (advanced)](#overrideconstruct)
 
 ## [code](#coder)
-
-## [summary](#sumup)
 
 ---
 
@@ -847,18 +858,12 @@ the allocator.
 });
 ```
 
-<a name="sumup" href="#"></a>
-# summary
+<a name="coder" href="#"></a>
+# code
 
-Our experience shows that while a functional programming model is effective,
-particularly for smaller applications, it often fails to stay manageable as
-application size grows. Strict discipline is required to avoid issues.
+`~lib/src/tibet/kernel/TIBETInheritance.js` contains the core inheritance logic.
 
-With a classical OO structure the code tends to be more self-organizing and
-predictable for new developers joining a team. This is consistent with what
-we've seen with other convention-over-configuration tools.
+`~lib/src/tibet/kernel/TIBETPrimitivesPre.js` contains most of TIBET's `method
+methods`.
 
-With TIBET we've taken what we believe are the most important features of
-classical OO and added a few innovative twists to support composition and
-"multiple inheritance" without losing control or creating long-term maintenance
-issues.
+

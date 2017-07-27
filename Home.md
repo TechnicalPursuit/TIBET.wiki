@@ -369,12 +369,13 @@ client **works with any HTTP or WebDAV server**. TIBET's server-side components
 are not required for production.
 
 Some features of the TIBET Sherpa rely on the TDS (file watch, file patch,
-etc) but **the TDS's proxy plugin lets you direct all non-Sherpa REST calls
-to your target server**.
+etc) but you can use the TDS `proxy` plugin, <a
+href="https://www.nginx.com">`nginx`</a>, or a similar product to set up
+effective proxying.
 
-Alternatively you can **use the TDS as a pure mock server for your client
-development team**, allowing your client and server development teams to work in a
-decoupled fashion.
+We recommend you **use the TDS as a pure mock server for your client development
+team**, allowing your client and server development teams to work in a decoupled
+fashion.
 
 If you're looking for a full-stack solution then **TIBET offers you the most
 complete, integrated, and supported stack available**.

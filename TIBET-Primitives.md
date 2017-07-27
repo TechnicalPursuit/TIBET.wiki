@@ -12,21 +12,22 @@
 <a name="tldr" href="#"></a>
 # tl;dr
 
-You can think of TIBET's primitive layer as being somewhat similar to shim
-libraries such as underscore et.al, however TIBET's primitives cover a
-much broader spectrum of functionality and are fully integrated with TIBET's
-configuration, logging, and exception handling infrastructure. By coding to
-TIBET's primitives you future-proof your code.
+TIBET's primitive layer is similar to common shim libraries in that its goal is
+to provide common APIs and browser isolation however, TIBET's primitives cover a
+much broader spectrum including DOM, Event, Query, URI, XML, and XSLT among
+others.
 
----
-<img alt="TIBET Primitives" src="./images/primitives_overview.png"/>
----
-<div width="100%" align="center">Primitives Overview</div><br/>
+All of TIBET's primitives are rooted on the `TP` global object. Most primitives
+fall into clearly delineated groups such as DOM primitives, Event primitives,
+URI primitives, and so on. Naming conventions are very common in TIBET's
+primitive layer. For example, `TP.element*`, `TP.uri*` refer to TIBET's
+element-specific and URI-specific groups respectively.
 
 Becoming familiar with the TIBET primitive layer is central to becoming
-effective with TIBET and avoiding long-term maintenance issues. Your best tools
-for this are `tibet apropos` and `tibet reflect` which provide runtime access to
-TIBET docs.
+effective with TIBET and avoiding long-term maintenance issues.
+
+Your best tools for learning about TIBET's primitives are `tibet apropos` and
+`tibet reflect` which provide runtime access to TIBET docs.
 
 ---
 
@@ -66,6 +67,8 @@ TIBET docs.
 - [Matrix Primitives](#matrix)
 - [Utility Primitives](#utility)
 
+## [code](#coder)
+
 ---
 
 <a name="intro" href="#"></a>
@@ -77,6 +80,11 @@ increasing levels of abstraction as you go higher in the framework.
 At the lowest level are TIBET's primitives, functions that provide core
 functionality as well as a low-level interface to, and encapsulation of,
 native browser APIs.
+
+---
+<img alt="TIBET Primitives" src="./images/primitives_overview.png"/>
+---
+<div width="100%" align="center">Primitives Overview</div><br/>
 
 By building on a common set of primitives TIBET has been able to support
 browsers and their evolution since 1999, that's 17 years of evolution in the
@@ -1412,3 +1420,51 @@ val
 validate
 wheel
 ```
+
+
+<a name="coder" href="#"></a>
+# code
+
+TIBET's primitives are all found in the TIBET "kernel"
+(`~lib/src/tibet/kernel`).
+
+Here's a brief list of files specific to TIBET primitives:
+
+```
+TIBETCSSPrimitivesBase.js
+TIBETCSSPrimitivesPlatform.js
+TIBETCSSPrimitivesPost.js
+TIBETCSSPrimitivesPre.js
+TIBETContentPrimitives.js
+TIBETDHTMLPrimitivesBase.js
+TIBETDHTMLPrimitivesPlatform.js
+TIBETDHTMLPrimitivesPost.js
+TIBETDHTMLPrimitivesPre.js
+TIBETDOMPrimitivesBase.js
+TIBETDOMPrimitivesPlatform.js
+TIBETDOMPrimitivesPost.js
+TIBETDOMPrimitivesPre.js
+TIBETDevicePrimitivesBase.js
+TIBETDevicePrimitivesPlatform.js
+TIBETDevicePrimitivesPost.js
+TIBETDevicePrimitivesPre.js
+TIBETHTTPPrimitivesBase.js
+TIBETHTTPPrimitivesPlatform.js
+TIBETHTTPPrimitivesPost.js
+TIBETHTTPPrimitivesPre.js
+TIBETPrimitivesBase.js
+TIBETPrimitivesPlatform.js
+TIBETPrimitivesPost.js
+TIBETPrimitivesPre.js
+TIBETPrimitivesShortcuts.js
+TIBETStringPrimitivesPost.js
+TIBETURIPrimitivesBase.js
+TIBETURIPrimitivesPlatform.js
+TIBETURIPrimitivesPost.js
+TIBETURIPrimitivesPre.js
+TIBETXSLTPrimitivesBase.js
+TIBETXSLTPrimitivesPlatform.js
+TIBETXSLTPrimitivesPost.js
+```
+
+
