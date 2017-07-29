@@ -2,15 +2,15 @@
 
 ---
 
-With a product as unique and <a
+With a product as <a
 href="https://github.com/TechnicalPursuit/TIBET/wiki#stack">comprehensive</a> as
-TIBET it can be easy to miss the forest for the trees, to overlook the
-big picture view that makes TIBET truly compelling.
+TIBET it can be easy to miss the forest for the trees, to see the features yet
+overlook the big picture that makes TIBET truly compelling.
 
 With that in mind, we
 present "TIBET: The Good Parts&#8482;", a nod to <a target="_blank"
 href="http://shop.oreilly.com/product/9780596517748.do">the unofficial bible of
-JavaScript</a>, and a summary of what we believe helps set TIBET apart.
+JavaScript</a>, and a summary of what we believe sets TIBET apart.
 
 ##### From a business perspective TIBET:
 
@@ -24,9 +24,9 @@ JavaScript</a>, and a summary of what we believe helps set TIBET apart.
 
 - leverages a unique code frame to isolate UI operations from code/data,
 - exceeds TypeScript and ES6 in inheritance, composition, and reflection,
-- focuses coding on Tags, Signals, and URIs, reducing conceptual clutter,
+- focuses coding on Tags, URIs, and Signals reducing conceptual clutter,
 - simplifies routing, event handling, and exception handling via responders,
-- focuses interactive unit and integration testing at the object level.
+- unifies interactive unit and integration testing at the object level.
 
 <br/>
 
@@ -38,14 +38,16 @@ JavaScript</a>, and a summary of what we believe helps set TIBET apart.
 We strongly believe TIBET is your best choice for enterprise-class web
 development.
 
-A lot of web frameworks have arisen because someone needed to scratch a
-technical itch, but having great technology doesn't guarantee being
-good for your business.
+A lot of web frameworks arose because someone needed to scratch a technical
+itch, but having different technology doesn't guarantee different business
+results.
 
-We built TIBET to solve the business problems we've run into during our now
-20-year-long journey building desktop-class web applications. Yes, TIBET has
-some <a href="#technical">cool technology</a>, but that technology was created in
-service to the five business-focused ideas below.
+We built TIBET to solve the <a
+href="http://www.technicalpursuit.com/docs/TheZenOfTIBET.pdf">business
+problems</a> we've run into during our now 20-year-long journey building
+desktop-class web applications. Yes TIBET has some <a href="#technical">cool
+technology</a>, but that technology was created in response to business, not
+technical concerns.
 
 ---
 
@@ -82,21 +84,20 @@ for every 1 framework-level developer then TIBET projects should require the
 same distribution of skills: ~82.5% UI (markup), ~16.5% application coder, ~1%
 framework coder.
 
-If you can hire 80% of your team from a pool with solid markup/CSS and a
-bit of JS thrown in and the rest need to be component developers but not gurus,
-ninjas, or rockstars you've just reduced the #1 risk to your projects -- the
-inability to staff them.
+If you can hire 80% of your team from a pool with solid markup/CSS skills and a
+hint of JS experience and the rest can be component-level developers but not
+gurus, ninjas, or rockstars you've reduced the #1 risk to your projects --
+the inability to staff them.
 
-If you're detail-oriented and focus on TIBET's technical features you'll see a
-tag-driven IDE,  a tag-based object shell, a nested-tag subsystem, full XML
-support. Look deeper and you'll see signal-driven routing, signal-driven state
-machines, signal-driven exception handling, classical OO. Even deeper you'll see
-hundreds of function "primitives" providing platform isolation and API
-consistency. These things may appear separate, but they're not.
+If you're detail-oriented and focus on TIBET's technical features you'll see an
+IDE,  a shell, a tag system, XML support. Look deeper and you'll see signaling,
+routing, state machines, exception handling, classical OO. Even deeper you'll
+see hundreds of function "primitives" providing platform isolation. These things
+may appear separate, but they're not.
 
-At a macro level you're seeing the individual parts of a set of consciously
-designed layers of tags, objects, and functions; distinct levels of
-authoring abstraction in TIBET's authoring pyramid.
+At a macro level you're seeing a set of consciously designed layers of tags,
+objects, and functions; distinct levels of authoring abstraction in TIBET's
+authoring pyramid.
 
 <br/>
 
@@ -107,19 +108,19 @@ authoring abstraction in TIBET's authoring pyramid.
 <a name="markupfirst" href="#"></a>
 ### Markup First
 
-At last count there were between 45 and 50 billion-with-a-b web pages. Imagine
+At last count there were roughly 4.6 Billion-with-a-B indexed web pages. Imagine
 that. In the last 25 years humanity has collectively authored literally Billions
-of pages. But imagine if, instead of using HTML, all of it had required
+of pages. Now imagine if, instead of using HTML, all of it had required
 authoring in JavaScript with modules, classes, fat-arrow functions, and JSX. How
 fast do you think the web would have grown?
 
-Now think about the millions of applications running all over the
+Now consider the millions of applications running all over the
 world. Front-office and back-office applications written in VB, Delphi,
 PowerBuilder, C++, Java; each trying to find its way onto the web. Is it
-"scalable" to plan that work with a JavaScript-centric approach?
+scalable to plan that work with a JavaScript-centric approach?
 
 We think the only scalable solution to the problem of web development puts
-markup first, just as the web intended. Markup _augmented_ by JavaScript, not
+markup first, just as the web intended -- markup _augmented_ by JavaScript, not
 authored in it.
 
 What does markup-first mean in concrete terms?
@@ -157,12 +158,13 @@ module.exports = function doSomething(
 ```
 
 Eliminating JavaScript as the primary authoring language and replacing it with
-markup-based components you compose and combine is what we mean by markup-first.
+markup-based components you compose and combine eases hiring pressure and scales
+better.
 
-After all, as we like to say, **"We write JavaScript so you don't have to&#8482;."**
+As we like to say, **"We write JavaScript so you don't have to&#8482;"**.
 
 Why XML? Well, first of all, there are a lot of existing standards expressed in
-XML. A lot of legacy services that could potentially be used as-is either for
+XML. A lot of legacy services that could potentially be used as-is for
 direct rendering or data binding without having to alter them in any way. That
 saves precious time and resources.
 
@@ -170,22 +172,23 @@ A little-known fact is that modern browsers support rendering XML, meaning
 you can take XML, inject it into the page, and style it with CSS. So if that's
 possible why convert it to JSON, send it over the wire, and template it back
 into...uh...markup. Seemed like an awful waste of resources to us. If you have
-XML services why rebuild them? Why not just call on them and either directly
-render their results or use them as-is to bind to your UI.
+XML services why rebuild them? Why not just call on them, gzip the XML on the
+wire, and render the result or use it as data you bind to your UI.
 
-TIBET is, to our knowledge, the _only_ client framework that fully supports XML,
+TIBET is, to our knowledge, the _only_ client framework with full XML support
 including namespaces and XML-based standards like XPath, XML Schema, and XMPP.
 
 What business value does that serve?
 
+- You don't need to rewrite existing services or add data conversion overhead.
 - TIBET tags are namespaced so you can share and reuse without naming conflicts.
 - XPath binds your UI directly to XML nodes, eliminating JSON data conversion.
 - XML Schema can validate your templates, user input, or client/server protocol.
 - XMPP lets you build live chat and cross-client distributed event notification.
 
 If you're going to do markup-first it should be _standards-based_ markup. With
-that in mind TIBET supports an unmatched set of <a
-href="TIBET-Standards">industry standards</a> for web development.
+that in mind TIBET supports an unmatched set of markup-based <a
+href="TIBET-Standards">industry standards</a>.
 
 
 <br/>
@@ -201,7 +204,7 @@ Unless you're building your application from scratch there are two codebases
 making up your final deliverable: code you write (APP), and code you get from
 outside sources (LIB).
 
-These two codebases have a lot of differentiating attributes. These differences
+These two codebases have a lot of differentiating attributes, differences that
 present both challenges and opportunities.
 
 APP code changes with every edit your developers make. LIB code changes only
@@ -226,14 +229,16 @@ to the user of waiting. Once the user has logged in the loader fetches and
 loads the APP bundle, a much smaller unit of work and one we're working to
 optimize through local caching as well.
 
-Looking at APP and LIB code separately and tooling for that has allowed TIBET to
-load relatively large code and resource bundles with virtually no perceived
-wait time. The result is that typical arguments that "smaller is better" get
-turned on their head. With TIBET's approach you can rely on more shared code
-that's supported by the vendor without a performance penalty.
+Looking at APP and LIB code separately and tooling for it allows TIBET to
+load larger code and resource bundles with virtually no perceived wait time. The
+result is that typical arguments that "smaller is better" get turned on their
+head.
 
-This is just one example of the value of recognizing and leveraging the unique
-differences between APP and LIB code, a mindset we believe is unique to TIBET.
+When library size no longer impacts user-perceived startup times, a larger more
+powerful client library becomes the same asset it is seen to be server side --
+reusable code you don't have to design, develop, and maintain yourself.
+
+APP vs. LIB design and tooling is another unique feature you'll find only in TIBET.
 
 <br/>
 
@@ -264,8 +269,9 @@ and run new unit and UI tests in-situ.
 
 Instead of writing code, compiling it, loading it, and only then seeing it for
 the first time, TIBET lets you build top-down, from the markup in, literally
-letting you create new tags out of thin air, adding structure, style, and
-behavior without a single compile or reload interruption.
+letting you <a href="TIBET-Tag-System#thinair">create new tags out of thin
+air</a>, adding structure, style, and behavior without a single compile or
+reload interruption.
 
 Want to create a new component out of markup already in the page? Select it in
 the Sherpa and ask TIBET to create a new tag from the selection. It's that
@@ -284,21 +290,20 @@ results.
 <a name="supported" href="#"></a>
 ### Supported Open Source
 
-As you probably know, there are a staggering number of open source web
-frameworks, a handful of supported web frameworks, and not much overlap between
-those sets.
+As you probably know, there are a large number of open source web frameworks, a
+handful of supported web frameworks, and not much overlap between those sets.
 
-We're proud to say TIBET is part of a very exclusive club: supported Open Source.
+TIBET is part of a very exclusive club: supported Open Source web frameworks.
 
 As a company that has spent almost 20 years building web applications for large
 enterprises and government entities we know how important things like source
 code escrow and SLA-backed support can be for mission-critical projects.
 
-To address source code escrow concerns and support the general Open Source
-community, all of TIBET's source code is licensed under an OSI-approved Open
+To support the general Open Source community and address basic code escrow
+concerns all of TIBET's source code is licensed under an OSI-approved Open
 Source license.
 
-In addition, we're proud to offer support packages for TIBET that have no
+In addition, we're proud to offer <a href="http://www.technicalpursuit.com/support.xhtml">support packages</a> for TIBET that have no
 incident limits, credits, or off-hours. The only choice you have to make is what
 response time you need, anything from a 72-hour safety net package to a
 1-hour production response package.
@@ -306,7 +311,7 @@ response time you need, anything from a 72-hour safety net package to a
 When you submit a GitHub issue from a GitHub ID associated with your support
 package the clock starts ticking. We'll get back to you within the time frame
 your package specifies. If we need to escalate or take the conversation offline
-we'll do that at no addition charge.
+we'll do that at no additional charge.
 
 Whatever your project, if you're using TIBET we've got your back.
 
@@ -318,9 +323,10 @@ Whatever your project, if you're using TIBET we've got your back.
 # Technical Good Parts
 
 TIBET breaks new ground in a lot of areas, the most visible of which is probably
-TIBET's immersive development environment, the Sherpa. We could spend an entire
-book on the Sherpa's current features...and another on the features we have
-planned for it over the coming year...but those are topics for another time.
+TIBET's immersive development environment, <a href="TIBET-Sherpa">the
+Sherpa&#8482;</a>. We could spend an entire book on the Sherpa's current
+features...and another on the features we have planned for it over the coming
+year...but those are topics for another time.
 
 Here we outline five of the less visible technologies in TIBET, a few of the
 hidden gems which truly differentiate TIBET from all other web frameworks.
@@ -332,9 +338,44 @@ hidden gems which truly differentiate TIBET from all other web frameworks.
 <a name="loader" href="#"></a>
 ### The Loader
 
-coming soon...
+TIBET applications launch and load via the <a href="TIBET-Loader">TIBET
+Loader</a>, a powerful, configuration-driven resource loader capable of loading
+components from the file system, Electron, or any HTTP-compliant server,
+including HTTP-aware DBMS's like CouchDB _without code changes_.
 
-See also: <a href="TIBET-Loader">The TIBET Loader</a>
+TIBET's approach to resource loading does not require complex JavaScript
+boilerplate and does not suffer from circular dependency problems often found
+with other more implicit packager/loader approaches. At the same time, the
+Loader captures metadata which is invaluable for packaging, testing, and
+immersive development.
+
+The TIBET Loader reads nestable XML package definitions to determine which
+resources to load. This approach allows you to define your packages explicitly
+and apply conditions to each resource. Resources can load conditionally based on
+browser, user language, user role, etc. and do so during application launch or
+dynamically at runtime. You are in control.
+
+Being nestable, TIBET packages let you modularize your load configurations in
+reusable bundles. The Loader automatically eliminates any duplicate or
+circular references while it loads, keeping things simple and predictable.
+
+The loading process itself occurs in a sequence of phases which allow you to
+leverage two-phased or parallel loading, visualize your load progress, trace
+file load details, pause after loading but before activation, and much more.
+
+<img alt="Boot Trace" src="./images/boot.consolelog_trace.png" height="auto" width="80%"/>
+
+The package files read by the Loader are also leveraged by
+TIBET's CLI and Sherpa.
+
+The `package` and `rollup` commands create optimized packages for production.
+TIBET's `lint` command can limit itself to files in a package rather than
+scanning entire directories. During development, changes to your package
+files are automatically transmitted to the Sherpa, allowing it to load new
+resources immediately without reloading.
+
+Quite simply, the TIBET Loader is just the first of many features in
+TIBET that optimize for both simplicity and control.
 
 <br/>
 

@@ -5,9 +5,9 @@
 
 - Componentize development within and across projects with reusable tags
 - Speed up development through improved tooling and top-down workflows
-- Minimize reliance on scalable pools of skilled JavaScript developers
 - Integrate seamlessly with business and government XML standards
-- Simplify onboarding and training of new developers and QA personnel
+- Minimize risk associated with hiring and retaining JavaScript coders
+- Simplify onboarding and training of developers and QA personnel
 
 ---
 
@@ -20,17 +20,17 @@ thanks to the Sherpa and its unique authoring model.
 ###  From the Sherpa
 
 With the Sherpa loaded and active you can create new tags "from thin air" or
-from existing elements in the page without reloading. Creating truly new
-elements lets you build out new functionality. Coalesing elements lets you
-refactor and modularize as you see fit.
+from existing elements in the page without reloading. Creating new elements lets
+you build out new functionality quickly. Coalesing elements lets you refactor
+and modularize your UI.
 
+<a name="thinair" href="#"></a>
 #### from thin air...
 
-Drag a new `tofu` element from the Sherpa's inspector toolbar and drop it into
-your page where you'd like the new tag to reside. The `tofu` dispenser is the
-white rectangle with the dotted top edge, resembling a sheet of paper towel
-you'd tear off for use. _(Quick shout out to Lotus Improv, the best spreadsheet
-you've never heard of, for UI inspiration here)_.
+Drag a new `tofu` element from the inspector's lower toolbar and drop it into
+your page where you want the new tag. _(The `tofu` dispenser is the white
+rectangle with the dotted top edge, resembling a sheet of paper towel you'd tear
+off for use)._
 
 <br/>
 
@@ -39,9 +39,9 @@ you've never heard of, for UI inspiration here)_.
 <div width="100%" align="center">Sherpa Inspector w/Tofu</div><br/>
 
 Once you drop the `tofu` element in the desired location you'll be prompted for
-a tag name. Enter the namespace-qualified tag name such at `hello:newtag` and
-click Ok. Once the new tag has been inserted, if it's truly a brand-new tag the
-system isn't aware of, you'll see it render in the page looking similar to this:
+a tag name. Enter a namespace-qualified tag name such as `{{appname}}:demo`
+(replacing {{appname}} with a valid namespace prefix) and click Ok. Once the new
+tag has been inserted you'll see it render in the page looking similar to this:
 
 <br/>
 <img alt="tofu" src="./images/tofu_new.png" height="36px" width="auto"/>
@@ -60,6 +60,7 @@ Once the tag has been created the new code will automatically load and your new
 tag display will refresh. _Note that your display will vary based on the
 supertype you choose for your new tag and its implementation of `tagCompile`_.
 
+<a name="existingdom" href="#"></a>
 #### from existing elements...
 
 Start by using the `halo` to select the root element for your new tag template:
@@ -125,7 +126,7 @@ new tag definitions automatically load into the client, ready for your use.
 
 If the web had been forced to rely on JavaScript programming to produce web
 sites, blogs, articles, etc. we'd have never seen a billion pages much less the
-estimated 45-50 billion which exist today. The web grew to scale because it
+estimated 4.6 billion indexed today. The web grew to scale because it
 relied on **markup** for authoring.
 
 When we look at the millions of custom applications which need to be ported to
@@ -164,7 +165,7 @@ to assemble applications and reuse their components across projects. _The
 upcoming <a target="TIBET-Tag-Store">TIBET Tag Store&#8482;</a> will make
 sharing tags within your enterprise and the larger TIBET community even easier._
 
-#### Tag Types
+### Tag Types
 
 Most tags in TIBET inherit from `CompiledTag`, `TemplatedTag`, `ActionTag`, or
 `InfoTag`. Ultimately all tags are subtypes of `TP.core.ElementNode` meaning
@@ -194,7 +195,7 @@ provide data or other information to other tags in the page. Info tags are
 particularly useful in holding shared data in support of <a
 href="TIBET-Data-Binding">TIBET Data Binding</a>.
 
-#### XML...plus
+### XHTML/XML
 
 As an XHTML framework TIBET fully supports XML namespaces. Your application's
 tags are automatically created in their own namespace to keep them separate and
@@ -212,6 +213,113 @@ attributes and delegates their processing to the namespace's root type,
 allowing "cross-cutting" behavior to be applied to your tags. The TIBET `on:`
 namespace is the most common example of a cross-cutting attribute. The
 TIBET `bind:` namespace is another great example.
+
+### Phased Processing
+
+TIBET's tag processing engine, the collected logic which converts your tag
+"macros" into their runtime equivalents, works in a phased fashion.
+
+At a large-grained level there are 3 primary conceptual phases: compilation,
+attachment, and detachment. Within each large-grained conceptual phase TIBET has
+specific phases it uses to process tags and it runs them in order to ensure
+proper operation.
+
+Here's the default list taken from the current codebase:
+
+```
+//  A set of phase types used when 'attaching' content to a visual DOM
+TP.core.TagProcessor.Type.defineConstant(
+    'ATTACH_PHASES', TP.ac(
+    'TP.core.AttachDOMPhase',       //  Late additions to the DOM needed for
+                                    //  visual structuring
+    'TP.core.AttachEventsPhase',    //  ev: namespace. NOTE others can generate
+    'TP.core.AttachSignalsPhase',   //  on: namespace (for non-native events)
+    'TP.core.AttachDataPhase',      //  model construct et. al.
+    'TP.core.AttachInfoPhase',      //  other info tags (acl:, dnd:, etc)
+    'TP.core.AttachBindsPhase',     //  data bindings in the bind: namespace
+    'TP.core.AttachStylePhase',     //  CSS is near end so display: none can
+                                    //  flip late
+    'TP.core.AttachCompletePhase'
+));
+
+//  A set of phase types used when 'detaching' content from a visual DOM
+//  Note how these are reversed from the attach phases, to give things that rely
+//  on these phases chance to unwind in reverse order.
+TP.core.TagProcessor.Type.defineConstant(
+    'DETACH_PHASES', TP.ac(
+    'TP.core.DetachStylePhase',
+    'TP.core.DetachDataPhase',
+    'TP.core.DetachBindsPhase',
+    'TP.core.DetachInfoPhase',
+    'TP.core.DetachSignalsPhase',
+    'TP.core.DetachEventsPhase',
+    'TP.core.DetachDOMPhase',
+    'TP.core.DetachCompletePhase'
+));
+
+//  A set of phase types used when 'compiling' or transforming content from one
+//  representation into another.
+TP.core.TagProcessor.Type.defineConstant(
+    'COMPILE_PHASES', TP.ac(
+    'TP.core.IncludesPhase',        //  xi:includes, CSS @imports, etc.
+    'TP.core.InstructionsPhase',    //  ?tibet, ?xsl-stylesheet, etc.
+    'TP.core.PrecompilePhase',      //  conversion to compilable form
+    'TP.core.CompilePhase',         //  tag/macro expansion (ACT)
+    'TP.core.TidyPhase',            //  move non-DTD content out of html:head
+                                    //  etc.
+    'TP.core.ResolvePhase',         //  resolve xml:base TP.core.URI references,
+                                    //  decode etc.
+    'TP.core.LocalizePhase'         //  adjust for browser, lang, etc.
+));
+```
+
+Looking at the compile phases for example, TIBET first processes any includes or
+imports which might alter the target DOM. We then handle any processing
+instructions in the DOM chunk. Next is any pre-compilation needed to get the DOM
+ready for the core tag conversion process. Tags are then converted. Once that
+has completed the DOM can tidy up, resolve any URL-sensitive attributes, and
+perform browser and/or language specific localizations.
+
+Phase processing is delegated by the engine to the TIBET type associated with
+each phase. Phase types typically `queryForNodes` and then invoke a target
+method (`tagCompile` for the compile phase for example). Tags which implement
+a phase's target method have it invoked during that phase, allowing each tag
+type to control if and when it will be messaged.
+
+Here's the core list of method names tag authors can leverage:
+
+```
+tagAttachDOM
+tagAttachEvents
+tagAttachSignals
+tagAttachData
+tagAttachInfo
+tagAttachBinds
+tagAttachStyle
+tagAttachComplete
+
+tagDetachStyle
+tagDetachData
+tagDetachBinds
+tagDetachInfo
+tagDetachSignals
+tagDetachEvents
+tagDetachDOM
+tagDetachComplete
+
+tagIncludes
+tagInstructions
+tagPrecompile
+tagCompile
+tagTidy
+tagResolve
+tagLocalize
+tagCompileComplete
+```
+
+Most tags only implement a handful of phase methods, `tagCompile`,
+`tagAttachDOM`, and `tagDetachDOM` being the most common.
+
 
 ### Tooling
 
@@ -238,3 +346,17 @@ coming soon...
 <a name="coder" href="#"></a>
 # code
 
+`~lib/src/tibet/kernel/TIBETDOMTypes.js` contains the base logic for all DOM
+types in TIBET including `TP.core.ElementNode` which is the common root ancestor
+for the four major tag types. You'll find ActionTag and InfoTag in that file.
+
+`~lib/src/tibet/kernel/TIBETCoreTags.js` contains the base logic for the
+UI-based tags, CompiledTag and TemplatedTag as well as their common supertype
+'CustomTag'.
+
+`~lib/src/tibet/kernel/TIBETWorkflowDOMTypes.js` contains the
+`TP.core.TagProcessor` and the various phase definitions used for tag
+processing.
+
+Specific examples of custom tags of various forms can be found in the Sherpa
+source tree rooted at `~lib/src/tibet/tools/sherpa`.

@@ -724,10 +724,9 @@ bar({x: 1});
 ...stuff deletes thanks to 'remove' being a real slot...
 ```
 
-It may well be that extending `Object.prototype` is a horrible idea but the
-simple fact is the language allows it and some frameworks take advantage of that
-feature. Better to write defensive code than to spend hours tracking down some
-obscure bug.
+You're certainly free to argue extending `Object.prototype` is a horrible idea
+but the simple fact is the language allows it. Better to write defensive code
+than to spend hours tracking down some obscure bug.
 
 ```js
 //  BETTER - TIBET only exposes 'remove' as a key in the hash.

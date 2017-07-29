@@ -81,15 +81,16 @@ and support**.
   href="https://github.com/TechnicalPursuit/TIBET/wiki#sherpa">immersive
 IDE</a> enables graphical, top-down, tag-centric development.
 
-Each of these elements work to reduce your reliance on large teams of JavaScript
-developers, a resource which time has shown will remain...elusive.
+Each of these elements work to reduce your dependence on JavaScript, replacing
+it with a more scalable markup-first approach that's easier to hire and train
+for.
 
 ##### TIBET saves you from <a target="_blank" href="https://hackernoon.com/how-it-feels-to-learn-javascript-in-2016-d3a717dd577f#.qdk718ex5">the pain of à la carte JavaScript development</a> (stability):
 
 Selecting, blending, and managing a custom client stack requires time, effort,
-and a skilled development team; something that creates staffing pressure. But à
-la carte development also contributes to another business problem...platform
-instability.
+and a skilled development team; something that creates more staffing pressure.
+But à la carte development also contributes to another business
+problem...platform instability.
 
 - TIBET provides <a
   href="https://github.com/TechnicalPursuit/TIBET/wiki#stack">the web's most
