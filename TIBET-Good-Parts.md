@@ -5,7 +5,7 @@
 With a product as unique and <a
 href="https://github.com/TechnicalPursuit/TIBET/wiki#stack">comprehensive</a> as
 TIBET it can be easy to miss the forest for the trees, to overlook the
-big picture view of what makes TIBET truly compelling.
+big picture view that makes TIBET truly compelling.
 
 With that in mind, we
 present "TIBET: The Good Parts&#8482;", a nod to <a target="_blank"
@@ -22,7 +22,7 @@ JavaScript</a>, and a summary of what we believe helps set TIBET apart.
 
 ##### From a technical perspective TIBET:
 
-- leverages a unique code frame, facilitating hot patching and much more,
+- leverages a unique code frame to isolate UI operations from code/data,
 - exceeds TypeScript and ES6 in inheritance, composition, and reflection,
 - focuses coding on Tags, Signals, and URIs, reducing conceptual clutter,
 - simplifies routing, event handling, and exception handling via responders,
@@ -42,7 +42,7 @@ A lot of web frameworks have arisen because someone needed to scratch a
 technical itch, but having great technology doesn't guarantee being
 good for your business.
 
-We built TIBET to solve the business problems we ran into during our now
+We built TIBET to solve the business problems we've run into during our now
 20-year-long journey building desktop-class web applications. Yes, TIBET has
 some <a href="#technical">cool technology</a>, but that technology was created in
 service to the five business-focused ideas below.
@@ -173,12 +173,12 @@ into...uh...markup. Seemed like an awful waste of resources to us. If you have
 XML services why rebuild them? Why not just call on them and either directly
 render their results or use them as-is to bind to your UI.
 
-TIBET is, to our knowledge, the _only_ web framework that fully supports XML,
+TIBET is, to our knowledge, the _only_ client framework that fully supports XML,
 including namespaces and XML-based standards like XPath, XML Schema, and XMPP.
 
 What business value does that serve?
 
-- TIBET's markup-based authoring is namespaced so you avoid naming conflicts.
+- TIBET tags are namespaced so you can share and reuse without naming conflicts.
 - XPath binds your UI directly to XML nodes, eliminating JSON data conversion.
 - XML Schema can validate your templates, user input, or client/server protocol.
 - XMPP lets you build live chat and cross-client distributed event notification.
@@ -197,21 +197,22 @@ href="TIBET-Standards">industry standards</a> for web development.
 <a name="separated" href="#"></a>
 ### APP vs. LIB
 
-Unless you're building your entire application from scratch there are at
-least two codebases making up your final deliverable: code you write
-(APP), and code you get from outside sources (LIB).
+Unless you're building your application from scratch there are two codebases
+making up your final deliverable: code you write (APP), and code you get from
+outside sources (LIB).
 
-These two codebases have a lot of differentiating attributes. APP code changes
-with every edit your developers make. LIB code changes only when you
-upgrade. APP code has potentially sensitive information in it such as
-REST endpoints. LIB code has no connection to your organization. APP code
-has to conform to your coding standards, pass your test suite. LIB
-code has its own standards, its own build requirements. These differences
+These two codebases have a lot of differentiating attributes. These differences
 present both challenges and opportunities.
 
+APP code changes with every edit your developers make. LIB code changes only
+when you upgrade. APP code has potentially sensitive information in it such as
+REST endpoints. LIB code has no connection to your organization. APP code has to
+conform to your coding standards, pass your test suite. LIB code has its own
+standards, its own build requirements.
+
 TIBET is designed to both support and leverage the differences between
-APP and LIB code. A concrete example is how TIBET approaches loading your
-application.
+APP and LIB code. A concrete example of the business value of this mindset is
+how TIBET loads your app.
 
 Because LIB code is public there's little risk in loading LIB before your users
 successfully log in. Because LIB code rarely changes it can use browser
@@ -222,12 +223,14 @@ on LIB code, and TIBET's loader works in two phases.
 During phase one TIBET loads LIB from appcache while the user is entering their
 username and password. There's virtually no network overhead and no appearance
 to the user of waiting. Once the user has logged in the loader fetches and
-loads the APP bundle. Current versions do this over the wire. Future releases
-will support pinning APP in local storage to eliminate network overhead.
+loads the APP bundle, a much smaller unit of work and one we're working to
+optimize through local caching as well.
 
 Looking at APP and LIB code separately and tooling for that has allowed TIBET to
 load relatively large code and resource bundles with virtually no perceived
-wait time.
+wait time. The result is that typical arguments that "smaller is better" get
+turned on their head. With TIBET's approach you can rely on more shared code
+that's supported by the vendor without a performance penalty.
 
 This is just one example of the value of recognizing and leveraging the unique
 differences between APP and LIB code, a mindset we believe is unique to TIBET.
@@ -244,12 +247,14 @@ differences between APP and LIB code, a mindset we believe is unique to TIBET.
 Web browsers natively understand three core "languages": markup (HTML/XML), CSS,
 and JavaScript. Each of these technologies is interpreted by the browser on the
 fly and capable of being manipulated in real time. In other words, they're all
-capable of supporting immediate editing and adjustment.
+capable of immediate editing and display. None require compilers, transpilers,
+source maps, or other overhead.
 
 Drawing inspiration from the immersive world of Smalltalk development we created
 our IDE, the Sherpa&#8482;, using TIBET itself. The Sherpa is specifically
 designed to take advantage of the dynamic nature of HTML/XML, CSS, and
-JavaScript as well as TIBET's reflection features to speed up your development.
+JavaScript as well as TIBET's reflection features to speed your development and
+eliminate overhead in every way possible.
 
 Unlike the trend in recent frameworks toward technologies you have to wait to
 compile and reload (TypeScript, JSX, etc.) the Sherpa lets you edit, apply,
@@ -258,9 +263,9 @@ compiling, reloading, or losing your development context. You can also create
 and run new unit and UI tests in-situ.
 
 Instead of writing code, compiling it, loading it, and only then seeing it for
-the first time, TIBET you build top-down, from the markup in, literally letting
-you create new tags out of thin air, adding structure, style, and behavior
-without a single pause or interruption.
+the first time, TIBET lets you build top-down, from the markup in, literally
+letting you create new tags out of thin air, adding structure, style, and
+behavior without a single compile or reload interruption.
 
 Want to create a new component out of markup already in the page? Select it in
 the Sherpa and ask TIBET to create a new tag from the selection. It's that
@@ -279,8 +284,9 @@ results.
 <a name="supported" href="#"></a>
 ### Supported Open Source
 
-As you probably know, there are a number of open source web frameworks, a
-handful of supported web frameworks, and not much overlap between those sets.
+As you probably know, there are a staggering number of open source web
+frameworks, a handful of supported web frameworks, and not much overlap between
+those sets.
 
 We're proud to say TIBET is part of a very exclusive club: supported Open Source.
 
@@ -288,13 +294,19 @@ As a company that has spent almost 20 years building web applications for large
 enterprises and government entities we know how important things like source
 code escrow and SLA-backed support can be for mission-critical projects.
 
-All of TIBET's source code is licensed under an OSI-approved Open Source
-license.
+To address source code escrow concerns and support the general Open Source
+community, all of TIBET's source code is licensed under an OSI-approved Open
+Source license.
 
 In addition, we're proud to offer support packages for TIBET that have no
 incident limits, credits, or off-hours. The only choice you have to make is what
 response time you need, anything from a 72-hour safety net package to a
 1-hour production response package.
+
+When you submit a GitHub issue from a GitHub ID associated with your support
+package the clock starts ticking. We'll get back to you within the time frame
+your package specifies. If we need to escalate or take the conversation offline
+we'll do that at no addition charge.
 
 Whatever your project, if you're using TIBET we've got your back.
 

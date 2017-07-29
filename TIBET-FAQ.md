@@ -121,11 +121,8 @@ free to abandon them, and you. A perfect example is the Angular1 to Angular2
 will now only fade over time.
 
 Technical Pursuit Inc., the company behind TIBET, is different. Our only
-business since 1997 has been the design and development of business web
+business since 1999 has been the design and development of business web
 applications and tools.
-
-The first version of TIBET shipped in 2001 and, while TIBET 5 has new tags and
-tools, the underlying APIs remain virtually unchanged since that first release.
 
 We're proud to offer <a target="_blank"
 href="http://www.technicalpursuit.com/support.xhtml">support packages</a> for
@@ -230,9 +227,7 @@ We've engineered TIBET 5.x to focus exclusively on modern HTML5 browsers:
 - Electron
 - PhantomJS 2.x
 
-The TIBET Library runs unsupported on Opera 18+.
-
-**TIBET 5.x does not support current versions of Internet Explorer or Edge.**
+**TIBET does not currently support Brave, Opera, Internet Explorer, or Edge.**
 
 #### TIBET Sherpa:
 
@@ -240,13 +235,13 @@ TIBET Sherpa is currently supported only on Google Chrome.
 
 Support is planned for Safari, Firefox, and Electron in a future release.
 
-We have no plans to port the Sherpa to Opera, IE, or Edge.
+We have no plans to port the Sherpa to Brave, Opera, IE, or Edge.
 
 #### TIBET Server (and friends):
 
 The TDS, TWS, and CLI are supported on MacOS and common Linux variants.
 
-TIBET's server components and CLI are currently being ported for Windows.
+TIBET's server components and CLI are currently being ported to Windows.
 
 
 <a name="otherlibs" href="#"></a>
@@ -262,7 +257,7 @@ development.
 In addition, TIBET already embeds jquery's `Sizzle` engine and several other
 leading libraries such as `bluebird`, `d3`, `forge`, `sinon`, and `syn` while
 maintaining API isolation so we can update, evolve, and integrate new modules
-without impacting your development APIs.
+without impacting your development APIs over time.
 
 If you feel there's a missing feature we'd encourage you to
 <a target="_blank" href="https://github.com/TechnicalPursuit/TIBET/issues">file

@@ -7,18 +7,18 @@ you familiar with creating and working in a TIBET project.
 
 ##### TIBET is different...in lots of good ways. TIBET is:
 
-- tag-centric; development focuses on authoring in markup, not code,
-- interactive; development never pauses for builds or reloads,
-- comprehensive; you rarely need external components or tools.
+- **tag-centric**; development focuses on authoring in markup, not code,
+- **interactive**; development never pauses for builds or reloads,
+- **comprehensive**; you rarely need external components or tools.
 
 ##### Before we start coding we'll first walk through:
 
 - Installing TIBET if you haven't already done so.
 - Using `tibet clone` and `tibet init` to create and initialize a new project.
-- Using `tibet start` to start TIBET's optional development server, the TDS.
+- Using `tibet start` to start TIBET's development server, the TDS.
 - Launching our new application to confirm project creation was a success.
 
-##### To introduce TIBET's tag-centric development we'll then:
+##### To introduce TIBET's tag-centric development cycle we'll then:
 
 - Edit our application's main tag to change the initial screen content.
 - Refactor our application tag content into a reusable custom tag.
@@ -27,6 +27,9 @@ you familiar with creating and working in a TIBET project.
 - Style our app and tags thanks to TIBET's automatic style inclusion.
 
 #### ...and we'll do all that without reloads of any kind.
+
+**_One caveat -- screenshots and command line output shown in this document may
+vary slightly from your output based on your specific TIBET version._**
 
 ---
 
@@ -49,9 +52,6 @@ If you're installing via `git` or you don't yet have Node.js installed see the
 full installation instructions in the <a target="_blank"
 href="http://github.com/TechnicalPursuit/TIBET#installation">TIBET
 README</a>, then return here when the installation is complete.
-
-_Note that screenshots and output in this document may vary slightly from your
-output based on version._
 
 #### tibet quickstart
 
@@ -153,9 +153,9 @@ Application DNA 'default' cloned to ./hello as 'hello'.
 
 The next step is to initialize our new project. The `tibet init` command ensures
 that all dependencies in the project's `package.json` file are loaded and ready.
-Because it depends on the public `npm` repository and download speed this step
-can take anywhere from a few seconds to a minute or two on a slow connection. Be
-patient :).
+Because it depends on the specific DNA you choose, the public `npm` repository,
+and your download speed this step can take from a few seconds to a
+minute or two. Be patient :).
 
 **Initialize the new project via** `tibet init`
 
@@ -210,6 +210,9 @@ $ tibet start
                                                '/
                                                 /
 
+...
+...
+...
 ```
 
 The TDS outputs the TIBET version, the list of middleware modules that service
@@ -234,6 +237,9 @@ features. First, the TIBET library can be cached via the `application cache`
 independently of your application code. Second, TIBET can load while your user
 is viewing or interacting with a login screen. Both features make perceived load
 time for production TIBET packages approach zero.
+
+For development the Loader uses fully-commented dynamic packages which take
+slightly longer to load since they represent the full framework's source code.
 
 #### Booting 'hello'
 
@@ -344,8 +350,8 @@ to assemble applications and to reuse their components across projects.
 
 _For maximum power and toolability TIBET is a strict XHTML5 framework, one that
 requires XHTML syntax. When we say tag we mean XML/XHTML tag. For most authoring
-that simply means closing tags and quoting attributes. TIBET handles the rest
-(like worrying about XML namespacing)._
+that simply means closing tags and quoting attributes. TIBET largely handles the
+rest (like worrying about XML namespacing)._
 
 #### Pages vs Tags
 
@@ -370,10 +376,9 @@ application's interface and behavior.
 
 #### Where The Tags Are
 
-When we cloned the `default` dna during the first step in creating our project
-TIBET processed our dna template files and created a `hello:app` application
-tag. That tag's files are found in our application's tag directory,
-`public/src/tags`.
+When we cloned the `default` dna creating our project TIBET processed our dna
+template files and created a `hello:app` application tag. That tag's files are
+found in our application's tag directory, `public/src/tags`.
 
 **A listing of our project's `public/src/tags` directory shows the following:**
 
@@ -393,28 +398,37 @@ style sheet and xhtml template. If we were to open that template file in an
 editor we'd see the content that's currently displayed in our application home
 page.
 
-Our first foray into TIBET development will be to alter that content.
+Our first foray into TIBET development will be to alter that content but before
+we do a little discussion of TIBET tags, types, and files names seems useful.
 
-**A quick note about the structure of TIBET types and file names.**
+###### Default file names
 
 You may be looking at the file names above and wonder about the structure of
-TIBET types and therefore those file names. It's easy if you read the type name
-/ file name "backwards" from right to left:
+TIBET types and therefore those file names, for example:
 
 `APP.hello.app.js`
 
-Every TIBET application has a root `app` type.
+Let's break that down.
 
-This is placed in the "namespace" of the project (in this case, `hello`).
+TIBET convention states all application code be put in a top-level `APP`
+namespace. This is an expression of TIBET's <a
+href="TIBET-Good-Parts#appvslib">APP vs. LIB</a> design philosophy which
+separates APP from LIB code (found on the `TP` object) for better tooling and
+development.
 
-All application-level code is put into a top-level `APP` namespace (the TIBET
-library is put into the top-level `TP` namespace).
+When creating new projects TIBET automatically creates a namespace matching the
+project name (in this case `hello`). So `APP.hello` refers to the `hello`
+namespace object used to organize your `hello` application's resources.
+
+Finally, every TIBET application has a root `app` tag and a corresponding type
+responsible for that tag. Since tags need to be namespaced to avoid conflicts
+across projects our `hello:app` tag has a `hello.app` type. The result is an
+object we'd find at runtime named `APP.hello.app`.
 
 Note that TIBET does *not* require you to name your files the same as your type
-names. In fact, TIBET has a separate loading & packaging system that allows you
-to put code pretty much anywhere, naming your files however you'd like. This is
-merely a convention we recommend for ease of finding your code when using
-file-based tools, such as Git.
+names. In fact, the TIBET Loader and related packaging and rollup logic allow
+you to put code pretty much anywhere, naming your files however you'd like.
+Still, TIBET's tooling _does_ benefit from following TIBET conventions.
 
 **Leave your TDS server running and your client browser open.**
 
@@ -438,7 +452,7 @@ client-side state.* **
 When our application starts TIBET processes the content of our home page and
 transforms our `hello:app` tag to produce what we see as home page content.
 
-By default TIBET application tags are template-driven so for our `hello:app` tag
+By default TIBET tags are template-driven so for our `hello:app` tag
 we see the content of `public/src/tags/APP.hello.app.xhtml`, our tag's template
 file.
 
@@ -459,7 +473,8 @@ There's our single line of code...or XHTML actually...to create Hello World!
 ---
 <div width="100%" align="center">Hello World!</div><br/>
 
-Our initial Hello World! application is complete and we didn't even have to reload.
+Hello World! is complete and we wrote no code and didn't reload. As it should
+be.
 
 #### Live Patching
 
@@ -773,7 +788,7 @@ function(aRequest) {
 ```
 <div width="100%" align="center">public/src/tags/APP.hello.now.js</div><br/>
 
-Since this is our first look at TIBET code let's take it a line at a time:
+Since this is our first deep look at TIBET code let's take it a line at a time:
 
 ##### Line 1
 
@@ -952,7 +967,7 @@ complex logic is easy to support using this approach.
 
 Let's test!!! This time however, let's just test our new tag...
 
-**Change to your terminal where you're running TIBET tests and enter `tibet test` at the command line:**
+**Change to your testing terminal and enter `tibet test APP.hello.now`:**
 
 ```bash
 $ tibet test APP.hello.now
@@ -980,13 +995,15 @@ ok - Is a TP.core.CompiledTag tag.
 # Finished in 4270 ms w/TSH exec time of 204 ms.
 ```
 
-Wow. That worked. But how?
+Wow. That worked?! We just tested a specific type. But how?
 
-TIBET's test harness isn't page-based...it's object-based. In TIBET all tests
-are associated with an object. The tests TIBET generates when we create a new
-type are associated with that type. When we run `tibet test {typename}` TIBET
-loads that type and, using reflection, runs any Type, Inst, or local tests it
-finds. By associating tests with objects you can keep your testing focused.
+Like virtually all of TIBET, TIBET's test harness isn't page-based...it's
+object-based. In TIBET all tests are associated with an object. The tests TIBET
+generates when we create a new type are associated with that type. When we run
+`tibet test {typename}` TIBET loads that type and, using reflection, runs any
+Type, Inst, or local tests it finds. By associating tests with objects you can
+keep your testing focused, improve cycle times, and support new forms of
+code coverage analysis and tree shaking.
 
 Let's move on.
 
@@ -1298,19 +1315,19 @@ APP.hello.now.Inst.defineHandler('UIActivate', function(aSignal) {
 ```
 <div width="100%" align="center">public/src/tags/APP.hello.now.js</div><br/>
 
-In the code above we define a signal handler for notification of `UIActivate`
-signals for _instances_ of `hello:now` tags thanks to the `Inst` qualifier.
-(Recall that type methods in TIBET use `Type`, instance methods use `Inst`, and
-'local' methods use no qualifier).
+In the code above we define a signal handler for `UIActivate`
+signals on _instances_ of `hello:now` tags (thanks to the `Inst` qualifier).
+_Recall that type methods in TIBET use `Type`, instance methods use `Inst`, and
+'local' methods use no qualifier_.
 
 If you're wondering what `UIActivate` is, it's a TIBET signal which generalizes
 `click` and `keyup` and is one of a number of 'UI Signals' TIBET provides to
 enhance accessibility and testability across browsers and input devices.
 
-Notice that we don't need to set up or tear down observations or do any other
+Notice that _we don't need to set up or tear down observations or do any other
 boilerplate coding. All `hello:now` tags will automatically respond to
 `UIActivate` simply by virtue of our defining a handler for that signal in
-our tag implementation.
+our tag implementation_.
 
 **Save your changes, then click on the text of the `hello:now` tag in your UI:**
 
