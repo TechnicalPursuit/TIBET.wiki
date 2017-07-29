@@ -35,7 +35,7 @@ you've never heard of, for UI inspiration here)_.
 <br/>
 
 <img alt="tofu" src="./images/sherpa_default_inspector.png" height="auto" width="80%"/>
----
+
 <div width="100%" align="center">Sherpa Inspector w/Tofu</div><br/>
 
 Once you drop the `tofu` element in the desired location you'll be prompted for
@@ -46,6 +46,7 @@ system isn't aware of, you'll see it render in the page looking similar to this:
 <br/>
 <img alt="tofu" src="./images/tofu_new.png" height="36px" width="auto"/>
 <br/>
+<br/>
 
 Click the link in the element and fill out the 'Type Assistant' dialog to
 complete the new tag creation process. _(Note that the command line output just above the Cancel and Create Type buttons shows you what you could have typed in the TIBET Shell to create your tag)._
@@ -53,7 +54,6 @@ complete the new tag creation process. _(Note that the command line output just 
 <br/>
 
 <img alt="Type Assistant" src="./images/type_assistant.png" height="auto" width="80%"/>
----
 <div width="100%" align="center">Type Assistant Dialog</div><br/>
 
 Once the tag has been created the new code will automatically load and your new
@@ -70,7 +70,6 @@ Right-click _inside the halo_ to bring up the halo's context menu and pick
 <br/>
 
 <img alt="tofu" src="./images/halo_context_menu.png" height="auto" width="80%"/>
----
 <div width="100%" align="center">Halo Context Menu</div><br/>
 
 Fill in the 'Type Assistant' dialog (shown in the 'thin air' sample),
