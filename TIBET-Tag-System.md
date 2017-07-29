@@ -24,7 +24,7 @@ from existing elements in the page without reloading. Creating truly new
 elements lets you build out new functionality. Coalesing elements lets you
 refactor and modularize as you see fit.
 
-##### from thin air...
+#### from thin air...
 
 Drag a new `tofu` element from the Sherpa's inspector toolbar and drop it into
 your page where you'd like the new tag to reside. The `tofu` dispenser is the
@@ -32,32 +32,46 @@ white rectangle with the dotted top edge, resembling a sheet of paper towel
 you'd tear off for use. _(Quick shout out to Lotus Improv, the best spreadsheet
 you've never heard of, for UI inspiration here)_.
 
+<br/>
+
 <img alt="tofu" src="./images/sherpa_default_inspector.png" height="auto" width="80%"/>
+---
+<div width="100%" align="center">Sherpa Inspector w/Tofu</div><br/>
 
 Once you drop the `tofu` element in the desired location you'll be prompted for
 a tag name. Enter the namespace-qualified tag name such at `hello:newtag` and
 click Ok. Once the new tag has been inserted, if it's truly a brand-new tag the
 system isn't aware of, you'll see it render in the page looking similar to this:
 
+<br/>
 <img alt="tofu" src="./images/tofu_new.png" height="36px" width="auto"/>
+<br/>
 
 Click the link in the element and fill out the 'Type Assistant' dialog to
 complete the new tag creation process. _(Note that the command line output just above the Cancel and Create Type buttons shows you what you could have typed in the TIBET Shell to create your tag)._
 
+<br/>
+
 <img alt="Type Assistant" src="./images/type_assistant.png" height="auto" width="80%"/>
+---
+<div width="100%" align="center">Type Assistant Dialog</div><br/>
 
 Once the tag has been created the new code will automatically load and your new
 tag display will refresh. _Note that your display will vary based on the
 supertype you choose for your new tag and its implementation of `tagCompile`_.
 
-##### from existing elements...
+#### from existing elements...
 
 Start by using the `halo` to select the root element for your new tag template:
 
 Right-click _inside the halo_ to bring up the halo's context menu and pick
 "Make Custom Tag".
 
+<br/>
+
 <img alt="tofu" src="./images/halo_context_menu.png" height="auto" width="80%"/>
+---
+<div width="100%" align="center">Halo Context Menu</div><br/>
 
 Fill in the 'Type Assistant' dialog (shown in the 'thin air' sample),
 describing your new tag's supertype, namespace, etc. Click Create Type
