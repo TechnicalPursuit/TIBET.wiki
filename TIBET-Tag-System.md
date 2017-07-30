@@ -17,6 +17,10 @@
 TIBET lets you work with tags in a top-down, prototype-to-production fashion,
 thanks to the Sherpa and its unique authoring model.
 
+Instead of opening a file, typing in code, compiling, reloading, and only then
+seeing your new content, TIBET lets you build new elements with drag-and-drop
+simplicity.
+
 ###  From the Sherpa
 
 With the Sherpa loaded and active you can create tags "from thin air" or
@@ -37,6 +41,14 @@ rectangle with the dotted top edge at the bottom center in the image below:_
 
 <div width="100%" align="center">The ["tofu"] Dispenser</div><br/>
 
+Once you drag off a new `tofu` element the display will shift to show you the
+outlines of the various elements you can target. Hold down the `Option` key and
+the display will rotate as you drag, allowing you to drop into elements that
+otherwise might be inaccessible. You can also drop the `tofu` element directly
+into the DOM sidebar either onto or between elements.
+
+<img alt="Tofu Positioning" src="./images/tofu_positioning.png" height="auto" width="80%"/>
+
 Once you drop the `tofu` element in the desired location a dialog will prompt you for
 information about the new tag via the "New Tag" panel:
 
@@ -47,7 +59,7 @@ information about the new tag via the "New Tag" panel:
 <div width="100%" align="center">Tofu Dialog</div><br/>
 
 You can choose the DOM insertion point, attribute settings, and tag name to
-insert. Entering a new tag name will cause the system to render a placeholder
+insert. Entering a non-existent tag causes the system to render a placeholder
 like the following one:
 
 <br/>
@@ -87,12 +99,12 @@ Right-click _inside the halo_ to bring up the halo's context menu and pick
 <img alt="tofu" src="./images/halo_context_menu.png" height="auto" width="80%"/>
 <div width="100%" align="center">Halo Context Menu</div><br/>
 
-Fill in the 'Type Assistant' dialog (shown in the earlier 'thin air' example),
-describing your new tag's supertype, namespace, etc. Click Create Type
-to finish.
+As with the 'from thin air' case, you will be presented with the 'Type
+Assistant' dialog (shown in the earlier 'thin air' example) so you can describe
+your new tag's supertype, namespace, etc.
 
-Once your type has been created your halo selection will be replaced with a
-version of the newly created tag. No additional editing or reloads are required.
+Once your type has been created your halo'd selection will be replaced with a
+version of the newly created tag, fully rendered and ready for action.
 
 ### From the CLI
 
@@ -124,8 +136,8 @@ new tag definitions automatically load into the client, ready for your use.
 
 ### From Code
 
-Creating new tags is identical to creating new types. Message your desired
-supertype (usually `TP.core.TemplatedTag`, `TP.core.CompiledTag`,
+Creating new tags is identical to creating new types...tags _are_ types. Message
+your desired supertype (usually `TP.core.TemplatedTag`, `TP.core.CompiledTag`,
 `TP.core.ActionTag`, or `TP.core.InfoTag`) via `defineSubtype` and provide the
 target tag name, just be sure to include a previously defined namespace prefix
 separated by either `:` (colon) or `.` (dot):
@@ -207,6 +219,25 @@ to assemble applications and reuse their components across projects. _The
 upcoming <a target="TIBET-Tag-Store">TIBET Tag Store&#8482;</a> will make
 sharing tags within your enterprise and the larger TIBET community even easier._
 
+### XHTML/XML
+
+As an XHTML framework TIBET fully supports XML namespaces. Your application's
+tags are automatically created in their own namespace to keep them separate and
+sharable.
+
+TIBET ensures all rendering surfaces are XHTML surfaces, meaning TIBET can
+render XML directly, without conversion or templating. This feature makes
+integrating XML services almost frictionless. XML can also be used without
+conversion as a data source or sink for <a href="TIBET-Data-Binding">Data
+Binding</a>. With TIBET there's no need to convert ATOM or other XML formats for
+use.
+
+Finally, TIBET also handles namespaced attributes. TIBET recognizes prefixed
+attributes and delegates their processing to the namespace's root type,
+allowing "cross-cutting" behavior to be applied to your tags. The TIBET `on:`
+namespace is the most common example of a cross-cutting attribute. The
+TIBET `bind:` namespace is another great example.
+
 ### Tag Types
 
 Most tags in TIBET inherit from `CompiledTag`, `TemplatedTag`, `ActionTag`, or
@@ -239,25 +270,6 @@ provide data or other information to other tags in the page. Info tags are
 particularly useful in holding shared data in support of <a
 href="TIBET-Data-Binding">TIBET Data Binding</a>. The can also be used to manage
 shared attribute data.
-
-### XHTML/XML
-
-As an XHTML framework TIBET fully supports XML namespaces. Your application's
-tags are automatically created in their own namespace to keep them separate and
-sharable.
-
-TIBET ensures all rendering surfaces are XHTML surfaces, meaning TIBET can
-render XML directly, without conversion or templating. This feature makes
-integrating XML services almost frictionless. XML can also be used without
-conversion as a data source or sink for <a href="TIBET-Data-Binding">Data
-Binding</a>. With TIBET there's no need to convert ATOM or other XML formats for
-use.
-
-Finally, TIBET also handles namespaced attributes. TIBET recognizes prefixed
-attributes and delegates their processing to the namespace's root type,
-allowing "cross-cutting" behavior to be applied to your tags. The TIBET `on:`
-namespace is the most common example of a cross-cutting attribute. The
-TIBET `bind:` namespace is another great example.
 
 ### Phased Processing
 
@@ -367,6 +379,34 @@ tagCompileComplete
 Most tags only implement a handful of phase methods, `tagCompile`,
 `tagAttachDOM`, and `tagDetachDOM` being the most common.
 
+### Event Handling
+
+TIBET tags are full participants in <a href="TIBET-Signaling">TIBET's signaling
+system</a> and benefit from a number of unique aspects of that infrastructure.
+To get a full sense of what's possible we recommend you read up on signaling in
+TIBET, particularly the sections discussing DOM and Responder signaling.
+
+As a quick summary:
+
+- DOM signals in TIBET all start with `DOM` such as `TP.sig.DOMClick`. DOM
+  signals use TIBET's `DOM_FIRING` policy which implements a full
+capture/target/bubble "V" for signals.
+- Responder signals can have any name, but common ones mapped to DOM events will
+  start with `UI`. The `TP.sig.UIActivate` signal is TIBET's responder version
+of a click event.
+- You can map a DOM signal to a Responder signal using `on:`. For example:
+  `<button on:click="Save">Save</button>`. No add/remove listener logic is
+needed in this case. On a 'click' the responder chain will be checked for 'Save'
+handlers, not 'click' handlers.
+- The responder chain extends beyond the DOM and includes the application's
+  current controller stack, the application object, and the Sherpa if it's
+running. The responder chain also implements a full capture/target/bubble V for
+handler invocation.
+- The DOM portion of the responder chain is computed using any `tibet:ctrl` and
+  `tibet:tag` values found from the target to the document along the ancestor
+chain. DOM elements without `tibet:ctrl` or `tibet:tag` are skipped. The
+`tibet:ctrl` value, if any, is invoked before any `tibet:tag` value to allow
+custom controllers to be applied to any tag.
 
 ### Tooling
 
@@ -436,6 +476,9 @@ UI-based tags, CompiledTag and TemplatedTag as well as their common supertype
 `~lib/src/tibet/kernel/TIBETWorkflowDOMTypes.js` contains the
 `TP.core.TagProcessor` and the various phase definitions used for tag
 processing.
+
+`~lib/src/tibet/kernel/TIBETSignalTypes.js` contains a number of the more common
+signals in the DOM and Responder hierarchy for reference.
 
 Specific examples of custom tags of various forms can be found in the Sherpa
 source tree rooted at `~lib/src/tibet/tools/sherpa`.

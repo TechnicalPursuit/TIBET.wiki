@@ -35,10 +35,10 @@ programmers have come to depend on, adding a few new features thanks to full
 type inheritance and traits.
 
 In technical terms it means TIBET supports design patterns and tools that are,
-in some cases, impossible with approaches. Neither ECMA6 or TypeScript support
-type inheritance or fully composable traits. These limitations mean your designs
-have to adjust to the language rather than the problem. TIBET lets your design
-match the problem not the language.
+in some cases, impossible with other approaches. Neither ECMA6 or TypeScript
+support type inheritance or fully composable traits. These limitations mean your
+designs have to adjust to the language rather than the problem. TIBET lets your
+design match the problem not the language.
 
 In short, TIBET helps you keep your code organized, maximizes reuse, minimizes
 design limitations, and does it all without requiring new languages, new
