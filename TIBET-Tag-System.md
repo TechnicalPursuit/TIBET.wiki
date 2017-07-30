@@ -7,7 +7,7 @@
 - Speed up development through improved tooling and top-down workflows
 - Integrate seamlessly with business and government XML standards
 - Minimize risk associated with hiring and retaining JavaScript coders
-- Simplify onboarding and training of developers and QA personnel
+- Simplify training and onboarding of your developers and QA personnel
 
 ---
 
@@ -19,29 +19,36 @@ thanks to the Sherpa and its unique authoring model.
 
 ###  From the Sherpa
 
-With the Sherpa loaded and active you can create new tags "from thin air" or
-from existing elements in the page without reloading. Creating new elements lets
-you build out new functionality quickly. Coalesing elements lets you refactor
-and modularize your UI.
+With the Sherpa loaded and active you can create tags "from thin air" or
+from existing elements in the page. Creating new tags lets you build out new
+functionality in a prototyping fashion. Coalesing existing tags lets you
+refactor and modularize your UI as you go.
 
 <a name="thinair" href="#"></a>
 #### from thin air...
 
-Drag a new `tofu` element from the inspector's lower toolbar and drop it into
-your page where you want the new tag. _(The `tofu` dispenser is the white
-rectangle with the dotted top edge, resembling a sheet of paper towel you'd tear
-off for use)._
+Drag a new `tofu` element from the inspector's lower toolbar and drop it in
+your page where you envision the new tag. _The `tofu` dispenser is the white
+rectangle with the dotted top edge at the bottom center in the image below:_
 
 <br/>
 
-<img alt="tofu" src="./images/sherpa_default_inspector.png" height="auto" width="80%"/>
+<img alt="Tofu Dispenser" src="./images/sherpa_default_inspector.png" height="auto" width="80%"/>
 
-<div width="100%" align="center">Sherpa Inspector w/Tofu</div><br/>
+<div width="100%" align="center">The ["tofu"] Dispenser</div><br/>
 
-Once you drop the `tofu` element in the desired location you'll be prompted for
-a tag name. Enter a namespace-qualified tag name such as `{{appname}}:demo`
-(replacing {{appname}} with a valid namespace prefix) and click Ok. Once the new
-tag has been inserted you'll see it render in the page looking similar to this:
+Once you drop the `tofu` element in the desired location a dialog will prompt you for
+information about the new tag via the "New Tag" panel:
+
+<br/>
+
+<img alt="Tofu Insertion" src="./images/tofu_insertion.png" height="auto" width="80%"/>
+
+<div width="100%" align="center">Tofu Dialog</div><br/>
+
+You can choose the DOM insertion point, attribute settings, and tag name to
+insert. Entering a new tag name will cause the system to render a placeholder
+like the following one:
 
 <br/>
 <img alt="tofu" src="./images/tofu_new.png" height="36px" width="auto"/>
@@ -49,21 +56,28 @@ tag has been inserted you'll see it render in the page looking similar to this:
 <br/>
 
 Click the link in the element and fill out the 'Type Assistant' dialog to
-complete the new tag creation process. _(Note that the command line output just above the Cancel and Create Type buttons shows you what you could have typed in the TIBET Shell to create your tag)._
+complete the new tag creation process. In this second stage you can define the
+supertype, APP/LIB root, directory location, package name, config name, etc.
+Click 'Create Type' to generate the tag type.
 
 <br/>
 
 <img alt="Type Assistant" src="./images/type_assistant.png" height="auto" width="80%"/>
 <div width="100%" align="center">Type Assistant Dialog</div><br/>
 
-Once the tag has been created the new code will automatically load and your new
-tag display will refresh. _Note that your display will vary based on the
+Once the tag has been created the new code will automatically load and your
+tag display will refresh. _Note that what you see will vary based on the
 supertype you choose for your new tag and its implementation of `tagCompile`_.
 
 <a name="existingdom" href="#"></a>
 #### from existing elements...
 
-Start by using the `halo` to select the root element for your new tag template:
+Start by using the `halo` to select the root element for your new tag template.
+The halo is activated by the "boxed A" icon on the inspector's lower toolbar,
+via `Shift-Right-Click`, or by clicking an element in the Sherpa's DOM 'HUD'
+panel found to the top-left of the display.
+
+<img alt="Sherpa Halo" src="./images/sherpa_halo.png" height="auto" width="80%"/>
 
 Right-click _inside the halo_ to bring up the halo's context menu and pick
 "Make Custom Tag".
@@ -73,12 +87,12 @@ Right-click _inside the halo_ to bring up the halo's context menu and pick
 <img alt="tofu" src="./images/halo_context_menu.png" height="auto" width="80%"/>
 <div width="100%" align="center">Halo Context Menu</div><br/>
 
-Fill in the 'Type Assistant' dialog (shown in the 'thin air' sample),
+Fill in the 'Type Assistant' dialog (shown in the earlier 'thin air' example),
 describing your new tag's supertype, namespace, etc. Click Create Type
 to finish.
 
-Once your type has been created your halo selection will be replaced with the
-rendered output of your new tag. No additional editing and no reloads required.
+Once your type has been created your halo selection will be replaced with a
+version of the newly created tag. No additional editing or reloads are required.
 
 ### From the CLI
 
@@ -108,6 +122,29 @@ Type DNA 'templatedtag' cloned to ~app_src/tags as 'sample'.
 If you're currently running the Sherpa within the same project you'll see your
 new tag definitions automatically load into the client, ready for your use.
 
+### From Code
+
+Creating new tags is identical to creating new types. Message your desired
+supertype (usually `TP.core.TemplatedTag`, `TP.core.CompiledTag`,
+`TP.core.ActionTag`, or `TP.core.InfoTag`) via `defineSubtype` and provide the
+target tag name, just be sure to include a previously defined namespace prefix
+separated by either `:` (colon) or `.` (dot):
+
+```
+TP.core.TemplatedTag.defineSubtype('new:tagname');
+```
+
+You should now have access to the new tag by its full type name or its
+string alias:
+
+```
+APP.new.tagname
+
+// OR
+
+'new:tagname'
+```
+
 ---
 
 <a name="toc" href="#"></a>
@@ -116,6 +153,11 @@ new tag definitions automatically load into the client, ready for your use.
 ## [concepts](#intro)
 
 ## [cookbook](#recipes)
+
+#### [Tags](#tagged)
+
+#### [Namespaces](#namespaced)
+- [Define A New Namespace](#definens)
 
 ## [code](#coder)
 
@@ -134,9 +176,9 @@ the web we can't help but think that we need to take the same approach to
 application development - markup _augmented_ by JavaScript, not authored in it.
 
 While some might feel HTML5 takes care of the issue we strongly disagree. The
-markup needed for applications varies widely from markup for blogs and online
-news. We're not writing articles in sections -- we're building _desktop class
-applications_.
+markup needed for applications differs dramatically from markup for blogs and
+online news. We're not writing articles in sections -- we're building _desktop
+class applications_.
 
 There are no elements in HTML5 for a menu bar, a toolbar, a status bar, tabs,
 dialog panels, drawers, tree-grids, or enterprise-level data tables. There's no
@@ -153,7 +195,7 @@ and reuse of application-level semantic markup in the form of 'smart tags'.
 
 We often say TIBET is 'tags all the way down'. We're not kidding. From the
 moment your application starts you're running a system whose focus
-is processing tags, starting with `<tibet:root/>`.
+is processing tags.
 
 When we say 'tag' there are two halves to the story. There's the authored
 markup complete with attributes and there's a matching TIBET Type responsible
@@ -177,23 +219,26 @@ external template files. Templates can be authored in XHTML, SVG, or other XML
 dialects and can take advantage of all of the features of <a
 href="TIBET-Templating">TIBET Templating</a>, from substitutions to formatters.
 
-A compiled tag is a tag whose rendering is handled by a custom implementation of
-the common `tagCompile` method all tags support. While a templated tag will
-simply load a file in response to `tagCompile`, a compiled tag will produce a
-new DOM element or fragment to replace the original tag in the page.
+A compiled tag is a tag whose replacement element(s) are produced by its
+implementation of the common `tagCompile` method all tags support. While a
+templated tag gets its replacement element(s) from a template file, compiled
+tags build them via code.
 
 Action tags are tags without a UI which can be used to trigger or respond to
 user actions. In a page context a common example is the `tibet:service` tag
-which can communicate with a remote service in response to user actions. All
-commands executed in the <a href="TIBET-Shell">TIBET Shell</a> are action
-tags. For example `:help` actually executes the `tsh:help` action tag. This
-feature means you can place TSH actions directly in pages and trigger them via
-the UI.
+which can communicate with a remote service in response to user actions.
+
+All commands executed in the <a href="TIBET-Shell">TIBET Shell</a> are also
+action tags. For example `:help` actually executes the `tsh:help` action tag.
+This feature means you can place TSH commands in the form of action tags
+directly in pages and trigger them via the UI. The Sherpa makes heavy use of
+this feature, triggering TSH operations from much of its UI.
 
 Like action tags, info tags typically have no UI representation. Instead, they
 provide data or other information to other tags in the page. Info tags are
 particularly useful in holding shared data in support of <a
-href="TIBET-Data-Binding">TIBET Data Binding</a>.
+href="TIBET-Data-Binding">TIBET Data Binding</a>. The can also be used to manage
+shared attribute data.
 
 ### XHTML/XML
 
@@ -201,7 +246,7 @@ As an XHTML framework TIBET fully supports XML namespaces. Your application's
 tags are automatically created in their own namespace to keep them separate and
 sharable.
 
-TIBET also ensures all rendering surfaces are XHTML surfaces, meaning TIBET can
+TIBET ensures all rendering surfaces are XHTML surfaces, meaning TIBET can
 render XML directly, without conversion or templating. This feature makes
 integrating XML services almost frictionless. XML can also be used without
 conversion as a data source or sink for <a href="TIBET-Data-Binding">Data
@@ -273,20 +318,22 @@ TP.core.TagProcessor.Type.defineConstant(
 ));
 ```
 
-Looking at the compile phases for example, TIBET first processes any includes or
-imports which might alter the target DOM. We then handle any processing
-instructions in the DOM chunk. Next is any pre-compilation needed to get the DOM
-ready for the core tag conversion process. Tags are then converted. Once that
-has completed the DOM can tidy up, resolve any URL-sensitive attributes, and
-perform browser and/or language specific localizations.
+Looking at the `COMPILE_PHASES` we can see that TIBET first processes any
+includes or imports which might alter the target DOM. We then handle any
+processing instructions in the DOM chunk. Next is any pre-compilation needed to
+get the DOM ready for the core tag conversion process. Tags are then converted.
+Once that has completed the DOM can tidy up, resolve any URL-sensitive
+attributes, and perform browser and/or language specific localizations.
 
 Phase processing is delegated by the engine to the TIBET type associated with
-each phase. Phase types typically `queryForNodes` and then invoke a target
-method (`tagCompile` for the compile phase for example). Tags which implement
-a phase's target method have it invoked during that phase, allowing each tag
-type to control if and when it will be messaged.
+each phase, for example `TP.core.CompilePhase`. Phase types typically provide a
+`queryForNodes` method and a `targetMethod` to be invoked on nodes which match
+back to the `TagProcessor`.
 
-Here's the core list of method names tag authors can leverage:
+Tags which implement a phase's target method have it invoked during that phase,
+allowing each tag type to control if and when it will be messaged.
+
+Here's the core list of method names tag authors can leverage by default:
 
 ```
 tagAttachDOM
@@ -339,7 +386,39 @@ reload.
 <a name="cookbook" href="#"></a>
 # cookbook
 
-coming soon...
+<a name="tagged" href="#"></a>
+## Tags
+
+
+<a name="namespaced" href="#"></a>
+## Namespaces
+
+<a name="definens" href="#"></a>
+### Define A New Namespace
+
+TIBET automatically creates a root `APP` global which serves as a containing
+namespace for all application-level components. In addition, each new project
+automatically gets a namespace specific to that project. For example, if you
+create the `hello` project TIBET will ensure there's an `APP.hello` namespace
+with a `hello` prefix.
+
+If you want to create new types or tags in a separate namespace you can create
+and register one using the following steps:
+
+```
+//  Create the namespace object itself.
+TP.defineNamespace('APP.sample');
+
+//  Register it via a URN and provide a canonical prefix.
+TP.w3.Xmlns.registerNSInfo('urn:app:sample', TP.hc('prefix', 'sample'));
+```
+
+Once these steps are complete you can create new tags or types in that namespace
+by using it or its prefix depending on context.
+
+
+
+
 
 ---
 

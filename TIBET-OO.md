@@ -40,6 +40,10 @@ type inheritance or fully composable traits. These limitations mean your designs
 have to adjust to the language rather than the problem. TIBET lets your design
 match the problem not the language.
 
+In short, TIBET helps you keep your code organized, maximizes reuse, minimizes
+design limitations, and does it all without requiring new languages, new
+compilers, new tools, or, most importantly, new developers.
+
 #### Inheritance & Traits
 
 TIBET implements a revolutionary "dual track" approach to JavaScript OO.

@@ -698,4 +698,4 @@ href="http://www.technicalpursuit.com/license.xhtml">http://www.technicalpursuit
 
 <img alt="The Pup" src="./wiki/images/thepup.jpg" width="20%" height="20%"/>
 
-<a href="mailto:tibet@technicalpursuit.com?subject=TIBET&amp;body=Hi,%0A%0APlease%20contact%20me%20regarding%20a%20possible%20TIBET%20project.%0A%0A%0AThanks!%0A%0A">Contact us</a> for more information, or to discuss how we can assist you.
+<a href="http://www.technicalpursuit.com/contact.xhtml">Contact us</a> for more information, or to discuss how we can assist you.

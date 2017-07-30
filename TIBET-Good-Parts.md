@@ -386,9 +386,35 @@ TIBET that optimize for both simplicity and control.
 <a name="ootraits" href="#"></a>
 ### OO + Traits
 
-coming soon...
+TIBET has **the most powerful JavaScript OO implementation
+available**, exceeding the capabilities of ECMA6, TypeScript, and other web
+frameworks.
 
-See also: <a href="TIBET-OO">TIBET OO</a>
+With support for full type inheritance, composable traits, properly executed
+call-next-method semantics, a true meta-object protocol, and full reflection
+TIBET is one-of-a-kind.
+
+Best of all, <a href="TIBET-OO">TIBET's OO subsytem</a> is implemented in 100%
+pure JavaScript (ECMAScript 5), requiring no compilers, transpilers, source
+maps, or other unneccessary overhead.
+
+What's that all mean?
+
+In business terms it means you don't need your team to learn a new language or
+abandon any of the classical OO development skills they've already become
+proficient with. TIBET implements all the features your existing Java or C#
+programmers have come to depend on, adding a few new features thanks to full
+type inheritance and traits.
+
+In technical terms it means TIBET supports design patterns and tools that are,
+in some cases, impossible with approaches. Neither ECMA6 or TypeScript support
+type inheritance or fully composable traits. These limitations mean your designs
+have to adjust to the language rather than the problem. TIBET lets your design
+match the problem not the language.
+
+In short, TIBET helps you keep your code organized, maximizes reuse, minimizes
+design limitations, and does it all without requiring new languages, new
+compilers, new tools, or, most importantly, new developers.
 
 <br/>
 
@@ -425,9 +451,87 @@ See also: <a href="TIBET-Signaling#responderoverview">TIBET Signaling</a>
 <a name="ootest" href="#"></a>
 ### Object Testing
 
-coming soon...
+To our knowledge no JavaScript testing frameworks test from an object-oriented
+perspective except TIBET. We think the implications of that oversight are pretty
+big.
 
-See also: <a href="TIBET-Testing">TIBET Testing</a>
+- You lose the ability to fully test inheritance and composition effects.
+- Your tests quickly become "detached" from any specific target object(s).
+- Your test coverage figures may not reflect testing as much as touching.
+- Testing tends to become an independent process, not an immersive one.
+
+TIBET's overcomes these problems by focusing on testing objects (which in TIBET
+also means testing tags and hence "pages" since pages in TIBET are just tags).
+
+###### Inheritance/Trait Testing
+
+The fundamental guarantee of object-oriented languages is that instances of a
+type should behave consistently with instances of its supertypes. This implies
+tests you write for your supertype should pass for instances of any subtype of
+that type. If they don't then you've created a subtype that violates the
+guarantee. Only OO-aware tests can detect that.
+
+###### Detached Tests
+
+In TIBET your tests are always associated with an object, typically a type,
+prototype, or method, which is the subject of the test. TIBET's test definition
+API makes it impossible to have tests that aren't attached to a specific target.
+
+Through TIBET reflection you can ask an object for its tests and it can
+give you the list. Leveraging reflection in this fashion has several powerful
+implications:
+
+- You can ask any object to run its tests. Every object can have 0-N suites.
+- An object can ask for inherited tests and run them in addition to its own.
+- TIBET's tools can tell you which objects have tests (aka test coverage).
+
+###### Test Coverage
+
+Most coverage analysis tools directly or conceptually wrap each function in your
+code to capture call information. Unfortunately, simply knowing your tests
+indirectly called a function doesn't mean that function has been _tested_, only
+that it's been _touched_.
+
+In TIBET you associate tests with objects and JavaScript functions (and
+hence methods) are objects. The result is TIBET lets you assign tests directly
+to the functions they test. Reflection then tells you whether a specific
+function has tests. Coverage statistics in TIBET are based not on whether
+something was called but _whether you actually wrote tests for it_.
+
+###### Immersive Testing
+
+True test-driven development, a write-failing-tests-first approach, can be a
+challenge for many teams and developers to use effectively.
+
+TIBET instead encourages a "test early, test often" approach we think of as
+"test-backed development" by supplying Sherpa-based tooling to support
+interactive testing.
+
+**You can test objects in the Sherpa just by selecting them via the Halo or
+Inspector and asking to run their tests**.
+
+<img alt="Halo Testing" src="./images/testing_halo.png" height="auto" width="80%"/>
+
+From the Sherpa you can add, edit, and run tests across your application or
+against a specific target object, allowing you to work iteratively through a
+cycle of creating new tags, adding new tests, and running those tests as you
+work top-down through your application.
 
 <br/>
 
+---
+# Summary
+
+If you made it this far you've hopefully recognized some of the problems TIBET
+was built to solve and had a chance to explore a few of its business and
+technical "Good Parts".
+
+We'd like to invite you to take the next step and <a
+href="https://github.com/TechnicalPursuit/TIBET#installation">install TIBET</a>
+and experience the difference TIBET's good parts can make for yourself. We think
+you'll love it.
+
+
+<img alt="The Pup" src="./images/thepup.jpg" width="20%" height="20%"/>
+
+As always, <a href="http://www.technicalpursuit.com/contact.xhtml">contact us</a> for more information, or to discuss how we can assist you.
