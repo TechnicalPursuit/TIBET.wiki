@@ -47,7 +47,11 @@ the display will rotate as you drag, allowing you to drop into elements that
 otherwise might be inaccessible. You can also drop the `tofu` element directly
 into the DOM sidebar either onto or between elements.
 
+<br/>
+
 <img alt="Tofu Positioning" src="./images/tofu_positioning.png" height="auto" width="80%"/>
+
+<div width="100%" align="center">Tofu Positioning</div><br/>
 
 Once you drop the `tofu` element in the desired location a dialog will prompt you for
 information about the new tag via the "New Tag" panel:
