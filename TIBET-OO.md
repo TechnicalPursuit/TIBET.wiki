@@ -3,11 +3,11 @@
 <a name="wins" href="#"></a>
 # wins
 
-- Unmatched inheritance model simplifies and organizes application code.
-- Fully integrated traits implementation for controllable type composition.
-- Method calling semantics supporting inheritance, traits, and local methods.
-- Full runtime reflection data on types, subtypes, methods, attributes, etc.
-- Runs entirely in ECMAScript 5, no compiler, transpiler, or ES6 needed.
+- Simplify and organize code with unmatched inheritance and composition.
+- Design efficiently by leveraging full type and instance inheritance.
+- Leverage MVC and MVVC patterns easily with built-in Change notification.
+- Eliminate overhead from compilers, transpilers, source maps, etc.
+- Support metaprogramming through use of broad runtime reflection data.
 
 ---
 
