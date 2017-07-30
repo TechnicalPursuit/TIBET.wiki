@@ -14,16 +14,31 @@
 <a name="tldr" href="#"></a>
 # tl;dr
 
-Deep breath...TIBET is a classical, type-based, object-oriented platform with a
-full meta-object system supporting reflection, delegation, traits, and more.
+TIBET has **the most powerful JavaScript OO implementation
+available**, exceeding the capabilities of ECMA6, TypeScript, and other web
+frameworks.
 
-TIBET's OO subsytem is 100% pure JavaScript (ECMAScript 5), requiring no
-compilation or browser enhancement. It's also **the most powerful JavaScript OO
-implementation available**, exceeding the capabilities of ECMA6 and TypeScript.
+With support for full type inheritance, composable traits, properly executed
+call-next-method semantics, a true meta-object protocol, and full reflection
+TIBET is one-of-a-kind.
 
-What's that all mean? It means TIBET has the OO foundation necessary to
-develop large scale applications without imposing compiler delays or other
-limits on immersive development.
+Best of all, TIBET's OO subsytem is implemented in 100% pure JavaScript
+(ECMAScript 5), requiring no compilers, transpilers, source maps, or other
+unneccessary overhead.
+
+What's that all mean?
+
+In business terms it means you don't need your team to learn a new language or
+abandon any of the classical OO development skills they've already become
+proficient with. TIBET implements all the features your existing Java or C#
+programmers have come to depend on, adding a few new features thanks to full
+type inheritance and traits.
+
+In technical terms it means TIBET supports design patterns and tools that are,
+in some cases, impossible with approaches. Neither ECMA6 or TypeScript support
+type inheritance or fully composable traits. These limitations mean your designs
+have to adjust to the language rather than the problem. TIBET lets your design
+match the problem not the language.
 
 #### Inheritance & Traits
 
@@ -52,7 +67,7 @@ of TIBET, you can override `construct` too.
 #### `callNextMethod` (aka call super)
 
 Inherited functionality _on both types and instances_ is invoked using
-`callNextMethod`. Unlike 'statics', TIBET type methods are fully
+`callNextMethod`. Unlike statics, TIBET type methods are fully
 inherited by subtypes. Invocation is also correct
 in the face of traited types and locally-modified instances, the latter calling
 their immediate type's implementation before traversing up the inheritance chain.
@@ -61,14 +76,19 @@ their immediate type's implementation before traversing up the inheritance chain
 
 TIBET's `get` and `set` methods manage encapsulation and support dynamic method
 lookup, automatic change notification, and more. All TIBET objects inherit a
-suite of common methods for managing encapsulation and Change signaling.
+suite of common methods for managing encapsulation and Change signaling in
+support of MVC and MVVC.
 
 #### Reflection And Metadata
 
 Type objects in TIBET inherit a standard meta-object protocol or MOP from the
-root of the TIBET type chain. This set of methods includes a full suite of
-reflection methods including `getSubtypes`, `getSupertypes`, `getInterface`, and
-more.
+root of the TIBET type chain, `TP.lang.RootObject`.
+
+TIBET's MOP includes all of TIBET's methods for object construction (`$alloc`,
+`init`, `construct`), TIBET's "method methods" (`defineMethod`, `defineHandler`,
+etc), and a full suite of reflection methods (`getSubtypes`, `getSupertypes`,
+`getInterface`). All of these methods can be overridden to support your design
+requirements.
 
 ---
 
@@ -247,7 +267,7 @@ supertypes.
 TIBET uses the term `type` rather than class specifically to avoid confusion
 with the reserved `class` keyword in JavaScript.  TIBET types are _not_
 JavaScript classes, nor is it likely they ever will be given that such a change
-would actually remove functionality.
+would actually remove powerful functionality.
 
 When descendants can inherit from multiple parents that's known as multiple
 inheritance. This approach is supported in TIBET through the use of traits which
