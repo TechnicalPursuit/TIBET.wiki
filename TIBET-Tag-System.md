@@ -117,7 +117,7 @@ the Sherpa to construct new tags on your behalf from within the UI of your
 application.
 
 
-```
+```bash
 # tibet type {{tagname}} --dna [templatedtag|compiledtag]
 
 $ tibet type demo:sample --dna templatedtag
@@ -146,14 +146,14 @@ your desired supertype (usually `TP.core.TemplatedTag`, `TP.core.CompiledTag`,
 target tag name, just be sure to include a previously defined namespace prefix
 separated by either `:` (colon) or `.` (dot):
 
-```
+```javascript
 TP.core.TemplatedTag.defineSubtype('new:tagname');
 ```
 
 You should now have access to the new tag by its full type name or its
 string alias:
 
-```
+```javascript
 APP.new.tagname
 
 // OR
@@ -170,7 +170,10 @@ APP.new.tagname
 
 ## [cookbook](#recipes)
 
-#### [Tags](#tagged)
+#### [Tags](#templated)
+- [Create A Templated Tag](#templated)
+- [Create A Compiled Tag](#compiled)
+- [Add A Signal Handler](#addhandler)
 
 #### [Namespaces](#namespaced)
 - [Define A New Namespace](#definens)
@@ -215,15 +218,15 @@ is processing tags.
 
 When we say 'tag' there are two halves to the story. There's the authored
 markup complete with attributes and there's a matching TIBET Type responsible
-for that markup. _For maximum power and flexibility TIBET is a strict
-XHTML5 framework so we're talking XML tags._
+for that markup.
 
 Tags and their associated types provide a consistent, structured way
-to assemble applications and reuse their components across projects. _The
-upcoming <a target="TIBET-Tag-Store">TIBET Tag Store&#8482;</a> will make
-sharing tags within your enterprise and the larger TIBET community even easier._
+to assemble applications and reuse their components across projects.
 
 ### XHTML/XML
+
+_For maximum power and flexibility TIBET is a strict
+XHTML5 framework so when we say 'tag' we're talking XML tags._
 
 As an XHTML framework TIBET fully supports XML namespaces. Your application's
 tags are automatically created in their own namespace to keep them separate and
@@ -287,7 +290,7 @@ proper operation.
 
 Here's the default list taken from the current codebase:
 
-```
+```javascript
 //  A set of phase types used when 'attaching' content to a visual DOM
 TP.core.TagProcessor.Type.defineConstant(
     'ATTACH_PHASES', TP.ac(
@@ -351,7 +354,7 @@ allowing each tag type to control if and when it will be messaged.
 
 Here's the core list of method names tag authors can leverage by default:
 
-```
+```javascript
 tagAttachDOM
 tagAttachEvents
 tagAttachSignals
@@ -412,6 +415,23 @@ chain. DOM elements without `tibet:ctrl` or `tibet:tag` are skipped. The
 `tibet:ctrl` value, if any, is invoked before any `tibet:tag` value to allow
 custom controllers to be applied to any tag.
 
+Using `defineHandler` you can create handlers on your various tag and controller
+objects which will _automatically_ be invoked by TIBET for matching events,
+eliminating event-related boilerplate and helping to organize
+your code for better modularity and long-term maintenance.
+
+**It's important to remember that responder signal handlers are almost always
+invoked on _instances_ rather than types, so you want to target `.Inst` with your
+handler:**
+
+```javascript
+APP.demo.Application.Inst.defineHandler('Aha', function(aSignal) {
+    APP.info('Application: ' + aSignal.getSignalName();
+});
+```
+
+
+
 ### Tooling
 
 TIBET does a lot of "sugaring" behind the scenes to keep your authoring simple and largely unburdened by XML's quirks. In addition, TIBET's <a href="TIBET-Command-Line">CLI</a> and <a href="TIBET-Sherpa">Sherpa&#8482;</a> make tags easy.
@@ -432,6 +452,99 @@ reload.
 
 <a name="tagged" href="#"></a>
 ## Tags
+
+<a name="templated" href="#"></a>
+### Create A Templated Tag
+
+To create the tag along with a stub stylesheet, template, and test file, use
+the `tibet type` command with `--dna templatedtag`:
+
+```bash
+$ tibet type demo:sample --dna templatedtag
+working in: /Users/ss/temporary/demo/_sample_
+processing directories...
+processing templates...
+templating complete...
+positioning files...
+positioning complete...
+adjusting package entries...
+<script src="~app_src/tags/APP.demo.sample.js"/> (added)
+<script src="~app_src/tags/APP.demo.sample_test.js"/> (added)
+New configuration entries created. Review/Rebuild as needed.
+Cleaning up working directory.
+Type DNA 'templatedtag' cloned to ~app_src/tags as 'sample'.
+```
+
+Once your tag has been created edit the tag's default template file, usually
+found in `~app/public/src/tags`, and provide the content you required. Note that
+you can nest TIBET tags. Also, **be careful to use XHTML for authoring
+templates**.
+
+<a name="compiled" href="#"></a>
+### Create A Compiled Tag
+
+To create the tag along with a stub stylesheet and test file, use
+the `tibet type` command with `--dna compiledtag`:
+
+```bash
+$ tibet type demo:sample --dna compiledtag
+working in: /Users/ss/temporary/demo/_sample_
+processing directories...
+processing templates...
+templating complete...
+positioning files...
+positioning complete...
+adjusting package entries...
+<script src="~app_src/tags/APP.demo.sample.js"/> (added)
+<script src="~app_src/tags/APP.demo.sample_test.js"/> (added)
+New configuration entries created. Review/Rebuild as needed.
+Cleaning up working directory.
+Type DNA 'compiledtag' cloned to ~app_src/tags as 'sample'.
+```
+
+Unlike templated tags, compiled tags require coding to generate their display.
+You'll want to implement a proper `tagCompile` method for your compiled tag
+which generates and returns a new element or fragment in response to the source
+element in the page.
+
+```javascript
+APP.demo.sample.Type.defineMethod('tagCompile',
+function(aRequest) {
+
+    /**
+     * @method tagCompile
+     * @summary Convert instances of the tag into their XHTML form.
+     * @param {TP.sig.Request} aRequest A request containing the tag element
+     *     to convert along with other optional processing parameters.
+     * @returns {Element|Array<Element>} The element(s) to replace the inbound
+     *     element with in the final DOM.
+     */
+
+    return this.callNextMethod();
+});
+```
+
+<a name="addhandler" href="#"></a>
+### Add A Signal Handler
+
+Signal handling for most tags should be done using responder signals and the
+`defineHandler` syntax provided by TIBET. Responder signals are more powerful
+then their DOM counterparts with respect to creating widgets and leveraging them
+with reusable controllers.
+
+```javascript
+APP.demo.sample.Inst.defineHandler('Aha', function(aSignal) {
+    APP.info('demo:sample received an ' + aSignal.getSignalName();
+});
+```
+
+Assuming you put the following markup in place...
+
+```html
+<demo:sample on:click="Aha"/>
+```
+
+...clicking your `<demo:sample/>` tag should result in invocation of your handler.
 
 
 <a name="namespaced" href="#"></a>
@@ -459,10 +572,6 @@ TP.w3.Xmlns.registerNSInfo('urn:app:sample', TP.hc('prefix', 'sample'));
 
 Once these steps are complete you can create new tags or types in that namespace
 by using it or its prefix depending on context.
-
-
-
-
 
 ---
 
