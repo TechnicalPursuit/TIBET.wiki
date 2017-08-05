@@ -429,7 +429,7 @@ TP.log.Logger.addTraits(TP.log.Filtered);
 
 As the sample above shows, adding traits is a simple process. But what about
 conflicts? How does TIBET resolve those? The answer is "it tries, but when you
-don't like it's choice, you do".
+don't like TIBET's choice, you do".
 
 <a name="resolvetrait" href="#"></a>
 ##### Resolving Traits
@@ -862,7 +862,7 @@ the allocator.
     //  callNextMethod(), but possibly this.$alloc()
     var inst = ....
 
-    //  Be sure to invoke 'init' and return it's value.
+    //  Be sure to invoke 'init' and return its value.
     return inst.init();
 });
 ```

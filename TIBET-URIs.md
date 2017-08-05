@@ -5,7 +5,7 @@
 
 - Leverage W3C standards to refer to local and remote resources.
 - Reduce conceptual complexity by using well-known URI semantics.
-- Read/write data with using variety of standardized path languages.
+- Read/write data using a wide variety of standardized path languages.
 - Locally bind, cache, snapshot, rollback, refresh, or sync with ease.
 - Customize handling of different resources by location or MIME.
 

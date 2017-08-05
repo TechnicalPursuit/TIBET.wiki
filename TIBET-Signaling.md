@@ -958,8 +958,9 @@ Using DOM bubbling semantics we can think of the `click` responder chain as:
 button -> form -> div.content -> body -> html -> document
 ```
 
-Now, many of these elements not have a `click` handler installed, but the point
-is that any of them could and hence the list is what we call the responder chain.
+Now, many of these elements will not have a `click` handler installed, but the
+point is that any of them could and hence the list is what we call the responder
+chain.
 
 Adjusting for DOM capture/at-target/bubble behavior the full responder chain is:
 

@@ -4,13 +4,13 @@
 
 With a product as <a
 href="https://github.com/TechnicalPursuit/TIBET/wiki#stack">comprehensive</a> as
-TIBET it can be easy to miss the forest for the trees, to see the features yet
-overlook the big picture that makes TIBET truly compelling.
+TIBET it can be easy to miss the forest for the trees, to check off features
+while overlooking the big picture that makes TIBET compelling.
 
 With that in mind, we
 present "TIBET: The Good Parts&#8482;", a nod to <a target="_blank"
 href="http://shop.oreilly.com/product/9780596517748.do">the unofficial bible of
-JavaScript</a>, and a summary of what we believe sets TIBET apart.
+JavaScript coding</a>, and a summary of what we believe truly sets TIBET apart.
 
 ##### From a business perspective TIBET:
 
@@ -22,9 +22,9 @@ JavaScript</a>, and a summary of what we believe sets TIBET apart.
 
 ##### From a technical perspective TIBET:
 
-- leverages a unique code frame to isolate UI operations from code/data,
+- optimizes single-page MVC applications using a unique multi-frame design,
 - exceeds TypeScript and ES6 in inheritance, composition, and reflection,
-- focuses coding on Tags, URIs, and Signals reducing conceptual clutter,
+- focuses coding on tags, URIs, and events, reducing conceptual clutter,
 - simplifies routing, event handling, and exception handling via responders,
 - unifies interactive unit and integration testing at the object level.
 
@@ -95,9 +95,9 @@ routing, state machines, exception handling, classical OO. Even deeper you'll
 see hundreds of function "primitives" providing platform isolation. These things
 may appear separate, but they're not.
 
-At a macro level you're seeing a set of consciously designed layers of tags,
-objects, and functions; distinct levels of authoring abstraction in TIBET's
-authoring pyramid.
+At a macro level you're seeing a set of consciously designed layers of tools,
+tags, objects, and functions; the distinct levels of authoring abstraction in
+TIBET's authoring pyramid.
 
 <br/>
 
@@ -120,8 +120,8 @@ PowerBuilder, C++, Java; each trying to find its way onto the web. Is it
 scalable to plan that work with a JavaScript-centric approach?
 
 We think the only scalable solution to the problem of web development puts
-markup first, just as the web intended -- markup _augmented_ by JavaScript, not
-authored in it.
+<a href="TIBET-Tag-System">markup first</a>, just as the web intended -- markup
+_augmented_ by JavaScript, not authored in it.
 
 What does markup-first mean in concrete terms?
 
@@ -175,7 +175,7 @@ into...uh...markup. Seemed like an awful waste of resources to us. If you have
 XML services why rebuild them? Why not just call on them, gzip the XML on the
 wire, and render the result or use it as data you bind to your UI.
 
-TIBET is, to our knowledge, the _only_ client framework with full XML support
+TIBET is, to our knowledge, **the only client framework with full XML support**
 including namespaces and XML-based standards like XPath, XML Schema, and XMPP.
 
 What business value does that serve?
@@ -221,7 +221,7 @@ Because LIB code is public there's little risk in loading LIB before your users
 successfully log in. Because LIB code rarely changes it can use browser
 application cache effectively. To leverage these differences TIBET's
 packager builds separate APP and LIB bundles, TIBET's `appcache` command focuses
-on LIB code, and TIBET's loader works in two phases.
+on LIB code, and <a href="TIBET-Loader">TIBET's loader</a> works in two phases.
 
 During phase one TIBET loads LIB from appcache while the user is entering their
 username and password. There's virtually no network overhead and no appearance
@@ -238,7 +238,7 @@ When library size no longer impacts user-perceived startup times, a larger more
 powerful client library becomes the same asset it is seen to be server side --
 reusable code you don't have to design, develop, and maintain yourself.
 
-APP vs. LIB design and tooling is another unique feature you'll find only in TIBET.
+APP vs. LIB tooling is another unique feature you'll find only in TIBET.
 
 <br/>
 
@@ -256,10 +256,10 @@ capable of immediate editing and display. None require compilers, transpilers,
 source maps, or other overhead.
 
 Drawing inspiration from the immersive world of Smalltalk development we created
-our IDE, the Sherpa&#8482;, using TIBET itself. The Sherpa is specifically
-designed to take advantage of the dynamic nature of HTML/XML, CSS, and
-JavaScript as well as TIBET's reflection features to speed your development and
-eliminate overhead in every way possible.
+our IDE, <a href="TIBET-Sherpa">the Sherpa&#8482;</a>, using TIBET itself. The
+Sherpa is specifically designed to take advantage of the dynamic nature of
+HTML/XML, CSS, and JavaScript as well as TIBET's reflection features to speed
+your development and eliminate overhead in every way possible.
 
 Unlike the trend in recent frameworks toward technologies you have to wait to
 compile and reload (TypeScript, JSX, etc.) the Sherpa lets you edit, apply,
@@ -324,58 +324,61 @@ Whatever your project, if you're using TIBET we've got your back.
 
 TIBET breaks new ground in a lot of areas, the most visible of which is probably
 TIBET's immersive development environment, <a href="TIBET-Sherpa">the
-Sherpa&#8482;</a>. We could spend an entire book on the Sherpa's current
-features...and another on the features we have planned for it over the coming
-year...but those are topics for another time.
+Sherpa&#8482;</a>.
 
 Here we outline five of the less visible technologies in TIBET, a few of the
-hidden gems which truly differentiate TIBET from all other web frameworks.
+hidden gems which truly differentiate TIBET from other web frameworks.
 
 ---
 
-<img alt="Loader" src="./images/hook_file.png" height="128px" width="128px"/>
+<br/>
 
-<a name="loader" href="#"></a>
-### The Loader
+<img alt="Framing" src="./images/kernel_framing.jpg" height="128px" width="auto"/>
 
-TIBET applications launch and load via the <a href="TIBET-Loader">TIBET
-Loader</a>, a powerful, configuration-driven resource loader capable of loading
-components from the file system, Electron, or any HTTP-compliant server,
-including HTTP-aware DBMS's like CouchDB _without code changes_.
+<a name="frames" href="#"></a>
+### Multi-Frame MVC
 
-TIBET's approach to resource loading does not require complex JavaScript
-boilerplate and does not suffer from circular dependency problems often found
-with other more implicit packager/loader approaches. At the same time, the
-Loader captures metadata which is invaluable for packaging, testing, and
-immersive development.
+As a framework specifically designed for single-page applications TIBET makes
+use of a unique multi-frame design that isolates your code and data from your UI
+components, a structural foundation specifically optimized for true MVC and MVVC
+architectures.
 
-The TIBET Loader reads nestable XML package definitions to determine which
-resources to load. This approach allows you to define your packages explicitly
-and apply conditions to each resource. Resources can load conditionally based on
-browser, user language, user role, etc. and do so during application launch or
-dynamically at runtime. You are in control.
+In TIBET, all library and application code loads into what we call "the code
+frame" while your UI renders and interacts with "the UI frame". There's only one
+code frame but applications can have multiple UI frames (e.g. multiple screens
+in a wizard) and swap between them, instantly sharing code and data across
+application screens in a true MVC/MVVC fashion.
 
-Being nestable, TIBET packages let you modularize your load configurations in
-reusable bundles. The Loader automatically eliminates any duplicate or
-circular references while it loads, keeping things simple and predictable.
+Thanks to this code-frame design your code is loaded and parsed once, regardless
+of how often you redraw your UI, giving you the freedom to flush your UI without
+losing the current code or data context. Models and controllers never flush,
+only the views.
 
-The loading process itself occurs in a sequence of phases which allow you to
-leverage two-phased or parallel loading, visualize your load progress, trace
-file load details, pause after loading but before activation, and much more.
+Because UI frames are completely independent you can inject screen-specific
+scripts, styles, and other components without conflicting with TIBET. A small
+"hook file" is the only script you need to connect your UI to logic running in
+the code frame.
 
-<img alt="Boot Trace" src="./images/boot.consolelog_trace.png" height="auto" width="80%"/>
+During startup <a href="TIBET-Loader">TIBET's Loader</a> loads application code
+and resources into the code frame while displaying feedback on the loading
+process or a login screen in the UI frame. This approach allows code to load
+"invisibly" while the user enters account and password information, one more
+benefit of TIBET's multi-frame architecture.
 
-The package files read by the Loader are also leveraged by
-TIBET's CLI and Sherpa.
+As an aside, TIBET's approach to resource loading does not require complex
+JavaScript boilerplate and does not suffer from circular dependency problems
+often found with other more implicit packager/loader approaches. At the same
+time, the Loader captures metadata which is invaluable for packaging, testing,
+and immersive development.
 
-The `package` and `rollup` commands create optimized packages for production.
-TIBET's `lint` command can limit itself to files in a package rather than
-scanning entire directories. During development, changes to your package
-files are automatically transmitted to the Sherpa, allowing it to load new
-resources immediately without reloading.
+Leveraging TIBET's multi-frame design, the loading process allows you to load
+library and application assets separately, to load assets in parallel with
+logins, to visualize load progress, to pause after loading but before UI
+activation, and more.
 
-Quite simply, the TIBET Loader is just the first of many features in
-TIBET that optimize for both simplicity and control.
+While many frameworks claim to be "single-page", only TIBET is architecturally
+framed to support single-page MVC efficiently through its unique multi-frame
+design.
 
 <br/>
 
@@ -386,8 +389,8 @@ TIBET that optimize for both simplicity and control.
 <a name="ootraits" href="#"></a>
 ### OO + Traits
 
-TIBET has **the most powerful JavaScript OO implementation
-available**, exceeding the capabilities of ECMA6, TypeScript, and other web
+Simply put, TIBET has **the most powerful JavaScript OO feature set
+available**, exceeding the capabilities of ECMA6, TypeScript, and all other web
 frameworks.
 
 With support for full type inheritance, composable traits, properly executed
@@ -400,17 +403,18 @@ maps, or other unneccessary overhead.
 
 What's that all mean?
 
-In business terms it means you don't need your team to learn a new language or
-abandon any of the classical OO development skills they've already become
-proficient with. TIBET implements all the features your existing Java or C#
-programmers have come to depend on, adding a few new features thanks to full
+In business terms it means you don't need your team to learn a new language
+or abandon the classical OO development skills they've already become
+proficient with. TIBET implements the OO features your existing Java or C#
+programmers are familiar with while adding a few new features thanks to full
 type inheritance and traits.
 
 In technical terms it means TIBET supports design patterns and tools that are,
 in some cases, impossible with other approaches. Neither ECMA6 or TypeScript
-support type inheritance or fully composable traits. These limitations mean your
-designs have to adjust to the language rather than the problem. TIBET lets your
-design match the problem not the language.
+support type inheritance or fully composable traits. Both have severely limited
+reflection capabilities. These limitations mean your designs are limited by, and
+must adjust to, the language rather than the problem. TIBET lifts those
+restrictions, letting your design fit the problem not the language.
 
 In short, TIBET helps you keep your code organized, maximizes reuse, minimizes
 design limitations, and does it all without requiring new languages, new
@@ -422,12 +426,96 @@ compilers, new tools, or, most importantly, new developers.
 
 <a href="https://www.w3.org"><img alt="W3C" src="./images/w3c.png" height="110px" width="150px"/></a>
 
-<a name="uris" href="#"></a>
-### URIs
+<a name="tagsurisevents" href="#"></a>
+### Tags, URIs, Events
 
-coming soon...
+A key aspect of simplifying any kind of development is minimizing the number of
+concepts you need to master. With TIBET we've done this by
+focusing on tags, URIs, and events; three things all web
+developers have to master regardless of their framework choice.
 
-See also: <a href="TIBET-URIs">TIBET URIs</a>
+#### Tags
+
+You can't develop for the web without knowing and using HTML. Web authoring
+_starts_ with markup. With TIBET we leverage tags as the fundamental unit of UI
+functionality.
+
+The <a href="TIBET-Tag-System">TIBET Tag System</a> lets you create new tags
+with ease and treat them as reusable bundles of functionality. While developers
+of new tags may write JavaScript to support the new tag, _consumers_ of
+those tags can often use them without writing a single line of code.
+
+Authoring via TIBET tags relies on the same skill set needed for successful HTML
+authoring, a solid grasp of elements, attributes, and CSS. TIBET sprinkles in a
+little XML for spice.
+
+```
+<app:employeeTable
+    tibet:ctrl="EmployeeListController"
+    bind:io="urn:tibet:employeeList"
+    on:click="EmployeeClick"
+/>
+```
+
+Each tag you write ultimately translates into a node in the DOM.
+`<button>Hi</button>`, the button "tag" for example, becomes a button _element_
+in the DOM.
+
+TIBET tags, like their HTML counterparts, each have one or more DOM elements
+which result from their use. Accessing any of these elements via TIBET's <a
+href="TIBET-Paths">query APIs</a> will return you an instance of a
+subtype of `TP.core.Node` specifically matched to that element.
+
+TIBET's <a href="TIBET-Nodes">node types</a> provide a rich API for interacting
+with the DOM to set/get node content, attributes, or other values. TIBET's node
+instances also give you access to TIBET's other subsystems such as tag
+processing, templating, data binding, and more.
+
+#### URIs
+
+Whether you're a consumer accessing a web site or a developer accessing a REST
+endpoint, URIs are the standard addressing model of the web. TIBET lets you
+use them extensively.
+
+TIBET's <a href="TIBET-URIs">URI types</a> provide a well-understood interface
+for working with both remote and local data within TIBET applications. Accessing
+a remote resource is as easy as:
+
+```
+'/tibet.json'.asURI().getResource().then(function(result) {
+    TP.info(result);
+});
+```
+
+Once you have a URI instance you have access to the resource's data, allowing
+you to snapshot, edit, rollback (undo), sync, PATCH, PUT, or otherwise manage
+the resource. All your data access operations center around managing the
+resource data "targeted" by instances of URI.
+
+Local data, essentially every TIBET object, uses W3C-standard URN syntax as its
+addressing model. TIBET types, for example, are accessed via
+`urn:tibet:{typename}`. You can assign any local object to a URN and acquire it
+consistently via that URN for data binding or any other operation that benefits
+from a standard naming model and consistent object lookup.
+
+#### Events (Signals)
+
+The three things a web application needs to communicate with most: the user, the
+browser, and the server, all operate asynchronously. As a result,
+JavaScript development centers largely on handling asynchronous notifications:
+`click` events, XHR states, `onmessage` callbacks.
+
+To simplify and unify interactions with these elements while maintaining loose
+coupling between application components TIBET relies on an integrated signaling
+subsystem.
+
+Via <a href="TIBET-Signaling">TIBET Signals</a> you can respond to UI events,
+handle input from a web socket, communicate with a worker thread, `Request`
+services from a TIBET `Service`, raise or handle `Exceptions`, respond to Route,
+State, or object Change notifications, update data bindings, and more.
+
+More than any other framework, TIBET lets you work primarily with tags, URIs,
+and events, helping minimize conceptual complexity and onboarding overhead.
 
 <br/>
 
@@ -438,9 +526,113 @@ See also: <a href="TIBET-URIs">TIBET URIs</a>
 <a name="responders" href="#"></a>
 ### Responder Chains
 
-coming soon...
+There are a number of unique and/or powerful features to TIBET's signaling
+system:
 
-See also: <a href="TIBET-Signaling#responderoverview">TIBET Signaling</a>
+- Signals can be either instances of a Signal type or simple Strings,
+- Both signal firing and signal handler lookup are "strategy" based,
+- Signaling can traverse Signal supertypes in the hunt for handlers,
+- Routes and other events can push/pop objects on a "controller stack",
+- All signaling conceptually follows a "responder chain" during lookup.
+
+There are a lot of implications to this list of features, but we're going to
+focus on perhaps the most powerful implication -- the virtual elimination of
+anonymous handler registration.
+
+#### DOM Firing
+
+Assume the following markup:
+
+```html
+<html>
+...
+<body>
+  <div class="content">
+    <form>
+      <button class="help" id="help-button">Help</button>
+    </form>
+  <div>
+</body>
+</html>
+```
+
+Imagine a user clicks on the `help-button` element.
+
+Adjusting for DOM capture/at-target/bubble behavior the click event will
+traverse:
+
+```js
+document -> html -> body -> div.content -> form     (capture phase)
+button                                              (at-target phase)
+form -> div.content -> body -> html -> document     (bubble phase)
+```
+
+With most framework event systems for a handler to be invoked it must be
+explicitly added to the target DOM node once the node exists and it must be
+removed when the DOM node is destroyed, creating both overhead and the potential
+for leaks.
+
+#### Responder Firing
+
+While TIBET's responder signaling looks similar to DOM signaling on the surface,
+the computation of the responder chain is significantly different.
+
+Let's look at a slightly modified version of our earlier DOM:
+
+```html
+<html>
+...
+<body>
+  <div tibet:ctrl="help:panel">
+    <form>
+      <button tibet:tag="help:button" id="help-button">Help</button>
+    </form>
+  <div>
+</body>
+</html>
+```
+
+In the variation above we've got a `tibet:tag` reference for our button
+and a `tibet:ctrl` attribute on our `div`.
+
+Again, let's imagine a user clicks on the `help-button` element.
+
+In responder firing the fully-computed responder chain for our signal will be:
+
+```js
+ControllerStack -> help:panel                   (capture phase)
+help:button                                     (at-target phase)
+help:panel -> ControllerStack                   (bubbling phase)
+```
+
+Notice the responder chain is sparse, focusing entirely on elements that have
+`tibet:tag` (tag type) or `tibet:ctrl` (controller) attributes. _The controller
+stack mentioned here is made up of your Application object and any
+route-specific controllers you have configured._
+
+#### `defineHandler`
+
+In responder-centric computations the computed chain is no longer made up of DOM
+nodes, now it's composed of tag and controller types. This shift means we can
+disconnect registration from individual nodes and associate it with types
+as part of their standard functionality.
+
+```js
+TP.help.button.Inst.defineHandler('UIActivate', function(signal) {
+    APP.info('help:button -> ' + signal.getSignalName());
+});
+```
+
+With this `defineHandler` operation we've ensured that any activation of _any
+instance_ of `<help:button/>` will automatically invoke our handler. There's no
+need to observe or ignore, no potential for leaving listeners attached to DOM
+nodes, and no option for scattering anonymous event registrations in locations
+that are detached from the component they serve.
+
+TIBET's responder design eliminates boilerplate event registration, reduces
+potential leaks, and organizes your component implementations yielding cleaner
+code and less of it. Win win.
+
 
 <br/>
 
@@ -451,9 +643,9 @@ See also: <a href="TIBET-Signaling#responderoverview">TIBET Signaling</a>
 <a name="ootest" href="#"></a>
 ### Object Testing
 
-To our knowledge no JavaScript testing frameworks test from an object-oriented
+To our knowledge no JavaScript frameworks test from an object-oriented
 perspective except TIBET. We think the implications of that oversight are pretty
-big.
+big:
 
 - You lose the ability to fully test inheritance and composition effects.
 - Your tests quickly become "detached" from any specific target object(s).
@@ -462,20 +654,23 @@ big.
 
 TIBET's overcomes these problems by focusing on testing objects (which in TIBET
 also means testing tags and hence "pages" since pages in TIBET are just tags).
+TIBET's testing spans from unit tests to functional and integration
+tests without seams.
 
 ###### Inheritance/Trait Testing
 
-The fundamental guarantee of object-oriented languages is that instances of a
-type should behave consistently with instances of its supertypes. This implies
+A fundamental presumption in object-oriented languages is that instances of a
+type should behave consistently with instances of their supertypes. This implies
 tests you write for your supertype should pass for instances of any subtype of
 that type. If they don't then you've created a subtype that violates the
-guarantee. Only OO-aware tests can detect that.
+presumption. Restrictive subtyping may be "ok" if you intend it, but only
+OO-aware tests can warn you when you didn't.
 
 ###### Detached Tests
 
 In TIBET your tests are always associated with an object, typically a type,
 prototype, or method, which is the subject of the test. TIBET's test definition
-API makes it impossible to have tests that aren't attached to a specific target.
+API ensures each test you write is attached to a specific target.
 
 Through TIBET reflection you can ask an object for its tests and it can
 give you the list. Leveraging reflection in this fashion has several powerful
@@ -492,10 +687,10 @@ code to capture call information. Unfortunately, simply knowing your tests
 indirectly called a function doesn't mean that function has been _tested_, only
 that it's been _touched_.
 
-In TIBET you associate tests with objects and JavaScript functions (and
+In TIBET you associate tests with objects. JavaScript functions (and
 hence methods) are objects. The result is TIBET lets you assign tests directly
 to the functions they test. Reflection then tells you whether a specific
-function has tests. Coverage statistics in TIBET are based not on whether
+function has tests. Coverage statistics in TIBET can tell you not only whether
 something was called but _whether you actually wrote tests for it_.
 
 ###### Immersive Testing
@@ -522,14 +717,15 @@ work top-down through your application.
 ---
 # Summary
 
-If you made it this far you've hopefully recognized some of the problems TIBET
-was built to solve and had a chance to explore a few of its business and
-technical "Good Parts".
+If you made it this far you probably recognized some of the problems TIBET
+was built to solve as problems your own projects may have struggled with.
+Hopefully this overview of TIBET's good parts helps you see how TIBET solves
+those problems without requiring you to either abandon JavaScript or write too
+much of it.
 
-We'd like to invite you to take the next step and <a
+Now we'd like to invite you to take the next step, <a
 href="https://github.com/TechnicalPursuit/TIBET#installation">install TIBET</a>
-and experience the difference TIBET's good parts can make for yourself. We think
-you'll love it.
+and experience the TIBET difference for yourself. We think you'll love it.
 
 
 <img alt="The Pup" src="./images/thepup.jpg" width="20%" height="20%"/>

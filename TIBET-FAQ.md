@@ -164,48 +164,63 @@ solution.**
 
 Why do you ask? ;)
 
-Accepted web dogma holds that the larger the framework, the worse the user
-experience on startup. Bigger -> Slower -> Worse. But what if it
-wasn't?
+Most people ask about framework size because accepted web dogma holds that the
+larger the framework the worse the user experience. Bigger -> Slower -> Worse.
 
-When designing TIBET we decided to "question the question".
+With TIBET we like to make sure we're <a class="external"
+href="https://uxdesign.cc/are-you-solving-the-right-problem-209cbf90d783">solving
+the right problem</a> though, so we dug a bit deeper and "questioned the
+question" as we like to say.
 
-Why is "smaller" important?
+Instead of simply assuming TIBET had to be "as small as possible" we asked why
+small mattered. And asked why a few times after that. What we found was
+smaller is essentially shorthand for "needs to load fast enough the user won't
+hit the back button".
 
-What we realized was that "smaller" is only considered better in the context of
-the web, and that consideration is almost universally associated with initial
-load time. Few people complain that the Java library is too big or the Ruby
-standard library has too much functionality. Only in JavaScript do people limit
-the amount of code they don't have to reinvent and write themselves by choosing
-small...because...load time.
+So we solved the user-perceived load time problem.
 
-So we solved the load time problem.
-
-We came up with approaches that reduce user-perceived load times for the library
-portion of your application to effectively 0. We've got work underway to do
-something similar for the application-specific code and resources in your
-project. Problem solved.
+For TIBET's target application space, desktop-class applications that typically
+require a login, user-perceived load time is effectively 0ms. In all other cases
+TIBET provides smooth load progress feedback to the user. Problem solved.
 
 Here's the right question in our minds...
 
 Now that you know the size of the library doesn't have to impact user-perceived
-startup times much, if at all, do you still think smaller is better? Or do you
-think a larger more powerful toolkit could help you work through your
-development backlog much faster?
+startup times do you still think smaller is better? Or do you think a larger
+more powerful toolkit could help you work through your development backlog much
+faster? Or that applications you can build out of 80% library and 20% custom
+code might be easier to create and maintain than applications that are 20%
+library and 80% custom code?
+
+How big is TIBET?
+
+Big enough :).
 
 <a name="howfast" href="#"></a>
 ### How fast does TIBET load?
 
 **TIBET uses a unique two-phase loader. TIBET library code loads from appcache
 in the background and your application-specific code loads on login success**.
-The result is user-perceived load times for the library which approach zero.
+The result is user-perceived load times for the library approaching 0ms.
 
 Work is underway to optimize application-specific resource loading in a similar
-fashion, further reducing user-perceived startup time.
+fashion, further reducing user-perceived load time and avoiding the trap where
+you artificially limit your application over worries about load times.
 
 TIBET's unique design also means **code loads and parses a single time
 during application startup regardless of how many times you redraw the UI
 frame**.
+
+As to specific times for the TIBET library...they vary. TIBET's packaging and
+rollup logic allow you to configure the modules you need, whether you want them
+to load on startup or at different phases of application execution, how minified
+they should be, etc.
+
+To give you an answer that's as close to what you're probably asking though,
+TIBET's "base" package in current untuned form loads subsecond on Safari, in the
+1-1.5 second range on Chrome, and in the 2-second range on Firefox. With
+additional tuning we believe we'll reach subsecond load times on all major
+browsers shortly.
 
 If you're working as a developer and loading the entire TIBET library, Sherpa,
 and test suite you may see startup times in the 5-10 second range. Keep in mind
@@ -234,9 +249,7 @@ We've engineered TIBET 5.x to focus exclusively on modern HTML5 browsers:
 
 TIBET Sherpa is currently supported only on Google Chrome.
 
-Support is planned for Safari, Firefox, and Electron in a future release.
-
-We have no plans to port the Sherpa to Brave, Opera, IE, or Edge.
+Support is planned for Safari, Firefox, and Electron shortly.
 
 #### TIBET Server (and friends):
 
