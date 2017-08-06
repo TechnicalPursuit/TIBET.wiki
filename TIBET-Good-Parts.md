@@ -36,16 +36,17 @@ JavaScript coding</a>, and a summary of what we believe truly sets TIBET apart.
 # Business Good Parts
 
 We strongly believe TIBET is your best choice for enterprise-class web
-development.
+development, in part because it was specifically _designed_ to be.
 
 A lot of web frameworks arose because someone needed to scratch a technical
 itch, but having different technology doesn't guarantee different business
-results.
+results. Virtually all web frameworks "work" at a technical level but few
+focus on business concerns.
 
 We built TIBET to solve the <a
 href="http://www.technicalpursuit.com/docs/TheZenOfTIBET.pdf">business
 problems</a> we've run into during our now 20-year-long journey building
-desktop-class web applications. Yes TIBET has some <a href="#technical">cool
+desktop-class web applications. Yes, TIBET has some <a href="#technical">cool
 technology</a>, but that technology was created in response to business, not
 technical concerns.
 
@@ -119,9 +120,9 @@ world. Front-office and back-office applications written in VB, Delphi,
 PowerBuilder, C++, Java; each trying to find its way onto the web. Is it
 scalable to plan that work with a JavaScript-centric approach?
 
-We think the only scalable solution to the problem of web development puts
-<a href="TIBET-Tag-System">markup first</a>, just as the web intended -- markup
-_augmented_ by JavaScript, not authored in it.
+When faced with building multiple applications we believe the only scalable
+solution is to put <a href="TIBET-Tag-System">markup first</a>, as the web
+intended, markup _augmented_ by JavaScript, not authored in it.
 
 What does markup-first mean in concrete terms?
 
@@ -157,11 +158,23 @@ module.exports = function doSomething(
 ...
 ```
 
-Eliminating JavaScript as the primary authoring language and replacing it with
-markup-based components you compose and combine eases hiring pressure and scales
-better.
+If you're only building one application the difference might not be too
+noticeable. You'll be building components in JavaScript to get your baseline in
+place in either approach.
+
+Here's the essential question....
+
+When you build your second, third, fifth, or tenth application will you still be
+doing all the work in code? Or will you be assembling each successive
+application with more markup and less code, reusing the markup-based components
+you've built along the way?
+
+TIBET is all about helping you reduce your coding effort over time, not keeping
+you tied to an approach that won't scale in terms of hiring or workload.
 
 As we like to say, **"We write JavaScript so you don't have to&#8482;"**.
+
+#### XHTML/XML
 
 Why XML? Well, first of all, there are a lot of existing standards expressed in
 XML. A lot of legacy services that could potentially be used as-is for
@@ -184,7 +197,7 @@ What business value does that serve?
 - TIBET tags are namespaced so you can share and reuse without naming conflicts.
 - XPath binds your UI directly to XML nodes, eliminating JSON data conversion.
 - XML Schema can validate your templates, user input, or client/server protocol.
-- XMPP lets you build live chat and cross-client distributed event notification.
+- XMPP lets you build standards-based chat and/or distributed event notification.
 
 If you're going to do markup-first it should be _standards-based_ markup. With
 that in mind TIBET supports an unmatched set of markup-based <a
@@ -606,33 +619,33 @@ help:panel -> ControllerStack                   (bubbling phase)
 ```
 
 Notice the responder chain is sparse, focusing entirely on elements that have
-`tibet:tag` (tag type) or `tibet:ctrl` (controller) attributes. _The controller
+`tibet:tag` (tag type) or `tibet:ctrl` (controller) attributes. In essense,
+widgets and their optional controllers. _NOTE: the controller
 stack mentioned here is made up of your Application object and any
 route-specific controllers you have configured._
 
 #### `defineHandler`
 
-In responder-centric computations the computed chain is no longer made up of DOM
-nodes, now it's composed of tag and controller types. This shift means we can
-disconnect registration from individual nodes and associate it with types
-as part of their standard functionality.
+For TIBET's responder signals the computed responder chain isn't made up
+of DOM nodes, it's composed of tag and controller types. This shift means we
+can disconnect registration from individual nodes and associate it with types as
+part of their standard functionality.
 
 ```js
-TP.help.button.Inst.defineHandler('UIActivate', function(signal) {
+APP.help.button.Inst.defineHandler('UIActivate', function(signal) {
     APP.info('help:button -> ' + signal.getSignalName());
 });
 ```
 
-With this `defineHandler` operation we've ensured that any activation of _any
-instance_ of `<help:button/>` will automatically invoke our handler. There's no
-need to observe or ignore, no potential for leaving listeners attached to DOM
-nodes, and no option for scattering anonymous event registrations in locations
-that are detached from the component they serve.
+With the `defineHandler` operation above we ensure activation of _any_
+`<help:button/>` will automatically invoke our handler. There's no need to
+observe or ignore, no potential for leaving listeners attached to DOM nodes, and
+no option for scattering anonymous event registrations in files that are
+detached from the component they serve.
 
-TIBET's responder design eliminates boilerplate event registration, reduces
-potential leaks, and organizes your component implementations yielding cleaner
-code and less of it. Win win.
-
+TIBET's responder design eliminates boilerplate registrations, reduces potential
+leaks, and self-organizes component methods yielding cleaner code and less of
+it. Win win win.
 
 <br/>
 
@@ -643,7 +656,7 @@ code and less of it. Win win.
 <a name="ootest" href="#"></a>
 ### Object Testing
 
-To our knowledge no JavaScript frameworks test from an object-oriented
+To our knowledge no JavaScript frameworks actually test from an object-oriented
 perspective except TIBET. We think the implications of that oversight are pretty
 big:
 
