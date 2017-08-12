@@ -3,11 +3,11 @@
 <a name="wins" href="#"></a>
 # wins
 
-- Componentize development within and across projects with reusable tags
-- Speed up development through improved tooling and top-down workflows
-- Integrate seamlessly with business and government XML standards
-- Minimize risk associated with hiring and retaining JavaScript coders
-- Simplify training and onboarding of your developers and QA personnel
+- Componentize development within and across projects with reusable tags.
+- Accelerate development through improved tooling and top-down workflows.
+- Integrate seamlessly with business and government XML standards.
+- Minimize risk associated with hiring and retaining JavaScript coders.
+- Simplify training and onboarding of your developers and QA personnel.
 
 ---
 
@@ -19,23 +19,28 @@ TIBET's tag system is the foundation of TIBET's tag-based development approach.
 By focusing your development effort on creating and reusing tags, each new
 component you define reduces the amount of JavaScript code you have to write in
 the future. This approach is in stark contrast to frameworks whose component
-model is code-centric.
+model is code-centric and it's one of the pillars of TIBET's <a
+href="TIBET-Good-Parts#pyramid">authoring pyramid</a>.
 
-Tag-driven development in TIBET is a top-down, prototype-to-production process
-with drag-and-drop simplicity, not one driven by cumbersome code-compile-reload
-cycles.
+Tag-driven development in TIBET is a top-down process with drag-and-drop
+simplicity, not one driven by cumbersome code-compile-reload cycles.
+
+Prototype-to-production. That's the iterative development model we designed
+TIBET to support, a model that allows you to rough in components and then
+iterate on their structure, style, and behavior without reloads, compilers,
+gurus, ninjas, or rockstars.
 
 ### Tag Creation
 
 With the Sherpa loaded and active you can create tags "from thin air" or
-from existing elements in the page. Creating new tags lets you build out new
-functionality in a prototyping fashion. Coalesing existing tags lets you
-refactor and modularize your UI as you go.
+from existing elements in the page. Creating new tags from scratch lets you
+build out new functionality in a prototyping fashion. Coalesing existing tags
+lets you refactor your UI as you go.
 
 <a name="thinair" href="#"></a>
 #### from thin air...
 
-Drag a new `tofu` element from the inspector's lower toolbar and drop it in
+Drag a new "tofu" element from the inspector's lower toolbar and drop it in
 your page where you envision the new tag. _The `tofu` dispenser is the white
 rectangle with the dotted top edge at the bottom center in the image below:_
 
@@ -45,12 +50,12 @@ rectangle with the dotted top edge at the bottom center in the image below:_
 
 <div width="100%" align="center">The Tofu Dispenser</div><br/>
 
-Once you drag off a new `tofu` element the display will shift to show you the
-outlines of the various elements you can target. Hold down the `Option` key and
-the display will rotate as you drag, allowing you to drop into elements that
-otherwise might be inaccessible. You can also drop the `tofu` element directly
-into the Sherpa's DOM sidebar either onto or between elements (see top-left
-sidebar in the image below):
+Dragging out a new `tofu` element shifts the display to show you the outlines of
+the various elements you can target. Hold down the `Option` key and the display
+will rotate as you drag, allowing you to drop into elements that otherwise might
+be inaccessible. You can also drop the `tofu` element into the Sherpa's DOM
+sidebar either onto or between elements (the top-left HUD sidebar in the image
+below):
 
 <br/>
 
@@ -70,9 +75,6 @@ the "New Tag" panel:
 
 <div width="100%" align="center">Insert New Tag Dialog</div><br/>
 
-You can choose the DOM insertion point, attribute settings, and tag name to
-insert.
-
 Entering a non-existent tag name in the new tag dialog _does not trigger an
 error_, instead it causes the system to render a placeholder like the following
 one:
@@ -82,29 +84,30 @@ one:
 <br/>
 <br/>
 
-Clicking the link in the placeholder element launches the 'Type Assistant'
-dialog to complete the new tag creation process. In this stage you can
-define the supertype, APP/LIB root, directory, package, config, etc. Click
-'Create Type' to generate your new tag type:
+This kind of response to new or unknown information is a central theme of
+TIBET's design. Rather than throwing an error TIBET will often simply prompt you
+to _teach it_ about the new tag, type, test, or other element you intend to
+build.
+
+In this case you can define your new tag and click 'Create Type':
 
 <br/>
 
 <img alt="Type Assistant" src="./images/type_assistant.png" height="auto" width="80%"/>
 <div width="100%" align="center">Type Assistant Dialog</div><br/>
 
-Once the tag has been created the new type's code will automatically load and
-your display will refresh. _Note that what you see will vary based on the
-supertype you choose for your new tag and its implementation of `tagCompile`_.
-
-Once your tag has been built and refreshed you can use all of the Halo's normal
-tools to alter the structure, style, and behavior of the tag.
+Once the tag has been created the new type's code will automatically load,
+replacing the `tofu` placeholder with your new tag. _Note that what you see will
+vary based on the supertype you choose for your new tag and its implementation
+of `tagCompile`_.
 
 <a name="existingdom" href="#"></a>
 #### from existing elements...
 
-Start by using the `Halo` to select the root element for your new tag template.
-_The Halo display is toggled by the "boxed A" icon on the inspector's lower toolbar,
-via `Shift-Right-Click`, or by clicking an element in the Sherpa's DOM sidebar._
+Start by using the `Halo` to select the root element for your planned tag's
+template. _The Halo display is toggled by the "boxed A" icon on the inspector's
+lower toolbar, via `Shift-Right-Click`, or by clicking an element in the
+Sherpa's DOM sidebar._
 
 <img alt="Sherpa Halo" src="./images/sherpa_halo.png" height="auto" width="80%"/>
 
@@ -124,22 +127,38 @@ Once your type has been created your Halo'd selection will be replaced with a
 version of the newly created tag, fully rendered and ready for additional
 alteration via the Halo.
 
-### Tag Structure
+### Tag Modification
 
-coming soon...
+As you select elements with the halo the Sherpa's four core HUD sidebar panels
+will automatically show you information on that elements DOM position, style
+rules, signal responders, and bindings.
 
-### Tag Style
+For example, in the image below we've selected an `<html:div>` which is a child
+of the app tag, itself a child of the body, which is a child of the html
+element. This div has four style rules applied to it, 3 responders, and a data
+binding reference:
 
-coming soon...
+<img alt="Sherpa Halo" src="./images/sherpa_halo.png" height="auto" width="80%"/>
 
+Selecting an of the elements in a sidebar will trigger a context-sensitive
+operation:
 
-### Tag Behavior
+- Clicking a DOM element causes the halo to focus on that element.
+- Clicking a style rule will take you to that rule, allowing you to edit it.
+- Clicking a responder tile lets you view signal handlers on that responder.
+- Clicking a binding reference lets you adjust the data bindings.
 
-coming soon...
+Each operation is context-sensitive and any edits you make can be applied
+immediately without reloading, allowing you to work quickly and interatively.
 
-### Tag Data
+You can also use the halo's context menu to access common operations like
+inspecting the tag's type, emptying it, removing it, etc.
 
-coming soon...
+Future versions will allow you to perform direct operations on the element
+such as cloning, resizing, and so on via the "handles" found on the halo.
+
+Thanks to the halo and HUD the Sherpa keeps your development focused on your
+tags, their structure, their style, and their behavior.
 
 ---
 
@@ -175,8 +194,9 @@ estimated 4.6 billion indexed today. The web grew to scale because it
 relied on **markup** for authoring.
 
 When we look at the millions of custom applications which need to be ported to
-the web we can't help but think that we need to take the same approach to
-application development - markup _augmented_ by JavaScript, not authored in it.
+the web we can't help but think that we need to take the same scalable approach
+to application development - markup _augmented_ by JavaScript, not authored in
+it.
 
 While some might feel HTML5 takes care of the issue we strongly disagree. The
 markup needed for applications differs dramatically from markup for blogs and
@@ -209,10 +229,10 @@ renders and loads your application home page _inside_ the Sherpa, otherwise your
 home page loads directly.
 
 Typical TIBET home pages are almost empty, the `<body>` tag normally contains a
-single "app tag" representing your entire application. Your app tag will
-normally render as header, nav, content, and footer tags, which themselves
-render your specific functional tags and so on until tag expansion completes.
-At each layer, functionality is modularized into tags.
+single "app tag" representing your application. Typical application tags might
+render as header, nav, content, and footer tags, which themselves render
+subcomponent tags and so on until tag expansion completes. At each layer,
+functionality is modularized into tags.
 
 ### XHTML/XML
 
@@ -222,16 +242,18 @@ ensure quality.
 
 As an XHTML framework TIBET fully supports XML namespaces. Your application's
 tags are automatically created in their own namespace to keep them separate and
-sharable.
+sharable. For example, when you `tibet clone` a new project named `hello` TIBET
+will automatically ensure there's a `hello` namespace ready for that project's
+tags and types.
 
 TIBET ensures all rendering surfaces are XHTML surfaces, meaning TIBET can
 render XML directly, without conversion or templating. This feature makes
-integrating XML services almost frictionless. XML can also be used without
+integrating XML services almost frictionless. XML can be used without
 conversion as a data source or sink for <a href="TIBET-Data-Binding">Data
 Binding</a>. With TIBET there's no need to convert ATOM or other XML formats for
 use.
 
-Finally, TIBET also handles namespaced attributes. TIBET recognizes prefixed
+Finally, TIBET handles namespaced attributes. TIBET recognizes prefixed
 attributes and delegates their processing to the namespace's root type,
 allowing "cross-cutting" behavior to be applied to your tags. The TIBET `on:`
 namespace is the most common example of a cross-cutting attribute. The
@@ -239,7 +261,7 @@ TIBET `bind:` namespace is another great example.
 
 ### Tag Types
 
-We sort of skipped over it, but when we say 'tag' there are really two halves to
+We skipped over it earlier but when we say 'tag' there are really two halves to
 the story. There's the authored markup in the page and there's a matching TIBET
 Type responsible for that markup both at compile time and at runtime.
 
@@ -256,22 +278,26 @@ href="TIBET-Templating">TIBET Templating</a>, from substitutions to formatters.
 A compiled tag is a tag whose replacement element(s) are produced by its
 implementation of the common `tagCompile` method all tags support. While a
 templated tag gets its replacement element(s) from a template file, compiled
-tags build them via code.
+tags build them via code. As a result, compiled tags tend to leverage <a
+href="TIBET-Nodes">TIBET Node Objects</a> and <a href="TIBET-Primitives#dom">TIBET
+Primitives</a> to create their expanded forms.
 
 Action tags are tags without a UI which can be used to trigger or respond to
 user actions. In a page context a common example is the `tibet:service` tag
-which can communicate with a remote service in response to user actions.
+which can communicate with a remote service. You won't see the tag, but other UI
+elements can bind to it to both set parameter values and access the result data
+directly from markup.
 
 All commands executed in the <a href="TIBET-Shell">TIBET Shell</a> are
-action tags. For example `:help` actually executes the `tsh:help` action tag.
-This feature means you can place TSH commands in the form of action tags
-directly in pages and trigger them via the UI. The Sherpa makes heavy use of
-this feature, triggering TSH operations from much of its UI.
+action tags. For example, entering `:help` actually executes the `tsh:help`
+action tag. This feature means you can place TSH commands in the form of action
+tags directly in pages and trigger them via the UI. The Sherpa makes heavy use
+of this feature, triggering TSH operations from much of its UI.
 
-Info tags, like action tags, typically have no UI. Instead, they provide data or
-other information to other tags in the page. Info tags are particularly useful
-in anchoring shared data in support of <a href="TIBET-Data-Binding">TIBET Data
-Binding</a>.
+Info tags, like action tags, typically have no UI. Instead, they provide a way
+to factor common data into a single location used by other tags in the page.
+Info tags are particularly useful in anchoring shared data in support of <a
+href="TIBET-Data-Binding">TIBET Data Binding</a>.
 
 ### Phased Processing
 
@@ -338,13 +364,17 @@ get the DOM ready for the core tag conversion process. Tags are then converted.
 Once that has completed the DOM can tidy up, resolve any URL-sensitive
 attributes, and perform browser and/or language specific localizations.
 
-The ordering of TIBET's fine-grained phases is consistent with web standards
-used by the browser when processing pages, ensuring consistent behavior.
+The ordering of TIBET's fine-grained phases is consistent with web standard
+ordering used by the browser when processing pages, ensuring consistent
+behavior. If you load a page into the browser, for example, it will first
+process includes and imports per W3C standard requirements. Then it will handle
+any processing instructions and so on. TIBET's tag processor follows the same
+sequencing.
 
-Phase processing is delegated by the engine to the TIBET type associated with
+Phase processing is delegated by the engine to a TIBET type associated with
 each phase, for example `TP.core.CompilePhase`. Phase types typically provide a
 `queryForNodes` method and a `targetMethod` to be invoked on nodes which match
-back to the `TagProcessor`.
+the query.
 
 Tags which implement a phase's target method have it invoked during that phase,
 allowing each tag type to control if and when it will be messaged.
@@ -394,14 +424,14 @@ As a quick summary:
 
 - DOM signals in TIBET all start with `DOM` such as `TP.sig.DOMClick`. DOM
   signals use a `DOM_FIRING` policy which implements a full
-capture/target/bubble "V" for signals.
+capture/target/bubble "V".
 - Responder signals can have any name, but common ones mapped to DOM events
-  start with `UI`. The `TP.sig.UIActivate` signal is TIBET's responder version
-of a `click`.
-- You can map a DOM signal to a Responder signal using `on:`. For example:
-  `<button on:click="Save">Save</button>`. No add/remove listener logic is
-needed. On a 'click' the responder chain will be checked for 'Save'
-handlers, not 'click' handlers.
+  start with `UI`. `TP.sig.UIActivate` is the responder signal for `click` or
+`keyup`.
+- You can map a DOM signal to a Responder signal using `on:` attributes. For
+  example: `<button on:click="Save">Save</button>`. With this simple syntax on a
+'click' the responder chain will be checked for 'Save' handlers, not 'click'
+handlers.
 - The responder chain extends beyond the DOM and includes the application's
   current controller stack, the application object, and the Sherpa if it's
 running. The responder chain also implements a full capture/target/bubble V for
@@ -422,10 +452,16 @@ invoked on _instances_ rather than types, so you want to target `.Inst` with you
 handler:**
 
 ```javascript
-APP.demo.Application.Inst.defineHandler('Aha', function(aSignal) {
+APP.demo.Application.Inst.defineHandler('Save', function(aSignal) {
     APP.info('Application: ' + aSignal.getSignalName();
 });
 ```
+
+Combining the above handler definition with the earlier `on:click="Save"` is all
+it takes to tie a control to the handler. There's no add/remove listener
+overhead and naming conventions help organize the code automatically. If you
+want to refactor the behavior to a tag or a separate controller just move the
+handler to the desired target object.
 
 ### Type vs. Inst
 

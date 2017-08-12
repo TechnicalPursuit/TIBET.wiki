@@ -136,7 +136,7 @@ more.
 **TIBET's tools support every core development task and phase** with a focus on
 ease-of-use and eliminating anything that interrupts flow. We know they work, **we
 use them daily to develop both TIBET and the TIBET-based solutions we
-create for clients**.
+create for our clients**.
 
 **You may be thinking you've seen tools like these before...but take another look ;)**.
 

@@ -2,6 +2,8 @@
 
 ---
 
+<a name="intro" href="#"></a>
+
 With a product as <a
 href="https://github.com/TechnicalPursuit/TIBET/wiki#stack">comprehensive</a> as
 TIBET it can be easy to miss the forest for the trees, to check off features
@@ -402,9 +404,8 @@ design.
 <a name="ootraits" href="#"></a>
 ### OO + Traits
 
-Simply put, TIBET has **the most powerful JavaScript OO feature set
-available**, exceeding the capabilities of ECMA6, TypeScript, and all other web
-frameworks.
+Simply put, TIBET has **the most powerful JavaScript OO feature set available**,
+exceeding the capabilities of ECMA6, TypeScript, and all other web frameworks.
 
 With support for full type inheritance, composable traits, properly executed
 call-next-method semantics, a true meta-object protocol, and full reflection
@@ -425,9 +426,9 @@ type inheritance and traits.
 In technical terms it means TIBET supports design patterns and tools that are,
 in some cases, impossible with other approaches. Neither ECMA6 or TypeScript
 support type inheritance or fully composable traits. Both have severely limited
-reflection capabilities. These limitations mean your designs are limited by, and
-must adjust to, the language rather than the problem. TIBET lifts those
-restrictions, letting your design fit the problem not the language.
+reflection capabilities. These limitations mean your designs must adjust to the
+language rather than the problem. TIBET lifts those restrictions, letting your
+design fit the problem not the language.
 
 In short, TIBET helps you keep your code organized, maximizes reuse, minimizes
 design limitations, and does it all without requiring new languages, new
@@ -502,13 +503,13 @@ a remote resource is as easy as:
 
 Once you have a URI instance you have access to the resource's data, allowing
 you to snapshot, edit, rollback (undo), sync, PATCH, PUT, or otherwise manage
-the resource. All your data access operations center around managing the
-resource data "targeted" by instances of URI.
+the resource. All your data-related operations leverage TIBET URIs and their
+helper Content types.
 
-Local data, essentially every TIBET object, uses W3C-standard URN syntax as its
-addressing model. TIBET types, for example, are accessed via
-`urn:tibet:{typename}`. You can assign any local object to a URN and acquire it
-consistently via that URN for data binding or any other operation that benefits
+You can address and access local data, essentially any TIBET object, using
+W3C-standard URN syntax. TIBET types, for example, are addressable via
+`urn:tibet:{typename}`. You can assign any object to a URN and acquire it
+later via that URN for data binding or any other operation that benefits
 from a standard naming model and consistent object lookup.
 
 #### Events (Signals)

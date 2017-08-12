@@ -3,20 +3,19 @@
 <a name="wins" href="#"></a>
 # wins
 
-- Simplify and organize code with unmatched inheritance and composition.
-- Design efficiently by leveraging full type and instance inheritance.
-- Leverage MVC and MVVC patterns easily with built-in Change notification.
-- Eliminate overhead from compilers, transpilers, source maps, etc.
-- Support metaprogramming through use of broad runtime reflection data.
+- Simplify your code thanks to unmatched inheritance and composition.
+- Design more efficiently by leveraging full type and instance inheritance.
+- Use MVC and MVVC patterns easily with built-in Change notification.
+- Eliminate overhead due to compilers, transpilers, source maps, etc.
+- Support metaprogramming through runtime reflection and MOP features.
 
 ---
 
 <a name="tldr" href="#"></a>
 # tl;dr
 
-TIBET has **the most powerful JavaScript OO implementation
-available**, exceeding the capabilities of ECMA6, TypeScript, and other web
-frameworks.
+TIBET has **the most powerful JavaScript OO feature set available**, exceeding
+the capabilities of ECMA6, TypeScript, and other web frameworks.
 
 With support for full type inheritance, composable traits, properly executed
 call-next-method semantics, a true meta-object protocol, and full reflection
@@ -28,17 +27,18 @@ unneccessary overhead.
 
 What's that all mean?
 
-In business terms it means you don't need your team to learn a new language or
-abandon any of the classical OO development skills they've already become
-proficient with. TIBET implements all the features your existing Java or C#
-programmers have come to depend on, adding a few new features thanks to full
+In business terms it means you don't need your team to learn a new language
+or abandon the classical OO development skills they've already become
+proficient with. TIBET implements the OO features your existing Java or C#
+programmers are familiar with while adding a few new features thanks to full
 type inheritance and traits.
 
 In technical terms it means TIBET supports design patterns and tools that are,
 in some cases, impossible with other approaches. Neither ECMA6 or TypeScript
-support type inheritance or fully composable traits. These limitations mean your
-designs have to adjust to the language rather than the problem. TIBET lets your
-design match the problem not the language.
+support type inheritance or fully composable traits. Both have severely limited
+reflection capabilities. These limitations mean your designs must adjust to the
+language rather than the problem. TIBET lifts those restrictions, letting your
+design fit the problem not the language.
 
 In short, TIBET helps you keep your code organized, maximizes reuse, minimizes
 design limitations, and does it all without requiring new languages, new
