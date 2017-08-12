@@ -29,6 +29,7 @@ We'll try to get you an answer as quickly as possible.
 
 ### [PhantomJS](#phantom)
 - [TypeError: undefined is not a constructor](#typeerror)
+- [Execution stopped with status: 127](#cmdlineerror127)
 
 ---
 
@@ -161,4 +162,27 @@ function() {
 
 not ok - compiles simple strings error: TypeError: undefined is not a constructor (evaluating 'test.assert.isEqual(result.first(), /fluffy/.toString())').
 ```
+
+<a name="cmdlineerror127" href="#"></a>
+#### Execution stopped with status: 127
+
+Sometimes the `tibet build` or `tibet test` command can fail with an error:
+
+```
+Execution stopped with status: 127
+```
+
+This is due to the fact that these two commands use PhantomJS under the covers
+to perform their task. This error is typically due to the fact that TIBET is
+being run on a Linux server that doesn't have `libfontconfig` and `libfreetype6`
+installed. These are required by PhantomJS. For Linux systems that use
+`apt-get`, these packages can be installed by executing:
+
+```
+sudo apt-get install libfreetype6
+sudo apt-get install libfontconfig
+```
+
+If your system uses a different package manager, then use that package manager
+to install these two packages.
 
