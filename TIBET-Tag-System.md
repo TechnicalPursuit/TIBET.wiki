@@ -110,6 +110,7 @@ lower toolbar, via `Shift-Right-Click`, or by clicking an element in the
 Sherpa's DOM sidebar._
 
 <img alt="Sherpa Halo" src="./images/sherpa_halo.png" height="auto" width="80%"/>
+<div width="100%" align="center">Halo / HUD Display</div><br/>
 
 Right-click _inside the Halo_ to bring up the Halo's context menu and pick
 "Make Custom Tag".
@@ -175,11 +176,11 @@ tags, their structure, their style, and their behavior.
 - [Create/Use An Action Tag](#actiontag)
 - [Create/Use An Info Tag](#infotag)
 
-#### [Signals](#signaling)
-- [Add A Signal Handler](#addhandler)
-
 #### [Namespaces](#namespaced)
 - [Define A New Namespace](#definens)
+
+#### [Signals](#signaling)
+- [Add A Signal Handler](#addhandler)
 
 ## [code](#coder)
 
@@ -198,20 +199,15 @@ the web we can't help but think that we need to take the same scalable approach
 to application development - markup _augmented_ by JavaScript, not authored in
 it.
 
-While some might feel HTML5 takes care of the issue we strongly disagree. The
-markup needed for applications differs dramatically from markup for blogs and
-online news. We're not writing articles in sections -- we're building _desktop
-class applications_.
-
-There are no elements in HTML5 for a menu bar, a toolbar, a status bar, tabs,
-dialog panels, drawers, tree-grids, or enterprise-level data tables. There's no
-markup for business graphics such as bar chart, line chart, etc. The gap is
-huge. Building these out of native HTML5 is possible, but that's an
-approach entirely devoid of leverage and semantics.
+Unfortunately there are no tags in HTML5 for menubars, toolbars, status bars,
+tabs, dialog panels, drawers, tree-grids, or enterprise-level data tables. There
+are no tags for business graphics such as bar chart, line chart, etc. Building
+these out of native HTML5 is possible, but that's an approach entirely devoid of
+leverage and semantics.
 
 The TIBET Tag System builds on TIBET's <a href="TIBET-OO">OO/Traits</a> and <a
-href="TIBET-Signaling">Signaling</a> functionality to support creation, combination,
-and reuse of semantic markup in the form of smart tags.
+href="TIBET-Signaling">Signaling</a> functionality to support creation,
+composition, and reuse of semantic markup in the form of smart tags.
 
 ### Tags All The Way Down
 
@@ -276,28 +272,31 @@ dialects and can take advantage of all of the features of <a
 href="TIBET-Templating">TIBET Templating</a>, from substitutions to formatters.
 
 A compiled tag is a tag whose replacement element(s) are produced by its
-implementation of the common `tagCompile` method all tags support. While a
+implementation of a `tagCompile` method all TIBET tags support. While a
 templated tag gets its replacement element(s) from a template file, compiled
 tags build them via code. As a result, compiled tags tend to leverage <a
 href="TIBET-Nodes">TIBET Node Objects</a> and <a href="TIBET-Primitives#dom">TIBET
 Primitives</a> to create their expanded forms.
 
-Action tags are tags without a UI which can be used to trigger or respond to
-user actions. In a page context a common example is the `tibet:service` tag
-which can communicate with a remote service. You won't see the tag, but other UI
-elements can bind to it to both set parameter values and access the result data
-directly from markup.
+Action tags are tags without a UI which can be used to trigger activity. In a
+page context a common example is the `tibet:service` tag which can communicate
+with a remote service. You won't see the tag in your UI but other UI elements
+can bind to it to set parameter values or access the result data directly from
+markup.
 
 All commands executed in the <a href="TIBET-Shell">TIBET Shell</a> are
 action tags. For example, entering `:help` actually executes the `tsh:help`
-action tag. This feature means you can place TSH commands in the form of action
-tags directly in pages and trigger them via the UI. The Sherpa makes heavy use
-of this feature, triggering TSH operations from much of its UI.
+action tag. This unique feature of TSH means you can place TSH commands in the
+form of action tags directly in pages and trigger them via your UI. The Sherpa
+is built in this fashion, triggering TSH operations from much of its UI.
 
 Info tags, like action tags, typically have no UI. Instead, they provide a way
 to factor common data into a single location used by other tags in the page.
 Info tags are particularly useful in anchoring shared data in support of <a
 href="TIBET-Data-Binding">TIBET Data Binding</a>.
+
+An additional feature of TIBET's tag system is that native HTML5 tags also have
+types and can leverage all the features available to custom tag types.
 
 ### Phased Processing
 
@@ -311,6 +310,21 @@ a set of fine-grained phases it uses to process tags to ensure proper operation.
 Here's the default list taken from the current codebase:
 
 ```javascript
+//  A set of phase types used when 'compiling' or transforming content from one
+//  representation into another.
+TP.core.TagProcessor.Type.defineConstant(
+    'COMPILE_PHASES', TP.ac(
+    'TP.core.IncludesPhase',        //  xi:includes, CSS @imports, etc.
+    'TP.core.InstructionsPhase',    //  ?tibet, ?xsl-stylesheet, etc.
+    'TP.core.PrecompilePhase',      //  conversion to compilable form
+    'TP.core.CompilePhase',         //  tag/macro expansion (ACT)
+    'TP.core.TidyPhase',            //  move non-DTD content out of html:head
+                                    //  etc.
+    'TP.core.ResolvePhase',         //  resolve xml:base TP.core.URI references,
+                                    //  decode etc.
+    'TP.core.LocalizePhase'         //  adjust for browser, lang, etc.
+));
+
 //  A set of phase types used when 'attaching' content to a visual DOM
 TP.core.TagProcessor.Type.defineConstant(
     'ATTACH_PHASES', TP.ac(
@@ -340,44 +354,30 @@ TP.core.TagProcessor.Type.defineConstant(
     'TP.core.DetachDOMPhase',
     'TP.core.DetachCompletePhase'
 ));
-
-//  A set of phase types used when 'compiling' or transforming content from one
-//  representation into another.
-TP.core.TagProcessor.Type.defineConstant(
-    'COMPILE_PHASES', TP.ac(
-    'TP.core.IncludesPhase',        //  xi:includes, CSS @imports, etc.
-    'TP.core.InstructionsPhase',    //  ?tibet, ?xsl-stylesheet, etc.
-    'TP.core.PrecompilePhase',      //  conversion to compilable form
-    'TP.core.CompilePhase',         //  tag/macro expansion (ACT)
-    'TP.core.TidyPhase',            //  move non-DTD content out of html:head
-                                    //  etc.
-    'TP.core.ResolvePhase',         //  resolve xml:base TP.core.URI references,
-                                    //  decode etc.
-    'TP.core.LocalizePhase'         //  adjust for browser, lang, etc.
-));
 ```
 
 Looking at the `COMPILE_PHASES` we can see that TIBET first processes any
 includes or imports which might alter the target DOM. We then handle any
-processing instructions in the DOM chunk. Next is any pre-compilation needed to
-get the DOM ready for the core tag conversion process. Tags are then converted.
-Once that has completed the DOM can tidy up, resolve any URL-sensitive
-attributes, and perform browser and/or language specific localizations.
+processing instructions. Next is any pre-compilation needed to get the DOM ready
+for the core tag conversion process. Tags are then converted. Once that has
+completed the DOM can tidy up, resolve any URL-sensitive attributes, and perform
+browser and/or language specific localizations.
 
-The ordering of TIBET's fine-grained phases is consistent with web standard
-ordering used by the browser when processing pages, ensuring consistent
-behavior. If you load a page into the browser, for example, it will first
-process includes and imports per W3C standard requirements. Then it will handle
-any processing instructions and so on. TIBET's tag processor follows the same
-sequencing.
+The ordering of TIBET's fine-grained compile phases is consistent with web
+standard ordering used by browsers when processing pages. If you load a page
+into the browser, for example, it will first process includes and imports per
+W3C standard requirements. Then it will handle any processing instructions and
+so on. TIBET's tag processor follows the same sequencing.
 
-Phase processing is delegated by the engine to a TIBET type associated with
-each phase, for example `TP.core.CompilePhase`. Phase types typically provide a
-`queryForNodes` method and a `targetMethod` to be invoked on nodes which match
-the query.
+Phase processing is object-oriented. Each phase's processing is delegated by the
+engine to a TIBET type associated with that phase. For example, the
+`TP.core.CompilePhase` type handles the 'compile' step. Phase types typically
+implement a `queryForNodes` method and provide a `targetMethod` name to be
+invoked on nodes in their result set.
 
-Tags which implement a phase's target method have it invoked during that phase,
-allowing each tag type to control if and when it will be messaged.
+Tags which match a phase's query and implement a phase's target method have it
+invoked during that phase, allowing each tag type to control if and when it will
+be messaged.
 
 Here's the core list of method names tag authors can leverage by default:
 
@@ -418,36 +418,38 @@ Most tags only implement a handful of phase methods, `tagCompile`,
 TIBET tags are full participants in <a href="TIBET-Signaling">TIBET's signaling
 system</a> and benefit from a number of unique aspects of that infrastructure.
 To get a full sense of what's possible we recommend you read up on signaling in
-TIBET, particularly DOM and Responder signaling.
+TIBET, particularly <a href="TIBET-Signaling#responder">responder signaling</a>.
 
-As a quick summary:
+As a quick summary/recap:
 
 - DOM signals in TIBET all start with `DOM` such as `TP.sig.DOMClick`. DOM
   signals use a `DOM_FIRING` policy which implements a full
-capture/target/bubble "V".
+capture/target/bubble "V" in accordance with W3C standards for DOM Level 2 event
+firing.
 - Responder signals can have any name, but common ones mapped to DOM events
-  start with `UI`. `TP.sig.UIActivate` is the responder signal for `click` or
-`keyup`.
+  start with `UI`. The names are often parallel, e.g. `UIFocus` vs. `DOMFocus`,
+but a notable exception is `TP.sig.UIActivate` the typical signal for unifying
+`click` and `keyup`.
 - You can map a DOM signal to a Responder signal using `on:` attributes. For
-  example: `<button on:click="Save">Save</button>`. With this simple syntax on a
-'click' the responder chain will be checked for 'Save' handlers, not 'click'
-handlers.
-- The responder chain extends beyond the DOM and includes the application's
+  example: `<button on:click="Save">Save</button>`. With this simple syntax a
+DOM 'click' will result in a Signal of 'Save' and a search for 'Save' handlers,
+not click handlers.
+- Responder signal firing extends beyond the DOM and includes the application's
   current controller stack, the application object, and the Sherpa if it's
 running. The responder chain also implements a full capture/target/bubble V for
 handler invocation.
-- The DOM portion of the responder chain is computed using any `tibet:ctrl` and
-  `tibet:tag` attribute values found from the target to the document along the
-ancestor chain. DOM elements without `tibet:ctrl` or `tibet:tag` are skipped.
-Any `tibet:ctrl` value found is invoked before `tibet:tag` to support
-instance-specific controllers.
+- The DOM portion of responder signal chains is computed using any
+  `tibet:ctrl` and `tibet:tag` attribute values found from the target to the
+document along the ancestor chain. DOM elements without `tibet:ctrl` or
+`tibet:tag` are skipped. Any `tibet:ctrl` value found is invoked before
+`tibet:tag` to support instance-specific controllers.
 
 Using TIBET's `defineHandler` method you can create handlers on your various tag
 and controller objects which will _automatically_ be invoked by TIBET for
 matching events, eliminating event-related boilerplate and helping to organize
 your code.
 
-**It's important to remember that responder signal handlers are almost always
+**It's important to remember that UI-generated signal handlers are almost always
 invoked on _instances_ rather than types, so you want to target `.Inst` with your
 handler:**
 
@@ -466,8 +468,8 @@ handler to the desired target object.
 ### Type vs. Inst
 
 One of the organizing principles behind TIBET's tag layer is that "compile time"
-(pre-DOM-insertion) operations are normally handled by type methods while
-"runtime" operations such as responding to events are handled as instance
+(pre-attach) operations are normally handled by type methods while
+"runtime" operations such as responding to user events are handled as instance
 methods.
 
 The decision to use type methods for operations such as `tagCompile` doesn't
@@ -503,9 +505,9 @@ reload.
 ## Tags
 
 <a name="templated" href="#"></a>
-### Create A Templated Tag
+### Create/Use A Templated Tag
 
-To create a templated tag type along with a stub stylesheet, template, and test
+To create a templated tag type along with a matching stylesheet, template, and test
 file, use the `tibet type` command with `--dna templatedtag`:
 
 ```bash
@@ -525,15 +527,37 @@ Type DNA 'templatedtag' cloned to ~app_src/tags as 'sample'.
 ```
 
 Once your tag has been created edit the tag's default template file, usually
-found in `~app/public/src/tags`, and provide the content you require.
+found in `~app/public/src/tags`, and provide the content your tag requires.
 
-**Be careful to use valid XML formatting for templates (XHTML, SVG, etc)**.
+You can adjust the style for your tag by editing the stylesheet created for the
+tag by the type command, normally found in the same location as your tag type.
 
-With your template ready you can insert your new tag anywhere into the UI of
-your application and it should render correctly.
+**Be careful to use valid XML syntax in your template files (XHTML, SVG, etc)**.
+
+Also, if you convert your tag to XHTML, be sure to include a `tibet:tag`
+attribute with the original tag name in your template markup to tie it back to
+your type:
+
+```
+<div tibet:tag="demo:sample">
+Hello World!
+</div>
+```
+
+Note that you're not required to define the `tibet` namespace (or other common
+namespaces), TIBET will do that automatically. However, if you want to
+run your templates through a validator you'll need to author them as
+fully-compliant XHTML.
+
+
+Using your new tag is easy, just put it in place where you need it, either
+within another tag's template, or by generating it from a `tagCompile` method.
+Recall that tag style sheets are pulled in as soon as TIBET sees your tag,
+there's no need to add them yourself.
+
 
 <a name="compiled" href="#"></a>
-### Create A Compiled Tag
+### Create/Use A Compiled Tag
 
 To create a compiled tag type along with a stub stylesheet and test file, use
 the `tibet type` command with `--dna compiledtag`:
@@ -555,9 +579,28 @@ Type DNA 'compiledtag' cloned to ~app_src/tags as 'sample'.
 ```
 
 Unlike templated tags, compiled tags require coding to generate their display.
-You'll want to implement a proper `tagCompile` method for your compiled tag
-which generates and returns a new element or fragment in response to the source
-element in the page.
+You'll want to implement a proper `tagCompile` method for your compiled tag.
+
+Each `tagCompile` method receives a `TP.sig.Request` object containing the
+`node` which is being compiled. You can use TIBET's `TP.wrap` routine to convert
+that node to a TIBET node object, or use TIBET's <a
+href="TIBET-Primitives#dom">DOM primitives</a> to work with it directly. These
+APIs can also be used to create new element(s) to be used in replacing the
+initiating node.
+
+**It's important to use TIBET APIs for all your `tagCompile` operations**.
+Native browser APIs have a variety of bugs and limitations which TIBET
+addresses in a portable fashion. For example, to build new elements you'd want
+to use `TP.documentConstructElement` rather than `document.createElement` to
+ensure consistent results.
+
+The `tagCompile` method should always return an element or document fragment
+used as the replacement for the triggering element in the DOM. You can return
+the same element if you don't want to replace, but simply want to alter, the
+current element.
+
+For example, to update the content of a `<demo:sample/>` tag with the
+current timestamp you might implement:
 
 ```javascript
 APP.demo.sample.Type.defineMethod('tagCompile',
@@ -587,17 +630,23 @@ function(aRequest) {
 });
 ```
 
-With a working `tagCompile` implementation in place you can now place your new
-tag anywhere in your application UI.
+With a working `tagCompile` implementation in place you can use your new
+tag by placing it in another tag's template file or generating it in another
+tag's `tagCompile` method.
+
+As with templated tags, your compiled tag will have a matching style sheet which
+you can edit to adjust how your tag and its replacement element(s) should be
+styled.
 
 <a name="actiontag" href="#"></a>
-### Create An Action Tag
+### Create/Use An Action Tag
 
 Action tags are one of the more interesting facets of TIBET and the TIBET tag
 system since they let you create reusable command functionality you can leverage
 from both your pages and from the TDS/TSH command line.
 
-To create an action tag type along with a matching test file, use
+To create an action tag type along with a matching test file (action tags don't
+have templates _or stylesheets_), use
 the `tibet type` command with `--dna actiontag`:
 
 ```bash
@@ -616,11 +665,10 @@ Cleaning up working directory.
 Type DNA 'actiontag' cloned to ~app_src/tags as 'doit'.
 ```
 
-Action tags rarely need to convert their XML representation into a different
-format. As a result you normally don't need to implement `tagCompile`. On the
-other hand, to get them to actually execute you should override `tshExecute`,
-the method used by the <a href="TIBET-Shell">TIBET Shell (TSH)</a> to invoke
-them.
+Action tags rarely need to convert their element. As a result you normally don't
+need to implement `tagCompile`. On the other hand, to get them to actually
+execute you should override `tshExecute`, the method used by the <a
+href="TIBET-Shell">TIBET Shell (TSH)</a> to invoke them.
 
 ```javascript
 APP.demo.doit.Type.defineMethod('tshExecute',
@@ -636,11 +684,15 @@ function(aRequest) {
      *     TP.BREAK.
      */
 
-    aRequest.complete('did it');
+    TP.info('did it');
+
+    aRequest.complete();
 
     return;
 });
 ```
+
+##### Run An Action Tag Interactively
 
 Since this is an action tag to use it you want to "run it". You can do that
 easily in the <a href="TIBET-Console">TIBET Console</a> by entering it with or
@@ -656,38 +708,64 @@ demo:doit
 
 Use `Shift-Return` to execute and you should see `did it` display in response.
 
+##### Run An Action Tag Via The UI
+
+To trigger an action tag from your UI the easiest thing to do is target it with
+a signal. By default action tags respond to a signal by invoking their action.
+
+First, put the action tag in the DOM via template or `tagCompile` placing it
+somewhere under the `<body>` element:
+
+```
+<demo:doit id="doit"/>
+```
+
+Next, set up a control or other element with an `on:click` or similar trigger,
+providing it with a signal descriptor as the value. A signal descriptor is a
+simplified JSON-like string containing keys to define the signal's origin,
+signal name, and other parameters. To trigger the action you need `origin` to
+point to your action tag's ID and a signal name, conventionally 'Act':
+
+```
+<button on:click="{origin: doit, signal: 'Act'}">click me</button>
+```
+
+With the action tag and trigger in your UI, click the button and you should see
+your action tag operation execute.
+
+
 <a name="infotag" href="#"></a>
-### Create An Info Tag
+### Create/Use An Info Tag
 
-coming soon...
+An info tag is the simplest of all TIBET tags in that they have neither a UI or
+a particular method or methods you need to implement. They're largely just
+reference points for other tags to bind and share data.
 
+As with action tags an info tag has no stylesheet or template, just the type
+and test files.
 
-<a name="signaling" href="#"></a>
-# Signals (Events)
+You create info tags using `tibet type` with `--dna infotag` as follows:
 
-
-<a name="addhandler" href="#"></a>
-### Add A Signal Handler
-
-Signal handling for most tags should be done using responder signals and the
-`defineHandler` syntax provided by TIBET. Responder signals are more powerful
-then their DOM counterparts with respect to creating widgets and leveraging them
-with reusable controllers.
-
-```javascript
-APP.demo.sample.Inst.defineHandler('Aha', function(aSignal) {
-    APP.info('demo:sample received an ' + aSignal.getSignalName();
-});
+```bash
+$ tibet type data --dna infotag
+working in: /Users/ss/temporary/t2/_data_
+processing directories...
+processing templates...
+templating complete...
+positioning files...
+positioning complete...
+adjusting package entries...
+<script src="~app_src/tags/APP.t2.data.js"/> (added)
+<script src="~app_src/tags/APP.t2.data_test.js"/> (added)
+New configuration entries created. Review/Rebuild as needed.
+Cleaning up working directory.
+Type DNA 'infotag' cloned to ~app_src/tags as 'data'.
 ```
 
-Assuming you put the following markup in place...
+That's it. You can now put your new info tag anywhere in the page you'd like.
 
-```html
-<demo:sample on:click="Aha"/>
-```
-
-...clicking your `<demo:sample/>` tag should result in invocation of your handler.
-
+Typically you'll assign info tags an `id` so they're easy to reference from other
+tags for binding and attribute value access.
 
 <a name="namespaced" href="#"></a>
 ## Namespaces
@@ -714,6 +792,34 @@ TP.w3.Xmlns.registerNSInfo('urn:app:sample', TP.hc('prefix', 'sample'));
 
 Once these steps are complete you can create new tags or types in that namespace
 by using it or its prefix depending on context.
+
+
+<a name="signaling" href="#"></a>
+## Signals (Events)
+
+
+<a name="addhandler" href="#"></a>
+### Add A Signal Handler
+
+Signal handling for most tags should be done using responder signals and the
+`defineHandler` syntax provided by TIBET. Responder signals are more powerful
+then their DOM counterparts with respect to creating widgets and leveraging them
+with reusable controllers.
+
+```javascript
+APP.demo.sample.Inst.defineHandler('Aha', function(aSignal) {
+    APP.info('demo:sample received an ' + aSignal.getSignalName();
+});
+```
+
+Assuming you put the following markup in place...
+
+```html
+<demo:sample on:click="Aha"/>
+```
+
+...clicking your `<demo:sample/>` tag should result in invocation of your handler.
+
 
 ---
 

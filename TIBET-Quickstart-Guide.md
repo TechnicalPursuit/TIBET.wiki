@@ -247,9 +247,8 @@ Let's boot our new `hello` application and see the loader in action.
 
 **Load the url `http://127.0.0.1:1407#?boot.profile=development` in Chrome, Firefox or Safari**:
 
----
 <img alt="Project Startup" src="./images/hello_launch.png"/>
----
+
 <div width="100%" align="center">TIBET Launch</div><br/>
 
 During the launch sequence, which ranges from 1-2 seconds for production
@@ -267,9 +266,8 @@ other tutorials._
 Once the application has booted successfully you should see the application's
 default home page content rendered in the window:
 
----
 <img alt="Project Home Page" src="./images/hello_startup.png"/>
----
+
 <div width="100%" align="center">Default Home Page</div><br/>
 
 ##### Congratulations! You're running your first TIBET application!
@@ -428,7 +426,7 @@ object we'd find at runtime named `APP.hello.app`.
 Note that TIBET does *not* require you to name your files the same as your type
 names. In fact, the TIBET Loader and related packaging and rollup logic allow
 you to put code pretty much anywhere, naming your files however you'd like.
-Still, TIBET's tooling _does_ benefit from following TIBET conventions.
+Still, TIBET's tooling _does_ benefit from, and enforce TIBET conventions.
 
 **Leave your TDS server running and your client browser open.**
 
@@ -468,9 +466,8 @@ There's our single line of code...or XHTML actually...to create Hello World!
 
 **Save your changes and TIBET will automatically re-render the tag.**
 
----
 <img alt="Hello World" src="./images/hello_world.png"/>
----
+
 <div width="100%" align="center">Hello World!</div><br/>
 
 Hello World! is complete and we wrote no code and didn't reload. As it should
@@ -480,6 +477,7 @@ be.
 
 <img alt="F5 reload" src="./images/reload.jpg" height="30%" width="30%"/>
 
+---
 
 One of the central features of TIBET is the focus on eliminating reload
 cycles.
@@ -648,9 +646,8 @@ work around a Github rendering issue `html:div` is shown here. Just use
 
 **Save your changes and you should again see Hello World!...a lot :).**
 
----
 <img alt="hello:world tags" src="./images/hello_alot.png"/>
----
+
 <div width="100%" align="center">Hello World!!!!!</div><br/>
 
 With that simple change we can already start to see the real power of TIBET's
@@ -718,9 +715,8 @@ content.**
 
 **Save your template with the new `hello:now` tag and you should see:**
 
----
 <img alt="hello:now first try" src="./images/hello_now_0.png"/>
----
+
 <div width="100%" align="center">&lt;hello:now/&gt; version 0</div><br/>
 
 What just happened?
@@ -735,9 +731,9 @@ a compiled tag's `tagCompile` method.
 <img alt="hello:now link alert" src="./images/hello_now_alert.png" height="70%"
 width="70%"/>
 
-Newly created compiled tags `alert()` us to update the tag's `tagCompile`
-method, a simple way of letting us work iteratively from definition through
-refinement.
+Newly created compiled tags running outside of the Sherpa will `alert()` you to
+update the tag's `tagCompile` method, a simple way of helping you to work
+iteratively from definition through refinement.
 
 As the link alert suggests, let's refine the `hello:now` tagCompile method next.
 
@@ -852,8 +848,8 @@ _If you're used to C++, Java, or other JS libraries that statement should give
 you pause._
 
 In many OO languages types don't really have inheritance, they have 'static
-methods' which work more like 'local methods' on types in TIBET. That's true for
-most JavaScript-based OO implementations as well, but not TIBET.
+methods' which work more like TIBET's 'local methods' with respect to types.
+That's true for most JavaScript-based OO implementations as well, but not TIBET.
 
 TIBET's OO infrastructure is modeled on Smalltalk, with a dash of Traits thrown
 in to support multiple inheritance in a predictable, controllable fashion. The
@@ -949,9 +945,8 @@ return elem;
 
 **Save these changes and our screen should now display:**
 
----
 <img alt="hello:now implementation" src="./images/hello_now_1.png"/>
----
+
 <div width="100%" align="center">&lt;hello:now/&gt;</div><br/>
 
 Success!
@@ -1078,9 +1073,8 @@ body {
 
 **Save this change and you should see the content shift noticeably:**
 
----
 <img alt="body margins" src="./images/hello_margin.png"/>
----
+
 <div width="100%" align="center">app.css body margin</div><br/>
 
 
@@ -1103,9 +1097,7 @@ h1 {
 
 **Saving this change should cause the hello:world `h1` text to center:**
 
----
 <img alt="text alignment" src="./images/hello_centered.png"/>
----
 
 As with our changes to template text earlier, changes to style sheet content are
 immediately reflected without page reloads when running the TDS.
@@ -1180,9 +1172,9 @@ attribute.
 ```
 
 If your tag replaces XML with a native XHTML element you can use this form,
-which relies on the `tibet:tag` attribute. Note however, the `:` must be
-replaced with a vertical bar `|` when styling XML in CSS hence the `tibet|tag`
-value in the attribute selector.
+which relies on the `tibet:tag` attribute. Note however, any `:` in an
+attribute name must be replaced with a vertical bar `|` when styling XML in CSS
+hence the `tibet|tag` value in the selector.
 
 ##### Lines 5-6
 
@@ -1266,9 +1258,7 @@ body {
 
 **Save this set of changes and our UI should now appear as:**
 
----
 <img alt="hello:world style sheet" src="./images/hello_green.png"/>
----
 
 #### Recap
 
@@ -1280,6 +1270,7 @@ With the "look" in place, the next step is to add behavior ("feel") to our tag.
 ## Tag Behavior
 
 <img alt="Tag Behavior" src="./images/behavior.jpg" height="30%" width="30%"/>
+
 ---
 
 When we think of behavior in JavaScript terms we're typically thinking about how
@@ -1332,9 +1323,8 @@ our tag implementation_.
 **Save your changes, then click on the text of the `hello:now` tag in your UI:**
 
 
----
 <img alt="UIActivate" src="./images/hello_now_uiactivate.png"/>
----
+
 <div width="100%" align="center">hello:now UIActivate stub</div><br/>
 
 With this simple action we've confirmed our event handler is operational.
@@ -1399,6 +1389,7 @@ There was no need to set up listeners or do other boilerplate coding for events.
 ## Summary
 
 <img alt="Summary" src="./images/summary.jpg" height="25%" width="25%"/>
+
 ---
 
 This quickstart guide has focused on a central aspect of TIBET development,
