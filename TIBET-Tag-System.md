@@ -181,6 +181,7 @@ tags, their structure, their style, and their behavior.
 
 #### [Namespaces](#namespaced)
 - [Define A New Namespace](#definens)
+- [List Namespaces](#listns)
 
 ## [code](#coder)
 
@@ -892,6 +893,76 @@ Once these steps are complete you can create new tags or types in that namespace
 by using it or its prefix depending on context.
 
 
+<a name="listns" href="#"></a>
+### List Namespaces
+
+Information for all registered namespaces can be found on the TP.w3.Xmlns
+object, in particular in that object's `info` property.
+
+Below is a sample code snippet that will access that data, filter out any data
+without a prefix value, and produce a list of known namespace prefix/uri pairs:
+
+```
+TP.w3.Xmlns.get('info').getValues().filter(function(item) {
+    return TP.notEmpty(item.at('prefix'));
+}).collect(function(item) {
+    return item.at('prefix') + '\t' + item.at('uri');
+});
+```
+
+Here's the list of industry standard namespaces we currently register and
+support:
+
+```
+cat         urn:oasis:names:tc:entity:xmlns:xml:catalog
+ev          http://www.w3.org/2001/xml-events
+html        http://www.w3.org/1999/xhtml
+kml         http://www.opengis.net/kml/2.2
+mml         http://www.w3.org/1998/Math/MathML
+rdf         http://www.w3.org/1999/02/22-rdf-syntax-ns#
+rss         http://backend.userland.com/rss2
+svg         http://www.w3.org/2000/svg
+tmx         http://www.lisa.org/tmx14
+v           urn:schemas-microsoft-com:vml
+vcard       urn:ietf:params:xml:ns:vcard-4.0
+wsdl        http://schemas.xmlsoap.org/wsdl
+xforms      http://www.w3.org/2002/xforms
+xi          http://www.w3.org/2001/XInclude
+xlink       http://www.w3.org/1999/xlink
+xml         http://www.w3.org/XML/1998/namespace
+xmlns       http://www.w3.org/2000/xmlns/
+xs          http://www.w3.org/2001/XMLSchema
+xsi         http://www.w3.org/2001/XMLSchema-instance
+xsl         http://www.w3.org/1999/XSL/Transform
+xul         http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul
+```
+
+Here's the subset we've defined for the various functional aspects of TIBET for
+which we couldn't find an appropriate standard to implement.
+
+```
+acl         http://www.technicalpursuit.com/2005/acl
+acp         http://www.technicalpursuit.com/1999/acp
+bind        http://www.technicalpursuit.com/2005/binding
+css         http://www.technicalpursuit.com/2008/cssml
+dnd         http://www.technicalpursuit.com/2005/drag-and-drop
+drag        http://www.technicalpursuit.com/2005/drag
+on          http://www.technicalpursuit.com/2014/on
+sherpa      http://www.technicalpursuit.com/2014/sherpa
+tibet       http://www.technicalpursuit.com/1999/tibet
+tsh         http://www.technicalpursuit.com/1999/tshell
+ui          http://www.technicalpursuit.com/2015/ui
+vcard-ext   http://www.technicalpursuit.com/vcard-ext
+xctrls      http://www.technicalpursuit.com/2005/xcontrols
+```
+
+And a couple of simple URN prefixes we use:
+
+```
+pclass      urn:tibet:pseudoclass
+yak         urn:yak
+```
+
 ---
 
 <a name="coder" href="#"></a>
@@ -911,6 +982,9 @@ processing.
 
 `~lib/src/tibet/kernel/TIBETSignalTypes.js` contains a number of the more common
 signals in the DOM and Responder hierarchy for reference.
+
+`~lib/src/tibet/kernel/TIBETWWWTypes.js` houses key types related to W3C
+standards including the TP.w3.Xmlns type.
 
 Specific examples of custom tags of various forms can be found in the Sherpa
 source tree rooted at `~lib/src/tibet/tools/sherpa`.
