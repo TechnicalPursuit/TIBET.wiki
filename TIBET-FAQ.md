@@ -109,23 +109,35 @@ still runs today. That's stability.
 
 ##### TIBET is open source and <a target="_blank" href="http://www.technicalpursuit.com/support.xhtml"> fully supported by the vendor who built it</a> (support):
 
-Many of today's prominent frameworks are, quite simply, unsupported. They're
-technically powerful and "backed by" some big names, but there's a hidden cost.
-Choosing one of these frameworks almost guarantees you'll be self-supporting it
-a few years down the road.
+Many of today's prominent frameworks are essentially unsupported. They're
+popular, powerful, and authored by prominent companies, but there's a catch.
 
-Yahoo! walked away from YUI and Mojito. Google has gone through GWT, Closure,
-Dart, Polymer, Angular and Angular2. There'll be more. The bottom line is the
-core business for these companies is not frameworks. As a result they're
-free to abandon them, and you. A perfect example is the Angular1 to Angular2
-"transition" which effectively stranded Angular1 projects on a framework that
+The catch is the core business for these companies is not frameworks. They don't
+"back them" as much as they "authored them". As a result they're free to abandon
+them, and you. A perfect example is the Angular1 to Angular2 "transition", a
+change so dramatic it effectively stranded Angular1 projects on a framework that
 will now only fade over time.
 
-Technical Pursuit Inc., the company behind TIBET, is different. Our only
-business since 1999 has been the design and development of business web
-applications and tools.
+In the past ten years Yahoo! has walked away from both YUI and Mojito. Google
+has offered up GWT, Closure, Dart, Polymer, Angular and Angular2+. With
+WebAssembly on the horizon there'll be even more churn as these companies
+compete in their core businesses.
 
-We're proud to offer <a target="_blank"
+Technical Pursuit Inc. is different. Our only business since 1999 has been the
+design and development of business web applications and tools. TIBET has been a
+part of that focus the entire time, with APIs that are virtually unchanged over
+the past decade.
+
+As a company that has spent almost 20 years building web applications for large
+enterprises and government entities we know how important things like API
+stability, source escrow, and SLA-backed support can be for mission-critical
+projects.
+
+To support the general Open Source community and address basic code escrow
+concerns all of TIBET's source code is licensed under an OSI-approved Open
+Source license.
+
+In addition, we're proud to offer <a target="_blank"
 href="http://www.technicalpursuit.com/support.xhtml">support packages</a> for
 TIBET with no incident limits, credits, or off-hours. The only choice you have
 to make is what response time you need, anything from a 72-hour safety net
@@ -136,19 +148,23 @@ Whatever your project, if you're using TIBET we've got your back.
 <a name="rightforme" href="#"></a>
 ### Is TIBET right for my project?
 
-Is the first page of your application a login page? Would you have built it
-in C++, Java, VB, Delphi, PowerBuilder or a similar product before the advent of
-the web? Is it a back-office application? A single-page application? A
-desktop-class application?
+Does your project application require users to log in? Is it a back-office
+app? A desktop-class app? A single-page app? One of numerous applications you
+need to port to the web? Does it rely on XML-based services or data? Are you
+struggling to staff up?
 
 If you answered 'yes' to one or more of those questions we invite you to <a
 href="https://github.com/TechnicalPursuit/TIBET#installation">install TIBET</a>
 and apply it to a pilot project. We think you'll love it.
 
-If you're targeting phones or building a consumer-facing web site rather than an
-application we'd recommend you consider frameworks that are focused more on
-those target platforms and application types. We'd hate for you to try to force
-TIBET to be something it's not and end up unhappy with the result.
+TIBET is not a silver bullet. If you're exclusively targeting phones we'd
+recommend you consider frameworks that are focused on mobile development. We'd
+hate for you to use TIBET for something it's not optimized for and end up
+unhappy with the result.
+
+If you're targeting the desktop, laptops, Chromebooks, and/or modern tablets
+TIBET should work effectively and provide a good balance between performance and
+productivity.
 
 We built TIBET for business applications, applications users run as their
 primary task, applications whose users depend on the keyboard and often
@@ -179,18 +195,20 @@ hit the back button".
 
 So we solved the user-perceived load time problem.
 
-For TIBET's target application space, desktop-class applications that typically
+For TIBET's target applications, desktop-class applications that typically
 require a login, user-perceived load time is effectively 0ms. In all other cases
-TIBET provides smooth load progress feedback to the user. Problem solved.
+TIBET provides smooth load progress feedback to the user. Oh, and your
+applications can run offline. Problem solved.
 
 Here's the right question in our minds...
 
 Now that you know the size of the library doesn't have to impact user-perceived
-startup times do you still think smaller is better? Or do you think a larger
-more powerful toolkit could help you work through your development backlog much
-faster? Or that applications you can build out of 80% library and 20% custom
-code might be easier to create and maintain than applications that are 20%
-library and 80% custom code?
+startup times do you still think smaller is better?
+
+We think a larger more powerful toolkit helps you work through your development
+backlog faster; that applications you can build out of 80% library and 20%
+custom code are easier to create and maintain than applications that are 20%
+library and 80% custom code.
 
 How big is TIBET?
 
@@ -201,7 +219,7 @@ Big enough :).
 
 **TIBET uses a unique two-phase loader. TIBET library code loads from appcache
 in the background and your application-specific code loads on login success**.
-The result is user-perceived load times for the library approaching 0ms.
+The result is user-perceived load times for the TIBET library approaching 0ms.
 
 Work is underway to optimize application-specific resource loading in a similar
 fashion, further reducing user-perceived load time and avoiding the trap where
@@ -217,10 +235,10 @@ to load on startup or at different phases of application execution, how minified
 they should be, etc.
 
 To give you an answer that's as close to what you're probably asking though,
-TIBET's "base" package in current untuned form loads subsecond on Safari, in the
-1-1.5 second range on Chrome, and in the 2-second range on Firefox. With
-additional tuning we believe we'll reach subsecond load times on all major
-browsers shortly.
+TIBET's "base" package in current untrimmed, untuned form loads subsecond on
+Safari, in the 1-1.5 second range on Chrome, and in the 2-second range on
+Firefox. Again, these times happen in parallel with your user entering their
+login credentials and waiting for server authentication.
 
 If you're working as a developer and loading the entire TIBET library, Sherpa,
 and test suite you may see startup times in the 5-10 second range. Keep in mind
@@ -228,7 +246,7 @@ that in this scenario you're a) loading every available type and tag in
 uncompressed and fully-commented form to support dynamic development, b) loading
 a full IDE and all its code and resources, c) loading your application _inside_
 that IDE. In this case it's more apples-to-apples to compare TIBET startup
-times to those for other IDEs, not those of web applications.
+times to those for other interactive IDEs, not those of web applications.
 
 <a name="platforms" href="#"></a>
 ### What platforms does TIBET support?
@@ -243,7 +261,7 @@ We've engineered TIBET 5.x to focus exclusively on modern HTML5 browsers:
 - Electron
 - PhantomJS 2.x
 
-**TIBET does not currently support Brave, Opera, Internet Explorer, or Edge.**
+TIBET does not currently support Brave, Opera, Internet Explorer, or Edge.
 
 #### TIBET Sherpa:
 
@@ -255,7 +273,8 @@ Support is planned for Safari, Firefox, and Electron shortly.
 
 The TDS, TWS, and CLI are supported on MacOS and common Linux variants.
 
-TIBET's server components and CLI are currently being ported to Windows.
+TIBET's server components and CLI are currently being ported to Windows and we
+expect that work to be complete by year-end.
 
 
 <a name="otherlibs" href="#"></a>
@@ -281,16 +300,14 @@ fully-integrated and supported module.
 <a name="mobile" href="#"></a>
 ### Does TIBET run on mobile devices?
 
-The short answer is "yes" provided the device has a compliant HTML5 browser
-implementation. That said, we've done no testing or tuning to create a TIBET
-"lite" or anything else mobile-specific.
+Yes, provided the device has a compliant HTML5 browser implementation; HOWEVER,
+we've done no testing or tuning to ensure your mobile experience will be a
+positive one.
 
-TIBET was built primarily for enterprise applications and our focus has been on
-desktops, laptops, and Chromebook-class hardware, hardware optimized for data
-entry, not data consumption.
+Our focus to this point has been on desktops, laptops, and Chromebook-class
+hardware, hardware optimized for data entry, not data consumption.
 
-While we believe TIBET can serve modern tablet-based applications effectively we
-don't think it will ever be the right tool for phone-centric applications.
+We'll be looking at packaging and tuning for mobile more closely beginning in 2018.
 
 <a name="plugins" href="#"></a>
 ### Does TIBET require plugins (Flash etc)?

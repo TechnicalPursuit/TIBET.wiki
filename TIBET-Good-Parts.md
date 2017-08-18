@@ -280,19 +280,19 @@ HTML/XML, CSS, and JavaScript as well as TIBET's reflection features to speed
 your development and eliminate overhead in every way possible.
 
 Unlike the trend in recent frameworks toward technologies you have to wait to
-compile and reload (TypeScript, JSX, etc.) the Sherpa lets you edit, apply,
-revert, refresh, or save changes you make on either side of the wire without
-compiling, reloading, or losing your development context. You can also create
-and run new unit and UI tests in-situ.
+compile and reload the Sherpa lets you edit, apply, revert, refresh, or save
+changes you make on either side of the wire without compiling, reloading, or
+losing your development context. You can also create and run new unit and UI
+tests in-situ.
 
-Instead of writing code, compiling it, loading it, and only then seeing it for
-the first time, TIBET lets you build top-down, from the markup in, literally
-letting you <a href="TIBET-Tag-System#thinair">create new tags out of thin
-air</a>, adding structure, style, and behavior without a single compile or
-reload interruption.
+Instead of writing code, compiling it, letting it reload, and only then seeing
+it for the first time, TIBET lets you build top-down, from the markup in,
+literally letting you <a href="TIBET-Tag-System#thinair">create new tags out of
+thin air</a>, adding structure, style, and behavior without a single compile or
+reload.
 
 Want to create a new component out of markup already in the page? Select it in
-the Sherpa and ask TIBET to create a new tag from the selection. It's that
+the Sherpa and ask TIBET to create a new tag from the selected nodes. It's that
 simple.
 
 With the Sherpa you work top-down, markup-first, from prototype-to-production
@@ -311,11 +311,29 @@ results.
 As you probably know, there are numerous open source web frameworks, a
 handful of supported web frameworks, and not much overlap between those sets.
 
-TIBET is a member of an exclusive club: supported Open Source web frameworks.
+Many of today's prominent frameworks are essentially unsupported. They're
+popular, powerful, and authored by prominent companies, but there's a catch.
+
+The catch is the core business for these companies is not frameworks. They don't
+"back them" as much as they "authored them". As a result they're free to abandon
+them, and you. A perfect example is the Angular1 to Angular2 "transition", a
+change so dramatic it effectively stranded Angular1 projects on a framework that
+will now only fade over time.
+
+In the past ten years Yahoo! has walked away from both YUI and Mojito. Google
+has offered up GWT, Closure, Dart, Polymer, Angular and Angular2+. With
+WebAssembly on the horizon there'll be even more churn as these companies
+compete in their core businesses.
+
+Technical Pursuit Inc. is different. Our only business since 1999 has been the
+design and development of business web applications and tools. TIBET has been a
+part of that focus the entire time, with APIs that are virtually unchanged over
+the past decade.
 
 As a company that has spent almost 20 years building web applications for large
-enterprises and government entities we know how important things like source
-code escrow and SLA-backed support can be for mission-critical projects.
+enterprises and government entities we know how important things like API
+stability, source escrow, and SLA-backed support can be for mission-critical
+projects.
 
 To support the general Open Source community and address basic code escrow
 concerns all of TIBET's source code is licensed under an OSI-approved Open
@@ -325,11 +343,6 @@ In addition, we're proud to offer <a href="http://www.technicalpursuit.com/suppo
 incident limits, credits, or off-hours. The only choice you have to make is what
 response time you need, anything from a 72-hour safety net package to a
 1-hour production response package.
-
-When you submit a GitHub issue from a GitHub ID associated with your support
-package the clock starts ticking. We'll get back to you within the time frame
-your package specifies. If we need to escalate or take the conversation offline
-we'll do that at no additional charge.
 
 Whatever your project, if you're using TIBET we've got your back.
 
