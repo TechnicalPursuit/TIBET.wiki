@@ -176,11 +176,11 @@ tags, their structure, their style, and their behavior.
 - [Create/Use An Action Tag](#actiontag)
 - [Create/Use An Info Tag](#infotag)
 
-#### [Namespaces](#namespaced)
-- [Define A New Namespace](#definens)
-
 #### [Signals](#signaling)
 - [Add A Signal Handler](#addhandler)
+
+#### [Namespaces](#namespaced)
+- [Define A New Namespace](#definens)
 
 ## [code](#coder)
 
@@ -811,33 +811,6 @@ A common use for `info` tags is sharing static information such as state codes,
 country codes, or other data which might be duplicated across multiple
 parts of a form.
 
-<a name="namespaced" href="#"></a>
-## Namespaces
-
-<a name="definens" href="#"></a>
-### Define A New Namespace
-
-TIBET automatically creates a root `APP` global which serves as a containing
-namespace for all application-level components. In addition, each new project
-automatically gets a namespace specific to that project. For example, if you
-create the `hello` project TIBET will ensure there's an `APP.hello` namespace
-with a `hello` prefix.
-
-If you want to create new types or tags in a separate namespace you can create
-and register one using the following steps:
-
-```
-//  Create the namespace object itself.
-TP.defineNamespace('APP.sample');
-
-//  Register it via a URN and provide a canonical prefix.
-TP.w3.Xmlns.registerNSInfo('urn:app:sample', TP.hc('prefix', 'sample'));
-```
-
-Once these steps are complete you can create new tags or types in that namespace
-by using it or its prefix depending on context.
-
-
 <a name="signaling" href="#"></a>
 ## Signals (Events)
 
@@ -863,6 +836,60 @@ Assuming you put the following markup in place...
 ```
 
 ...clicking your `<demo:sample/>` tag should result in invocation of your handler.
+
+<a name="namespaced" href="#"></a>
+## Namespaces
+
+As an XHTML framework TIBET both leverages and supports full XML namespaces.
+
+When you create a new project TIBET will automatically create and register a
+namespace URL for your project in `public/src/APP.{{projectname}}.js`.
+
+For a project named `demo` you'll see content similar to:
+
+```
+/**
+ * @type {Namespace}
+ * @summary Defines namespace-level objects and functionality for the project.
+ */
+
+/**
+ * Define the JavaScript namespace object which will hold application code.
+ */
+TP.defineNamespace('APP.demo');
+
+/**
+ * Define the XML namespace and prefix for any tags in the application.
+ */
+TP.w3.Xmlns.registerNSInfo('urn:app:demo', TP.hc('prefix', 'demo'));
+```
+
+Normally this is all you need to begin development, but if you will be working
+with other tag sets unfamiliar to TIBET, or want to place your tags in multiple
+namespaces you can tell TIBET about those namespaces very easily.
+
+<a name="definens" href="#"></a>
+### Define A New Namespace
+
+TIBET automatically creates a root `APP` global which serves as a containing
+namespace for all application-level components. In addition, each new project
+automatically gets a namespace specific to that project. For example, if you
+create the `hello` project TIBET will ensure there's an `APP.hello` namespace
+with a `hello` prefix.
+
+If you want to create new types or tags in a separate namespace you can create
+and register one using the following steps:
+
+```
+//  Create the namespace object itself.
+TP.defineNamespace('APP.sample');
+
+//  Register it via a URN and provide a canonical prefix.
+TP.w3.Xmlns.registerNSInfo('urn:app:sample', TP.hc('prefix', 'sample'));
+```
+
+Once these steps are complete you can create new tags or types in that namespace
+by using it or its prefix depending on context.
 
 
 ---
