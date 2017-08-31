@@ -37,7 +37,7 @@ truly sets TIBET apart.
 ---
 # Business Good Parts
 
-We strongly believe TIBET is your best choice for enterprise-class web
+We strongly believe TIBET is your best choice for enterprise web
 development, in part because it was specifically _designed_ to be.
 
 A lot of web frameworks arose because someone needed to scratch a technical
@@ -95,10 +95,11 @@ Below that are state machines, exception handling, signaling, and classical OO.
 Deeper still are hundreds of function "primitives" providing platform
 isolation and portability.
 
-Taken separately you'll see the most comprehensive feature set available. Taken
-together you're seeing a set of consciously designed layers: tools upon tags
-upon objects upon functions; the distinct levels of authoring abstraction in
-TIBET's authoring pyramid.
+Taken separately you'll see the most comprehensive feature set available from
+any web framework. Taken together however you're seeing something even more
+powerful, a set of consciously designed layers: tools upon tags upon objects
+upon functions, which provide distinct levels of authoring abstraction in
+support of TIBET's authoring pyramid.
 
 <br/>
 
@@ -420,7 +421,7 @@ framed to support MVC/MVVC applications efficiently.
 ### OO + Traits
 
 Simply put, TIBET has **the most powerful JavaScript OO feature set available**,
-exceeding the capabilities of ECMA6, TypeScript, and all other web frameworks.
+exceeding the capabilities of ECMA6, TypeScript, and other web frameworks.
 
 With support for full type inheritance, composable traits, properly executed
 call-next-method semantics, a true meta-object protocol, and full reflection
@@ -600,7 +601,7 @@ button                                      (at-target phase)
 form -> div -> body -> html -> document     (bubble phase)
 ```
 
-With most frameworks for a handler to be invoked it must be explicitly added to
+In most frameworks for a handler to be invoked it must be explicitly added to
 the target DOM node. This can only happen after the node exists. When the node
 is destroyed the listener must be removed to avoid leaks or multiple
 event notifications. As a result, event listeners must be added/removed
@@ -700,10 +701,10 @@ pretty big:
 - Your test coverage figures may not reflect testing as much as touching.
 - Testing tends to become an independent process, not an immersive one.
 
-TIBET's overcomes these problems by focusing on testing objects, which also
-means testing tags and hence "pages" or screens since screens in TIBET are just
-tags. TIBET's testing therefore spans from unit tests to functional and
-integration tests without seams.
+TIBET overcomes these problems by focusing on testing objects, which also
+means testing tags and hence "pages" since pages in TIBET are just tags. TIBET's
+testing therefore spans from unit tests to functional and integration tests
+without seams.
 
 ###### Inheritance/Trait Testing
 

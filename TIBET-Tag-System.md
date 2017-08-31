@@ -131,8 +131,8 @@ alteration via the Halo.
 ### Tag Modification
 
 As you select elements with the halo the Sherpa's four core HUD sidebar panels
-will automatically show you information on that elements DOM position, style
-rules, signal responders, and bindings.
+will automatically show you DOM position, style rules, signal responders, and
+bindings.
 
 For example, in the image below we've selected an `<html:div>` which is a child
 of the app tag, itself a child of the body, which is a child of the html
@@ -141,8 +141,7 @@ binding reference:
 
 <img alt="Sherpa Halo" src="./images/sherpa_halo.png" height="auto" width="80%"/>
 
-Selecting an of the elements in a sidebar will trigger a context-sensitive
-operation:
+Selecting elements in a sidebar will trigger a context-sensitive operation:
 
 - Clicking a DOM element causes the halo to focus on that element.
 - Clicking a style rule will take you to that rule, allowing you to edit it.
