@@ -157,23 +157,18 @@ If you answered 'yes' to one or more of those questions we invite you to <a
 href="https://github.com/TechnicalPursuit/TIBET#installation">install TIBET</a>
 and apply it to a pilot project. We think you'll love it.
 
-TIBET is not a silver bullet. If you're exclusively targeting phones we'd
-recommend you consider frameworks that are focused on mobile development. We'd
-hate for you to use TIBET for something it's not optimized for and end up
-unhappy with the result.
-
-If you're targeting the desktop, laptops, Chromebooks, and/or modern tablets
-TIBET should work effectively and provide a good balance between performance and
-productivity.
+TIBET is not a silver bullet.
 
 We built TIBET for business applications, applications users run as their
 primary task, applications whose users depend on the keyboard and often
 disregard the mouse, applications in service for years, applications with dozens
-or hundreds of screens, applications targeting desktops, laptops, Chromebooks,
-and modern tablets.
+or hundreds of screens.
 
-If that sounds like your project we think **TIBET is your best business
-solution.**
+If you're exclusively targeting phones we'd recommend you consider frameworks
+that are focused specifically on mobile development. If you're targeting a
+broader range of devices such as desktop, laptops, Chromebooks, and tablets
+TIBET should work effectively and provide a good balance between performance and
+productivity.
 
 <a name="howbig" href="#"></a>
 ### How big is TIBET?
@@ -475,10 +470,7 @@ purchase a privacy waiver. See <a target="_blank" href="http://www.technicalpurs
 <a name="supportypes" href="#"></a>
 ### What kind of support do you offer?
 
-We offer support for the TIBET Client as well as a Full Stack option which
-includes support for the TDS and TWS components of TIBET.
-
-Support plans focus entirely on response time, there are no off-hours or
+TIBET support plans focus on response time, there are no off-hours or
 incident limits.
 
 Support is initiated by filing an issue using any GitHub account associated with
@@ -489,9 +481,9 @@ your issue is filed.
 <a name="phone" href="#"></a>
 ### Is there phone support?
 
-All our support starts with email triggered via the GitHub issue tracker. We
-escalate to chat and phone at our discretion to ensure your issue gets resolved
-as quickly and efficiently as possible.
+All support is initially triggered via the GitHub issue tracker. We escalate to
+chat and phone at our discretion to ensure your issue gets resolved as quickly
+and efficiently as possible.
 
 <a name="supportticket" href="#"></a>
 ### How do I file a support ticket?
