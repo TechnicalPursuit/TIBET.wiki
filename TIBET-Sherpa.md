@@ -12,72 +12,72 @@
 <a name="tldr" href="#"></a>
 # tl;dr
 
-TIBET Sherpa is a browser-based IDE modeled on Smalltalk, Morphic,
-and similar environments. Development is interactive, top-down, and extremely
-fine-grained.
+_NOTE: The Sherpa is currently considered a "preview" release. The underlying
+TIBET platform, the client and server, are considered production capable._
 
-Changes synchronize between client and server without reloading
-the page or flushing client-side data. New tags, types, and other features can
-be added without compilation or reload delays, allowing your development process
-to truly flow.
+Built to enhance your development experience, Sherpa&#8482; leverages
+the TIBET platform's unique features to support a seamless
+prototype-to-production development flow.
 
 Launch TIBET with a development profile to load the Sherpa and use Alt-Up to
-activate it. The Sherpa will slide in around your application, providing a kind
-of heads-up display for TIBET developers as the initial screen.
+activate it. The Sherpa will slide in around your application, providing a
+heads-up display of your app.
+
+<img alt="Sherpa Overview" src="./images/sherpa_overview.png"/>
+---
+<div width="100%" align="center">Sherpa&trade; Overview</div><br/>
 
 Corner elements of the Sherpa house modal tools which slide out diagonally to
 expose functionality. In the sample below the About panel is open:
 
 <img alt="Sherpa About" src="./images/sherpa_about.png"/>
 ---
-<div width="100%" align="center">Sherpa&trade; About Panel</div><br/>
+<div width="100%" align="center">Sherpa&trade; Modal Corners</div><br/>
 
-Vertical edges house shortcuts to various functional aspects including <a
-target="_blank" href="TIBET-Shell">TSH</a> commands, docked editors, the current
-<a target="_blank" href="TIBET-Signaling#responderoverview">responder chain</a>,
-binding information, etc.:
+Vertical edges house the HUD's various functional aspects including the current
+focal point's DOM chain, style rules, <a target="_blank"
+href="TIBET-Signaling#responderoverview">responder chain</a>, and binding
+information. Selecting these items allows you to instantly operate on the
+currently selected tag in a fine-grained fashion:
 
-<img alt="Sherpa Edges" src="./images/sherpa_edges.png"/>
+<img alt="Sherpa Edges" src="./images/sherpa_overview.png"/>
 ---
-<div width="100%" align="center">Sherpa&trade; Edge Panels</div><br/>
+<div width="100%" align="center">Sherpa&trade; HUD Edges</div><br/>
 
-The <a target="_blank" href="TIBET-Console">TIBET Developer Console (TDC)</a> is
-found at the bottom of the Sherpa. Via the TDC you can access your application
-and run <a target="_blank" href="TIBET-Shell">TSH</a> commands that make
-development easier and more productive, commands like `:test`:
+The <a target="_blank" href="TIBET-Console">TIBET Developer Console (TDC)</a>, a
+dynamically sized command input cell, is found at the bottom of the Sherpa. Via
+the TDC you can execute JavaScript or run <a target="_blank"
+href="TIBET-Shell">TSH</a> commands that make development easier and more
+productive, commands like `:test`:
 
 <img alt="TIBET Developer Console" src="./images/tdc_test.png"/>
 ---
-<div width="100%" align="center">TDC / TSH :test</div><br/>
+<div width="100%" align="center">Sherpa&#8482; Console (tsh> :test)</div><br/>
 
-Top-center is the Sherpa Inspector, a dynamic browse/inspect/edit
-tool which lets you access multiple resources including your application's DOM,
-types, methods, data sources, and much more:
+Top-center is the Inspector, a dynamic browse/inspect/edit tool which lets you
+your application's DOM, types, methods, data sources, and much more:
 
 <img alt="Sherpa Inspector" src="./images/sherpa_inspector.png"/>
 ---
 <div width="100%" align="center">Sherpa&trade; Inspector</div><br/>
 
-One of the more powerful ways to leverage the Sherpa Inspector is via the
-'Halo', TIBET's answer to 'inspect element'.
+One of the more powerful ways to leverage the Sherpa is via the 'Halo', TIBET's
+answer to 'inspect element'.
 
 The Sherpa Halo is activated by using [Shift-Right-Click] on any element in the
 UI. Use [Shift-Click] anywhere in the UI to dismiss the Halo.
 
 Focusing an element via the Halo
 gives you access to a context menu you can use to access the element's template,
-style, tests, and other functionality by causing that element to be focused in
-the Inspector:
+style, tests, and other functionality:
 
 <img alt="Sherpa Halo" src="./images/sherpa_halo.png"/>
 ---
 <div width="100%" align="center">Sherpa&trade; Halo</div><br/>
 
-You can customize the Inspector's behavior by overriding a common set of API
-methods the Sherpa uses to query objects for their inspection and editing tools.
-
 The Sherpa is built entirely in TIBET so each tool we've outlined here is simply
-a TIBET tag. You can build your own tools by creating your own tags.
+a TIBET tag. You can build your own tools and commands by creating your own
+tags.
 
 The best way to learn about the Sherpa is to [**see it in action**](https://www.youtube.com/channel/UC2GrMtU0Mt9z4zxkbKVbF6A).
 
@@ -99,7 +99,7 @@ The best way to learn about the Sherpa is to [**see it in action**](https://www.
 
 The TIBET Sherpa&trade; is a client-side development framework modeled on
 Smalltalk, Morphic, and similar environments. The goal of the Sherpa is to
-support an interactive, in-situ development flow that eliminates reload
+support an immersive, in-situ development flow that eliminates reload
 cycles and file-centric thinking.
 
 The basic design of the Sherpa is modeled on the concept of a "heads-up display"
@@ -107,11 +107,11 @@ or HUD. As you work, the HUD reflects updates to your DOM, CSS, signaling,
 binds, etc. in real-time, allowing you to edit in a fine-grained,
 context-sensitive fashion.
 
-<img alt="Sherpa Overview" src="./images/sherpa_overview.png"/>
+<img alt="Sherpa Halo" src="./images/sherpa_halo.png"/>
 ---
-<div width="100%" align="center">Sherpa Overview</div><br/>
+<div width="100%" align="center">Sherpa HUD</div><br/>
 
-All edits you make in the client via the Sherpa can be applied temporarily to
+Edits you make in the client via the Sherpa can be applied temporarily to
 the client for review and testing, then pushed to the server for permanent
 storage.
 
@@ -121,6 +121,173 @@ and be applied without reloading the page or flushing client-side data.
 With the Sherpa you build your application interactively, from the top down,
 adding detail with each iteration, working with a running application the entire
 time.
+
+### Loading
+
+The Sherpa is loaded when you launch an application profile which includes the
+Sherpa tag set. This is the default behavior when you launch a standard TIBET
+project `development` profile. (See <a href="TIBET-Loader">TIBET Loader</a> for
+more information on boot profiles).
+
+When starting an application with the Sherpa the initial display will be
+identical to your normal application display with the one exception -- a
+small TIBET logo will appear in the lower-right corner of your application:
+
+<img alt="Sherpa Halo" src="./images/sherpa_inactive.png"/>
+---
+<div width="100%" align="center">Sherpa (inactive)</div><br/>
+
+While it may not be visually apparent, the Sherpa actually "contains" your
+application. On startup all TIBET applications run by virtue of a
+`<tibet:root/>` tag. This tag renders either a `<tibet:sherpa/>` tag or your
+application's home page. When the Sherpa is active the operation of the
+`tibet:sherpa` tag results in construction of one or more iframes which handle
+display for the Sherpa. Your application is loaded into one of these 'screens'.
+
+In the preview edition of the Sherpa only one screen is active. Future versions
+of the Sherpa will support loading and managing multiple screens simultaneously.
+
+### Show / Hide
+
+Clicking the TIBET Logo at the lower-right of your application display will
+toggle display of the Sherpa's HUD and other tools. You can also use
+`Alt-UpArrow` as a keyboard shortcut to toggle the Sherpa's display.
+
+You can minimize the extent of the vertical sidebars using the small
+circled-arrow icons at the top/bottom of each sidebar:
+
+<img alt="Sherpa Halo" src="./images/sherpa_minimized.png"/>
+---
+<div width="100%" align="center">Sherpa Minimized Sidebars</div><br/>
+
+### Tofu
+
+The Sherpa is designed to support a "top-down" or "prototype-to-production"
+development model. This design is most apparent when considering the
+Sherpa's "tofu" concept...an approach that lets you create new tags "out of thin
+air".
+
+In the image below the "tofu" dispenser is the small white rectangle with the
+dotted top edge at the center of the inspector toolbar:
+
+<img alt="Tofu Dispenser" src="./images/sherpa_default_inspector.png" height="auto" width="80%"/>
+---
+<div width="100%" align="center">The Tofu Dispenser</div><br/>
+
+Dragging out a new `tofu` element shifts the display to show you the outlines of
+the various elements you can target. Hold down the `Option` key and the display
+will rotate as you drag, allowing you to drop into elements that otherwise might
+be inaccessible. You can also drop the `tofu` element into the Sherpa's DOM
+sidebar either onto or between elements (the top-left HUD sidebar in the image
+below):
+
+<br/>
+
+<img alt="Tofu Positioning" src="./images/tofu_positioning.png" height="auto" width="80%"/>
+
+<div width="100%" align="center">Tofu Positioning</div><br/>
+
+Once you drop the `tofu` element in your desired location one of two things will
+occur. If you dropped into a compiled tag context you'll be presented with that
+tag's `tagCompile` method for editing. If you dropped into a templated tag
+context a dialog will prompt you for information about the new tag insertion via
+the "New Tag" panel:
+
+<br/>
+
+<img alt="Tofu Insertion" src="./images/tofu_insertion.png" height="auto" width="80%"/>
+
+<div width="100%" align="center">Insert New Tag Dialog</div><br/>
+
+Entering a non-existent tag name in the new tag dialog _does not trigger an
+error_, instead it causes the system to render a placeholder like the following
+one:
+
+<br/>
+<img alt="tofu" src="./images/tofu_new.png" height="36px" width="auto"/>
+<br/>
+<br/>
+
+This kind of response to new or unknown information is a central theme of
+TIBET's design. Rather than throwing an error Sherpa will often simply prompt
+you to _teach it_ about the new tag, type, test, or other element you intend to
+build.
+
+In this case you can define your new tag and click 'Create Type':
+
+<br/>
+
+<img alt="Type Assistant" src="./images/type_assistant.png" height="auto" width="80%"/>
+<div width="100%" align="center">Type Assistant Dialog</div><br/>
+
+Once the tag has been created the new type's code will automatically load,
+replacing the `tofu` placeholder with your new tag. _Note that what you see will
+vary based on the supertype you choose for your new tag and its implementation
+of `tagCompile`_.
+
+### Halo
+
+The Halo is Sherpa's answer to "inspect element", providing both a focal point
+for your development as well as a number of other helpful features.
+
+Halo display is toggled by the "boxed A" icon on the inspector's
+lower toolbar, via `Shift-Right-Click`, or by clicking an element in the
+Sherpa's DOM sidebar.
+
+<img alt="Sherpa Halo" src="./images/sherpa_halo.png" height="auto" width="80%"/>
+<div width="100%" align="center">Halo / HUD Display</div><br/>
+
+Right-click _inside the Halo_ to bring up the Halo's context menu.
+
+The items in the context menu are provided by the object being inspected so
+display will vary not only by TIBET version but by the target tag type.
+
+A few common options include:
+
+- Inspect: Focus the Inspector on this element's type.
+- Empty: Remove any child content.
+- Delete: Remove this element from the DOM.
+
+One of the more interesting options is "Make Custom Tag", which allows you to
+use the current selection's DOM structure to populate a new tag template.
+
+<br/>
+
+<img alt="tofu" src="./images/halo_context_menu.png" height="auto" width="80%"/>
+<div width="100%" align="center">Halo Context Menu</div><br/>
+
+As with the 'from thin air' case, you will be presented with the 'Type
+Assistant' dialog (shown in the 'thin air' example) so you can describe
+your new tag's supertype, namespace, etc.
+
+Once your type has been created your Halo'd selection will be replaced with a
+version of the newly created tag, fully rendered and ready for additional
+alteration via the Halo.
+
+As you select elements with the halo the Sherpa's four core HUD sidebar panels
+will automatically show you DOM position, style rules, signal responders, and
+bindings.
+
+For example, in the image below we've selected an `<html:div>` which is a child
+of the app tag, itself a child of the body, which is a child of the html
+element. This div has four style rules applied to it, 3 responders, and a data
+binding reference:
+
+<img alt="Sherpa Halo" src="./images/sherpa_halo.png" height="auto" width="80%"/>
+
+Selecting elements in a sidebar will trigger a context-sensitive operation:
+
+- Clicking a DOM element causes the halo to focus on that element.
+- Clicking a style rule will take you to that rule, allowing you to edit it.
+- Clicking a responder tile lets you view signal handlers on that responder.
+- Clicking a binding reference lets you adjust the data bindings.
+
+Each operation is context-sensitive and any edits you make can be applied
+immediately without reloading, allowing you to work quickly and interatively.
+
+Future versions will allow you to perform true "GUI builder" operations on the
+element such as cloning, resizing, styling, and so on by leveraging the various
+"handles" on the halo.
 
 ---
 

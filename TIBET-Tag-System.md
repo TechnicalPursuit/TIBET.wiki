@@ -750,7 +750,7 @@ Next, set up a control or other element with an `on:click` or similar trigger,
 providing it with a signal descriptor as the value. A signal descriptor is a
 simplified JS-like string containing keys to define the signal's origin,
 signal name, and other parameters. To trigger the action you need `origin` to
-point to your action tag's ID and a signal name, conventionally 'Act':
+point to your action tag's ID and a `signal`, conventionally 'Act':
 
 ```
 <button on:click="{origin: 'doit', signal: 'Act'}">click me</button>

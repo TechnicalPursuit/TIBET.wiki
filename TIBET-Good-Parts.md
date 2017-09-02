@@ -65,16 +65,16 @@ discussing their challenges they never focus on things like "callbacks
 are complicated", "we need better vararg syntax", or "everything would be fine
 if JavaScript just had modules".
 
-In fact, without exception they almost never mention _technical_ issues at
-all. On the other hand, they almost universally complain in various ways about
-a single consistent issue: **"Hiring good JavaScript programmers is impossible"**.
+In fact, without exception they almost never mention _technical_ issues at all.
+On the other hand, they almost universally complain in various ways about a
+single consistent issue: **"Hiring good JavaScript programmers is impossible"**.
 
 At first we just nodded in sympathy and kept building versions of TIBET that,
 you guessed it, required skilled JavaScript coders. Then we face-palmed and
 started work on TIBET 5.
 
-To solve "the hardest AJAX problem", staffing, TIBET is designed around
-the concept of an authoring pyramid.
+To address what's been called "the hardest AJAX problem", staffing, TIBET is
+designed around the concept of an authoring pyramid.
 
 The idea behind TIBET's authoring pyramid is simple: *align the skill
 requirements for TIBET projects with the distribution of UI, application, and
@@ -82,24 +82,25 @@ framework-level skills in the web*.
 
 If there are ~100 UI-level developers for every ~20 application-level developers
 for every 2 framework-level developers then TIBET projects should require the
-same distribution of skills: ~81.9% markup, ~16.4% application, ~1.7% framework.
+same distribution of skills: ~81.9% markup, ~16.4% application code,
+~1.7% framework code.
 
 If you can hire 80% of your team from a pool with solid markup/CSS skills and
 basic JS skills while the rest can be component-level developers but not
 gurus, ninjas, or rockstars you've dramatically reduced the #1 risk to your
 projects -- the inability to staff them properly.
 
-If you focus on TIBET's technical features you'll see an IDE,  a shell, a CLI.
-Look deeper and you'll see a tag system, XML support, routes, responders.
-Below that are state machines, exception handling, signaling, and classical OO.
-Deeper still are hundreds of function "primitives" providing platform
-isolation and portability.
+If you focus on TIBET's technical features you'll see an IDE, a shell, a CLI.
+Look deeper and you'll see widgets, a tag system, routes, and responders. Below
+that are state machines, exception handling, signaling, and classical OO. Deeper
+still are hundreds of "primitives" providing platform isolation and portability.
+More "features" than any other framework.
 
-Taken separately you'll see the most comprehensive feature set available from
-any web framework. Taken together however you're seeing something even more
-powerful, a set of consciously designed layers: tools upon tags upon objects
-upon functions, which provide distinct levels of authoring abstraction in
-support of TIBET's authoring pyramid.
+If you zoom out however you'll realize your seeing something even more powerful,
+a set of consciously designed layers: tools built upon tags built upon objects
+built upon functions; the distinct levels of authoring abstraction making up
+TIBET's authoring pyramid. A design intended to reduce your dependency on
+JavaScript and JavaScript developers.
 
 <br/>
 
@@ -161,17 +162,16 @@ module.exports = function doSomething(
 
 If you're only building one application the difference might not be too
 noticeable, you'll be building components in JavaScript to get your baseline
-features in place.
+assets constructed.
 
-Here's the essential question....
+Here's the essential question though...
 
-**When you build your second, third, fifth, or tenth application will you still be
-doing all the work in code?** Or will you be assembling each successive
-application with more markup and less code, reusing the markup-based components
-you've built along the way?
+**When you build your second, third, fifth, or tenth application will you still
+be doing all the work in code?**
 
-TIBET is all about helping you reduce your coding effort over time, not keeping
-you tied to an approach that won't scale in terms of hiring or workload.
+TIBET is designed around a component consumption model that uses _no code_; an
+approach aimed at helping you reduce your coding effort over time, not keeping
+you tied to development models that won't scale in the enterprise.
 
 As we like to say, **"We write JavaScript so you don't have to&#8482;"**.
 
