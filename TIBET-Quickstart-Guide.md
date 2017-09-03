@@ -1,21 +1,23 @@
+<img alt="Great Idea" src="./images/solutions.png" height="128px" width="128px"/>
+
 First, thank you for your decision to spend a bit of time trying TIBET!
 
-<img alt="Great Idea" src="./images/solutions.png"/>
-
 Over the next few minutes we'll create a simple Hello World application to get
-you familiar with creating and working in a TIBET project.
+you familiar with creating and working in a TIBET project. We'll then
+iteratively refine that application to use reusable components, a hallmark of
+TIBET development.
 
 ##### TIBET is different...in lots of good ways. TIBET is:
 
 - **tag-centric**; development focuses on authoring in markup, not code,
-- **interactive**; development never pauses for builds or reloads,
+- **interactive**; development never pauses for compiles or reloads,
 - **comprehensive**; you rarely need external components or tools.
 
 ##### Before we start coding we'll first walk through:
 
 - Installing TIBET if you haven't already done so.
 - Using `tibet clone` and `tibet init` to create and initialize a new project.
-- Using `tibet start` to start TIBET's development server, the TDS.
+- Using `tibet start` to start TIBET's optional Node.js server, the TDS.
 - Launching our new application to confirm project creation was a success.
 
 ##### To introduce TIBET's tag-centric development cycle we'll then:
@@ -23,10 +25,10 @@ you familiar with creating and working in a TIBET project.
 - Edit our application's main tag to change the initial screen content.
 - Refactor our application tag content into a reusable custom tag.
 - Create a dynamic tag to demonstrate logic-driven tag rendering.
-- Add runtime behavior to our custom tag by leveraging TIBET signals.
 - Style our app and tags thanks to TIBET's automatic style inclusion.
+- Add runtime behavior to our custom tag by leveraging TIBET signals.
 
-#### ...and we'll do all that without reloads of any kind.
+#### ...and we'll do all that without compiles or reloads of any kind.
 
 **_One caveat -- screenshots and command line output shown in this document may
 vary slightly from your output based on your specific TIBET version._**
@@ -154,8 +156,8 @@ Application DNA 'default' cloned to ./hello as 'hello'.
 The next step is to initialize our new project. The `tibet init` command ensures
 that all dependencies in the project's `package.json` file are loaded and ready.
 Because it depends on the specific DNA you choose, the public `npm` repository,
-and your download speed this step can take from a few seconds to a
-minute or two. Be patient :).
+and your download speed this step can take from a few seconds to a few minutes.
+Be patient :).
 
 **Initialize the new project via** `tibet init`
 
@@ -210,15 +212,18 @@ $ tibet start
                                                '/
                                                 /
 
+1504056886785 [7] TDS TIBET Data Server v5.0.0-pre.11 (development)
 ...
 ...
 ...
+1504056888242 [7] TDS hello 0.1.0 @ http://127.0.0.1:1407 (production build) (build)
+1504056888242 [7] TDS hello 0.1.0 @ http://127.0.0.1:1407#?boot.profile=development (dev)
 ```
 
 The TDS outputs the TIBET version, the list of middleware modules that service
 TDS functions, your project name and version your project is running on as well
-as the URL you can use to launch the application from the client. Once you see
-that information your server is ready to handle requests.
+as the build and development URLs you can use to launch the application from the
+client. Once you see that information your server is ready to handle requests.
 
 ## Project Launch
 
@@ -232,11 +237,13 @@ times you redraw your UI.
 
 The TIBET Loader is responsible for loading the TIBET library and your
 application code, which it does in two phases. First the TIBET library loads,
-then your application code. This two-phase process supports two powerful
-features. First, the TIBET library can be cached via the `application cache`
-independently of your application code. Second, TIBET can load while your user
-is viewing or interacting with a login screen. Both features make perceived load
-time for production TIBET packages approach zero.
+then your application code.
+
+TIBET's two-phase load process supports two powerful features. First, the TIBET
+library can be cached via the `application cache` independently of your
+application code, dramatically reducing network overhead. Second, TIBET can load
+while your user is interacting with a login screen. Both features
+make perceived load time for TIBET packages approach zero.
 
 For development the Loader uses fully-commented dynamic packages which take
 slightly longer to load since they represent the full framework's source code.
@@ -354,15 +361,15 @@ rest (like worrying about XML namespacing)._
 #### Pages vs Tags
 
 The 'home page' for a default TIBET application differs from typical web
-applications in that it normally contains a single tag in the `<body`, what we
-refer to as the 'app tag':
+applications in that it normally contains a single tag in the `<body>`, what we
+refer to as the 'app tag' (shown here with full namespacing):
 
 ```xhtml
 <hello:app xmlns:hello="urn:app:hello"/>
 ```
 <div width="100%" align="center">home.xhtml</div><br/>
 
-One implication of TIBET organizing an application around an app tag
+One implication of TIBET organizing applications around an app tag
 is that all TIBET applications are composable. We can take our `<hello:app/>`
 tag and use it anywhere, not just as a standalone application but as a
 reusable component.
@@ -876,11 +883,6 @@ real one.
 In the version of our `tagCompile` method below we've replaced our stub's
 `callNextMethod()` logic with a full implementation.
 
-The code below follows a common pattern for compiled tags: get the original
-element, create a replacement element, perform the replacement. On completion of
-this sequence the original element has been replaced by whatever we provide as a
-new element.
-
 _Note that there's no constraint on what the tagCompile method does, only that
 it return whatever element(s) form the replacement content._
 
@@ -911,8 +913,8 @@ Let's look at this chunk by chunk.
 
 The first step is to access the node in the document representing our tag.
 The request parameter's `at` method can give us that by requesting the `node`
-property. We verify we get a valid element from the request using
-`TP.isElement()`:
+property. We verify we get a valid element from the request using the
+`TP.isElement()` primitive:
 
 ```javascript
 // Get the initiating element.
@@ -933,10 +935,10 @@ TP.nodeSetContent(elem, (new Date()).toString());
 
 ##### Return the element to be rendered.
 
-Finally, we return the original node which triggered this activity. Returning
-this will be important in more sophisticated scenarios where we're replacing the
-element itself, instead of just setting its content. Therefore, we *always*
-return the new element.
+Finally, we return the node (typically an Element or DocumentFragment) to be
+rendered in place of the original node. In this case we return the original
+element since we don't want a true replacement, we just want to leave the prior
+element in place with its new content.
 
 ```javascript
 //  Return the element.
@@ -1209,7 +1211,7 @@ Since our `hello:world` tag becomes an XHTML `h1` we can simplify quite a bit.
 }
 ```
 
-Most tags can use this simplified form, or the inverse variant for XML:
+Most tags can use the prior form. Tags that stay in their XML form would use:
 
 ```css
 /**
@@ -1383,7 +1385,8 @@ behavior, we simply edited the source file and saved our changes and TIBET did
 the rest.
 
 Of special interest is that clicking on a previously rendered tag "just worked".
-There was no need to set up listeners or do other boilerplate coding for events.
+There was no need to set up/tear down listeners or do other boilerplate coding
+for events.
 
 
 ## Summary
@@ -1416,16 +1419,17 @@ Throughout our development process we were able to run tests, both across our
 entire application, and specifically for one type...helping to introduce a more
 test-backed development cycle.
 
-**And we worked through this entire guide with 0 Reloads.**
+**And we worked through this entire guide with no compile or reload delays.**
 
 There's a _lot_ more to TIBET but hopefully this gives you a sense of some of
 the primary ways TIBET development differs from working with a typical
-Javascript library:
+Javascript framework:
 
 - a heavy emphasis on developing reusable components in markup,
+- leverage of core web standards for all aspects of authoring,
 - a strong focus on testing everything from units to UI,
 - a dramatic reduction in boilerplate code, and
-- near-elimination of Reload cycles.
+- elimination of compiler and reload delays.
 
 We invite you to visit the <a href="https://github.com/TechnicalPursuit/TIBET/wiki"
 target="_blank">TIBET Wiki</a> for additional documentation and tutorials.

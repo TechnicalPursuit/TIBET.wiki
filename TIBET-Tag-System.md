@@ -32,6 +32,13 @@ or a heavy focus on code.
 
 ### Tag Creation
 
+The TIBET CLI supports tag creation via the `tibet type` command. This command
+lets you specify "dna" via a `--dna` flag. Common tag-specific dna options are
+`templatedtag`, `compiledtag`, `actiontag`, and `infotag`. See the <a
+href="#cookbook">Cookbook</a> for details.
+
+An easier and more interactive approach is to use the Sherpa.
+
 With the Sherpa loaded and active you can create tags "from thin air" or
 from existing elements in the page. Creating new tags from scratch lets you
 build out new functionality in a prototyping fashion. Coalesing existing tags
@@ -176,7 +183,9 @@ tags, their structure, their style, and their behavior.
 - [Create/Use An Info Tag](#infotag)
 
 #### [Signals](#signaling)
+- [Remap A Signal Name](#remapevent)
 - [Add A Signal Handler](#addhandler)
+- [Add A Controller](#addcontroller)
 
 #### [Namespaces](#namespaced)
 - [Define A New Namespace](#definens)
@@ -814,14 +823,37 @@ parts of a form.
 <a name="signaling" href="#"></a>
 ## Signals (Events)
 
+<a name="remapevent" href="#"></a>
+### Remap A Signal Name
+
+Low-level events such as `click` have very little semantic value. A more
+organized and maintainable approach is to map low-level native events to
+semantic signal names.
+
+In TIBET you use the `on:` namespace to remap signals. This approach works on
+both native elements as well as custom tags:
+
+```
+<button on:click="Save">Save</button>
+...
+<hello:now on:click="Refresh"/>
+```
+
+With the `on:` namespace you can remap any low-level native event to a signal
+that has more semantic value for your application and developers.
+
+Coupling a remapped Signal with a proper signal handler defined within the event
+originators responder chain is a simple way to create more maintainable code.
+
+_NOTE that remapped signals leverage TIBET's `RESPONDER_FIRING` signal firing
+policy._
 
 <a name="addhandler" href="#"></a>
 ### Add A Signal Handler
 
-Signal handling for most tags should be done using responder signals and the
-`defineHandler` syntax provided by TIBET. Responder signals are more powerful
-then their DOM counterparts with respect to creating widgets and leveraging them
-with reusable controllers.
+Signal handlers should typically be defined using `defineHandler` on either a
+tag or a controller object. Handlers are typically invoked on _instances_ so
+it's key to use the proper `.Inst` qualifier when defining your handler:
 
 ```javascript
 APP.demo.sample.Inst.defineHandler('Aha', function(aSignal) {
@@ -829,13 +861,44 @@ APP.demo.sample.Inst.defineHandler('Aha', function(aSignal) {
 });
 ```
 
-Assuming you put the following markup in place...
+Assuming you put the following markup in place clicking your `<demo:sample/>`
+tag should result in invocation of your handler.
 
 ```html
 <demo:sample on:click="Aha"/>
 ```
 
-...clicking your `<demo:sample/>` tag should result in invocation of your handler.
+<a name="addcontroller" href="#"></a>
+### Add A Controller
+
+By default TIBET will search a node's ancestor chain for event handlers. When
+using a DOM signal the entire chain is searched. When using a "Responder" signal
+the search uses the same ancestor chain but _filters it_ by eliminating any
+ancestors without either a `tibet:ctrl` or `tibet:tag` reference (unless it's a
+custom XML tag...those are always retained).
+
+The `tibet:ctrl` attribute allows you to refer to any object TIBET can resolve
+correctly, usually via a TIBET URN reference or type name. When a controller is
+provided it is used before any tag type, allowing you to override tag behavior
+with specific controller logic.
+
+```
+<hello:now tibet:ctrl="APP.hello.Application"/>
+```
+
+Above we tell our `<hello:now>` instance it should use the application as a
+controller (it turns out this happens automatically in TIBET but it makes this
+example easier).
+
+If we then define a signal handler on our application object for `UIActivate`
+we'll see it gets invoked automatically when we click or keyup on our tag:
+
+```
+APP.hello.Application.Inst.defineHandler('UIActivate', function(aSignal) {
+    TP.info('Application: ' + aSignal.getSignalName());
+});
+```
+
 
 <a name="namespaced" href="#"></a>
 ## Namespaces
