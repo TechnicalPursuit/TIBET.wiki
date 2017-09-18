@@ -26,7 +26,7 @@
 
 ###### TIBET documentation is hosted at <a href="https://www.technicalpursuit.com">https://www.technicalpursuit.com</a>.
 
-<img alt="The Pup" src="./thepup.jpg" width="92px" height="92px"/>
+<img alt="The Pup" src="./thepup.jpg" width="92px" height="138px"/>
 
 ---
 
