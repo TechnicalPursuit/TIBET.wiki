@@ -1,4 +1,4 @@
-# TIBET
+# TIBET&#8482;
 
 ## The Sum Of The Parts, Not Some Of The Parts&#8482;
 
