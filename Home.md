@@ -1,6 +1,4 @@
-# TIBET&#8482;
-
-## The Sum Of The Parts, Not Some Of The Parts&#8482;
+# TIBET&#8482; -- The future is written in markup&#8482;
 
                                      ,`
                               __,~//`
@@ -24,7 +22,7 @@
 <br/>
 <br/>
 
-###### TIBET documentation is hosted at <a href="https://www.technicalpursuit.com">https://www.technicalpursuit.com</a>.
+TIBET documentation is hosted at <a href="https://www.technicalpursuit.com">https://www.technicalpursuit.com</a>
 
 <img alt="The Pup" src="./thepup.jpg" width="92px" height="138px"/>
 
