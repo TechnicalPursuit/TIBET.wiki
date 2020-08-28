@@ -10,6 +10,7 @@ This guide is meant to show how to configure a TIBET Electron application to lev
 Install yarn 2.X:
 
 `npm install yarn`
+
 `yarn set version berry`
 
 Add the following line to the `.yarnrc.yml` file in the project directory:
