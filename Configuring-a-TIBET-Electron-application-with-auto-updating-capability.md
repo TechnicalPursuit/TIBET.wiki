@@ -2,8 +2,10 @@ This guide is meant to show how to configure a TIBET Electron application to lev
 
 1. Clone a new project, using TIBET's Electron DNA, to give an initial shell of an application.
 
-`tibet clone MyApp --dna electron`
-`cd MyApp`
+```
+tibet clone MyApp --dna electron
+cd MyApp`
+```
 
 Initialize the project using the standard TIBET command to do so:
 
@@ -42,9 +44,8 @@ Initialize the project using the standard TIBET command to do so:
 }],
 ```
 
-7. Set up your certificates in Xcode so that you have both Developer ID Application and Developer ID Installer certificates in your keychain. See below for a link to an article for more information about installing certificates using Xcode.
-
-`https://medium.com/@johndyer24/creating-and-deploying-an-auto-updating-electron-app-for-mac-and-windows-using-electron-builder-6a3982c0cee6`
+7. Set up your certificates in Xcode so that you have both Developer ID Application and Developer ID Installer certificates in your keychain.
+[Creating and deploying an auto-updating Electron app for Mac and Windows](https://medium.com/@johndyer24/creating-and-deploying-an-auto-updating-electron-app-for-mac-and-windows-using-electron-builder-6a3982c0cee6)
 
 8. Obtain notarization app login/password and configure shell variables to contain them. You can generate this password by logging into your Apple Developer account and generating one from there: `https://appleid.apple.com/account/manage`
 
