@@ -9,7 +9,6 @@ Here is a set of settings for AWS Elastic Beanstalk:
 ```
  "deploy": {
             "awselasticbeanstalk": {
-                "account": "",
                 "profile": "development",
                 "region": "us-east-1",
                 "appname": "TIBETAWSEBSTest",
