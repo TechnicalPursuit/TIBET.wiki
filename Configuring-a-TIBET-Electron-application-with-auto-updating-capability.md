@@ -9,13 +9,17 @@ cd MyApp`
 
 Initialize the project using the standard TIBET command to do so:
 
-`tibet init`
+```
+tibet init
+```
 
 2. Build the app (making sure to produce a minified version) and freeze a copy of TIBET into the project to make it self-contained. We need to specify both the `--standalone` and `--source` flags here to get both the 'server' code and the source code for TIBET.
 
-`tibet build --minify`
+```
+tibet build --minify
 
-`tibet freeze --standalone --source`
+tibet freeze --standalone --source
+```
 
 3. Go to the `package.json` file and add the following two entries to the `scripts:` entry:
 
@@ -61,4 +65,6 @@ If you get the following error message:
 
 run the following command from a Terminal:
 
-`sudo xcode-select -s /Applications/Xcode.app`
+```
+sudo xcode-select -s /Applications/Xcode.app
+```
