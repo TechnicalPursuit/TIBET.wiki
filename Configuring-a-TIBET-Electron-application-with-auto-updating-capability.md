@@ -5,50 +5,13 @@ This guide is meant to show how to configure a TIBET Electron application to lev
 `tibet clone MyApp --dna electron`
 `cd MyApp`
 
-1a. For now, until the `electron-builder` library is updated, we need to use `yarn` 2.X, but in a mode where it creates a `node_modules` directory:
-
-Install yarn 2.X:
-
-`npm install yarn`
-
-`yarn set version berry`
-
-Add the following line to the `.yarnrc.yml` file in the project directory:
-
-`nodeLinker: node-modules`
-
-Replace the `electron-builder` entry in the `devDependencies` section of the project's `package.json` file with:
-
-```
-"app-builder-lib": "TechnicalPursuit/electron-builder#head=tpi-patches&workspace=app-builder-lib",
-"builder-util": "TechnicalPursuit/electron-builder#head=tpi-patches&workspace=builder-util",
-"builder-util-runtime": "TechnicalPursuit/electron-builder#head=tpi-patches&workspace=builder-util-runtime",
-"dmg-builder": "TechnicalPursuit/electron-builder#head=tpi-patches&workspace=dmg-builder",
-"electron-builder": "TechnicalPursuit/electron-builder#head=tpi-patches&workspace=electron-builder",
-"electron-builder-squirrel-windows": "TechnicalPursuit/electron-builder#head=tpi-patches&workspace=electron-builder-squirrel-windows",
-"electron-forge-maker-appimage": "TechnicalPursuit/electron-builder#head=tpi-patches&workspace=electron-forge-maker-appimage",
-"electron-forge-maker-nsis": "TechnicalPursuit/electron-builder#head=tpi-patches&workspace=electron-forge-maker-nsis",
-"electron-forge-maker-nsis-web": "TechnicalPursuit/electron-builder#head=tpi-patches&workspace=electron-forge-maker-nsis-web",
-"electron-publish": "TechnicalPursuit/electron-builder#head=tpi-patches&workspace=electron-publish",
-```
-
-Let `yarn` install all of the modules in the project:
-
-`yarn`
-
-Link TIBET into the project using `npm`:
-
-`npm link tibet`
-
-OR:
-
-1b. If we're using an updated `electron-builder` library, then the standard NPM command will work:
+Initialize the project using the standard TIBET command to do so:
 
 `tibet init`
 
-2. Build the app and freeze a copy of TIBET into the project to make it self-contained. We need to specify both the `--standalone` and `--source` flags here to get both the 'server' code and the source code for TIBET.
+2. Build the app (making sure to produce a minified version) and freeze a copy of TIBET into the project to make it self-contained. We need to specify both the `--standalone` and `--source` flags here to get both the 'server' code and the source code for TIBET.
 
-`tibet build`
+`tibet build --minify`
 
 `tibet freeze --standalone --source`
 
@@ -69,13 +32,6 @@ OR:
 ```
 
 5. Go to the `./etc/` directory in the project directory and edit the `electron-builder-pack.json` and `electron-builder-publish.json` files that support Mac signing and publishing and edit the `appId` field to match your organization. This will initially be something like: `org.electronjs.MyApp` and should be changed to something like `com.MyOrganization.MyApp`.
-
-5a.  For now, until the `electron-builder` library is updated, the DNA does not have these 2 fields in these fields (they are supported by our fork), but they need to be added to the `mac:` section:
-
-```
-"strictVerify": false,
-"ignore": ".*\\.app$"
-```
 
 6. Add the following section to the `electron-builder-publish.json` file **only** (in the top-level). Again, this one is for GitHub Releases:
 
