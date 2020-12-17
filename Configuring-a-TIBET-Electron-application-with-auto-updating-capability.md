@@ -4,7 +4,7 @@ This guide is meant to show how to configure a TIBET Electron application to lev
 
 ```
 tibet clone MyApp --dna electron
-cd MyApp`
+cd MyApp
 ```
 
 Initialize the project using the standard TIBET command to do so:
@@ -17,7 +17,6 @@ tibet init
 
 ```
 tibet build --minify
-
 tibet freeze --standalone --source
 ```
 
