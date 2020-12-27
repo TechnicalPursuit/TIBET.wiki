@@ -67,3 +67,9 @@ run the following command from a Terminal:
 ```
 sudo xcode-select -s /Applications/Xcode.app
 ```
+
+If you get an email from Apple that says that they could not notarize the application, you can check the notarization logs by issuing the following command. Note that the notarization request identifier can be found in the email:
+
+```
+"/usr/bin/xcrun" altool --verbose --notarization-info NOTARIZATION_REQUEST_IDENTIFIER -u "YOUR_APPLE_DEVELOPER_ID" -p "YOUR_APPLE_NOTARIZATION_PASSWORD"
+```
